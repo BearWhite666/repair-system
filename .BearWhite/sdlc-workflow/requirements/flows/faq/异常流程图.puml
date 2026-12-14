@@ -1,0 +1,45 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title FAQ 自助排查：异常流程图
+
+(*) -down-> "FLW-faq-business-01\n进入帮助中心"
+"FLW-faq-business-01\n进入帮助中心" -down-> "FLW-faq-business-02\n选择分类或输入关键词"
+"FLW-faq-business-02\n选择分类或输入关键词" -down-> "FLW-faq-business-03\n检索并浏览 FAQ 列表"
+"FLW-faq-business-03\n检索并浏览 FAQ 列表" -down-> "FLW-faq-business-04\n打开 FAQ 条目"
+"FLW-faq-business-04\n打开 FAQ 条目" -down-> "FLW-faq-business-05\n按排查步骤操作"
+"FLW-faq-business-05\n按排查步骤操作" -down-> (*)
+"FLW-faq-business-03\n检索并浏览 FAQ 列表" -[dashed]-> "FLW-faq-exception-01\n[FAQ 检索超时]\n子流程：降级\n前端提示检索超时；降级为关键词或分类检索，返回热门 FAQ\n↳ 回到主流程"
+"FLW-faq-exception-01\n[FAQ 检索超时]\n子流程：降级\n前端提示检索超时；降级为关键词或分类检索，返回热门 FAQ\n↳ 回到主流程" -down-> "FLW-faq-business-04\n打开 FAQ 条目"
+"FLW-faq-business-04\n打开 FAQ 条目" -[dashed]-> "FLW-faq-exception-02\n[FAQ 内容加载失败]\n子流程：重试\n前端提示加载失败；重试 1 次后继续展示缓存或热门 FAQ\n↳ 回到主流程"
+"FLW-faq-exception-02\n[FAQ 内容加载失败]\n子流程：重试\n前端提示加载失败；重试 1 次后继续展示缓存或热门 FAQ\n↳ 回到主流程" -down-> "FLW-faq-business-05\n按排查步骤操作"
+"FLW-faq-business-05\n按排查步骤操作" -[dashed]-> "FLW-faq-exception-03\n[报修预填失败]\n前端提示预填失败；打开空白报修表单，保留用户输入"
+"FLW-faq-exception-03\n[报修预填失败]\n前端提示预填失败；打开空白报修表单，保留用户输入" -down-> (*)
+
+legend bottom
+  <b>REQ-faq-01</b> · 需求规格 §3.2
+  开始：已登录用户进入 FAQ 帮助中心
+  结束：问题已解决，未创建工单
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

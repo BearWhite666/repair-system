@@ -1,0 +1,50 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 日志与可观测性：异常流程图
+
+(*) -down-> "FLW-log-business-01\n接收请求或业务操作"
+"FLW-log-business-01\n接收请求或业务操作" -down-> "FLW-log-business-02\n生成或继承 traceId"
+"FLW-log-business-02\n生成或继承 traceId" -down-> "FLW-log-business-03\n执行核心业务"
+"FLW-log-business-03\n执行核心业务" -down-> "FLW-log-business-04\n关键操作写审计（MySQL）"
+"FLW-log-business-04\n关键操作写审计（MySQL）" -down-> "FLW-log-business-05\n上报 trace span（Jaeger）"
+"FLW-log-business-05\n上报 trace span（Jaeger）" -down-> "FLW-log-business-06\n管理员/开发按 traceId 查询诊断信息"
+"FLW-log-business-06\n管理员/开发按 traceId 查询诊断信息" -down-> (*)
+"FLW-log-business-03\n执行核心业务" -[dashed]-> "FLW-log-exception-01\n[业务异常或 5xx]\n前端提示错误编号；结构化错误日志写 Loki（含堆栈）"
+"FLW-log-exception-01\n[业务异常或 5xx]\n前端提示错误编号；结构化错误日志写 Loki（含堆栈）" -down-> (*)
+"FLW-log-business-03\n执行核心业务" -[dashed]-> "FLW-log-exception-02\n[Loki 写入失败]\n子流程：重试\n本地缓冲并重试 + 告警；业务不阻塞\n↳ 回到主流程"
+"FLW-log-exception-02\n[Loki 写入失败]\n子流程：重试\n本地缓冲并重试 + 告警；业务不阻塞\n↳ 回到主流程" -down-> "FLW-log-business-04\n关键操作写审计（MySQL）"
+"FLW-log-business-03\n执行核心业务" -[dashed]-> "FLW-log-exception-05\n[PII 检测命中]\n子流程：重试\n脱敏后写入 + 告警；业务不阻塞\n↳ 回到主流程"
+"FLW-log-exception-05\n[PII 检测命中]\n子流程：重试\n脱敏后写入 + 告警；业务不阻塞\n↳ 回到主流程" -down-> "FLW-log-business-04\n关键操作写审计（MySQL）"
+"FLW-log-business-04\n关键操作写审计（MySQL）" -[dashed]-> "FLW-log-exception-03\n[MySQL 审计写入失败]\n关键操作回滚并提示重试；非关键进补偿队列"
+"FLW-log-exception-03\n[MySQL 审计写入失败]\n关键操作回滚并提示重试；非关键进补偿队列" -down-> (*)
+"FLW-log-business-05\n上报 trace span（Jaeger）" -[dashed]-> "FLW-log-exception-04\n[Jaeger/OTLP 导出失败]\n子流程：重试\n本地缓冲/丢弃低优先级 trace + 告警；业务不阻塞\n↳ 回到主流程"
+"FLW-log-exception-04\n[Jaeger/OTLP 导出失败]\n子流程：重试\n本地缓冲/丢弃低优先级 trace + 告警；业务不阻塞\n↳ 回到主流程" -down-> "FLW-log-business-06\n管理员/开发按 traceId 查询诊断信息"
+
+legend bottom
+  <b>REQ-log-01</b> · 需求规格 §3.18
+  开始：用户操作或系统请求进入
+  结束：审计可查、诊断信息可定位
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

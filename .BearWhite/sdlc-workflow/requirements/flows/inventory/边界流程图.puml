@@ -1,0 +1,50 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 库存与工单领用：边界流程图
+
+start
+:FLW-inventory-business-01\n管理员维护物品与备件台账;
+:FLW-inventory-business-02\n入库或出库;
+if (非管理员调整库存) then ([是])
+  :FLW-inventory-boundary-02\n返回 40301;
+  stop
+else ([否])
+endif
+:FLW-inventory-business-03\n维修工完成工单时登记领用;
+:FLW-inventory-business-04\n校验库存并扣减;
+if (领用数量大于当前库存) then ([是])
+  :FLW-inventory-boundary-01\n拒绝完成工单，提示库存不足;
+  stop
+else ([否])
+endif
+:FLW-inventory-business-05\n低于阈值触发预警;
+stop
+
+legend bottom
+  <b>REQ-inventory-01</b> · 需求规格 §3.10
+  开始：管理员或维修工操作库存
+  结束：库存已扣减或预警已生成
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

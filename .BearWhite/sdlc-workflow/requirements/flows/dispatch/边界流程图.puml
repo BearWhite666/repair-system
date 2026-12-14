@@ -1,0 +1,55 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 自动派单：边界流程图
+
+start
+:FLW-dispatch-business-01\n工单进入待派单;
+:FLW-dispatch-business-02\n计算在岗且技能匹配的候选维修工;
+if (无在岗维修工或无人匹配技能) then ([是])
+  :FLW-dispatch-boundary-01\n保持 PENDING，通知管理员人工处理;
+  stop
+else ([否])
+endif
+if (维修工已禁用) then ([是])
+  :FLW-dispatch-boundary-03\n不进入候选；人工指定时返回 40001;
+  stop
+else ([否])
+endif
+:FLW-dispatch-business-03\n按位置、负载、评分排序;
+:FLW-dispatch-business-04\n条件更新为 ASSIGNED 并写日志;
+if (工单状态已被其他管理员改变) then ([是])
+  :FLW-dispatch-boundary-02\n条件更新失败，返回 40901;
+  stop
+else ([否])
+endif
+:FLW-dispatch-business-05\n通知维修工;
+stop
+
+legend bottom
+  <b>REQ-dispatch-01</b> · 需求规格 §3.9
+  开始：工单创建后进入派单队列
+  结束：工单 ASSIGNED 且维修工已通知
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

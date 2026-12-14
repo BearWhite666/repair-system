@@ -1,0 +1,40 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 工单内沟通：业务流程图
+
+start
+:FLW-chat-business-01\n打开工单详情;
+:FLW-chat-business-02\n进入沟通区;
+:FLW-chat-business-03\n发送文字或图片;
+:FLW-chat-business-04\n对方收到站内通知;
+:FLW-chat-business-05\n对方查看并回复;
+stop
+
+legend bottom
+  <b>REQ-chat-01</b> · 需求规格 §3.4
+  开始：用户打开工单沟通
+  结束：消息已送达并显示
+  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+endlegend
+
+@enduml

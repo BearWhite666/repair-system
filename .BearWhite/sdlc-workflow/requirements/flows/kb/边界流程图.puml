@@ -1,0 +1,71 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 知识库维护：边界流程图
+
+start
+:FLW-kb-business-01\n进入知识库维护;
+if (非管理员访问) then ([是])
+  :FLW-kb-boundary-01\n返回 40301，不展示知识库管理页;
+  stop
+else ([否])
+endif
+:FLW-kb-business-02\n选择 FAQ 或自助动作库;
+:FLW-kb-business-03\n新建或编辑条目（分类/关键词/步骤）;
+if (必填字段缺失) then ([是])
+  :FLW-kb-boundary-02\n返回 40001，提示具体字段;
+  stop
+else ([否])
+endif
+if (同分类题目重复) then ([是])
+  :FLW-kb-boundary-03\n返回 40001，提示合并或改名;
+  stop
+else ([否])
+endif
+if (分类已停用) then ([是])
+  :FLW-kb-boundary-04\n返回 40001，不能绑定或发布到该分类;
+  stop
+else ([否])
+endif
+:FLW-kb-business-04\n预览并发布、停用或删除;
+if (尝试删除且条目已被引用) then ([是])
+  :FLW-kb-boundary-05\n禁止删除，改为停用；历史统计保留;
+  stop
+else ([否])
+endif
+:FLW-kb-business-05\n重建 FAQ 检索索引;
+if (索引同步失败) then ([是])
+  :FLW-kb-boundary-06\n标记 failed；用户端用关键词或旧索引兜底并告警;
+  stop
+else ([否])
+endif
+:FLW-kb-business-06\n用户端按分类或关键词检索;
+stop
+
+legend bottom
+  <b>REQ-kb-01</b> · 需求规格 §3.19
+  开始：管理员进入知识库维护
+  结束：条目变更已生效，用户端可见性已更新
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

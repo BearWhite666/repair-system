@@ -1,0 +1,41 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 站内通知：异常流程图
+
+(*) -down-> "FLW-notification-business-01\n业务事件发生"
+"FLW-notification-business-01\n业务事件发生" -down-> "FLW-notification-business-02\n写通知记录"
+"FLW-notification-business-02\n写通知记录" -down-> "FLW-notification-business-03\n更新接收人未读数"
+"FLW-notification-business-03\n更新接收人未读数" -down-> "FLW-notification-business-04\n用户查看并标记已读"
+"FLW-notification-business-04\n用户查看并标记已读" -down-> "FLW-notification-business-05\n全部已读"
+"FLW-notification-business-05\n全部已读" -down-> (*)
+"FLW-notification-business-02\n写通知记录" -[dashed]-> "FLW-notification-exception-01\n[通知写入失败]\n子流程：重试\n异常写入 Loki 错误日志（含 traceId/堆栈）；重试，不阻塞主业务\n↳ 回到主流程"
+"FLW-notification-exception-01\n[通知写入失败]\n子流程：重试\n异常写入 Loki 错误日志（含 traceId/堆栈）；重试，不阻塞主业务\n↳ 回到主流程" -down-> "FLW-notification-business-03\n更新接收人未读数"
+
+legend bottom
+  <b>REQ-notification-01</b> · 需求规格 §3.17
+  开始：业务动作触发通知
+  结束：通知已写入且未读数更新
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

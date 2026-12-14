@@ -1,0 +1,43 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 自动派单：异常流程图
+
+(*) -down-> "FLW-dispatch-business-01\n工单进入待派单"
+"FLW-dispatch-business-01\n工单进入待派单" -down-> "FLW-dispatch-business-02\n计算在岗且技能匹配的候选维修工"
+"FLW-dispatch-business-02\n计算在岗且技能匹配的候选维修工" -down-> "FLW-dispatch-business-03\n按位置、负载、评分排序"
+"FLW-dispatch-business-03\n按位置、负载、评分排序" -down-> "FLW-dispatch-business-04\n条件更新为 ASSIGNED 并写日志"
+"FLW-dispatch-business-04\n条件更新为 ASSIGNED 并写日志" -down-> "FLW-dispatch-business-05\n通知维修工"
+"FLW-dispatch-business-05\n通知维修工" -down-> (*)
+"FLW-dispatch-business-04\n条件更新为 ASSIGNED 并写日志" -[dashed]-> "FLW-dispatch-exception-01\n[两个管理员同时派单]\n条件更新只有一条成功，其余 40901"
+"FLW-dispatch-exception-01\n[两个管理员同时派单]\n条件更新只有一条成功，其余 40901" -down-> (*)
+"FLW-dispatch-business-05\n通知维修工" -[dashed]-> "FLW-dispatch-exception-02\n[通知写入失败]\n子流程：重试\n异常写入 Loki 错误日志（含 traceId/堆栈）；重试，不阻塞派单\n↳ 终止"
+"FLW-dispatch-exception-02\n[通知写入失败]\n子流程：重试\n异常写入 Loki 错误日志（含 traceId/堆栈）；重试，不阻塞派单\n↳ 终止" -down-> (*)
+
+legend bottom
+  <b>REQ-dispatch-01</b> · 需求规格 §3.9
+  开始：工单创建后进入派单队列
+  结束：工单 ASSIGNED 且维修工已通知
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

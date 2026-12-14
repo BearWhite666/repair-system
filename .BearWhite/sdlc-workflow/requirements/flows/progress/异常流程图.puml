@@ -1,0 +1,40 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 进度可见：异常流程图
+
+(*) -down-> "FLW-progress-business-01\n打开我的工单"
+"FLW-progress-business-01\n打开我的工单" -down-> "FLW-progress-business-02\n选择工单"
+"FLW-progress-business-02\n选择工单" -down-> "FLW-progress-business-03\n查看状态时间线与日志"
+"FLW-progress-business-03\n查看状态时间线与日志" -down-> "FLW-progress-business-04\n状态变化后刷新或收到通知"
+"FLW-progress-business-04\n状态变化后刷新或收到通知" -down-> (*)
+"FLW-progress-business-04\n状态变化后刷新或收到通知" -[dashed]-> "FLW-progress-exception-01\n[日志写入失败]\n状态更新与日志写入同事务，失败回滚"
+"FLW-progress-exception-01\n[日志写入失败]\n状态更新与日志写入同事务，失败回滚" -down-> (*)
+
+legend bottom
+  <b>REQ-progress-01</b> · 需求规格 §3.5
+  开始：用户进入用户端
+  结束：显示最新状态与时间线
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

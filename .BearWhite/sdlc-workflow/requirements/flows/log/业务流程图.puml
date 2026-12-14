@@ -1,0 +1,41 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 日志与可观测性：业务流程图
+
+start
+:FLW-log-business-01\n接收请求或业务操作;
+:FLW-log-business-02\n生成或继承 traceId;
+:FLW-log-business-03\n执行核心业务;
+:FLW-log-business-04\n关键操作写审计（MySQL）;
+:FLW-log-business-05\n上报 trace span（Jaeger）;
+:FLW-log-business-06\n管理员/开发按 traceId 查询诊断信息;
+stop
+
+legend bottom
+  <b>REQ-log-01</b> · 需求规格 §3.18
+  开始：用户操作或系统请求进入
+  结束：审计可查、诊断信息可定位
+  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+endlegend
+
+@enduml

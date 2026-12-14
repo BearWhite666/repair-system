@@ -1,0 +1,42 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 文件上传：异常流程图
+
+(*) -down-> "FLW-file-business-01\n选择图片或视频"
+"FLW-file-business-01\n选择图片或视频" -down-> "FLW-file-business-02\n前端校验类型与大小"
+"FLW-file-business-02\n前端校验类型与大小" -down-> "FLW-file-business-03\n上传"
+"FLW-file-business-03\n上传" -down-> "FLW-file-business-04\n后端校验并保存"
+"FLW-file-business-04\n后端校验并保存" -down-> "FLW-file-business-05\n返回附件 ID 与 URL"
+"FLW-file-business-05\n返回附件 ID 与 URL" -down-> "FLW-file-business-06\n创建或完成工单时绑定"
+"FLW-file-business-06\n创建或完成工单时绑定" -down-> (*)
+"FLW-file-business-04\n后端校验并保存" -[dashed]-> "FLW-file-exception-01\n[磁盘写入失败]\n返回 50000，不写附件记录"
+"FLW-file-exception-01\n[磁盘写入失败]\n返回 50000，不写附件记录" -down-> (*)
+
+legend bottom
+  <b>REQ-file-01</b> · 需求规格 §3.16
+  开始：用户发起文件上传
+  结束：返回附件 ID 与 URL
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

@@ -1,0 +1,61 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 日志与可观测性：边界流程图
+
+start
+:FLW-log-business-01\n接收请求或业务操作;
+:FLW-log-business-02\n生成或继承 traceId;
+:FLW-log-business-03\n执行核心业务;
+:FLW-log-business-04\n关键操作写审计（MySQL）;
+:FLW-log-business-05\n上报 trace span（Jaeger）;
+if (trace 采样未命中) then ([是])
+  :FLW-log-boundary-01\n不导出 trace；审计与错误日志仍可查;
+  stop
+else ([否])
+endif
+:FLW-log-business-06\n管理员/开发按 traceId 查询诊断信息;
+if (traceId 格式非法) then ([是])
+  :FLW-log-boundary-02\n返回 40001，提示输入错误;
+  stop
+else ([否])
+endif
+if (查询者无权限) then ([是])
+  :FLW-log-boundary-03\n返回 40301，不展示日志/审计/trace;
+  stop
+else ([否])
+endif
+if (查询超出保留期) then ([是])
+  :FLW-log-boundary-04\n返回 404，提示可查时间范围;
+  stop
+else ([否])
+endif
+stop
+
+legend bottom
+  <b>REQ-log-01</b> · 需求规格 §3.18
+  开始：用户操作或系统请求进入
+  结束：审计可查、诊断信息可定位
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

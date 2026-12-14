@@ -1,0 +1,72 @@
+@startuml
+!pragma layout smetana
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+componentDiagram {
+  component { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  package   { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  database  { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  queue     { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  cloud     { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  arrow     { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 系统上下文与组件图
+top to bottom direction
+
+package "用户侧（公网）" {
+  component "浏览器\n用户 / 维修工 / 管理员" as Browser
+  component "Vue 3 SPA\nTypeScript + Vite + Element Plus + Tailwind CSS\nPinia + Vue Router + Axios + ECharts" as Web
+}
+
+package "应用与内网服务（AI 服务不暴露公网）" as AppPkg {
+  component "Nginx\n静态资源、/api 反向代理\n/ws 升级、SSE 不缓冲" as Nginx
+  component "Java 业务网关 repair-api（Spring Boot 3）\nAuth/RBAC · Ticket/Task · Dispatch/SLA · Inventory/Assessment\nDashboard/Export · FAQ/KB · Notification/Chat · Audit\nAI Proxy：JWT/RBAC → 限流 → traceId/审计 → SSE 直通；不含 AI 逻辑" as Java
+  component "Python AI 服务 repair-ai（规划中，未初始化）\nFastAPI + LangChain\nInternal API/SSE · Agent Harness · Tool Registry · RAG\nRisk/Safety · Model Client · Session Store · KB Index Builder\nObservability：OTel + JSON 日志" as Python
+}
+
+cloud "大模型 API（外部）\nOpenAI 兼容；视觉 / function calling\nJSON Schema 结构化输出；可替换" as LLM
+
+package "数据与可观测性（内网）" {
+  database "MySQL 8.0\n业务 / 审计 / 知识库元数据\n唯一业务事实源" as MySQL
+  database "Redis 7\nJWT token allowlist\njti → userId；TTL=2h" as Redis
+  queue "RabbitMQ\n领域事件 / 通知\nKB 索引重建" as MQ
+  component "本地文件存储\n附件 / 聊天图片\n卷 file-storage" as FS
+  database "向量索引（Chroma）\nFAQ / 动作库派生索引\n卷 chroma-data；可重建" as Chroma
+  component "可观测性\nOTel Collector · Jaeger · Promtail\nLoki · Grafana" as Obs
+}
+
+Browser -down-> Nginx : HTTPS / WS
+Web -down-> Nginx : /api, /ws
+Nginx -right-> Java : /api, /ws
+Java -right-> Python : REST/SSE
+Python -right-> LLM : HTTPS + Key
+Java -down-> MySQL : JDBC
+Java -down-> Redis : allowlist
+Java -down-> MQ : 事件
+Java -down-> FS : 文件卷
+Python -down-> Chroma : 索引
+Python ..> MQ : 订阅 KB 索引重建
+Python ..> Java : KB 快照 / FAQ 兜底
+AppPkg ..> Obs : OTLP / 日志（Java/Python）
+
+legend bottom
+  实线：同步调用；虚线：异步/可选；分组框：信任边界
+  边界约束：浏览器只访问 Nginx/Java；Python 不映射公网端口；Python 不直连 MySQL；Redis 只存 JWT token allowlist；AI 无业务写操作，提交只走报修接口
+  降级原则：模型不可用 → 规则预填 + FAQ/报修入口；索引失败 → 旧索引/关键词兜底；用户可感知降级必须有前端提示
+endlegend
+
+@enduml

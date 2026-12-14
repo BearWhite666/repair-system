@@ -1,0 +1,50 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 工单内沟通：边界流程图
+
+start
+:FLW-chat-business-01\n打开工单详情;
+:FLW-chat-business-02\n进入沟通区;
+if (非工单参与人访问沟通) then ([是])
+  :FLW-chat-boundary-01\n返回 40301，不展示消息;
+  stop
+else ([否])
+endif
+:FLW-chat-business-03\n发送文字或图片;
+if (消息为空、超过 500 字或图片非法) then ([是])
+  :FLW-chat-boundary-02\n前端拦截，后端返回 40001;
+  stop
+else ([否])
+endif
+:FLW-chat-business-04\n对方收到站内通知;
+:FLW-chat-business-05\n对方查看并回复;
+stop
+
+legend bottom
+  <b>REQ-chat-01</b> · 需求规格 §3.4
+  开始：用户打开工单沟通
+  结束：消息已送达并显示
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

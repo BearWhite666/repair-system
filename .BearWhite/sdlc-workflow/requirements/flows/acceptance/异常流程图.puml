@@ -1,0 +1,42 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 验收与评价（含低分投诉/回访）：异常流程图
+
+(*) -down-> "FLW-acceptance-business-01\n维修工完成并上传处理前后照片"
+"FLW-acceptance-business-01\n维修工完成并上传处理前后照片" -down-> "FLW-acceptance-business-02\n用户查看处理结果"
+"FLW-acceptance-business-02\n用户查看处理结果" -down-> "FLW-acceptance-business-03\n用户选择验收通过或返工"
+"FLW-acceptance-business-03\n用户选择验收通过或返工" -down-> "FLW-acceptance-business-04\n通过后提交 1–5 星与留言"
+"FLW-acceptance-business-04\n通过后提交 1–5 星与留言" -down-> "FLW-acceptance-business-05\n评分≤3 生成投诉/回访任务"
+"FLW-acceptance-business-05\n评分≤3 生成投诉/回访任务" -down-> "FLW-acceptance-business-06\n更新看板与考核"
+"FLW-acceptance-business-06\n更新看板与考核" -down-> (*)
+"FLW-acceptance-business-04\n通过后提交 1–5 星与留言" -[dashed]-> "FLW-acceptance-exception-01\n[评价写入失败]\n验收与评价同事务回滚"
+"FLW-acceptance-exception-01\n[评价写入失败]\n验收与评价同事务回滚" -down-> (*)
+
+legend bottom
+  <b>REQ-acceptance-01</b> · 需求规格 §3.7
+  开始：用户收到待确认工单
+  结束：状态 COMPLETED 或返工/回访任务 已生成
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

@@ -1,0 +1,50 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 站内通知：边界流程图
+
+start
+:FLW-notification-business-01\n业务事件发生;
+:FLW-notification-business-02\n写通知记录;
+if (同一事件重复投递) then ([是])
+  :FLW-notification-boundary-02\n按事件 ID + 用户幂等，不重复写;
+  stop
+else ([否])
+endif
+:FLW-notification-business-03\n更新接收人未读数;
+:FLW-notification-business-04\n用户查看并标记已读;
+if (非本人通知) then ([是])
+  :FLW-notification-boundary-01\n返回 40301;
+  stop
+else ([否])
+endif
+:FLW-notification-business-05\n全部已读;
+stop
+
+legend bottom
+  <b>REQ-notification-01</b> · 需求规格 §3.17
+  开始：业务动作触发通知
+  结束：通知已写入且未读数更新
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml
