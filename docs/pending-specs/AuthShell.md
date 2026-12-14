@@ -1,0 +1,55 @@
+# AuthShell（候选组件）
+
+- 类型：布局外壳（auth 页面专用）
+- 路径：`repair-web/src/components/auth/AuthShell.vue`
+- 复用场景：`/login`、`/change-password`；后续找回密码、二次验证等认证页复用同一外壳。
+- 状态：候选（尚未抽离为通用组件，由 auth 页面直接使用）
+
+## 尺寸规格
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 外壳最小高度 | 100vh | 登录/改密整页 |
+| 品牌区宽度 | 380px（768–1023）/ `minmax(420px, 45%)`（≥1024） | 平板收窄到 380px，卖点仍可见 |
+| 品牌区内边距 | 32px（768–1023）/ 48px（≥1024） | 左内边距 |
+| 品牌内容最大宽 | 520px | 防止超宽屏文字过长 |
+| 品牌标记 | 32px 方块 / 20px 图标 | `--bx-radius-md`；移动端 20px 标记 + 16px 名称 |
+| 移动品牌条高度 | 48px | <768px 收为顶部条，卖点隐藏 |
+| 表单卡片 | 400px 宽；登录卡在 768–1023 上限 360px | `--bx-radius-lg`、1px `--bx-border-default`、`--bx-shadow-sm`；768px 下表单区左右 12px |
+| 卡片内边距 | 32px | `--bx-space-8`；移动端 24px |
+| 表单字段间距 | 16px | `--bx-form-gap` |
+| 主按钮 | 40px 高、全宽 | Large |
+
+## 状态颜色
+
+| 区域/状态 | 背景 | 文字 | 边框 |
+|---|---|---|---|
+| 页面 | `--bx-color-bg` | `--bx-text-primary` | — |
+| 品牌区 | `--bx-color-primary-subtle` | `--bx-text-primary` / `--bx-text-secondary` | — |
+| 卡片 | `--bx-color-surface` | `--bx-text-primary` | `--bx-border-default` + `--bx-shadow-sm` |
+| 错误条 | `--bx-color-danger-bg` | `--bx-color-danger-fg` | `--bx-border-danger` |
+| 禁用按钮 | 主色 40% | `--bx-text-on-primary` | — |
+| 深色模式 | 同区域 Token 的 Dark 值 | 同左 | 同左 |
+
+## 交互反馈
+
+| 状态 | 效果 |
+|---|---|
+| 断点切换 | <768px 品牌区变 48px 顶部条；768–1023px 双栏 380px，卖点可见；≥1024px 双栏 45%/55% |
+| 提交中 | 主按钮 loading、禁用重复提交；输入框保持可读 |
+| 错误 | 卡片内错误条 `role="alert"`，图标 + 文字，不仅靠颜色 |
+| 焦点 | 输入框聚焦边框变主色 + 3px 焦点环；Tab 顺序按视觉顺序 |
+| 主题切换 | 不主动切换；跟随 `html[data-theme]` Token |
+
+## Props / Slots
+
+| 名称 | 类型 | 说明 |
+|---|---|---|
+| `variant` | `'login' \| 'change'`，默认 `login` | 决定卡片宽度：登录 360px（平板）/400px，改密 400px |
+| `brandSubtitle` | `string`，默认“报修 · 派单 · 追踪一体化” | 品牌区副标题 |
+| `slots.brand` | slot | 品牌区正文（卖点或安全说明），外壳负责品牌标记与名称 |
+| `slots.default` | slot | 表单卡片内容 |
+| `slots.footer` | slot（可选） | 卡片底部说明，如“账号由管理员分配” |
+
+- 外壳不包含业务逻辑，不直接调用 store 或 API。
+- 图标只来自 `@iconify/vue` 的 `ph:*`，不使用 Emoji。
