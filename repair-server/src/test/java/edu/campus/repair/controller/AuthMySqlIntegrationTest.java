@@ -2,6 +2,8 @@ package edu.campus.repair.controller;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import edu.campus.repair.common.security.JwtClaims;
+import edu.campus.repair.common.security.TokenStore;
 import edu.campus.repair.entity.AccountStatus;
 import edu.campus.repair.entity.RoleCode;
 import edu.campus.repair.entity.UserAccount;
@@ -9,6 +11,7 @@ import edu.campus.repair.entity.UserProfile;
 import edu.campus.repair.mapper.RoleMapper;
 import edu.campus.repair.mapper.UserAccountMapper;
 import edu.campus.repair.mapper.UserProfileMapper;
+import edu.campus.repair.util.JwtUtil;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,6 +21,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.data.redis.core.RedisCallback;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -86,6 +91,12 @@ class AuthMySqlIntegrationTest {
     private RoleMapper roleMapper;
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private JwtUtil jwtUtil;
+    @Autowired
+    private TokenStore tokenStore;
+    @Autowired
+    private StringRedisTemplate redis;
     @Value("${app.jwt.secret}")
     private String jwtSecret;
 
@@ -141,6 +152,7 @@ class AuthMySqlIntegrationTest {
         registry.add("spring.datasource.url", () -> System.getenv("IT_DB_URL"));
         registry.add("spring.datasource.username", () -> System.getenv().getOrDefault("IT_DB_USERNAME", "root"));
         registry.add("spring.datasource.password", () -> System.getenv().getOrDefault("IT_DB_PASSWORD", ""));
+        registry.add("spring.data.redis.database", () -> "15");
     }
 
     /**
@@ -162,6 +174,7 @@ class AuthMySqlIntegrationTest {
      */
     @BeforeEach
     void resetAccounts() {
+        flushRedis();
         for (SeedAccount account : ACCOUNTS) {
             List<Long> ids = jdbcTemplate.queryForList(
                     "SELECT id FROM user_account WHERE username = ?", Long.class, account.username());
@@ -177,6 +190,16 @@ class AuthMySqlIntegrationTest {
                     WHERE id = ?
                     """, PASSWORD_HASH, status.name(), account.mustChangePassword(), ids.get(0));
         }
+    }
+
+    /**
+     * 清空测试 Redis 库（database=15）。
+     */
+    private void flushRedis() {
+        redis.execute((RedisCallback<Void>) connection -> {
+            connection.serverCommands().flushDb();
+            return null;
+        });
     }
 
     /**
@@ -307,6 +330,31 @@ class AuthMySqlIntegrationTest {
         Map<String, Object> first1 = accountRow("first1");
         assertThat((Boolean) first1.get("must_change_password")).isFalse();
         assertThat(((Number) first1.get("token_version")).intValue()).isEqualTo(1);
+    }
+
+    /**
+     * TC-auth-I-06：登录写入 Redis allowlist；删除 jti 或登出后旧 token 返回 40101。
+     */
+    @Test
+    void i06TokenAllowlistControlsAccess() {
+        String token = login("reporter1");
+        JwtClaims claims = jwtUtil.parse(token);
+        Exchange meWithEntry = call("登录后 token 在 allowlist → 当前用户", GET, "/api/auth/me", token, null);
+        tokenStore.delete(claims.jti());
+        Exchange meWithoutEntry = call("删除 Redis jti 后 → 当前用户", GET, "/api/auth/me", token, null);
+
+        String logoutToken = login("worker1");
+        JwtClaims logoutClaims = jwtUtil.parse(logoutToken);
+        Exchange logout = call("登出（删除 Redis jti）", POST, "/api/auth/logout", logoutToken, null);
+        Exchange meAfterLogout = call("登出后旧 token → 当前用户", GET, "/api/auth/me", logoutToken, null);
+
+        writeEvidence("TC-auth-I-06.json", List.of(meWithEntry, meWithoutEntry, logout, meAfterLogout));
+
+        assertResult(meWithEntry, HttpStatus.OK, 0);
+        assertResult(meWithoutEntry, HttpStatus.UNAUTHORIZED, 40101);
+        assertResult(logout, HttpStatus.OK, 0);
+        assertResult(meAfterLogout, HttpStatus.UNAUTHORIZED, 40101);
+        assertThat(tokenStore.isActive(logoutClaims.jti(), logoutClaims.userId())).isFalse();
     }
 
     /**

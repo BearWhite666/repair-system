@@ -10,6 +10,9 @@ spring:
       schema-locations: classpath:schema-test.sql
   flyway:
     enabled: false
+  data:
+    redis:
+      database: 15
 
 mybatis-plus:
   configuration:

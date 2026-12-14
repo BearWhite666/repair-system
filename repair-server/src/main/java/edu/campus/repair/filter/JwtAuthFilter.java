@@ -7,6 +7,7 @@ import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.dto.CurrentUser;
 import edu.campus.repair.common.security.JwtAuthenticationException;
 import edu.campus.repair.common.security.JwtClaims;
+import edu.campus.repair.common.security.TokenStore;
 import edu.campus.repair.entity.UserAccount;
 import edu.campus.repair.mapper.UserAccountMapper;
 import edu.campus.repair.service.AuthService;
@@ -18,6 +19,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -29,12 +31,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * JWT 认证过滤器：解析 Bearer、校验 tokenVersion、加载权限、处理首登限制。
+ * JWT 认证过滤器：解析 Bearer、校验 Redis allowlist 与 tokenVersion、加载权限、处理首登限制。
  */
 @Component
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
     private final JwtUtil jwtUtil;
+    private final TokenStore tokenStore;
     private final UserAccountMapper userAccountMapper;
     private final AuthService authService;
     private final ObjectMapper objectMapper;
@@ -73,6 +76,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         try {
             JwtClaims claims = jwtUtil.parse(header.substring(7));
+            if (!tokenStore.isActive(claims.jti(), claims.userId())) {
+                throw new JwtAuthenticationException("token expired or revoked");
+            }
             UserAccount user = userAccountMapper.selectById(claims.userId());
             if (user == null || !user.isActive() || user.getTokenVersion() != claims.tokenVersion()) {
                 throw new JwtAuthenticationException("token revoked");
@@ -91,6 +97,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 return;
             }
             chain.doFilter(request, response);
+        } catch (DataAccessException ex) {
+            SecurityContextHolder.clearContext();
+            writeError(response, BizCode.INTERNAL, "AUTH_STORE_UNAVAILABLE: 认证服务暂不可用");
         } catch (JwtAuthenticationException | BizException ex) {
             SecurityContextHolder.clearContext();
             writeError(response, BizCode.UNAUTHORIZED, "TOKEN_INVALID: 登录已失效");

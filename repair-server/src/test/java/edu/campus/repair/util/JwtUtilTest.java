@@ -62,6 +62,7 @@ class JwtUtilTest {
         assertThat(claims.tokenVersion()).isEqualTo(3);
         assertThat(claims.mustChangePassword()).isTrue();
         assertThat(claims.jti()).isNotBlank();
+        assertThat(token.jti()).isEqualTo(claims.jti());
         assertThat(claims.expiresAt()).isEqualTo(ISSUED_AT.plusSeconds(7200));
     }
 
