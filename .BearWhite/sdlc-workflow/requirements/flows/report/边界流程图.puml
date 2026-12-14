@@ -1,0 +1,62 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 提交报修：边界流程图
+
+start
+:FLW-report-business-01\n打开报修页;
+:FLW-report-business-02\n填写描述并上传附件;
+if (附件超过 3 个、单张超过 5MB 或格式不在\njpg/jpeg/png/webp/mp4) then ([是])
+  :FLW-report-boundary-02\n前端拦截并提示；后端二次校验拒绝;
+  stop
+else ([否])
+endif
+if (描述为空或多于 1000 字) then ([是])
+  :FLW-report-boundary-04\n前端提示，后端返回 40001;
+  stop
+else ([否])
+endif
+:FLW-report-business-03\n请求 AI 预填与摘要;
+if (AI 无 Key、超时或输出不合法) then ([是])
+  :FLW-report-boundary-01\n退回关键词规则；规则也无结果则保留空表单;
+  stop
+else ([否])
+endif
+:FLW-report-business-04\n用户确认或修改表单;
+:FLW-report-business-05\n提交;
+:FLW-report-business-06\n后端校验并生成工单、工单号与 SLA;
+if (分类不存在或已停用) then ([是])
+  :FLW-report-boundary-03\n后端拒绝创建，返回 40001;
+  stop
+else ([否])
+endif
+:FLW-report-business-07\n返回工单详情;
+stop
+
+legend bottom
+  <b>REQ-report-01</b> · 需求规格 §3.1
+  开始：已登录用户提交报修
+  结束：返回 201，状态 PENDING
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

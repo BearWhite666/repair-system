@@ -1,0 +1,41 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 登录与 RBAC：业务流程图
+
+start
+:FLW-auth-business-01\n打开登录页;
+:FLW-auth-business-02\n输入用户名与密码;
+:FLW-auth-business-03\n校验密码与账号状态;
+:FLW-auth-business-04\n签发 JWT;
+:FLW-auth-business-05\n按角色跳转;
+:FLW-auth-business-06\n加载菜单与权限;
+stop
+
+legend bottom
+  <b>REQ-auth-01</b> · 需求规格 §3.13
+  开始：未登录用户访问系统
+  结束：进入对应端并加载授权菜单
+  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+endlegend
+
+@enduml

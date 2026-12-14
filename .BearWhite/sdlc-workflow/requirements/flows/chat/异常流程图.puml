@@ -1,0 +1,41 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 工单内沟通：异常流程图
+
+(*) -down-> "FLW-chat-business-01\n打开工单详情"
+"FLW-chat-business-01\n打开工单详情" -down-> "FLW-chat-business-02\n进入沟通区"
+"FLW-chat-business-02\n进入沟通区" -down-> "FLW-chat-business-03\n发送文字或图片"
+"FLW-chat-business-03\n发送文字或图片" -down-> "FLW-chat-business-04\n对方收到站内通知"
+"FLW-chat-business-04\n对方收到站内通知" -down-> "FLW-chat-business-05\n对方查看并回复"
+"FLW-chat-business-05\n对方查看并回复" -down-> (*)
+"FLW-chat-business-03\n发送文字或图片" -[dashed]-> "FLW-chat-exception-01\n[发送失败或断线]\n消息标记失败并保留草稿，可重试"
+"FLW-chat-exception-01\n[发送失败或断线]\n消息标记失败并保留草稿，可重试" -down-> (*)
+
+legend bottom
+  <b>REQ-chat-01</b> · 需求规格 §3.4
+  开始：用户打开工单沟通
+  结束：消息已送达并显示
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

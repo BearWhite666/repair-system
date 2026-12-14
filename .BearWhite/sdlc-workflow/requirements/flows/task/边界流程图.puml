@@ -1,0 +1,73 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 员工工单、在岗签到、转派/协办：边界流程图
+
+start
+:FLW-task-business-01\n维修工签到并切换在岗;
+if (维修工未在岗) then ([是])
+  :FLW-task-boundary-01\n不进入自动派单候选；已接工单仍可处理;
+  stop
+else ([否])
+endif
+:FLW-task-business-02\n查看我的任务;
+:FLW-task-business-03\n查看工单详情（无需接单）;
+if (操作非本人工单) then ([是])
+  :FLW-task-boundary-02\n返回 40301，前端提示无权操作;
+  stop
+else ([否])
+endif
+if (工单状态与操作不匹配) then ([是])
+  :FLW-task-boundary-03\n返回 40901，前端提示刷新后重试;
+  stop
+else ([否])
+endif
+:FLW-task-business-04\n处理并在工单内沟通;
+:FLW-task-business-05\n需要时提交转派/协办申请（目标人 + 原因）;
+if (目标人不可派单（本人/离岗/停用/技能不匹配）) then ([是])
+  :FLW-task-boundary-04\n前端提示：目标人不可选；返回 40001;
+  stop
+else ([否])
+endif
+if (同一工单已有待审批申请) then ([是])
+  :FLW-task-boundary-05\n前端提示：申请已提交，请等待审批；返回 40901;
+  stop
+else ([否])
+endif
+:FLW-task-business-06\n管理员在员工工单页审批通过;
+if (审批时工单已被完成或改派) then ([是])
+  :FLW-task-boundary-06\n审批页提示刷新；返回 40901;
+  stop
+else ([否])
+endif
+:FLW-task-business-07\n系统改派给 B 并进入 B 的任务列表；或 B 加入协办人;
+:FLW-task-business-08\n处理人完成并上传处理照片;
+stop
+
+legend bottom
+  <b>REQ-task-01</b> · 需求规格 §3.12
+  开始：维修工登录管理端
+  结束：工单待确认；转派生效的已从我的任务移除
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

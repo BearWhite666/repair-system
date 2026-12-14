@@ -1,0 +1,56 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 验收与评价（含低分投诉/回访）：边界流程图
+
+start
+:FLW-acceptance-business-01\n维修工完成并上传处理前后照片;
+:FLW-acceptance-business-02\n用户查看处理结果;
+if (非本人工单) then ([是])
+  :FLW-acceptance-boundary-01\n返回 40301;
+  stop
+else ([否])
+endif
+:FLW-acceptance-business-03\n用户选择验收通过或返工;
+if (返工未填原因) then ([是])
+  :FLW-acceptance-boundary-03\n返回 40001;
+  stop
+else ([否])
+endif
+:FLW-acceptance-business-04\n通过后提交 1–5 星与留言;
+if (同一工单重复评价) then ([是])
+  :FLW-acceptance-boundary-02\n返回 40902;
+  stop
+else ([否])
+endif
+:FLW-acceptance-business-05\n评分≤3 生成投诉/回访任务;
+:FLW-acceptance-business-06\n更新看板与考核;
+stop
+
+legend bottom
+  <b>REQ-acceptance-01</b> · 需求规格 §3.7
+  开始：用户收到待确认工单
+  结束：状态 COMPLETED 或返工/回访任务 已生成
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

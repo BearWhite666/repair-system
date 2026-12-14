@@ -1,0 +1,86 @@
+@startuml
+!pragma layout smetana
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+componentDiagram {
+  component { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  package   { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  node      { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  database  { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  cloud     { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+  arrow     { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 包图：前端、Java 分层、Python AI（规划中）
+left to right direction
+
+component "repair-web（Vue 3 SPA）\nviews · components · api · ws\nstores · router · types\nstyles · assets" as WebPkg
+
+package "repair-api（Java / Spring Boot 3）" as ApiPkg {
+  component "controller\nAuthController · UserController\nCategoryController · TicketController" as C
+  component "service\nAuthService · UserAdminService\nReportService · DispatchService" as S
+  component "mapper\nUserAccountMapper · RoleMapper\nTicketMapper · DispatchRecordMapper" as M
+  component "entity\nUserAccount · Role · Ticket\nDispatchRecord" as E
+  component "common\nresponse · error · dto · security" as Common
+  component "util\nJwtUtil · TraceIdUtil" as U
+  component "filter\nJwtAuthFilter · InternalAuthFilter" as F
+  component "config\nSecurityConfig · MybatisPlusConfig\nAppConfig" as Cfg
+}
+
+package "repair-ai（Python / FastAPI，规划中未初始化）" as AiPkg {
+  component "controller\nInternal API / SSE" as AiC
+  component "service\nagent（tools/rag、llm）\nkb_index（索引构建）" as AiS
+  component "mapper\nChroma / KB 索引客户端" as AiM
+  component "entity\n诊断 / FAQ / 工具调用模型" as AiE
+  component "common\nresponse · error · dto · security · safety" as AiCommon
+  component "util\ntrace · text · JSON 日志" as AiU
+  component "filter\n服务令牌校验" as AiF
+  component "config\nFastAPI / 模型 / OTel" as AiCfg
+}
+
+queue "RabbitMQ\n领域事件 / 通知\nKB 索引重建" as MQ
+
+WebPkg --> ApiPkg : HTTP/WS
+ApiPkg --> AiPkg : REST/SSE
+AiPkg ..> ApiPkg : KB 快照 / FAQ 兜底
+AiPkg ..> MQ : 订阅 KB 索引重建
+
+C --> S : 调用
+S --> M : 数据访问
+M --> E
+S --> Common
+S --> U
+F --> S : 认证
+F --> M
+Cfg --> F
+
+AiC --> AiS : 调用
+AiS --> AiM : 检索 / 索引
+AiM --> AiE
+AiS --> AiCommon
+AiS --> AiU
+AiF --> AiS : 服务令牌
+AiCfg --> AiF
+
+legend bottom
+  实线：调用/依赖；虚线：事件/快照
+  逻辑模块 auth/users/category/ticket/report/... 是职责边界，不单独建物理包；
+  代码按 controller → service → mapper → entity 落包；util/filter/config 横切；common 再分四包。
+  repair-ai 与 RabbitMQ 规划中（未初始化），包图保留目标结构；初始化时按功能设计落地。
+  前端不直接访问 Python；Python 不直连 MySQL；业务写入只走 Java。
+endlegend
+
+@enduml

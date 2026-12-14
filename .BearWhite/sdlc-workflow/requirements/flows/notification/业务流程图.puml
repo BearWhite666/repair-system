@@ -1,0 +1,40 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 站内通知：业务流程图
+
+start
+:FLW-notification-business-01\n业务事件发生;
+:FLW-notification-business-02\n写通知记录;
+:FLW-notification-business-03\n更新接收人未读数;
+:FLW-notification-business-04\n用户查看并标记已读;
+:FLW-notification-business-05\n全部已读;
+stop
+
+legend bottom
+  <b>REQ-notification-01</b> · 需求规格 §3.17
+  开始：业务动作触发通知
+  结束：通知已写入且未读数更新
+  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+endlegend
+
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 用户管理：异常流程图
+
+(*) -down-> "FLW-users-business-01\n管理员打开用户管理"
+"FLW-users-business-01\n管理员打开用户管理" -down-> "FLW-users-business-02\n筛选或搜索"
+"FLW-users-business-02\n筛选或搜索" -down-> "FLW-users-business-03\n新建维修工或编辑用户"
+"FLW-users-business-03\n新建维修工或编辑用户" -down-> "FLW-users-business-04\n启用、禁用或重置密码"
+"FLW-users-business-04\n启用、禁用或重置密码" -down-> "FLW-users-business-05\n分配角色"
+"FLW-users-business-05\n分配角色" -down-> "FLW-users-business-06\n保存并生效"
+"FLW-users-business-06\n保存并生效" -down-> (*)
+"FLW-users-business-04\n启用、禁用或重置密码" -[dashed]-> "FLW-users-exception-01\n[删除有工单记录的用户]\n禁止物理删除，改为禁用"
+"FLW-users-exception-01\n[删除有工单记录的用户]\n禁止物理删除，改为禁用" -down-> (*)
+
+legend bottom
+  <b>REQ-users-01</b> · 需求规格 §3.14
+  开始：用户打开用户管理入口
+  结束：用户变更已保存并生效
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

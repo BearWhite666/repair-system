@@ -1,0 +1,50 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 数据看板与导出：边界流程图
+
+start
+:FLW-dashboard-business-01\n管理员打开看板;
+if (非管理员访问) then ([是])
+  :FLW-dashboard-boundary-02\n返回 40301;
+  stop
+else ([否])
+endif
+:FLW-dashboard-business-02\n选择时间范围与筛选;
+:FLW-dashboard-business-03\n查询聚合数据;
+if (所选范围无数据) then ([是])
+  :FLW-dashboard-boundary-01\n显示 0 与空状态图;
+  stop
+else ([否])
+endif
+:FLW-dashboard-business-04\n展示卡片与图表;
+:FLW-dashboard-business-05\n导出当前筛选结果;
+stop
+
+legend bottom
+  <b>REQ-dashboard-01</b> · 需求规格 §3.8
+  开始：用户进入看板入口
+  结束：看板或导出结果已展示
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

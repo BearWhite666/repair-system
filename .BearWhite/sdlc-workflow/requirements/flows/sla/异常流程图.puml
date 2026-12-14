@@ -1,0 +1,43 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 超时升级与自动改派：异常流程图
+
+(*) -down-> "FLW-sla-business-01\n定时扫描非终态工单"
+"FLW-sla-business-01\n定时扫描非终态工单" -down-> "FLW-sla-business-02\n比较 slaDeadline 与当前时间"
+"FLW-sla-business-02\n比较 slaDeadline 与当前时间" -down-> "FLW-sla-business-03\n条件更新 overdue 标记"
+"FLW-sla-business-03\n条件更新 overdue 标记" -down-> "FLW-sla-business-04\n通知管理员与维修工"
+"FLW-sla-business-04\n通知管理员与维修工" -down-> "FLW-sla-business-05\n按规则自动改派"
+"FLW-sla-business-05\n按规则自动改派" -down-> (*)
+"FLW-sla-business-03\n条件更新 overdue 标记" -[dashed]-> "FLW-sla-exception-01\n[并发扫描同一工单]\n条件更新只有一次成功，其余跳过"
+"FLW-sla-exception-01\n[并发扫描同一工单]\n条件更新只有一次成功，其余跳过" -down-> (*)
+"FLW-sla-business-04\n通知管理员与维修工" -[dashed]-> "FLW-sla-exception-02\n[通知写入失败]\n子流程：重试\n异常写入 Loki 错误日志（含 traceId/堆栈）；重试，不阻塞扫描\n↳ 回到主流程"
+"FLW-sla-exception-02\n[通知写入失败]\n子流程：重试\n异常写入 Loki 错误日志（含 traceId/堆栈）；重试，不阻塞扫描\n↳ 回到主流程" -down-> "FLW-sla-business-05\n按规则自动改派"
+
+legend bottom
+  <b>REQ-sla-01</b> · 需求规格 §3.6
+  开始：定时任务触发
+  结束：超时标记或改派完成
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

@@ -1,0 +1,55 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 故障分类管理：边界流程图
+
+start
+:FLW-category-business-01\n管理员打开分类管理;
+:FLW-category-business-02\n新增或编辑分类;
+:FLW-category-business-03\n启用、停用或排序;
+if (分类停用) then ([是])
+  :FLW-category-boundary-03\n新报修不可选；历史工单仍显示分类名;
+  stop
+else ([否])
+endif
+:FLW-category-business-04\n保存;
+if (分类名称重复) then ([是])
+  :FLW-category-boundary-01\n返回 40001;
+  stop
+else ([否])
+endif
+if (分类已被工单引用) then ([是])
+  :FLW-category-boundary-02\n禁止删除，只允许停用;
+  stop
+else ([否])
+endif
+:FLW-category-business-05\n报修表单、AI 提示词与看板读取最新分类;
+stop
+
+legend bottom
+  <b>REQ-category-01</b> · 需求规格 §3.15
+  开始：管理员进入管理端
+  结束：分类变更已生效
+  边界分支 [是] 终止；[否] 继续主流程
+endlegend
+
+@enduml

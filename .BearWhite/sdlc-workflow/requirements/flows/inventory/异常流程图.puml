@@ -1,0 +1,41 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 库存与工单领用：异常流程图
+
+(*) -down-> "FLW-inventory-business-01\n管理员维护物品与备件台账"
+"FLW-inventory-business-01\n管理员维护物品与备件台账" -down-> "FLW-inventory-business-02\n入库或出库"
+"FLW-inventory-business-02\n入库或出库" -down-> "FLW-inventory-business-03\n维修工完成工单时登记领用"
+"FLW-inventory-business-03\n维修工完成工单时登记领用" -down-> "FLW-inventory-business-04\n校验库存并扣减"
+"FLW-inventory-business-04\n校验库存并扣减" -down-> "FLW-inventory-business-05\n低于阈值触发预警"
+"FLW-inventory-business-05\n低于阈值触发预警" -down-> (*)
+"FLW-inventory-business-04\n校验库存并扣减" -[dashed]-> "FLW-inventory-exception-01\n[并发扣减同一备件]\n乐观锁/条件更新，失败重试或返回冲突"
+"FLW-inventory-exception-01\n[并发扣减同一备件]\n乐观锁/条件更新，失败重试或返回冲突" -down-> (*)
+
+legend bottom
+  <b>REQ-inventory-01</b> · 需求规格 §3.10
+  开始：管理员或维修工操作库存
+  结束：库存已扣减或预警已生成
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

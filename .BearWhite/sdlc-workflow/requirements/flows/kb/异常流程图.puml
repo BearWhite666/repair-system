@@ -1,0 +1,48 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 知识库维护：异常流程图
+
+(*) -down-> "FLW-kb-business-01\n进入知识库维护"
+"FLW-kb-business-01\n进入知识库维护" -down-> "FLW-kb-business-02\n选择 FAQ 或自助动作库"
+"FLW-kb-business-02\n选择 FAQ 或自助动作库" -down-> "FLW-kb-business-03\n新建或编辑条目（分类/关键词/步骤）"
+"FLW-kb-business-03\n新建或编辑条目（分类/关键词/步骤）" -down-> "FLW-kb-business-04\n预览并发布、停用或删除"
+"FLW-kb-business-04\n预览并发布、停用或删除" -down-> "FLW-kb-business-05\n重建 FAQ 检索索引"
+"FLW-kb-business-05\n重建 FAQ 检索索引" -down-> "FLW-kb-business-06\n用户端按分类或关键词检索"
+"FLW-kb-business-06\n用户端按分类或关键词检索" -down-> (*)
+"FLW-kb-business-03\n新建或编辑条目（分类/关键词/步骤）" -[dashed]-> "FLW-kb-exception-01\n[保存失败或并发版本冲突]\n返回 40901/500，提示刷新重试；不覆盖他人版本"
+"FLW-kb-exception-01\n[保存失败或并发版本冲突]\n返回 40901/500，提示刷新重试；不覆盖他人版本" -down-> (*)
+"FLW-kb-business-03\n新建或编辑条目（分类/关键词/步骤）" -[dashed]-> "FLW-kb-exception-02\n[导入文件解析失败]\n返回 40001，展示行级错误；合法行不落库"
+"FLW-kb-exception-02\n[导入文件解析失败]\n返回 40001，展示行级错误；合法行不落库" -down-> (*)
+"FLW-kb-business-04\n预览并发布、停用或删除" -[dashed]-> "FLW-kb-exception-03\n[审计写入失败]\n关键操作回滚并提示重试；不发布"
+"FLW-kb-exception-03\n[审计写入失败]\n关键操作回滚并提示重试；不发布" -down-> (*)
+"FLW-kb-business-05\n重建 FAQ 检索索引" -[dashed]-> "FLW-kb-exception-04\n[索引服务不可用]\n子流程：降级\n标记 pending；用户端降级关键词或旧索引；告警\n↳ 回到主流程"
+"FLW-kb-exception-04\n[索引服务不可用]\n子流程：降级\n标记 pending；用户端降级关键词或旧索引；告警\n↳ 回到主流程" -down-> "FLW-kb-business-06\n用户端按分类或关键词检索"
+
+legend bottom
+  <b>REQ-kb-01</b> · 需求规格 §3.19
+  开始：管理员进入知识库维护
+  结束：条目变更已生效，用户端可见性已更新
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

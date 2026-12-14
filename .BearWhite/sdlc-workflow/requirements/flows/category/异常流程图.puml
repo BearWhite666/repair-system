@@ -1,0 +1,41 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 故障分类管理：异常流程图
+
+(*) -down-> "FLW-category-business-01\n管理员打开分类管理"
+"FLW-category-business-01\n管理员打开分类管理" -down-> "FLW-category-business-02\n新增或编辑分类"
+"FLW-category-business-02\n新增或编辑分类" -down-> "FLW-category-business-03\n启用、停用或排序"
+"FLW-category-business-03\n启用、停用或排序" -down-> "FLW-category-business-04\n保存"
+"FLW-category-business-04\n保存" -down-> "FLW-category-business-05\n报修表单、AI 提示词与看板读取最新分类"
+"FLW-category-business-05\n报修表单、AI 提示词与看板读取最新分类" -down-> (*)
+"FLW-category-business-03\n启用、停用或排序" -[dashed]-> "FLW-category-exception-01\n[删除失败]\n提示改为停用"
+"FLW-category-exception-01\n[删除失败]\n提示改为停用" -down-> (*)
+
+legend bottom
+  <b>REQ-category-01</b> · 需求规格 §3.15
+  开始：管理员进入管理端
+  结束：分类变更已生效
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

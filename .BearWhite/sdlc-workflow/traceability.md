@@ -1,0 +1,310 @@
+# sdlc-workflow 追踪链
+
+## ID 规则
+
+- `INS-<nn>`：调研洞察
+- `CMP-<nn>`：竞品
+- `ALG-<nn>`：算法候选
+- `REQ-<feature>-<nn>`：功能需求
+- `AC-<feature>-<nn>`：验收标准
+- `NFR-<feature>-<nn>`：非功能需求
+- `FLW-<feature>-<view>-<nn>`：流程节点（business / boundary / exception）
+- `PKG-<feature>-<nn>`：包
+- `CLS-<feature>-<nn>`：类
+- `API-<feature>-<nn>`：接口
+- `MOD-<feature>-<nn>`：模块间接口
+- `TBL-<feature>-<nn>`：数据表
+- `TC-<feature>-<level>-<nn>`：测试用例（U/P/I/S/A；E2E 属 S）
+
+## 覆盖矩阵
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| INS-01 | CMP-01, CMP-02, CMP-05 | 现状入口分散 vs 竞品多渠道覆盖 | 调研报告 §2.2 |
+| INS-02 | ALG-01, ALG-02, ALG-03 | 描述结构化候选 | 调研报告 §3.1 |
+| INS-03 | CMP-02, CMP-05 | 进度可见与超时升级对照 | 调研报告 §2.2 |
+| INS-04 | CMP-02, CMP-05 | 派单与改派能力对照 | 调研报告 §2.2 |
+| INS-05 | CMP-02, CMP-05 | 超时提醒能力对照 | 调研报告 §2.2 |
+| INS-06 | CMP-05 | 超时闭环空缺 | 调研报告 §2.3 |
+| INS-07 | CMP-01, CMP-02, CMP-03 | 统计能力对照 | 调研报告 §2.2 |
+| INS-08 | CMP-03, CMP-04, CMP-06 | 校园专用与通用平台差异 | 调研报告 §2.3 |
+| INS-09 | CMP-05 | 权限隔离能力对照 | 调研报告 §2.2 |
+| INS-10 | ALG-01, ALG-03 | 主路径与规则降级 | 调研报告 §3.3 |
+| INS-11 | CMP-01, CMP-02, CMP-04, CMP-05 | 工单内沟通与外部 IM 承接对照 | 调研报告 §2.2 |
+| INS-01 | REQ-faq-01, REQ-assistant-01 | 现状入口分散 → FAQ 自助与 AI 诊断入口 | 需求规格 §3.2、§3.3 |
+| INS-02 | REQ-report-01, REQ-faq-01, REQ-chat-01, REQ-category-01 | 描述与沟通问题 | 需求规格 §3.1、§3.2、§3.4、§3.15 |
+| INS-03 | REQ-progress-01, REQ-acceptance-01, REQ-notification-01 | 进度与验收 | 需求规格 §3.5、§3.7、§3.17 |
+| INS-04 | REQ-dispatch-01, REQ-task-01 | 派单与在岗 | 需求规格 §3.9、§3.12 |
+| INS-05 | REQ-sla-01, REQ-progress-01, REQ-notification-01 | 超时与通知 | 需求规格 §3.6、§3.5、§3.17 |
+| INS-06 | REQ-sla-01, REQ-dispatch-01, REQ-task-01 | 超时闭环 | 需求规格 §3.6、§3.9、§3.12 |
+| INS-07 | REQ-dashboard-01, REQ-assessment-01, REQ-acceptance-01 | 统计与考核 | 需求规格 §3.8、§3.11、§3.7 |
+| INS-08 | REQ-dispatch-01, REQ-progress-01 | 派单匹配与跟踪 | 需求规格 §3.9、§3.5 |
+| INS-09 | REQ-auth-01, REQ-users-01 | 权限边界 | 需求规格 §3.13、§3.14 |
+| INS-10 | REQ-report-01, REQ-faq-01, REQ-assistant-01 | AI 降级 | 需求规格 §3.1、§3.2、§3.3 |
+| INS-11 | REQ-chat-01 | 工单内沟通 | 需求规格 §3.4 |
+| 用户新增（2026-12-02） | REQ-log-01, REQ-kb-01 | 日志与知识库支撑 | 需求规格 §3.18、§3.19 |
+| CMP-01 | REQ-dashboard-01, REQ-dispatch-01 | 统计与派单模式对照 | 需求规格 §2 |
+| CMP-02 | REQ-report-01, REQ-inventory-01 | 智能识别与配件库存对照 | 需求规格 §2 |
+| CMP-03 | REQ-assessment-01, REQ-inventory-01 | 绩效与耗材对照 | 需求规格 §2 |
+| CMP-04 | REQ-task-01, REQ-inventory-01 | 现场签到与备件对照 | 需求规格 §2 |
+| CMP-05 | REQ-sla-01, REQ-auth-01 | 超时升级与权限隔离对照 | 需求规格 §2 |
+| CMP-06 | REQ-inventory-01, REQ-acceptance-01 | 耗材与投诉对照 | 需求规格 §2 |
+
+### REQ → AC
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| REQ-report-01 | AC-report-01, AC-report-02, AC-report-03, AC-report-04 | 需求验收 | 需求规格 §3.1 |
+| REQ-faq-01 | AC-faq-01, AC-faq-02, AC-faq-03, AC-faq-04, AC-faq-05, AC-faq-07 | 需求验收 | 需求规格 §3.2 |
+| REQ-assistant-01 | AC-assistant-01, AC-assistant-02, AC-assistant-03, AC-assistant-04, AC-assistant-05, AC-assistant-06, AC-assistant-07, AC-assistant-08, AC-assistant-09 | 需求验收 | 需求规格 §3.3 |
+| REQ-chat-01 | AC-chat-01, AC-chat-02, AC-chat-03 | 需求验收 | 需求规格 §3.4 |
+| REQ-progress-01 | AC-progress-01, AC-progress-02, AC-progress-03 | 需求验收 | 需求规格 §3.5 |
+| REQ-sla-01 | AC-sla-01, AC-sla-02, AC-sla-03 | 需求验收 | 需求规格 §3.6 |
+| REQ-acceptance-01 | AC-acceptance-01, AC-acceptance-02, AC-acceptance-03, AC-acceptance-04 | 需求验收 | 需求规格 §3.7 |
+| REQ-dashboard-01 | AC-dashboard-01, AC-dashboard-02, AC-dashboard-03 | 需求验收 | 需求规格 §3.8 |
+| REQ-dispatch-01 | AC-dispatch-01, AC-dispatch-02, AC-dispatch-03, AC-dispatch-04 | 需求验收 | 需求规格 §3.9 |
+| REQ-inventory-01 | AC-inventory-01, AC-inventory-02, AC-inventory-03, AC-inventory-04 | 需求验收 | 需求规格 §3.10 |
+| REQ-assessment-01 | AC-assessment-01, AC-assessment-02, AC-assessment-03 | 需求验收 | 需求规格 §3.11 |
+| REQ-task-01 | AC-task-01, AC-task-02, AC-task-03, AC-task-04, AC-task-05, AC-task-06, AC-task-07, AC-task-08, AC-task-09, AC-task-10 | 需求验收 | 需求规格 §3.12 |
+| REQ-auth-01 | AC-auth-01, AC-auth-02, AC-auth-03, AC-auth-04, AC-auth-05, AC-auth-06 | 需求验收 | 需求规格 §3.13 |
+| REQ-users-01 | AC-users-01, AC-users-02, AC-users-03, AC-users-04, AC-users-05, AC-users-06 | 需求验收 | 需求规格 §3.14 |
+| REQ-category-01 | AC-category-01, AC-category-02, AC-category-03 | 需求验收 | 需求规格 §3.15 |
+| REQ-file-01 | AC-file-01, AC-file-02, AC-file-03 | 需求验收 | 需求规格 §3.16 |
+| REQ-notification-01 | AC-notification-01, AC-notification-02, AC-notification-03, AC-notification-04 | 需求验收 | 需求规格 §3.17 |
+| REQ-log-01 | AC-log-01, AC-log-02, AC-log-03, AC-log-04, AC-log-05, AC-log-06, AC-log-07, AC-log-08, AC-log-09 | 需求验收 | 需求规格 §3.18 |
+| REQ-kb-01 | AC-kb-01, AC-kb-02, AC-kb-03, AC-kb-04, AC-kb-05, AC-kb-06, AC-kb-07, AC-kb-08, AC-kb-09, AC-kb-10 | 需求验收 | 需求规格 §3.19 |
+
+### NFR → 测量方法
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| NFR-global-01 | 需求规格 §4 测量方法 | 性能验证 | 需求规格 §4 |
+| NFR-global-02 | 需求规格 §4 测量方法 | AI 降级验证 | 需求规格 §4 |
+| NFR-global-03 | 需求规格 §4 测量方法 | 并发验证 | 需求规格 §4 |
+| NFR-global-04 | 需求规格 §4 测量方法 | 安全验证 | 需求规格 §4 |
+| NFR-global-05 | 需求规格 §4 测量方法 | 兼容性验证 | 需求规格 §4 |
+| NFR-global-06 | 需求规格 §4 测量方法 | 部署验证 | 需求规格 §4 |
+| NFR-global-07 | 需求规格 §4 测量方法 | 数据一致性验证 | 需求规格 §4 |
+| NFR-global-08 | 需求规格 §4 测量方法 | AI 助手性能验证 | 需求规格 §4 |
+| NFR-global-09 | 需求规格 §4 测量方法 | AI 助手安全验证 | 需求规格 §4 |
+| NFR-global-10 | 需求规格 §4 测量方法 | AI 助手可评测性验证 | 需求规格 §4 |
+| NFR-global-11 | 需求规格 §4 测量方法 | AI 助手隐私验证 | 需求规格 §4 |
+| NFR-global-12 | 需求规格 §4 测量方法 | 日志性能与可用性验证 | 需求规格 §4 |
+| NFR-global-13 | 需求规格 §4 测量方法 | 审计完整性验证 | 需求规格 §4 |
+| NFR-global-14 | 需求规格 §4 测量方法 | 日志隐私验证 | 需求规格 §4 |
+| NFR-global-15 | 需求规格 §4 测量方法 | 诊断检索验证 | 需求规格 §4 |
+| NFR-global-16 | 需求规格 §4 测量方法 | 保留与容量验证 | 需求规格 §4 |
+| NFR-global-17 | 需求规格 §4 测量方法 | 降级提示覆盖率验证 | 需求规格 §4 |
+| NFR-global-18 | 需求规格 §4 测量方法 | 知识库发布与降级验证 | 需求规格 §4 |
+
+### AC → TC（模块 1）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| AC-auth-01 | TC-auth-I-01、TC-auth-I-06、TC-auth-U-05、TC-global-A-01 | 接口/单元/验收验证 | 测试计划 §5.1、§5.3、§5.6 |
+| AC-auth-02 | TC-auth-I-02、TC-auth-I-06、TC-auth-U-02、TC-auth-U-05 | 接口/单元验证 | 测试计划 §5.1、§5.3 |
+| AC-auth-03 | TC-auth-U-04、TC-auth-P-01、TC-auth-I-03、TC-global-S-04 | 单元/包间/接口/系统验证 | 测试计划 §5.1–§5.5 |
+| AC-auth-04 | TC-auth-U-04、TC-auth-P-01、TC-auth-E-01、TC-global-A-02 | 单元/包间/端到端/验收验证 | 测试计划 §5.1–§5.6 |
+| AC-auth-05 | TC-auth-U-03、TC-auth-I-04、TC-auth-I-06、TC-auth-E-02、TC-global-A-01 | 单元/接口/端到端/验收验证 | 测试计划 §5.1、§5.3、§5.4、§5.6 |
+| AC-auth-06 | TC-auth-U-01、TC-auth-U-03、TC-auth-I-05 | 单元/接口验证 | 测试计划 §5.1、§5.3 |
+| AC-users-01 | TC-users-U-02、TC-users-I-01、TC-users-I-07、TC-users-E-01 | 单元/接口/端到端验证 | 测试计划 §5.1、§5.3、§5.4 |
+| AC-users-02 | TC-users-I-02、TC-users-P-01 | 接口/包间验证 | 测试计划 §5.2、§5.3 |
+| AC-users-03 | TC-users-I-03、TC-global-A-02 | 接口/验收验证 | 测试计划 §5.3、§5.6 |
+| AC-users-04 | TC-users-I-04 | 接口验证 | 测试计划 §5.3 |
+| AC-users-05 | TC-users-U-01、TC-users-U-03、TC-users-I-05、TC-users-E-02、TC-global-A-01 | 单元/接口/端到端/验收验证 | 测试计划 §5.1、§5.3、§5.4、§5.6 |
+| AC-users-06 | TC-users-U-01、TC-users-U-03、TC-users-I-06、TC-users-S-01 | 单元/接口/系统验证 | 测试计划 §5.1、§5.3、§5.5 |
+| AC-category-01 | TC-category-P-01、TC-category-I-01、TC-category-I-04、TC-category-E-01、TC-global-A-01 | 包间/接口/端到端/验收验证 | 测试计划 §5.2–§5.4、§5.6 |
+| AC-category-02 | TC-category-U-01、TC-category-I-02 | 单元/接口验证 | 测试计划 §5.1、§5.3 |
+| AC-category-03 | TC-category-U-01、TC-category-P-01、TC-category-I-03、TC-category-E-02 | 单元/包间/接口/端到端验证 | 测试计划 §5.1–§5.4 |
+
+### AC → TC（模块 2）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| AC-report-01 | TC-report-U-01、TC-report-U-02、TC-report-U-03、TC-report-P-01、TC-report-P-02、TC-report-I-01、TC-report-I-05、TC-report-I-07、TC-report-I-08、TC-report-I-09、TC-report-E-01、TC-global-A-03 | 单元/包间/接口/端到端/验收验证 | 测试计划 §6.1、§6.3–§6.6 |
+| AC-report-02 | TC-report-U-04、TC-report-U-05、TC-report-I-02、TC-report-I-06、TC-report-E-02、TC-report-S-01、TC-global-A-03 | 单元/接口/端到端/系统/验收验证 | 测试计划 §6.1、§6.3–§6.6 |
+| AC-report-03 | TC-report-U-01、TC-report-I-03、TC-report-I-05、TC-report-E-03 | 单元/接口/端到端验证 | 测试计划 §6.1、§6.3、§6.4 |
+| AC-report-04 | TC-report-U-01、TC-report-I-04、TC-report-E-03、TC-global-A-03 | 单元/接口/端到端/验收验证 | 测试计划 §6.1、§6.3、§6.4、§6.6 |
+| AC-file-01 | TC-file-U-01、TC-file-U-03、TC-file-P-01、TC-file-I-01、TC-file-I-04、TC-file-I-05、TC-file-I-06、TC-report-E-01、TC-file-E-01、TC-global-A-03 | 单元/包间/接口/端到端/验收验证 | 测试计划 §6.1、§6.3、§6.4、§6.6 |
+| AC-file-02 | TC-file-U-01、TC-report-I-03、TC-file-I-02 | 单元/接口验证 | 测试计划 §6.1、§6.3 |
+| AC-file-03 | TC-file-U-02、TC-file-U-03、TC-file-I-03、TC-file-I-05、TC-global-A-03 | 单元/接口/验收验证 | 测试计划 §6.1、§6.3、§6.6 |
+
+### AC → TC（模块 3）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| AC-dispatch-01、AC-dispatch-03 | TC-dispatch-U-01、TC-dispatch-I-01、TC-dispatch-E-01、TC-dispatch-P-01、TC-global-A-04 | 候选/自动派单验证 | 测试计划 §7.1–§7.6 |
+| AC-dispatch-02 | TC-dispatch-U-02、TC-dispatch-U-03、TC-dispatch-I-02、TC-dispatch-S-01 | 并发派单验证 | 测试计划 §7.1、§7.3、§7.5 |
+| AC-dispatch-04 | TC-sla-U-01、TC-sla-I-02 | 超时改派验证 | 测试计划 §7.1、§7.3 |
+| AC-task-01 | TC-task-I-01、TC-global-A-04 | 任务范围验证 | 测试计划 §7.3、§7.6 |
+| AC-task-02 | TC-task-U-01、TC-dispatch-U-03、TC-task-I-02、TC-task-E-01、TC-global-A-04 | 完成验证 | 测试计划 §7.1–§7.6 |
+| AC-task-03 | TC-dispatch-U-01、TC-task-I-01 | 在岗候选验证 | 测试计划 §7.1、§7.3 |
+| AC-task-04 | TC-task-U-03、TC-task-I-03、TC-task-E-02、TC-task-P-01、TC-global-A-04 | 转派审批验证 | 测试计划 §7.1–§7.6 |
+| AC-task-05 | TC-task-U-03、TC-task-I-04、TC-task-E-02 | 驳回验证 | 测试计划 §7.1、§7.3、§7.4 |
+| AC-task-06 | TC-task-U-03、TC-task-I-05、TC-task-E-02、TC-global-A-04 | 协办验证 | 测试计划 §7.1–§7.6 |
+| AC-task-07 | TC-task-U-02、TC-task-I-06 | 目标校验 | 测试计划 §7.1、§7.3 |
+| AC-task-08 | TC-task-U-02、TC-task-I-07 | 唯一待审批 | 测试计划 §7.1、§7.3 |
+| AC-task-09 | TC-task-U-03、TC-task-I-08 | 审批冲突 | 测试计划 §7.1、§7.3 |
+| AC-task-10 | TC-task-U-03、TC-task-P-01、TC-task-I-09 | 事务回滚 | 测试计划 §7.1–§7.3 |
+| AC-sla-01、AC-sla-02 | TC-sla-U-01、TC-sla-I-01 | 超时标记/通知 | 测试计划 §7.1、§7.3 |
+| AC-sla-03 | TC-sla-U-01、TC-sla-I-02 | 自动改派 | 测试计划 §7.1、§7.3 |
+
+### AC → TC（模块 4）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| AC-progress-01 | TC-progress-U-01、TC-progress-I-03、TC-progress-E-01、TC-global-A-05 | 时间线验证 | 测试计划 §8.1–§8.6 |
+| AC-progress-02 | TC-progress-U-01、TC-progress-I-01、TC-progress-E-01 | 列表范围验证 | 测试计划 §8.1、§8.3、§8.4 |
+| AC-progress-03 | TC-progress-U-01、TC-progress-I-02 | 越权验证 | 测试计划 §8.1、§8.3 |
+| AC-acceptance-01 | TC-acceptance-U-01、TC-acceptance-I-01、TC-acceptance-P-01、TC-global-A-05 | 验收通过验证 | 测试计划 §8.1–§8.6 |
+| AC-acceptance-02 | TC-acceptance-U-01、TC-acceptance-I-02、TC-acceptance-P-01 | 返工验证 | 测试计划 §8.1–§8.3 |
+| AC-acceptance-03 | TC-acceptance-U-01、TC-acceptance-I-03 | 重复评价 | 测试计划 §8.1、§8.3 |
+| AC-acceptance-04 | TC-acceptance-U-02、TC-acceptance-I-04、TC-global-A-05 | 低分回访 | 测试计划 §8.1、§8.3、§8.6 |
+| AC-chat-01 | TC-chat-U-01、TC-chat-I-01、TC-chat-E-01、TC-chat-P-01、TC-global-A-05 | 消息验证 | 测试计划 §8.1–§8.6 |
+| AC-chat-02 | TC-chat-U-01、TC-chat-I-02 | 参与者校验 | 测试计划 §8.1、§8.3 |
+| AC-chat-03 | TC-chat-U-01、TC-chat-I-03、TC-chat-E-01、TC-chat-P-01、TC-global-A-05 | 未读验证 | 测试计划 §8.1–§8.6 |
+| AC-notification-01 | TC-notification-U-01、TC-notification-I-01、TC-global-A-05 | 派单通知 | 测试计划 §8.1、§8.3、§8.6 |
+| AC-notification-02 | TC-notification-U-01、TC-notification-I-02、TC-global-A-05 | 未读数 | 测试计划 §8.1、§8.3、§8.6 |
+| AC-notification-03 | TC-notification-U-01、TC-notification-I-02 | 全部已读 | 测试计划 §8.1、§8.3 |
+| AC-notification-04 | TC-notification-U-01、TC-notification-I-03 | 幂等 | 测试计划 §8.1、§8.3 |
+
+### AC → TC（模块 5）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| AC-dashboard-01 | TC-dashboard-U-01、TC-dashboard-I-01、TC-dashboard-E-01、TC-global-A-06 | 看板口径 | 测试计划 §9.1–§9.6 |
+| AC-dashboard-02 | TC-dashboard-I-02、TC-dashboard-E-01、TC-global-A-06 | 导出筛选 | 测试计划 §9.3、§9.4、§9.6 |
+| AC-dashboard-03 | TC-dashboard-I-03 | 角色越权 | 测试计划 §9.3 |
+| AC-inventory-01 | TC-inventory-U-01、TC-inventory-P-01、TC-inventory-I-01、TC-inventory-E-01、TC-global-A-06 | 扣减/领用 | 测试计划 §9.1–§9.6 |
+| AC-inventory-02 | TC-inventory-U-01、TC-inventory-P-01、TC-inventory-I-02、TC-inventory-S-01 | 库存不足 | 测试计划 §9.1–§9.5 |
+| AC-inventory-03 | TC-inventory-U-01、TC-inventory-I-03、TC-global-A-06 | 低库存预警 | 测试计划 §9.1、§9.3、§9.6 |
+| AC-inventory-04 | TC-inventory-I-04 | 角色越权 | 测试计划 §9.3 |
+| AC-assessment-01 | TC-assessment-U-01、TC-assessment-I-01、TC-global-A-06 | 指标计算 | 测试计划 §9.1、§9.3、§9.6 |
+| AC-assessment-02 | TC-assessment-U-01、TC-assessment-I-02 | 复算一致 | 测试计划 §9.1、§9.3 |
+| AC-assessment-03 | TC-assessment-I-03 | 角色越权 | 测试计划 §9.3 |
+
+### AC → TC（模块 6）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| AC-faq-01、AC-faq-02 | TC-faq-U-01、TC-faq-I-01、TC-faq-E-01、TC-global-A-07 | 检索/热门 | 测试计划 §10.1–§10.6 |
+| AC-faq-03 | TC-faq-U-01、TC-faq-I-01 | 停用 404 | 测试计划 §10.1、§10.3 |
+| AC-faq-04 | TC-faq-U-02、TC-faq-I-02、TC-faq-E-01 | 预填转报修 | 测试计划 §10.1、§10.3、§10.4 |
+| AC-faq-05、AC-faq-07 | TC-faq-I-03 | 降级/加载失败 | 测试计划 §10.3 |
+| AC-assistant-01 | TC-assistant-I-01、TC-assistant-E-01、TC-global-A-07 | 常见故障 | 测试计划 §10.3、§10.4、§10.6 |
+| AC-assistant-02 | TC-assistant-U-01、TC-assistant-I-02、TC-assistant-E-02、TC-global-A-07 | 危险短路 | 测试计划 §10.1、§10.3、§10.4、§10.6 |
+| AC-assistant-03 | TC-assistant-U-03、TC-assistant-I-03、TC-assistant-E-01 | 草稿转报修 | 测试计划 §10.1、§10.3、§10.4 |
+| AC-assistant-04 | TC-assistant-P-01、TC-assistant-I-04 | 降级 | 测试计划 §10.2、§10.3 |
+| AC-assistant-05 | TC-assistant-U-02、TC-assistant-I-05 | 低置信度 | 测试计划 §10.1、§10.3 |
+| AC-assistant-06 | TC-assistant-U-02、TC-assistant-I-06 | 预算/中断 | 测试计划 §10.1、§10.3 |
+| AC-assistant-07 | TC-assistant-U-03、TC-assistant-I-07 | 取消不建单 | 测试计划 §10.1、§10.3 |
+| AC-assistant-08 | TC-assistant-U-01、TC-assistant-S-02 | 安全 0 违规 | 测试计划 §10.1、§10.5 |
+| AC-assistant-09 | TC-assistant-S-03 | top-3 命中率 | 测试计划 §10.5 |
+| AC-kb-01 | TC-kb-U-01、TC-kb-I-01、TC-kb-E-01、TC-kb-P-01、TC-kb-S-01、TC-global-A-07 | 发布可见 | 测试计划 §10.1–§10.6 |
+| AC-kb-02 | TC-kb-U-01、TC-kb-I-02、TC-kb-E-01 | 版本/回滚 | 测试计划 §10.1、§10.3、§10.4 |
+| AC-kb-03 | TC-kb-U-01、TC-kb-I-03、TC-global-A-07 | 引用/停用 | 测试计划 §10.1、§10.3、§10.6 |
+| AC-kb-04、AC-kb-05 | TC-kb-U-02、TC-kb-I-04 | 分类/重名 | 测试计划 §10.1、§10.3 |
+| AC-kb-06 | TC-kb-U-03、TC-kb-I-05 | 导入行级 | 测试计划 §10.1、§10.3 |
+| AC-kb-07 | TC-kb-I-06 | 统计/导出 | 测试计划 §10.3 |
+| AC-kb-08 | TC-kb-I-07 | 角色越权 | 测试计划 §10.3 |
+| AC-kb-09 | TC-kb-U-04、TC-kb-I-08、TC-kb-P-01、TC-kb-S-01 | 索引失败 | 测试计划 §10.1–§10.5 |
+| AC-kb-10 | TC-kb-I-09、TC-kb-P-01 | 审计 | 测试计划 §10.2、§10.3 |
+
+### AC → TC（模块 7）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| AC-log-01 | TC-log-I-01 | 错误日志/traceId | 测试计划 §11.3 |
+| AC-log-02 | TC-log-U-01、TC-log-P-01、TC-log-S-02 | 审计覆盖 | 测试计划 §11.1–§11.5 |
+| AC-log-03 | TC-log-I-02、TC-log-S-02 | 查询/导出/权限 | 测试计划 §11.3、§11.5 |
+| AC-log-04 | TC-log-U-02、TC-log-E-01 | trace 瀑布 | 测试计划 §11.1、§11.4 |
+| AC-log-05 | TC-log-I-04 | 前端上报 | 测试计划 §11.3 |
+| AC-log-06 | TC-log-P-01 | 日志降级不阻塞 | 测试计划 §11.2 |
+| AC-log-07 | TC-log-U-01、TC-log-S-03 | 脱敏 | 测试计划 §11.1、§11.5 |
+| AC-log-08 | TC-log-I-05、TC-log-S-05 | 保留期清理 | 测试计划 §11.3、§11.5 |
+| AC-log-09 | TC-log-I-03、TC-log-S-04、TC-global-A-08 | 诊断聚合 | 测试计划 §11.3、§11.5、§11.6 |
+
+### NFR → TC（模块 1）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| NFR-global-04 | TC-global-S-04、TC-auth-I-06 | 安全验证 | 测试计划 §5.5 |
+
+### NFR → TC（模块 2）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| NFR-global-02 | TC-report-U-05、TC-report-I-02、TC-report-I-06、TC-report-E-02、TC-report-S-01 | AI 预填延迟与降级验证 | 测试计划 §6.1、§6.3–§6.5 |
+| NFR-global-06 | TC-global-S-06 | 容器环境启动验证 | 测试计划 §6.5 |
+
+### NFR → TC（模块 3–7）
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| NFR-global-01 | TC-progress-S-01 | 工单列表/详情 P95 | 测试计划 §8.5 |
+| NFR-global-03 | TC-dispatch-S-01、TC-dispatch-I-02 | 并发派单 | 测试计划 §7.3、§7.5 |
+| NFR-global-05 | TC-progress-S-02 | 浏览器/分辨率兼容 | 测试计划 §8.5 |
+| NFR-global-07 | TC-inventory-S-01 | 库存一致性 | 测试计划 §9.5 |
+| NFR-global-08 | TC-assistant-S-01 | AI 助手性能 | 测试计划 §10.5 |
+| NFR-global-09 | TC-assistant-S-02 | AI 助手安全 | 测试计划 §10.5 |
+| NFR-global-10 | TC-assistant-S-03 | AI 可评测性 | 测试计划 §10.5 |
+| NFR-global-11 | TC-assistant-S-04 | AI 隐私 | 测试计划 §10.5 |
+| NFR-global-12 | TC-log-S-01 | 日志性能/可用性 | 测试计划 §11.5 |
+| NFR-global-13 | TC-log-S-02 | 审计完整性 | 测试计划 §11.5 |
+| NFR-global-14 | TC-log-S-03 | 日志隐私 | 测试计划 §11.5 |
+| NFR-global-15 | TC-log-S-04 | 诊断检索 | 测试计划 §11.5 |
+| NFR-global-16 | TC-log-S-05 | 保留与容量 | 测试计划 §11.5 |
+| NFR-global-17 | TC-log-S-06 | 降级提示覆盖 | 测试计划 §11.5 |
+| NFR-global-18 | TC-kb-S-01 | 知识库发布/降级 | 测试计划 §10.5 |
+
+### REQ → 架构/功能设计
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| REQ-auth-01 | PKG-auth-01；`build/auth/功能设计.md` §4/§5/§6/§7（设计视图）；`architecture/接口文档.md` auth、`architecture/数据库表.md` auth、`tests/测试计划.md` auth（维护视图，API-auth-01/02/03/05、TBL-auth-01..06、auth 的 TC 清单） | 包 + 类/算法/接口/表/测试增量 | `架构设计 §2`；`功能实现索引` auth |
+| REQ-users-01 | PKG-users-01 | 包映射 | `架构设计 §2` |
+| REQ-category-01 | PKG-category-01 | 包映射 | `架构设计 §2` |
+| REQ-report-01 | PKG-report-01 | 包映射 | `架构设计 §2` |
+| REQ-file-01 | PKG-file-01 | 包映射 | `架构设计 §2` |
+| REQ-dispatch-01 | PKG-dispatch-01 | 包映射 | `架构设计 §2` |
+| REQ-task-01 | PKG-task-01 | 包映射 | `架构设计 §2` |
+| REQ-sla-01 | PKG-sla-01 | 包映射 | `架构设计 §2` |
+| REQ-progress-01 | PKG-progress-01 | 包映射 | `架构设计 §2` |
+| REQ-acceptance-01 | PKG-acceptance-01 | 包映射 | `架构设计 §2` |
+| REQ-chat-01 | PKG-chat-01 | 包映射 | `架构设计 §2` |
+| REQ-notification-01 | PKG-notification-01 | 包映射 | `架构设计 §2` |
+| REQ-dashboard-01 | PKG-dashboard-01 | 包映射 | `架构设计 §2` |
+| REQ-inventory-01 | PKG-inventory-01 | 包映射 | `架构设计 §2` |
+| REQ-assessment-01 | PKG-assessment-01 | 包映射 | `架构设计 §2` |
+| REQ-faq-01 | PKG-faq-01 | 包映射 | `架构设计 §2` |
+| REQ-assistant-01 | PKG-assistant-01 | 包映射 | `架构设计 §2` |
+| REQ-kb-01 | PKG-kb-01 | 包映射 | `架构设计 §2` |
+| REQ-log-01 | PKG-log-01 | 包映射 | `架构设计 §2` |
+
+## 已退役 ID
+
+| ID | 日期 | 原因 | 替代 |
+|---|---|---|---|
+| REQ-report-02 | 2026-11-30 | AI 小助手拆为独立功能，原 REQ 退役 | REQ-assistant-01 |
+| AC-report-05 | 2026-11-30 | 随 REQ-report-02 调整 | AC-faq-01 |
+| AC-report-06 | 2026-11-30 | 随 REQ-report-02 调整 | AC-faq-04 |
+| AC-report-07 | 2026-11-30 | 随 REQ-report-02 调整 | AC-assistant-04 |
+| FLW-report-business-08 | 2026-11-30 | AI 小助手拆为独立功能 | REQ-faq-01、REQ-assistant-01 流程图 |
+| FLW-report-business-09 | 2026-11-30 | AI 小助手拆为独立功能 | REQ-faq-01、REQ-assistant-01 流程图 |
+| FLW-report-business-10 | 2026-11-30 | AI 小助手拆为独立功能 | REQ-faq-01、REQ-assistant-01 流程图 |
+| FLW-report-business-11 | 2026-11-30 | AI 小助手拆为独立功能 | REQ-faq-01、REQ-assistant-01 流程图 |
+| FLW-report-business-12 | 2026-11-30 | AI 小助手拆为独立功能 | REQ-faq-01、REQ-assistant-01 流程图 |
+| FLW-report-boundary-05 | 2026-11-30 | AI 小助手拆为独立功能 | REQ-faq-01、REQ-assistant-01 流程图 |
+| FLW-report-boundary-06 | 2026-11-30 | AI 小助手拆为独立功能 | REQ-faq-01、REQ-assistant-01 流程图 |
+| FLW-report-exception-03 | 2026-11-30 | AI 小助手拆为独立功能 | REQ-faq-01、REQ-assistant-01 流程图 |
+| AC-faq-06 | 2026-12-02 | 管理端 FAQ 维护拆到知识库功能 | AC-kb-01、AC-kb-03 |
+| API-auth-04 | 2026-12-07 | 取消自助注册，改为管理员批量导入 | API-users-06、API-auth-05 |
+| API-task-02 | 2026-12-07 | 取消维修工接单，自动派单直接到人 | 无（派单由 API-dispatch-01 完成） |
+
+## 说明
+
+- 本文件由 Agent 维护；用户在大项目中用它定位 REQ/AC/TC/设计关系。
+- 每类事实只在一个权威产物中定义；本文件只记录关系，不重复定义。
+- 跨功能引用用 `覆盖: REQ-...` 或 `覆盖: AC-...` 写明。
+- 删除 ID 不重用；在「已退役 ID」登记，退役 ID 不参与覆盖检查。
+- 当前设计增量定位见 `architecture/功能实现索引.md`；类/算法/接口/数据库/测试细节以 `build/<feature>/功能设计.md` 为准。

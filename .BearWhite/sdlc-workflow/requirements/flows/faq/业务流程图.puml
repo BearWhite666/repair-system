@@ -1,0 +1,40 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title FAQ 自助排查：业务流程图
+
+start
+:FLW-faq-business-01\n进入帮助中心;
+:FLW-faq-business-02\n选择分类或输入关键词;
+:FLW-faq-business-03\n检索并浏览 FAQ 列表;
+:FLW-faq-business-04\n打开 FAQ 条目;
+:FLW-faq-business-05\n按排查步骤操作;
+stop
+
+legend bottom
+  <b>REQ-faq-01</b> · 需求规格 §3.2
+  开始：已登录用户进入 FAQ 帮助中心
+  结束：问题已解决，未创建工单
+  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+endlegend
+
+@enduml

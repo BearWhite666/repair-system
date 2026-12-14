@@ -1,0 +1,64 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+
+title JWT 认证架构：签发、校验与即时失效
+
+|浏览器（Vue 3 SPA）|
+start
+:① 登录 / 首登改密\n提交用户名与密码;
+|Java 认证链|
+:② AuthController → AuthService\n校验账号状态、锁定与 BCrypt 密码;
+:③ JwtUtil 签发 HS256 token\nsub · roles · perms · tv · mcp · jti · iat · exp;
+|浏览器（Vue 3 SPA）|
+:④ localStorage 保存 token\nAxios 自动附加 Authorization: Bearer;
+|Java 认证链|
+:⑤ JwtAuthFilter 验签，检查 iss / exp;
+|MySQL 8.0|
+:⑥ 回查 user_account\nstatus + token_version;
+|Java 认证链|
+if (账号有效且 tv 一致？) then (否)
+  :401 / 40101\n清除 SecurityContext;
+  stop
+else (是)
+endif
+if (mcp = true 且非改密 / 登出 / me？) then (是)
+  :40302 跳转改密页;
+  stop
+else (否)
+endif
+:⑦ 按数据库实时装配角色 / 权限\n写入 SecurityContext;
+:⑧ SecurityConfig 校验 URL 角色\n@PreAuthorize 校验权限码;
+:⑨ DataScopeGuard 拼接数据范围;
+|浏览器（Vue 3 SPA）|
+:⑩ 业务响应;
+stop
+
+legend bottom
+  <b>令牌结构</b> header.payload.signature；HS256 密钥 ≥32 字节，仅 Java 持有；payload 含 sub/roles/perms/tv/mcp/jti/iat/exp
+  <b>权限判定</b> token 中的 roles/perms 只是签发快照；每次请求按数据库实时装配，角色或权限变更下一次请求即生效
+  <b>即时失效</b> 改密、重置密码、禁用账号 → token_version+1 → 旧 token 在第 ⑥ 步比对失败，返回 401
+  <b>首登限制</b> mcp=true 仅放行 change-password / logout / me；其余请求返回 40302，不进入业务
+  <b>登出</b> 清除客户端 token 并写审计；服务端不保存会话或黑名单，token 在 exp 前理论有效（无状态权衡）
+endlegend
+
+@enduml

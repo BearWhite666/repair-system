@@ -1,0 +1,51 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title AI 故障诊断助手：异常流程图
+
+(*) -down-> "FLW-assistant-business-01\n打开 AI 故障诊断助手"
+"FLW-assistant-business-01\n打开 AI 故障诊断助手" -down-> "FLW-assistant-business-02\n描述问题或上传故障照片"
+"FLW-assistant-business-02\n描述问题或上传故障照片" -down-> "FLW-assistant-business-03\n子流程：Agent 诊断循环\n模型自主追问 / 检索 FAQ / 看图 / 匹配动作库"
+"FLW-assistant-business-03\n子流程：Agent 诊断循环\n模型自主追问 / 检索 FAQ / 看图 / 匹配动作库" -down-> "FLW-assistant-business-04\n输出诊断结果与用户可执行的自助方案"
+"FLW-assistant-business-04\n输出诊断结果与用户可执行的自助方案" -down-> "FLW-assistant-business-05\n用户按方案操作"
+"FLW-assistant-business-05\n用户按方案操作" -down-> "FLW-assistant-business-06\n未解决则生成报修草稿（摘要/分类/位置/优先级/照片）"
+"FLW-assistant-business-06\n未解决则生成报修草稿（摘要/分类/位置/优先级/照片）" -down-> "FLW-assistant-business-07\n跳转工单页，用户确认并提交"
+"FLW-assistant-business-07\n跳转工单页，用户确认并提交" -down-> (*)
+"FLW-assistant-business-03\n子流程：Agent 诊断循环\n模型自主追问 / 检索 FAQ / 看图 / 匹配动作库" -[dashed]-> "FLW-assistant-exception-01\n[视觉模型超时或不可用]\n子流程：降级\n前端提示视觉服务不可用；降级为文本 + FAQ 诊断，继续会话\n↳ 回到主流程"
+"FLW-assistant-exception-01\n[视觉模型超时或不可用]\n子流程：降级\n前端提示视觉服务不可用；降级为文本 + FAQ 诊断，继续会话\n↳ 回到主流程" -down-> "FLW-assistant-business-04\n输出诊断结果与用户可执行的自助方案"
+"FLW-assistant-business-03\n子流程：Agent 诊断循环\n模型自主追问 / 检索 FAQ / 看图 / 匹配动作库" -[dashed]-> "FLW-assistant-exception-02\n[FAQ 检索失败]\n子流程：降级\n前端提示 FAQ 检索失败；降级为动作库诊断，继续会话但不引用 FAQ\n↳ 回到主流程"
+"FLW-assistant-exception-02\n[FAQ 检索失败]\n子流程：降级\n前端提示 FAQ 检索失败；降级为动作库诊断，继续会话但不引用 FAQ\n↳ 回到主流程" -down-> "FLW-assistant-business-04\n输出诊断结果与用户可执行的自助方案"
+"FLW-assistant-business-03\n子流程：Agent 诊断循环\n模型自主追问 / 检索 FAQ / 看图 / 匹配动作库" -[dashed]-> "FLW-assistant-exception-03\n[预算或时限耗尽]\n前端提示诊断超时；展示 FAQ 候选与报修入口"
+"FLW-assistant-exception-03\n[预算或时限耗尽]\n前端提示诊断超时；展示 FAQ 候选与报修入口" -down-> (*)
+"FLW-assistant-business-04\n输出诊断结果与用户可执行的自助方案" -[dashed]-> "FLW-assistant-exception-04\n[模型输出非法或结构校验失败]\n前端提示模型输出异常；重试 1 次，仍失败转报修草稿"
+"FLW-assistant-exception-04\n[模型输出非法或结构校验失败]\n前端提示模型输出异常；重试 1 次，仍失败转报修草稿" -down-> (*)
+"FLW-assistant-business-06\n未解决则生成报修草稿（摘要/分类/位置/优先级/照片）" -[dashed]-> "FLW-assistant-exception-05\n[报修草稿生成失败]\n前端提示草稿生成失败；打开空白表单，保留摘要与照片"
+"FLW-assistant-exception-05\n[报修草稿生成失败]\n前端提示草稿生成失败；打开空白表单，保留摘要与照片" -down-> (*)
+
+legend bottom
+  <b>REQ-assistant-01</b> · 需求规格 §3.3
+  开始：已登录用户进入 AI 故障诊断助手
+  结束：已解决或已提交报修
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

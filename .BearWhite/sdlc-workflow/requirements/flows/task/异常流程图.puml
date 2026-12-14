@@ -1,0 +1,47 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title 员工工单、在岗签到、转派/协办：异常流程图
+
+(*) -down-> "FLW-task-business-01\n维修工签到并切换在岗"
+"FLW-task-business-01\n维修工签到并切换在岗" -down-> "FLW-task-business-02\n查看我的任务"
+"FLW-task-business-02\n查看我的任务" -down-> "FLW-task-business-03\n查看工单详情（无需接单）"
+"FLW-task-business-03\n查看工单详情（无需接单）" -down-> "FLW-task-business-04\n处理并在工单内沟通"
+"FLW-task-business-03\n查看工单详情（无需接单）" -[dashed]-> "FLW-task-exception-03\n[维修工无法处理]\n子流程：退回\n工单回到待分配并通知管理员；维修工任务移除\n→ 终止"
+"FLW-task-business-04\n处理并在工单内沟通" -down-> "FLW-task-business-05\n需要时提交转派/协办申请（目标人 + 原因）"
+"FLW-task-business-05\n需要时提交转派/协办申请（目标人 + 原因）" -down-> "FLW-task-business-06\n管理员在员工工单页审批通过"
+"FLW-task-business-06\n管理员在员工工单页审批通过" -down-> "FLW-task-business-07\n系统改派给 B 并进入 B 的任务列表；或 B 加入协办人"
+"FLW-task-business-07\n系统改派给 B 并进入 B 的任务列表；或 B 加入协办人" -down-> "FLW-task-business-08\n处理人完成并上传处理照片"
+"FLW-task-business-08\n处理人完成并上传处理照片" -down-> (*)
+"FLW-task-business-06\n管理员在员工工单页审批通过" -[dashed]-> "FLW-task-exception-01\n[管理员审批驳回]\n子流程：驳回处理\n保持原负责人与原状态，前端提示驳回原因；维修工继续处理\n→ 回到主流程"
+"FLW-task-exception-01\n[管理员审批驳回]\n子流程：驳回处理\n保持原负责人与原状态，前端提示驳回原因；维修工继续处理\n→ 回到主流程" -down-> "FLW-task-business-07\n系统改派给 B 并进入 B 的任务列表；或 B 加入协办人"
+"FLW-task-business-06\n管理员在员工工单页审批通过" -[dashed]-> "FLW-task-exception-02\n[审批通过后改派写入失败]\n子流程：重试\n保持原工单状态，前端提示改派未生效并重试；Loki 记录错误与堆栈\n→ 回到主流程"
+"FLW-task-exception-02\n[审批通过后改派写入失败]\n子流程：重试\n保持原工单状态，前端提示改派未生效并重试；Loki 记录错误与堆栈\n→ 回到主流程" -down-> "FLW-task-business-07\n系统改派给 B 并进入 B 的任务列表；或 B 加入协办人"
+
+legend bottom
+  <b>REQ-task-01</b> · 需求规格 §3.12
+  开始：维修工登录管理端
+  结束：工单待确认；转派生效的已从我的任务移除
+  虚线指向异常处理框；框内首行 [条件] 为触发条件
+endlegend
+
+@enduml

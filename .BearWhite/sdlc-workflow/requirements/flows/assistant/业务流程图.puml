@@ -1,0 +1,42 @@
+@startuml
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #000000
+  BackGroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.75
+  RoundCorner 0
+  Shadowing 0
+}
+
+title { FontSize 14; FontStyle bold; FontColor #000000; BackGroundColor transparent; LineColor transparent; LineThickness 0 }
+note { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000 }
+
+activityDiagram {
+  activity { BackGroundColor #FFFFFF; LineColor #000000; FontColor #000000; RoundCorner 10 }
+  diamond  { BackGroundColor #FFFFFF; LineColor #000000 }
+  arrow    { LineColor #000000; LineThickness 0.75 }
+}
+</style>
+title AI 故障诊断助手：业务流程图
+
+start
+:FLW-assistant-business-01\n打开 AI 故障诊断助手;
+:FLW-assistant-business-02\n描述问题或上传故障照片;
+:FLW-assistant-business-03\n子流程：Agent 诊断循环\n模型自主追问 / 检索 FAQ / 看图 / 匹配动作库;
+:FLW-assistant-business-04\n输出诊断结果与用户可执行的自助方案;
+:FLW-assistant-business-05\n用户按方案操作;
+:FLW-assistant-business-06\n未解决则生成报修草稿（摘要/分类/位置/优先级/照片）;
+:FLW-assistant-business-07\n跳转工单页，用户确认并提交;
+stop
+
+legend bottom
+  <b>REQ-assistant-01</b> · 需求规格 §3.3
+  开始：已登录用户进入 AI 故障诊断助手
+  结束：已解决或已提交报修
+  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+endlegend
+
+@enduml
