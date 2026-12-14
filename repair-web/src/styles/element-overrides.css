@@ -1,0 +1,123 @@
+/* Element Plus Token 覆盖：统一映射到 --bx-*，不重复定义色值。
+   选择器用 :root（与 Element 同特异性且后加载）覆盖其默认色板。 */
+:root,
+html.dark {
+  --el-color-primary: var(--bx-color-primary);
+  --el-color-primary-light-3: var(--bx-blue-400);
+  --el-color-primary-light-5: var(--bx-blue-300);
+  --el-color-primary-light-7: var(--bx-blue-100);
+  --el-color-primary-light-9: var(--bx-blue-50);
+  --el-color-primary-dark-2: var(--bx-blue-700);
+
+  --el-color-success: var(--bx-color-success);
+  --el-color-warning: var(--bx-color-warning);
+  --el-color-danger: var(--bx-color-danger);
+  --el-color-error: var(--bx-color-danger);
+  --el-color-info: var(--bx-color-info);
+
+  --el-bg-color: var(--bx-color-surface);
+  --el-bg-color-page: var(--bx-color-bg);
+  --el-bg-color-overlay: var(--bx-color-popover);
+  --el-fill-color-blank: var(--bx-color-surface);
+
+  --el-text-color-primary: var(--bx-text-primary);
+  --el-text-color-regular: var(--bx-text-secondary);
+  --el-text-color-secondary: var(--bx-text-caption);
+  --el-text-color-placeholder: var(--bx-text-caption);
+  --el-text-color-disabled: var(--bx-text-disabled);
+
+  --el-border-color: var(--bx-border-default);
+  --el-border-color-light: var(--bx-border-default);
+  --el-border-color-lighter: var(--bx-border-divider);
+  --el-border-color-extra-light: var(--bx-border-divider);
+  --el-border-color-dark: var(--bx-border-strong);
+
+  --el-border-radius-base: var(--bx-radius-md);
+  --el-border-radius-small: var(--bx-radius-sm);
+  --el-border-radius-round: var(--bx-radius-pill);
+
+  --el-font-family: var(--bx-font-sans);
+  --el-font-size-base: var(--bx-text-13);
+  --el-font-size-small: var(--bx-text-12);
+  --el-font-size-large: var(--bx-text-14);
+
+  --el-box-shadow: var(--bx-shadow-md);
+  --el-box-shadow-light: var(--bx-shadow-sm);
+  --el-box-shadow-lighter: var(--bx-shadow-sm);
+  --el-box-shadow-dark: var(--bx-shadow-lg);
+
+  --el-mask-color: var(--bx-mask-soft);
+  --el-mask-color-extra-light: var(--bx-mask-soft);
+
+  --el-message-bg-color: var(--bx-color-surface);
+  --el-message-border-color: var(--bx-border-default);
+  --el-message-text-color: var(--bx-text-primary);
+}
+
+/* 主按钮：Hover/Active 走语义 Token（Element 默认 light-3 会变浅，白字对比度不足）。 */
+.el-button--primary {
+  --el-button-hover-bg-color: var(--bx-color-primary-hover);
+  --el-button-hover-border-color: var(--bx-color-primary-hover);
+  --el-button-active-bg-color: var(--bx-color-primary-active);
+  --el-button-active-border-color: var(--bx-color-primary-active);
+}
+
+.el-button:focus-visible {
+  box-shadow: var(--bx-shadow-focus);
+}
+
+/* 输入框：默认输入底色、Hover/焦点边框与 3px 焦点环、成功/禁用态。 */
+.el-input__wrapper,
+.el-textarea__inner {
+  background-color: var(--bx-color-input-bg);
+  box-shadow: 0 0 0 1px var(--bx-border-default) inset;
+}
+
+.el-input__wrapper:hover,
+.el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px var(--bx-border-strong) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  background-color: var(--bx-color-surface);
+  box-shadow: 0 0 0 1px var(--bx-border-focus) inset, var(--bx-shadow-focus);
+}
+
+.el-form-item.is-success .el-input__wrapper {
+  box-shadow: 0 0 0 1px var(--bx-color-success) inset;
+}
+
+.el-form-item.is-error .el-input__wrapper {
+  box-shadow: 0 0 0 1px var(--bx-border-danger) inset;
+}
+
+/* 校验态获得焦点时仍保留 3px 焦点环（覆盖校验态边框）。 */
+.el-form-item.is-success .el-input__wrapper.is-focus,
+.el-form-item.is-error .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--bx-border-focus) inset, var(--bx-shadow-focus);
+}
+
+.el-input.is-disabled .el-input__wrapper {
+  background-color: var(--bx-color-surface-sunken);
+  box-shadow: 0 0 0 1px var(--bx-border-default) inset;
+}
+
+/* Toast：surface 底 + 语义文字；类型图标颜色保留。 */
+.el-message--success,
+.el-message--warning,
+.el-message--error,
+.el-message--info {
+  --el-message-bg-color: var(--bx-color-surface);
+  --el-message-border-color: var(--bx-border-default);
+  --el-message-text-color: var(--bx-text-primary);
+}
+
+/* 表单：字段间距与标签字重按 design.md §4.3、§9.2.4。 */
+.el-form-item {
+  margin-bottom: var(--bx-form-gap);
+}
+
+.el-form-item__label {
+  font-weight: var(--bx-font-medium);
+}
