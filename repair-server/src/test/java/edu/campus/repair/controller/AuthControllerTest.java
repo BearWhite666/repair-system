@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.campus.repair.common.dto.CurrentUser;
 import edu.campus.repair.common.dto.LoginRequest;
 import edu.campus.repair.common.security.DataScope;
+import edu.campus.repair.common.security.JwtClaims;
+import edu.campus.repair.common.security.TokenStore;
 import edu.campus.repair.entity.AccountStatus;
 import edu.campus.repair.entity.Permission;
 import edu.campus.repair.entity.Role;
@@ -15,6 +17,7 @@ import edu.campus.repair.mapper.RoleMapper;
 import edu.campus.repair.mapper.UserAccountMapper;
 import edu.campus.repair.mapper.UserProfileMapper;
 import edu.campus.repair.service.DataScopeGuard;
+import edu.campus.repair.util.JwtUtil;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -24,6 +27,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.data.redis.core.RedisCallback;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -64,12 +69,19 @@ class AuthControllerTest {
     private PermissionMapper permissionMapper;
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private JwtUtil jwtUtil;
+    @Autowired
+    private TokenStore tokenStore;
+    @Autowired
+    private StringRedisTemplate redis;
 
     /**
      * 每个用例前清空并重建最小测试数据。
      */
     @BeforeEach
     void setUp() {
+        flushRedis();
         userProfileMapper.delete(null);
         userAccountMapper.delete(null);
         roleMapper.delete(null);
@@ -188,6 +200,55 @@ class AuthControllerTest {
     }
 
     /**
+     * 登录后 token 的 jti 进入 allowlist。
+     *
+     * @throws Exception 测试异常
+     */
+    @Test
+    void loginStoresTokenInAllowlist() throws Exception {
+        String token = login("reporter1", PASSWORD);
+        JwtClaims claims = jwtUtil.parse(token);
+
+        assertThat(tokenStore.isActive(claims.jti(), claims.userId())).isTrue();
+    }
+
+    /**
+     * Redis allowlist 中没有 jti 时，有效签名 token 也返回 40101。
+     *
+     * @throws Exception 测试异常
+     */
+    @Test
+    void tokenMissingFromAllowlistIsRejected() throws Exception {
+        String token = login("reporter1", PASSWORD);
+        JwtClaims claims = jwtUtil.parse(token);
+        tokenStore.delete(claims.jti());
+
+        mockMvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value(40101));
+    }
+
+    /**
+     * 登出删除当前 jti，旧 token 再访问返回 40101。
+     *
+     * @throws Exception 测试异常
+     */
+    @Test
+    void logoutRemovesTokenFromAllowlist() throws Exception {
+        String token = login("reporter1", PASSWORD);
+        JwtClaims claims = jwtUtil.parse(token);
+
+        mockMvc.perform(post("/api/auth/logout").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(0));
+
+        assertThat(tokenStore.isActive(claims.jti(), claims.userId())).isFalse();
+        mockMvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value(40101));
+    }
+
+    /**
      * 每种角色拿到的权限码与数据范围只对应本角色。
      *
      * @param username 登录名
@@ -274,6 +335,16 @@ class AuthControllerTest {
 
         String newToken = login("reporter1", "NewPass1!");
         assertThat(newToken).isNotBlank();
+    }
+
+    /**
+     * 清空测试 Redis 库（application-test.yml 指定 database=15）。
+     */
+    private void flushRedis() {
+        redis.execute((RedisCallback<Void>) connection -> {
+            connection.serverCommands().flushDb();
+            return null;
+        });
     }
 
     /**

@@ -6,6 +6,7 @@ import edu.campus.repair.common.dto.LoginCommand;
 import edu.campus.repair.common.dto.LoginResult;
 import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.common.security.Token;
+import edu.campus.repair.common.security.TokenStore;
 import edu.campus.repair.entity.AccountStatus;
 import edu.campus.repair.entity.Permission;
 import edu.campus.repair.entity.Role;
@@ -28,6 +29,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.LinkedHashSet;
@@ -38,6 +40,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -65,6 +68,8 @@ class AuthServiceTest {
     @Mock
     private JwtUtil jwtUtil;
     @Mock
+    private TokenStore tokenStore;
+    @Mock
     private AuditLogService auditLogService;
 
     private AuthService authService;
@@ -84,6 +89,7 @@ class AuthServiceTest {
                 permissionMapper,
                 passwordEncoder,
                 jwtUtil,
+                tokenStore,
                 auditLogService,
                 Clock.fixed(NOW, ZoneOffset.UTC)
         );
@@ -160,6 +166,7 @@ class AuthServiceTest {
         assertThat(result.user().roles()).containsExactly("REPORTER");
         assertThat(user.getFailedLoginCount()).isZero();
         assertThat(user.getLastLoginAt()).isEqualTo(NOW);
+        verify(tokenStore).save("jti-1", 100L, Duration.ofSeconds(7200));
         verify(auditLogService).record("LOGIN", 100L, "SUCCESS", "ip=127.0.0.1");
     }
 
@@ -249,6 +256,7 @@ class AuthServiceTest {
             assertThat(account.getPasswordHash()).isEqualTo("newHash");
             assertThat(account.isMustChangePassword()).isFalse();
             assertThat(account.getTokenVersion()).isEqualTo(4);
+            verify(tokenStore).save("jti-1", userId, Duration.ofSeconds(7200));
             verify(auditLogService).record("CHANGE_PASSWORD", userId, "SUCCESS", "self-service");
         } else {
             assertThatThrownBy(() -> authService.changePassword(userId, oldPassword, newPassword))
@@ -260,6 +268,7 @@ class AuthServiceTest {
             assertThat(account.getTokenVersion()).isEqualTo(3);
             verify(passwordEncoder, never()).encode(any());
             verify(jwtUtil, never()).generate(any(), anyList(), anyList());
+            verify(tokenStore, never()).save(any(), anyLong(), any());
             verify(auditLogService, never()).record(any(), any(), any(), any());
         }
     }
@@ -312,7 +321,7 @@ class AuthServiceTest {
         reporter.setPermissions(new LinkedHashSet<>(List.of(reportCreate)));
         when(roleMapper.selectByUserId(userId)).thenReturn(List.of(reporter));
         when(permissionMapper.selectByRoleId((short) 1)).thenReturn(List.of(reportCreate));
-        when(jwtUtil.generate(any(), anyList(), anyList())).thenReturn(new Token("token", NOW.plusSeconds(7200)));
+        when(jwtUtil.generate(any(), anyList(), anyList())).thenReturn(new Token("token", "jti-1", NOW.plusSeconds(7200)));
         when(jwtUtil.ttlSeconds()).thenReturn(7200L);
         when(userProfileMapper.selectById(userId)).thenReturn(null);
     }

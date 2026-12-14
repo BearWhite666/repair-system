@@ -61,6 +61,7 @@ public class JwtUtil {
     public Token generate(UserAccount user, List<String> roles, List<String> permissions) {
         Instant now = clock.instant();
         Instant expiresAt = now.plus(ttl);
+        String jti = UUID.randomUUID().toString();
         String value = Jwts.builder()
                 .subject(String.valueOf(user.getId()))
                 .issuer(issuer)
@@ -68,12 +69,12 @@ public class JwtUtil {
                 .claim("perms", permissions)
                 .claim("tv", user.getTokenVersion())
                 .claim("mcp", user.isMustChangePassword())
-                .id(UUID.randomUUID().toString())
+                .id(jti)
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(expiresAt))
                 .signWith(key)
                 .compact();
-        return new Token(value, expiresAt);
+        return new Token(value, jti, expiresAt);
     }
 
     /**

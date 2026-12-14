@@ -48,7 +48,7 @@ public class AuthController {
     }
 
     /**
-     * 登出并写审计；JWT 无状态，客户端丢弃 token 即可。
+     * 登出：删除 Redis allowlist 中的 jti、写审计；客户端同时丢弃 token。
      *
      * @param user 当前用户
      * @param authorization Authorization 头

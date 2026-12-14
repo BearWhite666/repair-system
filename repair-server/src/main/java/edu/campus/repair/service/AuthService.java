@@ -7,6 +7,7 @@ import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.common.dto.LoginCommand;
 import edu.campus.repair.common.dto.LoginResult;
 import edu.campus.repair.common.security.Token;
+import edu.campus.repair.common.security.TokenStore;
 import edu.campus.repair.entity.Permission;
 import edu.campus.repair.entity.Role;
 import edu.campus.repair.entity.UserAccount;
@@ -28,7 +29,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 
 /**
- * 认证服务：登录、登出、当前用户、首登改密、JWT 签发。
+ * 认证服务：登录、登出、当前用户、首登改密、JWT 签发与 Redis allowlist。
  */
 @Service
 @RequiredArgsConstructor
@@ -42,6 +43,7 @@ public class AuthService {
     private final PermissionMapper permissionMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
+    private final TokenStore tokenStore;
     private final AuditLogService auditLogService;
     private final Clock clock;
 
@@ -75,18 +77,20 @@ public class AuthService {
 
         user.recordLoginSuccess(now);
         userAccountMapper.updateById(user);
+        LoginResult result = issueToken(user);
         auditLogService.record("LOGIN", user.getId(), "SUCCESS", "ip=" + clientContext.ip());
-        return issueToken(user);
+        return result;
     }
 
     /**
-     * 记录登出审计。
+     * 删除 token 并记录登出审计。
      *
      * @param userId 用户 ID
      * @param jti token 唯一 ID
      */
     @Transactional
     public void logout(long userId, String jti) {
+        tokenStore.delete(jti);
         auditLogService.record("LOGOUT", userId, "SUCCESS", "jti=" + jti);
     }
 
@@ -131,8 +135,9 @@ public class AuthService {
 
         user.changePassword(passwordEncoder.encode(newPassword));
         userAccountMapper.updateById(user);
+        LoginResult result = issueToken(user);
         auditLogService.record("CHANGE_PASSWORD", userId, "SUCCESS", "self-service");
-        return issueToken(user);
+        return result;
     }
 
     /**
@@ -147,7 +152,7 @@ public class AuthService {
     }
 
     /**
-     * 签发 token 并组装登录结果。
+     * 签发 token、写入 Redis allowlist 并组装登录结果。
      *
      * @param user 用户
      * @return 登录结果
@@ -157,6 +162,10 @@ public class AuthService {
         List<String> roles = roleCodes(user);
         List<String> permissions = permissionCodes(user);
         Token token = jwtUtil.generate(user, roles, permissions);
+        Duration remaining = Duration.between(clock.instant(), token.expiresAt());
+        if (!remaining.isNegative() && !remaining.isZero()) {
+            tokenStore.save(token.jti(), user.getId(), remaining);
+        }
         return new LoginResult(token.value(), "Bearer", jwtUtil.ttlSeconds(), toCurrentUser(user));
     }
 
