@@ -1,0 +1,25 @@
+# git-commit skill 运行时状态
+.BearWhite/
+
+# Java / Maven
+repair-server/target/
+*.class
+
+# Node / Vite
+repair-web/node_modules/
+repair-web/dist/
+repair-web/.vite/
+repair-web/test-results/
+repair-web/playwright-report/
+
+# Local env and logs
+.env
+.env.local
+*.log
+
+# IDE
+.idea/
+*.iml
+
+# TypeScript incremental build
+*.tsbuildinfo
