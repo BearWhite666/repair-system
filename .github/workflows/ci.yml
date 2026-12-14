@@ -1,9 +1,9 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [main, master]
   push:
+    branches: ['**']
+  pull_request:
     branches: [main, master]
   workflow_dispatch:
 
@@ -38,33 +38,14 @@ jobs:
             exit 1
           fi
 
-  basic-tests:
-    name: basic-tests
+  backend-tests:
+    name: backend-tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Detect backend project
-        id: backend
-        run: |
-          if [ -f repair-server/pom.xml ]; then
-            echo "found=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "found=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Detect frontend project
-        id: frontend
-        run: |
-          if [ -f repair-web/package.json ]; then
-            echo "found=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "found=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Set up JDK 17
-        if: steps.backend.outputs.found == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -72,31 +53,35 @@ jobs:
           cache: maven
 
       - name: Run backend tests
-        if: steps.backend.outputs.found == 'true'
         working-directory: repair-server
         run: mvn -B test
 
-      - name: Set up Node.js 20
-        if: steps.frontend.outputs.found == 'true'
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: repair-server/target/surefire-reports/
+          if-no-files-found: ignore
+
+  frontend-build:
+    name: frontend-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: repair-web/package-lock.json
 
-      - name: Install frontend dependencies
-        if: steps.frontend.outputs.found == 'true'
+      - name: Install dependencies
         working-directory: repair-web
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: npm ci
 
-      - name: Run frontend tests
-        if: steps.frontend.outputs.found == 'true'
+      - name: Type check and build
         working-directory: repair-web
-        run: npm test --if-present
-
-      - name: No test projects yet
-        if: steps.backend.outputs.found == 'false' && steps.frontend.outputs.found == 'false'
-        run: echo "repair-server 与 repair-web 尚无测试工程，本检查作为占位门禁通过。"
+        run: npm run build
