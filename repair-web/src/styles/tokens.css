@@ -7,100 +7,100 @@
 /* ---------- 1. 基础 Token（原始色阶） ---------- */
 :root {
   /* Blue */
-  --bx-blue-50: #EFF6FF;
-  --bx-blue-100: #DBEAFE;
-  --bx-blue-300: #93C5FD;
-  --bx-blue-400: #60A5FA;
-  --bx-blue-500: #3B82F6;
-  --bx-blue-600: #2563EB;
-  --bx-blue-700: #1D4ED8;
-  --bx-blue-800: #1E40AF;
-  --bx-blue-900: #1E3A8A;
+  --bx-blue-50: #eff6ff;
+  --bx-blue-100: #dbeafe;
+  --bx-blue-300: #93c5fd;
+  --bx-blue-400: #60a5fa;
+  --bx-blue-500: #3b82f6;
+  --bx-blue-600: #2563eb;
+  --bx-blue-700: #1d4ed8;
+  --bx-blue-800: #1e40af;
+  --bx-blue-900: #1e3a8a;
 
   /* Slate */
-  --bx-slate-50: #F8FAFC;
-  --bx-slate-100: #F1F5F9;
-  --bx-slate-150: #E9EFF8;
-  --bx-slate-200: #E2E8F0;
-  --bx-slate-300: #CBD5E1;
-  --bx-slate-400: #94A3B8;
-  --bx-slate-500: #64748B;
+  --bx-slate-50: #f8fafc;
+  --bx-slate-100: #f1f5f9;
+  --bx-slate-150: #e9eff8;
+  --bx-slate-200: #e2e8f0;
+  --bx-slate-300: #cbd5e1;
+  --bx-slate-400: #94a3b8;
+  --bx-slate-500: #64748b;
   --bx-slate-600: #475569;
   --bx-slate-700: #334155;
-  --bx-slate-800: #1E293B;
-  --bx-slate-900: #0F172A;
+  --bx-slate-800: #1e293b;
+  --bx-slate-900: #0f172a;
 
   /* Navy（深色主题表面） */
-  --bx-navy-950: #0B1220;
+  --bx-navy-950: #0b1220;
   --bx-navy-900: #111827;
-  --bx-navy-800: #16213A;
+  --bx-navy-800: #16213a;
   --bx-navy-700: #172554;
 
   /* Green */
-  --bx-green-100: #DCFCE7;
-  --bx-green-400: #4ADE80;
-  --bx-green-500: #22C55E;
-  --bx-green-600: #16A34A;
-  --bx-green-700: #15803D;
+  --bx-green-100: #dcfce7;
+  --bx-green-400: #4ade80;
+  --bx-green-500: #22c55e;
+  --bx-green-600: #16a34a;
+  --bx-green-700: #15803d;
 
   /* Amber */
-  --bx-amber-100: #FEF3C7;
-  --bx-amber-400: #FBBF24;
-  --bx-amber-500: #F59E0B;
-  --bx-amber-600: #D97706;
-  --bx-amber-700: #B45309;
+  --bx-amber-100: #fef3c7;
+  --bx-amber-400: #fbbf24;
+  --bx-amber-500: #f59e0b;
+  --bx-amber-600: #d97706;
+  --bx-amber-700: #b45309;
 
   /* Red */
-  --bx-red-100: #FEE2E2;
-  --bx-red-400: #F87171;
-  --bx-red-500: #EF4444;
-  --bx-red-600: #DC2626;
-  --bx-red-700: #B91C1C;
+  --bx-red-100: #fee2e2;
+  --bx-red-400: #f87171;
+  --bx-red-500: #ef4444;
+  --bx-red-600: #dc2626;
+  --bx-red-700: #b91c1c;
 
   /* Sky */
-  --bx-sky-50: #F0F9FF;
-  --bx-sky-100: #E0F2FE;
-  --bx-sky-200: #BAE6FD;
-  --bx-sky-300: #7DD3FC;
-  --bx-sky-400: #38BDF8;
-  --bx-sky-700: #0369A1;
+  --bx-sky-50: #f0f9ff;
+  --bx-sky-100: #e0f2fe;
+  --bx-sky-200: #bae6fd;
+  --bx-sky-300: #7dd3fc;
+  --bx-sky-400: #38bdf8;
+  --bx-sky-700: #0369a1;
   --bx-sky-800: #075985;
-  --bx-sky-900: #0C4A6E;
+  --bx-sky-900: #0c4a6e;
 }
 
 /* ---------- 2. 语义 Token · Light（默认） ---------- */
 :root,
-[data-theme="light"] {
+[data-theme='light'] {
   /* 品牌 */
   --bx-color-primary: var(--bx-blue-600);
   --bx-color-primary-hover: var(--bx-blue-700);
   --bx-color-primary-active: var(--bx-blue-800);
   --bx-color-primary-subtle: var(--bx-blue-50);
-  --bx-color-on-primary: #FFFFFF;
+  --bx-color-on-primary: #ffffff;
   --bx-color-secondary: var(--bx-blue-500);
   --bx-color-link: var(--bx-blue-600);
-  --bx-color-ring: rgba(37, 99, 235, .28);
+  --bx-color-ring: rgba(37, 99, 235, 0.28);
 
   /* 表面 */
   --bx-color-bg: var(--bx-slate-50);
-  --bx-color-surface: #FFFFFF;
-  --bx-color-surface-header: #FFFFFF;
-  --bx-color-surface-sidebar: #FFFFFF;
+  --bx-color-surface: #ffffff;
+  --bx-color-surface-header: #ffffff;
+  --bx-color-surface-sidebar: #ffffff;
   --bx-color-surface-sunken: var(--bx-slate-100);
   --bx-color-input-bg: var(--bx-slate-50);
-  --bx-color-th-bg: #FBFCFE;
+  --bx-color-th-bg: #fbfcfe;
   --bx-color-row-hover: var(--bx-slate-50);
   --bx-color-nav-active-bg: var(--bx-blue-50);
-  --bx-color-popover: #FFFFFF;
+  --bx-color-popover: #ffffff;
 
   /* 文字 */
   --bx-text-primary: var(--bx-slate-800);
   --bx-text-secondary: var(--bx-slate-600);
   --bx-text-caption: var(--bx-slate-500);
   --bx-text-disabled: var(--bx-slate-400);
-  --bx-text-on-primary: #FFFFFF;
+  --bx-text-on-primary: #ffffff;
   --bx-text-link: var(--bx-blue-600);
-  --bx-text-inverse: #FFFFFF;
+  --bx-text-inverse: #ffffff;
 
   /* 边框 */
   --bx-border-default: var(--bx-slate-200);
@@ -128,27 +128,27 @@
   --bx-color-neutral-bg: var(--bx-slate-150);
 
   /* 遮罩 */
-  --bx-mask-soft: rgba(15, 23, 42, .45);
-  --bx-mask-strong: rgba(15, 23, 42, .65);
+  --bx-mask-soft: rgba(15, 23, 42, 0.45);
+  --bx-mask-strong: rgba(15, 23, 42, 0.65);
 
   /* 阴影 */
-  --bx-shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
-  --bx-shadow-md: 0 4px 12px rgba(15, 23, 42, .08);
-  --bx-shadow-lg: 0 12px 32px rgba(15, 23, 42, .12);
+  --bx-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --bx-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --bx-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
   --bx-shadow-focus: 0 0 0 3px var(--bx-color-ring);
 }
 
 /* ---------- 3. 语义 Token · Dark ---------- */
-[data-theme="dark"],
+[data-theme='dark'],
 html.dark {
   --bx-color-primary: var(--bx-blue-600);
   --bx-color-primary-hover: var(--bx-blue-500);
   --bx-color-primary-active: var(--bx-blue-700);
   --bx-color-primary-subtle: var(--bx-blue-900);
-  --bx-color-on-primary: #FFFFFF;
+  --bx-color-on-primary: #ffffff;
   --bx-color-secondary: var(--bx-blue-500);
   --bx-color-link: var(--bx-blue-400);
-  --bx-color-ring: rgba(96, 165, 250, .38);
+  --bx-color-ring: rgba(96, 165, 250, 0.38);
 
   --bx-color-bg: var(--bx-navy-950);
   --bx-color-surface: var(--bx-navy-900);
@@ -165,7 +165,7 @@ html.dark {
   --bx-text-secondary: var(--bx-slate-300);
   --bx-text-caption: var(--bx-slate-400);
   --bx-text-disabled: var(--bx-slate-500);
-  --bx-text-on-primary: #FFFFFF;
+  --bx-text-on-primary: #ffffff;
   --bx-text-link: var(--bx-blue-400);
   --bx-text-inverse: var(--bx-navy-950);
 
@@ -179,32 +179,32 @@ html.dark {
 
   --bx-color-success: var(--bx-green-500);
   --bx-color-success-fg: var(--bx-green-400);
-  --bx-color-success-bg: rgba(34, 197, 94, .16);
+  --bx-color-success-bg: rgba(34, 197, 94, 0.16);
   --bx-color-warning: var(--bx-amber-500);
   --bx-color-warning-fg: var(--bx-amber-400);
-  --bx-color-warning-bg: rgba(245, 158, 11, .16);
+  --bx-color-warning-bg: rgba(245, 158, 11, 0.16);
   --bx-color-danger: var(--bx-red-500);
   --bx-color-danger-fg: var(--bx-red-400);
-  --bx-color-danger-bg: rgba(239, 68, 68, .16);
+  --bx-color-danger-bg: rgba(239, 68, 68, 0.16);
   --bx-color-info: var(--bx-sky-400);
   --bx-color-info-fg: var(--bx-blue-400);
-  --bx-color-info-bg: rgba(59, 130, 246, .16);
+  --bx-color-info-bg: rgba(59, 130, 246, 0.16);
   --bx-color-neutral-fg: var(--bx-slate-300);
-  --bx-color-neutral-bg: rgba(148, 163, 184, .16);
+  --bx-color-neutral-bg: rgba(148, 163, 184, 0.16);
 
-  --bx-mask-soft: rgba(0, 0, 0, .60);
-  --bx-mask-strong: rgba(0, 0, 0, .75);
+  --bx-mask-soft: rgba(0, 0, 0, 0.6);
+  --bx-mask-strong: rgba(0, 0, 0, 0.75);
 
-  --bx-shadow-sm: 0 1px 2px rgba(0, 0, 0, .50);
-  --bx-shadow-md: 0 4px 12px rgba(0, 0, 0, .45);
-  --bx-shadow-lg: 0 12px 32px rgba(0, 0, 0, .55);
+  --bx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --bx-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --bx-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
   --bx-shadow-focus: 0 0 0 3px var(--bx-color-ring);
 }
 
 /* ---------- 4. 字体 ---------- */
 :root {
-  --bx-font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
-  --bx-font-mono: "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
+  --bx-font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  --bx-font-mono: 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
   --bx-font-number: var(--bx-font-mono);
 
   --bx-text-12: 12px;
@@ -290,7 +290,7 @@ html.dark {
   --bx-duration-toast: 300ms;
 
   --bx-ease-out: ease-out;
-  --bx-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --bx-ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
   --bx-icon-sm: 16px;
   --bx-icon-md: 18px;
@@ -319,9 +319,9 @@ body {
   *,
   *::before,
   *::after {
-    animation-duration: .01ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }

@@ -246,6 +246,7 @@ class AuthServiceTest {
         when(passwordEncoder.matches(oldPassword, PASSWORD_HASH)).thenReturn(OLD_PASSWORD.equals(oldPassword));
         if (success) {
             when(passwordEncoder.encode(newPassword)).thenReturn("newHash");
+            when(userAccountMapper.updateById(account)).thenReturn(1);
             stubAuthorities(userId);
         }
 
@@ -271,6 +272,28 @@ class AuthServiceTest {
             verify(tokenStore, never()).save(any(), anyLong(), any());
             verify(auditLogService, never()).record(any(), any(), any(), any());
         }
+    }
+
+    /**
+     * 并发改密时乐观锁更新 0 行：返回 409，不签发 token、不写成功审计。
+     */
+    @Test
+    void changePasswordRejectsConcurrentUpdate() {
+        long userId = 100L;
+        UserAccount account = account(userId, "zhangsan");
+        when(userAccountMapper.selectById(userId)).thenReturn(account);
+        when(passwordEncoder.matches(OLD_PASSWORD, PASSWORD_HASH)).thenReturn(true);
+        when(passwordEncoder.encode("NewPass1!")).thenReturn("newHash");
+        when(userAccountMapper.updateById(account)).thenReturn(0);
+
+        assertThatThrownBy(() -> authService.changePassword(userId, OLD_PASSWORD, "NewPass1!"))
+                .isInstanceOf(BizException.class)
+                .extracting(ex -> ((BizException) ex).code(), ex -> ((BizException) ex).reason())
+                .containsExactly(BizCode.CONFLICT, "CONCURRENT_UPDATE");
+
+        verify(jwtUtil, never()).generate(any(), anyList(), anyList());
+        verify(tokenStore, never()).save(any(), anyLong(), any());
+        verify(auditLogService, never()).record(any(), any(), any(), any());
     }
 
     /**

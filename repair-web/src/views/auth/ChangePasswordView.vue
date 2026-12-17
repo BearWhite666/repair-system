@@ -117,7 +117,17 @@ async function submit() {
 
     <el-form ref="formRef" :model="form" :rules="rules" label-position="top" @submit.prevent="submit">
       <el-form-item label="当前密码" prop="oldPassword">
-        <el-input v-model="form.oldPassword" size="large" type="password" show-password autocomplete="current-password" />
+        <el-input
+          v-model="form.oldPassword"
+          size="large"
+          type="password"
+          show-password
+          autocomplete="current-password"
+          placeholder="请输入当前密码"
+        />
+        <template #error="{ error }">
+          <div id="old-password-error" role="alert" class="el-form-item__error">{{ error }}</div>
+        </template>
       </el-form-item>
       <el-form-item label="新密码" prop="newPassword" :error="fieldError">
         <el-input
@@ -126,7 +136,8 @@ async function submit() {
           type="password"
           show-password
           autocomplete="new-password"
-          aria-describedby="new-password-error"
+          placeholder="8–64 位，至少三类字符"
+          aria-describedby="password-rule"
           @input="fieldError = ''"
         />
         <template #error="{ error }">
@@ -140,7 +151,12 @@ async function submit() {
           type="password"
           show-password
           autocomplete="new-password"
+          placeholder="请再次输入新密码"
+          aria-describedby="password-rule"
         />
+        <template #error="{ error }">
+          <div id="confirm-password-error" role="alert" class="el-form-item__error">{{ error }}</div>
+        </template>
       </el-form-item>
 
       <div
@@ -152,7 +168,7 @@ async function submit() {
         <span>{{ errorMessage }}</span>
       </div>
 
-      <p class="mb-4 text-caption text-ink-caption">
+      <p id="password-rule" class="mb-4 text-caption text-ink-caption">
         8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。
       </p>
 

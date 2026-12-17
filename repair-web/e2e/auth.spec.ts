@@ -16,7 +16,9 @@ async function shot(page: Page, name: string) {
   fs.mkdirSync(EVIDENCE_DIR, { recursive: true })
   // Iconify 图标运行时拉取，等 SVG 出现再截图，避免证据里出现空图标
   await page
-    .waitForFunction(() => document.querySelectorAll('.iconify svg, svg.iconify').length > 0, undefined, { timeout: 5000 })
+    .waitForFunction(() => document.querySelectorAll('.iconify svg, svg.iconify').length > 0, undefined, {
+      timeout: 5000,
+    })
     .catch(() => undefined)
   await page.screenshot({ path: path.join(EVIDENCE_DIR, `${name}.png`), fullPage: true })
 }

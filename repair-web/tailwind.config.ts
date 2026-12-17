@@ -68,14 +68,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: [
-          '"Noto Sans SC"',
-          '"PingFang SC"',
-          '"Microsoft YaHei"',
-          '"Segoe UI"',
-          'system-ui',
-          'sans-serif',
-        ],
+        sans: ['"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', '"Segoe UI"', 'system-ui', 'sans-serif'],
         mono: ['"Fira Code"', '"Cascadia Code"', 'Consolas', 'monospace'],
       },
       fontSize: {

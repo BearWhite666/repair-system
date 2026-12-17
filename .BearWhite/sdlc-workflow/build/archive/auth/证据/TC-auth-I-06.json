@@ -1,0 +1,56 @@
+[ {
+  "step" : "登录后 token 在 allowlist → 当前用户",
+  "method" : "GET",
+  "path" : "/api/auth/me",
+  "requestBody" : null,
+  "status" : 200,
+  "response" : {
+    "code" : 0,
+    "message" : "ok",
+    "data" : {
+      "id" : 2,
+      "username" : "reporter1",
+      "displayName" : "reporter1",
+      "roles" : [ "REPORTER" ],
+      "permissions" : [ "ACCEPTANCE_SUBMIT", "AI_DIAGNOSE", "FAQ_VIEW", "NOTIFICATION_VIEW", "REPORT_CREATE", "TICKET_CHAT", "TICKET_VIEW_SELF" ],
+      "mustChangePassword" : false
+    },
+    "traceId" : "249bd01b6a724fc39c615b3cb2d659f7"
+  }
+}, {
+  "step" : "删除 Redis jti 后 → 当前用户",
+  "method" : "GET",
+  "path" : "/api/auth/me",
+  "requestBody" : null,
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "TOKEN_INVALID: 登录已失效",
+    "data" : null,
+    "traceId" : "e4d8d668b74d41ff868a9963fc50fab6"
+  }
+}, {
+  "step" : "登出（删除 Redis jti）",
+  "method" : "POST",
+  "path" : "/api/auth/logout",
+  "requestBody" : null,
+  "status" : 200,
+  "response" : {
+    "code" : 0,
+    "message" : "ok",
+    "data" : null,
+    "traceId" : "9270e91e74404603a7c5da58bb8844fa"
+  }
+}, {
+  "step" : "登出后旧 token → 当前用户",
+  "method" : "GET",
+  "path" : "/api/auth/me",
+  "requestBody" : null,
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "TOKEN_INVALID: 登录已失效",
+    "data" : null,
+    "traceId" : "f55db9ce2cd549c08e0d8cbf10da29f2"
+  }
+} ]

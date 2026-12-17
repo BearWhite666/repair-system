@@ -110,7 +110,7 @@ async function submit() {
     </el-form>
 
     <template #footer>
-      <p class="mt-4 text-caption text-ink-caption">账号由管理员分配；首次登录需修改初始密码。</p>
+      <p class="mt-4 text-caption text-ink-caption">首次登录需修改初始密码；账号问题请联系管理员。</p>
     </template>
   </AuthShell>
 </template>

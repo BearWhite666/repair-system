@@ -1,0 +1,40 @@
+[ {
+  "step" : "首登未改密 → 业务接口",
+  "method" : "GET",
+  "path" : "/api/reports/form-options",
+  "requestBody" : null,
+  "status" : 403,
+  "response" : {
+    "code" : 40302,
+    "message" : "PASSWORD_CHANGE_REQUIRED: 请先修改初始密码",
+    "data" : null,
+    "traceId" : "288c466375654a2e85de54840c90d9df"
+  }
+}, {
+  "step" : "首登未改密 → 管理员接口",
+  "method" : "GET",
+  "path" : "/api/admin/users",
+  "requestBody" : null,
+  "status" : 403,
+  "response" : {
+    "code" : 40302,
+    "message" : "PASSWORD_CHANGE_REQUIRED: 请先修改初始密码",
+    "data" : null,
+    "traceId" : "4413ea43d7d54d38ab34ce6a75e50058"
+  }
+}, {
+  "step" : "首登未改密 → 改密接口（当前密码错误，证明请求已进入服务层）",
+  "method" : "POST",
+  "path" : "/api/auth/change-password",
+  "requestBody" : {
+    "oldPassword" : "WrongPass1!",
+    "newPassword" : "NewPass1!"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 当前密码错误",
+    "data" : null,
+    "traceId" : "093c0d364d684dfc9d82816329ea28a9"
+  }
+} ]

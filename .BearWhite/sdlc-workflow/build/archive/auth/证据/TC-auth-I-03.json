@@ -1,0 +1,13 @@
+[ {
+  "step" : "REPORTER 调管理员接口",
+  "method" : "GET",
+  "path" : "/api/admin/users",
+  "requestBody" : null,
+  "status" : 403,
+  "response" : {
+    "code" : 40301,
+    "message" : "FORBIDDEN: 无权限",
+    "data" : null,
+    "traceId" : "84136c5e150a40b08e1565ba621b07f6"
+  }
+} ]

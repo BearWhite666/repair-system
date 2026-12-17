@@ -1,0 +1,267 @@
+{
+  "matrix" : [ {
+    "step" : "未登录 → 当前用户",
+    "request" : "GET /api/auth/me",
+    "status" : 401,
+    "code" : 40101,
+    "expectedStatus" : 401,
+    "expectedCode" : 40101,
+    "message" : "TOKEN_INVALID: 登录已失效",
+    "response" : {
+      "code" : 40101,
+      "message" : "TOKEN_INVALID: 登录已失效",
+      "data" : null,
+      "traceId" : "f49bcdd6ebe24d06b73d3570b661a91b"
+    }
+  }, {
+    "step" : "未登录 → 管理员接口",
+    "request" : "GET /api/admin/users",
+    "status" : 401,
+    "code" : 40101,
+    "expectedStatus" : 401,
+    "expectedCode" : 40101,
+    "message" : "TOKEN_INVALID: 登录已失效",
+    "response" : {
+      "code" : 40101,
+      "message" : "TOKEN_INVALID: 登录已失效",
+      "data" : null,
+      "traceId" : "bdedbd58108c476199b22dac8cb6e5d2"
+    }
+  }, {
+    "step" : "未登录 → 改密",
+    "request" : "POST /api/auth/change-password",
+    "status" : 401,
+    "code" : 40101,
+    "expectedStatus" : 401,
+    "expectedCode" : 40101,
+    "message" : "TOKEN_INVALID: 登录已失效",
+    "response" : {
+      "code" : 40101,
+      "message" : "TOKEN_INVALID: 登录已失效",
+      "data" : null,
+      "traceId" : "be7d4b219df44fd0abac3c37e11d9e08"
+    }
+  }, {
+    "step" : "REPORTER → 管理员接口",
+    "request" : "GET /api/admin/users",
+    "status" : 403,
+    "code" : 40301,
+    "expectedStatus" : 403,
+    "expectedCode" : 40301,
+    "message" : "FORBIDDEN: 无权限",
+    "response" : {
+      "code" : 40301,
+      "message" : "FORBIDDEN: 无权限",
+      "data" : null,
+      "traceId" : "f8990e3432c842acacabf3dfe3f86f77"
+    }
+  }, {
+    "step" : "WORKER → 管理员接口",
+    "request" : "GET /api/admin/users",
+    "status" : 403,
+    "code" : 40301,
+    "expectedStatus" : 403,
+    "expectedCode" : 40301,
+    "message" : "FORBIDDEN: 无权限",
+    "response" : {
+      "code" : 40301,
+      "message" : "FORBIDDEN: 无权限",
+      "data" : null,
+      "traceId" : "6fcc3ce05d594e92bcd312aad32208c6"
+    }
+  }, {
+    "step" : "首登未改密 → 业务接口",
+    "request" : "GET /api/reports/form-options",
+    "status" : 403,
+    "code" : 40302,
+    "expectedStatus" : 403,
+    "expectedCode" : 40302,
+    "message" : "PASSWORD_CHANGE_REQUIRED: 请先修改初始密码",
+    "response" : {
+      "code" : 40302,
+      "message" : "PASSWORD_CHANGE_REQUIRED: 请先修改初始密码",
+      "data" : null,
+      "traceId" : "f3f08b5b94f84e81bf6647cd4e353208"
+    }
+  }, {
+    "step" : "首登未改密 → 管理员接口",
+    "request" : "GET /api/admin/users",
+    "status" : 403,
+    "code" : 40302,
+    "expectedStatus" : 403,
+    "expectedCode" : 40302,
+    "message" : "PASSWORD_CHANGE_REQUIRED: 请先修改初始密码",
+    "response" : {
+      "code" : 40302,
+      "message" : "PASSWORD_CHANGE_REQUIRED: 请先修改初始密码",
+      "data" : null,
+      "traceId" : "48acb46258e64a20ba3c625bb9703be6"
+    }
+  }, {
+    "step" : "首登未改密 → 当前用户",
+    "request" : "GET /api/auth/me",
+    "status" : 200,
+    "code" : 0,
+    "expectedStatus" : 200,
+    "expectedCode" : 0,
+    "message" : "ok",
+    "response" : {
+      "code" : 0,
+      "message" : "ok",
+      "data" : {
+        "id" : 3,
+        "username" : "first1",
+        "displayName" : "first1",
+        "roles" : [ "REPORTER" ],
+        "permissions" : [ "ACCEPTANCE_SUBMIT", "AI_DIAGNOSE", "FAQ_VIEW", "NOTIFICATION_VIEW", "REPORT_CREATE", "TICKET_CHAT", "TICKET_VIEW_SELF" ],
+        "mustChangePassword" : true
+      },
+      "traceId" : "2d2acad68a4843d89aa491679703dcfc"
+    }
+  }, {
+    "step" : "REPORTER → 当前用户",
+    "request" : "GET /api/auth/me",
+    "status" : 200,
+    "code" : 0,
+    "expectedStatus" : 200,
+    "expectedCode" : 0,
+    "message" : "ok",
+    "response" : {
+      "code" : 0,
+      "message" : "ok",
+      "data" : {
+        "id" : 2,
+        "username" : "reporter1",
+        "displayName" : "reporter1",
+        "roles" : [ "REPORTER" ],
+        "permissions" : [ "ACCEPTANCE_SUBMIT", "AI_DIAGNOSE", "FAQ_VIEW", "NOTIFICATION_VIEW", "REPORT_CREATE", "TICKET_CHAT", "TICKET_VIEW_SELF" ],
+        "mustChangePassword" : false
+      },
+      "traceId" : "647bd4c818d841969f84859770477bac"
+    }
+  }, {
+    "step" : "WORKER → 当前用户",
+    "request" : "GET /api/auth/me",
+    "status" : 200,
+    "code" : 0,
+    "expectedStatus" : 200,
+    "expectedCode" : 0,
+    "message" : "ok",
+    "response" : {
+      "code" : 0,
+      "message" : "ok",
+      "data" : {
+        "id" : 4,
+        "username" : "worker1",
+        "displayName" : "worker1",
+        "roles" : [ "WORKER" ],
+        "permissions" : [ "INVENTORY_USE", "NOTIFICATION_VIEW", "ON_DUTY_TOGGLE", "TASK_COMPLETE", "TASK_RETURN", "TASK_VIEW_SELF", "TICKET_CHAT", "TICKET_VIEW_ASSIGNED", "TRANSFER_REQUEST" ],
+        "mustChangePassword" : false
+      },
+      "traceId" : "e8d8260563f445da860f5e8048a62a68"
+    }
+  }, {
+    "step" : "ADMIN → 当前用户",
+    "request" : "GET /api/auth/me",
+    "status" : 200,
+    "code" : 0,
+    "expectedStatus" : 200,
+    "expectedCode" : 0,
+    "message" : "ok",
+    "response" : {
+      "code" : 0,
+      "message" : "ok",
+      "data" : {
+        "id" : 5,
+        "username" : "admin1",
+        "displayName" : "admin1",
+        "roles" : [ "ADMIN" ],
+        "permissions" : [ "ASSESSMENT_VIEW", "AUDIT_VIEW", "CATEGORY_MANAGE", "DASHBOARD_VIEW", "DISPATCH_MANAGE", "INVENTORY_MANAGE", "KB_MANAGE", "NOTIFICATION_VIEW", "SLA_MANAGE", "TICKET_VIEW_ALL", "TRANSFER_APPROVE", "USER_MANAGE" ],
+        "mustChangePassword" : false
+      },
+      "traceId" : "712682e11bed45a6abee1cea9827a368"
+    }
+  }, {
+    "step" : "ADMIN → 管理员路径（接口未实现，只验证不被 401/403 拦截）",
+    "request" : "GET /api/admin/users",
+    "status" : 500,
+    "code" : 50001,
+    "expectedStatus" : null,
+    "expectedCode" : null,
+    "message" : "INTERNAL_ERROR",
+    "response" : {
+      "code" : 50001,
+      "message" : "INTERNAL_ERROR",
+      "data" : null,
+      "traceId" : "ec87f9bdbbc941d690275a3623149ef3"
+    }
+  }, {
+    "step" : "篡改签名 → 当前用户",
+    "request" : "GET /api/auth/me",
+    "status" : 401,
+    "code" : 40101,
+    "expectedStatus" : 401,
+    "expectedCode" : 40101,
+    "message" : "TOKEN_INVALID: 登录已失效",
+    "response" : {
+      "code" : 40101,
+      "message" : "TOKEN_INVALID: 登录已失效",
+      "data" : null,
+      "traceId" : "c625153dc90b412b9344015c811c96cd"
+    }
+  }, {
+    "step" : "过期令牌 → 当前用户",
+    "request" : "GET /api/auth/me",
+    "status" : 401,
+    "code" : 40101,
+    "expectedStatus" : 401,
+    "expectedCode" : 40101,
+    "message" : "TOKEN_INVALID: 登录已失效",
+    "response" : {
+      "code" : 40101,
+      "message" : "TOKEN_INVALID: 登录已失效",
+      "data" : null,
+      "traceId" : "965c534d15c749a0a8f6f4a67cc3397d"
+    }
+  }, {
+    "step" : "账号被禁用后的旧令牌 → 当前用户",
+    "request" : "GET /api/auth/me",
+    "status" : 401,
+    "code" : 40101,
+    "expectedStatus" : 401,
+    "expectedCode" : 40101,
+    "message" : "TOKEN_INVALID: 登录已失效",
+    "response" : {
+      "code" : 40101,
+      "message" : "TOKEN_INVALID: 登录已失效",
+      "data" : null,
+      "traceId" : "c14d26d37f2c4d50ac4929c0f2e8125d"
+    }
+  } ],
+  "jwt" : {
+    "alg" : "HS256",
+    "iss" : "campus-repair",
+    "claims" : [ "sub", "iss", "roles", "perms", "tv", "mcp", "jti", "iat", "exp" ],
+    "lifetimeSeconds" : 7200
+  },
+  "bcrypt" : [ {
+    "username" : "admin",
+    "hashPrefix" : "$2a$12$"
+  }, {
+    "username" : "reporter1",
+    "hashPrefix" : "$2a$12$"
+  }, {
+    "username" : "first1",
+    "hashPrefix" : "$2a$12$"
+  }, {
+    "username" : "worker1",
+    "hashPrefix" : "$2a$12$"
+  }, {
+    "username" : "admin1",
+    "hashPrefix" : "$2a$12$"
+  }, {
+    "username" : "disabled1",
+    "hashPrefix" : "$2a$12$"
+  } ],
+  "responseFieldNames" : [ "code", "data", "displayName", "id", "message", "mustChangePassword", "permissions", "roles", "traceId", "username" ]
+}

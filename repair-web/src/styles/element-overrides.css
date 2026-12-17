@@ -81,7 +81,9 @@ html.dark {
 .el-input__wrapper.is-focus,
 .el-textarea__inner:focus {
   background-color: var(--bx-color-surface);
-  box-shadow: 0 0 0 1px var(--bx-border-focus) inset, var(--bx-shadow-focus);
+  box-shadow:
+    0 0 0 1px var(--bx-border-focus) inset,
+    var(--bx-shadow-focus);
 }
 
 .el-form-item.is-success .el-input__wrapper {
@@ -95,7 +97,9 @@ html.dark {
 /* 校验态获得焦点时仍保留 3px 焦点环（覆盖校验态边框）。 */
 .el-form-item.is-success .el-input__wrapper.is-focus,
 .el-form-item.is-error .el-input__wrapper.is-focus {
-  box-shadow: 0 0 0 1px var(--bx-border-focus) inset, var(--bx-shadow-focus);
+  box-shadow:
+    0 0 0 1px var(--bx-border-focus) inset,
+    var(--bx-shadow-focus);
 }
 
 .el-input.is-disabled .el-input__wrapper {
@@ -120,4 +124,16 @@ html.dark {
 
 .el-form-item__label {
   font-weight: var(--bx-font-medium);
+}
+
+/* 移动端触控目标：design.md §9.1 要求 ≥44px；Element Plus large 默认 40px。 */
+@media (max-width: 767px) {
+  .el-input--large .el-input__wrapper,
+  .el-select--large .el-select__wrapper {
+    min-height: 44px;
+  }
+
+  .el-button--large {
+    min-height: 44px;
+  }
 }
