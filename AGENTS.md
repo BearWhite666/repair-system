@@ -6,7 +6,9 @@
 - 图标方案明细为：`@iconify/vue`
 - 当前项目使用的 CSS 方案为：Tailwind CSS
 - 本项目的设计规范资产位于：`.BearWhite/sdlc-workflow/ui/design.md`
+- 本项目的 UI 决策记录位于：`.BearWhite/sdlc-workflow/ui/UI-UX-Pro-Max决策记录.md`
 - 本项目的 CSS 配置文件位于：`repair-web/tailwind.config.ts`（与 `repair-web/src/styles/tokens.css`）
+- 页面级布局决策写在功能设计 §3.1，`design.md` 只写项目级 Token、组件规范与全局布局规则
 - 图标只能来自上述图标方案；严禁使用 Emoji 作为图标，严禁自行切换图标方案
 - UI 代码必须同时遵守 UI 底线规范与本项目 `design.md` 的 Token 体系
 
@@ -22,7 +24,8 @@
 ## 文档模型
 
 - 架构工作文档：`architecture/架构设计.md`（系统上下文、包图、部署）、`architecture/接口文档.md`（API 维护视图）、`architecture/数据库表.md`（表维护视图）与 `architecture/功能实现索引.md`（功能增量定位）。
-- 功能设计：`build/<feature>/功能设计.md`，保留流程、文件、类/算法增量，以及接口/数据库/测试的设计视图（§5/§6/§7）；设计评审只看功能设计。
+- 功能设计：`build/<feature>/功能设计.md`，保留流程、文件、类/算法增量、§3.1 前端 UI 增量（页面合同、布局决策、组件清单、Pro Max 引用、视觉验证计划），以及接口/数据库/测试的设计视图（§5/§6/§7）；设计评审只看功能设计。
+- UI 记录分工：`ui/design.md` 只写项目级 Token、组件规范（含已批准新增组件）与 §9.1 全局布局规则；页面级布局写在功能设计 §3.1；`ui/UI-UX-Pro-Max决策记录.md` 追加记录所有 Pro Max 查询与采纳决策；视觉门证据写 `build/<feature>/证据/视觉审查.md` 与 `证据/视觉截图/`。
 - 接口、表与测试各有两份同源视图：设计视图在功能设计 §5/§6/§7，维护视图在 `architecture/接口文档.md`、`architecture/数据库表.md`、`tests/测试计划.md`；两处内容一致，改动必须同次同步。后续维护代码/测试看维护视图。
 - 测试计划：`tests/测试计划.md` 按模块/功能往下写，慢慢补全，包含覆盖准则、用例挑选方法与 TC；每个功能的测试报告放 `build/<feature>/测试报告.md`，不写全局测试报告，不建缺陷台账。
 - `build/` 只放当前功能与归档：完成的功能放 `build/archive/<feature>/`（功能设计、测试报告、功能归档），不与当前功能混放。
@@ -33,3 +36,13 @@
 - 需求文档已有业务/边界/异常流程图；功能设计只写实现流程，不重画需求流程图。
 - `state.md` 由 Agent 维护和使用，用户主要看顶部状态；`traceability.md` 由 Agent 维护，用户在大项目中用它定位关系。
 - 每个功能完成后归档到 `build/archive/<feature>/`，并在 `architecture/功能实现索引.md` 更新状态；每 3–5 个功能刷新一次架构设计快照。
+
+## CI 与静态检查
+
+- 前端检查：`npm run lint`（ESLint）、`npm run format:check`（Prettier）、`npm run stylelint`（CSS 语法）、`npm run test:unit`（Vitest）、`npx playwright test`（E2E）。
+- 后端检查：`mvn -B test`、`mvn checkstyle:check`、`mvn -B test -Dtest=ArchitectureTest`、`IT_DB_URL=... mvn -B test -Dtest=AuthMySqlIntegrationTest`。
+- CI job：`branch-up-to-date`、`backend-tests`、`backend-static`、`backend-integration`、`frontend-build`、`frontend-lint`、`frontend-unit`、`frontend-e2e`。
+- `backend-tests` 跑 H2 全量（跳过 MySQL 集成）；`backend-integration` 只跑 `AuthMySqlIntegrationTest`（真实 MySQL + Redis）。
+- 新增 job 先在 main 跑绿并观察 2–3 个 PR，再加入 required checks；不要先设 required 再合并 workflow。
+- 新项目或检查一次通过时直接进入 required；只有遗留存量未清零时才需要临时报告模式。
+- ArchUnit 直接校验包依赖，不使用冻结文件；新违规直接失败。

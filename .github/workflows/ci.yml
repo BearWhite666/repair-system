@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -90,8 +90,252 @@ jobs:
 
       - name: Install dependencies
         working-directory: repair-web
-        run: npm ci
+        run: npm ci --prefer-offline --no-audit
 
       - name: Type check and build
         working-directory: repair-web
         run: npm run build
+
+  frontend-lint:
+    name: frontend-lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: repair-web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: repair-web
+        run: npm ci --prefer-offline --no-audit
+
+      - name: ESLint
+        working-directory: repair-web
+        run: npm run lint
+
+      - name: Prettier check
+        working-directory: repair-web
+        run: npm run format:check
+
+      - name: Stylelint
+        working-directory: repair-web
+        run: npm run stylelint
+
+  backend-static:
+    name: backend-static
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Checkstyle
+        working-directory: repair-server
+        run: mvn -B checkstyle:check
+
+      - name: ArchUnit
+        working-directory: repair-server
+        run: mvn -B test -Dtest=ArchitectureTest
+
+  frontend-unit:
+    name: frontend-unit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: repair-web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: repair-web
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Unit tests
+        working-directory: repair-web
+        run: npm run test:unit
+
+  backend-integration:
+    name: backend-integration
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: repair_it
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run MySQL integration tests
+        working-directory: repair-server
+        env:
+          IT_DB_URL: jdbc:mysql://127.0.0.1:3306/repair_it?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+          IT_DB_USERNAME: root
+          IT_DB_PASSWORD: root
+          REDIS_HOST: 127.0.0.1
+          REDIS_PORT: '6379'
+        run: mvn -B test -Dtest=AuthMySqlIntegrationTest
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-surefire-reports
+          path: repair-server/target/surefire-reports/
+          if-no-files-found: ignore
+
+  frontend-e2e:
+    name: frontend-e2e
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: repair_e2e
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: repair-web/package-lock.json
+
+      - name: Build backend
+        working-directory: repair-server
+        run: mvn -B -DskipTests package
+
+      - name: Start backend
+        working-directory: repair-server
+        env:
+          DB_URL: jdbc:mysql://127.0.0.1:3306/repair_e2e?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+          DB_USERNAME: root
+          DB_PASSWORD: root
+          REDIS_HOST: 127.0.0.1
+          REDIS_PORT: '6379'
+        run: |
+          nohup java -jar target/repair-server-0.1.0-SNAPSHOT.jar --server.port=18080 > backend.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:18080/actuator/health > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat backend.log
+          exit 1
+
+      - name: Seed E2E accounts
+        working-directory: repair-server
+        run: |
+          docker run --rm --network host -i mysql:8.0 \
+            mysql --default-character-set=utf8mb4 -h127.0.0.1 -P3306 -uroot -proot repair_e2e \
+            < src/test/resources/e2e-seed.sql
+
+      - name: Install dependencies
+        working-directory: repair-web
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Install Playwright browser
+        working-directory: repair-web
+        run: npx playwright install --with-deps chromium
+
+      - name: Start frontend
+        working-directory: repair-web
+        env:
+          VITE_API_TARGET: http://127.0.0.1:18080
+        run: |
+          nohup npm run dev -- --port 5174 --host 127.0.0.1 > frontend.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:5174 > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat frontend.log
+          exit 1
+
+      - name: Run E2E
+        working-directory: repair-web
+        env:
+          E2E_BASE_URL: http://127.0.0.1:5174
+          E2E_EVIDENCE_DIR: test-results/evidence
+        run: npx playwright test
+
+      - name: Upload E2E evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-evidence
+          path: |
+            repair-web/test-results/
+            repair-web/playwright-report/
+          if-no-files-found: ignore
