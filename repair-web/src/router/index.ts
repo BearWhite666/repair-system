@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { resolveNavigation } from '@/router/guard'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -20,26 +21,6 @@ const router = createRouter({
   ],
 })
 
-router.beforeEach(async (to) => {
-  const auth = useAuthStore()
-  if (to.meta.requiresAuth && !auth.token) {
-    return { name: 'login', query: { redirect: to.fullPath } }
-  }
-  if (auth.token && !auth.user) {
-    try {
-      await auth.fetchMe()
-    } catch {
-      await auth.logout()
-      return { name: 'login' }
-    }
-  }
-  if (auth.mustChangePassword && to.name !== 'change-password') {
-    return { name: 'change-password' }
-  }
-  if (to.name === 'login' && auth.token) {
-    return { name: 'home' }
-  }
-  return true
-})
+router.beforeEach((to) => resolveNavigation(to, useAuthStore()))
 
 export default router

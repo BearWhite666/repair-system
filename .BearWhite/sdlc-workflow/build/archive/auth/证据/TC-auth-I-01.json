@@ -1,0 +1,28 @@
+[ {
+  "step" : "合法 REPORTER 登录",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "reporter1",
+    "password" : "Init#12345"
+  },
+  "status" : 200,
+  "response" : {
+    "code" : 0,
+    "message" : "ok",
+    "data" : {
+      "token" : "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwiaXNzIjoiY2FtcHVzLXJlcGFpciIsInJvbGVzIjpbIlJFUE9SVEVSIl0sInBlcm1zIjpbIkFDQ0VQVEFOQ0VfU1VCTUlUIiwiQUlfRElBR05PU0UiLCJGQVFfVklFVyIsIk5PVElGSUNBVElPTl9WSUVXIiwiUkVQT1JUX0NSRUFURSIsIlRJQ0tFVF9DSEFUIiwiVElDS0VUX1ZJRVdfU0VMRiJdLCJ0diI6MCwibWNwIjpmYWxzZSwianRpIjoiYjAwYmI5ZGItZTBiNC00OTlmLThmMDItNTQyYzA4NWFlYWUxIiwiaWF0IjoxNzk3MjQ4MDkxLCJleHAiOjE3OTcyNTUyOTF9.FbKUCM5VYv1v6klTu7FzYzKoj3A74YKx16qAf1bRpq4",
+      "tokenType" : "Bearer",
+      "expiresIn" : 7200,
+      "user" : {
+        "id" : 2,
+        "username" : "reporter1",
+        "displayName" : "reporter1",
+        "roles" : [ "REPORTER" ],
+        "permissions" : [ "ACCEPTANCE_SUBMIT", "AI_DIAGNOSE", "FAQ_VIEW", "NOTIFICATION_VIEW", "REPORT_CREATE", "TICKET_CHAT", "TICKET_VIEW_SELF" ],
+        "mustChangePassword" : false
+      }
+    },
+    "traceId" : "541e32ebeb54488bba8ae68f6c2ae218"
+  }
+} ]

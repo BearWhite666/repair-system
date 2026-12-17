@@ -134,7 +134,10 @@ public class AuthService {
         assertPasswordPolicy(newPassword, user.getUsername());
 
         user.changePassword(passwordEncoder.encode(newPassword));
-        userAccountMapper.updateById(user);
+        int updated = userAccountMapper.updateById(user);
+        if (updated == 0) {
+            throw new BizException(BizCode.CONFLICT, "CONCURRENT_UPDATE", "账号已被其他操作修改，请重试");
+        }
         LoginResult result = issueToken(user);
         auditLogService.record("CHANGE_PASSWORD", userId, "SUCCESS", "self-service");
         return result;

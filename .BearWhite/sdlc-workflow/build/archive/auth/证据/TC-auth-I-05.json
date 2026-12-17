@@ -1,0 +1,82 @@
+[ {
+  "step" : "首登未改密提交合规新密码",
+  "method" : "POST",
+  "path" : "/api/auth/change-password",
+  "requestBody" : {
+    "oldPassword" : "Init#12345",
+    "newPassword" : "NewPass1!"
+  },
+  "status" : 200,
+  "response" : {
+    "code" : 0,
+    "message" : "ok",
+    "data" : {
+      "token" : "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIzIiwiaXNzIjoiY2FtcHVzLXJlcGFpciIsInJvbGVzIjpbIlJFUE9SVEVSIl0sInBlcm1zIjpbIkFDQ0VQVEFOQ0VfU1VCTUlUIiwiQUlfRElBR05PU0UiLCJGQVFfVklFVyIsIk5PVElGSUNBVElPTl9WSUVXIiwiUkVQT1JUX0NSRUFURSIsIlRJQ0tFVF9DSEFUIiwiVElDS0VUX1ZJRVdfU0VMRiJdLCJ0diI6MSwibWNwIjpmYWxzZSwianRpIjoiZmY2ZmZhMjQtOTM3My00ODE3LWFkNTAtNzk0NmZmNTZiN2I1IiwiaWF0IjoxNzk3MjQ4MDk2LCJleHAiOjE3OTcyNTUyOTZ9.yuJU6qgsAWG2umCMFonDhc25tFY7rlX7R4zf1NaAjPU",
+      "tokenType" : "Bearer",
+      "expiresIn" : 7200,
+      "user" : {
+        "id" : 3,
+        "username" : "first1",
+        "displayName" : "first1",
+        "roles" : [ "REPORTER" ],
+        "permissions" : [ "ACCEPTANCE_SUBMIT", "AI_DIAGNOSE", "FAQ_VIEW", "NOTIFICATION_VIEW", "REPORT_CREATE", "TICKET_CHAT", "TICKET_VIEW_SELF" ],
+        "mustChangePassword" : false
+      }
+    },
+    "traceId" : "08dd03a572734dd1b6633cd2b0924e62"
+  }
+}, {
+  "step" : "再用初始密码登录",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "first1",
+    "password" : "Init#12345"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "99a3f7018772475385da5091942c964c"
+  }
+}, {
+  "step" : "用新密码登录",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "first1",
+    "password" : "NewPass1!"
+  },
+  "status" : 200,
+  "response" : {
+    "code" : 0,
+    "message" : "ok",
+    "data" : {
+      "token" : "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIzIiwiaXNzIjoiY2FtcHVzLXJlcGFpciIsInJvbGVzIjpbIlJFUE9SVEVSIl0sInBlcm1zIjpbIkFDQ0VQVEFOQ0VfU1VCTUlUIiwiQUlfRElBR05PU0UiLCJGQVFfVklFVyIsIk5PVElGSUNBVElPTl9WSUVXIiwiUkVQT1JUX0NSRUFURSIsIlRJQ0tFVF9DSEFUIiwiVElDS0VUX1ZJRVdfU0VMRiJdLCJ0diI6MSwibWNwIjpmYWxzZSwianRpIjoiZjQwYmQ1MGYtNTNlNi00ZTUwLWE5ZWUtZjM3NDA4NmE0ZmYxIiwiaWF0IjoxNzk3MjQ4MDk3LCJleHAiOjE3OTcyNTUyOTd9.VE1gmBU8ba4TnGz48B-n1k3hW6D5RTagLjlpydWN-9E",
+      "tokenType" : "Bearer",
+      "expiresIn" : 7200,
+      "user" : {
+        "id" : 3,
+        "username" : "first1",
+        "displayName" : "first1",
+        "roles" : [ "REPORTER" ],
+        "permissions" : [ "ACCEPTANCE_SUBMIT", "AI_DIAGNOSE", "FAQ_VIEW", "NOTIFICATION_VIEW", "REPORT_CREATE", "TICKET_CHAT", "TICKET_VIEW_SELF" ],
+        "mustChangePassword" : false
+      }
+    },
+    "traceId" : "992ce27890db410db1790dae0120af0d"
+  }
+}, {
+  "step" : "改密前的 token 访问当前用户",
+  "method" : "GET",
+  "path" : "/api/auth/me",
+  "requestBody" : null,
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "TOKEN_INVALID: 登录已失效",
+    "data" : null,
+    "traceId" : "904b9ade674c4dad8dc5dc98d2144144"
+  }
+} ]

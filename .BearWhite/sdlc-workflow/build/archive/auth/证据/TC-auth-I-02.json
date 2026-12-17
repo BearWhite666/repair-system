@@ -1,0 +1,271 @@
+[ {
+  "step" : "合法账号输入错误密码",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "reporter1",
+    "password" : "WrongPass1!"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "b1547b542fb84d3c8e13bb944faac310"
+  }
+}, {
+  "step" : "不存在的账号",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "no_such_user",
+    "password" : "Init#12345"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "981981e49ce146c092fa13ebcbac13ca"
+  }
+}, {
+  "step" : "禁用账号 + 正确密码",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "disabled1",
+    "password" : "Init#12345"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "2485fcbcb88f431b80e63cbaa4a85661"
+  }
+}, {
+  "step" : "禁用账号 + 错误密码",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "disabled1",
+    "password" : "WrongPass1!"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "8762e738b8db47beb6575910d00a4dbc"
+  }
+}, {
+  "step" : "连续输错第 1 次",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "worker1",
+    "password" : "WrongPass1!"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "0f0d26fcb5c6473dbf17de750c9c1f77"
+  }
+}, {
+  "step" : "连续输错第 2 次",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "worker1",
+    "password" : "WrongPass1!"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "b505c4afed354c1a91bebfff01c89230"
+  }
+}, {
+  "step" : "连续输错第 3 次",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "worker1",
+    "password" : "WrongPass1!"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "ef4aeb8a2ade4e57913a9ce5b55b4d76"
+  }
+}, {
+  "step" : "连续输错第 4 次",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "worker1",
+    "password" : "WrongPass1!"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "e46e54a02d964545b901912406dcd7c1"
+  }
+}, {
+  "step" : "连续输错第 5 次",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "worker1",
+    "password" : "WrongPass1!"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "9e98a126764b4ef7a0fa06759ff0ae33"
+  }
+}, {
+  "step" : "已锁定账号 + 正确密码",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "worker1",
+    "password" : "Init#12345"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "345db7909ea94530a4954595f06a6d16"
+  }
+}, {
+  "step" : "已锁定账号 + 错误密码",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "worker1",
+    "password" : "WrongPass1!"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "091094b92e4c4e75ade59e39a7b4b63b"
+  }
+}, {
+  "step" : "用户名为空",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "",
+    "password" : "Init#12345"
+  },
+  "status" : 400,
+  "response" : {
+    "code" : 40001,
+    "message" : "VALIDATION: username 不能为空",
+    "data" : null,
+    "traceId" : "0b2fa57a048b4a7ab41538883bcf3436"
+  }
+}, {
+  "step" : "用户名 65 位",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "password" : "Init#12345"
+  },
+  "status" : 400,
+  "response" : {
+    "code" : 40001,
+    "message" : "VALIDATION: username 个数必须在0和64之间",
+    "data" : null,
+    "traceId" : "4080010fb9f2414184cf1c568a9e1a38"
+  }
+}, {
+  "step" : "密码为空",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "reporter1",
+    "password" : ""
+  },
+  "status" : 400,
+  "response" : {
+    "code" : 40001,
+    "message" : "VALIDATION: password 个数必须在8和64之间",
+    "data" : null,
+    "traceId" : "16221b6c812c488b938ec121ce158ca3"
+  }
+}, {
+  "step" : "密码 7 位",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "reporter1",
+    "password" : "Ab1!aa"
+  },
+  "status" : 400,
+  "response" : {
+    "code" : 40001,
+    "message" : "VALIDATION: password 个数必须在8和64之间",
+    "data" : null,
+    "traceId" : "bccf0580611d4ca4860f189787228dfe"
+  }
+}, {
+  "step" : "密码 65 位",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "reporter1",
+    "password" : "Ab1!aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "status" : 400,
+  "response" : {
+    "code" : 40001,
+    "message" : "VALIDATION: password 个数必须在8和64之间",
+    "data" : null,
+    "traceId" : "039361d2f5564b418fdda6e4721483b2"
+  }
+}, {
+  "step" : "密码 8 位但错误",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "reporter1",
+    "password" : "Ab1!aaab"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "fdd73f668ad34c7980e52d754e237fdb"
+  }
+}, {
+  "step" : "密码 64 位但错误",
+  "method" : "POST",
+  "path" : "/api/auth/login",
+  "requestBody" : {
+    "username" : "reporter1",
+    "password" : "Ab1!aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "status" : 401,
+  "response" : {
+    "code" : 40101,
+    "message" : "BAD_CREDENTIALS: 用户名或密码错误",
+    "data" : null,
+    "traceId" : "6d50ce58d0324489b4f555d9530eafb1"
+  }
+} ]

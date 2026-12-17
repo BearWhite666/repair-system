@@ -46,22 +46,23 @@ async function logout() {
     <section class="mx-auto max-w-[720px] rounded-lg bg-surface p-card shadow-card">
       <p class="text-caption text-ink-caption">校园报修平台</p>
       <h1 class="mt-1 text-page-title font-semibold text-ink">登录成功</h1>
-      <p class="mt-2 text-body text-ink-secondary">
-        {{ auth.user?.displayName }}（{{ auth.user?.username }}）
-      </p>
+      <p class="mt-2 text-body text-ink-secondary">{{ auth.user?.displayName }}（{{ auth.user?.username }}）</p>
       <div class="mt-4 flex flex-wrap gap-2">
         <el-tag v-for="role in auth.user?.roles ?? []" :key="role" type="info">{{ role }}</el-tag>
       </div>
       <nav class="mt-6" aria-label="主菜单">
         <ul class="divide-y divide-border rounded-md border border-border">
-          <li v-for="item in menus" :key="item.key" :data-testid="`menu-${item.key}`" class="px-4 py-3 text-body text-ink">
+          <li
+            v-for="item in menus"
+            :key="item.key"
+            :data-testid="`menu-${item.key}`"
+            class="px-4 py-3 text-body text-ink"
+          >
             {{ item.label }}
           </li>
         </ul>
       </nav>
-      <p class="mt-6 text-body-sm text-ink-secondary">
-        auth 功能骨架已接入。报修、工单等页面将在后续功能实施中接入。
-      </p>
+      <p class="mt-6 text-body-sm text-ink-secondary">auth 功能骨架已接入。报修、工单等页面将在后续功能实施中接入。</p>
       <el-button class="mt-6" @click="logout">退出登录</el-button>
     </section>
   </main>
