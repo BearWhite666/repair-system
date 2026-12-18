@@ -7,7 +7,7 @@ const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(path.join(project, 'repair-web/package.json'))
 const ts = require('typescript')
 const { parse } = require('@vue/compiler-sfc')
-const { baseParse } = require('@vue/compiler-dom')
+const { parse: parseTemplate } = require('@vue/compiler-dom')
 const inventory = 'docs/ui-assets.md'
 const routerFile = 'repair-web/src/router/index.ts'
 const frontend = 'repair-web/src/'
@@ -70,6 +70,167 @@ function readInventory(markdown) {
   return assets
 }
 
+const uiLibraries = new Set(['element-plus', '@iconify/vue'])
+const frameworkTags = new Set(['router-view', 'router-link', 'transition', 'transition-group',
+  'keep-alive', 'teleport', 'suspense', 'slot', 'template'])
+
+function kebab(tag) {
+  return tag.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
+}
+
+function runtimeBindings(ast) {
+  const bindings = new Map()
+  for (const node of ast.statements) {
+    if (!ts.isImportDeclaration(node) || !ts.isStringLiteral(node.moduleSpecifier)) continue
+    const c = node.importClause
+    if (!c || c.isTypeOnly) continue
+    const pkg = node.moduleSpecifier.text
+    if (c.name) bindings.set(kebab(c.name.text), { pkg, api: 'default', local: c.name.text })
+    if (c.namedBindings && ts.isNamedImports(c.namedBindings)) {
+      for (const i of c.namedBindings.elements) {
+        if (!i.isTypeOnly) bindings.set(kebab(i.name.text), { pkg, api: (i.propertyName ?? i.name).text, local: i.name.text })
+      }
+    }
+  }
+  return bindings
+}
+
+function cellsFor(line) {
+  return line.trim().split('|').slice(1, -1).map(x => x.trim().replaceAll(String.fromCharCode(96), ''))
+}
+
+function readLibraryUsage(markdown) {
+  const rows = new Map()
+  let found = false
+  for (const line of markdown.split(/\r?\n/)) {
+    const cells = cellsFor(line)
+    if (cells.join('|') === '\u5e93|\u7ec4\u4ef6|\u5b9e\u9645\u7528\u5904') {
+      if (found) throw Error('\u7ec4\u4ef6\u5e93\u767b\u8bb0\u8868\u91cd\u590d')
+      found = true
+      continue
+    }
+    if (!found) continue
+    if (!cells.length) break
+    if (cells.every(c => /^:?-+:?$/.test(c))) continue
+    const [library, name, targets] = cells
+    if (cells.length !== 3 || !uiLibraries.has(library) || !name || !targets) throw Error('\u7ec4\u4ef6\u5e93\u767b\u8bb0\u884c\u683c\u5f0f\u65e0\u6548: ' + line)
+    const key = library + ':' + name
+    const pages = targets.split(';').map(x => x.trim())
+    if (rows.has(key) || new Set(pages).size !== pages.length || pages.some(p => !p.startsWith(frontend) || !p.endsWith('.vue'))) {
+      throw Error(key + ' \u91cd\u590d\u767b\u8bb0\u6216\u9875\u9762\u8def\u5f84\u65e0\u6548')
+    }
+    rows.set(key, pages)
+  }
+  if (!found) throw Error('\u7f3a\u5c11\u7ec4\u4ef6\u5e93\u767b\u8bb0\u8868')
+  return rows
+}
+
+function elementNames() {
+  // Use the installed library's public component declarations, not a project-specific list.
+  const types = fs.readFileSync(path.resolve(path.dirname(require.resolve('element-plus')), '../global.d.ts'), 'utf8')
+  const names = [...types.matchAll(/^\s*(El[A-Z]\w*):/gm)].map(m => m[1])
+  if (!names.length) throw Error('\u65e0\u6cd5\u8bfb\u53d6 Element Plus \u7ec4\u4ef6\u58f0\u660e')
+  return new Map(names.map(x => [kebab(x), x]))
+}
+
+function mountedApp(source) {
+  const main = frontend + 'main.ts'
+  const ast = parseScript(main, source(main))
+  const bindings = runtimeBindings(ast)
+  const apps = []
+  function walk(node) {
+    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+      && node.expression.name.text === 'mount') {
+      const plugins = new Set()
+      let expr = node.expression.expression
+      while (ts.isCallExpression(expr) && ts.isPropertyAccessExpression(expr.expression)) {
+        const arg = expr.arguments[0]
+        if (expr.expression.name.text === 'use' && arg && ts.isIdentifier(arg)) {
+          const binding = bindings.get(kebab(arg.text))
+          if (binding?.api === 'default') plugins.add(binding.pkg)
+        }
+        expr = expr.expression.expression
+      }
+      if (ts.isCallExpression(expr) && ts.isIdentifier(expr.expression)) {
+        const create = bindings.get(kebab(expr.expression.text))
+        const app = expr.arguments[0]
+        const binding = app && ts.isIdentifier(app) ? bindings.get(kebab(app.text)) : null
+        if (create?.pkg === 'vue' && create.api === 'createApp' && binding?.pkg.endsWith('.vue')) {
+          apps.push({ file: importTarget(main, binding.pkg), plugins })
+        }
+      }
+    }
+    ts.forEachChild(node, walk)
+  }
+  walk(ast)
+  if (apps.length !== 1 || !apps[0].file) throw Error('\u65e0\u6cd5\u6838\u5bf9\u5b9e\u9645\u6302\u8f7d\u7684 Vue \u5e94\u7528')
+  return apps[0]
+}
+
+function checkRenderedLibraries(markdown, assets, source, template, records, evidence) {
+  const declarations = readLibraryUsage(markdown)
+  const element = elementNames()
+  const app = mountedApp(source)
+  const local = new Map([...assets.entries()].filter(([, x]) => x.usage.length).map(([name, asset]) => [asset.file, { name, ...asset }]))
+  const seen = new Set()
+  const observed = new Map()
+
+  function visit(file) {
+    if (seen.has(file)) return
+    seen.add(file)
+    const { ast, descriptor } = template(file)
+    const runtime = runtimeBindings(parseScript(file, descriptor.scriptSetup?.content || ''))
+    function node(n) {
+      if (n.type === 1 && n.tagType === 1) {
+        const tag = kebab(n.tag)
+        const b = runtime.get(tag)
+        let provider
+        let identifier
+        if (b?.pkg.endsWith('.vue')) {
+          const target = importTarget(file, b.pkg)
+          const asset = local.get(target)
+          if (!asset?.usage.includes('template:' + file)) throw Error(file + ' \u5b9e\u9645\u6e32\u67d3 ' + n.tag + '\uff0c\u4f46\u672a\u767b\u8bb0\u8be5\u9879\u76ee\u7ec4\u4ef6\u7528\u5904')
+          visit(target)
+        } else if (b && uiLibraries.has(b.pkg)) {
+          provider = b.pkg
+          identifier = b.api
+        } else if (/^el-/.test(tag)) {
+          if (b || !app.plugins.has('element-plus')) throw Error(file + ' \u7684 ' + n.tag + ' \u672a\u7531 Element Plus \u5b9e\u9645\u63d0\u4f9b')
+          provider = 'element-plus'
+          identifier = element.get(tag)
+        } else if (!frameworkTags.has(tag)) {
+          throw Error(file + ' \u7684\u6a21\u677f\u7ec4\u4ef6 ' + n.tag + ' \u672a\u8bc6\u522b\uff0c\u987b\u663e\u5f0f\u767b\u8bb0\u53d7\u652f\u6301\u7684\u6765\u6e90')
+        }
+        if (provider) {
+          if ((provider === 'element-plus' && (!identifier || !element.has(kebab(identifier))))
+            || (provider === '@iconify/vue' && identifier !== 'Icon')) {
+            throw Error(file + ' \u4e2d\u4e0d\u5b58\u5728\u8be5\u7ec4\u4ef6\u5e93\u7ec4\u4ef6: ' + n.tag)
+          }
+          const key = provider + ':' + identifier
+          if (!observed.has(key)) observed.set(key, new Set())
+          observed.get(key).add(file)
+        }
+      }
+      if (Array.isArray(n.children)) n.children.forEach(node)
+    }
+    node(ast)
+  }
+  visit(app.file)
+  for (const route of records) if (!route.redirects && route.component?.endsWith('.vue')) visit(route.component)
+  for (const [key, pages] of declarations) {
+    for (const page of pages) {
+      if (!observed.get(key)?.has(page)) throw Error(key + ' \u5728 ' + page + ' \u5df2\u767b\u8bb0\u4f46\u672a\u5b9e\u9645\u6e32\u67d3')
+      evidence.push({ asset: key, page, relation: 'library resolution + Vue template element' })
+    }
+  }
+  for (const [key, pages] of observed) {
+    for (const page of pages) {
+      if (!declarations.get(key)?.includes(page)) throw Error(key + ' \u5728 ' + page + ' \u5b9e\u9645\u6e32\u67d3\u4f46\u672a\u767b\u8bb0')
+    }
+  }
+  return observed.size
+}
+
 export function checkReuse(root = project) {
   const rootPath = fs.realpathSync(root)
   const evidence = []
@@ -83,7 +244,7 @@ export function checkReuse(root = project) {
   function template(relative) {
     const { descriptor, errors } = parse(source(relative), { filename: relative })
     if (errors.length || !descriptor.template || descriptor.template.src) throw Error('无有效内联 Vue 模板: ' + relative)
-    return { descriptor, ast: baseParse(descriptor.template.content) }
+    return { descriptor, ast: parseTemplate(descriptor.template.content) }
   }
   function routes() {
     const ast = parseScript(routerFile, source(routerFile))
@@ -129,7 +290,9 @@ export function checkReuse(root = project) {
 
   let routeIndex
   const getRoutes = () => routeIndex ??= routes()
-  for (const [name, { file, usage }] of readInventory(source(inventory))) {
+  const markdown = source(inventory)
+  const assets = readInventory(markdown)
+  for (const [name, { file, usage }] of assets) {
     if (!usage.length) continue
     if (!file.startsWith(frontend) || !file.endsWith('.vue')) throw Error(name + ' 必须登记项目内 Vue 组件路径')
     template(file)
@@ -167,8 +330,9 @@ export function checkReuse(root = project) {
       } else throw Error('未知的必需用处类型: ' + kind)
     }
   }
-  if (!evidence.length) throw Error('没有已抽离组件的可验证用处')
-  return { passed: true, inventory, method: 'asset declarations + Vue SFC / TypeScript AST', evidence, limitation: '核对声明的静态渲染关系；不判断业务组件重复或运行时可见性。' }
+  const libraryComponentCount = checkRenderedLibraries(markdown, assets, source, template, getRoutes(), evidence)
+  if (!evidence.length) throw Error('没有组件的可验证用处')
+  return { passed: true, inventory, method: 'bidirectional asset declarations + Vue SFC / TypeScript AST', evidence, libraryComponentCount, limitation: '核对静态模板关系；不判断业务组件重复、运行时可见性或编程式 UI 服务。' }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

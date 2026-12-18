@@ -66,7 +66,7 @@ function printHelp() {
   - REQ -> AC、AC -> TC、NFR -> 验证方法 + TC
   - REQ -> 设计元素
   - UI 设计体系、全局布局规则与 Pro Max 决策记录
-  - 功能设计 §3.1 前端 UI 增量与视觉审查证据
+  - 功能设计 §3.1 前端 UI 增量与UI 验收证据
   - 功能设计、实施基线归档、功能归档、功能实现索引
 `);
 }
@@ -534,8 +534,8 @@ function run(root) {
     if (hasFrontend && !/###\s*3\.1\s*前端 UI 增量/.test(designText)) {
       gap(`${slug} ${designName} 含前端文件但缺少 §3.1 前端 UI 增量`);
     }
-    if (hasFrontend && exists(path.join(buildRoot, slug, '测试报告.md')) && !exists(path.join(buildRoot, slug, '证据', '视觉审查.md'))) {
-      gap(`${slug} 已有测试报告但缺少视觉审查证据: build/${slug}/证据/视觉审查.md`);
+    if (hasFrontend && exists(path.join(buildRoot, slug, '测试报告.md')) && !exists(path.join(buildRoot, slug, '证据', 'UI验收.md'))) {
+      gap(`${slug} 已有测试报告但缺少UI 验收证据: build/${slug}/证据/UI验收.md`);
     }
 
     const baselinePath = featureDesignPath(path.join(buildRoot, 'archive', slug));

@@ -340,6 +340,6 @@
 
 | 上游 | 下游 | 关系 | 证据 |
 |---|---|---|---|
-| AC-auth-01、AC-auth-05、AC-auth-06 | TC-auth-S-90 | 认证状态及键盘回归 | build/archive/auth/证据/本轮定向补验.md |
-| AC-category-01、AC-category-02、AC-category-03 | TC-category-S-90 | 分类状态及横滚回归 | build/archive/category/证据/本轮定向补验.md |
-| AC-users-01、AC-users-03、AC-users-05、AC-users-06 | TC-users-S-90 | 用户和导入状态回归 | build/users/证据/本轮定向补验.md |
+| AC-auth-01、AC-auth-05、AC-auth-06 | TC-auth-S-90 | 认证状态及键盘回归 | build/archive/auth/证据/UI验收.json |
+| AC-category-01、AC-category-02、AC-category-03 | TC-category-S-90 | 分类状态及横滚回归 | build/archive/category/证据/UI验收.json |
+| AC-users-01、AC-users-03、AC-users-05、AC-users-06 | TC-users-S-90 | 用户和导入状态回归 | build/users/证据/UI验收.json |

@@ -131,7 +131,7 @@
 
 ## 2026-12-18 · users 实现与响应式复核
 
-- `v-for unique key --stack vue`：列表用稳定账户 ID，导入行用原文件行号。`dialog keyboard focus not obscured --domain ux`：拆分表单滚动区和固定操作区域；窄屏固定显示操作入口，失败行过滤后直接呈现原因。三档 Playwright 证据见 `build/users/证据/视觉审查.md`。
+- `v-for unique key --stack vue`：列表用稳定账户 ID，导入行用原文件行号。`dialog keyboard focus not obscured --domain ux`：拆分表单滚动区和固定操作区域；窄屏固定显示操作入口，失败行过滤后直接呈现原因。三档 Playwright 证据见 `build/users/证据/UI验收.md`。
 
 ## 2026-12-18 · B3 · users 首轮视觉问题修复
 
@@ -144,4 +144,4 @@
 - 查询 `python <ui-ux-pro-max>/scripts/search.py "loading empty error" --domain ux`，返回 Error Messages、Empty States、Error Placement。采纳可区分状态、role=alert 和按状态关联字段错误。
 - 查询 `python <ui-ux-pro-max>/scripts/search.py "form validation accessibility" --stack vue`，返回校验库、语义元素、动态 ARIA。采纳语义和动态 ARIA，继续使用既有 Element Plus 校验，不增加第二套表单库。
 - 本轮保持既有风格、配色、字体与图标方案。为现有 @iconify/vue 注册按需打包的 Phosphor 数据，修复运行时远程请求导致图标缺失的问题。未改变全局边框 Token，非文本对比度作为 P2 明示。
-- 落点为三个功能 §3.1、各功能证据/本轮定向补验.md、.BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json。
+- 落点为三个功能 §3.1、各功能证据/UI验收.json、.BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json。

@@ -35,7 +35,7 @@
 ├── build/<feature-id>/测试报告.md
 ├── build/<feature-id>/diagrams/*.<源格式>
 ├── build/<feature-id>/diagrams/*.svg
-├── build/<feature-id>/证据/视觉审查.md
+├── build/<feature-id>/证据/UI验收.md
 ├── build/<feature-id>/证据/视觉截图/*.png
 ├── build/<feature-id>/证据/（测试证据）
 └── build/archive/<feature-id>/
@@ -50,7 +50,7 @@
 - `ui/design.md` 只写项目级设计标准：Token、组件规范（含已批准新增组件）、§9.1 全局布局规则、动效；不写具体页面布局。
 - 页面级布局决策写在 `build/<feature>/功能设计.md` §3.1。
 - Pro Max 的所有查询与决策追加到 `ui/UI-UX-Pro-Max决策记录.md`；其他文档只引用。
-- 视觉门的当前结论、评分、问题状态与证据索引由 `build/<feature>/证据/视觉审查.json` 定义，字段见 `references/ui-engineering/visual-evidence.md`。`视觉审查.md` 保存分析、轮次历史并引用当前 JSON，三档状态截图保存渲染证据。
+- 视觉门的当前结论、问题状态与证据索引由 `build/<feature>/证据/UI验收.json` 定义，字段见 `references/ui-engineering/ui-evidence.md`。`UI验收.md` 保存当前差异说明和用户反馈，并引用当前 JSON；适用截图保存渲染证据。
 - 测试计划在 `tests/测试计划.md` 中按模块/功能往下写，慢慢补全；每个功能的执行结果写 `build/<feature>/测试报告.md`，不写全局测试报告、不建缺陷台账。
 - `architecture/功能实现索引.md` 是跨功能定位表：每个功能一行，指向类/算法、接口、数据库、测试增量的所在文档。
 - 架构目录只放跨功能图（上下文、包图、部署）；功能专属图放 `build/<feature-id>/diagrams/`，PNG 预览与功能设计 `.md` 同级，随功能归档一起移动。
@@ -104,8 +104,8 @@
 | UI Token、组件规范、全局布局规则、交互状态 | `ui/design.md` |
 | Pro Max 查询与采纳/不采纳决策 | `ui/UI-UX-Pro-Max决策记录.md`（追加式） |
 | 页面级布局与页面合同 | `build/<feature>/功能设计.md` §3.1 |
-| 视觉门当前结论与证据索引 | `build/<feature>/证据/视觉审查.json` |
-| 视觉分析与审查历史 | `build/<feature>/证据/视觉审查.md` 与截图 |
+| 视觉门当前结论与证据索引 | `build/<feature>/证据/UI验收.json` |
+| 视觉分析与审查历史 | `build/<feature>/证据/UI验收.md` 与截图 |
 | 类字段/方法、算法增量 | `build/<feature-id>/功能设计.md` |
 | 测试增量、覆盖准则与用例挑选方法（设计视图） | `build/<feature-id>/功能设计.md` §7 |
 | 测试增量、用例与执行计划（维护视图） | `tests/测试计划.md`；与设计视图内容一致 |
@@ -127,10 +127,10 @@
 - `ui/design.md`：Token、组件规范（含已批准新增组件）、§9.1 全局布局规则、交互状态、动效；不写页面布局档案。
 - `ui/UI-UX-Pro-Max决策记录.md`：按日期/阶段/方面的查询、候选、决策、理由、落点；只追加。
 - `build/<feature-id>/功能设计.md`：功能简述与 AC、实现流程、文件增量（含 §3.1 前端 UI 增量）、类/算法增量；§5 接口设计视图、§6 数据库设计视图、§7 测试增量设计视图。
-- `build/<feature-id>/证据/视觉审查.md`：基准、实现对照、AI 调整、用户反馈及自动验证和遗留链接。
+- `build/<feature-id>/证据/UI验收.md`：基准、实现对照、AI 调整、用户反馈及自动验证和遗留链接。
 - `tests/测试计划.md`：范围与层级、测试准则与辅助方法、层级选择、取值与测试预言、按模块/功能推进、环境与数据、进入退出条件、用例表（含设计依据）、覆盖目标、失败处理。
 - `build/<feature-id>/测试报告.md`：执行摘要、结果表、覆盖情况、遗留与风险、结论、证据索引。
-- `build/archive/<feature-id>/功能归档.md`：设计基线、改动摘要、测试证据、视觉审查、复查结论、完成状态。
+- `build/archive/<feature-id>/功能归档.md`：设计基线、改动摘要、测试证据、UI 验收、复查结论、完成状态。
 
 ## 交叉引用
 
@@ -143,7 +143,7 @@
 - `REQ-`/`AC-` → UI：功能设计 §3.1 的页面合同写明覆盖的 REQ/AC；`design.md` 不写页面映射。
 - `REQ-` → 功能实现索引：每个功能的增量能被定位到上述文档的具体小节。
 - `REQ-`/`NFR-` → `TC-` → 证据：`build/<feature>/测试报告.md` 逐条给出结果与证据路径。
-- UI 决策 → `ui/UI-UX-Pro-Max决策记录.md`：`design.md`、功能设计 §3.1、视觉审查只引用，不复制。
+- UI 决策 → `ui/UI-UX-Pro-Max决策记录.md`：`design.md`、功能设计 §3.1、UI 验收只引用，不复制。
 
 ## 功能级构建契约
 
@@ -153,7 +153,7 @@
 - 把功能设计 §5/§6 同步到 `architecture/接口文档.md`、`architecture/数据库表.md`（维护视图，内容必须一致）；把 §7 同步到 `tests/测试计划.md`；在 `architecture/功能实现索引.md` 登记该功能一行。
 - 前端实施只消费 `design.md` 的 Token 与 §8 组件；新增组件先进 `docs/pending-specs/`，视觉门通过后才收录。
 - 有 UI 的功能必须过视觉门：按基准图和技术证据验证，关键设计有人确认；新记录用 JSON v2。
-- 实施并复查通过后，`build/archive/<feature-id>/` 必须包含 `功能设计.md`、`测试报告.md`、`功能归档.md`、视觉审查、diff、测试证据与复查结论；索引状态改为「已归档」。
+- 实施并复查通过后，`build/archive/<feature-id>/` 必须包含 `功能设计.md`、`测试报告.md`、`功能归档.md`、UI 验收、diff、测试证据与复查结论；索引状态改为「已归档」。
 - 未完成归档的功能不计完成，不得进入下一功能。
 - 功能设计过大时按类/接口拆分；仍过大时拆成子功能或增量，不直接开工。
 
@@ -174,11 +174,11 @@
    - UI 阶段检查 `ui/design.md` 与 `ui/UI-UX-Pro-Max决策记录.md` 存在；`design.md` 出现「页面布局档案」时给 GAP（应迁到功能设计 §3.1）。
 3. ID 格式合法；引用的 ID 能在产物中找到。
 4. REQ 有 AC；AC 有 TC；NFR 有验证方法与 TC；REQ 有设计元素映射。
-5. `build/` 下每个功能有 `功能设计.md`、`测试报告.md`、归档基线与 `功能归档.md`；有前端文件行时功能设计含 §3.1 与视觉审查证据；`architecture/功能实现索引.md` 有对应功能行；`tests/测试计划.md` 存在。
-6. UI 资产路径、当前功能 JSON 结论、截图尺寸与哈希、源码快照、组件登记、参考对比、评分和问题处理按 `visual-evidence.md` 校验。所有已实施功能缺 JSON 均为 GAP，`--ui-only` 供 CI 严格独立检查。
+5. `build/` 下每个功能有 `功能设计.md`、`测试报告.md`、归档基线与 `功能归档.md`；有前端文件行时功能设计含 §3.1 与UI 验收证据；`architecture/功能实现索引.md` 有对应功能行；`tests/测试计划.md` 存在。
+6. UI 资产路径、当前功能 JSON 结论、截图尺寸与哈希、源码快照、组件登记、参考对比、用户确认和问题处理按 `ui-evidence.md` 校验。所有已实施功能缺 JSON 均为 GAP，`--ui-only` 供 CI 严格独立检查。
 7. 输出 `[OK]`、`[GAP]`、`[WARN]` 与汇总；有 GAP 时退出码非 0。
 
-检查器校验结构、覆盖、流程标记及 UI 审查证据，不自行判断页面视觉语义、业务语义与测试准则选择是否正确；语义由阶段门禁、`references/test-criteria.md`、`references/ui-engineering/visual-review.md` 与用户确认负责。
+检查器校验结构、覆盖、流程标记及 UI 审查证据，不自行判断页面视觉语义、业务语义与测试准则选择是否正确；语义由阶段门禁、`references/test-criteria.md`、`references/ui-engineering/ui-validation.md` 与用户确认负责。
 
 - 按功能推进测试计划时，未展开功能的 AC/NFR 可能暂时显示 GAP；归档前必须清零。
 - 检查器不校验「覆盖准则/辅助方法」的分层；该口径由 `references/test-criteria.md` 与 `sdlc:build` 出口检查负责。

@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 
-export const RUBRIC = ['信息架构', '视觉层级', '排版', '色彩与对比', '间距与对齐', '组件与图标', '状态完整性', '响应式', '可访问性', '内容真实感'];
 export const hash = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
 /** Validate records without executing project code or interpreting visual quality. */
@@ -44,26 +43,18 @@ export function checkUi(root, { strict = true } = {}) {
   for (const [slug, folder, archived] of locations) {
     const design = text(path.join(folder, '功能设计.md'));
     if (!/\.(vue|tsx|jsx|svelte|astro)\b|###\s*3\.1\s*前端 UI 增量/.test(design)) continue;
-    const report = path.join(folder, '证据/视觉审查.json');
+    const report = path.join(folder, '证据/UI验收.json');
     const step = text(path.join(root, '.BearWhite/sdlc-workflow/state.md')).match(/当前子阶段[:：]\s*(B[1-6])/)?.[1];
     if (!archived && ['B1', 'B2'].includes(step) && !fs.existsSync(report)) { emit('OK', `${slug} ${step} 尚未进入 B3，不要求视觉结论`); continue; }
     if (!fs.existsSync(report)) {
-      const required = true;
-      emit(required ? 'GAP' : 'WARN', `${slug} 缺少结构化视觉审查证据`);
+      emit('GAP', `${slug} 缺少结构化 UI 验收证据`);
       continue;
     }
     try {
       const r = JSON.parse(text(report));
-      if (![1, 2].includes(r.version) || r.feature !== slug || !['PASS', 'FAIL', 'ACCEPTED'].includes(r.status)) throw Error('版本、功能或结论无效');
-      const legacy = r.version === 1;
-      const policy = text(path.join(root, '.BearWhite/sdlc-workflow/state.md'));
-      if (legacy && /^- UI 证据协议:[ \t]*2[ \t]*$/m.test(policy)) {
-        const allowed = policy.match(/^- UI v1 历史快照:[ \t]*([^\r\n]+)/m)?.[1].trim().split(/\s+/) || [];
-        if (!allowed.includes(slug + ':' + hash(report))) throw Error('新版 UI 证据须使用 v2；仅保留已登记的历史快照');
-      }
-      if (legacy && (![1, 2].includes(r.round) || typeof r.reviewer !== 'string' || !r.reviewer.trim())) throw Error('需要独立审查员和 1/2 轮次');
+      if (r.version !== 2 || r.feature !== slug || !['PASS', 'FAIL', 'ACCEPTED'].includes(r.status)) throw Error('当前 UI 证据必须为 v2，且功能及结论有效');
       if (!/组件复用表/.test(design) || !/参考页面/.test(design)) throw Error('功能设计缺少组件复用表或参考页面');
-      file(path.relative(root, path.join(folder, '证据/视觉审查.md')));
+      file(path.relative(root, path.join(folder, '证据/UI验收.md')));
       if (!Array.isArray(r.sources) || !r.sources.length) throw Error('缺少审查源码快照');
       const sources = new Set();
       for (const s of r.sources) {
@@ -72,7 +63,7 @@ export function checkUi(root, { strict = true } = {}) {
       }
       const designRelative = path.relative(root, path.join(folder, '功能设计.md')).replaceAll('\\', '/');
       if (!sources.has(designRelative)) throw Error('源码快照必须包含当前功能设计');
-      // A FAIL report records incomplete work. It must remain blocking without inventing passing scores.
+      // A FAIL report records incomplete work. It must remain blocking without misrepresenting its result.
       const awaitingAcceptance = r.status === 'FAIL' && r.pendingAcceptance?.technicalReady === true;
       if (r.status === 'FAIL' && !awaitingAcceptance) {
         if (!Array.isArray(r.issues) || !r.issues.length) throw Error('FAIL 必须记录阻塞原因');
@@ -80,21 +71,19 @@ export function checkUi(root, { strict = true } = {}) {
           if (!issue.id || !['P0', 'P1', 'P2'].includes(issue.level) || !['open', 'fixed', 'accepted'].includes(issue.status)) throw Error('问题记录无效');
           evidence(issue.evidence);
         }
-        throw Error('视觉审查结论 FAIL，' + r.issues.filter(i => i.status === 'open').map(i => i.id + ' ' + (i.reason || '')).join('；'));
+        throw Error('UI 验收结论 FAIL，' + r.issues.filter(i => i.status === 'open').map(i => i.id + ' ' + (i.reason || '')).join('；'));
       }
-      if (!legacy) {
-        const review = r.design;
-        if (!review || !['baseline', 'design-change'].includes(review.mode)) throw Error('缺少设计对照类型');
-        evidence(review.baseline);
-        evidence(review.evidence);
-        if (review.mode === 'design-change') evidence(review.approval);
-        const expected = ['style', 'unit', 'browser'];
-        if (!Array.isArray(r.automation) || r.automation.length !== expected.length) throw Error('缺少自动化检查证据');
-        for (const kind of expected) {
-          const entries = r.automation.filter(item => item.kind === kind);
-          if (entries.length !== 1 || entries[0].passed !== true || typeof entries[0].command !== 'string' || !entries[0].command.trim()) throw Error('自动化检查未通过或未执行: ' + kind);
-          evidence(entries[0].evidence);
-        }
+      const review = r.design;
+      if (!review || !['baseline', 'design-change'].includes(review.mode)) throw Error('缺少设计对照类型');
+      evidence(review.baseline);
+      evidence(review.evidence);
+      if (review.mode === 'design-change') evidence(review.approval);
+      const expected = ['style', 'unit', 'browser'];
+      if (!Array.isArray(r.automation) || r.automation.length !== expected.length) throw Error('缺少自动化检查证据');
+      for (const kind of expected) {
+        const entries = r.automation.filter(item => item.kind === kind);
+        if (entries.length !== 1 || entries[0].passed !== true || typeof entries[0].command !== 'string' || !entries[0].command.trim()) throw Error('自动化检查未通过或未执行: ' + kind);
+        evidence(entries[0].evidence);
       }
       if (r.reuse?.passed !== true || !Array.isArray(r.reuse.components)) throw Error('组件复用检查未通过');
       evidence(r.reuse.evidence);
@@ -116,27 +105,19 @@ export function checkUi(root, { strict = true } = {}) {
         evidence(p.reference.evidence);
         if (p.consistency?.passed !== true) throw Error(`跨页面一致性未通过 ${p.route}`);
         evidence(p.consistency.evidence);
-        if (legacy) {
-          if (!Array.isArray(p.slop) || p.slop.length !== 6 || p.slop.some(n => !Number.isInteger(n) || n < 0 || n > 2) || p.slop.reduce((a,b) => a+b,0) > 3) throw Error(`Slop 超过 3 或评分无效 ${p.route}`);
-          if (!Array.isArray(p.rubric) || p.rubric.length !== 10 || new Set(p.rubric.map(x => x.name)).size !== 10 || p.rubric.some(x => !RUBRIC.includes(x.name) || typeof x.passed !== 'boolean') || p.rubric.filter(x => x.passed).length < 9) throw Error(`Rubric 不足 9/10 或维度无效 ${p.route}`);
-          p.rubric.forEach(x => evidence(x.evidence));
-        }
         if (!Array.isArray(p.states) || !p.states.includes('default') || new Set(p.states).size !== p.states.length) throw Error('页面必须列出 default 和合同要求的状态');
         if (!Array.isArray(p.shots)) throw Error('缺少截图');
         const standard = [1440, 768, 390];
-        const widths = legacy ? standard : p.viewports;
+        const widths = p.viewports;
         if (!Array.isArray(widths) || !widths.length || new Set(widths).size !== widths.length || widths.some(w => !standard.includes(w))) throw Error('视口声明无效 ' + p.route);
-        if (!legacy && widths.length !== standard.length && (r.design.mode !== 'baseline' || !p.viewportReason?.trim())) throw Error('关键设计需要三档；沿用样板的改动缩小视口范围须说明理由 ' + p.route);
-        if (!legacy) {
-          if (!p.stateEvidence || typeof p.stateEvidence !== 'object') throw Error('缺少适用状态的测试或截图证据 ' + p.route);
-          for (const state of p.states.filter(s => s !== 'default')) evidence(p.stateEvidence[state]);
-        }
-        for (const state of (legacy ? p.states : ['default'])) for (const width of widths) {
-          if (p.shots.filter(s => s.state === state && s.width === width).length !== 1) throw Error('截图缺失或重复 ' + p.route + ' ' + state + ' ' + width);
+        if (widths.length !== standard.length && (r.design.mode !== 'baseline' || !p.viewportReason?.trim())) throw Error('关键设计需要三档；沿用样板的改动缩小视口范围须说明理由 ' + p.route);
+        if (!p.stateEvidence || typeof p.stateEvidence !== 'object') throw Error('缺少适用状态的测试或截图证据 ' + p.route);
+        for (const state of p.states.filter(s => s !== 'default')) evidence(p.stateEvidence[state]);
+        for (const width of widths) {
+          if (p.shots.filter(s => s.state === 'default' && s.width === width).length !== 1) throw Error('截图缺失或重复 ' + p.route + ' default ' + width);
         }
         const shotKeys = new Set();
-        const checkedShots = legacy ? p.shots.filter(shot => p.states.includes(shot.state) && standard.includes(shot.width)) : p.shots;
-        for (const shot of checkedShots) {
+        for (const shot of p.shots) {
           const key = shot.state + '/' + shot.width;
           if (shotKeys.has(key) || !p.states.includes(shot.state) || !standard.includes(shot.width)) throw Error('状态截图重复或无效 ' + p.route);
           shotKeys.add(key);
@@ -167,11 +148,8 @@ export function checkUi(root, { strict = true } = {}) {
         if (issue.level === 'P1' && issue.status === 'open') throw Error('存在未处理 P1');
         if (issue.status === 'accepted') { evidence(issue.acceptance); if (issue.level === 'P1' && r.status !== 'ACCEPTED') throw Error('接受 P1 必须标记 ACCEPTED'); }
       }
-      if (legacy) for (const p of r.pages) for (const item of p.rubric.filter(x => !x.passed)) {
-        if (!r.issues.some(i => i.route === p.route && i.dimension === item.name && i.status === 'accepted')) throw Error(`未通过维度缺少接受记录 ${p.route} ${item.name}`);
-      }
       if (awaitingAcceptance) throw Error('技术证据已核验，等待用户明确接受；当前结论仍为 FAIL');
-      if (r.status === 'FAIL') throw Error('视觉审查结论 FAIL');
+      if (r.status === 'FAIL') throw Error('UI 验收结论 FAIL');
       if (r.status === 'ACCEPTED') evidence(r.acceptance);
       emit('OK', `${slug} UI 证据校验通过 (${r.status})`);
     } catch (error) { gap(`${slug} UI 门禁 ${error.message}`); }

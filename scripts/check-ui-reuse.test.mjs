@@ -11,6 +11,7 @@ function fixture(t) {
   fs.mkdirSync(path.join(root, 'docs'))
   fs.copyFileSync('docs/ui-assets.md', path.join(root, 'docs/ui-assets.md'))
   for (const file of [
+    'App.vue', 'main.ts', 'views/UnavailableWorkspaceView.vue',
     'router/index.ts', 'components/auth/AuthShell.vue', 'views/admin/AdminLayout.vue',
     'views/admin/CategoryView.vue', 'views/admin/UserAdminView.vue', 'views/admin/UserImportView.vue',
     'views/auth/LoginView.vue', 'views/auth/ChangePasswordView.vue',
@@ -22,7 +23,13 @@ function fixture(t) {
   return root
 }
 
-test('valid rendering and routing relationships', t => assert.equal(checkReuse(fixture(t)).evidence.length, 5))
+test('valid rendering and routing relationships are checked for both sources', t => {
+  const report = checkReuse(fixture(t))
+  assert.equal(report.evidence.filter(r => !r.asset.includes(':')).length, 5)
+  assert.equal(report.libraryComponentCount, 25)
+  assert.ok(report.evidence.some(r => r.asset === 'element-plus:ElButton' && r.page.endsWith('/LoginView.vue')))
+  assert.ok(report.evidence.some(r => r.asset === '@iconify/vue:Icon'))
+})
 test('an unused import cannot prove component reuse', t => {
   const root = fixture(t)
   const file = path.join(root, 'repair-web/src/views/auth/LoginView.vue')
@@ -55,7 +62,7 @@ test('new registered component is checked without adding any hard-coded rule', t
   const consumer = 'repair-web/src/views/auth/NewPage.vue'
   register(root, 'NoticeCard', 'template:' + consumer)
   fs.writeFileSync(path.join(root, consumer), "<script setup>import LocalNotice from '../../components/NoticeCard.vue'</script><template><local-notice /></template>")
-  assert.equal(checkReuse(root).evidence.length, 6)
+  assert.equal(checkReuse(root).evidence.filter(r => !r.asset.includes(':')).length, 6)
   fs.writeFileSync(path.join(root, consumer), "<script setup>import LocalNotice from '../../components/NoticeCard.vue'</script><template><main /></template>")
   assert.throws(() => checkReuse(root), /NoticeCard.*真实模板/)
 })
@@ -85,4 +92,38 @@ test('declared consumers must exist and unknown modes are rejected', t => {
   const registry = path.join(root, 'docs/ui-assets.md')
   fs.writeFileSync(registry, fs.readFileSync(registry, 'utf8').replace('template:repair-web/src/views/NotThere.vue', 'guess:NotThere'))
   assert.throws(() => checkReuse(root), /未知的必需用处类型/)
+})
+
+test('a library component removal leaves a stale entry', t => {
+  const root = fixture(t)
+  const file = path.join(root, 'repair-web/src/views/auth/LoginView.vue')
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/(<\/?)(el-button)(?=[\s>])/g, '$1button'))
+  assert.throws(() => checkReuse(root), /ElButton.*LoginView.*已登记但未实际渲染/)
+})
+
+test('library components used on reachable pages must be registered', t => {
+  const root = fixture(t)
+  const file = path.join(root, 'repair-web/src/views/auth/LoginView.vue')
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('<template>', '<template><el-switch />'))
+  assert.throws(() => checkReuse(root), /ElSwitch.*LoginView.*实际渲染但未登记/)
+  const registry = path.join(root, 'docs/ui-assets.md')
+  const record = '| element-plus | ElSwitch | repair-web/src/views/auth/LoginView.vue |'
+  fs.writeFileSync(registry, fs.readFileSync(registry, 'utf8').replace('| 库 | 组件 | 实际用处 |\n|---|---|---|', '$&\n' + record))
+  assert.ok(checkReuse(root).evidence.some(r => r.asset === 'element-plus:ElSwitch'))
+})
+
+test('globally rendered controls require the mounted UI plugin', t => {
+  const root = fixture(t)
+  const file = path.join(root, 'repair-web/src/main.ts')
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('.use(ElementPlus)', ''))
+  assert.throws(() => checkReuse(root), /未由 Element Plus 实际提供/)
+})
+
+test('an imported and rendered local component cannot bypass its registration', t => {
+  const root = fixture(t)
+  const dir = path.join(root, 'repair-web/src/views/auth')
+  fs.writeFileSync(path.join(dir, 'Notice.vue'), '<template><strong>Notice</strong></template>')
+  const login = path.join(dir, 'LoginView.vue')
+  fs.writeFileSync(login, fs.readFileSync(login, 'utf8').replace(/(<script setup[^>]*>)/, "$1\nimport Notice from './Notice.vue'\n").replace('<template>', '<template><Notice />'))
+  assert.throws(() => checkReuse(root), /Notice.*未登记该项目组件用处/)
 })

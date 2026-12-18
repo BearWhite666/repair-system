@@ -38,7 +38,7 @@ TC-<feature>-<level>-<nn>
 5. **设计元素 → REQ**：每个设计元素至少写一个 `覆盖: REQ-...` 或同 slug 的 REQ；防止无需求来源的设计。
 6. **REQ → 功能设计/接口文档/数据库表/测试计划**：接口设计视图在功能设计 §5、维护视图在 `architecture/接口文档.md`；数据库设计视图在 §6、维护视图在 `architecture/数据库表.md`；类/算法在 §4；测试增量设计视图在 §7、维护视图在 `tests/测试计划.md`。`architecture/功能实现索引.md` 给每个功能一行定位。
 7. **TC → 证据**：每个 `TC-` 在 `build/<feature>/测试报告.md` 中有结果与证据路径；未执行或未通过必须写明状态。
-8. **REQ/AC → UI**：有 UI 的功能在功能设计 §3.1 页面合同中写明覆盖的 REQ/AC；视觉审查证据在 `build/<feature>/证据/视觉审查.md`。`design.md` 不写页面映射，只写项目级标准。
+8. **REQ/AC → UI**：有 UI 的功能在功能设计 §3.1 页面合同中写明覆盖的 REQ/AC；UI 验收证据在 `build/<feature>/证据/UI验收.md`。`design.md` 不写页面映射，只写项目级标准。
 9. **UI 决策 → Pro Max 记录**：`design.md` 与 §3.1 引用 `ui/UI-UX-Pro-Max决策记录.md` 的条目，不复制查询结果与理由。
 
 ## 追踪矩阵
@@ -72,7 +72,7 @@ TC-<feature>-<level>-<nn>
 - 架构阶段：分配 PKG；建立 REQ→包映射；创建 `architecture/接口文档.md`、`architecture/数据库表.md`、`architecture/功能实现索引.md` 骨架。
 - UI 阶段：写 `ui/design.md` 与 `ui/UI-UX-Pro-Max决策记录.md`；不分配页面 ID，页面合同在功能设计 §3.1。
 - 功能设计：分配 CLS；类/算法进功能设计 §4；API 设计视图进 §5、维护视图进接口文档；TBL 设计视图进 §6、维护视图进数据库表；测试增量设计视图进 §7、维护视图进 `tests/测试计划.md`；有 UI 时写 §3.1 页面合同与布局决策。
-- 编码与测试：为 TC 填结果与证据，写 `build/<feature>/测试报告.md`；视觉门结果写 `build/<feature>/证据/视觉审查.md`；为功能设计/归档登记 feature slug；更新功能实现索引状态。
+- 编码与测试：为 TC 填结果与证据，写 `build/<feature>/测试报告.md`；视觉门结果写 `build/<feature>/证据/UI验收.md`；为功能设计/归档登记 feature slug；更新功能实现索引状态。
 
 ## 检查器如何判定
 
@@ -83,7 +83,7 @@ TC-<feature>-<level>-<nn>
 - 对每个 AC，查找同 slug 的 TC，或 TC 文本中的精确 AC 引用。
 - 对每个 NFR，查找含「验证」「测量」「方法」的定义行，并查找同 slug 或精确引用的 TC。
 - 对每个 REQ，查找同 slug 的设计元素，或设计元素文本中的精确 REQ 引用。
-- 对每个 `build/<feature-id>/功能设计.md`，检查 `build/<feature-id>/测试报告.md`、`build/archive/<feature-id>/功能设计.md` 与 `功能归档.md`；检查 `architecture/功能实现索引.md` 是否有该功能行；有前端文件行时提示检查 §3.1 与视觉审查证据。
+- 对每个 `build/<feature-id>/功能设计.md`，检查 `build/<feature-id>/测试报告.md`、`build/archive/<feature-id>/功能设计.md` 与 `功能归档.md`；检查 `architecture/功能实现索引.md` 是否有该功能行；有前端文件行时提示检查 §3.1 与UI 验收证据。
 - `API-` 在 `architecture/接口文档.md` 中查找；`TBL-` 在 `architecture/数据库表.md` 中查找；`CLS-` 在功能设计中查找。
 - 只报告缺口，不判断语义是否正确，也不判断测试准则/辅助方法是否选对；后者由 `references/test-criteria.md` 与阶段门禁负责。
 
