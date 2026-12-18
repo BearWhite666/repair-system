@@ -1,5 +1,6 @@
-# git-commit skill 运行时状态
-.BearWhite/
+# 仅跟踪 SDLC 运行产物，其他本地 skill 状态忽略
+.BearWhite/*
+!.BearWhite/sdlc-workflow/
 
 # Java / Maven
 repair-server/target/

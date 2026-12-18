@@ -1,0 +1,48 @@
+// ============================================================
+// Storybook 文档模板（Vue 3 / @storybook/vue3）
+// 使用方式：复制到组件同目录，重命名为 ComponentName.stories.ts，
+// 将 ComponentName 替换为实际组件名，按注释逐处填充。
+// 前置依赖：storybook、storybook-addon-pseudo-states（伪状态预览）
+// ============================================================
+import type { Meta, StoryObj } from '@storybook/vue3';
+import ComponentName from './ComponentName.vue';
+
+const meta = {
+  // 分类路径：按项目实际目录组织，如 'Components/DataDisplay/StatCard'
+  title: 'Components/ComponentName',
+  component: ComponentName,
+  tags: ['autodocs'], // 自动生成文档页
+  argTypes: {
+    // 逐 Prop 填写：Prop 名 → { description: 使用场景与行为说明, control: 控件类型 }
+    // 禁止在 description 中复述 Prop 名
+    title: { description: '<使用场景说明>', control: 'text' },
+    disabled: { description: '禁用态', control: 'boolean' },
+    // emits 类事件以 onXxx 命名，如：
+    // onClick: { action: 'clicked' }
+  },
+  // 默认参数：展示组件最常用形态
+  args: {
+    // <按实际 Props 填写最常用取值>
+  },
+  parameters: {
+    // Token 依赖声明：登记该组件消费的 design.md Token，
+    // 必须与组件实现核对后填写，是体系升级时批量排查的依据
+    tokens: [
+      // '<--ty-background-capsule>' 等实际 Token 名
+    ],
+  },
+} satisfies Meta<typeof ComponentName>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+// 状态覆盖：默认 + 伪状态 + 业务状态
+// 不适用的 Story 删除时需在组件说明中注明原因
+export const Default: Story = {};
+export const Hover: Story = { parameters: { pseudo: { hover: true } } };
+export const Disabled: Story = { args: { disabled: true } };
+export const Loading: Story = {
+  args: { /* loading: true，按实际 Props 调整 */ },
+};
+export const Empty: Story = {
+  args: { /* 空数据态，按实际 Props 调整 */ },
+};

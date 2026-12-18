@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "inventory": "docs/ui-assets.md",
+  "method": "asset declarations + Vue SFC / TypeScript AST",
+  "evidence": [
+    {
+      "asset": "AuthShell",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "component": "repair-web/src/components/auth/AuthShell.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AuthShell",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "component": "repair-web/src/components/auth/AuthShell.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/categories",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/users",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/users/import",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    }
+  ],
+  "limitation": "核对声明的静态渲染关系；不判断业务组件重复或运行时可见性。"
+}

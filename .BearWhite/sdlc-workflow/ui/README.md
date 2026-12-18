@@ -1,5 +1,8 @@
-# ui 目录说明
+# UI 设计体系
 
-- 当前工作文档: `design.md`（UI 基线：Token、组件、页面布局、交互状态）。
-- 规则: 新页面按 `design.md` 的 Token 与组件规范实现。
-- 关联: `architecture/架构设计.md`、`build/<feature>/功能设计.md`。
+- design.md 仅定义项目 Token、组件规范、全局布局、交互及动效。
+- UI-UX-Pro-Max决策记录.md 保存查询和取舍，按日期追加。
+- 页面合同、布局、组件复用表、参考页和截图计划写功能设计 §3.1。
+- 实现资产唯一登记在 docs/ui-assets.md。视觉证据随功能保存。
+
+- [设计 Token 自动验收](token-gate.md)：Stylelint 门禁、实际覆盖范围及例外。

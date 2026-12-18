@@ -21,7 +21,7 @@
 | 文件 | 图类型 | 说明 |
 |---|---|---|
 | [diagrams/架构图.puml](diagrams/架构图.puml) · [SVG](diagrams/架构图.svg) / [PNG](架构图.png) | 系统总览 | 浏览器 → Nginx → Java 业务后台 → Python AI（规划中，未初始化）；数据层含 MySQL、Redis（token allowlist）、RabbitMQ、文件与 Chroma；可观测性层 |
-| [diagrams/包图.puml](diagrams/包图.puml) · [SVG](diagrams/包图.svg) / [PNG](包图.png) | 包结构 | `repair-web`、`repair-api`、`repair-ai`；Java 与 Python AI 均按 `controller → service → mapper → entity` 分层，`agent` 含 `tools`（`rag`）与 `llm`，`kb_index` 独立负责索引构建；逻辑模块见图例；`repair-ai` 规划中未初始化 |
+| [diagrams/包图.puml](diagrams/包图.puml) · [SVG](diagrams/包图.svg) / [PNG](包图.png) | 包结构 | `repair-web`、`repair-server`、`repair-ai`；Java 与 Python AI 均按 `controller → service → mapper → entity` 分层，`agent` 含 `tools`（`rag`）与 `llm`，`kb_index` 独立负责索引构建；逻辑模块见图例；`repair-ai` 规划中未初始化 |
 
 - 功能专属图不放架构目录：图源与 SVG 放 `build/<feature>/diagrams/`，PNG 与功能设计同级，随功能归档。
 - 架构目录只保留跨功能结构图（系统上下文、包图、部署）；功能图不随架构快照维护。

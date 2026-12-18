@@ -24,8 +24,8 @@
 ## 文档模型
 
 - 架构工作文档：`architecture/架构设计.md`（系统上下文、包图、部署）、`architecture/接口文档.md`（API 维护视图）、`architecture/数据库表.md`（表维护视图）与 `architecture/功能实现索引.md`（功能增量定位）。
-- 功能设计：`build/<feature>/功能设计.md`，保留流程、文件、类/算法增量、§3.1 前端 UI 增量（页面合同、布局决策、组件清单、Pro Max 引用、视觉验证计划），以及接口/数据库/测试的设计视图（§5/§6/§7）；设计评审只看功能设计。
-- UI 记录分工：`ui/design.md` 只写项目级 Token、组件规范（含已批准新增组件）与 §9.1 全局布局规则；页面级布局写在功能设计 §3.1；`ui/UI-UX-Pro-Max决策记录.md` 追加记录所有 Pro Max 查询与采纳决策；视觉门证据写 `build/<feature>/证据/视觉审查.md` 与 `证据/视觉截图/`。
+- 功能设计：`build/<feature>/功能设计.md`，保留流程、文件、类/算法增量、§3.1 前端 UI 增量（页面合同、布局决策、组件复用表、参考页面、Pro Max 引用、视觉验证计划），以及接口/数据库/测试的设计视图（§5/§6/§7）；设计评审只看功能设计。
+- UI 记录分工：`ui/design.md` 只写项目级 Token、组件规范（含已批准新增组件）与 §9.1 全局布局规则；页面级布局写在功能设计 §3.1；`ui/UI-UX-Pro-Max决策记录.md` 追加记录所有 Pro Max 查询与采纳决策；视觉门证据写 `build/<feature>/证据/视觉审查.md` 、`证据/视觉审查.json` 与 `证据/视觉截图/`。
 - 接口、表与测试各有两份同源视图：设计视图在功能设计 §5/§6/§7，维护视图在 `architecture/接口文档.md`、`architecture/数据库表.md`、`tests/测试计划.md`；两处内容一致，改动必须同次同步。后续维护代码/测试看维护视图。
 - 测试计划：`tests/测试计划.md` 按模块/功能往下写，慢慢补全，包含覆盖准则、用例挑选方法与 TC；每个功能的测试报告放 `build/<feature>/测试报告.md`，不写全局测试报告，不建缺陷台账。
 - `build/` 只放当前功能与归档：完成的功能放 `build/archive/<feature>/`（功能设计、测试报告、功能归档），不与当前功能混放。
@@ -46,3 +46,10 @@
 - 新增 job 先在 main 跑绿并观察 2–3 个 PR，再加入 required checks；不要先设 required 再合并 workflow。
 - 新项目或检查一次通过时直接进入 required；只有遗留存量未清零时才需要临时报告模式。
 - ArchUnit 直接校验包依赖，不使用冻结文件；新违规直接失败。
+## 工作流执行入口
+
+- 项目唯一流程使用 .agents/skills/sdlc-workflow/SKILL.md，运行状态只读 .BearWhite/sdlc-workflow/state.md。
+- sdlc:ui 维护全局规范，sdlc:build 按 B1–B6 推进。当前子阶段记录在 state.md，不把实施基线当完成归档。
+- 复用检查运行 node scripts/check-ui-reuse.mjs；完整检查运行 node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui。
+- 所有已实施 UI 功能严格要求结构化证据。FAIL 始终阻断 B4/B6，原验收记录保持原范围。
+- 历史版本由 Git 保存，不保留旧流程目录、兼容入口或旧文件副本。必要的 B1 实施基线按新协议保存。

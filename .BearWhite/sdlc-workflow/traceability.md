@@ -4,7 +4,9 @@
 
 - `INS-<nn>`：调研洞察
 - `CMP-<nn>`：竞品
-- `ALG-<nn>`：算法候选
+- `OSS-<nn>`：开源项目
+- `ARC-<nn>`：架构决策
+- `ALG-<nn>`：既有算法候选，保留稳定引用
 - `REQ-<feature>-<nn>`：功能需求
 - `AC-<feature>-<nn>`：验收标准
 - `NFR-<feature>-<nn>`：非功能需求
@@ -21,7 +23,7 @@
 | 上游 | 下游 | 关系 | 证据 |
 |---|---|---|---|
 | INS-01 | CMP-01, CMP-02, CMP-05 | 现状入口分散 vs 竞品多渠道覆盖 | 调研报告 §2.2 |
-| INS-02 | ALG-01, ALG-02, ALG-03 | 描述结构化候选 | 调研报告 §3.1 |
+| INS-02 | ALG-01, ALG-02, ALG-03 | 描述结构化候选 | 调研报告 §4.1 |
 | INS-03 | CMP-02, CMP-05 | 进度可见与超时升级对照 | 调研报告 §2.2 |
 | INS-04 | CMP-02, CMP-05 | 派单与改派能力对照 | 调研报告 §2.2 |
 | INS-05 | CMP-02, CMP-05 | 超时提醒能力对照 | 调研报告 §2.2 |
@@ -29,7 +31,7 @@
 | INS-07 | CMP-01, CMP-02, CMP-03 | 统计能力对照 | 调研报告 §2.2 |
 | INS-08 | CMP-03, CMP-04, CMP-06 | 校园专用与通用平台差异 | 调研报告 §2.3 |
 | INS-09 | CMP-05 | 权限隔离能力对照 | 调研报告 §2.2 |
-| INS-10 | ALG-01, ALG-03 | 主路径与规则降级 | 调研报告 §3.3 |
+| INS-10 | ALG-01, ALG-03 | 主路径与规则降级 | 调研报告 §4.3 |
 | INS-11 | CMP-01, CMP-02, CMP-04, CMP-05 | 工单内沟通与外部 IM 承接对照 | 调研报告 §2.2 |
 | INS-01 | REQ-faq-01, REQ-assistant-01 | 现状入口分散 → FAQ 自助与 AI 诊断入口 | 需求规格 §3.2、§3.3 |
 | INS-02 | REQ-report-01, REQ-faq-01, REQ-chat-01, REQ-category-01 | 描述与沟通问题 | 需求规格 §3.1、§3.2、§3.4、§3.15 |
@@ -325,3 +327,19 @@
 
 - 设计、测试报告及证据已迁至 `build/archive/category/`，当前功能清空，等待用户选择下一功能。
 - TC-category-E-01/E-02、S-03 及 A-01 的真实报修/历史步骤保留待联调，不能由本次归档替代。
+
+## 迁移后的架构来源
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| OSS-01 | ARC-02 | 前端组件库选型 | 调研报告 §3/§4；AGENTS.md |
+| OSS-02、OSS-03 | ARC-03 | 持久层与服务分层 | 调研报告 §3/§4；架构设计 §2 |
+| ARC-01 | PKG-report-01、PKG-assistant-01 | 业务与诊断服务边界 | 架构设计 §1 |
+
+## 视觉定向补验证据
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| AC-auth-01、AC-auth-05、AC-auth-06 | TC-auth-S-90 | 认证状态及键盘回归 | build/archive/auth/证据/本轮定向补验.md |
+| AC-category-01、AC-category-02、AC-category-03 | TC-category-S-90 | 分类状态及横滚回归 | build/archive/category/证据/本轮定向补验.md |
+| AC-users-01、AC-users-03、AC-users-05、AC-users-06 | TC-users-S-90 | 用户和导入状态回归 | build/users/证据/本轮定向补验.md |

@@ -1,0 +1,105 @@
+{
+  "measuredAt": "2026-12-18T06:44:06.571Z",
+  "api": "synthetic, isolated",
+  "results": [
+    {
+      "route": "/admin/users",
+      "width": 390,
+      "browser": "159.0.4402.55",
+      "controls": [
+        {
+          "label": "用户名",
+          "height": 44
+        },
+        {
+          "label": "姓名",
+          "height": 44.00001525878906
+        },
+        {
+          "label": "身份类型 学生员工",
+          "height": 44
+        },
+        {
+          "label": "角色 报修人",
+          "height": 44
+        },
+        {
+          "label": "入学年份",
+          "height": 44
+        },
+        {
+          "label": "所属组织 请选择信息学院 / 信息学院（",
+          "height": 44
+        },
+        {
+          "label": "状态 启用禁用",
+          "height": 44
+        },
+        {
+          "label": "电话",
+          "height": 44
+        },
+        {
+          "label": "楼栋",
+          "height": 44
+        },
+        {
+          "label": "取消",
+          "height": 44
+        },
+        {
+          "label": "保存",
+          "height": 44
+        },
+        {
+          "label": "重置确认取消",
+          "height": 44
+        }
+      ],
+      "tokens": {
+        "border": "#e2e8f0",
+        "surface": "#ffffff",
+        "input": "#f8fafc"
+      },
+      "passed": true
+    },
+    {
+      "route": "/admin/users/import",
+      "width": 390,
+      "browser": "159.0.4402.55",
+      "controls": [
+        {
+          "label": "下载 CSV 模板",
+          "height": 44
+        },
+        {
+          "label": "开始导入",
+          "height": 44
+        }
+      ],
+      "tokens": {
+        "border": "#e2e8f0",
+        "surface": "#ffffff",
+        "input": "#f8fafc"
+      },
+      "passed": true
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "browser": "159.0.4402.55",
+      "controls": [
+        {
+          "label": "强制重复触发 3 次，实际请求数",
+          "requests": 1
+        }
+      ],
+      "tokens": {
+        "border": "#e2e8f0",
+        "surface": "#ffffff",
+        "input": "#f8fafc"
+      },
+      "passed": true
+    }
+  ]
+}
