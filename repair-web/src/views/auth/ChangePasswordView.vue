@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import AuthShell from '@/components/auth/AuthShell.vue'
+import { landingRoute } from '@/router/landing'
 import { useAuthStore } from '@/stores/auth'
 
 interface Highlight {
@@ -71,7 +72,7 @@ const rules: FormRules = {
 }
 
 /**
- * 校验表单并提交改密；成功后进入首页。
+ * 校验表单并提交改密，成功后进入角色对应的工作区。
  */
 async function submit() {
   if (submitting.value) {
@@ -87,7 +88,7 @@ async function submit() {
     }
     await auth.changePassword(form.oldPassword, form.newPassword)
     ElMessage.success('密码已修改')
-    await router.replace('/')
+    await router.replace(landingRoute(auth.user))
   } catch (error) {
     const message = error instanceof Error ? error.message : '修改失败，请稍后重试'
     if ((error as { code?: number }).code === 40001) {

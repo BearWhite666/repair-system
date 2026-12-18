@@ -45,6 +45,21 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * 将类型绑定、缺失字段和 JSON 读取失败统一为参数错误。
+     * @param ex 绑定异常
+     * @return 参数错误响应
+     */
+    @ExceptionHandler({
+            org.springframework.http.converter.HttpMessageNotReadableException.class,
+            org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class,
+            org.springframework.web.bind.MissingServletRequestParameterException.class
+    })
+    public ResponseEntity<ApiResponse<Void>> handleBinding(Exception ex) {
+        return ResponseEntity.badRequest()
+                .body(ApiResponse.error(BizCode.VALIDATION, "VALIDATION: 参数格式不合法", TraceIdUtil.current()));
+    }
+
+    /**
      * 处理未预期异常。
      *
      * @param ex 异常

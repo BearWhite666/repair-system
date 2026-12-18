@@ -10,6 +10,7 @@ import edu.campus.repair.common.security.Token;
 import edu.campus.repair.common.security.TokenStore;
 import edu.campus.repair.entity.Permission;
 import edu.campus.repair.entity.Role;
+import edu.campus.repair.entity.RoleCode;
 import edu.campus.repair.entity.UserAccount;
 import edu.campus.repair.entity.UserProfile;
 import edu.campus.repair.mapper.PermissionMapper;
@@ -150,7 +151,9 @@ public class AuthService {
      */
     private void loadRoles(UserAccount user) {
         List<Role> roles = roleMapper.selectByUserId(user.getId());
-        roles.forEach(role -> role.setPermissions(new LinkedHashSet<>(permissionMapper.selectByRoleId(role.getId()))));
+        roles.forEach(role -> role.setPermissions(new LinkedHashSet<>(
+                role.getCode() == RoleCode.ADMIN
+                        ? permissionMapper.selectList(null) : permissionMapper.selectByRoleId(role.getId()))));
         user.setRoles(new LinkedHashSet<>(roles));
     }
 

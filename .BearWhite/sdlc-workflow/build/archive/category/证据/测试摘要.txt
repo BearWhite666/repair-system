@@ -1,0 +1,64 @@
+category-unit-final.log
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.033 s -- in edu.campus.repair.ArchitectureTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 27.67 s -- in edu.campus.repair.controller.AuthControllerTest
+[WARNING] Tests run: 7, Failures: 0, Errors: 0, Skipped: 7, Time elapsed: 0.002 s -- in edu.campus.repair.controller.AuthMySqlIntegrationTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.989 s -- in edu.campus.repair.controller.CategoryControllerTest
+[WARNING] Tests run: 9, Failures: 0, Errors: 0, Skipped: 9, Time elapsed: 0 s -- in edu.campus.repair.controller.CategoryMySqlIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in edu.campus.repair.entity.UserAccountTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.117 s -- in edu.campus.repair.service.AuthServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.223 s -- in edu.campus.repair.service.CategoryServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in edu.campus.repair.service.DataScopeGuardTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.440 s -- in edu.campus.repair.service.RedisTokenStoreTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in edu.campus.repair.util.JwtUtilTest
+[WARNING] Tests run: 89, Failures: 0, Errors: 0, Skipped: 16
+[INFO] BUILD SUCCESS
+
+category-mysql-final.log
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.16 s -- in edu.campus.repair.controller.AuthMySqlIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.312 s -- in edu.campus.repair.controller.CategoryMySqlIntegrationTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+category-mysql-last.log
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.001 s -- in edu.campus.repair.controller.CategoryMySqlIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+category-final-targeted.log
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.967 s -- in edu.campus.repair.ArchitectureTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.250 s -- in edu.campus.repair.controller.CategoryControllerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in edu.campus.repair.service.CategoryServiceTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+category-final-static.log
+[INFO] You have 0 Checkstyle violations.
+[INFO] BUILD SUCCESS
+
+category-architecture-final.log
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.675 s -- in edu.campus.repair.ArchitectureTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Frontend final verification
+npm run test:unit -> Test Files 6 passed, Tests 21 passed
+npm run lint -> exit 0
+npm run format:check -> All matched files use Prettier code style
+npm run stylelint -> exit 0
+npm run build -> 1698 modules transformed, built in 9.02s
+Build warning -> existing index chunk 1130.83 kB, gzip 375.01 kB
+Playwright all -> 9 passed (1.1m)
+Playwright final category -> 5 passed (34.6s)
+Playwright permission hint final -> 1 passed (5.3s)
+Playwright Edge 1366x768 -> 1 passed (4.7s), Edge 159.0.4402.55
+Visual review -> round 1 FAIL 3/12, round 2 PASS 0/12, rubric 10/10
+
+
+Role routing revision
+npm run test:unit -> 6 files passed, 42 tests passed
+npm run build -> 1699 modules transformed, built in 7.57s
+npm run lint / format:check / stylelint -> passed
+npx playwright test -> 11 passed (41.4s), Edge 159.0.4402.55
+Root/login/refresh -> admin-categories
+First password change -> role workspace
+HomeView.vue -> deleted

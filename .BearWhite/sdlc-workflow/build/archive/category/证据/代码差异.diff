@@ -1,0 +1,2662 @@
+diff --git a/.gitattributes b/.gitattributes
+new file mode 100644
+index 0000000..1f87ff1
+--- /dev/null
++++ b/.gitattributes
+@@ -0,0 +1,2 @@
++# Match the frontend Prettier configuration on every platform.
++repair-web/** text=auto eol=lf
+diff --git a/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryCreateRequest.java b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryCreateRequest.java
+new file mode 100644
+index 0000000..7b4c1fe
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryCreateRequest.java
+@@ -0,0 +1,11 @@
++package edu.campus.repair.common.dto;
++
++/**
++ * 新增分类输入，可省略说明、排序和状态。
++ * @param name 名称
++ * @param description 说明
++ * @param sortOrder 排序
++ * @param status 状态
++ */
++public record CategoryCreateRequest(String name, String description, Integer sortOrder, String status) {
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryOption.java b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryOption.java
+new file mode 100644
+index 0000000..d204592
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryOption.java
+@@ -0,0 +1,11 @@
++package edu.campus.repair.common.dto;
++
++/**
++ * 已启用分类选项。
++ * @param id 分类 ID
++ * @param name 名称
++ * @param description 说明
++ * @param sortOrder 排序
++ */
++public record CategoryOption(String id, String name, String description, int sortOrder) {
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryStatusRequest.java b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryStatusRequest.java
+new file mode 100644
+index 0000000..964cc3d
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryStatusRequest.java
+@@ -0,0 +1,9 @@
++package edu.campus.repair.common.dto;
++
++/**
++ * 分类状态修改输入。
++ * @param status 目标状态
++ * @param version 原版本
++ */
++public record CategoryStatusRequest(String status, Long version) {
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryUpdateRequest.java b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryUpdateRequest.java
+new file mode 100644
+index 0000000..eb3a7fc
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryUpdateRequest.java
+@@ -0,0 +1,14 @@
++package edu.campus.repair.common.dto;
++
++import com.fasterxml.jackson.annotation.JsonProperty;
++
++/**
++ * 分类编辑输入。
++ * @param name 名称
++ * @param description 可清空说明
++ * @param sortOrder 排序
++ * @param version 原版本
++ */
++public record CategoryUpdateRequest(
++        String name, @JsonProperty(required = true) String description, Integer sortOrder, Long version) {
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryView.java b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryView.java
+new file mode 100644
+index 0000000..6e66f14
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/common/dto/CategoryView.java
+@@ -0,0 +1,18 @@
++package edu.campus.repair.common.dto;
++
++import java.time.Instant;
++
++/**
++ * 管理端分类视图，ID 使用字符串防止精度损失。
++ * @param id 分类 ID
++ * @param name 名称
++ * @param description 说明
++ * @param sortOrder 排序
++ * @param status 状态
++ * @param version 版本
++ * @param createdAt 创建时间
++ * @param updatedAt 更新时间
++ */
++public record CategoryView(String id, String name, String description, int sortOrder, String status,
++                           long version, Instant createdAt, Instant updatedAt) {
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/common/dto/CurrentUser.java b/repair-server/src/main/java/edu/campus/repair/common/dto/CurrentUser.java
+index a757b3e..0bf962d 100644
+--- a/repair-server/src/main/java/edu/campus/repair/common/dto/CurrentUser.java
++++ b/repair-server/src/main/java/edu/campus/repair/common/dto/CurrentUser.java
+@@ -22,0 +23,9 @@ public record CurrentUser(
++    /**
++     * 判断业务权限，ADMIN 拥有全部权限。
++     * @param permission 权限码
++     * @return 是否允许
++     */
++    public boolean hasPermission(String permission) {
++        return hasRole("ADMIN") || permissions.contains(permission);
++    }
++
+diff --git a/repair-server/src/main/java/edu/campus/repair/common/error/GlobalExceptionHandler.java b/repair-server/src/main/java/edu/campus/repair/common/error/GlobalExceptionHandler.java
+index 90529df..8e756e3 100644
+--- a/repair-server/src/main/java/edu/campus/repair/common/error/GlobalExceptionHandler.java
++++ b/repair-server/src/main/java/edu/campus/repair/common/error/GlobalExceptionHandler.java
+@@ -46,0 +47,15 @@ public class GlobalExceptionHandler {
++    /**
++     * 将类型绑定、缺失字段和 JSON 读取失败统一为参数错误。
++     * @param ex 绑定异常
++     * @return 参数错误响应
++     */
++    @ExceptionHandler({
++            org.springframework.http.converter.HttpMessageNotReadableException.class,
++            org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class,
++            org.springframework.web.bind.MissingServletRequestParameterException.class
++    })
++    public ResponseEntity<ApiResponse<Void>> handleBinding(Exception ex) {
++        return ResponseEntity.badRequest()
++                .body(ApiResponse.error(BizCode.VALIDATION, "VALIDATION: 参数格式不合法", TraceIdUtil.current()));
++    }
++
+diff --git a/repair-server/src/main/java/edu/campus/repair/config/JsonConfig.java b/repair-server/src/main/java/edu/campus/repair/config/JsonConfig.java
+new file mode 100644
+index 0000000..0baa85c
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/config/JsonConfig.java
+@@ -0,0 +1,16 @@
++package edu.campus.repair.config;
++
++import com.fasterxml.jackson.databind.DeserializationFeature;
++import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++
++/** 防止 JSON 小数被静默截断为整数。 */
++@Configuration
++public class JsonConfig {
++    /** @return 严格整数解析配置 */
++    @Bean
++    public Jackson2ObjectMapperBuilderCustomizer strictIntegers() {
++        return builder -> builder.featuresToDisable(DeserializationFeature.ACCEPT_FLOAT_AS_INT);
++    }
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/controller/CategoryController.java b/repair-server/src/main/java/edu/campus/repair/controller/CategoryController.java
+new file mode 100644
+index 0000000..e6373e6
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/controller/CategoryController.java
+@@ -0,0 +1,75 @@
++package edu.campus.repair.controller;
++
++import edu.campus.repair.common.dto.CategoryCreateRequest;
++import edu.campus.repair.common.dto.CategoryUpdateRequest;
++import edu.campus.repair.common.dto.CategoryStatusRequest;
++import edu.campus.repair.common.dto.CategoryView;
++import edu.campus.repair.common.dto.CategoryOption;
++import edu.campus.repair.common.dto.CurrentUser;
++import edu.campus.repair.common.response.ApiResponse;
++import edu.campus.repair.common.response.PageResult;
++import edu.campus.repair.service.CategoryService;
++import lombok.RequiredArgsConstructor;
++import org.springframework.http.HttpStatus;
++import org.springframework.http.ResponseEntity;
++import org.springframework.security.core.annotation.AuthenticationPrincipal;
++import org.springframework.web.bind.annotation.DeleteMapping;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.PatchMapping;
++import org.springframework.web.bind.annotation.PathVariable;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.PutMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RequestParam;
++import org.springframework.web.bind.annotation.RestController;
++import java.util.List;
++
++/** 分类接口，管理路径由全局 ADMIN 规则保护。 */
++@RestController
++@RequiredArgsConstructor
++public class CategoryController {
++    private final CategoryService service;
++
++    /** @return 当前启用分类 */
++    @GetMapping("/api/categories")
++    public ApiResponse<List<CategoryOption>> options() {
++        return ApiResponse.ok(service.listEnabled());
++    }
++
++    /** @param page 页码 @param size 页大小 @return 管理分页 */
++    @GetMapping("/api/admin/categories")
++    public ApiResponse<PageResult<CategoryView>> page(@RequestParam(defaultValue = "1") int page,
++                                                     @RequestParam(defaultValue = "20") int size) {
++        return ApiResponse.ok(service.page(page, size));
++    }
++
++    /** @param request 输入 @param user 操作人 @return 新分类 */
++    @PostMapping("/api/admin/categories")
++    public ResponseEntity<ApiResponse<CategoryView>> create(@RequestBody CategoryCreateRequest request,
++                                                            @AuthenticationPrincipal CurrentUser user) {
++        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(service.create(request, user.id())));
++    }
++
++    /** @param id ID @param request 输入 @param user 操作人 @return 保存结果 */
++    @PutMapping("/api/admin/categories/{id}")
++    public ApiResponse<CategoryView> update(@PathVariable long id, @RequestBody CategoryUpdateRequest request,
++                                            @AuthenticationPrincipal CurrentUser user) {
++        return ApiResponse.ok(service.update(id, request, user.id()));
++    }
++
++    /** @param id ID @param request 目标状态 @param user 操作人 @return 空响应 */
++    @PatchMapping("/api/admin/categories/{id}/status")
++    public ResponseEntity<Void> status(@PathVariable long id, @RequestBody CategoryStatusRequest request,
++                                       @AuthenticationPrincipal CurrentUser user) {
++        service.changeStatus(id, request.status(), request.version(), user.id());
++        return ResponseEntity.noContent().build();
++    }
++
++    /** @param id ID @param version 版本 @param user 操作人 @return 空响应 */
++    @DeleteMapping("/api/admin/categories/{id}")
++    public ResponseEntity<Void> delete(@PathVariable long id, @RequestParam long version,
++                                       @AuthenticationPrincipal CurrentUser user) {
++        service.delete(id, version, user.id());
++        return ResponseEntity.noContent().build();
++    }
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/entity/Category.java b/repair-server/src/main/java/edu/campus/repair/entity/Category.java
+new file mode 100644
+index 0000000..dc9fa69
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/entity/Category.java
+@@ -0,0 +1,24 @@
++package edu.campus.repair.entity;
++
++import com.baomidou.mybatisplus.annotation.IdType;
++import com.baomidou.mybatisplus.annotation.TableId;
++import com.baomidou.mybatisplus.annotation.TableName;
++import lombok.Getter;
++import lombok.Setter;
++import java.time.Instant;
++
++/** 故障分类实体，保留停用项供历史查询。 */
++@Getter
++@Setter
++@TableName("category")
++public class Category {
++    @TableId(type = IdType.AUTO)
++    private Long id;
++    private String name;
++    private String description;
++    private Integer sortOrder;
++    private String status;
++    private Long version;
++    private Instant createdAt;
++    private Instant updatedAt;
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/filter/RequestTraceFilter.java b/repair-server/src/main/java/edu/campus/repair/filter/RequestTraceFilter.java
+new file mode 100644
+index 0000000..9070935
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/filter/RequestTraceFilter.java
+@@ -0,0 +1,44 @@
++package edu.campus.repair.filter;
++
++import edu.campus.repair.util.TraceIdUtil;
++import jakarta.servlet.FilterChain;
++import jakarta.servlet.ServletException;
++import jakarta.servlet.http.HttpServletRequest;
++import jakarta.servlet.http.HttpServletResponse;
++import org.slf4j.MDC;
++import org.springframework.core.Ordered;
++import org.springframework.core.annotation.Order;
++import org.springframework.stereotype.Component;
++import org.springframework.web.filter.OncePerRequestFilter;
++import java.io.IOException;
++
++/** 在鉴权前为请求生成唯一关联编号，并在结束后恢复线程上下文。 */
++@Component
++@Order(Ordered.HIGHEST_PRECEDENCE)
++public class RequestTraceFilter extends OncePerRequestFilter {
++    /**
++     * 使响应头、正文和业务日志共享同一 traceId。
++     * @param request 请求
++     * @param response 响应
++     * @param chain 过滤链
++     * @throws ServletException 过滤错误
++     * @throws IOException IO 错误
++     */
++    @Override
++    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
++            throws ServletException, IOException {
++        String previous = MDC.get("traceId");
++        String traceId = TraceIdUtil.current();
++        MDC.put("traceId", traceId);
++        response.setHeader("X-Request-Id", traceId);
++        try {
++            chain.doFilter(request, response);
++        } finally {
++            if (previous == null) {
++                MDC.remove("traceId");
++            } else {
++                MDC.put("traceId", previous);
++            }
++        }
++    }
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/mapper/CategoryMapper.java b/repair-server/src/main/java/edu/campus/repair/mapper/CategoryMapper.java
+new file mode 100644
+index 0000000..5fe29e5
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/mapper/CategoryMapper.java
+@@ -0,0 +1,66 @@
++package edu.campus.repair.mapper;
++
++import com.baomidou.mybatisplus.core.mapper.BaseMapper;
++import edu.campus.repair.entity.Category;
++import org.apache.ibatis.annotations.Delete;
++import org.apache.ibatis.annotations.Param;
++import org.apache.ibatis.annotations.Select;
++import org.apache.ibatis.annotations.Update;
++import java.util.List;
++
++/** 分类数据库访问，所有写操作显式限定版本。 */
++public interface CategoryMapper extends BaseMapper<Category> {
++    /** @return 分类总数 */
++    @Select("SELECT COUNT(*) FROM category")
++    long countAll();
++
++    /**
++     * 分页读取全部分类。
++     * @param offset 偏移
++     * @param size 页大小
++     * @return 有序分类
++     */
++    @Select("SELECT * FROM category ORDER BY sort_order, id LIMIT #{size} OFFSET #{offset}")
++    List<Category> page(@Param("offset") long offset, @Param("size") int size);
++
++    /** @return 全部启用分类 */
++    @Select("SELECT * FROM category WHERE status = 'ENABLED' ORDER BY sort_order, id")
++    List<Category> enabled();
++
++    /**
++     * 锁住分类行供同事务校验及写入。
++     * @param id 分类 ID
++     * @return 分类或 null
++     */
++    @Select("SELECT * FROM category WHERE id = #{id} FOR UPDATE")
++    Category lock(@Param("id") long id);
++
++    /**
++     * 修改名称、说明和排序，显式清空 NULL。
++     * @param row 新字段与旧版本
++     * @return 影响行数
++     */
++    @Update("UPDATE category SET name=#{name}, description=#{description}, sort_order=#{sortOrder}, "
++            + "version=version+1, updated_at=CURRENT_TIMESTAMP(3) WHERE id=#{id} AND version=#{version}")
++    int edit(Category row);
++
++    /**
++     * 修改分类状态。
++     * @param id 分类 ID
++     * @param status 新状态
++     * @param version 原版本
++     * @return 影响行数
++     */
++    @Update("UPDATE category SET status=#{status}, version=version+1, updated_at=CURRENT_TIMESTAMP(3) "
++            + "WHERE id=#{id} AND version=#{version}")
++    int changeStatus(@Param("id") long id, @Param("status") String status, @Param("version") long version);
++
++    /**
++     * 尝试删除分类，引用由外键保护。
++     * @param id 分类 ID
++     * @param version 原版本
++     * @return 影响行数
++     */
++    @Delete("DELETE FROM category WHERE id=#{id} AND version=#{version}")
++    int deleteVersioned(@Param("id") long id, @Param("version") long version);
++}
+diff --git a/repair-server/src/main/java/edu/campus/repair/service/AuthService.java b/repair-server/src/main/java/edu/campus/repair/service/AuthService.java
+index 1f81f11..992d82b 100644
+--- a/repair-server/src/main/java/edu/campus/repair/service/AuthService.java
++++ b/repair-server/src/main/java/edu/campus/repair/service/AuthService.java
+@@ -12,0 +13 @@ import edu.campus.repair.entity.Role;
++import edu.campus.repair.entity.RoleCode;
+@@ -153 +154,3 @@ public class AuthService {
+-        roles.forEach(role -> role.setPermissions(new LinkedHashSet<>(permissionMapper.selectByRoleId(role.getId()))));
++        roles.forEach(role -> role.setPermissions(new LinkedHashSet<>(
++                role.getCode() == RoleCode.ADMIN
++                        ? permissionMapper.selectList(null) : permissionMapper.selectByRoleId(role.getId()))));
+diff --git a/repair-server/src/main/java/edu/campus/repair/service/CategoryService.java b/repair-server/src/main/java/edu/campus/repair/service/CategoryService.java
+new file mode 100644
+index 0000000..4ba8dfc
+--- /dev/null
++++ b/repair-server/src/main/java/edu/campus/repair/service/CategoryService.java
+@@ -0,0 +1,232 @@
++package edu.campus.repair.service;
++
++import edu.campus.repair.common.dto.CategoryCreateRequest;
++import edu.campus.repair.common.dto.CategoryUpdateRequest;
++import edu.campus.repair.common.dto.CategoryOption;
++import edu.campus.repair.common.dto.CategoryView;
++import edu.campus.repair.common.error.BizException;
++import edu.campus.repair.common.response.BizCode;
++import edu.campus.repair.common.response.PageResult;
++import edu.campus.repair.entity.Category;
++import edu.campus.repair.mapper.CategoryMapper;
++import edu.campus.repair.util.TraceIdUtil;
++import lombok.RequiredArgsConstructor;
++import org.springframework.dao.DataIntegrityViolationException;
++import org.springframework.dao.DuplicateKeyException;
++import org.springframework.stereotype.Service;
++import org.springframework.transaction.annotation.Propagation;
++import org.springframework.transaction.annotation.Transactional;
++import java.sql.SQLException;
++import java.util.Collection;
++import java.util.List;
++import java.util.Map;
++import java.util.stream.Collectors;
++
++/** 分类查询及事务写入，由版本和外键保护并发。 */
++@Service
++@RequiredArgsConstructor
++public class CategoryService {
++    private static final long MAX_VERSION = 4294967295L;
++    private final CategoryMapper mapper;
++    private final AuditLogService audit;
++
++    /** @param page 页码 @param size 页大小 @return 分页视图 */
++    @Transactional(readOnly = true)
++    public PageResult<CategoryView> page(int page, int size) {
++        if (page < 1 || size < 1 || size > 100) {
++            throw invalid("分页参数不合法");
++        }
++        return new PageResult<>(mapper.page(((long) page - 1) * size, size).stream().map(this::view).toList(),
++                mapper.countAll(), page, size);
++    }
++
++    /** @return 实时启用选项 */
++    @Transactional(readOnly = true)
++    public List<CategoryOption> listEnabled() {
++        return mapper.enabled().stream().map(row ->
++                new CategoryOption(row.getId().toString(), row.getName(), row.getDescription(), row.getSortOrder())).toList();
++    }
++
++    /** @param ids 分类 ID @return 包含停用项的历史名称 */
++    @Transactional(readOnly = true)
++    public Map<Long, String> namesByIds(Collection<Long> ids) {
++        if (ids.isEmpty()) {
++            return Map.of();
++        }
++        return mapper.selectByIds(ids).stream().collect(Collectors.toMap(Category::getId, Category::getName));
++    }
++
++    /** @param id 分类 ID @return 在消费方写事务内锁住的启用项 */
++    @Transactional(propagation = Propagation.MANDATORY)
++    public Category requireEnabled(long id) {
++        Category row = existing(id);
++        if (!"ENABLED".equals(row.getStatus())) {
++            throw new BizException(BizCode.VALIDATION, "CATEGORY_DISABLED", "分类已停用");
++        }
++        return row;
++    }
++
++    /** @param request 输入 @param actor 操作人 @return 新分类 */
++    @Transactional
++    public CategoryView create(CategoryCreateRequest request, long actor) {
++        Category row = new Category();
++        row.setName(text(request.name(), 64, true));
++        row.setDescription(text(request.description(), 255, false));
++        row.setSortOrder(request.sortOrder() == null ? 0 : request.sortOrder());
++        row.setStatus(state(request.status() == null ? "ENABLED" : request.status()));
++        row.setVersion(0L);
++        try {
++            mapper.insert(row);
++        } catch (DuplicateKeyException ex) {
++            throw duplicate();
++        }
++        record("CREATE", actor, row, null);
++        return view(mapper.selectById(row.getId()));
++    }
++
++    /** @param id ID @param request 输入 @param actor 操作人 @return 更新视图 */
++    @Transactional
++    public CategoryView update(long id, CategoryUpdateRequest request, long actor) {
++        String name = text(request.name(), 64, true);
++        String description = text(request.description(), 255, false);
++        if (request.sortOrder() == null) {
++            throw invalid("请输入排序值");
++        }
++        Category row = versioned(id, request.version());
++        String before = summary(row);
++        incrementable(row);
++        row.setName(name);
++        row.setDescription(description);
++        row.setSortOrder(request.sortOrder());
++        try {
++            affected(mapper.edit(row));
++        } catch (DuplicateKeyException ex) {
++            throw duplicate();
++        }
++        Category saved = mapper.selectById(id);
++        record("UPDATE", actor, saved, before);
++        return view(saved);
++    }
++
++    /** @param id ID @param status 目标状态 @param version 原版本 @param actor 操作人 */
++    @Transactional
++    public void changeStatus(long id, String status, Long version, long actor) {
++        state(status);
++        Category row = versioned(id, version);
++        if (status.equals(row.getStatus())) {
++            return;
++        }
++        incrementable(row);
++        String before = summary(row);
++        affected(mapper.changeStatus(id, status, version));
++        record("ENABLED".equals(status) ? "ENABLE" : "DISABLE", actor, mapper.selectById(id), before);
++    }
++
++    /** @param id ID @param version 原版本 @param actor 操作人 */
++    @Transactional
++    public void delete(long id, Long version, long actor) {
++        Category row = versioned(id, version);
++        try {
++            affected(mapper.deleteVersioned(id, version));
++        } catch (DataIntegrityViolationException ex) {
++            Throwable cause = ex;
++            while (cause != null) {
++                if (cause instanceof SQLException sql && (sql.getErrorCode() == 1451 || "23503".equals(sql.getSQLState()))) {
++                    throw new BizException(BizCode.VALIDATION, "CATEGORY_REFERENCED", "该分类已被工单或 FAQ 引用，请改为停用");
++                }
++                cause = cause.getCause();
++            }
++            throw ex;
++        }
++        record("DELETE", actor, row, summary(row));
++    }
++
++    /** @param row 分类 @return 响应 */
++    private CategoryView view(Category row) {
++        return new CategoryView(row.getId().toString(), row.getName(), row.getDescription(), row.getSortOrder(),
++                row.getStatus(), row.getVersion(), row.getCreatedAt(), row.getUpdatedAt());
++    }
++
++    /** @param id ID @return 锁定的分类 */
++    private Category existing(long id) {
++        if (id < 1) {
++            throw invalid("分类 ID 不合法");
++        }
++        Category row = mapper.lock(id);
++        if (row == null) {
++            throw new BizException(BizCode.NOT_FOUND, "CATEGORY_NOT_FOUND", "分类已不存在，请刷新");
++        }
++        return row;
++    }
++
++    /** @param id ID @param version 请求版本 @return 原行 */
++    private Category versioned(long id, Long version) {
++        if (version == null || version < 0 || version > MAX_VERSION) {
++            throw invalid("分类版本不合法");
++        }
++        Category row = existing(id);
++        if (!version.equals(row.getVersion())) {
++            throw conflict();
++        }
++        return row;
++    }
++
++    /** @param row 分类 */
++    private void incrementable(Category row) {
++        if (row.getVersion() >= MAX_VERSION) {
++            throw new BizException(BizCode.CONFLICT, "CATEGORY_VERSION_EXHAUSTED", "分类版本已耗尽，请联系管理员");
++        }
++    }
++
++    /** @param count 影响行数 */
++    private void affected(int count) {
++        if (count != 1) {
++            throw conflict();
++        }
++    }
++
++    /** @return 并发冲突 */
++    private BizException conflict() {
++        return new BizException(BizCode.CONFLICT, "CATEGORY_VERSION_CONFLICT", "记录已被修改，请重新加载后操作");
++    }
++
++    /** @return 重名错误 */
++    private BizException duplicate() {
++        return new BizException(BizCode.VALIDATION, "CATEGORY_NAME_DUPLICATE", "分类名称已存在");
++    }
++
++    /** @param message 提示 @return 参数错误 */
++    private BizException invalid(String message) {
++        return new BizException(BizCode.VALIDATION, "VALIDATION", message);
++    }
++
++    /** @param value 状态 @return 合法状态 */
++    private String state(String value) {
++        if (!"ENABLED".equals(value) && !"DISABLED".equals(value)) {
++            throw invalid("分类状态不合法");
++        }
++        return value;
++    }
++
++    /** @param value 文本 @param max 最大码点 @param required 必填 @return 去空白的值 */
++    private String text(String value, int max, boolean required) {
++        String trimmed = value == null ? "" : value.strip();
++        int length = trimmed.codePointCount(0, trimmed.length());
++        if ((required && length == 0) || length > max) {
++            throw invalid(required ? "名称需为 1–64 字" : "说明最多 255 字");
++        }
++        return trimmed.isEmpty() ? null : trimmed;
++    }
++
++    /** @param row 分类 @return 不含原文的审计摘要 */
++    private String summary(Category row) {
++        return "status=" + row.getStatus() + ",sort=" + row.getSortOrder() + ",version=" + row.getVersion();
++    }
++
++    /** @param action 动作 @param actor 操作人 @param row 当前数据 @param before 前值 */
++    private void record(String action, long actor, Category row, String before) {
++        audit.record("CATEGORY_" + action, actor, "SUCCESS", "id=" + row.getId() + ",before=" + before
++                + ",after=" + summary(row) + ",textChanged=" + ("CREATE".equals(action) || "UPDATE".equals(action))
++                + ",traceId=" + TraceIdUtil.current());
++    }
++}
+diff --git a/repair-server/src/test/java/edu/campus/repair/controller/AuthControllerTest.java b/repair-server/src/test/java/edu/campus/repair/controller/AuthControllerTest.java
+index 6092366..bfb52e5 100644
+--- a/repair-server/src/test/java/edu/campus/repair/controller/AuthControllerTest.java
++++ b/repair-server/src/test/java/edu/campus/repair/controller/AuthControllerTest.java
+@@ -115 +115 @@ class AuthControllerTest {
+-                Arguments.of("admin1", DataScope.ALL, List.of("TICKET_VIEW_ALL", "USER_MANAGE"))
++                Arguments.of("admin1", DataScope.ALL, List.of("REPORT_CREATE", "TICKET_VIEW_SELF", "TASK_VIEW_SELF", "TICKET_VIEW_ALL", "USER_MANAGE"))
+diff --git a/repair-server/src/test/java/edu/campus/repair/controller/CategoryControllerTest.java b/repair-server/src/test/java/edu/campus/repair/controller/CategoryControllerTest.java
+new file mode 100644
+index 0000000..b78dc6c
+--- /dev/null
++++ b/repair-server/src/test/java/edu/campus/repair/controller/CategoryControllerTest.java
+@@ -0,0 +1,207 @@
++package edu.campus.repair.controller;
++
++import com.fasterxml.jackson.databind.ObjectMapper;
++import edu.campus.repair.common.dto.CurrentUser;
++import edu.campus.repair.service.AuditLogService;
++import edu.campus.repair.service.CategoryService;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.boot.test.mock.mockito.MockBean;
++import org.springframework.http.MediaType;
++import org.springframework.jdbc.core.JdbcTemplate;
++import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
++import org.springframework.security.core.authority.SimpleGrantedAuthority;
++import org.springframework.test.context.ActiveProfiles;
++import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
++import org.springframework.transaction.support.TransactionTemplate;
++import org.springframework.transaction.PlatformTransactionManager;
++import java.nio.charset.StandardCharsets;
++import java.util.List;
++import java.util.Map;
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
++import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.Mockito.doThrow;
++import static org.mockito.Mockito.reset;
++import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++/** H2 HTTP 与包间契约测试，覆盖全部分类接口及 ADMIN 无额外权限访问。 */
++@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:category;MODE=MySQL;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=ROLE")
++@AutoConfigureMockMvc
++@ActiveProfiles("test")
++class CategoryControllerTest {
++    @Autowired
++    private MockMvc mvc;
++    @Autowired
++    private JdbcTemplate jdbc;
++    @Autowired
++    private ObjectMapper json;
++    @Autowired
++    private CategoryService service;
++    @Autowired
++    private PlatformTransactionManager transactions;
++    @MockBean
++    private AuditLogService audit;
++
++    /** 每轮只重置本类隔离库中的分类及模拟引用。 */
++    @BeforeEach
++    void seed() {
++        reset(audit);
++        jdbc.execute("CREATE TABLE IF NOT EXISTS test_ticket (id BIGINT PRIMARY KEY, category_id BIGINT UNSIGNED, FOREIGN KEY(category_id) REFERENCES category(id))");
++        jdbc.execute("CREATE TABLE IF NOT EXISTS test_faq (id BIGINT PRIMARY KEY, category_id BIGINT UNSIGNED, FOREIGN KEY(category_id) REFERENCES category(id))");
++        jdbc.update("DELETE FROM test_ticket");
++        jdbc.update("DELETE FROM test_faq");
++        jdbc.update("DELETE FROM category");
++        jdbc.update("INSERT INTO category(id,name,description,sort_order,status) VALUES(10,'照明','灯具',10,'ENABLED'),"
++                + "(11,'水电',NULL,20,'ENABLED'),(12,'网络',NULL,30,'ENABLED'),(13,'家具',NULL,40,'ENABLED'),"
++                + "(14,'旧设备',NULL,50,'DISABLED')");
++    }
++
++    /** @param builder 请求 @param role 角色 @return 带身份请求 */
++    private MockHttpServletRequestBuilder as(MockHttpServletRequestBuilder builder, String role) {
++        CurrentUser user = new CurrentUser(1, "test", "测试", List.of(role), List.of(), false);
++        return builder.with(authentication(new UsernamePasswordAuthenticationToken(user, null,
++                List.of(new SimpleGrantedAuthority("ROLE_" + role)))));
++    }
++
++    /** 创建、编辑、排序、启停与空操作均可以由没有 CATEGORY_MANAGE 的 ADMIN 完成。 */
++    @Test
++    void adminHasAllCategoryAccess() throws Exception {
++        String body = mvc.perform(as(post("/api/admin/categories"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                        .content("{\"name\":\"门禁\",\"sortOrder\":-1}"))
++                .andExpect(status().isCreated()).andExpect(jsonPath("$.data.version").value(0))
++                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
++        String id = json.readTree(body).path("data").path("id").asText();
++        mvc.perform(as(put("/api/admin/categories/" + id), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                .content("{\"name\":\"新门禁\",\"description\":null,\"sortOrder\":-2,\"version\":0}"))
++                .andExpect(status().isOk()).andExpect(jsonPath("$.data.description").doesNotExist())
++                .andExpect(jsonPath("$.data.version").value(1));
++        mvc.perform(as(patch("/api/admin/categories/" + id + "/status"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                .content("{\"status\":\"DISABLED\",\"version\":1}")).andExpect(status().isNoContent());
++        mvc.perform(as(patch("/api/admin/categories/" + id + "/status"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                .content("{\"status\":\"DISABLED\",\"version\":2}")).andExpect(status().isNoContent());
++        assertThat(jdbc.queryForObject("SELECT version FROM category WHERE id=?", Long.class, id)).isEqualTo(2L);
++        assertThat(service.listEnabled()).noneMatch(row -> row.id().equals(id));
++        assertThat(service.namesByIds(List.of(Long.parseLong(id)))).containsEntry(Long.parseLong(id), "新门禁");
++        mvc.perform(as(patch("/api/admin/categories/" + id + "/status"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                .content("{\"status\":\"ENABLED\",\"version\":2}")).andExpect(status().isNoContent());
++        mvc.perform(as(delete("/api/admin/categories/" + id).param("version", "3"), "ADMIN"))
++                .andExpect(status().isNoContent());
++        var details = org.mockito.ArgumentCaptor.forClass(String.class);
++        org.mockito.Mockito.verify(audit, org.mockito.Mockito.times(5))
++                .record(org.mockito.ArgumentMatchers.startsWith("CATEGORY_"),
++                        org.mockito.ArgumentMatchers.eq(1L), org.mockito.ArgumentMatchers.eq("SUCCESS"), details.capture());
++        assertThat(details.getAllValues()).allSatisfy(detail -> {
++            assertThat(detail).contains("id=", "traceId=", "version=");
++            assertThat(detail).doesNotContain("门禁", "新门禁");
++        });
++    }
++
++    /** 工单与 FAQ 的四种引用组合在两种分类状态下都受保护。 @param mask 引用位 */
++    @ParameterizedTest
++    @ValueSource(ints = {0, 1, 2, 3})
++    void deleteReferences(int mask) throws Exception {
++        for (String state : List.of("ENABLED", "DISABLED")) {
++            seed();
++            jdbc.update("UPDATE category SET status=? WHERE id=10", state);
++            if ((mask & 1) != 0) {
++                jdbc.update("INSERT INTO test_ticket VALUES(900,10)");
++            }
++            if ((mask & 2) != 0) {
++                jdbc.update("INSERT INTO test_faq VALUES(700,10)");
++            }
++            var result = mvc.perform(as(delete("/api/admin/categories/10").param("version", "0"), "ADMIN"));
++            if (mask == 0) {
++                result.andExpect(status().isNoContent());
++            } else {
++                result.andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value(40001));
++                assertThat(jdbc.queryForObject("SELECT version FROM category WHERE id=10", Long.class)).isZero();
++            }
++        }
++    }
++
++    /** 名称规范化、补充字符码点、非法类型与字段缺失。 */
++    @Test
++    void validationAndUnicode() throws Exception {
++        for (String name : List.of("", " ", " 水电 ", "旧设备", "字".repeat(65))) {
++            mvc.perform(as(post("/api/admin/categories"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                    .content(json.writeValueAsString(Map.of("name", name)))).andExpect(status().isBadRequest());
++        }
++        mvc.perform(as(post("/api/admin/categories"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                .content(json.writeValueAsString(Map.of("name", "𠀀".repeat(64))))).andExpect(status().isCreated());
++        for (String input : List.of("{\"name\":\"门禁\",\"sortOrder\":1.5}",
++                "{\"name\":\"门禁\",\"sortOrder\":2147483648}", "{\"name\":\"门禁\",\"status\":\"PAUSED\"}",
++                "{\"name\":\"门禁\",\"description\":\"" + "字".repeat(256) + "\"}")) {
++            mvc.perform(as(post("/api/admin/categories"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                    .content(input)).andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value(40001));
++        }
++        mvc.perform(as(put("/api/admin/categories/10"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                .content("{\"name\":\"灯\",\"sortOrder\":0,\"version\":0}")).andExpect(status().isBadRequest());
++    }
++
++    /** 分页输入、旧版本、不存在与删除重放。 */
++    @Test
++    void pagingAndConflicts() throws Exception {
++        mvc.perform(as(get("/api/admin/categories").param("size", "1").param("page", "2"), "ADMIN"))
++                .andExpect(jsonPath("$.data.items[0].name").value("水电")).andExpect(jsonPath("$.data.total").value(5));
++        for (String size : List.of("0", "101", "abc")) {
++            mvc.perform(as(get("/api/admin/categories").param("size", size), "ADMIN")).andExpect(status().isBadRequest());
++        }
++        mvc.perform(as(get("/api/admin/categories").param("page", "2147483647"), "ADMIN"))
++                .andExpect(status().isOk()).andExpect(jsonPath("$.data.items").isEmpty());
++        mvc.perform(as(delete("/api/admin/categories/10").param("version", "1"), "ADMIN")).andExpect(status().isConflict());
++        mvc.perform(as(delete("/api/admin/categories/999").param("version", "0"), "ADMIN")).andExpect(status().isNotFound());
++        mvc.perform(as(delete("/api/admin/categories/10"), "ADMIN")).andExpect(status().isBadRequest());
++        mvc.perform(as(delete("/api/admin/categories/0").param("version", "0"), "ADMIN")).andExpect(status().isBadRequest());
++    }
++
++    /** 非管理员不能进入任何管理端点。 @param role 角色 */
++    @ParameterizedTest
++    @ValueSource(strings = {"REPORTER", "WORKER"})
++    void rolesCannotManage(String role) throws Exception {
++        for (var request : List.of(get("/api/admin/categories"), post("/api/admin/categories"),
++                put("/api/admin/categories/10"), patch("/api/admin/categories/10/status"),
++                delete("/api/admin/categories/10"))) {
++            mvc.perform(as(request, role)).andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value(40301));
++        }
++        mvc.perform(as(get("/api/categories"), role)).andExpect(status().isOk())
++                .andExpect(jsonPath("$.data.length()").value(4));
++        mvc.perform(get("/api/categories")).andExpect(status().isUnauthorized());
++    }
++
++    /** 审计异常导致事务回滚，响应体与头部共享追踪编号。 */
++    @Test
++    void auditFailureRollsBackAndTraceMatches() throws Exception {
++        doThrow(new IllegalStateException("audit unavailable")).when(audit).record(any(), any(), any(), any());
++        var response = mvc.perform(as(patch("/api/admin/categories/10/status"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
++                        .content("{\"status\":\"DISABLED\",\"version\":0}"))
++                .andExpect(status().isInternalServerError()).andReturn().getResponse();
++        assertThat(jdbc.queryForObject("SELECT status FROM category WHERE id=10", String.class)).isEqualTo("ENABLED");
++        assertThat(jdbc.queryForObject("SELECT version FROM category WHERE id=10", Long.class)).isZero();
++        assertThat(json.readTree(response.getContentAsString()).path("traceId").asText())
++                .isEqualTo(response.getHeader("X-Request-Id"));
++    }
++
++    /** 下游锁校验须在事务内运行，停用项不能用于新绑定。 */
++    @Test
++    void enabledGuardRequiresTransaction() {
++        assertThatThrownBy(() -> service.requireEnabled(10)).isInstanceOf(org.springframework.transaction.IllegalTransactionStateException.class);
++        TransactionTemplate tx = new TransactionTemplate(transactions);
++        assertThat(tx.<String>execute(status -> service.requireEnabled(10).getName())).isEqualTo("照明");
++        assertThatThrownBy(() -> tx.execute(status -> service.requireEnabled(14)))
++                .hasMessageContaining("分类已停用");
++    }
++}
+diff --git a/repair-server/src/test/java/edu/campus/repair/controller/CategoryMySqlIntegrationTest.java b/repair-server/src/test/java/edu/campus/repair/controller/CategoryMySqlIntegrationTest.java
+new file mode 100644
+index 0000000..c4d5925
+--- /dev/null
++++ b/repair-server/src/test/java/edu/campus/repair/controller/CategoryMySqlIntegrationTest.java
+@@ -0,0 +1,159 @@
++package edu.campus.repair.controller;
++
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.jdbc.core.JdbcTemplate;
++import org.springframework.test.context.DynamicPropertyRegistry;
++import org.springframework.test.context.DynamicPropertySource;
++import edu.campus.repair.common.dto.CategoryCreateRequest;
++import edu.campus.repair.common.dto.CategoryUpdateRequest;
++import edu.campus.repair.service.CategoryService;
++import java.util.List;
++import java.util.concurrent.Callable;
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.Executors;
++import static org.assertj.core.api.Assertions.assertThat;
++
++/** 在一次性 MySQL 库重跑全部分类契约，并验证实际并发锁及唯一约束。 */
++@SpringBootTest
++@EnabledIfEnvironmentVariable(named = "IT_DB_URL", matches = ".+")
++class CategoryMySqlIntegrationTest extends CategoryControllerTest {
++    @Autowired
++    private org.springframework.context.ApplicationContext context;
++    @Autowired
++    private CategoryService categories;
++    @Autowired
++    private JdbcTemplate database;
++
++    /** @param registry 一次性 MySQL 数据源与 Flyway 配置 */
++    @DynamicPropertySource
++    static void mysql(DynamicPropertyRegistry registry) {
++        registry.add("spring.datasource.url", () -> System.getenv("IT_DB_URL"));
++        registry.add("spring.datasource.driver-class-name", () -> "com.mysql.cj.jdbc.Driver");
++        registry.add("spring.datasource.username", () -> System.getenv().getOrDefault("IT_DB_USERNAME", "root"));
++        registry.add("spring.datasource.password", () -> System.getenv().getOrDefault("IT_DB_PASSWORD", "1234"));
++        registry.add("spring.sql.init.mode", () -> "never");
++        registry.add("spring.flyway.enabled", () -> true);
++    }
++
++    /** 同名并发创建仅成功一次，同版本编辑与停用也仅成功一次。 */
++    @Test
++    void concurrentWrites() throws Exception {
++        race(() -> categories.create(new CategoryCreateRequest("门禁", null, 0, null), 1));
++        assertThat(database.queryForObject("SELECT COUNT(*) FROM category WHERE name='门禁'", Long.class)).isEqualTo(1L);
++        var start = new CountDownLatch(1);
++        var pool = Executors.newFixedThreadPool(2);
++        try {
++            var a = pool.submit(() -> attempt(start,
++                    () -> categories.update(10, new CategoryUpdateRequest("照明", null, 5, 0L), 1)));
++            var b = pool.submit(() -> attempt(start, () -> {
++                categories.changeStatus(10, "DISABLED", 0L, 1);
++                return null;
++            }));
++            start.countDown();
++            assertThat(List.of(a.get(), b.get())).containsExactlyInAnyOrder("ok", "CATEGORY_VERSION_CONFLICT");
++            assertThat(database.queryForObject("SELECT version FROM category WHERE id=10", Long.class)).isEqualTo(1);
++        } finally {
++            pool.shutdownNow();
++        }
++    }
++
++    /** 引用先提交、删除先提交、停用先提交的交错均无孤儿引用。 */
++    @Test
++    void referenceRaces() throws Exception {
++        orderedRace(() -> {
++            categories.requireEnabled(10);
++            database.update("INSERT INTO test_ticket VALUES(901,10)");
++        }, () -> {
++            categories.delete(10, 0L, 1);
++            return null;
++        }, "CATEGORY_REFERENCED");
++        database.update("DELETE FROM test_ticket");
++        orderedRace(() -> categories.delete(10, 0L, 1), () -> {
++            categories.requireEnabled(10);
++            database.update("INSERT INTO test_ticket VALUES(901,10)");
++            return null;
++        }, "CATEGORY_NOT_FOUND");
++        database.update("INSERT INTO category(id,name,status,sort_order) VALUES(10,'照明','ENABLED',10)");
++        orderedRace(() -> categories.changeStatus(10, "DISABLED", 0L, 1), () -> {
++            categories.requireEnabled(10);
++            database.update("INSERT INTO test_ticket VALUES(901,10)");
++            return null;
++        }, "CATEGORY_DISABLED");
++        assertThat(database.queryForObject("SELECT COUNT(*) FROM test_ticket", Long.class)).isZero();
++    }
++
++    /** @param first 首事务动作 @param second 竞争写 @param reason 第二事务预期错误 */
++    private void orderedRace(Runnable first, Callable<?> second, String reason) throws Exception {
++        var pool = Executors.newFixedThreadPool(2);
++        var locked = new CountDownLatch(1);
++        var finish = new CountDownLatch(1);
++        var tx = new org.springframework.transaction.support.TransactionTemplate(
++                context.getBean(org.springframework.transaction.PlatformTransactionManager.class));
++        try {
++            var a = pool.submit(() -> tx.execute(status -> {
++                first.run();
++                locked.countDown();
++                try {
++                    if (!finish.await(10, java.util.concurrent.TimeUnit.SECONDS)) {
++                        throw new IllegalStateException("race timed out");
++                    }
++                } catch (InterruptedException ex) {
++                    Thread.currentThread().interrupt();
++                    throw new IllegalStateException(ex);
++                }
++                return null;
++            }));
++            assertThat(locked.await(10, java.util.concurrent.TimeUnit.SECONDS)).isTrue();
++            var b = pool.submit(() -> {
++                try {
++                    return tx.execute(status -> {
++                        try {
++                            second.call();
++                            return "ok";
++                        } catch (RuntimeException ex) {
++                            throw ex;
++                        } catch (Exception ex) {
++                            throw new IllegalStateException(ex);
++                        }
++                    });
++                } catch (edu.campus.repair.common.error.BizException ex) {
++                    return ex.reason();
++                }
++            });
++            finish.countDown();
++            a.get(15, java.util.concurrent.TimeUnit.SECONDS);
++            assertThat(b.get(15, java.util.concurrent.TimeUnit.SECONDS)).isEqualTo(reason);
++        } finally {
++            finish.countDown();
++            pool.shutdownNow();
++        }
++    }
++
++    /** @param call 同时执行的创建 @throws Exception 线程错误 */
++    private void race(Callable<?> call) throws Exception {
++        var start = new CountDownLatch(1);
++        var pool = Executors.newFixedThreadPool(2);
++        try {
++            var a = pool.submit(() -> attempt(start, call));
++            var b = pool.submit(() -> attempt(start, call));
++            start.countDown();
++            assertThat(List.of(a.get(), b.get())).containsExactlyInAnyOrder("ok", "CATEGORY_NAME_DUPLICATE");
++        } finally {
++            pool.shutdownNow();
++        }
++    }
++
++    /** @param start 同步点 @param call 写操作 @return 成功或业务原因 @throws Exception 线程异常 */
++    private String attempt(CountDownLatch start, Callable<?> call) throws Exception {
++        start.await();
++        try {
++            call.call();
++            return "ok";
++        } catch (edu.campus.repair.common.error.BizException ex) {
++            return ex.reason();
++        }
++    }
++}
+diff --git a/repair-server/src/test/java/edu/campus/repair/service/CategoryServiceTest.java b/repair-server/src/test/java/edu/campus/repair/service/CategoryServiceTest.java
+new file mode 100644
+index 0000000..c8c4770
+--- /dev/null
++++ b/repair-server/src/test/java/edu/campus/repair/service/CategoryServiceTest.java
+@@ -0,0 +1,96 @@
++package edu.campus.repair.service;
++
++import edu.campus.repair.common.dto.CategoryCreateRequest;
++import edu.campus.repair.common.dto.CategoryUpdateRequest;
++import edu.campus.repair.common.dto.CurrentUser;
++import edu.campus.repair.entity.Category;
++import edu.campus.repair.mapper.CategoryMapper;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.extension.ExtendWith;
++import org.mockito.Mock;
++import org.mockito.junit.jupiter.MockitoExtension;
++import org.springframework.dao.DataIntegrityViolationException;
++import java.sql.SQLException;
++import java.util.List;
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
++import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.Mockito.never;
++import static org.mockito.Mockito.verify;
++import static org.mockito.Mockito.when;
++
++/** 分类分支单元测试，覆盖版本耗尽、写零行及异常准确翻译。 */
++@ExtendWith(MockitoExtension.class)
++class CategoryServiceTest {
++    @Mock
++    private CategoryMapper mapper;
++    @Mock
++    private AuditLogService audit;
++    private CategoryService service;
++    private Category row;
++
++    /** 初始化原版本。 */
++    @BeforeEach
++    void setup() {
++        service = new CategoryService(mapper, audit);
++        row = new Category();
++        row.setId(10L);
++        row.setName("照明");
++        row.setStatus("ENABLED");
++        row.setSortOrder(10);
++        row.setVersion(0L);
++    }
++
++    /** ADMIN 即使未登记权限也拥有所有权限，普通角色仍按权限码判断。 */
++    @Test
++    void adminIsSuperuser() {
++        var admin = new CurrentUser(1, "admin", "管理员", List.of("ADMIN"), List.of(), false);
++        var worker = new CurrentUser(2, "worker", "维修工", List.of("WORKER"), List.of("TASK_VIEW_SELF"), false);
++        assertThat(admin.hasPermission("CATEGORY_MANAGE")).isTrue();
++        assertThat(admin.hasPermission("FUTURE_PERMISSION")).isTrue();
++        assertThat(worker.hasPermission("CATEGORY_MANAGE")).isFalse();
++        assertThat(worker.hasPermission("TASK_VIEW_SELF")).isTrue();
++    }
++
++    /** 写入零行不能返回成功或写成功审计。 */
++    @Test
++    void zeroRowsIsConflict() {
++        when(mapper.lock(10)).thenReturn(row);
++        when(mapper.edit(any())).thenReturn(0);
++        assertThatThrownBy(() -> service.update(10, new CategoryUpdateRequest("灯", null, 10, 0L), 1))
++                .hasMessageContaining("记录已被修改");
++        verify(audit, never()).record(any(), any(), any(), any());
++    }
++
++    /** 版本耗尽只阻止需要递增的写，仍允许删除。 */
++    @Test
++    void versionLimit() {
++        row.setVersion(4294967295L);
++        when(mapper.lock(10)).thenReturn(row);
++        assertThatThrownBy(() -> service.changeStatus(10, "DISABLED", 4294967295L, 1))
++                .hasMessageContaining("版本已耗尽");
++        when(mapper.deleteVersioned(10, 4294967295L)).thenReturn(1);
++        service.delete(10, 4294967295L, 1);
++    }
++
++    /** 非引用完整性故障不能误报成已引用。 */
++    @Test
++    void unrelatedDatabaseErrorPropagates() {
++        when(mapper.lock(10)).thenReturn(row);
++        var error = new DataIntegrityViolationException("other", new SQLException("other", "23000", 1048));
++        when(mapper.deleteVersioned(10, 0)).thenThrow(error);
++        assertThatThrownBy(() -> service.delete(10, 0L, 1)).isSameAs(error);
++    }
++
++    /** 非法参数在任何写入前拒绝。 */
++    @Test
++    void validation() {
++        assertThatThrownBy(() -> service.create(new CategoryCreateRequest(" ", null, 0, null), 1))
++                .hasMessageContaining("1–64");
++        assertThatThrownBy(() -> service.update(10, new CategoryUpdateRequest("灯", null, null, 0L), 1))
++                .hasMessageContaining("排序");
++        assertThatThrownBy(() -> service.delete(10, -1L, 1)).hasMessageContaining("版本");
++        assertThat(service.namesByIds(List.of())).isEmpty();
++    }
++}
+diff --git a/repair-server/src/test/resources/schema-test.sql b/repair-server/src/test/resources/schema-test.sql
+index d85ecb3..ebbd1bd 100644
+--- a/repair-server/src/test/resources/schema-test.sql
++++ b/repair-server/src/test/resources/schema-test.sql
+@@ -57 +57,13 @@ CREATE TABLE user_profile (
+-);
+\ No newline at end of file
++);
++
++CREATE TABLE category (
++    id BIGINT AUTO_INCREMENT PRIMARY KEY,
++    name VARCHAR(128) NOT NULL,
++    description VARCHAR(510),
++    sort_order INT NOT NULL DEFAULT 0,
++    status VARCHAR(16) NOT NULL DEFAULT 'ENABLED',
++    version BIGINT NOT NULL DEFAULT 0,
++    created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
++    updated_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
++    CONSTRAINT uk_category_name UNIQUE(name)
++);
+diff --git a/repair-web/e2e/auth.spec.ts b/repair-web/e2e/auth.spec.ts
+index fd522e7..45cd264 100644
+--- a/repair-web/e2e/auth.spec.ts
++++ b/repair-web/e2e/auth.spec.ts
+@@ -9,6 +9 @@ const NEW_PASSWORD = 'E2ePass1!'
+-/**
+- * 把截图写入证据目录。
+- *
+- * @param page 页面
+- * @param name 文件名（不含扩展名）
+- */
++/** 保存当前角色落地页与认证流程证据。 */
+@@ -17,7 +12 @@ async function shot(page: Page, name: string) {
+-  // Iconify 图标运行时拉取，等 SVG 出现再截图，避免证据里出现空图标
+-  await page
+-    .waitForFunction(() => document.querySelectorAll('.iconify svg, svg.iconify').length > 0, undefined, {
+-      timeout: 5000,
+-    })
+-    .catch(() => undefined)
+-  await page.screenshot({ path: path.join(EVIDENCE_DIR, `${name}.png`), fullPage: true })
++  await page.screenshot({ path: path.join(EVIDENCE_DIR, `${name}.png`), fullPage: true, animations: 'disabled' })
+@@ -26,9 +15,2 @@ async function shot(page: Page, name: string) {
+-/**
+- * 在登录页提交用户名与密码。
+- *
+- * @param page 页面
+- * @param username 登录名
+- * @param password 密码
+- */
+-async function login(page: Page, username: string, password: string) {
+-  await page.goto('/login')
++/** 提交当前登录页，可保留来源路由。 */
++async function submitLogin(page: Page, username: string, password = INITIAL_PASSWORD) {
+@@ -37 +19 @@ async function login(page: Page, username: string, password: string) {
+-  await page.getByRole('button', { name: '登录' }).click()
++  await page.getByRole('button', { name: '登录', exact: true }).click()
+@@ -40,10 +22,14 @@ async function login(page: Page, username: string, password: string) {
+-test.describe('TC-auth-E-01 角色菜单可见性', () => {
+-  test('维修工只看到授权菜单，管理员菜单不可见', async ({ page }) => {
+-    await login(page, 'worker1', INITIAL_PASSWORD)
+-    await expect(page).toHaveURL(/\/$/)
+-    await expect(page.getByTestId('menu-my-tasks')).toBeVisible()
+-    await expect(page.getByTestId('menu-my-reports')).toHaveCount(0)
+-    await expect(page.getByTestId('menu-admin-users')).toHaveCount(0)
+-    await expect(page.getByTestId('menu-admin-categories')).toHaveCount(0)
+-    await expect(page.getByTestId('menu-admin-dashboard')).toHaveCount(0)
+-    await shot(page, 'E2E-E01-worker-menu')
++/** 从登录页登录。 */
++async function login(page: Page, username: string, password = INITIAL_PASSWORD) {
++  await page.goto('/login')
++  await submitLogin(page, username, password)
++}
++
++test.describe('TC-auth-E-01 按角色直接进入工作区', () => {
++  test('维修工直接进入自己的任务入口', async ({ page }) => {
++    await login(page, 'worker1')
++    await expect(page).toHaveURL(/\/worker\/tasks$/)
++    await expect(page.getByRole('heading', { name: '我的任务' })).toBeVisible()
++    await expect(page.getByText('管理后台', { exact: true })).toHaveCount(0)
++    await expect(page.getByRole('heading', { name: '登录成功' })).toHaveCount(0)
++    await shot(page, 'E2E-E01-worker-landing')
+@@ -52,7 +38,7 @@ test.describe('TC-auth-E-01 角色菜单可见性', () => {
+-  test('报修人只看到我的报修，管理员菜单不可见', async ({ page }) => {
+-    await login(page, 'reporter1', INITIAL_PASSWORD)
+-    await expect(page).toHaveURL(/\/$/)
+-    await expect(page.getByTestId('menu-my-reports')).toBeVisible()
+-    await expect(page.getByTestId('menu-my-tasks')).toHaveCount(0)
+-    await expect(page.getByTestId('menu-admin-users')).toHaveCount(0)
+-    await shot(page, 'E2E-E01-reporter-menu')
++  test('报修人直接进入报修入口', async ({ page }) => {
++    await login(page, 'reporter1')
++    await expect(page).toHaveURL(/\/user\/report$/)
++    await expect(page.getByRole('heading', { name: '提交报修' })).toBeVisible()
++    await expect(page.getByText('管理后台', { exact: true })).toHaveCount(0)
++    await expect(page.getByRole('heading', { name: '登录成功' })).toHaveCount(0)
++    await shot(page, 'E2E-E01-reporter-landing')
+@@ -61,7 +47,23 @@ test.describe('TC-auth-E-01 角色菜单可见性', () => {
+-  test('管理员看到管理菜单', async ({ page }) => {
+-    await login(page, 'admin1', INITIAL_PASSWORD)
+-    await expect(page).toHaveURL(/\/$/)
+-    await expect(page.getByTestId('menu-admin-users')).toBeVisible()
+-    await expect(page.getByTestId('menu-admin-categories')).toBeVisible()
+-    await expect(page.getByTestId('menu-admin-dashboard')).toBeVisible()
+-    await shot(page, 'E2E-E01-admin-menu')
++  test('管理员登录、刷新、访问根路径及登录页都进入现有后台', async ({ page }) => {
++    await login(page, 'admin1')
++    await expect(page).toHaveURL(/\/admin\/categories$/)
++    await expect(page.getByRole('heading', { name: '故障分类', exact: true })).toBeVisible()
++    for (const target of ['/admin/categories', '/', '/login']) {
++      await page.goto(target)
++      await expect(page).toHaveURL(/\/admin\/categories$/)
++      await expect(page.getByRole('heading', { name: '故障分类', exact: true })).toBeVisible()
++      await expect(page.getByRole('heading', { name: '登录成功' })).toHaveCount(0)
++      await expect(page.getByRole('link', { name: '返回首页' })).toHaveCount(0)
++    }
++    await page.reload()
++    await expect(page).toHaveURL(/\/admin\/categories$/)
++    await expect(page.getByRole('cell', { name: '照明', exact: true })).toBeVisible()
++    await shot(page, 'E2E-E01-admin-landing')
++  })
++
++  test('未登录的后台深链在登录后直接恢复', async ({ page }) => {
++    await page.goto('/admin/categories')
++    await expect(page).toHaveURL(/\/login\?redirect=/)
++    await submitLogin(page, 'admin1')
++    await expect(page).toHaveURL(/\/admin\/categories$/)
++    await expect(page.getByRole('heading', { name: '故障分类', exact: true })).toBeVisible()
+@@ -72,2 +74,2 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
+-  test('首登未改密先跳改密页，改密后进入用户端，旧密码不再可用', async ({ page }) => {
+-    await login(page, 'first1', INITIAL_PASSWORD)
++  test('首登先改密，再直接进入对应工作区，旧密码失效', async ({ page }) => {
++    await login(page, 'first1')
+@@ -82,4 +84,3 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
+-
+-    await expect(page).toHaveURL(/\/$/)
+-    await expect(page.getByText('first1', { exact: false })).toBeVisible()
+-    await shot(page, 'E2E-E02-home-after-change')
++    await expect(page).toHaveURL(/\/user\/report$/)
++    await expect(page.getByRole('heading', { name: '提交报修' })).toBeVisible()
++    await shot(page, 'E2E-E02-workspace-after-change')
+@@ -89 +89,0 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
+-
+@@ -91,2 +91 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
+-    await expect(page).toHaveURL(/\/$/)
+-
++    await expect(page).toHaveURL(/\/user\/report$/)
+@@ -95 +94 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
+-    await login(page, 'first1', INITIAL_PASSWORD)
++    await login(page, 'first1')
+diff --git a/repair-web/e2e/category.spec.ts b/repair-web/e2e/category.spec.ts
+new file mode 100644
+index 0000000..170bf68
+--- /dev/null
++++ b/repair-web/e2e/category.spec.ts
+@@ -0,0 +1,194 @@
++import { expect, test, type Page } from '@playwright/test'
++import fs from 'node:fs'
++import path from 'node:path'
++
++const evidence = process.env.CATEGORY_EVIDENCE_DIR ?? '../.BearWhite/sdlc-workflow/build/category/证据/视觉截图'
++
++/** 用真实账号登录。 */
++async function login(page: Page, user = 'admin1') {
++  await page.goto('/login')
++  await page.getByLabel('用户名').fill(user)
++  await page.getByLabel('密码').fill('Init#12345')
++  await page.getByRole('button', { name: '登录', exact: true }).click()
++  await expect(page).toHaveURL(user === 'admin1' ? /\/admin\/categories$/ : /\/worker\/tasks$/)
++}
++
++/** 记录三档及关键状态证据。 */
++async function shot(page: Page, name: string) {
++  fs.mkdirSync(evidence, { recursive: true })
++  await page.waitForTimeout(250)
++  await page.screenshot({ animations: 'disabled', path: path.join(evidence, name + '.png'), fullPage: true })
++}
++
++test('TC-category-S-01 真实分类管理与三档布局', async ({ page }) => {
++  test.setTimeout(90_000)
++  await login(page)
++  await expect(page).toHaveURL(/\/admin\/categories$/)
++  await expect(page.getByRole('heading', { name: '故障分类', exact: true })).toBeVisible()
++  await expect(page.getByRole('cell', { name: '照明', exact: true })).toBeVisible()
++  await expect(page.getByRole('button', { name: '新增分类', exact: true })).toBeEnabled()
++  for (const width of [1440, 768, 390]) {
++    await page.setViewportSize({ width, height: 960 })
++    await shot(page, `list-${width}`)
++    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
++    await page.getByRole('button', { name: '新增分类', exact: true }).click()
++    await page.getByLabel('分类名称', { exact: true }).fill('门禁')
++    await shot(page, `create-${width}`)
++    await page.getByRole('button', { name: '取消', exact: true }).click()
++    await expect(page.getByRole('dialog')).not.toBeVisible()
++    await page.getByRole('button', { name: '编辑照明', exact: true }).click()
++    await shot(page, `edit-${width}`)
++    await page.getByRole('button', { name: '取消', exact: true }).click()
++    await expect(page.getByRole('dialog')).not.toBeVisible()
++    await page.getByRole('button', { name: '停用照明', exact: true }).click()
++    await shot(page, `disable-${width}`)
++    await page.getByRole('button', { name: '取消', exact: true }).click()
++    await expect(page.getByRole('dialog')).not.toBeVisible()
++    await page.getByRole('button', { name: '删除照明', exact: true }).click()
++    await shot(page, `delete-${width}`)
++    await page.getByRole('button', { name: '取消', exact: true }).click()
++    await expect(page.getByRole('dialog')).not.toBeVisible()
++  }
++  await page.setViewportSize({ width: 1440, height: 960 })
++  const name = '门禁-' + Date.now()
++  await page.getByRole('button', { name: '新增分类', exact: true }).click()
++  await page.getByLabel('分类名称', { exact: true }).fill('水电')
++  await page.getByRole('button', { name: '保存', exact: true }).click()
++  await expect(page.getByRole('alert').filter({ hasText: '分类名称已存在' }).first()).toBeVisible()
++  await shot(page, 'error-duplicate-1440')
++  await page.getByLabel('分类名称', { exact: true }).fill(name)
++  await page.getByRole('button', { name: '保存', exact: true }).click()
++  await expect(page.getByRole('dialog')).not.toBeVisible()
++  await expect(page.getByRole('cell', { name, exact: true })).toBeVisible()
++
++  await page.getByRole('button', { name: '停用' + name, exact: true }).click()
++  await page.getByRole('dialog').getByRole('button', { name: '停用', exact: true }).click()
++  await expect(page.getByRole('button', { name: '启用' + name, exact: true })).toBeVisible()
++  const token = await page.evaluate(() => localStorage.getItem('bx_token'))
++  const options = await page.request.get('/api/categories', { headers: { Authorization: 'Bearer ' + token } })
++  expect((await options.json()).data.some((row: { name: string }) => row.name === name)).toBe(false)
++
++  await page.getByRole('button', { name: '编辑' + name, exact: true }).click()
++  await page.getByLabel('说明', { exact: true }).fill('门禁读卡器')
++  await page.getByRole('button', { name: '保存', exact: true }).click()
++  await expect(page.getByRole('dialog')).not.toBeVisible()
++  await page.getByRole('button', { name: '删除' + name, exact: true }).click()
++  await page.getByRole('dialog').getByRole('button', { name: '删除', exact: true }).click()
++  await expect(page.getByRole('dialog')).not.toBeVisible()
++  await expect(page.getByRole('cell', { name, exact: true })).toHaveCount(0)
++})
++
++test('TC-category-I-08 非管理员不能直达管理页', async ({ page }) => {
++  await login(page, 'worker1')
++  await page.setViewportSize({ width: 1440, height: 960 })
++  await page.goto('/admin/categories')
++  await expect(page.getByRole('alert')).toContainText('无权访问管理后台')
++  await expect(page.getByRole('heading', { name: '故障分类', exact: true })).toHaveCount(0)
++  await shot(page, 'permission-return-1440')
++  const token = await page.evaluate(() => localStorage.getItem('bx_token'))
++  const response = await page.request.get('/api/admin/categories', { headers: { Authorization: 'Bearer ' + token } })
++  expect(response.status()).toBe(403)
++})
++
++test('TC-category-S-02 失败恢复、空态及加载态', async ({ page }) => {
++  await login(page)
++  await page.setViewportSize({ width: 390, height: 960 })
++  await page.route('**/api/admin/categories?*', async (route) => {
++    await route.fulfill({
++      status: 500,
++      json: { code: 50001, message: 'INTERNAL_ERROR: 分类加载失败', traceId: 'test-fault-trace' },
++    })
++  })
++  await page.goto('/admin/categories')
++  await expect(page.getByRole('alert')).toContainText('test-fault-trace')
++  await shot(page, 'error-390')
++  await page.unroute('**/api/admin/categories?*')
++  await page.getByRole('button', { name: '重试', exact: true }).click()
++  await expect(page.getByRole('cell', { name: '照明', exact: true })).toBeVisible()
++  await page.route('**/api/admin/categories?*', async (route) => {
++    await new Promise((resolve) => setTimeout(resolve, 1000))
++    await route.fulfill({ json: { code: 0, data: { items: [], total: 0, page: 1, size: 20 } } })
++  })
++  await page.setViewportSize({ width: 1440, height: 960 })
++  await page.reload()
++  await expect(page.locator('.el-skeleton')).toBeVisible()
++  await shot(page, 'loading-1440')
++  await expect(page.getByText('暂无分类', { exact: true })).toBeVisible()
++  await shot(page, 'empty-1440')
++})
++
++test('TC-category-S-02 并发冲突后明确放弃草稿再加载', async ({ page }) => {
++  await login(page)
++  const token = await page.evaluate(() => localStorage.getItem('bx_token'))
++  const headers = { Authorization: 'Bearer ' + token }
++  const name = '并发测试-' + Date.now()
++  const created = await page.request.post('/api/admin/categories', { headers, data: { name } })
++  const row = (await created.json()).data
++  await page.goto('/admin/categories')
++  await page.getByRole('button', { name: '编辑' + name, exact: true }).click()
++  const changed = await page.request.patch('/api/admin/categories/' + row.id + '/status', {
++    headers,
++    data: { status: 'DISABLED', version: 0 },
++  })
++  expect(changed.status()).toBe(204)
++  await page.getByLabel('说明', { exact: true }).fill('旧草稿')
++  await page.getByRole('button', { name: '保存', exact: true }).click()
++  await expect(page.getByRole('alert')).toContainText('记录已被修改')
++  await expect(page.getByLabel('说明', { exact: true })).toHaveValue('旧草稿')
++  await expect(page.getByLabel('说明', { exact: true })).toBeDisabled()
++  await shot(page, 'conflict-1440')
++  await page.getByRole('button', { name: '重新加载（放弃草稿）', exact: true }).click()
++  await expect(page.getByLabel('说明', { exact: true })).toHaveValue('')
++  await expect(page.getByLabel('说明', { exact: true })).toBeEnabled()
++  await page.getByRole('button', { name: '取消', exact: true }).click()
++  await page.request.delete('/api/admin/categories/' + row.id + '?version=1', { headers })
++})
++
++test('TC-category-S-02 删除被引用时重新确认停用，写入中禁用', async ({ page }) => {
++  await login(page)
++  await page.setViewportSize({ width: 390, height: 960 })
++  await page.goto('/admin/categories')
++  await page.getByRole('button', { name: '删除照明', exact: true }).click()
++  await expect(page.getByRole('dialog').getByRole('button', { name: '取消', exact: true })).toBeFocused()
++  await page.route('**/api/admin/categories/*?version=*', (route) =>
++    route.fulfill({
++      status: 400,
++      json: {
++        code: 40001,
++        message: 'CATEGORY_REFERENCED: 该分类已被工单或 FAQ 引用，请改为停用',
++        traceId: 'reference-fixture',
++      },
++    }),
++  )
++  await page.getByRole('dialog').getByRole('button', { name: '删除', exact: true }).click()
++  await expect(page.getByRole('alert')).toContainText('改为停用')
++  await shot(page, 'referenced-390')
++  await page.getByRole('button', { name: '改为停用', exact: true }).click()
++  await expect(page.getByRole('dialog')).toContainText('新报修将无法选择')
++  await page.getByRole('button', { name: '取消', exact: true }).click()
++  await page.getByRole('button', { name: '新增分类', exact: true }).click()
++  await page.getByLabel('分类名称', { exact: true }).fill('保存中')
++  await page.route('**/api/admin/categories', async (route) => {
++    if (route.request().method() !== 'POST') return route.continue()
++    await new Promise((resolve) => setTimeout(resolve, 1200))
++    await route.abort('failed')
++  })
++  await page.getByRole('button', { name: '保存', exact: true }).click()
++  await expect(page.getByRole('button', { name: '取消', exact: true })).toBeDisabled()
++  await shot(page, 'saving-disabled-390')
++  await expect(page.getByRole('alert')).toContainText('结果待核实')
++  await shot(page, 'network-390')
++  await page.getByRole('button', { name: '重新加载（放弃草稿）', exact: true }).click()
++  await expect(page.getByRole('dialog')).not.toBeVisible()
++})
++
++test('NFR-global-05 Edge 1366x768 兼容性', async ({ page }) => {
++  await login(page)
++  await page.setViewportSize({ width: 1366, height: 768 })
++  await page.goto('/admin/categories')
++  await expect(page.getByRole('button', { name: '新增分类', exact: true })).toBeEnabled()
++  await expect(page.getByRole('button', { name: '编辑照明', exact: true })).toBeVisible()
++  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
++  console.log('Edge runtime version', page.context().browser()?.version())
++  await shot(page, 'list-1366')
++})
+diff --git a/repair-web/src/api/category.test.ts b/repair-web/src/api/category.test.ts
+new file mode 100644
+index 0000000..147edfc
+--- /dev/null
++++ b/repair-web/src/api/category.test.ts
+@@ -0,0 +1,34 @@
++import { beforeEach, describe, expect, it, vi } from 'vitest'
++import { categoryApi } from '@/api/category'
++import http from '@/api/http'
++import type { Category } from '@/types/category'
++
++vi.mock('@/api/http', () => ({
++  default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), patch: vi.fn(), delete: vi.fn() },
++}))
++const row = { id: '9007199254740993', version: 4 } as Category
++
++describe('category API', () => {
++  beforeEach(() => vi.clearAllMocks())
++  it('编辑保留字符串 ID 和原版本，避免覆盖状态', async () => {
++    vi.mocked(http.put).mockResolvedValue({ data: { data: row } })
++    await categoryApi.update(row, { name: '网络', description: null, sortOrder: -1, status: 'DISABLED' })
++    expect(http.put).toHaveBeenCalledWith('/admin/categories/9007199254740993', {
++      name: '网络',
++      description: null,
++      sortOrder: -1,
++      version: 4,
++    })
++  })
++  it('204 状态变更和删除不尝试解包 JSON', async () => {
++    vi.mocked(http.patch).mockResolvedValue({ status: 204 })
++    vi.mocked(http.delete).mockResolvedValue({ status: 204 })
++    await categoryApi.status(row, 'DISABLED')
++    await categoryApi.delete(row)
++    expect(http.patch).toHaveBeenCalledWith('/admin/categories/9007199254740993/status', {
++      status: 'DISABLED',
++      version: 4,
++    })
++    expect(http.delete).toHaveBeenCalledWith('/admin/categories/9007199254740993', { params: { version: 4 } })
++  })
++})
+diff --git a/repair-web/src/api/category.ts b/repair-web/src/api/category.ts
+new file mode 100644
+index 0000000..d1a15f3
+--- /dev/null
++++ b/repair-web/src/api/category.ts
+@@ -0,0 +1,33 @@
++import http from '@/api/http'
++import type { ApiResponse } from '@/types/auth'
++import type { Category, CategoryInput, CategoryOption, CategoryPage, CategoryStatus } from '@/types/category'
++
++/** 分类请求均不自动重试写入。 */
++export const categoryApi = {
++  async options() {
++    return (await http.get<ApiResponse<CategoryOption[]>>('/categories')).data.data
++  },
++  async page(page: number, size: number) {
++    return (await http.get<ApiResponse<CategoryPage>>('/admin/categories', { params: { page, size } })).data.data
++  },
++  async create(input: CategoryInput) {
++    return (await http.post<ApiResponse<Category>>('/admin/categories', input)).data.data
++  },
++  async update(row: Category, input: CategoryInput) {
++    const { name, description, sortOrder } = input
++    return (
++      await http.put<ApiResponse<Category>>(`/admin/categories/${row.id}`, {
++        name,
++        description,
++        sortOrder,
++        version: row.version,
++      })
++    ).data.data
++  },
++  async status(row: Category, status: CategoryStatus) {
++    await http.patch(`/admin/categories/${row.id}/status`, { status, version: row.version })
++  },
++  async delete(row: Category) {
++    await http.delete(`/admin/categories/${row.id}`, { params: { version: row.version } })
++  },
++}
+diff --git a/repair-web/src/api/http.ts b/repair-web/src/api/http.ts
+index 2636472..38523f3 100644
+--- a/repair-web/src/api/http.ts
++++ b/repair-web/src/api/http.ts
+@@ -5,0 +6,7 @@ export const TOKEN_KEY = 'bx_token'
++/** API 错误保留可读消息、机器原因与关联编号。 */
++export interface ApiError extends Error {
++  code?: number
++  reason?: string
++  traceId?: string
++}
++
+@@ -35 +42 @@ http.interceptors.response.use(
+-    const rejected = new Error(message) as Error & { code?: number }
++    const rejected = new Error(message) as ApiError
+@@ -36,0 +44,2 @@ http.interceptors.response.use(
++    rejected.reason = raw?.match(/^([A-Z0-9_]+):/)?.[1]
++    rejected.traceId = error.response?.data?.traceId
+diff --git a/repair-web/src/router/guard.test.ts b/repair-web/src/router/guard.test.ts
+index 5cb4f79..4b8332d 100644
+--- a/repair-web/src/router/guard.test.ts
++++ b/repair-web/src/router/guard.test.ts
+@@ -2,0 +3 @@ import { resolveNavigation, type NavigationAuth } from '@/router/guard'
++import { landingRoute, loginDestination } from '@/router/landing'
+@@ -6,2 +7,2 @@ function auth(overrides: Partial<NavigationAuth> = {}): NavigationAuth {
+-    token: '',
+-    user: null,
++    token: 't',
++    user: { roles: ['ADMIN'] },
+@@ -9 +10 @@ function auth(overrides: Partial<NavigationAuth> = {}): NavigationAuth {
+-    fetchMe: vi.fn().mockResolvedValue(null),
++    fetchMe: vi.fn(),
+@@ -14,0 +16,28 @@ function auth(overrides: Partial<NavigationAuth> = {}): NavigationAuth {
++function destination(name: string, meta: Record<string, unknown> = { requiresAuth: true }, fullPath = '/') {
++  return { name, meta, fullPath }
++}
++
++describe('角色入口分流', () => {
++  it.each([
++    [['ADMIN'], 'admin-categories'],
++    [['WORKER'], 'worker-tasks'],
++    [['REPORTER'], 'user-report'],
++    [['REPORTER', 'WORKER', 'ADMIN'], 'admin-categories'],
++    [['REPORTER', 'WORKER'], 'worker-tasks'],
++    [[], 'access-denied'],
++  ])('角色 %j 进入 %s', (roles, name) => {
++    expect(landingRoute({ roles })).toEqual({ name })
++  })
++
++  it.each(['https://example.com', '//example.com', '/\\example.com', '/login', '/change-password', '/', undefined])(
++    '无效或认证中转地址 %s 使用角色入口',
++    (value) => {
++      expect(loginDestination(value, { roles: ['ADMIN'] })).toEqual({ name: 'admin-categories' })
++    },
++  )
++
++  it('保留站内业务深链，由守卫验证权限', () => {
++    expect(loginDestination('/admin/categories?page=2', { roles: ['ADMIN'] })).toBe('/admin/categories?page=2')
++  })
++})
++
+@@ -16,2 +45,8 @@ describe('resolveNavigation', () => {
+-  it('未登录访问受保护页面时去登录页并带 redirect', async () => {
+-    const result = await resolveNavigation({ meta: { requiresAuth: true }, name: 'home', fullPath: '/home' }, auth())
++  it('未登录的业务导航回登录并保留来源', async () => {
++    expect(
++      await resolveNavigation(
++        destination('admin-categories', { requiresAuth: true }, '/admin/categories'),
++        auth({ token: '', user: null }),
++      ),
++    ).toEqual({ name: 'login', query: { redirect: '/admin/categories' } })
++  })
+@@ -19 +54,8 @@ describe('resolveNavigation', () => {
+-    expect(result).toEqual({ name: 'login', query: { redirect: '/home' } })
++  it('刷新时先恢复角色再分流', async () => {
++    const session = auth({ user: null })
++    session.fetchMe = vi.fn().mockImplementation(async () => {
++      session.user = { roles: ['WORKER'] }
++      return session.user
++    })
++    expect(await resolveNavigation(destination('entry'), session)).toEqual({ name: 'worker-tasks' })
++    expect(session.fetchMe).toHaveBeenCalledOnce()
+@@ -22,6 +64,9 @@ describe('resolveNavigation', () => {
+-  it('有 token 但未加载用户时先拉取用户', async () => {
+-    const fetchMe = vi.fn().mockResolvedValue({ id: 1 })
+-    const result = await resolveNavigation(
+-      { meta: { requiresAuth: true }, name: 'home', fullPath: '/home' },
+-      auth({ token: 't', fetchMe }),
+-    )
++  it('身份恢复失败仍清理会话，即使退出接口也失败', async () => {
++    const session = auth({
++      user: null,
++      fetchMe: vi.fn().mockRejectedValue(new Error('401')),
++      logout: vi.fn().mockRejectedValue(new Error('network')),
++    })
++    expect(await resolveNavigation(destination('entry'), session)).toEqual({ name: 'login' })
++    expect(session.logout).toHaveBeenCalledOnce()
++  })
+@@ -29,2 +74,2 @@ describe('resolveNavigation', () => {
+-    expect(fetchMe).toHaveBeenCalledOnce()
+-    expect(result).toBe(true)
++  it('身份恢复未返回用户也不进入业务页', async () => {
++    expect(await resolveNavigation(destination('entry'), auth({ user: null }))).toEqual({ name: 'login' })
+@@ -33,6 +78,6 @@ describe('resolveNavigation', () => {
+-  it('拉取用户失败时登出并回登录页', async () => {
+-    const logout = vi.fn().mockResolvedValue(undefined)
+-    const result = await resolveNavigation(
+-      { meta: { requiresAuth: true }, name: 'home', fullPath: '/home' },
+-      auth({ token: 't', fetchMe: vi.fn().mockRejectedValue(new Error('401')), logout }),
+-    )
++  it('首登限制优先于管理员角色分流', async () => {
++    const session = auth({ mustChangePassword: true })
++    expect(await resolveNavigation(destination('entry'), session)).toEqual({ name: 'change-password' })
++    expect(await resolveNavigation(destination('admin-categories'), session)).toEqual({ name: 'change-password' })
++    expect(await resolveNavigation(destination('change-password'), session)).toBe(true)
++  })
+@@ -40,2 +85,2 @@ describe('resolveNavigation', () => {
+-    expect(logout).toHaveBeenCalledOnce()
+-    expect(result).toEqual({ name: 'login' })
++  it.each(['entry', 'login', 'not-found', 'change-password'])('管理员访问 %s 直接进入后台', async (name) => {
++    expect(await resolveNavigation(destination(name), auth())).toEqual({ name: 'admin-categories' })
+@@ -44,9 +89,5 @@ describe('resolveNavigation', () => {
+-  it('首登未改密时只允许去改密页', async () => {
+-    const toHome = await resolveNavigation(
+-      { meta: { requiresAuth: true }, name: 'home', fullPath: '/home' },
+-      auth({ token: 't', user: { id: 1 }, mustChangePassword: true }),
+-    )
+-    const toChange = await resolveNavigation(
+-      { meta: { requiresAuth: true }, name: 'change-password', fullPath: '/change-password' },
+-      auth({ token: 't', user: { id: 1 }, mustChangePassword: true }),
+-    )
++  it('管理员访问后台无需额外权限码', async () => {
++    expect(
++      await resolveNavigation(destination('admin-categories', { requiresAuth: true, requiresAdmin: true }), auth()),
++    ).toBe(true)
++  })
+@@ -54,2 +95,7 @@ describe('resolveNavigation', () => {
+-    expect(toHome).toEqual({ name: 'change-password' })
+-    expect(toChange).toBe(true)
++  it('非管理员越权后回到自己的工作区并保留提示', async () => {
++    expect(
++      await resolveNavigation(
++        destination('admin-categories', { requiresAuth: true, requiresAdmin: true }),
++        auth({ user: { roles: ['WORKER'] } }),
++      ),
++    ).toEqual({ name: 'worker-tasks', query: { denied: 'admin' } })
+@@ -58,5 +104,8 @@ describe('resolveNavigation', () => {
+-  it('已登录访问登录页时回首页', async () => {
+-    const result = await resolveNavigation(
+-      { meta: {}, name: 'login', fullPath: '/login' },
+-      auth({ token: 't', user: { id: 1 } }),
+-    )
++  it('普通角色不能打开其他角色工作区', async () => {
++    expect(
++      await resolveNavigation(
++        destination('worker-tasks', { requiresAuth: true, requiredRole: 'WORKER' }),
++        auth({ user: { roles: ['REPORTER'] } }),
++      ),
++    ).toEqual({ name: 'user-report', query: { denied: 'workspace' } })
++  })
+@@ -64 +113,4 @@ describe('resolveNavigation', () => {
+-    expect(result).toEqual({ name: 'home' })
++  it('ADMIN 拥有其他角色页面的访问权限', async () => {
++    expect(
++      await resolveNavigation(destination('worker-tasks', { requiresAuth: true, requiredRole: 'WORKER' }), auth()),
++    ).toBe(true)
+diff --git a/repair-web/src/router/guard.ts b/repair-web/src/router/guard.ts
+index 8743d75..aa61934 100644
+--- a/repair-web/src/router/guard.ts
++++ b/repair-web/src/router/guard.ts
+@@ -1,0 +2 @@ import type { RouteLocationNormalized } from 'vue-router'
++import { landingRoute, type LandingUser } from '@/router/landing'
+@@ -6 +7 @@ export interface NavigationAuth {
+-  user: unknown
++  user: (LandingUser & { id?: number }) | null
+@@ -12,7 +13 @@ export interface NavigationAuth {
+-/**
+- * 解析一次导航：未登录去登录页；有 token 未加载用户先拉取；首登未改密去改密页；已登录访问登录页回首页。
+- *
+- * @param to 目标路由
+- * @param auth 认证状态
+- * @returns 重定向目标或 true
+- */
++/** 先恢复身份与首登限制，再验证页面角色，最后分流角色入口。 */
+@@ -28,0 +24 @@ export async function resolveNavigation(
++      if (!auth.user) throw new Error('当前用户未加载')
+@@ -30 +26 @@ export async function resolveNavigation(
+-      await auth.logout()
++      await auth.logout().catch(() => undefined)
+@@ -37,2 +33,12 @@ export async function resolveNavigation(
+-  if (to.name === 'login' && auth.token) {
+-    return { name: 'home' }
++  const admin = auth.user?.roles?.includes('ADMIN')
++  const role = typeof to.meta.requiredRole === 'string' ? to.meta.requiredRole : undefined
++  if ((to.meta.requiresAdmin && !admin) || (role && !admin && !auth.user?.roles?.includes(role))) {
++    return { ...landingRoute(auth.user), query: { denied: to.meta.requiresAdmin ? 'admin' : 'workspace' } }
++  }
++  if (
++    to.name === 'entry' ||
++    (to.name === 'login' && auth.token) ||
++    (to.name === 'change-password' && !auth.mustChangePassword) ||
++    to.name === 'not-found'
++  ) {
++    return landingRoute(auth.user)
+diff --git a/repair-web/src/router/index.ts b/repair-web/src/router/index.ts
+index 6eb6973..aa7be1d 100644
+--- a/repair-web/src/router/index.ts
++++ b/repair-web/src/router/index.ts
+@@ -7,0 +8,33 @@ const router = createRouter({
++    {
++      path: '/',
++      name: 'entry',
++      component: { render: () => null },
++      meta: { requiresAuth: true },
++    },
++    {
++      path: '/admin/categories',
++      name: 'admin-categories',
++      component: () => import('@/views/admin/CategoryView.vue'),
++      meta: { requiresAuth: true, requiresAdmin: true },
++    },
++    {
++      path: '/worker/tasks',
++      name: 'worker-tasks',
++      component: () => import('@/views/UnavailableWorkspaceView.vue'),
++      props: { workspace: 'worker' },
++      meta: { requiresAuth: true, requiredRole: 'WORKER' },
++    },
++    {
++      path: '/user/report',
++      name: 'user-report',
++      component: () => import('@/views/UnavailableWorkspaceView.vue'),
++      props: { workspace: 'reporter' },
++      meta: { requiresAuth: true, requiredRole: 'REPORTER' },
++    },
++    {
++      path: '/access-denied',
++      name: 'access-denied',
++      component: () => import('@/views/UnavailableWorkspaceView.vue'),
++      props: { workspace: 'unassigned' },
++      meta: { requiresAuth: true },
++    },
+@@ -16,3 +49,3 @@ const router = createRouter({
+-      path: '/',
+-      name: 'home',
+-      component: () => import('@/views/HomeView.vue'),
++      path: '/:pathMatch(.*)*',
++      name: 'not-found',
++      component: { render: () => null },
+diff --git a/repair-web/src/router/landing.ts b/repair-web/src/router/landing.ts
+new file mode 100644
+index 0000000..1107b9c
+--- /dev/null
++++ b/repair-web/src/router/landing.ts
+@@ -0,0 +1,28 @@
++import type { RouteLocationRaw } from 'vue-router'
++
++/** 路由入口只依赖服务端返回的角色。 */
++export interface LandingUser {
++  roles?: string[]
++}
++
++/** 多角色账号按 ADMIN、WORKER、REPORTER 的优先级进入各自工作区。 */
++export function landingRoute(user: LandingUser | null): { name: string } {
++  if (user?.roles?.includes('ADMIN')) return { name: 'admin-categories' }
++  if (user?.roles?.includes('WORKER')) return { name: 'worker-tasks' }
++  if (user?.roles?.includes('REPORTER')) return { name: 'user-report' }
++  return { name: 'access-denied' }
++}
++
++/** 仅接受站内路径，并交给路由守卫复核页面权限。 */
++export function loginDestination(redirect: unknown, user: LandingUser | null): RouteLocationRaw {
++  if (
++    typeof redirect === 'string' &&
++    redirect.startsWith('/') &&
++    !redirect.startsWith('//') &&
++    !redirect.includes('\\')
++  ) {
++    const pathname = redirect.split(/[?#]/, 1)[0]
++    if (pathname !== '/' && pathname !== '/login' && pathname !== '/change-password') return redirect
++  }
++  return landingRoute(user)
++}
+diff --git a/repair-web/src/types/category.ts b/repair-web/src/types/category.ts
+new file mode 100644
+index 0000000..2ffe107
+--- /dev/null
++++ b/repair-web/src/types/category.ts
+@@ -0,0 +1,29 @@
++export type CategoryStatus = 'ENABLED' | 'DISABLED'
++
++export interface CategoryOption {
++  id: string
++  name: string
++  description: string | null
++  sortOrder: number
++}
++
++export interface Category extends CategoryOption {
++  status: CategoryStatus
++  version: number
++  createdAt: string
++  updatedAt: string
++}
++
++export interface CategoryInput {
++  name: string
++  description: string | null
++  sortOrder: number
++  status?: CategoryStatus
++}
++
++export interface CategoryPage {
++  items: Category[]
++  total: number
++  page: number
++  size: number
++}
+diff --git a/repair-web/src/views/HomeView.vue b/repair-web/src/views/HomeView.vue
+deleted file mode 100644
+index 2b1ec9d..0000000
+--- a/repair-web/src/views/HomeView.vue
++++ /dev/null
+@@ -1,69 +0,0 @@
+-<script setup lang="ts">
+-import { computed } from 'vue'
+-import { useRouter } from 'vue-router'
+-import { ElMessage } from 'element-plus'
+-import { useAuthStore } from '@/stores/auth'
+-
+-interface MenuItem {
+-  key: string
+-  label: string
+-}
+-
+-const auth = useAuthStore()
+-const router = useRouter()
+-
+-/**
+- * 按当前角色生成可见菜单；菜单只做展示，权限仍以服务端校验为准。
+- */
+-const menus = computed<MenuItem[]>(() => {
+-  const roles = auth.user?.roles ?? []
+-  const items: MenuItem[] = []
+-  if (roles.includes('REPORTER')) {
+-    items.push({ key: 'my-reports', label: '我的报修' })
+-  }
+-  if (roles.includes('WORKER')) {
+-    items.push({ key: 'my-tasks', label: '我的任务' })
+-  }
+-  if (roles.includes('ADMIN')) {
+-    items.push(
+-      { key: 'admin-users', label: '用户管理' },
+-      { key: 'admin-categories', label: '分类管理' },
+-      { key: 'admin-dashboard', label: '数据看板' },
+-    )
+-  }
+-  return items
+-})
+-
+-async function logout() {
+-  await auth.logout()
+-  ElMessage.success('已退出登录')
+-  await router.replace('/login')
+-}
+-</script>
+-
+-<template>
+-  <main class="min-h-screen bg-page px-4 py-10">
+-    <section class="mx-auto max-w-[720px] rounded-lg bg-surface p-card shadow-card">
+-      <p class="text-caption text-ink-caption">校园报修平台</p>
+-      <h1 class="mt-1 text-page-title font-semibold text-ink">登录成功</h1>
+-      <p class="mt-2 text-body text-ink-secondary">{{ auth.user?.displayName }}（{{ auth.user?.username }}）</p>
+-      <div class="mt-4 flex flex-wrap gap-2">
+-        <el-tag v-for="role in auth.user?.roles ?? []" :key="role" type="info">{{ role }}</el-tag>
+-      </div>
+-      <nav class="mt-6" aria-label="主菜单">
+-        <ul class="divide-y divide-border rounded-md border border-border">
+-          <li
+-            v-for="item in menus"
+-            :key="item.key"
+-            :data-testid="`menu-${item.key}`"
+-            class="px-4 py-3 text-body text-ink"
+-          >
+-            {{ item.label }}
+-          </li>
+-        </ul>
+-      </nav>
+-      <p class="mt-6 text-body-sm text-ink-secondary">auth 功能骨架已接入。报修、工单等页面将在后续功能实施中接入。</p>
+-      <el-button class="mt-6" @click="logout">退出登录</el-button>
+-    </section>
+-  </main>
+-</template>
+diff --git a/repair-web/src/views/UnavailableWorkspaceView.vue b/repair-web/src/views/UnavailableWorkspaceView.vue
+new file mode 100644
+index 0000000..a9e51bc
+--- /dev/null
++++ b/repair-web/src/views/UnavailableWorkspaceView.vue
+@@ -0,0 +1,61 @@
++<script setup lang="ts">
++import { computed } from 'vue'
++import { useRoute, useRouter } from 'vue-router'
++import { Icon } from '@iconify/vue'
++import { useAuthStore } from '@/stores/auth'
++
++const props = defineProps<{ workspace: 'worker' | 'reporter' | 'unassigned' }>()
++const auth = useAuthStore()
++const route = useRoute()
++const router = useRouter()
++const title = computed(() =>
++  props.workspace === 'worker' ? '我的任务' : props.workspace === 'reporter' ? '提交报修' : '暂无访问权限',
++)
++const description = computed(() =>
++  props.workspace === 'worker'
++    ? '维修任务服务暂未开放，请联系管理员安排维修工作。'
++    : props.workspace === 'reporter'
++      ? '在线报修服务暂未开放，请联系后勤服务部门处理报修。'
++      : '当前账号尚未分配工作区，请联系管理员。',
++)
++
++/** 允许用户结束当前会话并切换账号。 */
++async function logout() {
++  try {
++    await auth.logout()
++  } finally {
++    await router.replace('/login')
++  }
++}
++</script>
++
++<template>
++  <div class="min-h-screen bg-page text-ink">
++    <header class="border-b border-line bg-surface-header">
++      <div class="mx-auto flex min-h-12 max-w-[1080px] items-center justify-between gap-4 px-4 md:min-h-14 md:px-6">
++        <span class="text-title-sm font-semibold">校园报修</span>
++        <div class="flex items-center gap-3">
++          <span class="text-body-sm text-ink-secondary">{{ auth.user?.displayName }}</span>
++          <el-button text class="!min-h-11" @click="logout">退出登录</el-button>
++        </div>
++      </div>
++    </header>
++    <main class="mx-auto max-w-[1080px] p-4 md:p-6">
++      <p v-if="route.query.denied" role="alert" class="mb-4 rounded-md bg-danger-bg p-3 text-body-sm text-danger-fg">
++        {{
++          route.query.denied === 'admin'
++            ? '无权访问管理后台，已返回当前工作区。'
++            : '无权访问该工作区，已返回当前工作区。'
++        }}
++      </p>
++      <h1 class="text-page-title font-semibold">{{ title }}</h1>
++      <section class="mt-6 rounded-lg border border-line bg-surface p-card">
++        <el-empty :description="description">
++          <template #image
++            ><Icon icon="ph:info" class="mx-auto h-12 w-12 text-ink-caption" aria-hidden="true"
++          /></template>
++        </el-empty>
++      </section>
++    </main>
++  </div>
++</template>
+diff --git a/repair-web/src/views/admin/CategoryView.test.ts b/repair-web/src/views/admin/CategoryView.test.ts
+new file mode 100644
+index 0000000..7f52e6e
+--- /dev/null
++++ b/repair-web/src/views/admin/CategoryView.test.ts
+@@ -0,0 +1,61 @@
++import { flushPromises, shallowMount } from '@vue/test-utils'
++import { beforeEach, describe, expect, it, vi } from 'vitest'
++import ElementPlus from 'element-plus'
++import CategoryView from '@/views/admin/CategoryView.vue'
++import { categoryApi } from '@/api/category'
++import type { Category, CategoryPage } from '@/types/category'
++
++vi.mock('@/api/category', () => ({
++  categoryApi: { page: vi.fn(), create: vi.fn(), update: vi.fn(), status: vi.fn(), delete: vi.fn() },
++}))
++vi.mock('@/stores/auth', () => ({
++  useAuthStore: () => ({ user: { roles: ['ADMIN'] }, fetchMe: vi.fn(), logout: vi.fn() }),
++}))
++vi.mock('vue-router', () => ({ useRouter: () => ({ replace: vi.fn() }) }))
++
++interface ViewState {
++  rows: Category[]
++  loadError: string
++  changePage: (value: number) => void
++  load: () => Promise<boolean>
++}
++
++function result(name: string): CategoryPage {
++  return { items: [{ id: name, name } as Category], page: 1, size: 20, total: 40 }
++}
++
++describe('分类列表的请求竞态', () => {
++  beforeEach(() => vi.clearAllMocks())
++  it('快速翻页时较迟返回的旧页不会覆盖新页', async () => {
++    let finishFirst!: (page: CategoryPage) => void
++    vi.mocked(categoryApi.page)
++      .mockReturnValueOnce(
++        new Promise((resolve) => {
++          finishFirst = resolve
++        }),
++      )
++      .mockResolvedValueOnce(result('第二页'))
++    const wrapper = shallowMount(CategoryView, { global: { plugins: [ElementPlus], stubs: { RouterLink: true } } })
++    const state = wrapper.vm as unknown as ViewState
++    state.changePage(2)
++    await flushPromises()
++    expect(state.rows[0]?.name).toBe('第二页')
++    finishFirst(result('旧第一页'))
++    await flushPromises()
++    expect(state.rows[0]?.name).toBe('第二页')
++    wrapper.unmount()
++  })
++  it('刷新失败时保留上次数据并展示服务端编号', async () => {
++    vi.mocked(categoryApi.page).mockResolvedValueOnce(result('照明'))
++    const wrapper = shallowMount(CategoryView, { global: { plugins: [ElementPlus], stubs: { RouterLink: true } } })
++    await flushPromises()
++    vi.mocked(categoryApi.page).mockRejectedValueOnce(
++      Object.assign(new Error('服务暂不可用'), { code: 50001, traceId: 'trace-123' }),
++    )
++    const state = wrapper.vm as unknown as ViewState
++    await state.load()
++    expect(state.rows[0]?.name).toBe('照明')
++    expect(state.loadError).toContain('trace-123')
++    wrapper.unmount()
++  })
++})
+diff --git a/repair-web/src/views/admin/CategoryView.vue b/repair-web/src/views/admin/CategoryView.vue
+new file mode 100644
+index 0000000..e526427
+--- /dev/null
++++ b/repair-web/src/views/admin/CategoryView.vue
+@@ -0,0 +1,550 @@
++<script setup lang="ts">
++import { computed, nextTick, onMounted, reactive, ref } from 'vue'
++import { useRouter } from 'vue-router'
++import { Icon } from '@iconify/vue'
++import { ElMessage, type ButtonInstance, type FormInstance, type FormRules } from 'element-plus'
++import { categoryApi } from '@/api/category'
++import type { ApiError } from '@/api/http'
++import type { Category, CategoryStatus } from '@/types/category'
++import { landingRoute } from '@/router/landing'
++import { useAuthStore } from '@/stores/auth'
++
++const auth = useAuthStore()
++const router = useRouter()
++const rows = ref<Category[]>([])
++const page = ref(1)
++const size = ref(20)
++const total = ref(0)
++const loading = ref(false)
++const busy = ref(false)
++const loadError = ref('')
++const editor = ref(false)
++const selected = ref<Category>()
++const confirmRow = ref<Category>()
++const action = ref<'delete' | 'ENABLED' | 'DISABLED'>('DISABLED')
++const dialogError = ref('')
++const fieldError = ref('')
++const stale = ref(false)
++const referenced = ref(false)
++const navOpen = ref(false)
++const summary = ref<HTMLElement>()
++const formRef = ref<FormInstance>()
++const confirmCancel = ref<ButtonInstance>()
++const form = reactive({ name: '', description: '', sortOrder: 0, status: 'ENABLED' as CategoryStatus })
++const confirmTitle = computed(() => actionName.value + '分类“' + (confirmRow.value?.name ?? '') + '”')
++const actionName = computed(() => (action.value === 'delete' ? '删除' : action.value === 'ENABLED' ? '启用' : '停用'))
++let requestId = 0
++
++const rules: FormRules = {
++  name: [
++    {
++      validator: (_rule, value: string, done) => {
++        const n = [...value.trim()].length
++        done(n < 1 || n > 64 ? new Error('名称需为 1–64 字') : undefined)
++      },
++      trigger: 'blur',
++    },
++  ],
++  description: [
++    {
++      validator: (_rule, value: string, done) => {
++        done([...value.trim()].length > 255 ? new Error('说明最多 255 字') : undefined)
++      },
++      trigger: 'blur',
++    },
++  ],
++  sortOrder: [
++    {
++      validator: (_rule, value: number, done) => {
++        done(
++          !Number.isInteger(value) || value < -2147483648 || value > 2147483647
++            ? new Error('请输入合法整数排序值')
++            : undefined,
++        )
++      },
++      trigger: 'blur',
++    },
++  ],
++}
++
++/** 显示服务端追踪编号或明确的本地编号。 */
++function errorText(error: unknown) {
++  const e = error as ApiError
++  return `${e.message || '操作失败'}（${e.traceId ? '编号 ' + e.traceId : '本地编号 ' + (e.code ?? 'NETWORK')}）`
++}
++
++/** 会话权限变更后清理管理数据。 */
++async function forbidden(error: unknown) {
++  if ((error as ApiError).code !== 40301) return false
++  rows.value = []
++  editor.value = false
++  confirmRow.value = undefined
++  ElMessage.error('无权访问分类管理')
++  const user = await auth.fetchMe().catch(() => null)
++  if (!user) {
++    await auth.logout().catch(() => undefined)
++    await router.replace('/login')
++  } else if (user.roles.includes('ADMIN')) {
++    loadError.value = errorText(error)
++  } else {
++    await router.replace({ ...landingRoute(user), query: { denied: 'admin' } })
++  }
++  return true
++}
++
++/** 只使用最后发起的读取结果，分页越界时退至末页。 */
++async function load() {
++  const id = ++requestId
++  loading.value = true
++  try {
++    const result = await categoryApi.page(page.value, size.value)
++    if (id !== requestId) return false
++    total.value = result.total
++    const last = Math.max(1, Math.ceil(total.value / size.value))
++    if (page.value > last) {
++      page.value = last
++      return await load()
++    }
++    rows.value = result.items
++    loadError.value = ''
++    return true
++  } catch (error) {
++    if (id === requestId && !(await forbidden(error))) loadError.value = errorText(error)
++    return false
++  } finally {
++    if (id === requestId) loading.value = false
++  }
++}
++
++/** 打开当前行的独立草稿。 */
++function open(row?: Category) {
++  selected.value = row ? { ...row } : undefined
++  Object.assign(form, {
++    name: row?.name ?? '',
++    description: row?.description ?? '',
++    sortOrder: row?.sortOrder ?? 0,
++    status: row?.status ?? 'ENABLED',
++  })
++  dialogError.value = ''
++  fieldError.value = ''
++  stale.value = false
++  editor.value = true
++  nextTick(() => formRef.value?.clearValidate())
++}
++
++/** 打开危险或状态操作确认。 */
++function ask(row: Category, target: typeof action.value) {
++  confirmRow.value = { ...row }
++  action.value = target
++  dialogError.value = ''
++  stale.value = false
++  referenced.value = false
++}
++
++/** 写失败时保留草稿，并要求冲突或超时后重新读取。 */
++async function failed(error: unknown) {
++  if (await forbidden(error)) return
++  const e = error as ApiError
++  dialogError.value = errorText(error)
++  if (e.reason === 'CATEGORY_NAME_DUPLICATE') fieldError.value = '分类名称已存在'
++  referenced.value = e.reason === 'CATEGORY_REFERENCED'
++  stale.value = e.code === 40901 || e.code === 40401 || !e.code
++  if (!e.code) dialogError.value = '结果待核实，请刷新列表。' + dialogError.value
++  await nextTick()
++  summary.value?.focus()
++}
++
++/** 重新读取冲突记录，明确丢弃旧草稿后才继续。 */
++async function reloadRecord() {
++  if (!(await load())) return
++  const current = selected.value ?? confirmRow.value
++  const row = rows.value.find((item) => item.id === current?.id)
++  if (editor.value && row) open(row)
++  else {
++    editor.value = false
++    confirmRow.value = undefined
++  }
++}
++
++/** 保存通过校验的表单，写成功后只刷新读取。 */
++async function save() {
++  if (busy.value || stale.value) return
++  if (!(await formRef.value?.validate().catch(() => false))) {
++    dialogError.value = '请检查标记的字段'
++    await nextTick()
++    summary.value?.focus()
++    return
++  }
++  busy.value = true
++  dialogError.value = ''
++  fieldError.value = ''
++  try {
++    const input = { ...form, name: form.name.trim(), description: form.description.trim() || null }
++    if (selected.value) await categoryApi.update(selected.value, input)
++    else await categoryApi.create(input)
++    editor.value = false
++    ElMessage.success('分类已保存，按排序值展示')
++    await load()
++  } catch (error) {
++    await failed(error)
++  } finally {
++    busy.value = false
++  }
++}
++
++/** 执行经过确认的单次操作。 */
++async function confirm() {
++  if (!confirmRow.value || busy.value || stale.value || referenced.value) return
++  busy.value = true
++  try {
++    if (action.value === 'delete') await categoryApi.delete(confirmRow.value)
++    else await categoryApi.status(confirmRow.value, action.value)
++    confirmRow.value = undefined
++    ElMessage.success('操作成功')
++    await load()
++  } catch (error) {
++    await failed(error)
++  } finally {
++    busy.value = false
++  }
++}
++
++/** 翻页重载。 */
++function changePage(value: number) {
++  page.value = value
++  void load()
++}
++
++/** 被引用后重新确认停用。 */
++function switchToDisable() {
++  action.value = 'DISABLED'
++  referenced.value = false
++  dialogError.value = ''
++}
++
++/** 正常退出登录。 */
++async function logout() {
++  await auth.logout()
++  await router.replace('/login')
++}
++
++onMounted(load)
++</script>
++
++<template>
++  <div class="min-h-screen bg-page text-ink">
++    <aside
++      class="fixed inset-y-0 left-0 z-sticky hidden w-12 border-r border-line bg-surface-sidebar md:block lg:w-sidebar"
++    >
++      <div class="flex h-14 items-center gap-3 px-3 lg:px-6">
++        <Icon icon="ph:wrench" class="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
++        <span class="hidden font-semibold lg:block">校园报修</span>
++      </div>
++      <nav class="mt-6 px-1 lg:px-3" aria-label="管理导航">
++        <el-tooltip content="故障分类" placement="right">
++          <router-link
++            to="/admin/categories"
++            aria-current="page"
++            aria-label="故障分类"
++            class="flex min-h-11 items-center gap-3 rounded-md bg-primary-subtle px-3 text-link focus-visible:shadow-focus"
++          >
++            <Icon icon="ph:squares-four" class="h-5 w-5 shrink-0" aria-hidden="true" />
++            <span class="hidden text-body lg:block">故障分类</span>
++          </router-link>
++        </el-tooltip>
++      </nav>
++    </aside>
++    <div class="md:pl-12 lg:pl-sidebar">
++      <header
++        class="sticky top-0 z-sticky flex h-12 items-center justify-between border-b border-line bg-surface-header px-4 md:h-14 md:px-6"
++      >
++        <div class="flex items-center gap-2">
++          <el-button class="!h-11 !w-11 md:!hidden" aria-label="打开导航" text @click="navOpen = true"
++            ><Icon icon="ph:list" class="h-5 w-5"
++          /></el-button>
++          <span class="text-body-sm text-ink-secondary">管理后台</span>
++          <span class="hidden text-caption text-ink-caption sm:inline">/ 基础资料</span>
++        </div>
++        <div class="flex items-center gap-2">
++          <span class="hidden text-body-sm text-ink-secondary sm:inline">{{ auth.user?.displayName }}</span>
++          <el-button text class="!min-h-11" @click="logout">退出登录</el-button>
++        </div>
++      </header>
++      <main class="mx-auto max-w-[1440px] p-4 md:p-6">
++        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
++          <div>
++            <h1 class="text-page-title font-semibold">故障分类</h1>
++            <p class="mt-2 text-body-sm text-ink-secondary">维护报修分类，统一表单与历史工单中的分类名称。</p>
++          </div>
++          <el-button type="primary" size="large" :disabled="loading || !!loadError" @click="open()">
++            <Icon icon="ph:plus" class="mr-2 h-4 w-4" aria-hidden="true" />新增分类
++          </el-button>
++        </div>
++        <div
++          v-if="loadError"
++          role="alert"
++          class="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-line-danger bg-danger-bg p-4 text-body-sm text-danger-fg"
++        >
++          <span>{{ rows.length ? '数据未刷新。' : '' }}{{ loadError }}</span>
++          <el-button :loading="loading" @click="load">重试</el-button>
++        </div>
++        <section
++          aria-label="分类列表"
++          :aria-busy="loading"
++          class="overflow-hidden rounded-lg border border-line bg-surface shadow-card"
++        >
++          <div class="flex items-center justify-between border-b border-line-divider px-4 py-3 text-body-sm">
++            <span class="font-medium"
++              >全部分类 <span class="ml-2 font-mono text-ink-caption">{{ total }}</span></span
++            >
++            <span class="text-caption text-ink-caption">按排序值升序</span>
++          </div>
++          <div class="overflow-x-auto" tabindex="0" aria-label="分类表格，可横向滚动">
++            <el-table
++              :data="rows"
++              :cell-style="{ padding: '0' }"
++              :header-cell-style="{ padding: '0' }"
++              row-key="id"
++              class="!w-full [&_.cell]:!py-0 [&_.cell]:!leading-10 [&_thead_.cell]:!leading-9"
++              :empty-text="loadError ? '分类加载失败' : '暂无分类'"
++            >
++              <template #empty>
++                <el-skeleton v-if="loading" animated class="p-6">
++                  <template #template>
++                    <div class="grid gap-3 py-2">
++                      <el-skeleton-item v-for="n in 5" :key="n" variant="text" class="!h-4 !w-full" />
++                    </div>
++                  </template>
++                </el-skeleton>
++                <div v-else class="flex flex-col items-center gap-3 py-8">
++                  <Icon icon="ph:tray" class="h-12 w-12 text-ink-caption" aria-hidden="true" />
++                  <p>{{ loadError ? '分类加载失败' : '暂无分类' }}</p>
++                </div>
++              </template>
++              <el-table-column prop="name" label="分类名称" min-width="150">
++                <template #default="{ row }"
++                  ><span class="font-medium">{{ row.name }}</span></template
++                >
++              </el-table-column>
++              <el-table-column label="状态" width="100">
++                <template #default="{ row }">
++                  <el-tag
++                    class="!rounded-pill"
++                    :type="row.status === 'ENABLED' ? 'success' : 'info'"
++                    :class="
++                      row.status === 'DISABLED'
++                        ? '!rounded-pill !border-transparent !bg-neutral-bg !text-neutral-fg'
++                        : '!rounded-pill !border-transparent !bg-success-bg !text-success-fg'
++                    "
++                    >{{ row.status === 'ENABLED' ? '启用' : '停用' }}</el-tag
++                  >
++                </template>
++              </el-table-column>
++              <el-table-column label="排序" width="85">
++                <template #default="{ row }"
++                  ><span class="font-mono">{{ row.sortOrder }}</span></template
++                >
++              </el-table-column>
++              <el-table-column prop="description" label="说明" min-width="180" show-overflow-tooltip>
++                <template #default="{ row }"
++                  ><span class="text-ink-secondary">{{ row.description || '—' }}</span></template
++                >
++              </el-table-column>
++              <el-table-column label="操作" width="220">
++                <template #default="{ row }">
++                  <div class="flex items-center gap-1">
++                    <el-button
++                      link
++                      type="primary"
++                      class="!m-0 !min-h-11 !px-2 md:!min-h-10"
++                      :disabled="busy || loading || !!loadError"
++                      :aria-label="'编辑' + row.name"
++                      @click="open(row)"
++                      >编辑</el-button
++                    >
++                    <el-button
++                      link
++                      class="!m-0 !min-h-11 !px-2 md:!min-h-10"
++                      :disabled="busy || loading || !!loadError"
++                      :aria-label="(row.status === 'ENABLED' ? '停用' : '启用') + row.name"
++                      @click="ask(row, row.status === 'ENABLED' ? 'DISABLED' : 'ENABLED')"
++                      >{{ row.status === 'ENABLED' ? '停用' : '启用' }}</el-button
++                    >
++                    <el-button
++                      link
++                      type="danger"
++                      class="!m-0 !min-h-11 !px-2 md:!min-h-10"
++                      :disabled="busy || loading || !!loadError"
++                      :aria-label="'删除' + row.name"
++                      @click="ask(row, 'delete')"
++                      >删除</el-button
++                    >
++                  </div>
++                </template>
++              </el-table-column>
++            </el-table>
++          </div>
++          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line-divider p-4">
++            <span class="text-caption text-ink-caption">停用分类仍保留历史记录</span>
++            <el-pagination
++              :current-page="page"
++              :page-size="size"
++              :total="total"
++              :pager-count="5"
++              layout="prev, pager, next"
++              :disabled="loading || busy"
++              @current-change="changePage"
++            />
++          </div>
++        </section>
++      </main>
++    </div>
++
++    <el-drawer v-model="navOpen" title="校园报修" direction="ltr" size="240px">
++      <router-link
++        to="/admin/categories"
++        class="block rounded-md bg-primary-subtle p-3 text-link"
++        @click="navOpen = false"
++        >故障分类</router-link
++      >
++    </el-drawer>
++
++    <el-dialog
++      v-model="editor"
++      :title="selected ? '编辑分类' : '新增分类'"
++      width="560px"
++      class="!max-w-[calc(100%-32px)] !rounded-lg !p-6 !max-h-[calc(100dvh-64px)] overflow-y-auto"
++      modal-class="!bg-[var(--bx-mask-soft)]"
++      :close-on-click-modal="false"
++      :close-on-press-escape="!busy"
++      :show-close="!busy"
++    >
++      <div
++        v-if="dialogError"
++        ref="summary"
++        role="alert"
++        tabindex="-1"
++        class="mb-4 break-words rounded-md bg-danger-bg p-3 text-body-sm text-danger-fg focus:shadow-focus"
++      >
++        {{ dialogError }}
++        <a v-if="!stale" href="#category-name" class="ml-2 underline">检查分类名称</a>
++      </div>
++      <el-form ref="formRef" :model="form" :rules="rules" label-position="top" @submit.prevent="save">
++        <el-form-item label="分类名称" prop="name" :error="fieldError">
++          <el-input
++            id="category-name"
++            v-model="form.name"
++            size="large"
++            :disabled="busy || stale"
++            aria-describedby="category-name-error"
++          />
++          <template #error="{ error }"
++            ><p id="category-name-error" class="el-form-item__error" role="alert">{{ error }}</p></template
++          >
++        </el-form-item>
++        <el-form-item label="说明" prop="description">
++          <el-input
++            class="[&_.el-textarea__inner]:min-h-[88px]"
++            id="category-description"
++            v-model="form.description"
++            type="textarea"
++            :rows="4"
++            :disabled="busy || stale"
++            aria-describedby="category-description-error"
++          />
++          <template #error="{ error }"
++            ><p id="category-description-error" class="el-form-item__error" role="alert">{{ error }}</p></template
++          >
++        </el-form-item>
++        <el-form-item label="排序值" prop="sortOrder">
++          <el-input-number
++            id="category-sort"
++            v-model="form.sortOrder"
++            :min="-2147483648"
++            :max="2147483647"
++            :precision="0"
++            size="large"
++            :disabled="busy || stale"
++            aria-describedby="category-sort-hint category-sort-error"
++          />
++          <p id="category-sort-hint" class="mt-1 w-full text-caption text-ink-caption">
++            数值越小越靠前，相同值按创建顺序排列。
++          </p>
++          <template #error="{ error }"
++            ><p id="category-sort-error" class="el-form-item__error" role="alert">{{ error }}</p></template
++          >
++        </el-form-item>
++        <el-form-item v-if="!selected" label="初始状态">
++          <el-radio-group v-model="form.status" :disabled="busy">
++            <el-radio value="ENABLED">启用</el-radio><el-radio value="DISABLED">停用</el-radio>
++          </el-radio-group>
++        </el-form-item>
++        <el-form-item v-if="selected" label="当前状态">
++          <el-tag
++            :type="selected.status === 'ENABLED' ? 'success' : 'info'"
++            class="!rounded-pill !border-transparent"
++            :class="
++              selected.status === 'ENABLED' ? '!bg-success-bg !text-success-fg' : '!bg-neutral-bg !text-neutral-fg'
++            "
++          >
++            {{ selected.status === 'ENABLED' ? '启用' : '停用' }}
++          </el-tag>
++          <span class="ml-2 text-caption text-ink-caption">可在列表中更改状态</span>
++        </el-form-item>
++      </el-form>
++      <template #footer>
++        <el-button :disabled="busy" size="large" @click="editor = false">取消</el-button>
++        <el-button v-if="stale" size="large" @click="reloadRecord">重新加载（放弃草稿）</el-button>
++        <el-button v-else type="primary" size="large" :loading="busy" @click="save">保存</el-button>
++      </template>
++    </el-dialog>
++
++    <el-dialog
++      :model-value="!!confirmRow"
++      :title="confirmTitle"
++      width="400px"
++      class="!max-w-[calc(100%-32px)] !rounded-lg !p-5"
++      modal-class="!bg-[var(--bx-mask-soft)]"
++      :close-on-click-modal="false"
++      :close-on-press-escape="!busy"
++      :show-close="!busy"
++      @update:model-value="confirmRow = undefined"
++      @opened="confirmCancel?.$el.focus()"
++    >
++      <p class="mb-3 break-words text-body font-medium">{{ confirmRow?.name }}</p>
++      <p class="text-body-sm text-ink-secondary">
++        {{
++          action === 'delete'
++            ? '删除后无法恢复，有工单或 FAQ 引用时无法删除。'
++            : action === 'DISABLED'
++              ? '新报修将无法选择，历史工单仍保留分类名。'
++              : '启用后，新报修可以选择该分类。'
++        }}
++      </p>
++      <div
++        v-if="dialogError"
++        ref="summary"
++        role="alert"
++        tabindex="-1"
++        class="mt-4 break-words rounded-md bg-danger-bg p-3 text-body-sm text-danger-fg focus:shadow-focus"
++      >
++        {{ dialogError }}
++      </div>
++      <template #footer>
++        <el-button ref="confirmCancel" size="large" :disabled="busy" @click="confirmRow = undefined">取消</el-button>
++        <el-button v-if="stale" size="large" @click="reloadRecord">重新加载</el-button>
++        <el-button v-else-if="referenced && confirmRow?.status === 'ENABLED'" size="large" @click="switchToDisable"
++          >改为停用</el-button
++        >
++        <el-button
++          v-else-if="!referenced"
++          :type="action === 'delete' ? 'danger' : 'primary'"
++          size="large"
++          :loading="busy"
++          @click="confirm"
++          >{{ actionName }}</el-button
++        >
++      </template>
++    </el-dialog>
++  </div>
++</template>
+diff --git a/repair-web/src/views/auth/ChangePasswordView.vue b/repair-web/src/views/auth/ChangePasswordView.vue
+index 8e6f32c..5c67156 100644
+--- a/repair-web/src/views/auth/ChangePasswordView.vue
++++ b/repair-web/src/views/auth/ChangePasswordView.vue
+@@ -6,0 +7 @@ import AuthShell from '@/components/auth/AuthShell.vue'
++import { landingRoute } from '@/router/landing'
+@@ -74 +75 @@ const rules: FormRules = {
+- * 校验表单并提交改密；成功后进入首页。
++ * 校验表单并提交改密，成功后进入角色对应的工作区。
+@@ -90 +91 @@ async function submit() {
+-    await router.replace('/')
++    await router.replace(landingRoute(auth.user))
+diff --git a/repair-web/src/views/auth/LoginView.vue b/repair-web/src/views/auth/LoginView.vue
+index a8d72fd..592c82d 100644
+--- a/repair-web/src/views/auth/LoginView.vue
++++ b/repair-web/src/views/auth/LoginView.vue
+@@ -6,0 +7 @@ import AuthShell from '@/components/auth/AuthShell.vue'
++import { loginDestination } from '@/router/landing'
+@@ -41 +42 @@ const rules: FormRules = {
+- * 校验表单并登录；首登未改密跳改密页，否则回到来源页或首页。
++ * 校验表单并登录，首登先改密，其余进入有权访问的业务页面。
+@@ -58,2 +59 @@ async function submit() {
+-      const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
+-      await router.replace(redirect)
++      await router.replace(loginDestination(route.query.redirect, result.user))
