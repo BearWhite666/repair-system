@@ -16,8 +16,8 @@ public interface UserAccountMapper extends BaseMapper<UserAccount> {
      * @param username 登录名
      * @return 账号；不存在时为 null
      */
-    @Select("SELECT * FROM user_account WHERE username = #{username} LIMIT 1")
-    UserAccount selectByUsername(@Param("username") String username);
+    @Select("SELECT a.* FROM user_account a JOIN user_profile p ON p.user_id = a.id WHERE p.employee_no = #{employeeNo}")
+    UserAccount selectByEmployeeNo(@Param("employeeNo") String employeeNo);
 
     /**
      * 统计用户名是否已存在。

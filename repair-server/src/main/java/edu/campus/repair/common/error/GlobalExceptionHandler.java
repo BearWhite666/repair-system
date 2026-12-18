@@ -52,7 +52,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({
             org.springframework.http.converter.HttpMessageNotReadableException.class,
             org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class,
-            org.springframework.web.bind.MissingServletRequestParameterException.class
+            org.springframework.web.bind.MissingServletRequestParameterException.class,
+            org.springframework.web.multipart.support.MissingServletRequestPartException.class
     })
     public ResponseEntity<ApiResponse<Void>> handleBinding(Exception ex) {
         return ResponseEntity.badRequest()
@@ -65,6 +66,13 @@ public class GlobalExceptionHandler {
      * @param ex 异常
      * @return 50001 响应
      */
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiResponse<Void>> handleUploadSize(Exception ex) {
+        return ResponseEntity.badRequest().body(ApiResponse.error(BizCode.VALIDATION,
+                "FILE_TOO_LARGE: CSV must not exceed 2 MiB", TraceIdUtil.current()));
+    }
+
+    /** Map otherwise unexpected failures to a generic server error. */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleUnexpected(Exception ex) {
         log.error("unexpected error", ex);

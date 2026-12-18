@@ -155,7 +155,7 @@ class AuthServiceTest {
      */
     @Test
     void loginSuccessIssuesTokenAndResetsFailures() {
-        when(userAccountMapper.selectByUsername("reporter1")).thenReturn(user);
+        when(userAccountMapper.selectByEmployeeNo("reporter1")).thenReturn(user);
         when(passwordEncoder.matches(OLD_PASSWORD, PASSWORD_HASH)).thenReturn(true);
         stubAuthorities(100L);
         when(userProfileMapper.selectById(100L)).thenReturn(null);
@@ -185,7 +185,7 @@ class AuthServiceTest {
         if (exists) {
             user.setStatus(status);
             user.setLockedUntil(lockedUntil);
-            when(userAccountMapper.selectByUsername(username)).thenReturn(user);
+            when(userAccountMapper.selectByEmployeeNo(username)).thenReturn(user);
         }
 
         assertThatThrownBy(() -> authService.login(new LoginCommand(username, OLD_PASSWORD), CLIENT))
@@ -212,7 +212,7 @@ class AuthServiceTest {
     @MethodSource("wrongPasswordAttempts")
     void wrongPasswordCountsFailure(int before, int after, boolean locked) {
         user.setFailedLoginCount(before);
-        when(userAccountMapper.selectByUsername("reporter1")).thenReturn(user);
+        when(userAccountMapper.selectByEmployeeNo("reporter1")).thenReturn(user);
         when(passwordEncoder.matches("WrongPass1!", PASSWORD_HASH)).thenReturn(false);
 
         assertThatThrownBy(() -> authService.login(new LoginCommand("reporter1", "WrongPass1!"), CLIENT))
@@ -244,6 +244,11 @@ class AuthServiceTest {
         UserAccount account = account(userId, userId == 100L ? "zhangsan" : "Ab1!aaaa");
         when(userAccountMapper.selectById(userId)).thenReturn(account);
         when(passwordEncoder.matches(oldPassword, PASSWORD_HASH)).thenReturn(OLD_PASSWORD.equals(oldPassword));
+        if (!success && userId == 102L) {
+            UserProfile profile = new UserProfile();
+            profile.setEmployeeNo("Ab1!aaaa");
+            when(userProfileMapper.selectById(userId)).thenReturn(profile);
+        }
         if (success) {
             when(passwordEncoder.encode(newPassword)).thenReturn("newHash");
             when(userAccountMapper.updateById(account)).thenReturn(1);

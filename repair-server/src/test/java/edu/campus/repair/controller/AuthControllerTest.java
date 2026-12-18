@@ -27,8 +27,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.data.redis.core.RedisCallback;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -49,6 +47,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * 认证接口契约测试（H2 内存库）：过滤链 + 数据范围的三角色契约与首登限制（TC-auth-P-01）。
  */
 @SpringBootTest
+@org.springframework.context.annotation.Import(edu.campus.repair.support.IsolatedTokenStoreConfig.class)
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class AuthControllerTest {
@@ -73,15 +72,12 @@ class AuthControllerTest {
     private JwtUtil jwtUtil;
     @Autowired
     private TokenStore tokenStore;
-    @Autowired
-    private StringRedisTemplate redis;
 
     /**
      * 每个用例前清空并重建最小测试数据。
      */
     @BeforeEach
     void setUp() {
-        flushRedis();
         userProfileMapper.delete(null);
         userAccountMapper.delete(null);
         roleMapper.delete(null);
@@ -152,7 +148,7 @@ class AuthControllerTest {
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"username":"reporter1","password":"WrongPass1!"}
+                                {"employeeNo":"E-reporter1","password":"WrongPass1!"}
                                 """))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value(40101));
@@ -328,7 +324,7 @@ class AuthControllerTest {
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"username":"reporter1","password":"TestPass1!"}
+                                {"employeeNo":"E-reporter1","password":"TestPass1!"}
                                 """))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value(40101));
@@ -337,15 +333,6 @@ class AuthControllerTest {
         assertThat(newToken).isNotBlank();
     }
 
-    /**
-     * 清空测试 Redis 库（application-test.yml 指定 database=15）。
-     */
-    private void flushRedis() {
-        redis.execute((RedisCallback<Void>) connection -> {
-            connection.serverCommands().flushDb();
-            return null;
-        });
-    }
 
     /**
      * 登录并返回 token。
@@ -358,7 +345,7 @@ class AuthControllerTest {
     private String login(String username, String password) throws Exception {
         String body = mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new LoginRequest(username, password))))
+                        .content(objectMapper.writeValueAsString(new LoginRequest("E-" + username, password))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(0))
                 .andReturn()

@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
  * @param newPassword 新密码
  */
 public record ChangePasswordRequest(
-        @NotBlank @Size(min = 8, max = 64) String oldPassword,
+        @NotBlank @Size(max = 64) String oldPassword,
         @NotBlank @Size(min = 8, max = 64) String newPassword
 ) {
 }

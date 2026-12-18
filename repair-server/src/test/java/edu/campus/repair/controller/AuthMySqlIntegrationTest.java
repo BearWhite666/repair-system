@@ -492,7 +492,7 @@ class AuthMySqlIntegrationTest {
      * @return 请求体
      */
     private static Map<String, String> loginBody(String username, String password) {
-        return Map.of("username", username, "password", password);
+        return Map.of("employeeNo", "E-" + username, "password", password);
     }
 
     /**

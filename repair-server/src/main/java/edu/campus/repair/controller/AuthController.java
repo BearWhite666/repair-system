@@ -41,7 +41,7 @@ public class AuthController {
     @PostMapping("/login")
     public ApiResponse<LoginResult> login(@Valid @RequestBody LoginRequest request, HttpServletRequest http) {
         LoginResult result = authService.login(
-                new LoginCommand(request.username(), request.password()),
+                new LoginCommand(request.employeeNo(), request.password()),
                 clientContext(http)
         );
         return ApiResponse.ok(result);
