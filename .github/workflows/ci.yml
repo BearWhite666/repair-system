@@ -15,6 +15,7 @@ permissions:
   contents: read
 
 jobs:
+# 同步主分支检查
   branch-up-to-date:
     name: branch-up-to-date
     if: github.event_name == 'pull_request'
@@ -37,43 +38,7 @@ jobs:
             echo "分支未包含最新的 ${BASE_REF}，请先同步主分支再推送 PR" >&2
             exit 1
           fi
-
-  backend-tests:
-    name: backend-tests
-    runs-on: ubuntu-latest
-    services:
-      redis:
-        image: redis:7
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-
-      - name: Run backend tests
-        working-directory: repair-server
-        run: mvn -B test
-
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: surefire-reports
-          path: repair-server/target/surefire-reports/
-          if-no-files-found: ignore
-
+# 构建
   frontend-build:
     name: frontend-build
     runs-on: ubuntu-latest
@@ -95,7 +60,7 @@ jobs:
       - name: Type check and build
         working-directory: repair-web
         run: npm run build
-
+# 代码检查
   frontend-lint:
     name: frontend-lint
     runs-on: ubuntu-latest
@@ -114,40 +79,30 @@ jobs:
         working-directory: repair-web
         run: npm ci --prefer-offline --no-audit
 
-      - name: ESLint
+      - name: ESLint # 语法检查（仅仅是语法检查）
         working-directory: repair-web
         run: npm run lint
 
-      - name: Prettier check
+      - name: Prettier check # 格式检查
         working-directory: repair-web
         run: npm run format:check
 
-      - name: Stylelint
+      - name: Enforce design tokens in CSS with Stylelint
         working-directory: repair-web
-        run: npm run stylelint
+        run: npm run stylelint -- --ignore-disables
 
-  backend-static:
-    name: backend-static
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Enforce design tokens in Vue with Stylelint
+        run: node scripts/check-ui-token-styles.mjs
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
+      - name: SDLC checker regression tests # SDLC 检查回归测试（组件复用的检查器）
+        run: node --test .agents/skills/sdlc-workflow/scripts/*.test.mjs scripts/*.test.mjs
 
-      - name: Checkstyle
-        working-directory: repair-server
-        run: mvn -B checkstyle:check
+      - name: Verify shared UI rendering relationships # 检查组件是否复用的脚本
+        run: node scripts/check-ui-reuse.mjs
 
-      - name: ArchUnit
-        working-directory: repair-server
-        run: mvn -B test -Dtest=ArchitectureTest
-
+      - name: Strict SDLC and UI evidence gate # 验收检查器，检查组件复用和 UI 证据
+        run: node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui
+# 单元测试（前端）
   frontend-unit:
     name: frontend-unit
     runs-on: ubuntu-latest
@@ -169,62 +124,7 @@ jobs:
       - name: Unit tests
         working-directory: repair-web
         run: npm run test:unit
-
-  backend-integration:
-    name: backend-integration
-    runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_ROOT_HOST: '%'
-          MYSQL_DATABASE: repair_it
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
-      redis:
-        image: redis:7
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-
-      - name: Run MySQL integration tests
-        working-directory: repair-server
-        env:
-          IT_DB_URL: jdbc:mysql://127.0.0.1:3306/repair_it?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
-          IT_DB_USERNAME: root
-          IT_DB_PASSWORD: root
-          REDIS_HOST: 127.0.0.1
-          REDIS_PORT: '6379'
-        run: mvn -B test -Dtest=AuthMySqlIntegrationTest
-
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: integration-surefire-reports
-          path: repair-server/target/surefire-reports/
-          if-no-files-found: ignore
-
+# 系统测试
   frontend-e2e:
     name: frontend-e2e
     if: github.event_name == 'pull_request'
@@ -277,6 +177,10 @@ jobs:
       - name: Start backend
         working-directory: repair-server
         env:
+          # E2E owns its own fixture administrators and seeds them after Flyway.
+          SPRING_PROFILES_ACTIVE: test
+          SPRING_FLYWAY_ENABLED: "true"
+          SPRING_SQL_INIT_MODE: never
           DB_URL: jdbc:mysql://127.0.0.1:3306/repair_e2e?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
           DB_USERNAME: root
           DB_PASSWORD: root
@@ -339,3 +243,122 @@ jobs:
             repair-web/test-results/
             repair-web/playwright-report/
           if-no-files-found: ignore
+# 后端单元测试
+  backend-tests:
+    name: backend-tests
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run backend tests
+        working-directory: repair-server
+        run: mvn -B test
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: repair-server/target/surefire-reports/
+          if-no-files-found: ignore
+# 后端集成测试
+  backend-integration:
+    name: backend-integration
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: repair_it
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Create isolated first-admin database
+        run: |
+          docker exec "${{ job.services.mysql.id }}" mysql -uroot -proot \
+            -e "CREATE DATABASE bootstrap_sdlc_test"
+
+      - name: Run MySQL integration tests
+        working-directory: repair-server
+        env:
+          IT_DB_URL: jdbc:mysql://127.0.0.1:3306/repair_it?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+          IT_DB_USERNAME: root
+          IT_DB_PASSWORD: root
+          BOOTSTRAP_MYSQL_TEST_URL: jdbc:mysql://127.0.0.1:3306/bootstrap_sdlc_test?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+          REDIS_HOST: 127.0.0.1
+          REDIS_PORT: '6379'
+        run: mvn -B test -Dtest=AuthMySqlIntegrationTest,AdminBootstrapMySqlIntegrationTest
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-surefire-reports
+          path: repair-server/target/surefire-reports/
+          if-no-files-found: ignore
+# 后端静态检查
+  backend-static:
+    name: backend-static
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Checkstyle
+        working-directory: repair-server
+        run: mvn -B checkstyle:check
+
+      - name: ArchUnit
+        working-directory: repair-server
+        run: mvn -B test -Dtest=ArchitectureTest

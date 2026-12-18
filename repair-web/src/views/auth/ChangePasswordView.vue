@@ -125,6 +125,9 @@ async function submit() {
           show-password
           autocomplete="current-password"
           placeholder="请输入当前密码"
+          :aria-describedby="
+            formRef?.getField('oldPassword')?.validateState === 'error' ? 'old-password-error' : undefined
+          "
         />
         <template #error="{ error }">
           <div id="old-password-error" role="alert" class="el-form-item__error">{{ error }}</div>
@@ -138,7 +141,11 @@ async function submit() {
           show-password
           autocomplete="new-password"
           placeholder="8–64 位，至少三类字符"
-          aria-describedby="password-rule"
+          :aria-describedby="
+            formRef?.getField('newPassword')?.validateState === 'error'
+              ? 'password-rule new-password-error'
+              : 'password-rule'
+          "
           @input="fieldError = ''"
         />
         <template #error="{ error }">
@@ -153,7 +160,11 @@ async function submit() {
           show-password
           autocomplete="new-password"
           placeholder="请再次输入新密码"
-          aria-describedby="password-rule"
+          :aria-describedby="
+            formRef?.getField('confirmPassword')?.validateState === 'error'
+              ? 'password-rule confirm-password-error'
+              : 'password-rule'
+          "
         />
         <template #error="{ error }">
           <div id="confirm-password-error" role="alert" class="el-form-item__error">{{ error }}</div>

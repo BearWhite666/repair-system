@@ -14,7 +14,7 @@ async function shot(page: Page, name: string) {
 
 /** 提交当前登录页，可保留来源路由。 */
 async function submitLogin(page: Page, username: string, password = INITIAL_PASSWORD) {
-  await page.getByLabel('用户名').fill(username)
+  await page.getByLabel('学号 / 工号').fill('E-' + username)
   await page.getByLabel('密码').fill(password)
   await page.getByRole('button', { name: '登录', exact: true }).click()
 }
@@ -92,7 +92,7 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
     await page.getByRole('button', { name: '退出登录' }).click()
     await expect(page).toHaveURL(/\/login$/)
     await login(page, 'first1')
-    await expect(page.locator('main [role="alert"]')).toContainText('用户名或密码错误')
+    await expect(page.locator('main [role="alert"]')).toContainText('学号、工号或密码错误')
     await expect(page).toHaveURL(/\/login$/)
     await shot(page, 'E2E-E02-old-password-rejected')
   })

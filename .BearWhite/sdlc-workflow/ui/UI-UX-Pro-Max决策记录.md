@@ -107,3 +107,41 @@
 - 查询 `navigation guards router --stack vue`，命中 Use navigation guards、Use useRouter and useRoute。采纳，在全局 beforeEach 统一恢复身份、权限检查与分流，入口函数集中在 router/landing.ts。
 - 查询 `empty state next action --domain ux`，命中 Empty States、Active State、Deep Linking。采纳，真实业务未开放的角色入口说明状态并保留退出操作，已有管理员业务直接呈现，不再展示登录成功中转页。
 - 沿用项目 Element Plus、Iconify、Tailwind 和 Token，未新增设计体系。页面合同见分类功能设计 §3.1.1。
+
+## 2026-12-18 · B1 · users 导入报修人
+
+- UX 查询：`file upload validation --domain ux`，命中 Inline Validation、Content Jumping、Focusable Error Summary。建议采纳稳定的结果容器和可聚焦的错误摘要；上传文件不像文本框，没有逐键校验，改为选择后提示、提交后显示权威行错误。
+- Vue 查询：`file upload form --stack vue` 无匹配；改查 `forms validation --stack vue`，命中表单校验库及 v-model 修饰符。未采纳新增校验库；页面只有单文件选择，使用现有 Element Plus 状态，CSV 由服务端校验。不使用数字修饰符处理学工号，避免前导零丢失。
+- 落点：`build/users/功能设计.md` §3.1；B1 草稿待审阅，B2/B3 实施和审查另行记录。
+- B1 修订：`long running progress feedback --domain ux` 命中 Progress Indicators；采纳后台处理进度，区分上传与导入，进度以已处理/实际总数显示，管理员刷新后仍可查询任务。
+
+## 2026-12-18 · B1 · users 完整用户管理
+
+- `destructive confirmation dialog --domain ux` 命中确认对话框和操作反馈。采用明确目标及后果的启停/重置确认、默认焦点在取消、完成后可感知反馈；不为日常筛选增加确认。
+- `list rendering pagination --stack vue` 命中稳定 key 与列表 memo 建议。采用账户 ID 作为 row-key；不预先加 v-memo，优先用后端分页，实测性能后再决定。
+- 页面合同见 `build/users/功能设计.md` §3.1；B1 待审阅，不代表视觉门通过。
+
+## 2026-12-18 · B1 · 学号/工号登录
+
+- `accessible authentication field labels --domain ux` 命中 Accessible Authentication 与 Error Placement；采用可见「学号 / 工号」标签、允许粘贴和密码管理器、格式错误与输入关联，认证失败不提示账号是否存在。保留现有布局与组件。见 `build/users/功能设计.md` §2.2；B1 待审阅。
+
+## 2026-12-18 · B1 · 学号/工号自动生成
+
+- `read only field form guidance --domain ux` 命中 Error Placement、Submit Feedback。建号表单不提供可编辑编号栏，提示保存后生成；年份与组织错误放在对应字段下，保存成功显示可复制的编号，不只用颜色反馈。见 `build/users/功能设计.md` §2.3/§3.1，待审阅。
+
+## 2026-12-18 · users 实现与响应式复核
+
+- `v-for unique key --stack vue`：列表用稳定账户 ID，导入行用原文件行号。`dialog keyboard focus not obscured --domain ux`：拆分表单滚动区和固定操作区域；窄屏固定显示操作入口，失败行过滤后直接呈现原因。三档 Playwright 证据见 `build/users/证据/视觉审查.md`。
+
+## 2026-12-18 · B3 · users 首轮视觉问题修复
+
+- 查询：`responsive data tables mobile row hierarchy --domain ux`，命中 Table Handling 和 Touch Friendly。选择合并关联字段：姓名与学工号同列，启用状态、角色与用户名同列，390 px 首屏无需左右滑动即可找到账户并操作；手机端操作按钮增至 44 px 触控高度。
+- 取舍：保留用户确认的常驻侧栏；390 px 常驻图标条，完整导航用抽屉展开。失败详情表让错误原因在可见列换行，而不是要求先横向滚动。用项目 §8.12 的 Token 渲染 CSV 拖放面板，保留浏览器原生文件选择与键盘可达性。
+
+## 2026-12-18 · B3 定向补验 · 键盘与状态
+
+- 查询 `python <ui-ux-pro-max>/scripts/search.py "keyboard focus modal" --domain ux`，返回 Focus States、Focus Not Obscured Enhanced、Focus Not Obscured Minimum。采纳可见焦点和遮挡检查，不将 Enhanced 的完整可见目标混写成 AA 要求。
+- 查询 `python <ui-ux-pro-max>/scripts/search.py "loading empty error" --domain ux`，返回 Error Messages、Empty States、Error Placement。采纳可区分状态、role=alert 和按状态关联字段错误。
+- 查询 `python <ui-ux-pro-max>/scripts/search.py "form validation accessibility" --stack vue`，返回校验库、语义元素、动态 ARIA。采纳语义和动态 ARIA，继续使用既有 Element Plus 校验，不增加第二套表单库。
+- 本轮保持既有风格、配色、字体与图标方案。为现有 @iconify/vue 注册按需打包的 Phosphor 数据，修复运行时远程请求导致图标缺失的问题。未改变全局边框 Token，非文本对比度作为 P2 明示。
+- 落点为三个功能 §3.1、各功能证据/本轮定向补验.md、.BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json。

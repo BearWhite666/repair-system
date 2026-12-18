@@ -1,2 +1,9 @@
 # Match the frontend Prettier configuration on every platform.
 repair-web/** text=auto eol=lf
+
+.agents/** text eol=lf
+.BearWhite/sdlc-workflow/** text=auto eol=lf
+.BearWhite/sdlc-workflow/**/*.png binary
+scripts/** text eol=lf
+docs/** text=auto eol=lf
+.github/workflows/** text eol=lf

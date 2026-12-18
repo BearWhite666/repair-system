@@ -1,8 +1,8 @@
 import http from './http'
 import type { ApiResponse, CurrentUser, LoginResult } from '@/types/auth'
 
-export async function loginApi(username: string, password: string): Promise<LoginResult> {
-  const response = await http.post<ApiResponse<LoginResult>>('/auth/login', { username, password })
+export async function loginApi(employeeNo: string, password: string): Promise<LoginResult> {
+  const response = await http.post<ApiResponse<LoginResult>>('/auth/login', { employeeNo, password })
   return response.data.data
 }
 

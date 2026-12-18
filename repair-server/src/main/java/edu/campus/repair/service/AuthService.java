@@ -59,21 +59,21 @@ public class AuthService {
      */
     public LoginResult login(LoginCommand command, ClientContext clientContext) {
         Instant now = clock.instant();
-        UserAccount user = userAccountMapper.selectByUsername(command.username());
+        UserAccount user = userAccountMapper.selectByEmployeeNo(command.employeeNo().strip());
         if (user == null) {
-            throw unauthorized("用户名或密码错误");
+            throw unauthorized("学号、工号或密码错误");
         }
 
         if (!user.isActive() || user.isLocked(now)) {
             auditLogService.record("LOGIN", user.getId(), "FAILURE", "account unavailable " + clientContext.ip());
-            throw unauthorized("用户名或密码错误");
+            throw unauthorized("学号、工号或密码错误");
         }
 
         if (!user.verifyPassword(command.password(), passwordEncoder)) {
             user.recordLoginFailure(MAX_FAILED_ATTEMPTS, LOCK_DURATION, now);
             userAccountMapper.updateById(user);
             auditLogService.record("LOGIN", user.getId(), "FAILURE", "bad credentials " + clientContext.ip());
-            throw unauthorized("用户名或密码错误");
+            throw unauthorized("学号、工号或密码错误");
         }
 
         user.recordLoginSuccess(now);
@@ -132,7 +132,8 @@ public class AuthService {
         if (oldPassword.equals(newPassword)) {
             throw new BizException(BizCode.VALIDATION, "PASSWORD_POLICY", "新密码不能与当前密码相同");
         }
-        assertPasswordPolicy(newPassword, user.getUsername());
+        UserProfile profile = userProfileMapper.selectById(userId);
+        assertPasswordPolicy(newPassword, profile == null ? null : profile.getEmployeeNo());
 
         user.changePassword(passwordEncoder.encode(newPassword));
         int updated = userAccountMapper.updateById(user);
@@ -223,9 +224,9 @@ public class AuthService {
      * 校验密码策略。
      *
      * @param raw 新密码
-     * @param username 用户名
+     * @param employeeNo 用户名
      */
-    private void assertPasswordPolicy(String raw, String username) {
+    private void assertPasswordPolicy(String raw, String employeeNo) {
         if (raw == null || raw.length() < 8 || raw.length() > 64) {
             throw new BizException(BizCode.VALIDATION, "PASSWORD_POLICY", "密码长度需为 8–64 位");
         }
@@ -245,8 +246,8 @@ public class AuthService {
         if (categories < 3) {
             throw new BizException(BizCode.VALIDATION, "PASSWORD_POLICY", "密码至少包含大写、小写、数字、符号中的三类");
         }
-        if (raw.equalsIgnoreCase(username)) {
-            throw new BizException(BizCode.VALIDATION, "PASSWORD_POLICY", "新密码不能等于用户名");
+        if (raw.equalsIgnoreCase(employeeNo)) {
+            throw new BizException(BizCode.VALIDATION, "PASSWORD_POLICY", "新密码不能等于学号或工号");
         }
     }
 

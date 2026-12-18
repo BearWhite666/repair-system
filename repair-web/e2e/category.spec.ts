@@ -7,7 +7,7 @@ const evidence = process.env.CATEGORY_EVIDENCE_DIR ?? '../.BearWhite/sdlc-workfl
 /** 用真实账号登录。 */
 async function login(page: Page, user = 'admin1') {
   await page.goto('/login')
-  await page.getByLabel('用户名').fill(user)
+  await page.getByLabel('学号 / 工号').fill('E-' + user)
   await page.getByLabel('密码').fill('Init#12345')
   await page.getByRole('button', { name: '登录', exact: true }).click()
   await expect(page).toHaveURL(user === 'admin1' ? /\/admin\/categories$/ : /\/worker\/tasks$/)

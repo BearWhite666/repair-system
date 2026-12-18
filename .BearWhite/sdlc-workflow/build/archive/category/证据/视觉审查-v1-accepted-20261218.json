@@ -1,0 +1,1145 @@
+{
+  "version": 1,
+  "feature": "category",
+  "status": "ACCEPTED",
+  "round": 2,
+  "reviewer": "既有独立审查轮次见视觉审查.md；本次仅主 Agent 结构迁移",
+  "sources": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/category/功能设计.md",
+      "sha256": "9975018a9011f0948897430420a22b503fbd24d103505b7837560aeff0b7880a"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/ui/design.md",
+      "sha256": "607c5a0e87bae2c03ca349d57984713ceca478a788303e764af36309e19700e5"
+    },
+    {
+      "path": "repair-web/package-lock.json",
+      "sha256": "c77ec377f3a428243394e4c5681d032461bb57a1a1cc816694f938065e7638df"
+    },
+    {
+      "path": "repair-web/package.json",
+      "sha256": "4dd7d9872655b884458476e8620b8b5c1f5bab82fe9c0f0597477722a32ff648"
+    },
+    {
+      "path": "repair-web/src/App.vue",
+      "sha256": "e999b9844884549d3e267e3c5e5e4be03be257d93a5445881994a5933d6762a3"
+    },
+    {
+      "path": "repair-web/src/api/auth.ts",
+      "sha256": "0d2d9fdfff75280fc225c560d732bbd006fef39d721825e30f5e730cdba7a86c"
+    },
+    {
+      "path": "repair-web/src/api/category.ts",
+      "sha256": "0e77f292e63f5b38520aff97b1795447768e7952246e7cff473313108f94b3f0"
+    },
+    {
+      "path": "repair-web/src/api/http.ts",
+      "sha256": "878f66cdf9a6f8c7cafae104cb1279df0d326bd05db810d39df645e8ada495fe"
+    },
+    {
+      "path": "repair-web/src/icons.ts",
+      "sha256": "e9f297c2f4f0e36b35b1c5ec7935dc1dba96b33b2902970372b59786f75cae93"
+    },
+    {
+      "path": "repair-web/src/main.ts",
+      "sha256": "09ee22294d765b8a083067b54e91f3abfececd739332d46af5f3fddcae39e118"
+    },
+    {
+      "path": "repair-web/src/router/guard.ts",
+      "sha256": "342b0c79a79404d8799233c0e2b64ce90e1db0cecd530f432818a2ff497db15c"
+    },
+    {
+      "path": "repair-web/src/router/index.ts",
+      "sha256": "6c182f83a7d5d2ab9cf2255670f1da8a24890eea17823e3bbbc8b0aef9222ff3"
+    },
+    {
+      "path": "repair-web/src/router/landing.ts",
+      "sha256": "8fdcbe97f8a66d6dd7e0a5020d217347fbf954b9027735254cb2a1051de1fb6a"
+    },
+    {
+      "path": "repair-web/src/stores/auth.ts",
+      "sha256": "4e24c780efbdb4de2bc392902c3ae902363e7dfe0aa7d323a8b20a131fdf4918"
+    },
+    {
+      "path": "repair-web/src/styles/element-overrides.css",
+      "sha256": "7bf126877622860ea8aa39b4ee03506760a8e7bdb0220f649a80363c62aeb66d"
+    },
+    {
+      "path": "repair-web/src/styles/tailwind.css",
+      "sha256": "4516155d14130f1eeb702f6581a2bc2df369b25dba1ebb58ce2a4d955f8534a7"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "9a582ab88c4084d2399feec1fd1810db9814b546367e2051851657e36822da62"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminLayout.vue",
+      "sha256": "4b7be97a5d0e9f84529391aca12696e8b6456dd017d559f726531fed42754e6e"
+    },
+    {
+      "path": "repair-web/src/views/admin/CategoryView.vue",
+      "sha256": "1283b8b0124d2c2b838237fad571b07e49d26cae0db1e8fd4c0fc6be3abc4503"
+    },
+    {
+      "path": "repair-web/tailwind.config.ts",
+      "sha256": "e974dce6ec48246f727c78d8f0541bbadce523e08d3f494d6080d58dbe3e9593"
+    },
+    {
+      "path": "scripts/check-ui-reuse.mjs",
+      "sha256": "60fe69fd1a4dca5dc58f324fa76a8da4fa21e9a88e9018a79490372ec5df595d"
+    },
+    {
+      "path": "scripts/collect-ui-evidence.mjs",
+      "sha256": "687e7664b8217bf6d4649b3ca31956fde9e8a38c99ac04fe6f60d7195555c863"
+    },
+    {
+      "path": "scripts/measure-ui-controls.mjs",
+      "sha256": "f8b7ed746d732f939f0bd11c5144fcfd815dd06919b2a33fe994e4cd2fdc26a9"
+    },
+    {
+      "path": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "sha256": "b91c8b9841734f0b2f7945b4573962357b1dcc9f8f942a7e0689fbdaccc951d5"
+    },
+    {
+      "path": "scripts/collect-role-workspace-evidence.mjs",
+      "sha256": "33f31d0d5a1833f033a5f8aeb78e3a722e25990c2eb9fafb1052e598b6253d15"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "9c812656e5a4165f913594e2ab84e22b8a8964ce1432bb77051d110c71d34b96"
+    }
+  ],
+  "reuse": {
+    "passed": true,
+    "evidence": [
+      ".BearWhite/sdlc-workflow/evidence/ui/ui-reuse-evidence.json",
+      ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+      ".BearWhite/sdlc-workflow/evidence/ui/ui-reuse-registered.json"
+    ],
+    "components": [
+      {
+        "name": "AdminLayout",
+        "path": "repair-web/src/views/admin/AdminLayout.vue",
+        "action": "直接复用",
+        "reason": "模板实际渲染或路由父级实际共享",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/evidence/ui/ui-reuse-evidence.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json"
+        ]
+      }
+    ]
+  },
+  "pages": [
+    {
+      "route": "/admin/categories",
+      "source": "repair-web/src/views/admin/CategoryView.vue",
+      "states": [
+        "default",
+        "conflict",
+        "create",
+        "delete-confirm",
+        "disable-confirm",
+        "disabled",
+        "duplicate",
+        "edit",
+        "empty",
+        "error",
+        "forbidden",
+        "keyboard",
+        "loading",
+        "referenced",
+        "validation"
+      ],
+      "shots": [
+        {
+          "state": "loading",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-loading-1440.png",
+          "sha256": "ac231a082ce575b5f689798439cdf68806175e6cb9fc5677f45aade383b396f2"
+        },
+        {
+          "state": "empty",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-empty-1440.png",
+          "sha256": "a57d575933ef62e575d79154d16c995dc2eae5774a6c297046f0fc4a161e14e6"
+        },
+        {
+          "state": "error",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-error-1440.png",
+          "sha256": "ddf68d643935bf651e1719fb9817bee8fc863be91df675e8786e0c5fcd651de9"
+        },
+        {
+          "state": "forbidden",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-forbidden-1440.png",
+          "sha256": "95b2a26bab093473244268fc6f90067bf52d9edfa68a18eabb8939918d92d16f"
+        },
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-default-1440.png",
+          "sha256": "db07b7ab7b3d96b9a8826c4850d3677fce1958a1649f89e73f53c7ea51e3a85c"
+        },
+        {
+          "state": "keyboard",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-keyboard-1440.png",
+          "sha256": "5eb43e2a854d36b64eb32afebaca9b847ab75e4f1a634e898f39414e6b32fae1"
+        },
+        {
+          "state": "create",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-create-1440.png",
+          "sha256": "f60889762f41ebd761cd77c5441acd2d46c04bb3ed9794337c8e3092545e95fe"
+        },
+        {
+          "state": "validation",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-validation-1440.png",
+          "sha256": "15d45779520081220ba744794c8e4703fc4f83c47abf3ee72a41d66c8db36c23"
+        },
+        {
+          "state": "edit",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-edit-1440.png",
+          "sha256": "4f6b5dc20c5fb94bd0d102ed729da11c936bb4d505ba3ed6688ed650b3cee367"
+        },
+        {
+          "state": "disable-confirm",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-disable-confirm-1440.png",
+          "sha256": "79cf4160951824b24e3768eb871e0e276bdcef09e33470f866ae8ee6e5ba9abc"
+        },
+        {
+          "state": "delete-confirm",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-delete-confirm-1440.png",
+          "sha256": "6e630eb6503036bd639ddd9cd8f992ed68d952952ebb86ed7cc46c7ea284dad2"
+        },
+        {
+          "state": "referenced",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-referenced-1440.png",
+          "sha256": "4c1ab7b099f694e61d4c221e7f7df90cf8782938761744ce4e0f1f90b43e9bd7"
+        },
+        {
+          "state": "disabled",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-disabled-1440.png",
+          "sha256": "c73e7ad7c5613c4ee85bc06d6052d29943724a63cd54d3e2e7b2e17dfbc41e70"
+        },
+        {
+          "state": "duplicate",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-duplicate-1440.png",
+          "sha256": "1e45cd1e8f4664ae6f163c97fb3d33588259abdd59cb21c21e2ac3da82689042"
+        },
+        {
+          "state": "conflict",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-conflict-1440.png",
+          "sha256": "95a9dedcc1ea194b56e14c180ead6b585d3708eaa650cc531fbb456b6074e3d7"
+        },
+        {
+          "state": "loading",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-loading-768.png",
+          "sha256": "71e93532d419d50afdc874d5d32bbe3cc4f535911a33307f5c1460b6c31781ff"
+        },
+        {
+          "state": "empty",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-empty-768.png",
+          "sha256": "053837263adee485f67f9fefdfc9e3aee98a30fadb774512aa2369820ce50338"
+        },
+        {
+          "state": "error",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-error-768.png",
+          "sha256": "b88251f869a7fff27da818af7c071a701f3976a20676d1a93876a57179453714"
+        },
+        {
+          "state": "forbidden",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-forbidden-768.png",
+          "sha256": "0e8dabb12f8602d4d2a8d831f504ae406af0efa9ad7eb422fb3f458f9ea68d4a"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-default-768.png",
+          "sha256": "577150f35b9080a08a2150b1ea15731bb368a87b7511f37216b9b63d32bcee1e"
+        },
+        {
+          "state": "keyboard",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-keyboard-768.png",
+          "sha256": "805618f29b8e8ca9caa03a2599b04d41ac0139b63f11b9bef471d7250b97b8f1"
+        },
+        {
+          "state": "create",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-create-768.png",
+          "sha256": "a79a3153d21b8dc4c74e3dba27095701d1f07e84fbcf22d97b3796ee779172e1"
+        },
+        {
+          "state": "validation",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-validation-768.png",
+          "sha256": "b20315b0177e68e806a6b79b787e7d7d621b49d1fe3018702af227dd74b27e15"
+        },
+        {
+          "state": "edit",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-edit-768.png",
+          "sha256": "9fefb2f8a69dd3d2b9bf8a2dae241099597bb31d9f585c0c7618fefe4263d187"
+        },
+        {
+          "state": "disable-confirm",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-disable-confirm-768.png",
+          "sha256": "cfa2e734fa4e4620d74cd5ddb8381ac43a524180e515ac713cf15d877e7c5619"
+        },
+        {
+          "state": "delete-confirm",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-delete-confirm-768.png",
+          "sha256": "d0a397dd3cde048a517deb670710b116d6074230dfdebeb155141246f430429d"
+        },
+        {
+          "state": "referenced",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-referenced-768.png",
+          "sha256": "0d25278219d9dd3310e9cb5f14efe83d4d8f00eceb348ff59be49839eec37fb1"
+        },
+        {
+          "state": "disabled",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-disabled-768.png",
+          "sha256": "004b0195ee85eb679136b282771ebdcfc7a3c9e18c8a2631a519cc7c77e31071"
+        },
+        {
+          "state": "duplicate",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-duplicate-768.png",
+          "sha256": "9cf1ffa41222cbcbe0d055579d0b40d2ae7a4f570867cc17b12319a901f65835"
+        },
+        {
+          "state": "conflict",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-conflict-768.png",
+          "sha256": "5c7b058e793f476d15000fe5ceb9af290ea3f691b6a9aa6d75fdeb04a0c69268"
+        },
+        {
+          "state": "loading",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-loading-390.png",
+          "sha256": "9decc515711acf554efbe16e076d5f6dee596c7e06e26efe5afffb62622067d9"
+        },
+        {
+          "state": "empty",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-empty-390.png",
+          "sha256": "6e1760cfce12fc7d840c9fc4b4b1a9c4242e55ba4dd6d81f69d1c8d143d11a1d"
+        },
+        {
+          "state": "error",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-error-390.png",
+          "sha256": "14d44d5f36412797d2038e64801878d8666f8ed4eb135d664596c97e942eab4d"
+        },
+        {
+          "state": "forbidden",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-forbidden-390.png",
+          "sha256": "94f9072689b8fc8ffebc9f2c02c31e5ceffe5e00f70cb2b8366c5d98b1c0b8b2"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-default-390.png",
+          "sha256": "0b716f7358c9ba57b75027426b0a9f179bb8d43bd091e6fb886f19cbcfd7cf49"
+        },
+        {
+          "state": "table-actions",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-table-actions-390.png",
+          "sha256": "8a3bdb4712b4bca9c18ec5e6a10c2fbbe7fccee88149fe0e10d9d903d343a1ca"
+        },
+        {
+          "state": "keyboard",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-keyboard-390.png",
+          "sha256": "b9f7a8a0e8c401f5163b8837cbbaa951bc4196acb176687754afeab36f66a9e5"
+        },
+        {
+          "state": "create",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-create-390.png",
+          "sha256": "820f45091cca726b68c869f8bed0f6588a9d32146ccbc0d7308474a0efac499b"
+        },
+        {
+          "state": "validation",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-validation-390.png",
+          "sha256": "9c437950bfce34df383ef95251c33d85ccd3ea41fcaa90caa88d5eea83cadbc5"
+        },
+        {
+          "state": "edit",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-edit-390.png",
+          "sha256": "e84d077bb344ba8c9af6cbe334c7676063d7de6deb0063c48bea3d2db5da5d92"
+        },
+        {
+          "state": "disable-confirm",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-disable-confirm-390.png",
+          "sha256": "4eede745016622f8dee0126e3fd4eac178384dc52feef5716278053d1ae6df98"
+        },
+        {
+          "state": "delete-confirm",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-delete-confirm-390.png",
+          "sha256": "8c36914901da667d35079a6b25930750ea06ea7ff67931f60c78d0e6a63c0793"
+        },
+        {
+          "state": "referenced",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-referenced-390.png",
+          "sha256": "129863749b8b0dbd9091957bc5fa39c59cbd88298d87d303d19586fc54286551"
+        },
+        {
+          "state": "disabled",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-disabled-390.png",
+          "sha256": "7133c9ff3f0270b5634a95a7cb1d1e8ea02434f30e99735602d8e940b74fb36c"
+        },
+        {
+          "state": "duplicate",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-duplicate-390.png",
+          "sha256": "7977222c88e7f63aa81c19ca13447912962b3b4b7d777d94e91727440ef520e3"
+        },
+        {
+          "state": "conflict",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/control-border/admin-categories-conflict-390.png",
+          "sha256": "cd0b7537c351e3294bd5fc00bd1772e8eaaf42f37a6141b02d9a8cf7e6f1e763"
+        }
+      ],
+      "slop": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "rubric": [
+        {
+          "name": "信息架构",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+          ]
+        },
+        {
+          "name": "视觉层级",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+          ]
+        },
+        {
+          "name": "排版",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+          ]
+        },
+        {
+          "name": "色彩与对比",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+          ]
+        },
+        {
+          "name": "间距与对齐",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+          ]
+        },
+        {
+          "name": "组件与图标",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+          ]
+        },
+        {
+          "name": "状态完整性",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+          ]
+        },
+        {
+          "name": "响应式",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+          ]
+        },
+        {
+          "name": "可访问性",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-control-border.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-border-themes.json"
+          ],
+          "scope": "合并已有键盘、错误关联与本次控件边框定向证据；非新独立审查或完整无障碍认证。"
+        },
+        {
+          "name": "内容真实感",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+            ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+          ]
+        }
+      ],
+      "reference": {
+        "reason": "后台表格、卡片与状态以已验收分类页为参考，允许已确认的内容宽度和信息层级差异",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/final/admin-categories-default-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/final/admin-categories-default-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/final/admin-categories-default-390.png"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+          ".BearWhite/sdlc-workflow/evidence/ui/ui-reuse-evidence.json"
+        ]
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "source": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "reference": {
+        "reason": "参考同一角色工作区视图的另一入口，保留相同壳和空态语义",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-default-390.png",
+          ".BearWhite/sdlc-workflow/ui/design.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+        ]
+      },
+      "slop": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "rubric": [
+        {
+          "name": "信息架构",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "视觉层级",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "排版",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "色彩与对比",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "间距与对齐",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "组件与图标",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "状态完整性",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "响应式",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "可访问性",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "内容真实感",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        }
+      ],
+      "states": [
+        "default",
+        "forbidden"
+      ],
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-default-1440.png",
+          "sha256": "287d75df9d359c8c8be9169beadae71320dfce37af27e4f26b4341b9e4fce857"
+        },
+        {
+          "state": "forbidden",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-1440.png",
+          "sha256": "9acce1199eddc2c02e4a189dba5f5c369365b93e24ada64daee7eb1b682f7ac5"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-default-768.png",
+          "sha256": "6c1460070cb28bca0a39eded676823959fa84a9fe97e9852a8aa06f07773dcea"
+        },
+        {
+          "state": "forbidden",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-768.png",
+          "sha256": "126bb8e6fe8cd53c5808d05cbc02af08ce97692e5ccc1c28d4ddb0466807e513"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-default-390.png",
+          "sha256": "98cd52a3396bfce784e67f55866beb49f2922ddd7245e9b03e670a92fafb212a"
+        },
+        {
+          "state": "forbidden",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-forbidden-390.png",
+          "sha256": "cb1c6f595e1e7e7eda573d2475daa8bc8129a633823ce71771372ff377e52247"
+        }
+      ]
+    },
+    {
+      "route": "/user/report",
+      "source": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "reference": {
+        "reason": "参考同一角色工作区视图的另一入口，保留相同壳和空态语义",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-default-390.png",
+          ".BearWhite/sdlc-workflow/ui/design.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+        ]
+      },
+      "slop": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "rubric": [
+        {
+          "name": "信息架构",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "视觉层级",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "排版",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "色彩与对比",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "间距与对齐",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "组件与图标",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "状态完整性",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "响应式",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "可访问性",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "内容真实感",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        }
+      ],
+      "states": [
+        "default",
+        "forbidden"
+      ],
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-default-1440.png",
+          "sha256": "8518b39fbf5131617802f06272851d78547131b8964b3d2183dbda67f181e768"
+        },
+        {
+          "state": "forbidden",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-1440.png",
+          "sha256": "a9e3849af7ae058431a0d50dcffc3c3e6c316950448843c35d3e28dd31364320"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-default-768.png",
+          "sha256": "e6278fed987b621c33fde73239cf315ce252c09aca62606c8f1360145d7e6154"
+        },
+        {
+          "state": "forbidden",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-768.png",
+          "sha256": "10b25b0b130b1c5167d4cf482221528dab6f1dad99d245ba48e6bd901665e0cb"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-default-390.png",
+          "sha256": "62bfc72ab07be3066a710d40d0c9b2b5aefc31f456859ff5e88856fd612d9d36"
+        },
+        {
+          "state": "forbidden",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/user-report-forbidden-390.png",
+          "sha256": "374fd7b6fdfa3723ec0b99412d55c50d02b80a9cbc94e0b4ef045800b1dcb622"
+        }
+      ]
+    },
+    {
+      "route": "/access-denied",
+      "source": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "reference": {
+        "reason": "参考同一角色工作区视图的另一入口，保留相同壳和空态语义",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/worker-tasks-default-390.png",
+          ".BearWhite/sdlc-workflow/ui/design.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+        ]
+      },
+      "slop": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "rubric": [
+        {
+          "name": "信息架构",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "视觉层级",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "排版",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "色彩与对比",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "间距与对齐",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "组件与图标",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "状态完整性",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "响应式",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "可访问性",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        },
+        {
+          "name": "内容真实感",
+          "passed": true,
+          "evidence": [
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json",
+            ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png"
+          ],
+          "scope": "仅现有角色入口的定向补验"
+        }
+      ],
+      "states": [
+        "default",
+        "forbidden"
+      ],
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-default-1440.png",
+          "sha256": "df3dbbc5fe918cebf536cdd23cd28d5ea3dc549f564bd38817c437ab7841b69f"
+        },
+        {
+          "state": "forbidden",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-1440.png",
+          "sha256": "45943ce451b1fd5a8ddcb6d66a2eb0c2c53681643a40f78524a19fd037dab02f"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-default-768.png",
+          "sha256": "48787ed3ff3bfb27d41c2ed0f9125c46db92d0a1c320e0aae079198ae51e28d8"
+        },
+        {
+          "state": "forbidden",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-768.png",
+          "sha256": "89353fcea869f77044fc3305540ae3aecab6971b5349b066a622b2c60db39f2d"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-default-390.png",
+          "sha256": "25035e27da4080da58cddbaa51bee0bbc2cae850966158742e0c05415c98f17a"
+        },
+        {
+          "state": "forbidden",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/role-workspaces/access-denied-forbidden-390.png",
+          "sha256": "a18de3d1a722d45622cf465d63283d3d34a6b33703c2211333fa1c521f261ba0"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "CATEGORY-EVIDENCE-01",
+      "level": "P1",
+      "status": "fixed",
+      "reason": "技术与证据缺口已定向验证，原审查失败历史保留；当前等待用户接受",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉审查.md"
+      ],
+      "fixEvidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md",
+        ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json"
+      ]
+    },
+    {
+      "id": "CATEGORY-ICONS",
+      "level": "P1",
+      "status": "fixed",
+      "reason": "原截图图标缺失，已在渲染前本地注册并阻断远程图标请求验证",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证-initial.json"
+      ],
+      "fixEvidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/浏览器验证.json",
+        "repair-web/src/icons.ts",
+        ".BearWhite/sdlc-workflow/evidence/ui/ui-verification-checks.json"
+      ]
+    },
+    {
+      "id": "CATEGORY-BORDER-1",
+      "level": "P2",
+      "status": "fixed",
+      "route": "/admin/categories",
+      "dimension": "可访问性",
+      "reason": "既有默认边框 #e2e8f0 对白色表面对比约 1.23，尚未达到非文本 3:1；本轮文字、错误关联及键盘检查通过，但不宣称完整无障碍达标",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json",
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/本轮定向补验.md"
+      ],
+      "fixEvidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-control-border.json",
+        ".BearWhite/sdlc-workflow/evidence/ui/ui-control-border-themes.json"
+      ],
+      "fixResult": "三档实测控件边界达到项目 3:1 目标；原问题描述和原证据保留。"
+    }
+  ],
+  "acceptance": [
+    "docs/视觉定向复测用户接受记录.md"
+  ],
+  "existingEvidence": [],
+  "currentAssessment": {
+    "kind": "directed-regression",
+    "assessor": "主 Agent",
+    "independentReviewRound": 2,
+    "newIndependentReview": false,
+    "scope": "两轮原独立结论保留；追加边框定向复测，不改写为独立 PASS",
+    "border": {
+      "pictures": 46,
+      "samples": 27,
+      "minRatio": 3.15,
+      "result": "pass",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-control-border.json",
+        ".BearWhite/sdlc-workflow/evidence/ui/ui-control-border-themes.json"
+      ]
+    },
+    "roleWorkspaces": {
+      "cases": 18,
+      "screenshots": 18,
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/角色工作区定向补验.md",
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/browser-role-workspaces.json"
+      ]
+    },
+    "userAcceptedAt": "2026-12-18T15:03:52+08:00",
+    "userAcceptanceEvidence": "docs/视觉定向复测用户接受记录.md"
+  }
+}

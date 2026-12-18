@@ -5,6 +5,144 @@
     "no-invalid-double-slash-comments": true,
     "property-no-unknown": true,
     "selector-pseudo-class-no-unknown": true,
-    "unit-no-unknown": true
-  }
+    "unit-no-unknown": true,
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color"],
+    "declaration-property-value-allowed-list": {
+      "/^(?:margin|padding)(?:-(?:top|right|bottom|left|inline|block|inline-start|inline-end|block-start|block-end))?$/": [
+        "/^(?:var\\(\\s*--bx-(?:space-[\\w-]+|(?:page|card)-padding|(?:card|kpi|form|inline)-gap|table-cell-[xy])\\s*\\)|0|auto)(?:\\s+(?:var\\(\\s*--bx-(?:space-[\\w-]+|(?:page|card)-padding|(?:card|kpi|form|inline)-gap|table-cell-[xy])\\s*\\)|0|auto))*$/",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "/^(?:(?:row-|column-)?gap|grid-(?:row-|column-)?gap)$/": [
+        "/^(?:var\\(\\s*--bx-(?:space-[\\w-]+|(?:page|card)-padding|(?:card|kpi|form|inline)-gap|table-cell-[xy])\\s*\\)|0|normal)(?:\\s+(?:var\\(\\s*--bx-(?:space-[\\w-]+|(?:page|card)-padding|(?:card|kpi|form|inline)-gap|table-cell-[xy])\\s*\\)|0|normal))*$/",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "/^border(?:-[\\w]+)*-radius$/": [
+        "/^(?:var\\(\\s*--bx-(?:radius-[\\w-]+)\\s*\\)|0)(?:(?:\\s*/\\s*|\\s+)(?:var\\(\\s*--bx-(?:radius-[\\w-]+)\\s*\\)|0))*$/",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "font-size": ["/^var\\(\\s*--bx-(?:text-\\d+)\\s*\\)$/", "inherit", "initial", "unset", "revert", "revert-layer"],
+      "font-weight": [
+        "/^var\\(\\s*--bx-(?:font-(?:regular|medium|semibold|bold))\\s*\\)$/",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "font-family": [
+        "/^var\\(\\s*--bx-(?:font-(?:sans|mono|number))\\s*\\)$/",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "line-height": [
+        "/^var\\(\\s*--bx-(?:leading-[\\w-]+)\\s*\\)$/",
+        "normal",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "letter-spacing": [
+        "/^var\\(\\s*--bx-(?:tracking-[\\w-]+)\\s*\\)$/",
+        "normal",
+        "0",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "box-shadow": [
+        "/^(?:var\\(\\s*--bx-(?:shadow-[\\w-]+)\\s*\\)|none)(?:\\s*,\\s*(?:var\\(\\s*--bx-(?:shadow-[\\w-]+)\\s*\\)|none))*$/",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "font": ["inherit", "initial", "unset", "revert", "revert-layer"],
+      "/^(?:color|text-decoration-color|caret-color|fill|stroke)$/": [
+        "/^var\\(\\s*--bx-(?:text-(?!\\d)[\\w-]+|color-[\\w-]+)\\s*\\)$/",
+        "none",
+        "transparent",
+        "currentColor",
+        "currentcolor",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "/^(?:background|background-color)$/": [
+        "/^var\\(\\s*--bx-(?:color-[\\w-]+|mask-[\\w-]+|gradient-[\\w-]+)\\s*\\)$/",
+        "none",
+        "transparent",
+        "currentColor",
+        "currentcolor",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ],
+      "/^(?:border(?:-[\\w]+)*-color|outline-color)$/": [
+        "/^var\\(\\s*--bx-(?:border-[\\w-]+|color-[\\w-]+)\\s*\\)$/",
+        "transparent",
+        "currentColor",
+        "currentcolor",
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "revert-layer"
+      ]
+    },
+    "no-unknown-custom-properties": true,
+    "property-disallowed-list": ["/^--bx-/"]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/tokens.css"],
+      "rules": {
+        "color-no-hex": null,
+        "color-named": null,
+        "function-disallowed-list": null,
+        "declaration-property-value-allowed-list": null,
+        "property-disallowed-list": null
+      }
+    },
+    {
+      "files": ["**/*.vue.css"],
+      "rules": {
+        "selector-pseudo-class-no-unknown": [
+          true,
+          {
+            "ignorePseudoClasses": ["deep", "global", "slotted"]
+          }
+        ]
+      }
+    }
+  ],
+  "referenceFiles": ["src/styles/tokens.css", "src/styles/element-overrides.css"],
+  "reportNeedlessDisables": true,
+  "reportInvalidScopeDisables": true,
+  "reportDescriptionlessDisables": true
 }

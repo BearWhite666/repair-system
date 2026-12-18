@@ -1,4 +1,8 @@
 spring:
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
   application:
     name: repair-api
   datasource:
@@ -43,5 +47,7 @@ app:
     issuer: campus-repair
     ttl: 2h
   bootstrap:
+    admin-org-code: ${ADMIN_ORG_CODE:}
+    admin-start-year: ${ADMIN_START_YEAR:0}
     admin-username: ${ADMIN_USERNAME:admin}
     admin-password: ${ADMIN_INITIAL_PASSWORD:Admin@12345}

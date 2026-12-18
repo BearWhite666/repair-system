@@ -40,4 +40,7 @@ public interface RoleMapper extends BaseMapper<Role> {
      */
     @Insert("INSERT INTO role_permission (role_id, permission_id) VALUES (#{roleId}, #{permissionId})")
     int insertRolePermission(@Param("roleId") Short roleId, @Param("permissionId") Integer permissionId);
+    /** @return Number of administrator accounts. */
+    @Select("SELECT COUNT(*) FROM user_role ur JOIN `role` r ON r.id = ur.role_id WHERE r.code = 'ADMIN'")
+    long countAdministrators();
 }
