@@ -13,7 +13,7 @@ description: sdlc:build — 按功能编码：一次一个功能，先写功能�
 - 架构基线已冻结（`architecture/架构设计.md`）。
 - 存在 `architecture/接口文档.md`、`architecture/数据库表.md`、`architecture/功能实现索引.md` 与 `tests/测试计划.md`。
 - UI 基线已冻结（`ui/design.md` 与 `ui/UI-UX-Pro-Max决策记录.md`）。
-- 读取上述文档、`traceability.md`、`references/artifact-contracts.md`、`references/state-and-gates.md`、`references/test-criteria.md`、`references/ui-engineering/visual-review.md`。
+- 读取上述文档、`traceability.md`、`references/artifact-contracts.md`、`references/state-and-gates.md`、`references/test-criteria.md`、`references/ui-engineering/ui-validation.md`。
 
 ## 沟通范式
 
@@ -60,11 +60,11 @@ description: sdlc:build — 按功能编码：一次一个功能，先写功能�
 ## B3 视觉门
 
 9. 启动前端（必要时同时起后端与依赖），对 §3.1 列出的每个页面在 1440/768/390 三档截图，保存到 `build/<feature-id>/证据/视觉截图/`。
-   - 截图执行器按 `references/ui-engineering/visual-review.md` 的顺序选择；全部不可用则停止，不用代码审计替代。
+   - 截图执行器按 `references/ui-engineering/ui-validation.md` 的顺序选择；全部不可用则停止，不用代码审计替代。
    - 截图前按 `references/ui-engineering/pro-max.md` 查 `--domain ux`（针对本页的具体问题），决策追加到 `ui/UI-UX-Pro-Max决策记录.md`。
-10. 核对组件真实引用，运行项目风格、单元和浏览器测试；AI 对照基准图和实现，说明差异。沿用样板的小改动只验证受影响范围，不默认派视觉子代理。
+10. 核对组件真实引用，运行项目风格、单元和浏览器测试；AI 对照基准图和实现，说明差异。沿用样板的小改动只验证受影响范围；关键设计由用户确认，不单设评审轮次。
     - 修复只改清单指出的位置；结构性改动先回 §3.1 改合同并确认。
-11. 写视觉审查 Markdown 与 JSON v2：基准图、AI 调整、人对关键设计的确认、自动化证据、状态截图或测试及遗留。旧版记录原样保留。
+11. 写UI 验收 Markdown 与 JSON v2：基准图、AI 调整、人对关键设计的确认、自动化证据、状态截图或测试及遗留。旧版证据只在 Git 历史查阅，不复制到当前目录。
    - 先核验每条新增、变更和仍强制的登记关系；有项目适配检查就执行，失败停在 B3，禁止以人工或截图覆盖失败。没有适配器时逐条查源码和渲染入口，记录人工核验与范围，不写成自动通过。 本项目命令为 `node scripts/check-ui-reuse.mjs`，它从资产表读取用处。
 12. 运行严格 UI 检查；实际问题按视觉协议处理，证据齐全且 PASS 或有用户证据的 ACCEPTED 才进入 B4。
 
@@ -81,7 +81,7 @@ description: sdlc:build — 按功能编码：一次一个功能，先写功能�
 
 ## B6 归档
 
-18. 用户复查通过后，在 `build/archive/<feature-id>/` 补齐 `功能归档.md`（用模板）、测试报告、视觉审查、diff、测试证据与复查结论；把 `architecture/功能实现索引.md` 状态改为「已归档」；state 标记该功能已完成归档。
+18. 用户复查通过后，在 `build/archive/<feature-id>/` 补齐 `功能归档.md`（用模板）、测试报告、UI 验收、diff、测试证据与复查结论；把 `architecture/功能实现索引.md` 状态改为「已归档」；state 标记该功能已完成归档。
 19. 新增组件通过视觉门后，按 `references/ui-engineering/asset-sop.md` 收录到 `design.md` §8、删除候选规范并更新 `docs/ui-assets.md` 的规范审查状态；不要把到 B3 前就需要的实现与用处登记延至归档。
 20. 归档时同步 JSON 中移动后的项目相对路径与功能设计快照，保留来源和原审查历史，重新运行 UI 检查器。只有完成归档后，才允许进入下一个功能；同一轮不生成多个功能，不一次性生成整个项目。
 
@@ -89,10 +89,10 @@ description: sdlc:build — 按功能编码：一次一个功能，先写功能�
 
 - `build/<feature-id>/功能设计.md`（含 §3.1）
 - `build/<feature-id>/测试报告.md`
-- `build/<feature-id>/证据/视觉审查.md`、`证据/视觉审查.json`、`证据/视觉截图/`
+- `build/<feature-id>/证据/UI验收.md`、`证据/UI验收.json`、`证据/视觉截图/`
 - `build/<feature-id>/diagrams/`（功能专属图源与 SVG；PNG 与功能设计同级）
 - `build/<feature-id>/证据/`（测试证据）
-- `build/archive/<feature-id>/`（功能设计、测试报告、功能归档、视觉审查、diff、复查结论）
+- `build/archive/<feature-id>/`（功能设计、测试报告、功能归档、UI 验收、diff、复查结论）
 - `architecture/接口文档.md`、`architecture/数据库表.md` 中的功能增量
 - `architecture/功能实现索引.md` 中的功能行
 - `tests/测试计划.md` 中的测试增量
@@ -110,7 +110,7 @@ description: sdlc:build — 按功能编码：一次一个功能，先写功能�
 - 测试方案引用测试计划中的 TC，并写清设计依据、输入/期望与证据；没有把辅助方法冒充覆盖准则。
 - 实施基线已归档；未归档基线不开工。
 - 单元、包间、接口、系统测试（含 E2E）按计划执行；每个 AC/NFR 有证据或遗留。
-- 用户复查通过；归档目录含功能设计、测试报告、功能归档、视觉审查、diff、证据、复查结论。
+- 用户复查通过；归档目录含功能设计、测试报告、功能归档、UI 验收、diff、证据、复查结论。
 - 未完成归档不得进入下一功能。
 
 ## 失败与阻断

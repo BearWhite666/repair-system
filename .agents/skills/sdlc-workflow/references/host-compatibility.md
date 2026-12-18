@@ -74,7 +74,7 @@ sdlc-workflow/
 | 命令执行 | 运行测试、检查器、构建 | 停止并报告 |
 | Node.js ≥ 18 | 运行 `scripts/sdlc-check.mjs` 与截图脚本 | 停止并给安装指引；不用人工目检替代 |
 | SVG 渲染或截图 | 需求三视图与 UI 视觉门 | 停止或明确报告「未做渲染/截图检查」；不宣称已检查 |
-| 浏览器截图执行器 | Build 视觉门三档截图 | 按 `references/ui-engineering/visual-review.md` 换执行器；全部不可用则停止 |
+| 浏览器截图执行器 | Build 视觉门三档截图 | 按 `references/ui-engineering/ui-validation.md` 换执行器；全部不可用则停止 |
 | 第二意见 | 可选，不是宿主硬依赖 | 仅在用户要求时安排 |
 | `ui-ux-pro-max` skill | UI 阶段与 Build 的必查参考 | 推荐用户安装；用户不装或 Python 不可用时按 `references/ui-engineering/pro-max.md` 记录降级，不静默跳过 |
 | 网络检索（可选） | 竞品、开源项目与架构调研 | 改用用户材料；没有材料就标未验证假设，不编造 |
@@ -84,7 +84,7 @@ sdlc-workflow/
 所有外部能力缺失都必须在对话与 `state.md`（或当前功能证据）中记录「缺什么、怎么处理、谁确认」，并遵循与 Pro Max 同构的原则：先推荐安装，用户拒绝后降级为明确标注的替代做法，不把替代结果写成原能力结论。降级细节：
 
 - Pro Max：`references/ui-engineering/pro-max.md`。
-- 截图和设计对照：`references/ui-engineering/visual-review.md`。
+- 截图和设计对照：`references/ui-engineering/ui-validation.md`。
 - 图表渲染器：`references/diagram-renderers.md`。
 
 ## 兼容性验证清单

@@ -1,0 +1,323 @@
+{
+  "passed": true,
+  "inventory": "docs/ui-assets.md",
+  "method": "bidirectional asset declarations + Vue SFC / TypeScript AST",
+  "evidence": [
+    {
+      "asset": "AuthShell",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "component": "repair-web/src/components/auth/AuthShell.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AuthShell",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "component": "repair-web/src/components/auth/AuthShell.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/categories",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/users",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/users/import",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/auth/AuthShell.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElAlert",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCard",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCard",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCheckbox",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDrawer",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdown",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdown",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownItem",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownItem",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownMenu",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownMenu",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElEmpty",
+      "page": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElForm",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElForm",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElForm",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElFormItem",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElFormItem",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElFormItem",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInputNumber",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPagination",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPagination",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPagination",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElProgress",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElRadio",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElRadioGroup",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElSkeleton",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElSkeletonItem",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTable",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTable",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTable",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTableColumn",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTableColumn",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTableColumn",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTooltip",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    }
+  ],
+  "libraryComponentCount": 25,
+  "limitation": "核对静态模板关系；不判断业务组件重复、运行时可见性或编程式 UI 服务。",
+  "command": "node scripts/check-ui-reuse.mjs",
+  "sources": {
+    "scripts/check-ui-reuse.mjs": "4c9d3d7353b53b045338b6fe66f03436636f8d66cc99ab32059f6f0ed2e12bd1",
+    "docs/ui-assets.md": "450b1c97c409d43491c04b448ba81fc6eddf4f5855fca245fb227cf3b81ee8c6"
+  },
+  "scope": "Static registration-only verification; no business UI changed."
+}

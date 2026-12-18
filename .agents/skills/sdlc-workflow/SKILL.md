@@ -25,7 +25,7 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 | `sdlc:requirements` | `commands/sdlc-requirements.md` | 调研冻结或 lean 记录跳过 | `requirements/需求规格.md`、每功能三张纵向流程图 SVG |
 | `sdlc:architecture` | `commands/sdlc-architecture.md` | 需求冻结 | `architecture/架构设计.md`、`接口文档.md`、`数据库表.md`、`功能实现索引.md` 与跨功能图 |
 | `sdlc:ui` | `commands/sdlc-ui.md` | 需求与架构设计冻结；技术栈声明可读取或可补全 | `ui/design.md`、`ui/UI-UX-Pro-Max决策记录.md`、Token 定义文件 |
-| `sdlc:build` | `commands/sdlc-build.md` | 架构设计、UI 基线与测试计划就绪 | `build/<feature-id>/功能设计.md`（含 §3.1）、`测试报告.md`、视觉审查证据、代码、测试、`build/archive/<feature-id>/` |
+| `sdlc:build` | `commands/sdlc-build.md` | 架构设计、UI 基线与测试计划就绪 | `build/<feature-id>/功能设计.md`（含 §3.1）、`测试报告.md`、UI 验收证据、代码、测试、`build/archive/<feature-id>/` |
 
 命令是 skill 内的阶段入口，不是宿主专有斜杠命令。宿主支持原生命令时，可把 `commands/*.md` 作为薄适配；核心逻辑仍在 skill 内。
 
@@ -37,7 +37,7 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 | 产物契约与追踪链 | ID、权威文档、覆盖检查、缺口报告 | `references/artifact-contracts.md`、`references/traceability.md`、`scripts/sdlc-check.mjs` |
 | 调研与需求 | 用户/竞品/开源项目/架构调研、需求规格、纵向流程图三视图、验收与 NFR | `commands/sdlc-research.md`、`commands/sdlc-requirements.md`、`references/diagram-standards.md`、`assets/templates/调研报告.md`、`assets/templates/需求规格.md` |
 | 架构与 UI 设计 | 架构设计（上下文/包/部署）、接口文档、数据库表、功能实现索引；UI 设计体系与全局布局规则 | `commands/sdlc-architecture.md`、`commands/sdlc-ui.md`、`references/ui-engineering/`、`assets/ui-engineering/` |
-| 编码、测试与归档 | 功能设计（含 §3.1 前端 UI 增量）、视觉门、测试计划增量、按功能测试报告、代码与测试、归档 | `commands/sdlc-build.md`、`references/test-criteria.md`、`references/ui-engineering/visual-review.md`、`assets/templates/功能设计.md`、`assets/templates/测试计划.md`、`assets/templates/测试报告.md`、`assets/templates/功能归档.md` |
+| 编码、测试与归档 | 功能设计（含 §3.1 前端 UI 增量）、视觉门、测试计划增量、按功能测试报告、代码与测试、归档 | `commands/sdlc-build.md`、`references/test-criteria.md`、`references/ui-engineering/ui-validation.md`、`assets/templates/功能设计.md`、`assets/templates/测试计划.md`、`assets/templates/测试报告.md`、`assets/templates/功能归档.md` |
 
 ## 全程硬规则
 
@@ -48,9 +48,9 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 5. **阶段冻结**：阶段基线经用户明确确认且检查器通过后冻结；未确认只算草稿；冻结后下游只读。
 6. **功能级推进**：`sdlc:build` 一次只做一个功能；功能设计未确认不写代码；功能设计确认后归档为实施基线；视觉门与测试通过、用户确认后才补齐归档；未完成归档不进入下一功能。
 7. **证据**：完成结论必须附文件内容、diff、命令输出、截图或对话确认；不接受「已实现」「应该可以」。
-8. **依赖与降级**：Node.js ≥ 18、宿主文件读写与命令执行是硬依赖；`ui-ux-pro-max` 在 UI 相关环节必用，缺失时推荐安装，用户拒绝则按 `references/ui-engineering/pro-max.md` 记录降级；截图执行器不可用时按 `references/ui-engineering/visual-review.md` 处理；不得静默跳过或伪造结论。
+8. **依赖与降级**：Node.js ≥ 18、宿主文件读写与命令执行是硬依赖；`ui-ux-pro-max` 在 UI 相关环节必用，缺失时推荐安装，用户拒绝则按 `references/ui-engineering/pro-max.md` 记录降级；截图执行器不可用时按 `references/ui-engineering/ui-validation.md` 处理；不得静默跳过或伪造结论。
 9. **宿主无关**：阶段协议、模板、检查器不写宿主专有语法；宿主差异集中在 `references/host-compatibility.md`。
-10. **UI 复用与一致性**：§3.1 必含组件复用表与参考页面。已有公共组件优先复用，重复的可复用实现先抽离。B1 声明用处、B2 同步资产清单，B3 按登记逐条核验实际引用，不硬编码已有页面。视觉证据含 `视觉审查.json`，按视觉协议检查评分、阻断项和接受记录，`--ui-only` 通过后进入正式测试与归档。
+10. **UI 复用与一致性**：§3.1 必含组件复用表与参考页面。已有公共组件优先复用，重复的可复用实现先抽离。B1 声明用处、B2 同步资产清单，B3 按登记逐条核验实际引用，不硬编码已有页面。 业务页面实际渲染的组件库控件也登记用处；脚本双向检查漏登记和登记未渲染。视觉证据含 `UI验收.json`，按 v2 检查设计对照、自动化证据、阻断项和用户确认，`--ui-only` 通过后进入正式测试与归档。
 11. **默认不提交**：不自动提交、推送或创建 PR；用户明确要求时才走 `git-commit`。
 
 ## 运行时目录
@@ -84,7 +84,7 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 ├── build/<feature-id>/测试报告.md
 ├── build/<feature-id>/diagrams/*.<源格式>
 ├── build/<feature-id>/diagrams/*.svg
-├── build/<feature-id>/证据/视觉审查.md
+├── build/<feature-id>/证据/UI验收.md
 ├── build/<feature-id>/证据/视觉截图/*.png
 ├── build/<feature-id>/证据/（测试证据）
 └── build/archive/<feature-id>/
@@ -130,10 +130,10 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 - `references/host-compatibility.md` — Codex / ZCode / 其他宿主的安装与调用
 - `references/ui-engineering/` — UI 设计体系、全局布局、Pro Max、组件资产与视觉门协议
 - `assets/templates/` — 各阶段产物模板
-- `assets/ui-engineering/` — 设计风格模板、项目指令模板、视觉审查员定义、Storybook 模板
+- `assets/ui-engineering/` — 设计风格模板、项目指令模板、Storybook 模板
 - `scripts/find-diagram-skill.mjs` — 扫描项目/用户级 skill，输出候选图表渲染器
 - `scripts/ui-screenshot.mjs` — 项目内 Playwright/Puppeteer 截图执行器
-- `references/ui-engineering/visual-evidence.md` — 结构化 UI 证据字段、CI 用法和历史迁移
+- `references/ui-engineering/ui-evidence.md` — 结构化 UI 证据字段、CI 用法和历史迁移
 - `scripts/ui-check.mjs` — UI 资产、截图快照与视觉结论检查
 - `scripts/sdlc-check.mjs` — 机械检查器（Node ≥ 18，零依赖，支持 `--ui-only` / `--strict-ui`）
 

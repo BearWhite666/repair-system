@@ -29,7 +29,7 @@ sdlc-workflow/
 │       ├── design-system-prompt.md
 │       ├── layout-prompts.md
 │       ├── pro-max.md
-│       ├── visual-review.md
+│       ├── ui-validation.md
 │       └── asset-sop.md
 ├── assets/
 │   ├── templates/
@@ -38,7 +38,6 @@ sdlc-workflow/
 │       ├── project-instructions-template.md
 │       ├── design-md-templates/
 │       ├── storybook-templates/
-│       └── agents/visual-reviewer.md
 └── scripts/
     ├── find-diagram-skill.mjs
     ├── ui-screenshot.mjs
@@ -85,7 +84,7 @@ sdlc:status
 | `sdlc:requirements` | 调研冻结或 lean 跳过 | `requirements/需求规格.md`、每功能三张纵向流程图（可编辑源文件 + SVG/PNG） |
 | `sdlc:architecture` | 需求冻结 | `architecture/架构设计.md`、`接口文档.md`、`数据库表.md`、`功能实现索引.md` 与跨功能图 |
 | `sdlc:ui` | 需求与架构设计冻结；技术栈可读取或可补全 | `ui/design.md`、`ui/UI-UX-Pro-Max决策记录.md`、Token 定义文件 |
-| `sdlc:build` | 架构、UI 基线与测试计划就绪 | 功能设计（含 §3.1）、视觉审查、测试报告、代码、测试、归档 |
+| `sdlc:build` | 架构、UI 基线与测试计划就绪 | 功能设计（含 §3.1）、UI 验收、测试报告、代码、测试、归档 |
 
 ## 运行时产物
 
@@ -98,7 +97,7 @@ sdlc:status
 - `architecture/架构设计.md`、`architecture/接口文档.md`、`architecture/数据库表.md`、`architecture/功能实现索引.md`、`architecture/diagrams/`
 - `ui/design.md`、`ui/UI-UX-Pro-Max决策记录.md`
 - `tests/测试计划.md`
-- `build/<feature-id>/功能设计.md`（含 §3.1）、`build/<feature-id>/测试报告.md`、`build/<feature-id>/diagrams/`、`build/<feature-id>/证据/视觉审查.md` 与 `证据/视觉截图/`
+- `build/<feature-id>/功能设计.md`（含 §3.1）、`build/<feature-id>/测试报告.md`、`build/<feature-id>/diagrams/`、`build/<feature-id>/证据/UI验收.md` 与 `证据/视觉截图/`
 - `build/archive/<feature-id>/`
 
 接口、表与测试各有两份同源视图：设计看功能设计 §5/§6/§7，维护代码/测试看 `architecture/接口文档.md`、`architecture/数据库表.md`、`tests/测试计划.md`；两处内容一致。
@@ -181,7 +180,7 @@ node scripts/sdlc-check.mjs --root <项目根> --ui-only
 node --test scripts/ui-check.test.mjs
 ```
 
-检查 state/traceability、阶段必备产物、REQ→AC→TC、NFR→验证方法、REQ→设计元素、纵向流程图源文件构造（按 `.puml`/`.mmd`/SVG 自动识别）、接口文档/数据库表骨架、UI 产物与 Pro Max 记录、功能设计/测试报告/归档状态与功能实现索引。有 GAP 时退出码非 0。UI 检查覆盖组件资产路径、当前审查结论、三档状态截图及源码哈希、评分、阻断问题和接受记录，详见 `references/ui-engineering/visual-evidence.md`。`--ui-only` 可接入项目现有 CI，独立严格校验 UI 证据。所有已实施功能与归档严格要求 JSON，无历史豁免。检查器不自行判断业务与视觉语义；测试准则/辅助方法的口径由 `references/test-criteria.md` 与 `sdlc:build` 出口检查负责。
+检查 state/traceability、阶段必备产物、REQ→AC→TC、NFR→验证方法、REQ→设计元素、纵向流程图源文件构造（按 `.puml`/`.mmd`/SVG 自动识别）、接口文档/数据库表骨架、UI 产物与 Pro Max 记录、功能设计/测试报告/归档状态与功能实现索引。有 GAP 时退出码非 0。UI 检查覆盖组件资产路径、当前审查结论、三档状态截图及源码哈希、自动化结果、阻断问题和接受记录，详见 `references/ui-engineering/ui-evidence.md`。`--ui-only` 可接入项目现有 CI，独立严格校验 UI 证据。所有已实施功能与归档严格要求 JSON，无历史豁免。检查器不自行判断业务与视觉语义；测试准则/辅助方法的口径由 `references/test-criteria.md` 与 `sdlc:build` 出口检查负责。
 
 ## 限制
 

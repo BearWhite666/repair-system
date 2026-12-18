@@ -59,7 +59,7 @@
 
 ## 9. 视觉质量
 
-- 页面须按 `references/ui-engineering/visual-review.md` 完成自动检查与基准图对照。
+- 页面须按 `references/ui-engineering/ui-validation.md` 完成自动检查与基准图对照。
 - 禁止占位文案、Lorem ipsum、无意义装饰和「AI 模板脸」的等权卡片网格。
 - AI 给具体差异与改法；关键设计由人确认，不用 AI 评分替代反馈。
 

@@ -86,4 +86,4 @@
 3. `design.md` 与 Token 定义文件必须一致；Token 变更先改 `design.md`，再同步实现。
 4. 组件库、图标库由用户选择；AI 只给候选与取舍，不替用户决定。
 5. 需要新增组件时，先写 `docs/pending-specs/<组件名>.md`，不直接塞进 §8。
-6. 设计体系须可作为页面基准与交互验证依据；见 `references/ui-engineering/visual-review.md`。
+6. 设计体系须可作为页面基准与交互验证依据；见 `references/ui-engineering/ui-validation.md`。
