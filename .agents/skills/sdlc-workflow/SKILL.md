@@ -5,6 +5,8 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 
 # sdlc-workflow
 
+**独立改动的文档核对**：即使只修一个组件、后端文件或已归档功能，也先找到对应功能和已确认约定，按实际影响同步文档。只恢复既有行为的小修不必重走 B1–B6。交付时列出更新的文档，或简述不需要更新的原因。判断规则见 [独立改动的文档核对](references/state-and-gates.md#独立改动的文档核对)。
+
 **设计 Token 门禁**：以 `design.md` 决定受管的设计属性和例外；实际视觉值只定义在集中式 Token 文件。组件和页面引用对应语义变量，工具类和组件库通过统一映射消费，不重新定义同名变量。B2 修改样式时同步规则；B3 将 Stylelint 或项目等效检查接入 CI 和样式证据，覆盖该项目用到的样式入口，确认违规会失败。格式化或仅检查色值不等于覆盖其他 Token。 本项目的项目级口径见 `.BearWhite/sdlc-workflow/ui/token-gate.md`，使用 `npm run stylelint -- --ignore-disables`（repair-web）和 `node scripts/check-ui-token-styles.mjs`（仓库根目录）。
 
 ## Overview

@@ -50,6 +50,7 @@
 
 - 项目唯一流程使用 .agents/skills/sdlc-workflow/SKILL.md，运行状态只读 .BearWhite/sdlc-workflow/state.md。
 - sdlc:ui 维护全局规范，sdlc:build 按 B1–B6 推进。当前子阶段记录在 state.md，不把实施基线当完成归档。
+- 单独修组件、后端文件或维护已归档功能，也按 SDLC Skill 的「独立改动的文档核对」收尾；仅同步实际受影响的文档，未改须说明原因。
 - 复用检查运行 node scripts/check-ui-reuse.mjs；完整检查运行 node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui。
 - 所有已实施 UI 功能严格要求结构化证据。FAIL 始终阻断 B4/B6，原验收记录保持原范围。
 - 历史版本由 Git 保存，不保留旧流程目录、兼容入口或旧文件副本。必要的 B1 实施基线按新协议保存。
