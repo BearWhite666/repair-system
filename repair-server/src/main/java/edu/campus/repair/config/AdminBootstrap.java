@@ -90,7 +90,10 @@ public class AdminBootstrap implements ApplicationRunner {
         }
 
         if (startYear < 1000 || startYear > java.time.Year.now().getValue()) {
-            throw new IllegalStateException("Configure ADMIN_START_YEAR and ADMIN_ORG_CODE for the first administrator");
+            throw new IllegalStateException("Configure a valid ADMIN_START_YEAR for the first administrator");
+        }
+        if (!organizationCode.matches("[0-9]{4}")) {
+            throw new IllegalStateException("Configure the four-digit ADMIN_ORG_CODE for the first administrator");
         }
         var organization = repository.organization(organizationCode).orElseThrow(
                 () -> new IllegalStateException("The configured ADMIN_ORG_CODE is not enabled"));

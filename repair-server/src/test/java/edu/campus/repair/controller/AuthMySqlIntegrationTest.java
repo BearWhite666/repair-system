@@ -34,6 +34,7 @@ import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.web.client.DefaultResponseErrorHandler;
@@ -67,11 +68,12 @@ import static org.springframework.http.HttpMethod.POST;
  * 可选环境变量 {@code IT_DB_USERNAME}、{@code IT_DB_PASSWORD}；系统属性 {@code evidence.dir} 指定证据输出目录（默认 {@code target/evidence}）。</p>
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("test")
 @EnabledIfEnvironmentVariable(named = "IT_DB_URL", matches = ".+")
 class AuthMySqlIntegrationTest {
     private static final String PASSWORD = "Init#12345";
     private static final String NEW_PASSWORD = "NewPass1!";
-    private static final String UNAUTHORIZED_MESSAGE = "BAD_CREDENTIALS: 用户名或密码错误";
+    private static final String UNAUTHORIZED_MESSAGE = "BAD_CREDENTIALS: 学号、工号或密码错误";
     private static final Pattern BCRYPT_COST_12 = Pattern.compile("^\\$2[aby]\\$12\\$[./A-Za-z0-9]{53}$");
     private static final Path EVIDENCE_DIR = Path.of(System.getProperty("evidence.dir", "target/evidence"));
     private static final String PASSWORD_HASH = new BCryptPasswordEncoder(12).encode(PASSWORD);
@@ -149,7 +151,11 @@ class AuthMySqlIntegrationTest {
      */
     @DynamicPropertySource
     static void testDatabase(DynamicPropertyRegistry registry) {
+        // The auth fixtures own administrator setup; still use real MySQL, Flyway and Redis.
         registry.add("spring.datasource.url", () -> System.getenv("IT_DB_URL"));
+        registry.add("spring.datasource.driver-class-name", () -> "com.mysql.cj.jdbc.Driver");
+        registry.add("spring.sql.init.mode", () -> "never");
+        registry.add("spring.flyway.enabled", () -> true);
         registry.add("spring.datasource.username", () -> System.getenv().getOrDefault("IT_DB_USERNAME", "root"));
         registry.add("spring.datasource.password", () -> System.getenv().getOrDefault("IT_DB_PASSWORD", ""));
         registry.add("spring.data.redis.database", () -> "15");
@@ -239,15 +245,15 @@ class AuthMySqlIntegrationTest {
         exchanges.add(call("已锁定账号 + 错误密码", POST, "/api/auth/login", null, loginBody("worker1", "WrongPass1!")));
 
         List<Exchange> rejectedLogins = List.copyOf(exchanges);
-        exchanges.add(call("用户名为空", POST, "/api/auth/login", null, loginBody("", PASSWORD)));
-        exchanges.add(call("用户名 65 位", POST, "/api/auth/login", null, loginBody("u".repeat(65), PASSWORD)));
+        exchanges.add(call("用户名为空", POST, "/api/auth/login", null, rawLoginBody("", PASSWORD)));
+        exchanges.add(call("用户名 65 位", POST, "/api/auth/login", null, rawLoginBody("u".repeat(65), PASSWORD)));
         exchanges.add(call("密码为空", POST, "/api/auth/login", null, loginBody("reporter1", "")));
-        exchanges.add(call("密码 7 位", POST, "/api/auth/login", null, loginBody("reporter1", "Ab1!aa")));
         exchanges.add(call("密码 65 位", POST, "/api/auth/login", null, loginBody("reporter1", "Ab1!" + "a".repeat(61))));
         List<Exchange> invalidInputs = List.copyOf(exchanges.subList(rejectedLogins.size(), exchanges.size()));
+        exchanges.add(call("密码 7 位", POST, "/api/auth/login", null, loginBody("reporter1", "Ab1!aaa")));
         exchanges.add(call("密码 8 位但错误", POST, "/api/auth/login", null, loginBody("reporter1", "Ab1!aaab")));
         exchanges.add(call("密码 64 位但错误", POST, "/api/auth/login", null, loginBody("reporter1", "Ab1!" + "a".repeat(60))));
-        List<Exchange> validLengthWrongPasswords = List.copyOf(exchanges.subList(exchanges.size() - 2, exchanges.size()));
+        List<Exchange> validLengthWrongPasswords = List.copyOf(exchanges.subList(exchanges.size() - 3, exchanges.size()));
 
         writeEvidence("TC-auth-I-02.json", exchanges);
 
@@ -382,7 +388,7 @@ class AuthMySqlIntegrationTest {
                 row("REPORTER → 当前用户", GET, "/api/auth/me", reporterToken, null, 200, 0),
                 row("WORKER → 当前用户", GET, "/api/auth/me", workerToken, null, 200, 0),
                 row("ADMIN → 当前用户", GET, "/api/auth/me", adminToken, null, 200, 0),
-                row("ADMIN → 管理员路径（接口未实现，只验证不被 401/403 拦截）", GET, "/api/admin/users", adminToken, null, null, null),
+                row("ADMIN → 用户管理列表", GET, "/api/admin/users", adminToken, null, 200, 0),
                 row("篡改签名 → 当前用户", GET, "/api/auth/me", tampered(reporterToken), null, 401, 40101),
                 row("过期令牌 → 当前用户", GET, "/api/auth/me", expired(reporterId), null, 401, 40101)
         ));
@@ -492,7 +498,11 @@ class AuthMySqlIntegrationTest {
      * @return 请求体
      */
     private static Map<String, String> loginBody(String username, String password) {
-        return Map.of("employeeNo", "E-" + username, "password", password);
+        return rawLoginBody("E-" + username, password);
+    }
+
+    private static Map<String, String> rawLoginBody(String employeeNo, String password) {
+        return Map.of("employeeNo", employeeNo, "password", password);
     }
 
     /**

@@ -1,18 +1,25 @@
 -- E2E 固定账号；在 Flyway 迁移完成后执行，重复执行会恢复初始状态。
+START TRANSACTION;
+
+CREATE TEMPORARY TABLE e2e_account_fixture (
+    username VARCHAR(64) PRIMARY KEY,
+    must_change_password BOOLEAN NOT NULL
+);
+INSERT INTO e2e_account_fixture VALUES
+    ('reporter1', 0), ('worker1', 0), ('first1', 1), ('admin1', 0);
+
+-- Fixture aliases are reserved in this disposable E2E database.
+-- username is no longer a unique key after V2.
+SET @e2e_password_hash = '$2b$12$8keOwraK1Jbpwoqn7tN3WeoIqcAdII.EPtu4OEpvzVx9ozhjHouA2';
 INSERT INTO user_account (username, password_hash, status, must_change_password)
-VALUES
-    ('reporter1', '$2b$12$8keOwraK1Jbpwoqn7tN3WeoIqcAdII.EPtu4OEpvzVx9ozhjHouA2', 'ACTIVE', 0),
-    ('worker1', '$2b$12$8keOwraK1Jbpwoqn7tN3WeoIqcAdII.EPtu4OEpvzVx9ozhjHouA2', 'ACTIVE', 0),
-    ('first1', '$2b$12$8keOwraK1Jbpwoqn7tN3WeoIqcAdII.EPtu4OEpvzVx9ozhjHouA2', 'ACTIVE', 1),
-    ('admin1', '$2b$12$8keOwraK1Jbpwoqn7tN3WeoIqcAdII.EPtu4OEpvzVx9ozhjHouA2', 'ACTIVE', 0)
-ON DUPLICATE KEY UPDATE
-    password_hash = VALUES(password_hash),
-    status = VALUES(status),
-    must_change_password = VALUES(must_change_password),
-    token_version = 0,
-    failed_login_count = 0,
-    locked_until = NULL,
-    last_login_at = NULL;
+SELECT f.username, @e2e_password_hash, 'ACTIVE', f.must_change_password
+FROM e2e_account_fixture f
+WHERE NOT EXISTS (SELECT 1 FROM user_account u WHERE u.username = f.username);
+
+UPDATE user_account u JOIN e2e_account_fixture f ON u.username = f.username
+SET u.password_hash = @e2e_password_hash, u.status = 'ACTIVE',
+    u.must_change_password = f.must_change_password, u.token_version = 0,
+    u.failed_login_count = 0, u.locked_until = NULL, u.last_login_at = NULL;
 
 INSERT IGNORE INTO user_role (user_id, role_id)
 SELECT u.id, r.id
@@ -44,3 +51,6 @@ SELECT u.id,
 FROM user_account u
 WHERE u.username IN ('reporter1', 'worker1', 'first1', 'admin1')
 ON DUPLICATE KEY UPDATE display_name = VALUES(display_name);
+
+DROP TEMPORARY TABLE e2e_account_fixture;
+COMMIT;

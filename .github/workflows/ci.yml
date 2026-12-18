@@ -177,6 +177,10 @@ jobs:
       - name: Start backend
         working-directory: repair-server
         env:
+          # E2E owns its own fixture administrators and seeds them after Flyway.
+          SPRING_PROFILES_ACTIVE: test
+          SPRING_FLYWAY_ENABLED: "true"
+          SPRING_SQL_INIT_MODE: never
           DB_URL: jdbc:mysql://127.0.0.1:3306/repair_e2e?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
           DB_USERNAME: root
           DB_PASSWORD: root
@@ -313,15 +317,21 @@ jobs:
           java-version: '17'
           cache: maven
 
+      - name: Create isolated first-admin database
+        run: |
+          docker exec "${{ job.services.mysql.id }}" mysql -uroot -proot \
+            -e "CREATE DATABASE bootstrap_sdlc_test"
+
       - name: Run MySQL integration tests
         working-directory: repair-server
         env:
           IT_DB_URL: jdbc:mysql://127.0.0.1:3306/repair_it?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
           IT_DB_USERNAME: root
           IT_DB_PASSWORD: root
+          BOOTSTRAP_MYSQL_TEST_URL: jdbc:mysql://127.0.0.1:3306/bootstrap_sdlc_test?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
           REDIS_HOST: 127.0.0.1
           REDIS_PORT: '6379'
-        run: mvn -B test -Dtest=AuthMySqlIntegrationTest
+        run: mvn -B test -Dtest=AuthMySqlIntegrationTest,AdminBootstrapMySqlIntegrationTest
 
       - name: Upload test reports
         if: always()

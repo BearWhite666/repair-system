@@ -106,7 +106,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "ddaa5ebb99d0e86701bb0e25f1a73532ff77137fb8ae5e84d4a4f5160f847311"
+      "sha256": "ea3f4c20a922192b368297b2242ee88a49ea0eb21800f90b2fab684bc5237e34"
     },
     {
       "path": "repair-web/.stylelintrc.json",
@@ -394,5 +394,10 @@
       ],
       "fixResult": "三档实测控件边界达到项目 3:1 目标；原问题描述和原证据保留。"
     }
-  ]
+  ],
+  "ciWorkflowFollowup": {
+    "evidence": ".BearWhite/sdlc-workflow/evidence/ui/pr-6-ci-follow-up.md",
+    "previousSha256": "ddaa5ebb99d0e86701bb0e25f1a73532ff77137fb8ae5e84d4a4f5160f847311",
+    "updatedSha256": "ea3f4c20a922192b368297b2242ee88a49ea0eb21800f90b2fab684bc5237e34"
+  }
 }
