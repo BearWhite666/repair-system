@@ -113,9 +113,9 @@
 | AC-users-04 | TC-users-I-04 | 接口验证 | 测试计划 §5.3 |
 | AC-users-05 | TC-users-U-01、TC-users-U-03、TC-users-I-05、TC-users-E-02、TC-global-A-01 | 单元/接口/端到端/验收验证 | 测试计划 §5.1、§5.3、§5.4、§5.6 |
 | AC-users-06 | TC-users-U-01、TC-users-U-03、TC-users-I-06、TC-users-S-01 | 单元/接口/系统验证 | 测试计划 §5.1、§5.3、§5.5 |
-| AC-category-01 | TC-category-P-01、TC-category-I-01、TC-category-I-04、TC-category-E-01、TC-global-A-01 | 包间/接口/端到端/验收验证 | 测试计划 §5.2–§5.4、§5.6 |
-| AC-category-02 | TC-category-U-01、TC-category-I-02 | 单元/接口验证 | 测试计划 §5.1、§5.3 |
-| AC-category-03 | TC-category-U-01、TC-category-P-01、TC-category-I-03、TC-category-E-02 | 单元/包间/接口/端到端验证 | 测试计划 §5.1–§5.4 |
+| AC-category-01 | TC-category-U-02、TC-category-U-03、TC-category-P-01、TC-category-P-04、TC-category-I-01、TC-category-I-04、TC-category-I-05、TC-category-I-06、TC-category-S-01、TC-category-E-01、TC-category-A-01、TC-global-A-01 | 分类测试设计与执行（下游联调范围见归档测试报告） | 测试计划 §5.7、§5.6 |
+| AC-category-02 | TC-category-U-01、TC-category-U-02、TC-category-U-03、TC-category-P-02、TC-category-I-02、TC-category-I-07、TC-category-S-01、TC-category-A-01 | 分类测试设计与执行（下游联调范围见归档测试报告） | 测试计划 §5.7 |
+| AC-category-03 | TC-category-U-01、TC-category-U-02、TC-category-P-01、TC-category-P-02、TC-category-P-04、TC-category-I-03、TC-category-I-05、TC-category-I-06、TC-category-I-07、TC-category-S-01、TC-category-E-02、TC-category-A-01 | 分类测试设计与执行（下游联调范围见归档测试报告） | 测试计划 §5.7 |
 
 ### AC → TC（模块 2）
 
@@ -228,7 +228,7 @@
 
 | 上游 | 下游 | 关系 | 证据 |
 |---|---|---|---|
-| NFR-global-04 | TC-global-S-04、TC-auth-I-06 | 安全验证 | 测试计划 §5.5 |
+| NFR-global-04 | TC-global-S-04、TC-auth-I-06、TC-category-I-08 | 安全验证 | 测试计划 §5.5、§5.7 |
 
 ### NFR → TC（模块 2）
 
@@ -243,18 +243,18 @@
 |---|---|---|---|
 | NFR-global-01 | TC-progress-S-01 | 工单列表/详情 P95 | 测试计划 §8.5 |
 | NFR-global-03 | TC-dispatch-S-01、TC-dispatch-I-02 | 并发派单 | 测试计划 §7.3、§7.5 |
-| NFR-global-05 | TC-progress-S-02 | 浏览器/分辨率兼容 | 测试计划 §8.5 |
+| NFR-global-05 | TC-progress-S-02、TC-category-S-01 | 浏览器/分辨率兼容 | 测试计划 §8.5、§5.7 |
 | NFR-global-07 | TC-inventory-S-01 | 库存一致性 | 测试计划 §9.5 |
 | NFR-global-08 | TC-assistant-S-01 | AI 助手性能 | 测试计划 §10.5 |
 | NFR-global-09 | TC-assistant-S-02 | AI 助手安全 | 测试计划 §10.5 |
 | NFR-global-10 | TC-assistant-S-03 | AI 可评测性 | 测试计划 §10.5 |
 | NFR-global-11 | TC-assistant-S-04 | AI 隐私 | 测试计划 §10.5 |
 | NFR-global-12 | TC-log-S-01 | 日志性能/可用性 | 测试计划 §11.5 |
-| NFR-global-13 | TC-log-S-02 | 审计完整性 | 测试计划 §11.5 |
-| NFR-global-14 | TC-log-S-03 | 日志隐私 | 测试计划 §11.5 |
+| NFR-global-13 | TC-log-S-02、TC-category-P-03、TC-category-S-03 | 审计完整性 | 测试计划 §11.5、§5.7 |
+| NFR-global-14 | TC-log-S-03、TC-category-P-03、TC-category-S-03 | 日志隐私 | 测试计划 §11.5、§5.7 |
 | NFR-global-15 | TC-log-S-04 | 诊断检索 | 测试计划 §11.5 |
 | NFR-global-16 | TC-log-S-05 | 保留与容量 | 测试计划 §11.5 |
-| NFR-global-17 | TC-log-S-06 | 降级提示覆盖 | 测试计划 §11.5 |
+| NFR-global-17 | TC-log-S-06、TC-category-S-02 | 降级提示覆盖 | 测试计划 §11.5、§5.7 |
 | NFR-global-18 | TC-kb-S-01 | 知识库发布/降级 | 测试计划 §10.5 |
 
 ### REQ → 架构/功能设计
@@ -263,7 +263,7 @@
 |---|---|---|---|
 | REQ-auth-01 | PKG-auth-01；`build/auth/功能设计.md` §4/§5/§6/§7（设计视图）；`architecture/接口文档.md` auth、`architecture/数据库表.md` auth、`tests/测试计划.md` auth（维护视图，API-auth-01/02/03/05、TBL-auth-01..06、auth 的 TC 清单） | 包 + 类/算法/接口/表/测试增量 | `架构设计 §2`；`功能实现索引` auth |
 | REQ-users-01 | PKG-users-01 | 包映射 | `架构设计 §2` |
-| REQ-category-01 | PKG-category-01 | 包映射 | `架构设计 §2` |
+| REQ-category-01 | PKG-category-01、CLS-category-01 至 CLS-category-08、API-category-01 至 API-category-06、TBL-category-01 | 分类管理已验收归档 | `build/archive/category/功能设计.md` §2–7、`architecture/功能实现索引.md` category、测试计划 §5.7 |
 | REQ-report-01 | PKG-report-01 | 包映射 | `架构设计 §2` |
 | REQ-file-01 | PKG-file-01 | 包映射 | `架构设计 §2` |
 | REQ-dispatch-01 | PKG-dispatch-01 | 包映射 | `架构设计 §2` |
@@ -308,3 +308,20 @@
 - 跨功能引用用 `覆盖: REQ-...` 或 `覆盖: AC-...` 写明。
 - 删除 ID 不重用；在「已退役 ID」登记，退役 ID 不参与覆盖检查。
 - 当前设计增量定位见 `architecture/功能实现索引.md`；类/算法/接口/数据库/测试细节以 `build/<feature>/功能设计.md` 为准。
+
+
+## 2026-12-18 角色入口修订追踪
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| AC-auth-01、AC-auth-04、AC-auth-05、NFR-global-04 | TC-category-U-04、TC-category-S-04 | 删除中转页后的入口、刷新、改密与权限回归 | 分类功能设计 §3.1.1、测试计划 §5.7、证据/路由截图 |
+
+
+## 2026-12-18 分类管理验收归档
+
+| 上游 | 下游 | 关系 | 证据 |
+|---|---|---|---|
+| REQ-category-01 | TC-category-A-01、功能实现索引 category | 用户验收当前分类管理及角色直达路由并授权提交 | `build/archive/category/功能归档.md` §1、§4，用户原话「没问题了，归档分类管理功能并提交代码」 |
+
+- 设计、测试报告及证据已迁至 `build/archive/category/`，当前功能清空，等待用户选择下一功能。
+- TC-category-E-01/E-02、S-03 及 A-01 的真实报修/历史步骤保留待联调，不能由本次归档替代。

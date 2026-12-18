@@ -6,71 +6,73 @@ const EVIDENCE_DIR = process.env.E2E_EVIDENCE_DIR ?? 'test-results/evidence'
 const INITIAL_PASSWORD = 'Init#12345'
 const NEW_PASSWORD = 'E2ePass1!'
 
-/**
- * 把截图写入证据目录。
- *
- * @param page 页面
- * @param name 文件名（不含扩展名）
- */
+/** 保存当前角色落地页与认证流程证据。 */
 async function shot(page: Page, name: string) {
   fs.mkdirSync(EVIDENCE_DIR, { recursive: true })
-  // Iconify 图标运行时拉取，等 SVG 出现再截图，避免证据里出现空图标
-  await page
-    .waitForFunction(() => document.querySelectorAll('.iconify svg, svg.iconify').length > 0, undefined, {
-      timeout: 5000,
-    })
-    .catch(() => undefined)
-  await page.screenshot({ path: path.join(EVIDENCE_DIR, `${name}.png`), fullPage: true })
+  await page.screenshot({ path: path.join(EVIDENCE_DIR, `${name}.png`), fullPage: true, animations: 'disabled' })
 }
 
-/**
- * 在登录页提交用户名与密码。
- *
- * @param page 页面
- * @param username 登录名
- * @param password 密码
- */
-async function login(page: Page, username: string, password: string) {
-  await page.goto('/login')
+/** 提交当前登录页，可保留来源路由。 */
+async function submitLogin(page: Page, username: string, password = INITIAL_PASSWORD) {
   await page.getByLabel('用户名').fill(username)
   await page.getByLabel('密码').fill(password)
-  await page.getByRole('button', { name: '登录' }).click()
+  await page.getByRole('button', { name: '登录', exact: true }).click()
 }
 
-test.describe('TC-auth-E-01 角色菜单可见性', () => {
-  test('维修工只看到授权菜单，管理员菜单不可见', async ({ page }) => {
-    await login(page, 'worker1', INITIAL_PASSWORD)
-    await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByTestId('menu-my-tasks')).toBeVisible()
-    await expect(page.getByTestId('menu-my-reports')).toHaveCount(0)
-    await expect(page.getByTestId('menu-admin-users')).toHaveCount(0)
-    await expect(page.getByTestId('menu-admin-categories')).toHaveCount(0)
-    await expect(page.getByTestId('menu-admin-dashboard')).toHaveCount(0)
-    await shot(page, 'E2E-E01-worker-menu')
+/** 从登录页登录。 */
+async function login(page: Page, username: string, password = INITIAL_PASSWORD) {
+  await page.goto('/login')
+  await submitLogin(page, username, password)
+}
+
+test.describe('TC-auth-E-01 按角色直接进入工作区', () => {
+  test('维修工直接进入自己的任务入口', async ({ page }) => {
+    await login(page, 'worker1')
+    await expect(page).toHaveURL(/\/worker\/tasks$/)
+    await expect(page.getByRole('heading', { name: '我的任务' })).toBeVisible()
+    await expect(page.getByText('管理后台', { exact: true })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: '登录成功' })).toHaveCount(0)
+    await shot(page, 'E2E-E01-worker-landing')
   })
 
-  test('报修人只看到我的报修，管理员菜单不可见', async ({ page }) => {
-    await login(page, 'reporter1', INITIAL_PASSWORD)
-    await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByTestId('menu-my-reports')).toBeVisible()
-    await expect(page.getByTestId('menu-my-tasks')).toHaveCount(0)
-    await expect(page.getByTestId('menu-admin-users')).toHaveCount(0)
-    await shot(page, 'E2E-E01-reporter-menu')
+  test('报修人直接进入报修入口', async ({ page }) => {
+    await login(page, 'reporter1')
+    await expect(page).toHaveURL(/\/user\/report$/)
+    await expect(page.getByRole('heading', { name: '提交报修' })).toBeVisible()
+    await expect(page.getByText('管理后台', { exact: true })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: '登录成功' })).toHaveCount(0)
+    await shot(page, 'E2E-E01-reporter-landing')
   })
 
-  test('管理员看到管理菜单', async ({ page }) => {
-    await login(page, 'admin1', INITIAL_PASSWORD)
-    await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByTestId('menu-admin-users')).toBeVisible()
-    await expect(page.getByTestId('menu-admin-categories')).toBeVisible()
-    await expect(page.getByTestId('menu-admin-dashboard')).toBeVisible()
-    await shot(page, 'E2E-E01-admin-menu')
+  test('管理员登录、刷新、访问根路径及登录页都进入现有后台', async ({ page }) => {
+    await login(page, 'admin1')
+    await expect(page).toHaveURL(/\/admin\/categories$/)
+    await expect(page.getByRole('heading', { name: '故障分类', exact: true })).toBeVisible()
+    for (const target of ['/admin/categories', '/', '/login']) {
+      await page.goto(target)
+      await expect(page).toHaveURL(/\/admin\/categories$/)
+      await expect(page.getByRole('heading', { name: '故障分类', exact: true })).toBeVisible()
+      await expect(page.getByRole('heading', { name: '登录成功' })).toHaveCount(0)
+      await expect(page.getByRole('link', { name: '返回首页' })).toHaveCount(0)
+    }
+    await page.reload()
+    await expect(page).toHaveURL(/\/admin\/categories$/)
+    await expect(page.getByRole('cell', { name: '照明', exact: true })).toBeVisible()
+    await shot(page, 'E2E-E01-admin-landing')
+  })
+
+  test('未登录的后台深链在登录后直接恢复', async ({ page }) => {
+    await page.goto('/admin/categories')
+    await expect(page).toHaveURL(/\/login\?redirect=/)
+    await submitLogin(page, 'admin1')
+    await expect(page).toHaveURL(/\/admin\/categories$/)
+    await expect(page.getByRole('heading', { name: '故障分类', exact: true })).toBeVisible()
   })
 })
 
 test.describe('TC-auth-E-02 首登改密旅程', () => {
-  test('首登未改密先跳改密页，改密后进入用户端，旧密码不再可用', async ({ page }) => {
-    await login(page, 'first1', INITIAL_PASSWORD)
+  test('首登先改密，再直接进入对应工作区，旧密码失效', async ({ page }) => {
+    await login(page, 'first1')
     await expect(page).toHaveURL(/\/change-password$/)
     await expect(page.getByRole('heading', { name: '修改初始密码' })).toBeVisible()
     await shot(page, 'E2E-E02-change-password')
@@ -79,20 +81,17 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
     await page.getByLabel('新密码', { exact: true }).fill(NEW_PASSWORD)
     await page.getByLabel('确认新密码').fill(NEW_PASSWORD)
     await page.getByRole('button', { name: '保存并进入' }).click()
-
-    await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByText('first1', { exact: false })).toBeVisible()
-    await shot(page, 'E2E-E02-home-after-change')
+    await expect(page).toHaveURL(/\/user\/report$/)
+    await expect(page.getByRole('heading', { name: '提交报修' })).toBeVisible()
+    await shot(page, 'E2E-E02-workspace-after-change')
 
     await page.getByRole('button', { name: '退出登录' }).click()
     await expect(page).toHaveURL(/\/login$/)
-
     await login(page, 'first1', NEW_PASSWORD)
-    await expect(page).toHaveURL(/\/$/)
-
+    await expect(page).toHaveURL(/\/user\/report$/)
     await page.getByRole('button', { name: '退出登录' }).click()
     await expect(page).toHaveURL(/\/login$/)
-    await login(page, 'first1', INITIAL_PASSWORD)
+    await login(page, 'first1')
     await expect(page.locator('main [role="alert"]')).toContainText('用户名或密码错误')
     await expect(page).toHaveURL(/\/login$/)
     await shot(page, 'E2E-E02-old-password-rejected')

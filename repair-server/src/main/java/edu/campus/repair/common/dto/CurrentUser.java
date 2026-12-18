@@ -21,6 +21,15 @@ public record CurrentUser(
         boolean mustChangePassword
 ) {
     /**
+     * 判断业务权限，ADMIN 拥有全部权限。
+     * @param permission 权限码
+     * @return 是否允许
+     */
+    public boolean hasPermission(String permission) {
+        return hasRole("ADMIN") || permissions.contains(permission);
+    }
+
+    /**
      * 判断是否拥有指定角色。
      *
      * @param role 角色码

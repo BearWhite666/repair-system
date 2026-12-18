@@ -3,6 +3,13 @@ import type { ApiResponse } from '@/types/auth'
 
 export const TOKEN_KEY = 'bx_token'
 
+/** API 错误保留可读消息、机器原因与关联编号。 */
+export interface ApiError extends Error {
+  code?: number
+  reason?: string
+  traceId?: string
+}
+
 const http = axios.create({
   baseURL: '/api',
   timeout: 15000,
@@ -32,8 +39,10 @@ http.interceptors.response.use(
     }
     const raw = error.response?.data?.message
     const message = raw ? raw.replace(/^[A-Z0-9_]+:\s*/, '') : '网络异常，请稍后重试'
-    const rejected = new Error(message) as Error & { code?: number }
+    const rejected = new Error(message) as ApiError
     rejected.code = code
+    rejected.reason = raw?.match(/^([A-Z0-9_]+):/)?.[1]
+    rejected.traceId = error.response?.data?.traceId
     return Promise.reject(rejected)
   },
 )

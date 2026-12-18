@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import AuthShell from '@/components/auth/AuthShell.vue'
+import { loginDestination } from '@/router/landing'
 import { useAuthStore } from '@/stores/auth'
 
 interface Highlight {
@@ -38,7 +39,7 @@ const rules: FormRules = {
 }
 
 /**
- * 校验表单并登录；首登未改密跳改密页，否则回到来源页或首页。
+ * 校验表单并登录，首登先改密，其余进入有权访问的业务页面。
  */
 async function submit() {
   if (submitting.value) {
@@ -55,8 +56,7 @@ async function submit() {
     if (result.user.mustChangePassword) {
       await router.replace({ name: 'change-password' })
     } else {
-      const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
-      await router.replace(redirect)
+      await router.replace(loginDestination(route.query.redirect, result.user))
     }
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '登录失败，请稍后重试'

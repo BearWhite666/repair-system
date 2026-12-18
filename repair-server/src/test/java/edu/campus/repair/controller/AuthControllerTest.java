@@ -112,7 +112,7 @@ class AuthControllerTest {
         return Stream.of(
                 Arguments.of("reporter1", DataScope.SELF_REPORTED, List.of("REPORT_CREATE", "TICKET_VIEW_SELF")),
                 Arguments.of("worker1", DataScope.ASSIGNED_OR_CO_ASSIGNED, List.of("TASK_VIEW_SELF")),
-                Arguments.of("admin1", DataScope.ALL, List.of("TICKET_VIEW_ALL", "USER_MANAGE"))
+                Arguments.of("admin1", DataScope.ALL, List.of("REPORT_CREATE", "TICKET_VIEW_SELF", "TASK_VIEW_SELF", "TICKET_VIEW_ALL", "USER_MANAGE"))
         );
     }
 
