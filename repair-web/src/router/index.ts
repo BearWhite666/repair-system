@@ -12,10 +12,19 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
-      path: '/admin/categories',
-      name: 'admin-categories',
-      component: () => import('@/views/admin/CategoryView.vue'),
+      path: '/admin',
+      component: () => import('@/views/admin/AdminLayout.vue'),
       meta: { requiresAuth: true, requiresAdmin: true },
+      children: [
+        { path: '', redirect: { name: 'admin-categories' } },
+        { path: 'categories', name: 'admin-categories', component: () => import('@/views/admin/CategoryView.vue') },
+        { path: 'users', name: 'admin-users', component: () => import('@/views/admin/UserAdminView.vue') },
+        {
+          path: 'users/import',
+          name: 'admin-users-import',
+          component: () => import('@/views/admin/UserImportView.vue'),
+        },
+      ],
     },
     {
       path: '/worker/tasks',

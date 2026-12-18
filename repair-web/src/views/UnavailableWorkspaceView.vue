@@ -50,7 +50,7 @@ async function logout() {
       </p>
       <h1 class="text-page-title font-semibold">{{ title }}</h1>
       <section class="mt-6 rounded-lg border border-line bg-surface p-card">
-        <el-empty :description="description">
+        <el-empty :image-size="48" :description="description">
           <template #image
             ><Icon icon="ph:info" class="mx-auto h-12 w-12 text-ink-caption" aria-hidden="true"
           /></template>

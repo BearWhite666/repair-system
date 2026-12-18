@@ -26,12 +26,12 @@ const submitting = ref(false)
 const errorMessage = ref('')
 
 const form = reactive({
-  username: '',
+  employeeNo: '',
   password: '',
 })
 
 const rules: FormRules = {
-  username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
+  employeeNo: [{ required: true, message: '请输入学号 / 工号', trigger: 'blur' }],
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
     { min: 8, max: 64, message: '密码长度为 8–64 位', trigger: 'blur' },
@@ -52,7 +52,7 @@ async function submit() {
     if (!valid) {
       return
     }
-    const result = await auth.login(form.username.trim(), form.password)
+    const result = await auth.login(form.employeeNo.trim(), form.password)
     if (result.user.mustChangePassword) {
       await router.replace({ name: 'change-password' })
     } else {
@@ -81,8 +81,19 @@ async function submit() {
     </header>
 
     <el-form ref="formRef" :model="form" :rules="rules" label-position="top" @submit.prevent="submit">
-      <el-form-item label="用户名" prop="username">
-        <el-input v-model="form.username" size="large" autocomplete="username" placeholder="学号 / 工号" />
+      <el-form-item label="学号 / 工号" prop="employeeNo">
+        <el-input
+          v-model="form.employeeNo"
+          size="large"
+          autocomplete="username"
+          placeholder="学号 / 工号"
+          :aria-describedby="
+            formRef?.getField('employeeNo')?.validateState === 'error' ? 'login-number-error' : undefined
+          "
+        />
+        <template #error="{ error }">
+          <p id="login-number-error" role="alert" class="el-form-item__error">{{ error }}</p>
+        </template>
       </el-form-item>
       <el-form-item label="密码" prop="password">
         <el-input
@@ -92,7 +103,13 @@ async function submit() {
           show-password
           autocomplete="current-password"
           placeholder="请输入密码"
+          :aria-describedby="
+            formRef?.getField('password')?.validateState === 'error' ? 'login-password-error' : undefined
+          "
         />
+        <template #error="{ error }">
+          <p id="login-password-error" role="alert" class="el-form-item__error">{{ error }}</p>
+        </template>
       </el-form-item>
 
       <div

@@ -106,8 +106,8 @@
   --bx-border-default: var(--bx-slate-200);
   --bx-border-strong: var(--bx-slate-300);
   --bx-border-divider: var(--bx-slate-100);
-  --bx-border-input: var(--bx-slate-200);
-  --bx-border-input-hover: var(--bx-slate-300);
+  --bx-border-input: var(--bx-slate-500);
+  --bx-border-input-hover: var(--bx-slate-600);
   --bx-border-focus: var(--bx-blue-600);
   --bx-border-danger: var(--bx-red-600);
 
@@ -136,6 +136,13 @@
   --bx-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
   --bx-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
   --bx-shadow-focus: 0 0 0 3px var(--bx-color-ring);
+  --bx-shadow-input: 0 0 0 1px var(--bx-border-input) inset;
+  --bx-shadow-input-hover: 0 0 0 1px var(--bx-border-input-hover) inset;
+  --bx-shadow-input-focus: 0 0 0 1px var(--bx-border-focus) inset;
+  --bx-shadow-input-success: 0 0 0 1px var(--bx-color-success) inset;
+  --bx-shadow-input-error: 0 0 0 1px var(--bx-color-danger) inset;
+  --bx-shadow-input-disabled: 0 0 0 1px var(--bx-border-default) inset;
+  --bx-shadow-input-danger: 0 0 0 1px var(--bx-border-danger) inset;
 }
 
 /* ---------- 3. 语义 Token · Dark ---------- */
@@ -172,8 +179,8 @@ html.dark {
   --bx-border-default: var(--bx-slate-700);
   --bx-border-strong: var(--bx-slate-600);
   --bx-border-divider: var(--bx-slate-800);
-  --bx-border-input: var(--bx-slate-700);
-  --bx-border-input-hover: var(--bx-slate-600);
+  --bx-border-input: var(--bx-slate-400);
+  --bx-border-input-hover: var(--bx-slate-300);
   --bx-border-focus: var(--bx-blue-400);
   --bx-border-danger: var(--bx-red-500);
 
@@ -199,6 +206,13 @@ html.dark {
   --bx-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
   --bx-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
   --bx-shadow-focus: 0 0 0 3px var(--bx-color-ring);
+  --bx-shadow-input: 0 0 0 1px var(--bx-border-input) inset;
+  --bx-shadow-input-hover: 0 0 0 1px var(--bx-border-input-hover) inset;
+  --bx-shadow-input-focus: 0 0 0 1px var(--bx-border-focus) inset;
+  --bx-shadow-input-success: 0 0 0 1px var(--bx-color-success) inset;
+  --bx-shadow-input-error: 0 0 0 1px var(--bx-color-danger) inset;
+  --bx-shadow-input-disabled: 0 0 0 1px var(--bx-border-default) inset;
+  --bx-shadow-input-danger: 0 0 0 1px var(--bx-border-danger) inset;
 }
 
 /* ---------- 4. 字体 ---------- */
@@ -235,6 +249,7 @@ html.dark {
 /* ---------- 5. 间距 ---------- */
 :root {
   --bx-space-1: 4px;
+  --bx-space-compact: 6px;
   --bx-space-2: 8px;
   --bx-space-3: 12px;
   --bx-space-4: 16px;

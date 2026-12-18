@@ -26,7 +26,6 @@ const dialogError = ref('')
 const fieldError = ref('')
 const stale = ref(false)
 const referenced = ref(false)
-const navOpen = ref(false)
 const summary = ref<HTMLElement>()
 const formRef = ref<FormInstance>()
 const confirmCancel = ref<ButtonInstance>()
@@ -222,192 +221,140 @@ function switchToDisable() {
   dialogError.value = ''
 }
 
-/** 正常退出登录。 */
-async function logout() {
-  await auth.logout()
-  await router.replace('/login')
-}
-
 onMounted(load)
 </script>
 
 <template>
-  <div class="min-h-screen bg-page text-ink">
-    <aside
-      class="fixed inset-y-0 left-0 z-sticky hidden w-12 border-r border-line bg-surface-sidebar md:block lg:w-sidebar"
-    >
-      <div class="flex h-14 items-center gap-3 px-3 lg:px-6">
-        <Icon icon="ph:wrench" class="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
-        <span class="hidden font-semibold lg:block">校园报修</span>
+  <div>
+    <main class="mx-auto max-w-[1440px] p-4 md:p-6">
+      <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 class="text-page-title font-semibold">故障分类</h1>
+          <p class="mt-2 text-body-sm text-ink-secondary">维护报修分类，统一表单与历史工单中的分类名称。</p>
+        </div>
+        <el-button type="primary" size="large" :disabled="loading || !!loadError" @click="open()">
+          <Icon icon="ph:plus" class="mr-2 h-4 w-4" aria-hidden="true" />新增分类
+        </el-button>
       </div>
-      <nav class="mt-6 px-1 lg:px-3" aria-label="管理导航">
-        <el-tooltip content="故障分类" placement="right">
-          <router-link
-            to="/admin/categories"
-            aria-current="page"
-            aria-label="故障分类"
-            class="flex min-h-11 items-center gap-3 rounded-md bg-primary-subtle px-3 text-link focus-visible:shadow-focus"
-          >
-            <Icon icon="ph:squares-four" class="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span class="hidden text-body lg:block">故障分类</span>
-          </router-link>
-        </el-tooltip>
-      </nav>
-    </aside>
-    <div class="md:pl-12 lg:pl-sidebar">
-      <header
-        class="sticky top-0 z-sticky flex h-12 items-center justify-between border-b border-line bg-surface-header px-4 md:h-14 md:px-6"
+      <div
+        v-if="loadError"
+        role="alert"
+        class="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-line-danger bg-danger-bg p-4 text-body-sm text-danger-fg"
       >
-        <div class="flex items-center gap-2">
-          <el-button class="!h-11 !w-11 md:!hidden" aria-label="打开导航" text @click="navOpen = true"
-            ><Icon icon="ph:list" class="h-5 w-5"
-          /></el-button>
-          <span class="text-body-sm text-ink-secondary">管理后台</span>
-          <span class="hidden text-caption text-ink-caption sm:inline">/ 基础资料</span>
+        <span>{{ rows.length ? '数据未刷新。' : '' }}{{ loadError }}</span>
+        <el-button :loading="loading" @click="load">重试</el-button>
+      </div>
+      <section
+        aria-label="分类列表"
+        :aria-busy="loading"
+        class="overflow-hidden rounded-lg border border-line bg-surface shadow-card"
+      >
+        <div class="flex items-center justify-between border-b border-line-divider px-4 py-3 text-body-sm">
+          <span class="font-medium"
+            >全部分类 <span class="ml-2 font-mono text-ink-caption">{{ total }}</span></span
+          >
+          <span class="text-caption text-ink-caption">按排序值升序</span>
         </div>
-        <div class="flex items-center gap-2">
-          <span class="hidden text-body-sm text-ink-secondary sm:inline">{{ auth.user?.displayName }}</span>
-          <el-button text class="!min-h-11" @click="logout">退出登录</el-button>
-        </div>
-      </header>
-      <main class="mx-auto max-w-[1440px] p-4 md:p-6">
-        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 class="text-page-title font-semibold">故障分类</h1>
-            <p class="mt-2 text-body-sm text-ink-secondary">维护报修分类，统一表单与历史工单中的分类名称。</p>
-          </div>
-          <el-button type="primary" size="large" :disabled="loading || !!loadError" @click="open()">
-            <Icon icon="ph:plus" class="mr-2 h-4 w-4" aria-hidden="true" />新增分类
-          </el-button>
-        </div>
-        <div
-          v-if="loadError"
-          role="alert"
-          class="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-line-danger bg-danger-bg p-4 text-body-sm text-danger-fg"
-        >
-          <span>{{ rows.length ? '数据未刷新。' : '' }}{{ loadError }}</span>
-          <el-button :loading="loading" @click="load">重试</el-button>
-        </div>
-        <section
-          aria-label="分类列表"
-          :aria-busy="loading"
-          class="overflow-hidden rounded-lg border border-line bg-surface shadow-card"
-        >
-          <div class="flex items-center justify-between border-b border-line-divider px-4 py-3 text-body-sm">
-            <span class="font-medium"
-              >全部分类 <span class="ml-2 font-mono text-ink-caption">{{ total }}</span></span
-            >
-            <span class="text-caption text-ink-caption">按排序值升序</span>
-          </div>
-          <div class="overflow-x-auto" tabindex="0" aria-label="分类表格，可横向滚动">
-            <el-table
-              :data="rows"
-              :cell-style="{ padding: '0' }"
-              :header-cell-style="{ padding: '0' }"
-              row-key="id"
-              class="!w-full [&_.cell]:!py-0 [&_.cell]:!leading-10 [&_thead_.cell]:!leading-9"
-              :empty-text="loadError ? '分类加载失败' : '暂无分类'"
-            >
-              <template #empty>
-                <el-skeleton v-if="loading" animated class="p-6">
-                  <template #template>
-                    <div class="grid gap-3 py-2">
-                      <el-skeleton-item v-for="n in 5" :key="n" variant="text" class="!h-4 !w-full" />
-                    </div>
-                  </template>
-                </el-skeleton>
-                <div v-else class="flex flex-col items-center gap-3 py-8">
-                  <Icon icon="ph:tray" class="h-12 w-12 text-ink-caption" aria-hidden="true" />
-                  <p>{{ loadError ? '分类加载失败' : '暂无分类' }}</p>
-                </div>
-              </template>
-              <el-table-column prop="name" label="分类名称" min-width="150">
-                <template #default="{ row }"
-                  ><span class="font-medium">{{ row.name }}</span></template
-                >
-              </el-table-column>
-              <el-table-column label="状态" width="100">
-                <template #default="{ row }">
-                  <el-tag
-                    class="!rounded-pill"
-                    :type="row.status === 'ENABLED' ? 'success' : 'info'"
-                    :class="
-                      row.status === 'DISABLED'
-                        ? '!rounded-pill !border-transparent !bg-neutral-bg !text-neutral-fg'
-                        : '!rounded-pill !border-transparent !bg-success-bg !text-success-fg'
-                    "
-                    >{{ row.status === 'ENABLED' ? '启用' : '停用' }}</el-tag
-                  >
-                </template>
-              </el-table-column>
-              <el-table-column label="排序" width="85">
-                <template #default="{ row }"
-                  ><span class="font-mono">{{ row.sortOrder }}</span></template
-                >
-              </el-table-column>
-              <el-table-column prop="description" label="说明" min-width="180" show-overflow-tooltip>
-                <template #default="{ row }"
-                  ><span class="text-ink-secondary">{{ row.description || '—' }}</span></template
-                >
-              </el-table-column>
-              <el-table-column label="操作" width="220">
-                <template #default="{ row }">
-                  <div class="flex items-center gap-1">
-                    <el-button
-                      link
-                      type="primary"
-                      class="!m-0 !min-h-11 !px-2 md:!min-h-10"
-                      :disabled="busy || loading || !!loadError"
-                      :aria-label="'编辑' + row.name"
-                      @click="open(row)"
-                      >编辑</el-button
-                    >
-                    <el-button
-                      link
-                      class="!m-0 !min-h-11 !px-2 md:!min-h-10"
-                      :disabled="busy || loading || !!loadError"
-                      :aria-label="(row.status === 'ENABLED' ? '停用' : '启用') + row.name"
-                      @click="ask(row, row.status === 'ENABLED' ? 'DISABLED' : 'ENABLED')"
-                      >{{ row.status === 'ENABLED' ? '停用' : '启用' }}</el-button
-                    >
-                    <el-button
-                      link
-                      type="danger"
-                      class="!m-0 !min-h-11 !px-2 md:!min-h-10"
-                      :disabled="busy || loading || !!loadError"
-                      :aria-label="'删除' + row.name"
-                      @click="ask(row, 'delete')"
-                      >删除</el-button
-                    >
+        <div class="overflow-x-auto" tabindex="0" aria-label="分类表格，可横向滚动">
+          <el-table
+            :data="rows"
+            :cell-style="{ padding: '0' }"
+            :header-cell-style="{ padding: '0' }"
+            row-key="id"
+            class="!w-full [&_.cell]:!py-0 [&_.cell]:!leading-10 [&_thead_.cell]:!leading-9"
+            :empty-text="loadError ? '分类加载失败' : '暂无分类'"
+          >
+            <template #empty>
+              <el-skeleton v-if="loading" animated class="p-6">
+                <template #template>
+                  <div class="grid gap-3 py-2">
+                    <el-skeleton-item v-for="n in 5" :key="n" variant="text" class="!h-4 !w-full" />
                   </div>
                 </template>
-              </el-table-column>
-            </el-table>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line-divider p-4">
-            <span class="text-caption text-ink-caption">停用分类仍保留历史记录</span>
-            <el-pagination
-              :current-page="page"
-              :page-size="size"
-              :total="total"
-              :pager-count="5"
-              layout="prev, pager, next"
-              :disabled="loading || busy"
-              @current-change="changePage"
-            />
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <el-drawer v-model="navOpen" title="校园报修" direction="ltr" size="240px">
-      <router-link
-        to="/admin/categories"
-        class="block rounded-md bg-primary-subtle p-3 text-link"
-        @click="navOpen = false"
-        >故障分类</router-link
-      >
-    </el-drawer>
+              </el-skeleton>
+              <div v-else class="flex flex-col items-center gap-3 py-8">
+                <Icon icon="ph:tray" class="h-12 w-12 text-ink-caption" aria-hidden="true" />
+                <p>{{ loadError ? '分类加载失败' : '暂无分类' }}</p>
+              </div>
+            </template>
+            <el-table-column prop="name" label="分类名称" min-width="150">
+              <template #default="{ row }"
+                ><span class="font-medium">{{ row.name }}</span></template
+              >
+            </el-table-column>
+            <el-table-column label="状态" width="100">
+              <template #default="{ row }">
+                <el-tag
+                  class="!rounded-pill"
+                  :type="row.status === 'ENABLED' ? 'success' : 'info'"
+                  :class="
+                    row.status === 'DISABLED'
+                      ? '!rounded-pill !border-transparent !bg-neutral-bg !text-neutral-fg'
+                      : '!rounded-pill !border-transparent !bg-success-bg !text-success-fg'
+                  "
+                  >{{ row.status === 'ENABLED' ? '启用' : '停用' }}</el-tag
+                >
+              </template>
+            </el-table-column>
+            <el-table-column label="排序" width="85">
+              <template #default="{ row }"
+                ><span class="font-mono">{{ row.sortOrder }}</span></template
+              >
+            </el-table-column>
+            <el-table-column prop="description" label="说明" min-width="180" show-overflow-tooltip>
+              <template #default="{ row }"
+                ><span class="text-ink-secondary">{{ row.description || '—' }}</span></template
+              >
+            </el-table-column>
+            <el-table-column label="操作" width="220">
+              <template #default="{ row }">
+                <div class="flex items-center gap-1">
+                  <el-button
+                    link
+                    type="primary"
+                    class="!m-0 !min-h-11 !px-2 md:!min-h-10"
+                    :disabled="busy || loading || !!loadError"
+                    :aria-label="'编辑' + row.name"
+                    @click="open(row)"
+                    >编辑</el-button
+                  >
+                  <el-button
+                    link
+                    class="!m-0 !min-h-11 !px-2 md:!min-h-10"
+                    :disabled="busy || loading || !!loadError"
+                    :aria-label="(row.status === 'ENABLED' ? '停用' : '启用') + row.name"
+                    @click="ask(row, row.status === 'ENABLED' ? 'DISABLED' : 'ENABLED')"
+                    >{{ row.status === 'ENABLED' ? '停用' : '启用' }}</el-button
+                  >
+                  <el-button
+                    link
+                    type="danger"
+                    class="!m-0 !min-h-11 !px-2 md:!min-h-10"
+                    :disabled="busy || loading || !!loadError"
+                    :aria-label="'删除' + row.name"
+                    @click="ask(row, 'delete')"
+                    >删除</el-button
+                  >
+                </div>
+              </template>
+            </el-table-column>
+          </el-table>
+        </div>
+        <p class="px-4 py-2 text-caption text-ink-caption md:hidden">左右滑动表格可查看说明和操作。</p>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line-divider p-4">
+          <span class="text-caption text-ink-caption">停用分类仍保留历史记录</span>
+          <el-pagination
+            :current-page="page"
+            :page-size="size"
+            :total="total"
+            :pager-count="5"
+            layout="prev, pager, next"
+            :disabled="loading || busy"
+            @current-change="changePage"
+          />
+        </div>
+      </section>
+    </main>
 
     <el-dialog
       v-model="editor"
@@ -436,7 +383,7 @@ onMounted(load)
             v-model="form.name"
             size="large"
             :disabled="busy || stale"
-            aria-describedby="category-name-error"
+            :aria-describedby="formRef?.getField('name')?.validateState === 'error' ? 'category-name-error' : undefined"
           />
           <template #error="{ error }"
             ><p id="category-name-error" class="el-form-item__error" role="alert">{{ error }}</p></template
@@ -450,7 +397,9 @@ onMounted(load)
             type="textarea"
             :rows="4"
             :disabled="busy || stale"
-            aria-describedby="category-description-error"
+            :aria-describedby="
+              formRef?.getField('description')?.validateState === 'error' ? 'category-description-error' : undefined
+            "
           />
           <template #error="{ error }"
             ><p id="category-description-error" class="el-form-item__error" role="alert">{{ error }}</p></template
@@ -465,7 +414,11 @@ onMounted(load)
             :precision="0"
             size="large"
             :disabled="busy || stale"
-            aria-describedby="category-sort-hint category-sort-error"
+            :aria-describedby="
+              formRef?.getField('sortOrder')?.validateState === 'error'
+                ? 'category-sort-hint category-sort-error'
+                : 'category-sort-hint'
+            "
           />
           <p id="category-sort-hint" class="mt-1 w-full text-caption text-ink-caption">
             数值越小越靠前，相同值按创建顺序排列。
