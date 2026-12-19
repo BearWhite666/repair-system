@@ -97,7 +97,7 @@ sdlc:status
 - `architecture/架构设计.md`、`architecture/接口文档.md`、`architecture/数据库表.md`、`architecture/功能实现索引.md`、`architecture/diagrams/`
 - `ui/design.md`、`ui/UI-UX-Pro-Max决策记录.md`
 - `tests/测试计划.md`
-- `build/<feature-id>/功能设计.md`（含 §3.1）、`build/<feature-id>/测试报告.md`、`build/<feature-id>/diagrams/`、`build/<feature-id>/证据/UI验收.md` 与 `证据/视觉截图/`
+- `build/<feature-id>/功能设计.md`（含 §3.1）、`build/<feature-id>/测试报告.md`、`build/<feature-id>/diagrams/`、`build/<feature-id>/证据/UI验收.md`、`证据/UI验收.json` 与 `证据/视觉截图/`
 - `build/archive/<feature-id>/`
 
 接口、表与测试各有两份同源视图：设计看功能设计 §5/§6/§7，维护代码/测试看 `architecture/接口文档.md`、`architecture/数据库表.md`、`tests/测试计划.md`；两处内容一致。
@@ -131,7 +131,7 @@ sdlc:status
 
 1. **B1 设计**：生成功能设计，有 UI 时含 §3.1 页面合同、布局决策、组件清单、Pro Max 引用与视觉验证计划；用户确认后归档实施基线。
 2. **B2 实施**：后端按功能设计；前端只消费 `design.md` Token 与组件；查 `--stack` 并记录决策。
-3. **B3 视觉门**：自动化检查、组件复用、按基准图对照；关键设计有人确认，证据用 JSON v2。
+3. **B3 视觉门**。每次按[验收模板](assets/templates/UI验收.md)记录组件使用、复用、实际库控件、待收录规范及回归结果，与 [JSON v2](references/ui-engineering/ui-evidence.md) 的 `reuse` 同步，失败时仍保留明细。自动化、基准对照和关键设计确认分别核验。
 4. **B4 测试**：包间、接口、系统（含 E2E）测试；写 `测试报告.md`。
 5. **B5 用户确认**：用户对关键任务与设计反馈，AI 给具体差异及改法。
 6. **B6 归档**：补齐归档、索引状态、组件规范收录与资产登记。

@@ -5,7 +5,9 @@ import { createRequire } from 'node:module'
 
 const require = createRequire(path.resolve('repair-web/package.json'))
 const { chromium, expect } = require('@playwright/test')
-const origin = 'http://127.0.0.1:5187'
+const origin = process.env.UI_EVIDENCE_ORIGIN || 'http://127.0.0.1:5187'
+const runName = process.env.UI_EVIDENCE_RUN || 'role-workspaces'
+const reportName = process.env.UI_EVIDENCE_REPORT || 'browser-role-workspaces.json'
 const folder = '.BearWhite/sdlc-workflow/build/archive/category/证据'
 const subjects = [
   ['/worker/tasks', 'WORKER', '我的任务'],
@@ -59,7 +61,8 @@ try {
           }))
           expect(geometry.doc).toBeLessThanOrEqual(geometry.width)
           expect(geometry.icons).toBeGreaterThan(0)
-          const picture = folder + '/视觉截图/role-workspaces/' + route.slice(1).replaceAll('/', '-') + '-' + state + '-' + width + '.png'
+          const picture = folder + '/视觉截图/' + runName + '/' + route.slice(1).replaceAll('/', '-') + '-' + state + '-' + width + '.png'
+          fs.mkdirSync(path.dirname(picture), { recursive: true })
           await page.screenshot({ path: picture, fullPage: true, animations: 'disabled' })
           shots.push({ route, state, width, path: picture, sha256: createHash('sha256').update(fs.readFileSync(picture)).digest('hex') })
           const call = page.waitForRequest(q => q.method() === 'POST' && q.url() === origin + '/api/auth/logout')
@@ -74,7 +77,7 @@ try {
       }
     }
   }
-  fs.writeFileSync(folder + '/browser-role-workspaces.json', JSON.stringify({
+  fs.writeFileSync(path.join(folder, reportName), JSON.stringify({
     browser: browser.version(), mode: 'isolated Edge; synthetic role identity and mocked API',
     capturedAt: new Date().toISOString(), shots, interactions,
   }, null, 2) + '\n')

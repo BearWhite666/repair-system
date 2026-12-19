@@ -58,13 +58,13 @@ function readInventory(markdown) {
     if (cells.length === 0) break
     if (cells.every(c => /^:?-+:?$/.test(c))) continue
     if (cells.length !== 6) throw Error('UI 资产登记行格式无效: ' + line)
-    const [name, file, , status, , declaration] = cells
+    const [name, file, , status, review, declaration] = cells
     if (!name || assets.has(name) || !['未抽离', '已抽离', '已废弃'].includes(status)) throw Error('UI 资产名称重复或状态无效: ' + name)
     const usage = declaration && declaration !== '—' ? declaration.split(';').map(x => x.trim()) : []
     if (status === '已抽离' && !usage.length) throw Error(name + ' 已抽离但未声明必需用处')
     if (status !== '已抽离' && usage.length) throw Error(name + ' 未抽离或已废弃，不能声明必需用处')
     if (new Set(usage).size !== usage.length) throw Error(name + ' 必需用处重复')
-    assets.set(name, { file, usage })
+    assets.set(name, { file, usage, review })
   }
   if (!found || !assets.size) throw Error('缺少 UI 资产登记')
   return assets
@@ -231,16 +231,105 @@ function checkRenderedLibraries(markdown, assets, source, template, records, evi
   return observed.size
 }
 
+/** 从受审页面向内遍历模板和父布局，只收录本功能实际使用的组件。 */
+export function componentUsage(pages, evidence) {
+  const consumers = new Map()
+  const libraryUsage = {}
+  const files = new Set(pages.map(page => page.source))
+  for (const file of files) {
+    for (const row of evidence) {
+      if (row.page !== file) continue
+      if (row.route && !pages.some(page => page.route === row.route)) continue
+      if (!row.component) {
+        libraryUsage[file] ??= []
+        libraryUsage[file].push(row.asset)
+        continue
+      }
+      files.add(row.component)
+      if (!consumers.has(row.asset)) consumers.set(row.asset, [])
+      consumers.get(row.asset).push(row.route ?? file)
+    }
+  }
+  // 组件也可能作为独立路由页出现，路由入口与嵌入它的模板分别记录。
+  for (const { source, route } of pages) {
+    const entry = evidence.find(row => row.component === source)
+    if (!entry) continue
+    if (!consumers.has(entry.asset)) consumers.set(entry.asset, [])
+    consumers.get(entry.asset).push(route)
+  }
+  return { consumers, libraryUsage }
+}
+
+function sameEntries(actual, expected) {
+  return Array.isArray(actual) && actual.length === expected.length && new Set(actual).size === actual.length
+    && expected.every(value => actual.includes(value))
+}
+
+/** 即使视觉结论为 FAIL，也要能从验收报告追溯真实使用、复用和候选规范。 */
+function checkComponentReports(root, source, resolveFile, assets, evidence) {
+  const build = '.BearWhite/sdlc-workflow/build'
+  const dirs = folder => fs.existsSync(path.join(root, folder))
+    ? fs.readdirSync(path.join(root, folder), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
+    : []
+  const active = dirs(build).filter(name => name !== 'archive')
+  const archived = dirs(build + '/archive').filter(name => !active.includes(name)).map(name => 'archive/' + name)
+  const checked = []
+  for (const feature of [...active, ...archived]) {
+    const base = build + '/' + feature + '/证据/UI验收'
+    // 未到 B3 时可没有报告。是否必须出具报告由 SDLC 阶段门禁判断。
+    if (!fs.existsSync(path.join(root, base + '.json'))) continue
+    const { pages, reuse } = JSON.parse(source(base + '.json'))
+    const section = source(base + '.md').split(/^## 组件验收\s*$/m)[1]?.split(/^## /m)[0]
+    const fail = reason => { throw Error(feature + ' 组件验收：' + reason) }
+    if (!section?.includes('待收录') || !section.includes('回归')) fail('正文缺少组件验收、待收录说明或回归结果')
+    if (!Array.isArray(pages) || !pages.length || !Array.isArray(reuse?.components) || !reuse.libraryUsage) fail('缺少页面或组件使用明细')
+    const { consumers, libraryUsage } = componentUsage(pages, evidence)
+    const components = reuse.components.filter(c => c.action !== '页面专属')
+    if (!sameEntries(components.map(c => c.name), [...consumers.keys()])) fail('项目组件清单与模板或父路由不一致')
+    for (const c of components) {
+      const asset = assets.get(c.name)
+      if (c.path !== asset.file || !sameEntries(c.consumers, consumers.get(c.name))) fail(c.name + ' 的使用位置不一致')
+      if (!['直接复用', '扩展复用', '抽离复用', '新增组件'].includes(c.action) || !c.reason?.trim()
+        || !Array.isArray(c.evidence) || !c.evidence.length || !section.includes(c.name)
+        || !section.includes(c.action)) fail(c.name + ' 缺少复用说明或证据')
+      c.evidence.forEach(resolveFile)
+      const candidate = 'docs/pending-specs/' + c.name + '.md'
+      const spec = asset.review.includes(candidate) ? candidate : asset.review.match(/design\.md §8\.\d+/)?.[0]
+      if (!spec || c.spec !== spec || !section.includes(spec)) fail(c.name + ' 缺少候选规范或全局规范引用')
+      if (spec === candidate) {
+        const doc = source(candidate)
+        for (const title of ['尺寸规格', '状态颜色', '交互反馈']) {
+          const part = doc.split('## ' + title)[1]?.split(/^## /m)[0]
+          if (!part?.trim()) fail(candidate + ' 缺少' + title)
+        }
+      } else {
+        const design = source('.BearWhite/sdlc-workflow/ui/design.md')
+        if (!design.includes('### ' + spec.split('§')[1] + ' ')) fail(c.name + ' 引用的规范小节不存在')
+      }
+    }
+    if (!sameEntries(Object.keys(reuse.libraryUsage), Object.keys(libraryUsage))) fail('组件库使用位置不一致')
+    const labels = new Set(section.match(/[A-Za-z][A-Za-z0-9]*/g))
+    for (const [file, controls] of Object.entries(libraryUsage)) {
+      if (!sameEntries(reuse.libraryUsage[file], controls) || !section.includes(path.posix.basename(file))
+        || controls.some(control => !labels.has(control.split(':')[1]))) fail(file + ' 组件库控件清单不一致')
+    }
+    checked.push({ feature, components: components.length, libraryUses: Object.values(libraryUsage).flat().length })
+  }
+  return checked
+}
+
 export function checkReuse(root = project) {
   const rootPath = fs.realpathSync(root)
   const evidence = []
-  function source(relative) {
+  function resolveFile(relative) {
     if (path.posix.isAbsolute(relative) || relative.includes('\\') || path.posix.normalize(relative) !== relative || relative.startsWith('../')) throw Error('无效项目相对路径: ' + relative)
     const realFile = fs.realpathSync(path.resolve(rootPath, relative))
     const inside = path.relative(rootPath, realFile)
     if (inside === '..' || inside.startsWith('..' + path.sep) || path.isAbsolute(inside)) throw Error('路径不在项目内: ' + relative)
-    return fs.readFileSync(realFile, 'utf8')
+    if (!fs.statSync(realFile).isFile()) throw Error('需要项目内普通文件: ' + relative)
+    return realFile
   }
+  const source = relative => fs.readFileSync(resolveFile(relative), 'utf8')
   function template(relative) {
     const { descriptor, errors } = parse(source(relative), { filename: relative })
     if (errors.length || !descriptor.template || descriptor.template.src) throw Error('无有效内联 Vue 模板: ' + relative)
@@ -332,7 +421,8 @@ export function checkReuse(root = project) {
   }
   const libraryComponentCount = checkRenderedLibraries(markdown, assets, source, template, getRoutes(), evidence)
   if (!evidence.length) throw Error('没有组件的可验证用处')
-  return { passed: true, inventory, method: 'bidirectional asset declarations + Vue SFC / TypeScript AST', evidence, libraryComponentCount, limitation: '核对静态模板关系；不判断业务组件重复、运行时可见性或编程式 UI 服务。' }
+  const reports = checkComponentReports(rootPath, source, resolveFile, assets, evidence)
+  return { passed: true, inventory, method: 'bidirectional asset declarations + Vue SFC / TypeScript AST', evidence, libraryComponentCount, reports, limitation: '核对静态模板关系；不判断业务组件重复、运行时可见性或编程式 UI 服务。' }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -343,7 +433,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       fs.mkdirSync(path.resolve(project, out), { recursive: true })
       fs.writeFileSync(path.resolve(project, out, 'ui-reuse-evidence.json'), JSON.stringify(result, null, 2) + '\n')
     }
-    console.log('UI reuse PASS (' + result.evidence.length + ' rendering relationships)')
+    console.log('UI reuse PASS (' + result.evidence.length + ' rendering relationships, ' + result.reports.length + ' component reviews)')
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1

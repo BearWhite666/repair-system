@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, reactive, ref } from 'vue'
+import DirectorySelect from '@/components/DirectorySelect.vue'
+import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
+import trash from '@iconify-icons/ph/trash'
+import AdminPage from '@/components/AdminPage.vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { ElMessage, type ButtonInstance, type FormInstance, type FormRules } from 'element-plus'
@@ -9,11 +13,73 @@ import type { Category, CategoryStatus } from '@/types/category'
 import { landingRoute } from '@/router/landing'
 import { useAuthStore } from '@/stores/auth'
 
+import glyph0 from '@iconify-icons/ph/wrench'
+import glyph1 from '@iconify-icons/ph/drop'
+import glyph2 from '@iconify-icons/ph/lightning'
+import glyph3 from '@iconify-icons/ph/lightbulb'
+import glyph4 from '@iconify-icons/ph/plug'
+import glyph5 from '@iconify-icons/ph/door'
+import glyph6 from '@iconify-icons/ph/armchair'
+import glyph7 from '@iconify-icons/ph/buildings'
+import glyph8 from '@iconify-icons/ph/snowflake'
+import glyph9 from '@iconify-icons/ph/desktop'
+import glyph10 from '@iconify-icons/ph/projector-screen'
+import glyph11 from '@iconify-icons/ph/wifi-high'
+import glyph12 from '@iconify-icons/ph/gear'
+import glyph13 from '@iconify-icons/ph/hammer'
+import glyph14 from '@iconify-icons/ph/squares-four'
+const icons = [
+  { key: 'wrench', label: '通用', glyph: glyph0 },
+  { key: 'drop', label: '水管', glyph: glyph1 },
+  { key: 'lightning', label: '电路', glyph: glyph2 },
+  { key: 'lightbulb', label: '照明', glyph: glyph3 },
+  { key: 'plug', label: '插座', glyph: glyph4 },
+  { key: 'door', label: '门窗', glyph: glyph5 },
+  { key: 'armchair', label: '家具', glyph: glyph6 },
+  { key: 'buildings', label: '楼宇', glyph: glyph7 },
+  { key: 'snowflake', label: '空调', glyph: glyph8 },
+  { key: 'desktop', label: '电脑', glyph: glyph9 },
+  { key: 'projector-screen', label: '投影', glyph: glyph10 },
+  { key: 'wifi-high', label: '网络', glyph: glyph11 },
+  { key: 'gear', label: '设备', glyph: glyph12 },
+  { key: 'hammer', label: '木工', glyph: glyph13 },
+  { key: 'squares-four', label: '其他', glyph: glyph14 },
+]
+function selectedIcon(key?: string) {
+  return icons.find((item) => item.key === key) ?? icons[0]!
+}
+const picking = ref(false)
+function chooseIcon(key: string) {
+  form.icon = key
+  picking.value = false
+}
 const auth = useAuthStore()
 const router = useRouter()
 const rows = ref<Category[]>([])
 const page = ref(1)
-const size = ref(20)
+const size = ref(10)
+const pageSizeOptions = [10, 20, 50].map((value) => ({ value, label: value + ' 条 / 页' }))
+const query = ref('')
+const filter = ref<CategoryStatus | ''>('')
+const tabs = [
+  { label: '全部分类', value: '' },
+  { label: '启用', value: 'ENABLED' },
+  { label: '停用', value: 'DISABLED' },
+] as const
+let timer: ReturnType<typeof setTimeout>
+function search() {
+  clearTimeout(timer)
+  changePage(1)
+}
+function schedule() {
+  clearTimeout(timer)
+  timer = setTimeout(search, 300)
+}
+function switchTab(value: CategoryStatus | '') {
+  filter.value = value
+  search()
+}
+onBeforeUnmount(() => clearTimeout(timer))
 const total = ref(0)
 const loading = ref(false)
 const busy = ref(false)
@@ -29,7 +95,7 @@ const referenced = ref(false)
 const summary = ref<HTMLElement>()
 const formRef = ref<FormInstance>()
 const confirmCancel = ref<ButtonInstance>()
-const form = reactive({ name: '', description: '', sortOrder: 0, status: 'ENABLED' as CategoryStatus })
+const form = reactive({ name: '', description: '', icon: 'wrench', sortOrder: 0, status: 'ENABLED' as CategoryStatus })
 const confirmTitle = computed(() => actionName.value + '分类“' + (confirmRow.value?.name ?? '') + '”')
 const actionName = computed(() => (action.value === 'delete' ? '删除' : action.value === 'ENABLED' ? '启用' : '停用'))
 let requestId = 0
@@ -48,18 +114,6 @@ const rules: FormRules = {
     {
       validator: (_rule, value: string, done) => {
         done([...value.trim()].length > 255 ? new Error('说明最多 255 字') : undefined)
-      },
-      trigger: 'blur',
-    },
-  ],
-  sortOrder: [
-    {
-      validator: (_rule, value: number, done) => {
-        done(
-          !Number.isInteger(value) || value < -2147483648 || value > 2147483647
-            ? new Error('请输入合法整数排序值')
-            : undefined,
-        )
       },
       trigger: 'blur',
     },
@@ -96,7 +150,7 @@ async function load() {
   const id = ++requestId
   loading.value = true
   try {
-    const result = await categoryApi.page(page.value, size.value)
+    const result = await categoryApi.page(page.value, size.value, query.value.trim(), filter.value)
     if (id !== requestId) return false
     total.value = result.total
     const last = Math.max(1, Math.ceil(total.value / size.value))
@@ -118,9 +172,11 @@ async function load() {
 /** 打开当前行的独立草稿。 */
 function open(row?: Category) {
   selected.value = row ? { ...row } : undefined
+  picking.value = false
   Object.assign(form, {
     name: row?.name ?? '',
     description: row?.description ?? '',
+    icon: selectedIcon(row?.icon).key,
     sortOrder: row?.sortOrder ?? 0,
     status: row?.status ?? 'ENABLED',
   })
@@ -182,7 +238,7 @@ async function save() {
     if (selected.value) await categoryApi.update(selected.value, input)
     else await categoryApi.create(input)
     editor.value = false
-    ElMessage.success('分类已保存，按排序值展示')
+    ElMessage.success('分类已保存')
     await load()
   } catch (error) {
     await failed(error)
@@ -226,16 +282,33 @@ onMounted(load)
 
 <template>
   <div>
-    <main class="mx-auto max-w-[1440px] p-4 md:p-6">
-      <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 class="text-page-title font-semibold">故障分类</h1>
-          <p class="mt-2 text-body-sm text-ink-secondary">维护报修分类，统一表单与历史工单中的分类名称。</p>
-        </div>
+    <AdminPage title="故障分类" class="directory">
+      <template #badge
+        ><span class="directory-count">{{ total }}</span></template
+      >
+      <template #actions>
         <el-button type="primary" size="large" :disabled="loading || !!loadError" @click="open()">
-          <Icon icon="ph:plus" class="mr-2 h-4 w-4" aria-hidden="true" />新增分类
+          <Icon icon="ph:plus" class="h-4 w-4" aria-hidden="true" />新增分类
         </el-button>
+      </template>
+      <div class="segments" role="group" aria-label="分类状态">
+        <button v-for="tab in tabs" :key="tab.value" :aria-pressed="filter === tab.value" @click="switchTab(tab.value)">
+          {{ tab.label }}
+        </button>
       </div>
+      <form class="tools" @submit.prevent="search">
+        <el-input
+          v-model="query"
+          aria-label="搜索分类名称"
+          placeholder="搜索分类名称"
+          maxlength="64"
+          clearable
+          @input="schedule"
+        >
+          <template #prefix
+            ><button aria-label="查询"><Icon icon="ph:magnifying-glass" /></button></template
+        ></el-input>
+      </form>
       <div
         v-if="loadError"
         role="alert"
@@ -244,128 +317,111 @@ onMounted(load)
         <span>{{ rows.length ? '数据未刷新。' : '' }}{{ loadError }}</span>
         <el-button :loading="loading" @click="load">重试</el-button>
       </div>
-      <section
-        aria-label="分类列表"
-        :aria-busy="loading"
-        class="overflow-hidden rounded-lg border border-line bg-surface shadow-card"
-      >
-        <div class="flex items-center justify-between border-b border-line-divider px-4 py-3 text-body-sm">
-          <span class="font-medium"
-            >全部分类 <span class="ml-2 font-mono text-ink-caption">{{ total }}</span></span
-          >
-          <span class="text-caption text-ink-caption">按排序值升序</span>
-        </div>
-        <div class="overflow-x-auto" tabindex="0" aria-label="分类表格，可横向滚动">
-          <el-table
-            :data="rows"
-            :cell-style="{ padding: '0' }"
-            :header-cell-style="{ padding: '0' }"
-            row-key="id"
-            class="!w-full [&_.cell]:!py-0 [&_.cell]:!leading-10 [&_thead_.cell]:!leading-9"
-            :empty-text="loadError ? '分类加载失败' : '暂无分类'"
-          >
-            <template #empty>
-              <el-skeleton v-if="loading" animated class="p-6">
-                <template #template>
-                  <div class="grid gap-3 py-2">
-                    <el-skeleton-item v-for="n in 5" :key="n" variant="text" class="!h-4 !w-full" />
+      <section aria-label="分类列表" :aria-busy="loading" class="user-table-card" tabindex="0">
+        <table class="md:min-w-[600px]">
+          <thead class="max-md:sr-only">
+            <tr>
+              <th class="!pl-4 max-md:!h-auto">分类名称</th>
+              <th class="w-1/5">状态</th>
+              <th class="text-right">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="max-md:grid max-md:grid-cols-[1fr_auto] max-md:items-center" v-for="row in rows" :key="row.id">
+              <td class="!pl-4 max-md:!h-auto">
+                <div class="flex items-center gap-3 py-2">
+                  <Icon
+                    :icon="selectedIcon(row.icon).glyph"
+                    aria-hidden="true"
+                    class="h-10 w-10 shrink-0 rounded-xl bg-primary-subtle p-2 text-link"
+                  />
+                  <div class="min-w-0">
+                    <strong class="block font-semibold">{{ row.name }}</strong><small
+                      v-if="row.description"
+                      class="line-clamp-2"
+                      :title="row.description"
+                      >{{ row.description }}</small
+                    >
                   </div>
-                </template>
-              </el-skeleton>
-              <div v-else class="flex flex-col items-center gap-3 py-8">
-                <Icon icon="ph:tray" class="h-12 w-12 text-ink-caption" aria-hidden="true" />
-                <p>{{ loadError ? '分类加载失败' : '暂无分类' }}</p>
-              </div>
-            </template>
-            <el-table-column prop="name" label="分类名称" min-width="150">
-              <template #default="{ row }"
-                ><span class="font-medium">{{ row.name }}</span></template
-              >
-            </el-table-column>
-            <el-table-column label="状态" width="100">
-              <template #default="{ row }">
-                <el-tag
-                  class="!rounded-pill"
-                  :type="row.status === 'ENABLED' ? 'success' : 'info'"
-                  :class="
-                    row.status === 'DISABLED'
-                      ? '!rounded-pill !border-transparent !bg-neutral-bg !text-neutral-fg'
-                      : '!rounded-pill !border-transparent !bg-success-bg !text-success-fg'
-                  "
-                  >{{ row.status === 'ENABLED' ? '启用' : '停用' }}</el-tag
-                >
-              </template>
-            </el-table-column>
-            <el-table-column label="排序" width="85">
-              <template #default="{ row }"
-                ><span class="font-mono">{{ row.sortOrder }}</span></template
-              >
-            </el-table-column>
-            <el-table-column prop="description" label="说明" min-width="180" show-overflow-tooltip>
-              <template #default="{ row }"
-                ><span class="text-ink-secondary">{{ row.description || '—' }}</span></template
-              >
-            </el-table-column>
-            <el-table-column label="操作" width="220">
-              <template #default="{ row }">
-                <div class="flex items-center gap-1">
-                  <el-button
-                    link
-                    type="primary"
-                    class="!m-0 !min-h-11 !px-2 md:!min-h-10"
-                    :disabled="busy || loading || !!loadError"
-                    :aria-label="'编辑' + row.name"
-                    @click="open(row)"
-                    >编辑</el-button
-                  >
-                  <el-button
-                    link
-                    class="!m-0 !min-h-11 !px-2 md:!min-h-10"
+                </div>
+              </td>
+              <td class="max-md:!h-auto max-md:!pr-4">
+                <span class="status" :class="{ off: row.status === 'DISABLED' }">{{
+                  row.status === 'ENABLED' ? '启用' : '停用'
+                }}</span>
+              </td>
+              <td class="md:w-px max-md:col-span-2 max-md:!h-auto max-md:border-none max-md:pb-3">
+                <div class="row-tools whitespace-nowrap max-md:mx-auto">
+                  <button :disabled="busy || loading || !!loadError" :aria-label="'编辑' + row.name" @click="open(row)">
+                    <Icon icon="ph:pencil-simple" />编辑
+                  </button>
+                  <button
                     :disabled="busy || loading || !!loadError"
                     :aria-label="(row.status === 'ENABLED' ? '停用' : '启用') + row.name"
                     @click="ask(row, row.status === 'ENABLED' ? 'DISABLED' : 'ENABLED')"
-                    >{{ row.status === 'ENABLED' ? '停用' : '启用' }}</el-button
                   >
-                  <el-button
-                    link
-                    type="danger"
-                    class="!m-0 !min-h-11 !px-2 md:!min-h-10"
+                    <Icon :icon="row.status === 'ENABLED' ? 'ph:prohibit' : 'ph:check-circle'" />{{
+                      row.status === 'ENABLED' ? '停用' : '启用'
+                    }}
+                  </button>
+                  <button
+                    class="text-danger-fg"
                     :disabled="busy || loading || !!loadError"
                     :aria-label="'删除' + row.name"
                     @click="ask(row, 'delete')"
-                    >删除</el-button
                   >
+                    <Icon :icon="trash" />删除
+                  </button>
                 </div>
-              </template>
-            </el-table-column>
-          </el-table>
-        </div>
-        <p class="px-4 py-2 text-caption text-ink-caption md:hidden">左右滑动表格可查看说明和操作。</p>
-        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line-divider p-4">
-          <span class="text-caption text-ink-caption">停用分类仍保留历史记录</span>
-          <el-pagination
-            :current-page="page"
-            :page-size="size"
-            :total="total"
-            :pager-count="5"
-            layout="prev, pager, next"
-            :disabled="loading || busy"
-            @current-change="changePage"
-          />
-        </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <el-skeleton v-if="loading && !rows.length" animated class="p-6"
+          ><template #template><el-skeleton-item v-for="n in 5" :key="n" variant="text" /></template
+        ></el-skeleton>
+        <p v-else-if="!rows.length" class="py-8 text-center text-ink-caption">
+          {{ loadError ? '分类加载失败' : query || filter ? '没有匹配的分类' : '暂无分类' }}
+        </p>
       </section>
-    </main>
+      <footer class="mt-4 flex flex-wrap items-center gap-2 text-body-sm text-ink-caption">
+        <span class="mr-auto">共 {{ total }} 个分类</span>
+        <DirectorySelect
+          v-model="size"
+          class="directory-select--page"
+          label="每页条数"
+          :options="pageSizeOptions"
+          pill
+          @change="search"
+        />
+        <el-pagination
+          :current-page="page"
+          :page-size="size"
+          :total="total"
+          :pager-count="5"
+          layout="prev, pager, next"
+          :disabled="loading || busy"
+          @current-change="changePage"
+        /></footer
+    ></AdminPage>
 
     <el-dialog
       v-model="editor"
       :title="selected ? '编辑分类' : '新增分类'"
-      width="560px"
-      class="!max-w-[calc(100%-32px)] !rounded-lg !p-6 !max-h-[calc(100dvh-64px)] overflow-y-auto"
+      align-center
+      class="reference-dialog !max-h-[calc(100dvh-64px)] overflow-y-auto"
       modal-class="!bg-[var(--bx-mask-soft)]"
       :close-on-click-modal="false"
       :close-on-press-escape="!busy"
       :show-close="!busy"
     >
+      <template #header="{ titleId }"
+        ><AdminDialogHeading
+          :id="titleId"
+          :title="selected ? '编辑分类' : '新增分类'"
+          :icon="selected ? 'ph:pencil-simple' : 'ph:plus'"
+          subtitle="设置分类名称、说明和图标"
+      /></template>
       <div
         v-if="dialogError"
         ref="summary"
@@ -405,27 +461,31 @@ onMounted(load)
             ><p id="category-description-error" class="el-form-item__error" role="alert">{{ error }}</p></template
           >
         </el-form-item>
-        <el-form-item label="排序值" prop="sortOrder">
-          <el-input-number
-            id="category-sort"
-            v-model="form.sortOrder"
-            :min="-2147483648"
-            :max="2147483647"
-            :precision="0"
-            size="large"
+        <el-form-item label="分类图标">
+          <el-button
             :disabled="busy || stale"
-            :aria-describedby="
-              formRef?.getField('sortOrder')?.validateState === 'error'
-                ? 'category-sort-hint category-sort-error'
-                : 'category-sort-hint'
-            "
-          />
-          <p id="category-sort-hint" class="mt-1 w-full text-caption text-ink-caption">
-            数值越小越靠前，相同值按创建顺序排列。
-          </p>
-          <template #error="{ error }"
-            ><p id="category-sort-error" class="el-form-item__error" role="alert">{{ error }}</p></template
+            :aria-expanded="picking"
+            aria-label="选择分类图标"
+            @click="picking = !picking"
           >
+            <Icon :icon="selectedIcon(form.icon).glyph" class="mr-2 h-5 w-5 text-link" />{{
+              selectedIcon(form.icon).label
+            }}<Icon icon="ph:caret-down" class="ml-2"
+          /></el-button>
+          <div v-if="picking" role="group" aria-label="预设图标" class="mt-2 grid w-full grid-cols-5 gap-1">
+            <button
+              v-for="item in icons"
+              :key="item.key"
+              type="button"
+              :disabled="busy || stale"
+              :aria-pressed="item.key === form.icon"
+              class="flex flex-col items-center rounded-lg py-1 text-caption"
+              :class="item.key === form.icon ? 'bg-primary text-primary-on' : 'text-ink-secondary hover:text-link'"
+              @click="chooseIcon(item.key)"
+            >
+              <Icon :icon="item.glyph" class="h-5 w-5" />{{ item.label }}
+            </button>
+          </div>
         </el-form-item>
         <el-form-item v-if="!selected" label="初始状态">
           <el-radio-group v-model="form.status" :disabled="busy">
@@ -456,7 +516,7 @@ onMounted(load)
       :model-value="!!confirmRow"
       :title="confirmTitle"
       width="400px"
-      class="!max-w-[calc(100%-32px)] !rounded-lg !p-5"
+      class="!max-w-[calc(100%-32px)] !rounded-dialog !p-5"
       modal-class="!bg-[var(--bx-mask-soft)]"
       :close-on-click-modal="false"
       :close-on-press-escape="!busy"
@@ -501,3 +561,30 @@ onMounted(load)
     </el-dialog>
   </div>
 </template>
+
+<style scoped src="./directory.css"></style>
+
+<style scoped>
+.tools :deep(.el-input__wrapper) {
+  min-height: var(--bx-size-control);
+  box-shadow: var(--bx-shadow-input);
+}
+.tools :deep(.is-focus) {
+  box-shadow: var(--bx-shadow-input-focus);
+}
+
+@media (width < 768px) {
+  .tools .el-input {
+    width: 100%;
+  }
+  tr {
+    border-top: 1px solid var(--bx-border-divider);
+  }
+  td {
+    border: none;
+  }
+  .row-tools button {
+    height: var(--bx-size-touch);
+  }
+}
+</style>

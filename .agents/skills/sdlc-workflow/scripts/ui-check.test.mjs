@@ -23,17 +23,33 @@ function fixture(t) {
   const put=(p,data)=>{const target=path.join(root,p);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,data);return target;};
   const design=base+'功能设计.md';
   put(design,'### 3.1 前端 UI 增量\n组件复用表 参考页面\n| 页面 | `/demo` |\n页面 src/Page.vue\n### 3.2 文件增量');
-  put(base+'证据/UI验收.md','设计对照与浏览器测试证据'); put('evidence.txt','源码核对与交互证据');
+  put(base+'证据/UI验收.md','## 组件验收\nShell 直接复用或新增组件，Page.vue 使用 Button。待收录见 docs/pending-specs/Shell.md。回归通过。'); put('evidence.txt','源码核对与交互证据');
   put('src/Page.vue','<Shell />');put('src/Shell.vue','<slot />');
-  put('docs/ui-assets.md','| 名称 | 路径 | 复用场景 | 状态 |\n|---|---|---|---|\n| Shell | `src/Shell.vue` | 页面外壳 | 已抽离 |');
+  put('docs/ui-assets.md', [
+    '| 名称 | 路径 | 复用场景 | 状态 | 规范审查 | 必需用处 |', '|---|---|---|---|---|---|',
+    '| Shell | src/Shell.vue | 页面外壳 | 已抽离 | docs/pending-specs/Shell.md | template:src/Page.vue |', '',
+    '| 库 | 组件 | 实际用处 |', '|---|---|---|', '| example-ui | Button | src/Page.vue |'
+  ].join('\n'));
+  put('docs/pending-specs/Shell.md', ['尺寸规格','状态颜色','交互反馈'].map(title =>
+    '## ' + title + '\n\n| 项目 | 规格 |\n|---|---|\n| 页面外壳 | 测试数据 |\n').join('\n'));
   const evidence=['evidence.txt'];
-  const r={version:2,feature:'demo',status:'PASS',design:{mode:'baseline',baseline:evidence,evidence},automation:['style','unit','browser'].map(kind=>({kind,command:'synthetic fixture command',passed:true,evidence})),sources:[design,'src/Page.vue','src/Shell.vue'].map(p=>({path:p,sha256:hash(path.join(root,p))})),reuse:{passed:true,evidence,components:[{name:'Shell',path:'src/Shell.vue',action:'直接复用',reason:'共享外壳',evidence}]},pages:[{route:'/demo',source:'src/Page.vue',reference:{reason:'首次类型，按设计规范',evidence},consistency:{passed:true,evidence},viewports:[1440,768,390],stateEvidence:{},states:['default'],shots:[1440,768,390].map(width=>{const p=base+`证据/视觉截图/page-${width}.png`;return {state:'default',width,path:p,sha256:hash(put(p,png(width)))};})}],issues:[]};
+  const r={version:2,feature:'demo',status:'PASS',design:{mode:'baseline',baseline:evidence,evidence},automation:['style','unit','browser'].map(kind=>({kind,command:'synthetic fixture command',passed:true,evidence})),sources:[design,'src/Page.vue','src/Shell.vue'].map(p=>({path:p,sha256:hash(path.join(root,p))})),reuse:{passed:true,evidence,libraryUsage:{'src/Page.vue':['example-ui:Button']},components:[{name:'Shell',consumers:['src/Page.vue'],spec:'docs/pending-specs/Shell.md',path:'src/Shell.vue',action:'直接复用',reason:'共享外壳',evidence}]},pages:[{route:'/demo',source:'src/Page.vue',reference:{reason:'首次类型，按设计规范',evidence},consistency:{passed:true,evidence},viewports:[1440,768,390],stateEvidence:{},states:['default'],shots:[1440,768,390].map(width=>{const p=base+`证据/视觉截图/page-${width}.png`;return {state:'default',width,path:p,sha256:hash(put(p,png(width)))};})}],issues:[]};
   const save=()=>put(base+'证据/UI验收.json',JSON.stringify(r));save();
   return {root,base,r,save,put,gaps:()=>checkUi(root,{strict:true}).filter(x=>x.level==='GAP')};
 }
 
 test('complete evidence passes and strict UI CLI exits successfully',t=>{const f=fixture(t);assert.deepEqual(f.gaps(),[]);const result=spawnSync(process.execPath,[fileURLToPath(new URL('./sdlc-check.mjs',import.meta.url)),'--root',f.root,'--ui-only','--json'],{encoding:'utf8'});assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(result.stdout).ok,true);});
 for(const [name,mutate,expected] of [
+  ['missing component narrative even on FAIL', f => {
+    f.r.status='FAIL';
+    f.put(f.base+'证据/UI验收.md','组件登记通过');
+  }, /组件验收/],
+  ['missing consumers', f => delete f.r.reuse.components[0].consumers, /使用位置/],
+  ['omitted project component', f => { f.r.reuse.components=[]; }, /漏记组件/],
+  ['omitted library control', f => { f.r.reuse.libraryUsage={}; }, /漏记库控件/],
+  ['unregistered library control', f => f.r.reuse.libraryUsage['src/Page.vue'].push('example-ui:Missing'), /库控件与登记不一致/],
+  ['missing candidate spec', f => fs.unlinkSync(path.join(f.root, 'docs/pending-specs/Shell.md')), /Shell\.md/],
+  ['empty candidate sections', f => f.put('docs/pending-specs/Shell.md','## 尺寸规格\n| 项 | 值 |\n|---|---|\n| | |'), /缺少尺寸规格/],
   ['failed review',f=>{f.r.status='FAIL';},/FAIL/],
   ['missing viewport',f=>{f.r.pages[0].shots.pop();},/截图缺失/],
   ['missing state evidence',f=>{f.r.pages[0].states.push('loading');},/证据路径/],
@@ -132,4 +148,33 @@ test('only the current report filename satisfies the UI gate', t => {
   const f=fixture(t);
   fs.renameSync(path.join(f.root,f.base+'证据/UI验收.json'),path.join(f.root,f.base+'证据/previous-report.json'));
   assert(f.gaps().some(x=>x.msg.includes('缺少结构化')));
+});
+
+test('approved components point at the actual design section after candidate removal', t => {
+  const f=fixture(t);
+  const registry='docs/ui-assets.md';
+  const spec='docs/pending-specs/Shell.md';
+  fs.unlinkSync(path.join(f.root,spec));
+  f.put(registry, fs.readFileSync(path.join(f.root,registry),'utf8').replace(spec,'design.md §8.2'));
+  f.r.reuse.components[0].spec='design.md §8.2';
+  f.put(f.base+'证据/UI验收.md','## 组件验收\nShell 直接复用 design.md §8.2，Page.vue 使用 Button。无待收录。回归通过。');
+  const design='.BearWhite/sdlc-workflow/ui/design.md';
+  f.put(design,'### 8.1 Button');
+  f.save();
+  assert.match(f.gaps()[0].msg,/规范小节不存在/);
+  f.put(design,'### 8.2 Shell');
+  assert.deepEqual(f.gaps(),[]);
+});
+
+test('native-only pages declare the empty scope without fake components', t => {
+  const f=fixture(t);
+  f.put('docs/ui-assets.md','');
+  f.put('src/Page.vue','<main>Native</main>');
+  f.r.sources=f.r.sources.filter(row=>row.path!=='src/Shell.vue');
+  f.r.sources[1].sha256=hash(path.join(f.root,'src/Page.vue'));
+  f.r.reuse.components=[];
+  f.r.reuse.libraryUsage={};
+  f.put(f.base+'证据/UI验收.md','## 组件验收\n仅原生元素，无项目组件、无库控件、无待收录。回归通过。');
+  f.save();
+  assert.deepEqual(f.gaps(),[]);
 });

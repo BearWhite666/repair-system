@@ -13,9 +13,13 @@ export interface User {
   phone: string | null
   department: string | null
   building: string | null
+  buildingCode?: string | null
+  currentOrgCode?: string | null
   status: AccountStatus
   role: Role
   version: number
+  personType: PersonType | null
+  lastLoginAt: string | null
   mustChangePassword: boolean
 }
 
@@ -24,6 +28,14 @@ export interface Organization {
   collegeId: string
   collegeName: string
   departmentName: string
+  personType?: PersonType | null
+}
+
+export interface BuildingOption {
+  buildingCode: string
+  campusName: string
+  zoneName: string | null
+  buildingName: string
 }
 
 export interface Page<T> {
@@ -38,8 +50,9 @@ export interface UserInput {
   displayName: string
   role: Role
   phone?: string
-  building?: string
-  department?: string
+  buildingCode?: string
+  clearBuilding?: boolean
+  currentOrgCode?: string
   status?: AccountStatus
   personType?: PersonType
   startYear?: number
@@ -67,7 +80,15 @@ export interface ImportRow {
 
 const root = '/admin/users'
 
-export async function users(params: { page: number; size: number; q?: string; role?: string; status?: string }) {
+export async function users(params: {
+  page: number
+  size: number
+  personType?: string
+  department?: string
+  q?: string
+  role?: string
+  status?: string
+}) {
   return (await http.get<ApiResponse<Page<User>>>(root, { params })).data.data
 }
 
@@ -77,6 +98,10 @@ export async function getUser(id: string) {
 
 export async function organizations() {
   return (await http.get<ApiResponse<Organization[]>>(root + '/numbering-options')).data.data
+}
+
+export async function buildingOptions() {
+  return (await http.get<ApiResponse<BuildingOption[]>>(root + '/building-options')).data.data
 }
 
 export async function createUser(input: UserInput) {

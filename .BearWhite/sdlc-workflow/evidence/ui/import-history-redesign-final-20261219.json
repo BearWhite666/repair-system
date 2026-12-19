@@ -1,0 +1,27 @@
+{
+  "scope": "导入用户独立页；沿用上传弹窗。均使用合成数据。",
+  "recordedAt": "2026-12-19T12:08:09.968Z",
+  "playwright": {
+    "passed": 10,
+    "output": "e2e/users.spec.ts 597ms\n[WebServer] (node:37804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] (node:41220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n\nRunning 10 tests using 2 workers\n\n(node:18584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:63520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok  2 [desktop] › e2e\\users.spec.ts:41:3 › user management and import layout at 1920 (25.0s)\n  ok  1 [desktop] › e2e\\users.spec.ts:41:3 › user management and import layout at 1440 (29.9s)\n  ok  3 [desktop] › e2e\\users.spec.ts:41:3 › user management and import layout at 768 (20.2s)\n  ok  4 [desktop] › e2e\\users.spec.ts:41:3 › user management and import layout at 390 (20.3s)\n  ok  6 [desktop] › e2e\\users.spec.ts:851:3 › classic scrollbar › keeps the directory width when column settings opens and closes (3.9s)\n  ok  7 [desktop] › e2e\\users.spec.ts:901:3 › selects typed affiliations and a building leaf at 1440 (4.7s)\n  ok  5 [desktop] › e2e\\users.spec.ts:577:1 › 目录筛选、批量操作与部分失败反馈 (17.0s)\n  ok  8 [desktop] › e2e\\users.spec.ts:901:3 › selects typed affiliations and a building leaf at 390 (4.2s)\n  ok  9 [desktop] › e2e\\users.spec.ts:901:3 › selects typed affiliations and a building leaf at 1024 (4.1s)\n  ok 10 [desktop] › e2e\\users.spec.ts:1035:1 › standalone import retries history, preserves pagination, and stops closed task polling (3.3s)\n\n  10 passed (1.2m)\n"
+  },
+  "collector": {
+    "auth": {
+      "shots": 36,
+      "interactions": 12,
+      "failures": 0
+    },
+    "category": {
+      "shots": 46,
+      "interactions": 7,
+      "failures": 0
+    },
+    "users": {
+      "shots": 93,
+      "interactions": 13,
+      "failures": 0
+    }
+  },
+  "automation": ".BearWhite/sdlc-workflow/evidence/ui/import-history-redesign-final-20261219-checks.json",
+  "approval": "确认了参考方案；实现截图待验收。"
+}

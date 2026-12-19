@@ -1,3 +1,20 @@
+import pencilSimple from '@iconify-icons/ph/pencil-simple'
+import magnifyingGlass from '@iconify-icons/ph/magnifying-glass'
+import slidersHorizontal from '@iconify-icons/ph/sliders-horizontal'
+import downloadSimple from '@iconify-icons/ph/download-simple'
+import xCircle from '@iconify-icons/ph/x-circle'
+import fileCsv from '@iconify-icons/ph/file-csv'
+import caretDown from '@iconify-icons/ph/caret-down'
+import caretRight from '@iconify-icons/ph/caret-right'
+import calendarBlank from '@iconify-icons/ph/calendar-blank'
+import clipboardText from '@iconify-icons/ph/clipboard-text'
+import check from '@iconify-icons/ph/check'
+import clock from '@iconify-icons/ph/clock'
+import arrowCounterClockwise from '@iconify-icons/ph/arrow-counter-clockwise'
+import bell from '@iconify-icons/ph/bell'
+import question from '@iconify-icons/ph/question'
+import sun from '@iconify-icons/ph/sun'
+import moon from '@iconify-icons/ph/moon'
 import { addIcon } from '@iconify/vue'
 import buildings from '@iconify-icons/ph/buildings'
 import checkCircle from '@iconify-icons/ph/check-circle'
@@ -19,12 +36,30 @@ import timer from '@iconify-icons/ph/timer'
 import tray from '@iconify-icons/ph/tray'
 import uploadSimple from '@iconify-icons/ph/upload-simple'
 import userCircle from '@iconify-icons/ph/user-circle'
+import userPlus from '@iconify-icons/ph/user-plus'
 import users from '@iconify-icons/ph/users'
 import warningCircle from '@iconify-icons/ph/warning-circle'
 import wrench from '@iconify-icons/ph/wrench'
 
 /** Register the project's existing Phosphor icons before rendering, including offline sessions. */
 const icons = {
+  'pencil-simple': pencilSimple,
+  'magnifying-glass': magnifyingGlass,
+  'sliders-horizontal': slidersHorizontal,
+  'download-simple': downloadSimple,
+  'x-circle': xCircle,
+  'file-csv': fileCsv,
+  'caret-down': caretDown,
+  'caret-right': caretRight,
+  'calendar-blank': calendarBlank,
+  'clipboard-text': clipboardText,
+  check,
+  clock,
+  'arrow-counter-clockwise': arrowCounterClockwise,
+  bell: bell,
+  question: question,
+  sun,
+  moon,
   buildings,
   'check-circle': checkCircle,
   devices,
@@ -45,6 +80,7 @@ const icons = {
   tray,
   'upload-simple': uploadSimple,
   'user-circle': userCircle,
+  'user-plus': userPlus,
   users,
   'warning-circle': warningCircle,
   wrench,

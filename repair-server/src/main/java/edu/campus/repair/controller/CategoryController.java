@@ -36,11 +36,13 @@ public class CategoryController {
         return ApiResponse.ok(service.listEnabled());
     }
 
-    /** @param page 页码 @param size 页大小 @return 管理分页 */
+    /** @param page 页码 @param size 页大小 @param q 名称 @param status 状态 @return 管理分页 */
     @GetMapping("/api/admin/categories")
     public ApiResponse<PageResult<CategoryView>> page(@RequestParam(defaultValue = "1") int page,
-                                                     @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.page(page, size));
+                                                     @RequestParam(defaultValue = "20") int size,
+                                                     @RequestParam(defaultValue = "") String q,
+                                                     @RequestParam(defaultValue = "") String status) {
+        return ApiResponse.ok(service.page(page, size, q, status));
     }
 
     /** @param request 输入 @param user 操作人 @return 新分类 */

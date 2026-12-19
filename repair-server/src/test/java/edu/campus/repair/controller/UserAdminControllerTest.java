@@ -31,6 +31,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -53,15 +54,64 @@ class UserAdminControllerTest {
     @BeforeEach
     void init() {
         for (String table : List.of("user_import_job", "audit_log", "user_role", "user_profile", "user_account",
-                "college_number_sequence", "user_numbering_org", "role_permission", "role")) {
+                "college_number_sequence", "user_building_option", "user_numbering_org", "role_permission", "role")) {
             jdbc.update("DELETE FROM " + table);
         }
         jdbc.update("INSERT INTO role(id,code,name) VALUES(1,'ADMIN','Admin'),(2,'REPORTER','Reporter'),(3,'WORKER','Worker')");
         jdbc.update("""
-                INSERT INTO user_numbering_org(org_code,college_id,college_name,department_name)
-                VALUES ('0317','c1','College 1','Dept 1'),('0842','c1','College 1','Dept 2'),
-                       ('0760','c2','College 2','Dept 3')
+                INSERT INTO user_numbering_org(org_code,college_id,college_name,department_name,person_type)
+                VALUES ('0317','c1','College 1','Dept 1','STAFF'),('0842','c1','College 1','Dept 2','STAFF'),
+                       ('0760','c2','College 2','Dept 3','STUDENT')
                 """);
+    }
+
+    /** Typed catalogs change current affiliation without changing the issued account. */
+    @Test
+    void profileCatalogsPreserveIssuedNumberAndLegacyValues() throws Exception {
+        String number = make("STUDENT", "REPORTER", "0760");
+        var id = jdbc.queryForObject("SELECT user_id FROM user_profile WHERE employee_no=?", Long.class, number);
+        String url = "/api/admin/users/" + id;
+        jdbc.update("UPDATE user_profile SET building='Legacy building' WHERE user_id=?", id);
+        jdbc.update("INSERT INTO user_numbering_org(org_code,college_id,college_name,department_name,person_type) VALUES ('0761','c2','College 2','New Dept','STUDENT')");
+        jdbc.update("INSERT INTO user_building_option(building_code,campus_name,zone_name,building_name,active) VALUES ('b1','North','Residence','Building A',TRUE),('b2','South',NULL,'Building A',FALSE)");
+        mvc.perform(as(get("/api/admin/users/building-options"), "ADMIN")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(1)).andExpect(jsonPath("$.data[0].buildingCode").value("b1"));
+        mvc.perform(as(get("/api/admin/users/building-options"), "WORKER")).andExpect(status().isForbidden());
+        var input = new java.util.HashMap<String, Object>();
+        input.put("version", 0);
+        input.put("username", "fixture");
+        input.put("displayName", "Fixture");
+        input.put("role", "REPORTER");
+        input.put("currentOrgCode", "0317");
+        mvc.perform(as(put(url), "ADMIN").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(input)))
+                .andExpect(status().isBadRequest());
+        input.remove("currentOrgCode");
+        input.put("buildingCode", "b2");
+        mvc.perform(as(put(url), "ADMIN").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(input)))
+                .andExpect(status().isBadRequest());
+        input.put("buildingCode", "campus-North");
+        mvc.perform(as(put(url), "ADMIN").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(input)))
+                .andExpect(status().isBadRequest());
+        input.remove("buildingCode");
+        mvc.perform(as(put(url), "ADMIN").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(input)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.building").value("Legacy building"));
+        input.put("version", 1);
+        input.put("currentOrgCode", "0761");
+        input.put("buildingCode", "b1");
+        mvc.perform(as(put(url), "ADMIN").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(input)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.employeeNo").value(number))
+                .andExpect(jsonPath("$.data.orgCode").value("0760"))
+                .andExpect(jsonPath("$.data.currentOrgCode").value("0761"))
+                .andExpect(jsonPath("$.data.buildingCode").value("b1"));
+        mvc.perform(as(put(url), "ADMIN").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(input)))
+                .andExpect(status().isConflict());
+        input.put("version", 2);
+        input.remove("buildingCode");
+        input.remove("currentOrgCode");
+        input.put("clearBuilding", true);
+        mvc.perform(as(put(url), "ADMIN").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(input)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.building").doesNotExist())
+                .andExpect(jsonPath("$.data.currentOrgCode").value("0761"));
     }
 
     /** Exercise authorization, opaque organization mapping, first-change and reset through actual requests. */
@@ -69,11 +119,18 @@ class UserAdminControllerTest {
     void createSignInResetAndDisable() throws Exception {
         mvc.perform(as(get("/api/admin/users"), "WORKER")).andExpect(status().isForbidden());
         String first = make("STAFF", "WORKER", "0317");
+        mvc.perform(as(get("/api/admin/users").param("personType", "STAFF")
+                        .param("department", "Dept 1").param("q", first), "ADMIN"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(1));
+        mvc.perform(as(get("/api/admin/users").param("department", "Dept 2").param("q", first), "ADMIN"))
+                .andExpect(jsonPath("$.data.total").value(0));
+        mvc.perform(as(get("/api/admin/users").param("personType", "OTHER"), "ADMIN"))
+                .andExpect(status().isBadRequest());
         String second = make("STAFF", "WORKER", "0842");
         String third = make("STUDENT", "REPORTER", "0760");
-        assertThat(first).isEqualTo("E-2026-0317-00001");
-        assertThat(second).isEqualTo("E-2026-0842-00002");
-        assertThat(third).isEqualTo("S-2026-0760-00001");
+        assertThat(first).isEqualTo("2026031700001");
+        assertThat(second).isEqualTo("2026084200002");
+        assertThat(third).isEqualTo("2026076000001");
 
         String firstToken = login(first, first);
         mvc.perform(get("/api/categories").header("Authorization", "Bearer " + firstToken))

@@ -1,6 +1,6 @@
 /* ============================================================
    校园报修平台 · 全局 Token
-   唯一来源：.BearWhite/sdlc-workflow/ui/design.md v1.0
+   唯一来源：.BearWhite/sdlc-workflow/ui/design.md v2.0
    消费方：Tailwind 映射、Element Plus 覆盖、Vue 组件
    ============================================================ */
 
@@ -72,43 +72,70 @@
 :root,
 [data-theme='light'] {
   /* 品牌 */
-  --bx-color-primary: var(--bx-blue-600);
-  --bx-color-primary-hover: var(--bx-blue-700);
-  --bx-color-primary-active: var(--bx-blue-800);
-  --bx-color-primary-subtle: var(--bx-blue-50);
+  --bx-color-primary: #0071e3;
+  --bx-color-primary-hover: color-mix(in srgb, var(--bx-color-primary), black 6%);
+  --bx-color-primary-active: color-mix(in srgb, var(--bx-color-primary), black 12%);
+  --bx-color-primary-subtle: #e2efff;
   --bx-color-on-primary: #ffffff;
   --bx-color-secondary: var(--bx-blue-500);
-  --bx-color-link: var(--bx-blue-600);
+  --bx-color-link: #0067cb;
   --bx-color-ring: rgba(37, 99, 235, 0.28);
 
   /* 表面 */
-  --bx-color-bg: var(--bx-slate-50);
-  --bx-color-surface: #ffffff;
-  --bx-color-surface-header: #ffffff;
-  --bx-color-surface-sidebar: #ffffff;
-  --bx-color-surface-sunken: var(--bx-slate-100);
-  --bx-color-input-bg: var(--bx-slate-50);
-  --bx-color-th-bg: #fbfcfe;
-  --bx-color-row-hover: var(--bx-slate-50);
-  --bx-color-nav-active-bg: var(--bx-blue-50);
-  --bx-color-popover: #ffffff;
+  --bx-color-bg: #fbfbfded;
+  color-scheme: light;
+  --bx-color-field: #fff;
+  --bx-color-soft: #e9ebf0;
+  --bx-color-directory-count: #ebebef;
+  --bx-color-directory-secondary: #ececf0;
+  --bx-color-directory-row-tools: #f3f4f6;
+  --bx-color-upload-idle: #f5f9ff;
+  --bx-color-row-selected: #f2f7ff;
+  --bx-sidebar-gradient:
+    radial-gradient(ellipse at 0 15%, #cfdef8, transparent 39%),
+    radial-gradient(ellipse at 5% 95%, #e1daff, transparent 38%), #f5f5f7;
+  --bx-color-surface: #fff;
+  --bx-color-surface-header: #fbfbfdf5;
+  --bx-color-surface-sidebar: #ffffff6b;
+  --bx-color-surface-sunken: #eaeaf0;
+  --bx-color-input-bg: #ededef;
+  --bx-color-picker-trigger: #ededef;
+  --bx-color-picker-text: #242426;
+  --bx-color-picker-panel: #fffffffa;
+  --bx-border-picker: #11182718;
+  --bx-color-picker-search: #888da51a;
+  --bx-color-picker-hover: #848ca322;
+  --bx-color-picker-selected-bg: #007aff17;
+  --bx-color-picker-selected-text: #0065d6;
+  --bx-shadow-picker: 0 12px 34px #14224323, 0 2px 6px #1422430d;
+  --bx-shadow-picker-trigger: 0 0 0 2px #2385f5;
+  --bx-shadow-picker-search: 0 0 0 3px #2586ff38;
+  --bx-shadow-picker-option: inset 0 0 0 2px #2385f5;
+  --bx-color-th-bg: #f6f6f8;
+  --bx-color-row-hover: #f7f9fd;
+  --bx-color-nav-active-bg: #007aff1a;
+  --bx-color-nav-active-text: #0066cf;
+  --bx-color-nav-child-bg: #1681ff13;
+  --bx-color-nav-child-text: #1979da;
+  --bx-color-nav-icon: #0675ec;
+  --bx-color-popover: #f6f7fa;
 
   /* 文字 */
-  --bx-text-primary: var(--bx-slate-800);
-  --bx-text-secondary: var(--bx-slate-600);
-  --bx-text-caption: var(--bx-slate-500);
+  --bx-text-primary: #1d1d1f;
+  --bx-text-secondary: #414958;
+  --bx-text-caption: #626977;
   --bx-text-disabled: var(--bx-slate-400);
   --bx-text-on-primary: #ffffff;
-  --bx-text-link: var(--bx-blue-600);
+  --bx-text-link: var(--bx-color-link);
   --bx-text-inverse: #ffffff;
 
   /* 边框 */
   --bx-border-default: var(--bx-slate-200);
   --bx-border-strong: var(--bx-slate-300);
-  --bx-border-divider: var(--bx-slate-100);
+  --bx-border-divider: #0000000c;
   --bx-border-input: var(--bx-slate-500);
   --bx-border-input-hover: var(--bx-slate-600);
-  --bx-border-focus: var(--bx-blue-600);
+  --bx-border-focus: var(--bx-color-link);
   --bx-border-danger: var(--bx-red-600);
 
   /* 功能色 */
@@ -118,7 +145,12 @@
   --bx-color-warning: var(--bx-amber-600);
   --bx-color-warning-fg: var(--bx-amber-700);
   --bx-color-warning-bg: var(--bx-amber-100);
-  --bx-color-danger: var(--bx-red-600);
+  --bx-color-danger: #db3837;
+  --bx-color-danger-hover: color-mix(in srgb, var(--bx-color-danger), black 6%);
+  --bx-color-danger-active: color-mix(in srgb, var(--bx-color-danger), black 12%);
+  --bx-gradient-admin-scene: var(--bx-sidebar-gradient);
+  --bx-gradient-panel:
+    linear-gradient(var(--bx-color-surface-sidebar), var(--bx-color-surface-sidebar)), var(--bx-sidebar-gradient);
   --bx-color-danger-fg: var(--bx-red-700);
   --bx-color-danger-bg: var(--bx-red-100);
   --bx-color-info: var(--bx-sky-700);
@@ -128,18 +160,18 @@
   --bx-color-neutral-bg: var(--bx-slate-150);
 
   /* 遮罩 */
-  --bx-mask-soft: rgba(15, 23, 42, 0.45);
+  --bx-mask-soft: #12203b35;
   --bx-mask-strong: rgba(15, 23, 42, 0.65);
 
   /* 阴影 */
-  --bx-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --bx-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --bx-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
-  --bx-shadow-focus: 0 0 0 3px var(--bx-color-ring);
+  --bx-shadow-sm: 0 3px 16px #00000005;
+  --bx-shadow-md: 0 8px 28px #0917301a;
+  --bx-shadow-lg: 0 24px 80px #0917303b, 0 4px 12px #0917300d;
+  --bx-shadow-focus: 0 0 0 2px var(--bx-color-surface), 0 0 0 4px var(--bx-border-focus);
   --bx-shadow-input: 0 0 0 1px var(--bx-border-input) inset;
   --bx-shadow-input-hover: 0 0 0 1px var(--bx-border-input-hover) inset;
   --bx-shadow-input-focus: 0 0 0 1px var(--bx-border-focus) inset;
-  --bx-shadow-input-success: 0 0 0 1px var(--bx-color-success) inset;
+  --bx-shadow-input-success: 0 0 0 1px var(--bx-color-success-fg) inset;
   --bx-shadow-input-error: 0 0 0 1px var(--bx-color-danger) inset;
   --bx-shadow-input-disabled: 0 0 0 1px var(--bx-border-default) inset;
   --bx-shadow-input-danger: 0 0 0 1px var(--bx-border-danger) inset;
@@ -148,40 +180,60 @@
 /* ---------- 3. 语义 Token · Dark ---------- */
 [data-theme='dark'],
 html.dark {
-  --bx-color-primary: var(--bx-blue-600);
-  --bx-color-primary-hover: var(--bx-blue-500);
-  --bx-color-primary-active: var(--bx-blue-700);
-  --bx-color-primary-subtle: var(--bx-blue-900);
+  --bx-color-primary: #0071e3;
+  --bx-color-primary-hover: color-mix(in srgb, var(--bx-color-primary), black 6%);
+  --bx-color-primary-active: color-mix(in srgb, var(--bx-color-primary), black 12%);
+  --bx-color-primary-subtle: #223c5d;
   --bx-color-on-primary: #ffffff;
   --bx-color-secondary: var(--bx-blue-500);
-  --bx-color-link: var(--bx-blue-400);
+  --bx-color-link: #82baff;
   --bx-color-ring: rgba(96, 165, 250, 0.38);
 
-  --bx-color-bg: var(--bx-navy-950);
-  --bx-color-surface: var(--bx-navy-900);
-  --bx-color-surface-header: var(--bx-navy-900);
-  --bx-color-surface-sidebar: var(--bx-navy-900);
-  --bx-color-surface-sunken: var(--bx-slate-900);
-  --bx-color-input-bg: var(--bx-navy-950);
-  --bx-color-th-bg: var(--bx-slate-900);
-  --bx-color-row-hover: var(--bx-navy-800);
-  --bx-color-nav-active-bg: var(--bx-blue-900);
-  --bx-color-popover: var(--bx-navy-900);
+  --bx-color-bg: #11141c;
+  color-scheme: dark;
+  --bx-color-field: #2d323e;
+  --bx-color-soft: #3c4250;
+  --bx-color-directory-count: #3c4250;
+  --bx-color-directory-secondary: #3c4250;
+  --bx-color-directory-row-tools: #ffffff0e;
+  --bx-color-upload-idle: #262f40;
+  --bx-color-row-selected: #223c5d;
+  --bx-sidebar-gradient: linear-gradient(140deg, #1c2b44, #161725);
+  --bx-color-surface: #202531;
+  --bx-color-surface-header: #11141cf5;
+  --bx-color-surface-sidebar: #ffffff04;
+  --bx-color-surface-sunken: #2b3140;
+  --bx-color-input-bg: #2b3140;
+  --bx-color-picker-trigger: #2b3140;
+  --bx-color-picker-text: #e2e7f3;
+  --bx-color-picker-panel: #282d39fa;
+  --bx-border-picker: #ffffff20;
+  --bx-color-picker-selected-bg: #25456c;
+  --bx-color-picker-selected-text: #b4daff;
+  --bx-shadow-picker: 0 12px 32px #0006;
+  --bx-color-th-bg: #2b3140;
+  --bx-color-row-hover: #282f3e;
+  --bx-color-nav-active-bg: #223d60;
+  --bx-color-nav-active-text: #a4d0ff;
+  --bx-color-nav-child-bg: #1681ff26;
+  --bx-color-nav-child-text: #a4d0ff;
+  --bx-color-nav-icon: #82baff;
+  --bx-color-popover: #222630;
 
-  --bx-text-primary: var(--bx-slate-50);
-  --bx-text-secondary: var(--bx-slate-300);
-  --bx-text-caption: var(--bx-slate-400);
+  --bx-text-primary: #f4f5fa;
+  --bx-text-secondary: #d0d7e4;
+  --bx-text-caption: #b0bbce;
   --bx-text-disabled: var(--bx-slate-500);
   --bx-text-on-primary: #ffffff;
-  --bx-text-link: var(--bx-blue-400);
+  --bx-text-link: var(--bx-color-link);
   --bx-text-inverse: var(--bx-navy-950);
 
   --bx-border-default: var(--bx-slate-700);
   --bx-border-strong: var(--bx-slate-600);
-  --bx-border-divider: var(--bx-slate-800);
+  --bx-border-divider: #ffffff14;
   --bx-border-input: var(--bx-slate-400);
   --bx-border-input-hover: var(--bx-slate-300);
-  --bx-border-focus: var(--bx-blue-400);
+  --bx-border-focus: var(--bx-color-link);
   --bx-border-danger: var(--bx-red-500);
 
   --bx-color-success: var(--bx-green-500);
@@ -190,7 +242,12 @@ html.dark {
   --bx-color-warning: var(--bx-amber-500);
   --bx-color-warning-fg: var(--bx-amber-400);
   --bx-color-warning-bg: rgba(245, 158, 11, 0.16);
-  --bx-color-danger: var(--bx-red-500);
+  --bx-color-danger: #db3837;
+  --bx-color-danger-hover: color-mix(in srgb, var(--bx-color-danger), black 6%);
+  --bx-color-danger-active: color-mix(in srgb, var(--bx-color-danger), black 12%);
+  --bx-gradient-admin-scene: var(--bx-sidebar-gradient);
+  --bx-gradient-panel:
+    linear-gradient(var(--bx-color-surface-sidebar), var(--bx-color-surface-sidebar)), var(--bx-sidebar-gradient);
   --bx-color-danger-fg: var(--bx-red-400);
   --bx-color-danger-bg: rgba(239, 68, 68, 0.16);
   --bx-color-info: var(--bx-sky-400);
@@ -199,17 +256,17 @@ html.dark {
   --bx-color-neutral-fg: var(--bx-slate-300);
   --bx-color-neutral-bg: rgba(148, 163, 184, 0.16);
 
-  --bx-mask-soft: rgba(0, 0, 0, 0.6);
+  --bx-mask-soft: #00000066;
   --bx-mask-strong: rgba(0, 0, 0, 0.75);
 
-  --bx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --bx-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
-  --bx-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
-  --bx-shadow-focus: 0 0 0 3px var(--bx-color-ring);
+  --bx-shadow-sm: 0 1px 3px #00000024;
+  --bx-shadow-md: 0 8px 28px #00000040;
+  --bx-shadow-lg: 0 24px 80px #00000066, 0 4px 12px #00000026;
+  --bx-shadow-focus: 0 0 0 2px var(--bx-color-surface), 0 0 0 4px var(--bx-border-focus);
   --bx-shadow-input: 0 0 0 1px var(--bx-border-input) inset;
   --bx-shadow-input-hover: 0 0 0 1px var(--bx-border-input-hover) inset;
   --bx-shadow-input-focus: 0 0 0 1px var(--bx-border-focus) inset;
-  --bx-shadow-input-success: 0 0 0 1px var(--bx-color-success) inset;
+  --bx-shadow-input-success: 0 0 0 1px var(--bx-color-success-fg) inset;
   --bx-shadow-input-error: 0 0 0 1px var(--bx-color-danger) inset;
   --bx-shadow-input-disabled: 0 0 0 1px var(--bx-border-default) inset;
   --bx-shadow-input-danger: 0 0 0 1px var(--bx-border-danger) inset;
@@ -217,15 +274,17 @@ html.dark {
 
 /* ---------- 4. 字体 ---------- */
 :root {
-  --bx-font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  --bx-font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --bx-font-mono: 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
   --bx-font-number: var(--bx-font-mono);
 
   --bx-text-12: 12px;
   --bx-text-13: 13px;
   --bx-text-14: 14px;
+  --bx-text-15: 15px;
   --bx-text-16: 16px;
   --bx-text-18: 18px;
+  --bx-text-19: 19px;
   --bx-text-20: 20px;
   --bx-text-24: 24px;
   --bx-text-28: 28px;
@@ -249,7 +308,47 @@ html.dark {
 /* ---------- 5. 间距 ---------- */
 :root {
   --bx-space-1: 4px;
+  --bx-space-half: 2px;
   --bx-space-compact: 6px;
+  --bx-color-columns-symbol: #1884ff1c;
+  --bx-color-dialog-danger-symbol: #ff47471a;
+  --bx-color-columns-switch-off: #9299a766;
+  --bx-color-columns-switch-on: #007aff;
+  --bx-shadow-columns-knob: 0 1px 4px #0003;
+  --bx-columns-heading-height: 48px;
+  --bx-columns-row-height: 50px;
+  --bx-columns-track-width: 36px;
+  --bx-columns-track-height: 22px;
+  --bx-columns-knob-size: 16px;
+  --bx-columns-knob-travel: 14px;
+  --bx-columns-toggle-duration: 180ms;
+  --bx-radius-columns-symbol: 14px;
+  --bx-radius-columns-pane: 15px;
+  --bx-space-columns-track: 3px;
+  --bx-space-columns-actions: 9px;
+  --bx-space-columns-label-gap: 10px;
+  --bx-space-columns-header: 22px;
+  --bx-space-columns-footer: 23px;
+  --bx-picker-organization-width: 162px;
+  --bx-picker-width: 246px;
+  --bx-picker-height: 320px;
+  --bx-picker-blur: 20px;
+  --bx-picker-duration: 200ms;
+  --bx-picker-search-height: 34px;
+  --bx-picker-option-height: 35px;
+  --bx-radius-picker-option: 9px;
+  --bx-radius-upload: 17px;
+  --bx-space-picker-padding: 7px;
+  --bx-space-picker-trigger-padding: 15px;
+  --bx-space-picker-search-padding: 10px;
+  --bx-space-picker-option-padding: 11px;
+  --bx-border-checkbox: var(--bx-text-caption);
+  --bx-color-bulk-count-bg: var(--bx-border-divider);
+  --bx-color-status-off: var(--bx-text-disabled);
+  --bx-radius-checkbox: 4px;
+  --bx-radius-round: 50%;
+  --bx-space-segment-inset: 3px;
+  --bx-space-action-caption: 5px;
   --bx-space-2: 8px;
   --bx-space-3: 12px;
   --bx-space-4: 16px;
@@ -260,7 +359,32 @@ html.dark {
   --bx-space-12: 48px;
   --bx-space-16: 64px;
 
-  --bx-page-padding: 24px;
+  --bx-sidebar-mini: 78px;
+  --bx-sidebar-wide: 236px;
+  --bx-space-admin-wide: 46px;
+  --bx-space-directory-primary: 19px;
+  --bx-space-nav-inline: 14px;
+  --bx-space-nav-group: 26px;
+  --bx-nav-item-height: 42px;
+  --bx-nav-child-height: 34px;
+  --bx-radius-nav: 9px;
+  --bx-size-option: 36px;
+  --bx-size-control: 37px;
+  --bx-size-field: 42px;
+  --bx-size-tool: 38px;
+  --bx-size-pager: 32px;
+  --bx-size-touch: 44px;
+  --bx-table-row: 70px;
+  --bx-radius-control: 10px;
+  --bx-radius-group: 11px;
+  --bx-radius-table: 18px;
+  --bx-radius-dialog: 23px;
+  --bx-text-page: 33px;
+  --bx-dialog-width: 454px;
+  --bx-blur-sidebar: 40px;
+  --bx-shadow-avatar-text: 0 1px 1px #ffffff85;
+  --bx-duration-orbit: 310ms;
+  --bx-page-padding: 26px;
   --bx-card-padding: 16px;
   --bx-card-gap: 16px;
   --bx-kpi-gap: 14px;
@@ -268,8 +392,8 @@ html.dark {
   --bx-table-cell-y: 10px;
   --bx-form-gap: 16px;
   --bx-inline-gap: 8px;
-  --bx-header-height: 56px;
-  --bx-sidebar-width: 240px;
+  --bx-header-height: 65px;
+  --bx-sidebar-width: 216px;
   --bx-content-max: 1440px;
 }
 
@@ -338,5 +462,48 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.bx-avatar[data-tone='0'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #d9f3eb 10%, #90dfca 68%, #54bfa6);
+  --bx-color-avatar: #206b59;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #54bfa6, 0 3px 5px -1px #54bfa673, 0 1px 2px #0001;
+}
+.bx-avatar[data-tone='1'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #e2eeff 10%, #a2caff 68%, #669fef);
+  --bx-color-avatar: #305d98;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #669fef, 0 3px 5px -1px #669fef73, 0 1px 2px #0001;
+}
+.bx-avatar[data-tone='2'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #eee7fc 10%, #ceb5fc 68%, #a489eb);
+  --bx-color-avatar: #69499a;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #a489eb, 0 3px 5px -1px #a489eb73, 0 1px 2px #0001;
+}
+.bx-avatar[data-tone='3'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #fbe4ec 10%, #ffbad1 68%, #ef88ab);
+  --bx-color-avatar: #994362;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #ef88ab, 0 3px 5px -1px #ef88ab73, 0 1px 2px #0001;
+}
+.bx-avatar[data-tone='4'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #ffecd9 10%, #ffcc99 68%, #f3a360);
+  --bx-color-avatar: #94531f;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #f3a360, 0 3px 5px -1px #f3a36073, 0 1px 2px #0001;
+}
+
+@media (min-width: 1321px) {
+  .admin-scene {
+    --bx-sidebar-width: var(--bx-sidebar-wide);
+    --bx-page-padding: var(--bx-space-admin-wide);
   }
 }

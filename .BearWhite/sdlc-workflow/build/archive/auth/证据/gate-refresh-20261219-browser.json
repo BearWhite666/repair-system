@@ -1,0 +1,2010 @@
+{
+  "feature": "auth",
+  "run": "gate-refresh-20261219",
+  "startedAt": "2026-12-18T17:21:45.953Z",
+  "environment": {
+    "api": "isolated deterministic synthetic responses, no real backend or user credentials",
+    "browser": "Microsoft Edge",
+    "origin": "http://127.0.0.1:5187",
+    "version": "159.0.4402.55"
+  },
+  "shots": [
+    {
+      "route": "/login",
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/gate-refresh-20261219/login-default-1440.png",
+      "sha256": "83d8d0fa0e1eee6342475ce86a0404a084c867f4cf06686333adebc9a8502130",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "keyboard",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "validation",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "error",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 4,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "loading",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "disabled",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/gate-refresh-20261219/change-password-default-1440.png",
+      "sha256": "0510510d24810b5a63f5d1c81239e6f145d6f53fe1710c998172969edfec4dfd",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "keyboard",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "validation",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "error",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 4,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "loading",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "disabled",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/gate-refresh-20261219/login-default-768.png",
+      "sha256": "c855fb0ec2b5f46fe17f1866f6e8dc06782c7c22ed70bf1244ec63a1aa172640",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "keyboard",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "validation",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "error",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 4,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "loading",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "disabled",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/gate-refresh-20261219/change-password-default-768.png",
+      "sha256": "e1765ed4e257bc93187b93ed687bb3ccdf4a98c53cd8f54180456682af160029",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "keyboard",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "validation",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "error",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 4,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "loading",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "disabled",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/gate-refresh-20261219/login-default-390.png",
+      "sha256": "ffe7407f49dda1b38f3c7d778e4dd974906f8c92a4c24c50ecc0d4adebf44b57",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "keyboard",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "validation",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "error",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 4,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "loading",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "disabled",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/gate-refresh-20261219/change-password-default-390.png",
+      "sha256": "874ed64e90ee535acac21b986bd1aa969d1382e1f97ec3d3a5ff941fc357b464",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "keyboard",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              1.17,
+              1.19
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "validation",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "error",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 4,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "loading",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "disabled",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              2.82,
+              3.3
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "unresolvedDescriptions": []
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "route": "/login",
+      "width": 1440,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "学号 / 工号",
+        "width": 304,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgb(0, 103, 203) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/login",
+      "width": 1440,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/change-password",
+      "width": 1440,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "请输入当前密码",
+        "width": 282,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgb(0, 103, 203) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/change-password",
+      "width": 1440,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/login",
+      "width": 768,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "学号 / 工号",
+        "width": 280,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgb(0, 103, 203) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/login",
+      "width": 768,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/change-password",
+      "width": 768,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "请输入当前密码",
+        "width": 298,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgba(135, 150, 171, 0.19) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/change-password",
+      "width": 768,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "学号 / 工号",
+        "width": 278,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgba(135, 150, 171, 0.19) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/change-password",
+      "width": 390,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "请输入当前密码",
+        "width": 256,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgba(135, 150, 171, 0.19) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/change-password",
+      "width": 390,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    }
+  ],
+  "failures": [],
+  "finishedAt": "2026-12-18T17:22:34.597Z",
+  "stateEvidenceNote": "所有状态均重新捕获并验证；只保留默认态和阻塞项截图，其余状态保留测量记录。"
+}

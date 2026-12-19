@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-12-19T10:36:19.391Z",
+  "route": "/admin/users",
+  "scope": "local Playwright with mocked API",
+  "before": {
+    "checkedAnchorOffsetPx": {
+      "x": -2,
+      "y": -5
+    },
+    "regression": "failed"
+  },
+  "after": {
+    "checkedAnchorOffsetPx": {
+      "x": 0,
+      "y": 0
+    },
+    "mixedAnchorOffsetYPx": 0,
+    "regression": "passed"
+  },
+  "checks": {
+    "usersPlaywright": {
+      "passed": 9,
+      "failed": 0
+    },
+    "lint": true,
+    "format": true,
+    "stylelint": true,
+    "unit": true,
+    "build": true,
+    "vueStyleTokens": true,
+    "uiReuse": true
+  }
+}

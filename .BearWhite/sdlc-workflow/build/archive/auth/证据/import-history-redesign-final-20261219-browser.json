@@ -1,0 +1,7001 @@
+{
+  "feature": "auth",
+  "run": "import-history-redesign-final-20261219",
+  "startedAt": "2026-12-19T12:05:27.075Z",
+  "environment": {
+    "api": "isolated deterministic synthetic responses, no real backend or user credentials",
+    "browser": "Microsoft Edge",
+    "origin": "http://127.0.0.1:5197",
+    "version": "159.0.4402.55"
+  },
+  "shots": [
+    {
+      "route": "/login",
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-default-1440.png",
+      "sha256": "2502245b83f402f1a4f715856e91571f4578a15f4466b77588808064ea427233",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "keyboard",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-keyboard-1440.png",
+      "sha256": "75fb0c625cbebfd6dec5bf847e4e5f88275bfd90c6c5000f033818152f4bd466",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "validation",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-validation-1440.png",
+      "sha256": "2d52f33951a84ec7fe101dca68a3cb382a06d740fabaaa611301ab0a62d36782",
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "请输入学号 / 工号",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "请输入密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              0.416549,
+              0.836784
+            ],
+            "ratio": 20.95,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "error",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-error-1440.png",
+      "sha256": "5293dfd3cef47f11f570103b17ea05590fcedf29efb3051ca84b92d178b91da8",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 7,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "账号或密码不正确",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              254,
+              226,
+              226
+            ],
+            "ratio": 5.3,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "loading",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-loading-1440.png",
+      "sha256": "c25fea5a92b65a2606e8efa9d2fbbbae80c03c432c1df3a2d2eee5eb6690ca31",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "disabled",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-disabled-1440.png",
+      "sha256": "c25fea5a92b65a2606e8efa9d2fbbbae80c03c432c1df3a2d2eee5eb6690ca31",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-default-1440.png",
+      "sha256": "9350ca7ad49b9f716783ae43017c9a324d8949bbff65d69a3d8004e6afe50f0a",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "keyboard",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-keyboard-1440.png",
+      "sha256": "a7da3c17b2d296edca210f9153ab6ee54735707cf2b4ea7a225a058aef579be2",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "validation",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-validation-1440.png",
+      "sha256": "7b1278a80121af16f4fcd774db59a90fb466772c5eb85c99cf62c99fc906bf1b",
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "请输入当前密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "请输入新密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "请再次输入新密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              0.416549,
+              0.836784
+            ],
+            "ratio": 20.95,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "error",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-error-1440.png",
+      "sha256": "59d75eef9e80ccc40d2071cbe81ebd1106108ef416f7cf1d652c6b00794940cc",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 4,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "暂时无法修改，请稍后重试",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              254,
+              226,
+              226
+            ],
+            "ratio": 5.3,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "loading",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-loading-1440.png",
+      "sha256": "eae6198d739891bf62ff2b4bfac300d630267279f58f92fc292450753179c6c5",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "disabled",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-disabled-1440.png",
+      "sha256": "eae6198d739891bf62ff2b4bfac300d630267279f58f92fc292450753179c6c5",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-default-768.png",
+      "sha256": "38ce5b61b99c031e6f67baa1487e825b03a26757e465a9f9c5f23dc24c306519",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "keyboard",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-keyboard-768.png",
+      "sha256": "ac53f48a4d5b80f4b9428b926c6f50190e9f6f286a2f1da4cb40d0fb366c0ddf",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "validation",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-validation-768.png",
+      "sha256": "7e24f0dad19cc924a3bf07b3b5106584a1bd78705cc5852d80f5ae6dee391be8",
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "请输入学号 / 工号",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "请输入密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              0.416549,
+              0.836784
+            ],
+            "ratio": 20.95,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "error",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-error-768.png",
+      "sha256": "674357a4cab5c3fcf2cfc6c39022a6b9337e5305f7f890abc706dd51f908359b",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 7,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "账号或密码不正确",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              254,
+              226,
+              226
+            ],
+            "ratio": 5.3,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "loading",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-loading-768.png",
+      "sha256": "ba280c3763d4624170c982797b72cd36392664a20b609d2e742595a8d4924ac4",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "disabled",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-disabled-768.png",
+      "sha256": "ba280c3763d4624170c982797b72cd36392664a20b609d2e742595a8d4924ac4",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "让校园报修更简单",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "进度追踪",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "超时升级",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "验收评价",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 7.77,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-default-768.png",
+      "sha256": "f9e37f0f94139dc1727d170c092bdbb5e70faa9f953c0b24c3249b12b483ffc4",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "33px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "keyboard",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-keyboard-768.png",
+      "sha256": "a45e66c1018a5ab88a53afc97452b418e231f48ebfa57c4f480ec6c55034b618",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "33px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "validation",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-validation-768.png",
+      "sha256": "a6ee0c8b17b7a4dd510d9105ef50b5778e4d52db52b84ee2c9191bbeac19493c",
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "33px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "请输入当前密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "请输入新密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "请再次输入新密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              0.416549,
+              0.836784
+            ],
+            "ratio": 20.95,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "error",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-error-768.png",
+      "sha256": "ec2c6e4cac05bad5f3e7ce562397271c1a0c05663d868bcb8233584e7816fc70",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 4,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "33px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "暂时无法修改，请稍后重试",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              254,
+              226,
+              226
+            ],
+            "ratio": 5.3,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "loading",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-loading-768.png",
+      "sha256": "2b93601fb34d05c3bcdba8a5f1639ecf8e89b8c5fb97fb68009bda15a067433d",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "33px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "disabled",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-disabled-768.png",
+      "sha256": "2b93601fb34d05c3bcdba8a5f1639ecf8e89b8c5fb97fb68009bda15a067433d",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "33px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录 · 设置新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "初始密码只用于本次登录",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改后其他设备自动退出",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码需至少三类字符",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 8.32,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-default-390.png",
+      "sha256": "dc80d9cc07905974207d38b4d7f68a458b58bebaf6413435e7f8140a8343e0b7",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "keyboard",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-keyboard-390.png",
+      "sha256": "72ee2fafc03191fc30425fddce1d1e5de946b9f9eb89c76d34622c684f4e28b4",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "validation",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-validation-390.png",
+      "sha256": "31880e27548790f2a28c69e9a45c0c8d41a7a61623862d4ca784b93a1361c131",
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "请输入学号 / 工号",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "请输入密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              0.416549,
+              0.836784
+            ],
+            "ratio": 20.95,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "error",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-error-390.png",
+      "sha256": "74e05b986583155a476469e2179addb894ce355da6f656792d44f5d9392e171a",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 7,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "账号或密码不正确",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              254,
+              226,
+              226
+            ],
+            "ratio": 5.3,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "登录",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "loading",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-loading-390.png",
+      "sha256": "0a15f62aaf5fdddf8b20054bbffce378ccb6f4a956ff391f3a868648cfa45bfd",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/login",
+      "state": "disabled",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-disabled-390.png",
+      "sha256": "0a15f62aaf5fdddf8b20054bbffce378ccb6f4a956ff391f3a868648cfa45bfd",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              7.58,
+              7.58
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 6,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              226,
+              239,
+              255
+            ],
+            "ratio": 14.45,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "欢迎登录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "请使用管理员分配的账号登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号 / 工号",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "校园报修平台 · 后勤保障处",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              251.001372,
+              251.001372,
+              253.000686
+            ],
+            "ratio": 5.34,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-default-390.png",
+      "sha256": "83664393bf2443ccca6bb0cd442d9185f1f760fe64ff1b68989de5404dccf9d1",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "keyboard",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-keyboard-390.png",
+      "sha256": "75bb76d8ff4e36f5286d658043de62fc0ae78cd0e83f50a4f8e276abe9b1fea2",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper is-focus",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.07,
+              4.76
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "validation",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-validation-390.png",
+      "sha256": "1b8200e42c3e67cacc7fa85637a3fc3175ada2972dcf20be40eee69f3dce957c",
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "请输入当前密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "请输入新密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "请再次输入新密码",
+            "color": "rgb(219, 56, 55)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 4.53,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              0.416549,
+              0.836784
+            ],
+            "ratio": 20.95,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "error",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-error-390.png",
+      "sha256": "87ab050dd760a6a30ca38b5c1f0469e471645411887308e564bbb84992ef3578",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 4,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "暂时无法修改，请稍后重试",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              254,
+              226,
+              226
+            ],
+            "ratio": 5.3,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存并进入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "loading",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-loading-390.png",
+      "sha256": "3fe510a9e8a89ec5d84863660a608dc2982c0500d57c9492a84596f8fea0a953",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/change-password",
+      "state": "disabled",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/change-password-disabled-390.png",
+      "sha256": "3fe510a9e8a89ec5d84863660a608dc2982c0500d57c9492a84596f8fea0a953",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(21, 128, 61)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              4.29,
+              5.02
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 3,
+        "contrast": [
+          {
+            "text": "校园报修平台",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              245,
+              245,
+              247
+            ],
+            "ratio": 15.46,
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "修改初始密码",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "首次登录需设置新密码后才能使用业务功能。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "当前密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "确认新密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "8–64 位，至少包含大写、小写、数字、符号中的三类；不得与用户名或当前密码相同。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "route": "/login",
+      "width": 1440,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "请输入13位数字学号 / 工号",
+        "width": 276,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgb(71, 85, 105) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/login",
+      "width": 1440,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/change-password",
+      "width": 1440,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "请输入当前密码",
+        "width": 282,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgb(100, 116, 139) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/change-password",
+      "width": 1440,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/login",
+      "width": 768,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "请输入13位数字学号 / 工号",
+        "width": 252,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgb(0, 103, 203) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/login",
+      "width": 768,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/change-password",
+      "width": 768,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "请输入当前密码",
+        "width": 298,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgb(0, 103, 203) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/change-password",
+      "width": 768,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "请输入13位数字学号 / 工号",
+        "width": 250,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgb(71, 85, 105) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    },
+    {
+      "route": "/change-password",
+      "width": 390,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "请输入当前密码",
+        "width": 256,
+        "height": 40,
+        "outline": "3px none rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "rgb(100, 116, 139) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/change-password",
+      "width": 390,
+      "type": "pending submit guard",
+      "loadingClass": true,
+      "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+    }
+  ],
+  "failures": [],
+  "finishedAt": "2026-12-19T12:07:55.623Z"
+}

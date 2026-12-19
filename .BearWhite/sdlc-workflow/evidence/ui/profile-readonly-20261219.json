@@ -1,0 +1,75 @@
+{
+  "recordedAt": "2026-12-19T09:52:51.788Z",
+  "scope": "展示层将学工号改为无输入框的文本，既有账号、身份、权限、数据库约束均不变。",
+  "browser": {
+    "suite": "playwright.users.config.ts",
+    "passed": 8,
+    "widths": [
+      390,
+      768,
+      1440,
+      1920
+    ],
+    "mode": "Edge, synthetic API"
+  },
+  "automatedChecks": [
+    {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run format:check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run stylelint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run test:unit",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    }
+  ],
+  "screenshots": [
+    {
+      "state": "create",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-create-1440.png",
+      "sha256": "9550b679eb2977eee51cec3f08db04b9ac8c986250fbb25aa7ed07caf57ce7f9"
+    },
+    {
+      "state": "edit",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-edit-1440.png",
+      "sha256": "5ab144487940fc9678b61840ee82c998bce4512396e2e7c38485ddc0d9ba3bc1"
+    },
+    {
+      "state": "create",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-create-768.png",
+      "sha256": "e7a903c31423f853b0f12de2520300f36fa5663da22f8696419d8cd8b6fb5d66"
+    },
+    {
+      "state": "edit",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-edit-768.png",
+      "sha256": "480c2d29d65770e47b0cc5660381d0a1c3594fd7848d9ec8fa6d54de30411e84"
+    },
+    {
+      "state": "create",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-create-390.png",
+      "sha256": "3b09a5f679f4cd6e9a3723aec11d16af28a737e348c652753113ab56f902e3e3"
+    },
+    {
+      "state": "edit",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-edit-390.png",
+      "sha256": "b59be30489e8226f177be5656e001d0306448443293df901ac414198f43422b0"
+    }
+  ]
+}

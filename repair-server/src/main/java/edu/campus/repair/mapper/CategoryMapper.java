@@ -10,21 +10,26 @@ import java.util.List;
 
 /** 分类数据库访问，所有写操作显式限定版本。 */
 public interface CategoryMapper extends BaseMapper<Category> {
-    /** @return 分类总数 */
-    @Select("SELECT COUNT(*) FROM category")
-    long countAll();
+    String FILTER = " WHERE (#{q} = '' OR LOCATE(#{q}, name) > 0) AND (#{status} = '' OR status = #{status})";
+
+    /** @param q 名称 @param status 状态 @return 匹配分类总数 */
+    @Select("SELECT COUNT(*) FROM category" + FILTER)
+    long countAll(@Param("q") String q, @Param("status") String status);
 
     /**
      * 分页读取全部分类。
+     * @param q 名称
+     * @param status 状态
      * @param offset 偏移
      * @param size 页大小
      * @return 有序分类
      */
-    @Select("SELECT * FROM category ORDER BY sort_order, id LIMIT #{size} OFFSET #{offset}")
-    List<Category> page(@Param("offset") long offset, @Param("size") int size);
+    @Select("SELECT * FROM category" + FILTER + " ORDER BY created_at, id LIMIT #{size} OFFSET #{offset}")
+    List<Category> page(@Param("offset") long offset, @Param("size") int size,
+                        @Param("q") String q, @Param("status") String status);
 
     /** @return 全部启用分类 */
-    @Select("SELECT * FROM category WHERE status = 'ENABLED' ORDER BY sort_order, id")
+    @Select("SELECT * FROM category WHERE status = 'ENABLED' ORDER BY created_at, id")
     List<Category> enabled();
 
     /**
@@ -40,7 +45,7 @@ public interface CategoryMapper extends BaseMapper<Category> {
      * @param row 新字段与旧版本
      * @return 影响行数
      */
-    @Update("UPDATE category SET name=#{name}, description=#{description}, sort_order=#{sortOrder}, "
+    @Update("UPDATE category SET name=#{name}, description=#{description}, icon=#{icon}, sort_order=#{sortOrder}, "
             + "version=version+1, updated_at=CURRENT_TIMESTAMP(3) WHERE id=#{id} AND version=#{version}")
     int edit(Category row);
 

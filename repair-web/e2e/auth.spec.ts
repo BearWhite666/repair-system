@@ -14,7 +14,16 @@ async function shot(page: Page, name: string) {
 
 /** 提交当前登录页，可保留来源路由。 */
 async function submitLogin(page: Page, username: string, password = INITIAL_PASSWORD) {
-  await page.getByLabel('学号 / 工号').fill('E-' + username)
+  await page.getByLabel('学号 / 工号').fill(
+    (
+      {
+        reporter1: '2026031700001',
+        worker1: '2026031700002',
+        first1: '2026031700003',
+        admin1: '2026031700004',
+      } as Record<string, string>
+    )[username],
+  )
   await page.getByLabel('密码').fill(password)
   await page.getByRole('button', { name: '登录', exact: true }).click()
 }
@@ -96,4 +105,25 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
     await expect(page).toHaveURL(/\/login$/)
     await shot(page, 'E2E-E02-old-password-rejected')
   })
+})
+
+test('学工号只接受13位数字并保留前导零', async ({ page }) => {
+  const sent: string[] = []
+  await page.route('**/auth/login', async (route) => {
+    sent.push(route.request().postDataJSON().employeeNo)
+    await route.fulfill({ status: 401, json: { code: 40101, message: '登录失败' } })
+  })
+  await page.goto('/login')
+  const number = page.getByLabel('学号 / 工号')
+  await page.getByLabel('密码').fill(INITIAL_PASSWORD)
+  const submit = page.getByRole('button', { name: '登录', exact: true })
+  for (const value of ['123456789012', '12345678901234', '123456789012a', ' 123456789012']) {
+    await number.fill(value)
+    await submit.click()
+    await expect(page.getByText('学号 / 工号必须为13位数字')).toBeVisible()
+  }
+  expect(sent).toEqual([])
+  await number.fill('0123456789012')
+  await submit.click()
+  await expect.poll(() => sent).toEqual(['0123456789012'])
 })

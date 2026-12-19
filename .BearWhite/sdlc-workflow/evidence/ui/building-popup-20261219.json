@@ -1,0 +1,64 @@
+{
+  "recordedAt": "2026-12-19T10:28:53.966Z",
+  "reproduction": {
+    "width": 1024,
+    "height": 520,
+    "scenario": "打开楼栋菜单，展开包含多个楼栋的校区／分区",
+    "before": "展开后菜单超出可见弹窗，断言失败"
+  },
+  "verification": {
+    "allPlaywrightTests": 9,
+    "viewports": [
+      "1440×900",
+      "390×720",
+      "1024×520"
+    ],
+    "claims": [
+      "菜单完整处于可见弹窗内",
+      "长列表滚动时搜索框位置不变",
+      "仍按完整楼栋路径搜索、选择并保存"
+    ]
+  },
+  "styleAndBuild": [
+    {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run format:check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run stylelint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run test:unit",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    }
+  ],
+  "pictures": [
+    {
+      "state": "building-popup",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/building-popup-20261219/building-popup-1440.png",
+      "sha256": "2b526818a4b436c4f296b89c88c6436e08dbb8601b253ff7eb0270c3e0633b4d"
+    },
+    {
+      "state": "building-popup",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/building-popup-20261219/building-popup-390.png",
+      "sha256": "a1c9cfb63a44f9d90f8c787c9a92c04e03076ff9606c37542a690194e848cfe2"
+    },
+    {
+      "state": "building-popup",
+      "width": 1024,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/building-popup-20261219/building-popup-1024.png",
+      "sha256": "d7672014b63fbbf015719f6c06c2ceffeb09966b2a1a13623d7978d8fd3c106c"
+    }
+  ]
+}

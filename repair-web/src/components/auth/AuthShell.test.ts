@@ -21,17 +21,23 @@ describe('AuthShell', () => {
     expect(wrapper.text()).toContain('进度实时可见')
   })
 
-  it('登录与改密使用不同的卡片宽度', () => {
+  it('仅登录页显示装饰性校园插画，改密页保留原有卡片宽度与安全说明', () => {
     const login = mount(AuthShell, {
       props: { variant: 'login' },
       global: { stubs: { Icon: true } },
     })
     const change = mount(AuthShell, {
-      props: { variant: 'change' },
+      props: { variant: 'change', brandSubtitle: '首次登录 · 设置新密码' },
+      slots: { brand: '<p>初始密码只用于本次登录</p>' },
       global: { stubs: { Icon: true } },
     })
 
     expect(login.find('section').classes()).toContain('md:max-w-[360px]')
+    expect(login.get('.campus-scene').attributes('aria-hidden')).toBe('true')
+    expect(login.text()).toContain('让校园报修更简单')
     expect(change.find('section').classes()).toContain('md:max-w-[400px]')
+    expect(change.find('.campus-scene').exists()).toBe(false)
+    expect(change.text()).toContain('首次登录 · 设置新密码')
+    expect(change.text()).toContain('初始密码只用于本次登录')
   })
 })

@@ -3,30 +3,21 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { checkReuse } from './check-ui-reuse.mjs'
+import { checkReuse, componentUsage } from './check-ui-reuse.mjs'
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'repair-ui-reuse-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
   fs.mkdirSync(path.join(root, 'docs'))
   fs.copyFileSync('docs/ui-assets.md', path.join(root, 'docs/ui-assets.md'))
-  for (const file of [
-    'App.vue', 'main.ts', 'views/UnavailableWorkspaceView.vue',
-    'router/index.ts', 'components/auth/AuthShell.vue', 'views/admin/AdminLayout.vue',
-    'views/admin/CategoryView.vue', 'views/admin/UserAdminView.vue', 'views/admin/UserImportView.vue',
-    'views/auth/LoginView.vue', 'views/auth/ChangePasswordView.vue',
-  ]) {
-    const destination = path.join(root, 'repair-web/src', file)
-    fs.mkdirSync(path.dirname(destination), { recursive: true })
-    fs.copyFileSync(path.resolve('repair-web/src', file), destination)
-  }
+  fs.cpSync('repair-web/src', path.join(root, 'repair-web/src'), { recursive: true })
   return root
 }
 
 test('valid rendering and routing relationships are checked for both sources', t => {
   const report = checkReuse(fixture(t))
-  assert.equal(report.evidence.filter(r => !r.asset.includes(':')).length, 5)
-  assert.equal(report.libraryComponentCount, 25)
+  assert.ok(report.evidence.some(r => r.asset === 'AuthShell' && r.page.endsWith('/LoginView.vue')))
+  assert.ok(report.evidence.some(r => r.asset === 'AdminLayout' && r.route === '/admin/categories'))
   assert.ok(report.evidence.some(r => r.asset === 'element-plus:ElButton' && r.page.endsWith('/LoginView.vue')))
   assert.ok(report.evidence.some(r => r.asset === '@iconify/vue:Icon'))
 })
@@ -62,7 +53,7 @@ test('new registered component is checked without adding any hard-coded rule', t
   const consumer = 'repair-web/src/views/auth/NewPage.vue'
   register(root, 'NoticeCard', 'template:' + consumer)
   fs.writeFileSync(path.join(root, consumer), "<script setup>import LocalNotice from '../../components/NoticeCard.vue'</script><template><local-notice /></template>")
-  assert.equal(checkReuse(root).evidence.filter(r => !r.asset.includes(':')).length, 6)
+  assert.ok(checkReuse(root).evidence.some(r => r.asset === 'NoticeCard' && r.page === consumer))
   fs.writeFileSync(path.join(root, consumer), "<script setup>import LocalNotice from '../../components/NoticeCard.vue'</script><template><main /></template>")
   assert.throws(() => checkReuse(root), /NoticeCard.*真实模板/)
 })
@@ -126,4 +117,68 @@ test('an imported and rendered local component cannot bypass its registration', 
   const login = path.join(dir, 'LoginView.vue')
   fs.writeFileSync(login, fs.readFileSync(login, 'utf8').replace(/(<script setup[^>]*>)/, "$1\nimport Notice from './Notice.vue'\n").replace('<template>', '<template><Notice />'))
   assert.throws(() => checkReuse(root), /Notice.*未登记该项目组件用处/)
+})
+
+test('review follows the parent layout and its controls without importing sibling pages', t => {
+  const { evidence } = checkReuse(fixture(t))
+  const page = { route: '/admin/categories', source: 'repair-web/src/views/admin/CategoryView.vue' }
+  const { consumers, libraryUsage } = componentUsage([page], evidence)
+  assert.deepEqual(consumers.get('AdminLayout'), [page.route])
+  assert.deepEqual(consumers.get('AdminHeader'), ['repair-web/src/views/admin/AdminLayout.vue'])
+  assert.deepEqual(consumers.get('ThemeToggle'), ['repair-web/src/components/AdminHeader.vue'])
+  assert.deepEqual(consumers.get('AdminPage'), [page.source])
+  assert.ok(libraryUsage['repair-web/src/components/ThemeToggle.vue'].includes('@iconify/vue:Icon'))
+  assert.ok(!consumers.has('UserImportView'))
+})
+
+test('a reused view records the standalone route as well as the embedding template', t => {
+  const { evidence } = checkReuse(fixture(t))
+  const users = { route: '/admin/users', source: 'repair-web/src/views/admin/UserAdminView.vue' }
+  const imports = { route: '/admin/users/import', source: 'repair-web/src/views/admin/UserImportView.vue' }
+  assert.deepEqual(componentUsage([imports], evidence).consumers.get('UserImportView'), [imports.route])
+  assert.deepEqual(componentUsage([users, imports], evidence).consumers.get('UserImportView'), [users.source, imports.route])
+})
+
+function reviewFixture(t) {
+  const root = fixture(t)
+  const folder = path.join(root, '.BearWhite/sdlc-workflow/build/archive/demo/证据')
+  fs.mkdirSync(folder, { recursive: true })
+  const spec = 'docs/pending-specs/AuthShell.md'
+  fs.mkdirSync(path.join(root, 'docs/pending-specs'))
+  fs.copyFileSync(spec, path.join(root, spec))
+  const source = 'repair-web/src/views/auth/LoginView.vue'
+  const controls = ['element-plus:ElForm', 'element-plus:ElFormItem', 'element-plus:ElInput', 'element-plus:ElButton', '@iconify/vue:Icon']
+  const component = { name: 'AuthShell', path: 'repair-web/src/components/auth/AuthShell.vue', consumers: [source],
+    action: '扩展复用', reason: '共用外壳', spec, evidence: ['docs/ui-assets.md'] }
+  const report = { status: 'FAIL', pages: [{ route: '/login', source }],
+    reuse: { components: [component], libraryUsage: { [source]: controls } } }
+  fs.writeFileSync(path.join(folder, 'UI验收.md'), '## 组件验收\nLoginView.vue 扩展复用 AuthShell，待收录 ' + spec
+    + '\nElForm、ElFormItem、ElInput、ElButton、Icon。登录回归完成。')
+  function verify() {
+    fs.writeFileSync(path.join(folder, 'UI验收.json'), JSON.stringify(report))
+    return checkReuse(root).reports
+  }
+  return { verify, root, folder, component, controls }
+}
+
+test('failed visual reviews still require consumer, library and Markdown evidence', t => {
+  const f = reviewFixture(t)
+  assert.equal(f.verify().length, 1)
+  const page = f.component.consumers.pop()
+  assert.throws(f.verify, /使用位置/)
+  f.component.consumers.push(page)
+  f.controls.pop()
+  assert.throws(f.verify, /控件清单/)
+  f.controls.push('@iconify/vue:Icon')
+  fs.writeFileSync(path.join(f.folder, 'UI验收.md'), '组件登记通过')
+  assert.throws(f.verify, /正文缺少/)
+})
+
+test('pending specifications must exist and describe sizes, states and interactions', t => {
+  const f = reviewFixture(t)
+  const spec = path.join(f.root, f.component.spec)
+  fs.writeFileSync(spec, '## 尺寸规格\n400px\n## 状态颜色\n沿用项目语义变量\n## 交互反馈\n')
+  assert.throws(f.verify, /缺少交互反馈/)
+  fs.unlinkSync(spec)
+  assert.throws(f.verify, /AuthShell\.md/)
 })

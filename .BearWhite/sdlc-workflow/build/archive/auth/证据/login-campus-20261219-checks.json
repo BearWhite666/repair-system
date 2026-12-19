@@ -1,0 +1,126 @@
+{
+  "recordedAt": "2026-12-19T07:36:37.118Z",
+  "checks": [
+    {
+      "command": "npm run lint",
+      "cwd": "repair-web",
+      "startedAt": "2026-12-19T07:34:12.279Z",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run format:check",
+      "cwd": "repair-web",
+      "startedAt": "2026-12-19T07:34:15.054Z",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run stylelint",
+      "cwd": "repair-web",
+      "startedAt": "2026-12-19T07:34:16.952Z",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run test:unit",
+      "cwd": "repair-web",
+      "startedAt": "2026-12-19T07:34:17.976Z",
+      "exitCode": 0,
+      "summary": [
+        "Test Files  7 passed (7)",
+        "Tests  43 passed (43)"
+      ]
+    },
+    {
+      "command": "npm run build",
+      "cwd": "repair-web",
+      "startedAt": "2026-12-19T07:34:23.075Z",
+      "exitCode": 0,
+      "warning": "(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+    },
+    {
+      "command": "npm run stylelint -- --ignore-disables",
+      "cwd": "repair-web",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/check-ui-token-styles.mjs",
+      "cwd": ".",
+      "exitCode": 0,
+      "summary": "Vue style token check passed (13 files)"
+    },
+    {
+      "command": "node scripts/check-ui-reuse.mjs",
+      "cwd": ".",
+      "exitCode": 0,
+      "summary": "UI reuse PASS (67 rendering relationships)"
+    }
+  ],
+  "reuse": {
+    "passed": true,
+    "method": "bidirectional asset declarations + Vue SFC / TypeScript AST",
+    "auth": [
+      {
+        "asset": "AuthShell",
+        "page": "repair-web/src/views/auth/LoginView.vue",
+        "component": "repair-web/src/components/auth/AuthShell.vue",
+        "relation": "script setup import + Vue template element"
+      },
+      {
+        "asset": "AuthShell",
+        "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+        "component": "repair-web/src/components/auth/AuthShell.vue",
+        "relation": "script setup import + Vue template element"
+      },
+      {
+        "asset": "@iconify/vue:Icon",
+        "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+        "relation": "library resolution + Vue template element"
+      },
+      {
+        "asset": "@iconify/vue:Icon",
+        "page": "repair-web/src/views/auth/LoginView.vue",
+        "relation": "library resolution + Vue template element"
+      },
+      {
+        "asset": "element-plus:ElButton",
+        "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+        "relation": "library resolution + Vue template element"
+      },
+      {
+        "asset": "element-plus:ElButton",
+        "page": "repair-web/src/views/auth/LoginView.vue",
+        "relation": "library resolution + Vue template element"
+      },
+      {
+        "asset": "element-plus:ElForm",
+        "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+        "relation": "library resolution + Vue template element"
+      },
+      {
+        "asset": "element-plus:ElForm",
+        "page": "repair-web/src/views/auth/LoginView.vue",
+        "relation": "library resolution + Vue template element"
+      },
+      {
+        "asset": "element-plus:ElFormItem",
+        "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+        "relation": "library resolution + Vue template element"
+      },
+      {
+        "asset": "element-plus:ElFormItem",
+        "page": "repair-web/src/views/auth/LoginView.vue",
+        "relation": "library resolution + Vue template element"
+      },
+      {
+        "asset": "element-plus:ElInput",
+        "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+        "relation": "library resolution + Vue template element"
+      },
+      {
+        "asset": "element-plus:ElInput",
+        "page": "repair-web/src/views/auth/LoginView.vue",
+        "relation": "library resolution + Vue template element"
+      }
+    ],
+    "limitation": "核对静态模板关系；不判断业务组件重复、运行时可见性或编程式 UI 服务。"
+  }
+}

@@ -202,7 +202,7 @@ jobs:
         run: |
           docker run --rm --network host -i mysql:8.0 \
             mysql --default-character-set=utf8mb4 -h127.0.0.1 -P3306 -uroot -proot repair_e2e \
-            < src/test/resources/e2e-seed.sql
+            < src/test/resources/db/seed/e2e-seed.sql
 
       - name: Install dependencies
         working-directory: repair-web

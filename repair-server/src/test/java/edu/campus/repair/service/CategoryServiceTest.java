@@ -58,7 +58,7 @@ class CategoryServiceTest {
     void zeroRowsIsConflict() {
         when(mapper.lock(10)).thenReturn(row);
         when(mapper.edit(any())).thenReturn(0);
-        assertThatThrownBy(() -> service.update(10, new CategoryUpdateRequest("灯", null, 10, 0L), 1))
+        assertThatThrownBy(() -> service.update(10, new CategoryUpdateRequest("灯", null, null, 10, 0L), 1))
                 .hasMessageContaining("记录已被修改");
         verify(audit, never()).record(any(), any(), any(), any());
     }
@@ -86,9 +86,9 @@ class CategoryServiceTest {
     /** 非法参数在任何写入前拒绝。 */
     @Test
     void validation() {
-        assertThatThrownBy(() -> service.create(new CategoryCreateRequest(" ", null, 0, null), 1))
+        assertThatThrownBy(() -> service.create(new CategoryCreateRequest(" ", null, null, 0, null), 1))
                 .hasMessageContaining("1–64");
-        assertThatThrownBy(() -> service.update(10, new CategoryUpdateRequest("灯", null, null, 0L), 1))
+        assertThatThrownBy(() -> service.update(10, new CategoryUpdateRequest("灯", null, null, null, 0L), 1))
                 .hasMessageContaining("排序");
         assertThatThrownBy(() -> service.delete(10, -1L, 1)).hasMessageContaining("版本");
         assertThat(service.namesByIds(List.of())).isEmpty();

@@ -5,6 +5,16 @@
 | 名称 | 路径 | 复用场景 | 状态 | 规范审查 | 必需用处 |
 |---|---|---|---|---|---|
 | AuthShell | `repair-web/src/components/auth/AuthShell.vue` | LoginView、ChangePasswordView 真实模板引用 | 已抽离 | auth 历史已审，当前补验见其UI 验收 JSON；候选 docs/pending-specs/AuthShell.md | `template:repair-web/src/views/auth/LoginView.vue; template:repair-web/src/views/auth/ChangePasswordView.vue` |
+| UserImportDialog | `repair-web/src/views/admin/UserImportDialog.vue` | 用户列表与独立导入页共用上传弹窗 | 已抽离 | users §3.1；候选 docs/pending-specs/UserImportDialog.md | `template:repair-web/src/views/admin/UserAdminView.vue; template:repair-web/src/views/admin/UserImportView.vue` |
+| UserImportForm | `repair-web/src/views/admin/UserImportForm.vue` | 上传弹窗的 CSV 选取、校验和提交 | 已抽离 | users §3.1；候选 docs/pending-specs/UserImportForm.md | `template:repair-web/src/views/admin/UserImportDialog.vue` |
+| UserImportTaskResult | `repair-web/src/views/admin/UserImportTaskResult.vue` | 上传弹窗与历史侧面板共用导入任务结果 | 已抽离 | users §3.1；候选 docs/pending-specs/UserImportTaskResult.md | `template:repair-web/src/views/admin/UserImportForm.vue; template:repair-web/src/views/admin/UserImportView.vue` |
+| UserAvatar | `repair-web/src/components/UserAvatar.vue` | 管理端账号与用户列表 | 已抽离 | design.md §8.14，待视觉验收 | `template:repair-web/src/views/admin/AdminLayout.vue; template:repair-web/src/views/admin/UserAdminView.vue` |
+| DirectorySelect | `repair-web/src/components/DirectorySelect.vue` | 用户目录的组织筛选、状态筛选、每页条数 | 已抽离 | design.md §8.2；弹层内搜索、焦点与选中标记 | `template:repair-web/src/views/admin/CategoryView.vue; template:repair-web/src/views/admin/UserAdminView.vue` |
+| BuildingTreeSelect | `repair-web/src/components/BuildingTreeSelect.vue` | 用户档案楼栋树下拉 | 已抽离 | 候选 docs/pending-specs/BuildingTreeSelect.md | `template:repair-web/src/views/admin/UserAdminView.vue` |
+| AdminDialogHeading | `repair-web/src/components/AdminDialogHeading.vue` | 用户管理、导入和管理端通用弹窗标题 | 已抽离 | design.md §8.8，共用图标、标题、说明 | `template:repair-web/src/components/AdminHeader.vue; template:repair-web/src/views/admin/AdminLayout.vue; template:repair-web/src/views/admin/CategoryView.vue; template:repair-web/src/views/admin/UserAdminView.vue; template:repair-web/src/views/admin/UserImportDialog.vue` |
+| ThemeToggle | `repair-web/src/components/ThemeToggle.vue` | 管理端顶栏切换明暗主题 | 已抽离 | design.md §8.10，待视觉验收 | `template:repair-web/src/components/AdminHeader.vue` |
+| AdminPage | `repair-web/src/components/AdminPage.vue` | 分类、用户与导入共用页面容器 | 已抽离 | 候选 docs/pending-specs/AdminPage.md | `template:repair-web/src/views/admin/CategoryView.vue; template:repair-web/src/views/admin/UserAdminView.vue; template:repair-web/src/views/admin/UserImportView.vue` |
+| AdminHeader | `repair-web/src/components/AdminHeader.vue` | 管理端常驻顶栏 | 已抽离 | 候选 docs/pending-specs/AdminHeader.md | `template:repair-web/src/views/admin/AdminLayout.vue` |
 | AdminLayout | `repair-web/src/views/admin/AdminLayout.vue` | /admin 父路由包裹分类、用户、导入子页面 | 已抽离 | 当前补验见 category/users UI 验收 JSON；候选 docs/pending-specs/AdminLayout.md | `router-tree:/admin` |
 
 ## 登记与检查
@@ -19,29 +29,27 @@
 
 | 库 | 组件 | 实际用处 |
 |---|---|---|
-| `@iconify/vue` | `Icon` | `repair-web/src/components/auth/AuthShell.vue; repair-web/src/views/UnavailableWorkspaceView.vue; repair-web/src/views/admin/AdminLayout.vue; repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/UserImportView.vue; repair-web/src/views/auth/ChangePasswordView.vue; repair-web/src/views/auth/LoginView.vue` |
+| `@iconify/vue` | `Icon` | `repair-web/src/components/AdminHeader.vue; repair-web/src/components/AdminDialogHeading.vue; repair-web/src/components/BuildingTreeSelect.vue; repair-web/src/components/DirectorySelect.vue; repair-web/src/components/ThemeToggle.vue; repair-web/src/views/UnavailableWorkspaceView.vue; repair-web/src/views/admin/AdminLayout.vue; repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/auth/ChangePasswordView.vue; repair-web/src/views/auth/LoginView.vue; repair-web/src/views/admin/UserImportView.vue; repair-web/src/views/admin/UserImportForm.vue; repair-web/src/views/admin/UserImportTaskResult.vue` |
+| `element-plus` | `ElPopover` | `repair-web/src/components/BuildingTreeSelect.vue; repair-web/src/components/DirectorySelect.vue` |
 | `element-plus` | `ElAlert` | `repair-web/src/views/admin/UserAdminView.vue` |
-| `element-plus` | `ElButton` | `repair-web/src/views/UnavailableWorkspaceView.vue; repair-web/src/views/admin/AdminLayout.vue; repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/UserImportView.vue; repair-web/src/views/auth/ChangePasswordView.vue; repair-web/src/views/auth/LoginView.vue` |
-| `element-plus` | `ElCard` | `repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/UserImportView.vue` |
-| `element-plus` | `ElCheckbox` | `repair-web/src/views/admin/UserImportView.vue` |
-| `element-plus` | `ElDialog` | `repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue` |
-| `element-plus` | `ElDrawer` | `repair-web/src/views/admin/AdminLayout.vue` |
-| `element-plus` | `ElDropdown` | `repair-web/src/views/admin/AdminLayout.vue; repair-web/src/views/admin/UserAdminView.vue` |
-| `element-plus` | `ElDropdownItem` | `repair-web/src/views/admin/AdminLayout.vue; repair-web/src/views/admin/UserAdminView.vue` |
-| `element-plus` | `ElDropdownMenu` | `repair-web/src/views/admin/AdminLayout.vue; repair-web/src/views/admin/UserAdminView.vue` |
+| `element-plus` | `ElButton` | `repair-web/src/components/AdminHeader.vue; repair-web/src/views/UnavailableWorkspaceView.vue; repair-web/src/views/admin/AdminLayout.vue; repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/auth/ChangePasswordView.vue; repair-web/src/views/auth/LoginView.vue; repair-web/src/views/admin/UserImportView.vue; repair-web/src/views/admin/UserImportForm.vue; repair-web/src/views/admin/UserImportTaskResult.vue` |
+| `element-plus` | `ElCard` | `repair-web/src/views/admin/UserImportForm.vue` |
+| `element-plus` | `ElCheckbox` | `repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/UserImportTaskResult.vue` |
+| `element-plus` | `ElDialog` | `repair-web/src/components/AdminHeader.vue; repair-web/src/views/admin/AdminLayout.vue; repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/UserImportDialog.vue` |
+| `element-plus` | `ElDrawer` | `repair-web/src/views/admin/AdminLayout.vue; repair-web/src/views/admin/UserImportView.vue` |
+| `element-plus` | `ElDropdown` | `repair-web/src/views/admin/AdminLayout.vue` |
+| `element-plus` | `ElDropdownItem` | `repair-web/src/views/admin/AdminLayout.vue` |
+| `element-plus` | `ElDropdownMenu` | `repair-web/src/views/admin/AdminLayout.vue` |
 | `element-plus` | `ElEmpty` | `repair-web/src/views/UnavailableWorkspaceView.vue` |
 | `element-plus` | `ElForm` | `repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/auth/ChangePasswordView.vue; repair-web/src/views/auth/LoginView.vue` |
 | `element-plus` | `ElFormItem` | `repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/auth/ChangePasswordView.vue; repair-web/src/views/auth/LoginView.vue` |
-| `element-plus` | `ElInput` | `repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/auth/ChangePasswordView.vue; repair-web/src/views/auth/LoginView.vue` |
-| `element-plus` | `ElInputNumber` | `repair-web/src/views/admin/CategoryView.vue` |
-| `element-plus` | `ElPagination` | `repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/UserImportView.vue` |
-| `element-plus` | `ElProgress` | `repair-web/src/views/admin/UserImportView.vue` |
+| `element-plus` | `ElInput` | `repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/auth/ChangePasswordView.vue; repair-web/src/views/auth/LoginView.vue` |
+| `element-plus` | `ElPagination` | `repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/UserImportView.vue; repair-web/src/views/admin/UserImportTaskResult.vue` |
+| `element-plus` | `ElProgress` | `repair-web/src/views/admin/UserImportTaskResult.vue` |
 | `element-plus` | `ElRadio` | `repair-web/src/views/admin/CategoryView.vue` |
 | `element-plus` | `ElRadioGroup` | `repair-web/src/views/admin/CategoryView.vue` |
 | `element-plus` | `ElSkeleton` | `repair-web/src/views/admin/CategoryView.vue` |
 | `element-plus` | `ElSkeletonItem` | `repair-web/src/views/admin/CategoryView.vue` |
-| `element-plus` | `ElTable` | `repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/UserImportView.vue` |
-| `element-plus` | `ElTableColumn` | `repair-web/src/views/admin/CategoryView.vue; repair-web/src/views/admin/UserAdminView.vue; repair-web/src/views/admin/UserImportView.vue` |
 | `element-plus` | `ElTag` | `repair-web/src/views/admin/CategoryView.vue` |
 | `element-plus` | `ElTooltip` | `repair-web/src/views/admin/AdminLayout.vue` |
 

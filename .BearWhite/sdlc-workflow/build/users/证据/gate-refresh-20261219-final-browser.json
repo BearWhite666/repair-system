@@ -1,0 +1,4272 @@
+{
+  "feature": "users",
+  "run": "gate-refresh-20261219-final",
+  "startedAt": "2026-12-18T17:24:22.617Z",
+  "environment": {
+    "api": "isolated deterministic synthetic responses, no real backend or user credentials",
+    "browser": "Microsoft Edge",
+    "origin": "http://127.0.0.1:5190",
+    "version": "159.0.4402.55"
+  },
+  "shots": [
+    {
+      "route": "/admin/users",
+      "state": "loading",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 22,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "empty",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 24,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "error",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 22,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "forbidden",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 22,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "loading",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "empty",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "error",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "forbidden",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-default-1440.png",
+      "sha256": "88f846d87ca45dc99a5d3ccb31fd47a61cf456888914be6a1f7de041fe6c49d8",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 26,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "keyboard",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 26,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "create",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-create-1440.png",
+      "sha256": "4a4568df03245a9139e39f8788f10b3ae699924f57e25275db8e1f0eedb4016a",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 31,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "edit",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 28,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "reset-confirm",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 29,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "disable-confirm",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 29,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "disabled",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 31,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "form-error",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 31,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "conflict",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 28,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-import-default-1440.png",
+      "sha256": "4764b4dd6f94f76e8d249d279abc0a1e9e58eb96abc602680e9132a800706800",
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "disabled",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "keyboard",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "file-error",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "selected",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload has-file",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "uploading",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "status-error",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "queued",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "running",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "complete",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "interrupted",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 18,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "loading",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 19,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "empty",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 21,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "error",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 19,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "forbidden",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 19,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "loading",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "empty",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "error",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "forbidden",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-default-768.png",
+      "sha256": "abd76ebbb8016c961adec1bec6c5e2889c82176fd99b3b3f91e089ba3353d9b9",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 23,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "keyboard",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 23,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "create",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-create-768.png",
+      "sha256": "3c8129a63ff180c4f3d6f532dd99cf15f3a01e5a51133190d5ae1ea81030e667",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 28,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "edit",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 25,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "reset-confirm",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 26,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "disable-confirm",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 26,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "disabled",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 28,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "form-error",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 28,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "conflict",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 25,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-import-default-768.png",
+      "sha256": "da4b69561904aa41806d0796a3618a47fe29a320d86bbec7a8c4481011eb568b",
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "disabled",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "keyboard",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "file-error",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "selected",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload has-file",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "uploading",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "status-error",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "queued",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "running",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "complete",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "interrupted",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "loading",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 19,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "empty",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 21,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "error",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 19,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "forbidden",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 19,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "loading",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "empty",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "error",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "forbidden",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-default-390.png",
+      "sha256": "4e61835f29488a2f2b1e55082370013287db4d7f90cc56737e344b259c8580a1",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 23,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "keyboard",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 23,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "create",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-create-390.png",
+      "sha256": "872414b83e5cf436841976b7aa7291c7740d003c5abd9866d066758715afe959",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 28,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "edit",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 25,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "reset-confirm",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 26,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "disable-confirm",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 26,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "disabled",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 28,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "form-error",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 28,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "conflict",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": null,
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": []
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 25,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-import-default-390.png",
+      "sha256": "ef4cc72491e27f7ee263ec0af3d912572d1c415ca83266fc48c2bd33630cb407",
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "disabled",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "keyboard",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "file-error",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "selected",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload has-file",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.52,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "uploading",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "status-error",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "queued",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "running",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "complete",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "interrupted",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "csv-upload",
+            "color": "rgb(0, 103, 203)",
+            "inner": [
+              245,
+              249,
+              255
+            ],
+            "outer": [
+              255,
+              255,
+              255
+            ],
+            "ratios": [
+              5.23,
+              5.52
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "route": "/admin/users",
+      "width": 1440,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "新建用户",
+        "width": 120,
+        "height": 37,
+        "outline": "3px solid oklab(0.999994 0.0000455678 0.0000200868)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/users",
+      "width": 1440,
+      "type": "confirmation keyboard",
+      "cancelDefault": true,
+      "escapeCloses": true
+    },
+    {
+      "route": "/admin/users/import",
+      "width": 1440,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "选择 CSV",
+        "width": 1076,
+        "height": 184,
+        "outline": "3px solid rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px solid rgb(65, 73, 88)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/users",
+      "width": 768,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "新建用户",
+        "width": 120,
+        "height": 37,
+        "outline": "3px solid oklab(0.999994 0.0000455678 0.0000200868)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/users",
+      "width": 768,
+      "type": "confirmation keyboard",
+      "cancelDefault": true,
+      "escapeCloses": true
+    },
+    {
+      "route": "/admin/users/import",
+      "width": 768,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "选择 CSV",
+        "width": 602,
+        "height": 184,
+        "outline": "3px solid rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px solid rgb(65, 73, 88)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/users",
+      "width": 390,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "新建用户",
+        "width": 120,
+        "height": 44,
+        "outline": "3px solid oklab(0.999994 0.0000455678 0.0000200868)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/users",
+      "width": 390,
+      "type": "confirmation keyboard",
+      "cancelDefault": true,
+      "escapeCloses": true
+    },
+    {
+      "route": "/admin/users/import",
+      "width": 390,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "选择 CSV",
+        "width": 274,
+        "height": 184,
+        "outline": "3px solid rgb(65, 73, 88)",
+        "boxShadow": "none",
+        "parentOutline": "3px solid rgb(65, 73, 88)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "width": 390,
+      "type": "history action not clipped",
+      "status": "QUEUED",
+      "bounds": {
+        "x": 269,
+        "y": 712.40625,
+        "width": 88,
+        "height": 44
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "width": 390,
+      "type": "history action not clipped",
+      "status": "RUNNING",
+      "bounds": {
+        "x": 269,
+        "y": 712.40625,
+        "width": 88,
+        "height": 44
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "width": 390,
+      "type": "history action not clipped",
+      "status": "COMPLETE",
+      "bounds": {
+        "x": 269,
+        "y": 1002.40625,
+        "width": 88,
+        "height": 44
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "width": 390,
+      "type": "history action not clipped",
+      "status": "INTERRUPTED",
+      "bounds": {
+        "x": 269,
+        "y": 1052.40625,
+        "width": 88,
+        "height": 44
+      }
+    }
+  ],
+  "failures": [],
+  "finishedAt": "2026-12-18T17:25:28.298Z",
+  "stateEvidenceNote": "所有状态均重新捕获并验证；只保留默认态和阻塞项截图，其余状态保留测量记录。"
+}

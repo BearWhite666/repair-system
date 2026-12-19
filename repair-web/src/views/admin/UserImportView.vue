@@ -1,437 +1,400 @@
 <script setup lang="ts">
+import AdminPage from '@/components/AdminPage.vue'
 import { Icon } from '@iconify/vue'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { importJobs, importProgress, importRows, submitImport, type ImportRow, type Job } from '@/api/users'
+import { onMounted, onUnmounted, ref, watchPostEffect } from 'vue'
+import { useRoute } from 'vue-router'
+import { importJobs, type Job } from '@/api/users'
+import UserImportDialog from './UserImportDialog.vue'
+import UserImportTaskResult from './UserImportTaskResult.vue'
+import { importStatuses, isTerminalImport } from './userImportStatus'
 
-const template = 'username,displayName,personType,startYear,orgCode,phone,building,role,sourcePersonKey'
-const maxBytes = 2 * 1024 * 1024
-const statuses: Record<Job['status'], string> = {
-  QUEUED: '排队中',
-  RUNNING: '导入中',
-  COMPLETE: '处理完成',
-  INTERRUPTED: '处理已中断',
-}
-const reasons: Record<string, string> = {
-  COLUMN_COUNT: '列数不符合模板',
-  REQUIRED_FIELD: '缺少必填值',
-  FIELD_TOO_LONG: '字段超出长度限制',
-  INVALID_ROLE: '角色无效',
-  INVALID_PERSON_TYPE: '身份与角色不匹配',
-  INVALID_START_YEAR: '入学或入职年份无效',
-  INVALID_ORG_CODE: '四位组织代码无效或未启用',
-  DUPLICATE_SOURCE_PERSON: '名册来源标识已存在，未覆盖账号',
-  COLLEGE_SEQUENCE_EXHAUSTED: '所属学院的五位流水已用完',
-}
-const selected = ref<File>()
-const dragging = ref(false)
-const fileInput = ref<HTMLInputElement>()
-const active = ref<Job>()
+const route = useRoute()
+const historyHeading = ref<HTMLHeadingElement | null>(null)
 const history = ref<Job[]>([])
-const rows = ref<ImportRow[]>([])
-const jobPage = ref(1)
-const jobTotal = ref(0)
-const rowPage = ref(1)
-const rowTotal = ref(0)
-const failedOnly = ref(false)
-const sending = ref(false)
-const loadingHistory = ref(false)
-const error = ref('')
-const historyError = ref('')
-const statusError = ref('')
-let retryKey: string | undefined
-let timer: number | undefined
+const page = ref(1)
+const total = ref(0)
+const loading = ref(true)
+const loaded = ref(false)
+const historyError = ref(false)
+const uploadOpen = ref(false)
+const detailOpen = ref(false)
+const selected = ref<Job>()
 let generation = 0
-let rowGeneration = 0
-let historyGeneration = 0
-const percent = computed(() =>
-  active.value?.total ? Math.floor((active.value.processed * 100) / active.value.total) : 0,
-)
 
-function message(issue: unknown) {
-  return issue instanceof Error ? issue.message : '操作失败，请重试'
-}
-
-function selectFile(event: Event) {
-  const target = event.target as HTMLInputElement
-  const file = target.files?.[0]
-  setFile(file)
-}
-
-function onDrop(event: DragEvent) {
-  dragging.value = false
-  if (!sending.value) setFile(event.dataTransfer?.files[0])
-}
-
-function setFile(file?: File) {
-  selected.value = undefined
-  retryKey = undefined
-  error.value = ''
-  if (!file) return
-  if (!file.name.toLowerCase().endsWith('.csv') || !file.size || file.size > maxBytes) {
-    error.value = '请选择非空、大小不超过 2 MiB 的 CSV 文件'
-    if (fileInput.value) fileInput.value.value = ''
-    return
-  }
-  selected.value = file
-  retryKey = [...crypto.getRandomValues(new Uint8Array(16))].map((v) => v.toString(16).padStart(2, '0')).join('')
-}
-
-function downloadTemplate() {
-  const url = URL.createObjectURL(new Blob(['\uFEFF' + template + '\r\n'], { type: 'text/csv;charset=utf-8' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = '用户导入模板.csv'
-  link.click()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
+watchPostEffect(() => {
+  const heading = historyHeading.value
+  if (!heading || route.hash !== '#import-history') return
+  heading.focus({ preventScroll: true })
+  heading.scrollIntoView({ block: 'nearest' })
+})
 
 async function loadHistory() {
-  const request = ++historyGeneration
-  loadingHistory.value = true
-  historyError.value = ''
+  const request = ++generation
+  loading.value = true
+  historyError.value = false
   try {
-    const result = await importJobs(jobPage.value)
-    if (request !== historyGeneration) return
+    const result = await importJobs(page.value)
+    if (request !== generation) return
     history.value = result.items
-    jobTotal.value = result.total
-  } catch (issue) {
-    if (request === historyGeneration) historyError.value = message(issue)
+    total.value = result.total
+    loaded.value = true
+  } catch {
+    if (request === generation) historyError.value = true
   } finally {
-    if (request === historyGeneration) loadingHistory.value = false
+    if (request === generation) loading.value = false
   }
 }
 
-async function loadRows(id: string) {
-  const request = ++rowGeneration
-  const result = await importRows(id, rowPage.value, failedOnly.value)
-  if (request === rowGeneration && active.value?.id === id) {
-    rows.value = result.items
-    rowTotal.value = result.total
-  }
+function viewJob(job: Job) {
+  selected.value = job
+  detailOpen.value = true
 }
 
-async function update(id: string, version: number) {
-  try {
-    const job = await importProgress(id)
-    if (version !== generation) return
-    active.value = job
-    statusError.value = ''
-    if (job.status === 'COMPLETE' || job.status === 'INTERRUPTED') {
-      await loadRows(id)
-      await loadHistory()
-      return
-    }
-    timer = window.setTimeout(() => void update(id, version), 1200)
-  } catch (issue) {
-    if (version === generation) statusError.value = message(issue)
-  }
-}
-
-function open(job: Job) {
-  window.clearTimeout(timer)
-  active.value = job
-  rows.value = []
-  rowTotal.value = 0
-  rowPage.value = 1
-  statusError.value = ''
-  void update(job.id, ++generation)
-}
-
-async function changeRows(resetPage = false) {
-  if (!active.value) return
-  if (resetPage) rowPage.value = 1
-  try {
-    await loadRows(active.value.id)
-  } catch (issue) {
-    statusError.value = message(issue)
-  }
-}
-
-async function submit() {
-  if (!selected.value || !retryKey || sending.value) return
-  sending.value = true
-  error.value = ''
-  try {
-    const job = await submitImport(selected.value, retryKey)
-    selected.value = undefined
-    if (fileInput.value) fileInput.value.value = ''
-    retryKey = undefined
-    jobPage.value = 1
-    open(job)
-    await loadHistory()
-  } catch (issue) {
-    error.value = message(issue)
-  } finally {
-    sending.value = false
-  }
+function updateJob(job: Job) {
+  history.value = history.value.map((item) => (item.id === job.id ? job : item))
 }
 
 onMounted(loadHistory)
-onUnmounted(() => {
-  window.clearTimeout(timer)
-  generation++
-})
+onUnmounted(() => generation++)
 </script>
 
 <template>
-  <main class="flex w-full min-w-0 flex-col gap-4 p-4 md:p-6">
-    <header class="flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 class="text-2xl font-semibold">导入用户</h1>
-        <p class="mt-1">上传一份 CSV，后台处理全部记录。</p>
-      </div>
-      <RouterLink class="underline" to="/admin/users">返回用户管理</RouterLink>
-    </header>
-    <el-card shadow="never" class="!rounded-lg !border-line">
-      <form class="grid gap-3" @submit.prevent="submit">
-        <p>文件上限 2 MiB，不限人数。填写身份、入学或入职年份及学校提供的四位组织代码，不填学号、工号或密码。</p>
-        <div><el-button size="large" @click="downloadTemplate">下载 CSV 模板</el-button></div>
-        <label
-          class="csv-upload"
-          :class="{ 'is-dragging': dragging, 'is-invalid': error, 'is-disabled': sending }"
-          @dragover.prevent="dragging = !sending"
-          @dragleave="dragging = false"
-          @drop.prevent="onDrop"
-        >
-          <input
-            ref="fileInput"
-            type="file"
-            accept=".csv,text/csv"
-            aria-label="选择 CSV"
-            :aria-describedby="error ? 'csv-help csv-error' : 'csv-help'"
-            :aria-invalid="Boolean(error)"
-            :disabled="sending"
-            @change="selectFile"
-          />
-          <Icon icon="ph:upload-simple" aria-hidden="true" />
-          <strong>{{ selected ? '更换 CSV 文件' : '选择 CSV 文件' }}</strong>
-          <span id="csv-help">{{ selected?.name || '也可以拖到这里，单个文件不超过 2 MiB' }}</span>
-        </label>
-        <p v-if="error" id="csv-error" class="csv-error" role="alert">{{ error }}</p>
-        <div>
-          <el-button size="large" type="primary" native-type="submit" :disabled="!selected" :loading="sending"
-            >开始导入</el-button
-          >
+  <AdminPage title="导入用户" description="批量添加用户，查看每次导入的处理结果。">
+    <template #actions>
+      <RouterLink to="/admin/users" class="history-action page-return">返回用户管理</RouterLink>
+      <el-button type="primary" class="history-upload" @click="uploadOpen = true">
+        <Icon icon="ph:upload-simple" aria-hidden="true" />批量导入
+      </el-button>
+    </template>
+
+    <section class="import-history" aria-labelledby="import-history">
+      <header class="history-header">
+        <div class="history-title">
+          <h2 id="import-history" ref="historyHeading" tabindex="-1">我的导入记录</h2>
+          <span v-if="loaded" class="history-count">{{ total }} 条</span>
         </div>
-      </form>
-    </el-card>
-    <el-card v-if="active" shadow="never" class="!rounded-lg !border-line">
-      <h2 class="text-lg font-semibold">导入结果</h2>
-      <p role="status" class="my-2">
-        {{ statuses[active.status] }} · {{ active.processed }}/{{ active.total }} · 成功 {{ active.success }} · 失败
-        {{ active.failed }}
-      </p>
-      <el-progress :percentage="percent" />
-      <p v-if="active.status === 'INTERRUPTED'" class="mt-2">
-        还有 {{ active.unprocessed }} 行未处理。错误编号：{{ active.traceId }}
-      </p>
-      <p v-if="statusError" role="alert" class="mt-2">
-        {{ statusError }} <el-button text @click="open(active)">重试查询</el-button>
-      </p>
-      <template v-if="active.status === 'COMPLETE' || active.status === 'INTERRUPTED'">
-        <p class="my-2">仅重传修正后的失败行。新用户首次登录必须改密。</p>
-        <el-checkbox v-model="failedOnly" @change="changeRows(true)">只看失败行</el-checkbox>
-        <table class="import-results">
-          <thead>
-            <tr>
-              <th scope="col">行号</th>
-              <th scope="col">状态</th>
-              <th scope="col">结果详情</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in rows" :key="row.line">
-              <td>{{ row.line }}</td>
-              <td>{{ row.status === 'SUCCESS' ? '成功' : '失败' }}</td>
-              <td>
-                {{ row.code ? reasons[row.code] || '请核对该行数据' : row.employeeNo || '—' }}
-              </td>
-            </tr>
-            <tr v-if="!rows.length">
-              <td colspan="3">暂无记录</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="pagination-bar">
-          <span>共 {{ rowTotal }} 条</span>
-          <el-pagination
-            v-model:current-page="rowPage"
-            :page-size="20"
-            :total="rowTotal"
-            layout="prev, pager, next"
-            :pager-count="5"
-            @current-change="changeRows()"
-          />
-        </div>
-      </template>
-    </el-card>
-    <el-card shadow="never" class="!rounded-lg !border-line">
-      <h2 class="text-lg font-semibold">我的导入记录</h2>
-      <p v-if="historyError" role="alert">{{ historyError }} <el-button text @click="loadHistory">重试</el-button></p>
-      <div class="hidden overflow-x-auto md:block">
-        <el-table
-          v-loading="loadingHistory"
-          :data="history"
-          row-key="id"
-          :aria-busy="loadingHistory"
-          :empty-text="loadingHistory ? '正在加载导入记录…' : '暂无导入记录'"
+        <button
+          type="button"
+          class="history-action"
+          :aria-disabled="loading || undefined"
+          @click="!loading && loadHistory()"
         >
-          <el-table-column label="任务" min-width="78"
-            ><template #default="{ row }">{{ row.id.slice(0, 8) }}</template></el-table-column
-          >
-          <el-table-column label="状态" min-width="72"
-            ><template #default="{ row }">{{ statuses[row.status as Job['status']] }}</template></el-table-column
-          >
-          <el-table-column label="进度" min-width="72"
-            ><template #default="{ row }">{{ row.processed }}/{{ row.total }}</template></el-table-column
-          >
-          <el-table-column label="操作" min-width="72"
-            ><template #default="{ row }"
-              ><el-button text @click="open(row)">查看结果</el-button></template
-            ></el-table-column
-          >
-        </el-table>
+          <Icon icon="ph:arrow-counter-clockwise" aria-hidden="true" />刷新
+        </button>
+      </header>
+      <div :aria-busy="loading">
+        <p v-if="loading && !history.length" class="history-message" role="status">正在加载导入记录…</p>
+        <div v-if="historyError" class="history-message" role="alert">
+          <p>导入记录加载失败。{{ history.length ? '以下保留上次加载的记录。' : '' }}</p>
+          <button type="button" class="history-action" @click="loadHistory">重试</button>
+        </div>
+        <div v-else-if="!loading && !history.length" class="history-message history-empty">
+          <Icon icon="ph:clipboard-text" aria-hidden="true" />
+          <strong>暂无导入记录</strong>
+          <p>点击右上方的「批量导入」添加用户。</p>
+        </div>
+
+        <template v-if="history.length">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th scope="col">任务编号</th>
+                <th scope="col">状态</th>
+                <th scope="col">已处理</th>
+                <th scope="col">导入结果</th>
+                <th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="job in history" :key="job.id">
+                <td>
+                  <bdi class="history-id" :title="job.id" :aria-label="'任务 ' + job.id">{{ job.id.slice(0, 8) }}</bdi>
+                </td>
+                <td>
+                  <span class="job-status" :data-status="job.status">{{ importStatuses[job.status] }}</span>
+                </td>
+                <td class="progress-count">{{ job.processed }} / {{ job.total }}</td>
+                <td class="job-counts">
+                  <span>成功 {{ job.success }}</span
+                  ><span :class="{ 'has-failures': job.failed > 0 }">失败 {{ job.failed }}</span>
+                </td>
+                <td>
+                  <button type="button" class="history-action" :title="'任务 ' + job.id" @click="viewJob(job)">
+                    {{ isTerminalImport(job) ? '查看结果' : '查看进度'
+                    }}<Icon icon="ph:caret-right" aria-hidden="true" />
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="history-mobile" aria-label="导入记录">
+            <li v-for="job in history" :key="job.id">
+              <div class="history-item-title">
+                <strong class="history-id" :title="job.id" :aria-label="'任务 ' + job.id">{{
+                  job.id.slice(0, 8)
+                }}</strong>
+                <span class="job-status" :data-status="job.status">{{ importStatuses[job.status] }}</span>
+              </div>
+              <p>
+                已处理 <span class="progress-count">{{ job.processed }} / {{ job.total }}</span>
+              </p>
+              <div class="history-item-summary">
+                <span class="job-counts"
+                  ><span>成功 {{ job.success }}</span
+                  ><span :class="{ 'has-failures': job.failed > 0 }">失败 {{ job.failed }}</span></span
+                >
+                <button type="button" class="history-action" :title="'任务 ' + job.id" @click="viewJob(job)">
+                  {{ isTerminalImport(job) ? '查看结果' : '查看进度' }}<Icon icon="ph:caret-right" aria-hidden="true" />
+                </button>
+              </div>
+            </li>
+          </ul>
+        </template>
       </div>
-      <div class="md:hidden">
-        <p v-if="loadingHistory && !history.length" class="mt-3" role="status">正在加载导入记录…</p>
-        <p v-else-if="!history.length && !historyError" class="mt-3">暂无导入记录</p>
-        <ul v-else-if="history.length" class="import-history-list" aria-label="导入记录">
-          <li v-for="item in history" :key="item.id">
-            <div class="history-heading">
-              <strong
-                >任务 <bdi>{{ item.id.slice(0, 8) }}</bdi></strong
-              >
-              <span>{{ statuses[item.status] }}</span>
-            </div>
-            <div class="history-action">
-              <span>进度 {{ item.processed }}/{{ item.total }}</span>
-              <el-button @click="open(item)">查看结果</el-button>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="pagination-bar">
-        <span>共 {{ jobTotal }} 条</span>
+
+      <footer v-if="total > 0" class="history-footer">
+        <span>共 {{ total }} 条</span>
         <el-pagination
-          v-model:current-page="jobPage"
+          v-model:current-page="page"
           :page-size="20"
-          :total="jobTotal"
-          layout="prev, pager, next"
+          :total="total"
           :pager-count="5"
+          :disabled="loading"
+          layout="prev, pager, next"
           @current-change="loadHistory"
         />
-      </div>
-    </el-card>
-  </main>
+      </footer>
+    </section>
+
+    <UserImportDialog v-model="uploadOpen" @submitted="loadHistory" @settled="loadHistory" />
+    <el-drawer
+      v-model="detailOpen"
+      append-to-body
+      class="import-task-drawer"
+      direction="rtl"
+      size="min(100%, 32rem)"
+      title="导入结果"
+      destroy-on-close
+    >
+      <template #header="{ titleId }"><h2 :id="titleId">导入结果</h2></template>
+      <UserImportTaskResult v-if="detailOpen && selected" :key="selected.id" :job="selected" @updated="updateJob" />
+    </el-drawer>
+  </AdminPage>
 </template>
 
 <style scoped>
-.csv-upload {
-  position: relative;
-  display: grid;
-  min-height: 120px;
-  place-content: center;
-  justify-items: center;
-  gap: var(--bx-space-1);
-  padding: var(--bx-space-3);
-  border: 1px dashed var(--bx-border-input);
-  border-radius: var(--bx-radius-lg);
-  background: var(--bx-color-bg);
-  color: var(--bx-text-secondary);
-  text-align: center;
-  overflow-wrap: anywhere;
+.import-history {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--bx-border-divider);
+  border-radius: var(--bx-radius-table);
+  background: var(--bx-color-surface);
 }
-.csv-upload svg {
-  width: 24px;
-  height: 24px;
+.history-header,
+.history-footer,
+.history-title,
+.history-item-title,
+.history-item-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--bx-space-2);
 }
-.csv-upload span {
+.history-header,
+.history-footer {
+  justify-content: space-between;
+  padding: var(--bx-space-4) var(--bx-space-5);
+}
+.history-title h2 {
+  font-size: var(--bx-text-18);
+  font-weight: var(--bx-font-semibold);
+}
+#import-history {
+  scroll-margin-block-start: var(--bx-space-4);
+}
+.history-count,
+.job-status {
+  padding: var(--bx-space-1) var(--bx-space-2);
+  border-radius: var(--bx-radius-pill);
   font-size: var(--bx-text-12);
+  font-weight: var(--bx-font-semibold);
 }
-.csv-upload input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
+.history-count,
+.job-status {
+  background: var(--bx-color-neutral-bg);
+  color: var(--bx-color-neutral-fg);
 }
-.csv-upload:focus-within {
+.job-status[data-status='RUNNING'] {
+  color: var(--bx-color-link);
+  background: var(--bx-color-primary-subtle);
+}
+.job-status[data-status='COMPLETE'] {
+  color: var(--bx-color-success-fg);
+  background: var(--bx-color-success-bg);
+}
+.job-status[data-status='INTERRUPTED'] {
+  color: var(--bx-color-warning-fg);
+  background: var(--bx-color-warning-bg);
+}
+.history-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bx-space-1);
+  min-height: var(--bx-size-pager);
+  padding-inline: var(--bx-space-3);
+  border: 1px solid var(--bx-border-input);
+  border-radius: var(--bx-radius-pill);
+  background: var(--bx-color-field);
+  color: var(--bx-text-primary);
+  font-size: var(--bx-text-14);
+  font-weight: var(--bx-font-semibold);
+}
+.history-action[href] {
+  min-height: var(--bx-space-10);
+  padding-inline: var(--bx-space-4);
+}
+.history-action:not([aria-disabled='true']):hover {
+  background: var(--bx-color-soft);
+  border-color: var(--bx-border-input-hover);
+}
+.history-action[aria-disabled='true'] {
+  color: var(--bx-text-disabled);
+  cursor: wait;
+}
+.history-action:focus-visible,
+#import-history:focus-visible {
   outline: 2px solid var(--bx-border-focus);
   outline-offset: 2px;
 }
-.csv-upload:hover {
-  border-color: var(--bx-border-input-hover);
+.history-message {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--bx-space-3);
+  padding: var(--bx-space-5);
+  border-top: 1px solid var(--bx-border-divider);
+  color: var(--bx-text-secondary);
 }
-.csv-upload.is-dragging {
-  border-color: var(--bx-border-focus);
-  background: var(--bx-color-primary-subtle);
+.history-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-block: var(--bx-space-8);
 }
-.csv-upload.is-disabled {
-  border-color: var(--bx-border-default);
+.history-empty svg {
+  width: var(--bx-space-6);
+  height: var(--bx-space-6);
+  color: var(--bx-color-link);
+}
+.history-empty strong {
+  color: var(--bx-text-primary);
+}
+.history-table {
+  width: 100%;
+  text-align: left;
+  color: var(--bx-text-primary);
+}
+.history-table th,
+.history-table td {
+  padding: var(--bx-space-3);
+  border-block: 1px solid var(--bx-border-divider);
+}
+.history-table th {
   background: var(--bx-color-surface-sunken);
-  color: var(--bx-text-disabled);
+  font-weight: var(--bx-font-semibold);
+  color: var(--bx-text-secondary);
 }
-.csv-upload.is-disabled input {
-  cursor: not-allowed;
+.history-table :is(th, td):first-child {
+  padding-inline-start: var(--bx-space-5);
 }
-.csv-upload.is-invalid {
-  border-color: var(--bx-border-danger);
+.history-table :is(th, td):last-child {
+  padding-inline-end: var(--bx-space-5);
+  text-align: right;
 }
-.csv-error {
+.history-id {
+  font-weight: var(--bx-font-semibold);
+  overflow-wrap: anywhere;
+}
+.history-id,
+.progress-count,
+.job-counts {
+  font-variant-numeric: tabular-nums;
+}
+.job-counts {
+  color: var(--bx-text-secondary);
+}
+.job-counts span {
+  display: inline-block;
+  margin-inline-end: var(--bx-space-2);
+}
+.has-failures {
   color: var(--bx-color-danger-fg);
 }
-.import-results {
-  width: 100%;
-  table-layout: fixed;
-  text-align: left;
-}
-.import-results th,
-.import-results td {
-  padding: var(--bx-space-2) var(--bx-space-compact);
-  border-bottom: 1px solid var(--bx-border-divider);
-  overflow-wrap: anywhere;
-  vertical-align: top;
-}
-.import-results th {
+.history-footer {
   color: var(--bx-text-secondary);
 }
-.import-results th:nth-child(-n + 2) {
-  width: 4.5rem;
+.history-mobile {
+  display: none;
 }
-.import-history-list {
-  margin-top: var(--bx-space-3);
+:global(.import-task-drawer.el-drawer) {
+  background: var(--bx-color-surface);
 }
-.import-history-list li {
-  border-top: 1px solid var(--bx-border-divider);
-  padding: var(--bx-space-2) 0;
+:global(.import-task-drawer .el-drawer__header) {
+  margin: 0;
+  padding: var(--bx-space-6) var(--bx-space-6) var(--bx-space-2);
+  color: var(--bx-text-primary);
+  font-size: var(--bx-text-20);
+  font-weight: var(--bx-font-semibold);
 }
-.import-history-list li:last-child {
-  border-bottom: 1px solid var(--bx-border-divider);
+:global(.import-task-drawer .el-drawer__body) {
+  padding: var(--bx-space-2) var(--bx-space-6) var(--bx-space-6);
 }
-.history-heading,
-.history-action {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--bx-space-1) var(--bx-space-2);
+:global(.import-task-drawer .el-drawer__close-btn) {
+  display: grid;
+  min-width: var(--bx-size-touch);
+  min-height: var(--bx-size-touch);
+  place-items: center;
+  border-radius: var(--bx-radius-pill);
+  background: var(--bx-color-surface-sunken);
 }
-.history-heading bdi {
-  white-space: nowrap;
+:global(.import-task-drawer .el-drawer__close-btn:focus-visible) {
+  outline: 2px solid var(--bx-border-focus);
+  outline-offset: 2px;
 }
-.history-action {
-  color: var(--bx-text-secondary);
-}
-.history-action :deep(.el-button) {
-  min-height: 44px;
-}
-.pagination-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--bx-space-2);
-  margin-top: var(--bx-space-3);
-  color: var(--bx-text-secondary);
+@media (max-width: 767px) {
+  .history-table {
+    display: none;
+  }
+  .history-mobile {
+    display: grid;
+  }
+  .history-mobile li {
+    display: grid;
+    gap: var(--bx-space-1);
+    min-width: 0;
+    border-top: 1px solid var(--bx-border-divider);
+    padding: var(--bx-space-3) var(--bx-space-4);
+  }
+  .history-mobile li p {
+    color: var(--bx-text-secondary);
+  }
+  .history-item-title,
+  .history-item-summary {
+    justify-content: space-between;
+  }
+  .history-action,
+  .history-action[href],
+  .history-upload {
+    min-height: var(--bx-size-touch);
+  }
+  .history-header,
+  .history-footer {
+    padding-inline: var(--bx-space-4);
+  }
+  :global(.import-task-drawer .el-drawer__header),
+  :global(.import-task-drawer .el-drawer__body) {
+    padding-inline: var(--bx-space-4);
+  }
 }
 </style>

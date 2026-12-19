@@ -30,21 +30,28 @@ public class CategoryService {
     private final CategoryMapper mapper;
     private final AuditLogService audit;
 
-    /** @param page 页码 @param size 页大小 @return 分页视图 */
+    /** @param page 页码 @param size 页大小 @param q 名称 @param status 状态 @return 分页视图 */
     @Transactional(readOnly = true)
-    public PageResult<CategoryView> page(int page, int size) {
+    public PageResult<CategoryView> page(int page, int size, String q, String status) {
+        String keyword = q.strip();
+        if (keyword.codePointCount(0, keyword.length()) > 64
+                || !(status.isEmpty() || "ENABLED".equals(status) || "DISABLED".equals(status))) {
+            throw invalid("无效的分类筛选条件");
+        }
         if (page < 1 || size < 1 || size > 100) {
             throw invalid("分页参数不合法");
         }
-        return new PageResult<>(mapper.page(((long) page - 1) * size, size).stream().map(this::view).toList(),
-                mapper.countAll(), page, size);
+        return new PageResult<>(mapper.page(((long) page - 1) * size, size, keyword, status)
+                .stream().map(this::view).toList(),
+                mapper.countAll(keyword, status), page, size);
     }
 
     /** @return 实时启用选项 */
     @Transactional(readOnly = true)
     public List<CategoryOption> listEnabled() {
         return mapper.enabled().stream().map(row ->
-                new CategoryOption(row.getId().toString(), row.getName(), row.getDescription(), row.getSortOrder())).toList();
+                new CategoryOption(row.getId().toString(), row.getName(), row.getDescription(),
+                row.getIcon(), row.getSortOrder())).toList();
     }
 
     /** @param ids 分类 ID @return 包含停用项的历史名称 */
@@ -72,6 +79,7 @@ public class CategoryService {
         Category row = new Category();
         row.setName(text(request.name(), 64, true));
         row.setDescription(text(request.description(), 255, false));
+        row.setIcon(icon(request.icon(), "wrench"));
         row.setSortOrder(request.sortOrder() == null ? 0 : request.sortOrder());
         row.setStatus(state(request.status() == null ? "ENABLED" : request.status()));
         row.setVersion(0L);
@@ -97,6 +105,7 @@ public class CategoryService {
         incrementable(row);
         row.setName(name);
         row.setDescription(description);
+        row.setIcon(icon(request.icon(), row.getIcon()));
         row.setSortOrder(request.sortOrder());
         try {
             affected(mapper.edit(row));
@@ -143,7 +152,8 @@ public class CategoryService {
 
     /** @param row 分类 @return 响应 */
     private CategoryView view(Category row) {
-        return new CategoryView(row.getId().toString(), row.getName(), row.getDescription(), row.getSortOrder(),
+        return new CategoryView(row.getId().toString(), row.getName(), row.getDescription(),
+                row.getIcon(), row.getSortOrder(),
                 row.getStatus(), row.getVersion(), row.getCreatedAt(), row.getUpdatedAt());
     }
 
@@ -228,5 +238,17 @@ public class CategoryService {
         audit.record("CATEGORY_" + action, actor, "SUCCESS", "id=" + row.getId() + ",before=" + before
                 + ",after=" + summary(row) + ",textChanged=" + ("CREATE".equals(action) || "UPDATE".equals(action))
                 + ",traceId=" + TraceIdUtil.current());
+    }
+
+    /** 限制为本地预设，兼容旧客户端未传图标的情况。 */
+    private String icon(String value, String fallback) {
+        if (value == null) {
+            return fallback;
+        }
+        return switch (value) {
+            case "wrench", "drop", "lightning", "lightbulb", "plug", "door", "armchair", "buildings",
+                    "snowflake", "desktop", "projector-screen", "wifi-high", "gear", "hammer", "squares-four" -> value;
+            default -> throw invalid("请选择预设分类图标");
+        };
     }
 }

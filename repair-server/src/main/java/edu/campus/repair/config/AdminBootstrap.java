@@ -97,7 +97,7 @@ public class AdminBootstrap implements ApplicationRunner {
         }
         var organization = repository.organization(organizationCode).orElseThrow(
                 () -> new IllegalStateException("The configured ADMIN_ORG_CODE is not enabled"));
-        String number = numbers.issue(organization, "STAFF", startYear);
+        String number = numbers.issue(organization, startYear);
         UserAccount admin = new UserAccount();
         admin.setUsername(adminUsername);
         admin.setPasswordHash(passwordEncoder.encode(adminPassword));

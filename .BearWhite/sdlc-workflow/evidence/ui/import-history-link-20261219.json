@@ -1,0 +1,55 @@
+{
+  "recordedAt": "2026-12-19T11:14:49.214Z",
+  "route": "/admin/users",
+  "evidenceType": "Playwright with mocked API",
+  "viewports": [
+    1920,
+    1440,
+    768,
+    390
+  ],
+  "checks": {
+    "usersPlaywright": {
+      "passed": 9,
+      "failed": 0
+    },
+    "width320ToolbarFit": true,
+    "outlineActionHeightAndKeyboard": true,
+    "historyHashAndHeadingFocus": true,
+    "noHistoryLinkOnUpload": true,
+    "completionLinkAndBackNavigation": true,
+    "lint": true,
+    "format": true,
+    "stylelint": true,
+    "unit": true,
+    "build": true,
+    "vueStyleTokens": true,
+    "uiReuse": true
+  },
+  "shots": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/import-history-link-20261219/import-records-1440.png",
+      "sha256": "c98843df0cb1802776e9438df5ef93858e29e043e3809bde64a361651af8fd40"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/import-history-link-20261219/import-records-768.png",
+      "sha256": "f53f65e207703cfa0b3a6d5ac9fe6766e87dbd33788b4da2deb5c1beb317c4fa"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/import-history-link-20261219/import-records-390.png",
+      "sha256": "3d43848725adc69045e10e8be89c846a33d4248be4b58db36ad2e4e9bba9c1c6"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/import-history-link-20261219/import-dialog-1440.png",
+      "sha256": "cf8971af6f4152bd8c648b59c86ec8ca96d8b014aaeb962b8419b594465fd55e"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/import-history-link-20261219/import-dialog-390.png",
+      "sha256": "db060e6db9dc8bd536ee1d7898c51b82818ae8a1a0f554057a0f95bf3343018f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/import-history-link-20261219/import-result-1440.png",
+      "sha256": "9eab244e9b9db132598b3cba52ca9b11bf79ab7a8cb1e80978601f296937dd7c"
+    }
+  ]
+}

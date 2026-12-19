@@ -1,6 +1,6 @@
 ---
 name: sdlc-workflow
-description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status / sdlc:research / sdlc:requirements / sdlc:architecture / sdlc:ui / sdlc:build 时，按对应阶段协议执行；覆盖调研、需求规格、架构设计、UI 设计、按功能编码与分层测试，带产物契约、追踪链与阶段门禁。不适用于单点问答、无方案取舍的机械操作与一次性脚本。
+description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status / sdlc:research / sdlc:requirements / sdlc:architecture / sdlc:ui / sdlc:build 时，按对应阶段协议执行；覆盖调研、需求规格、架构设计、UI 设计、按功能编码与分层测试，以及独立的前端 UI 验收和组件复用核对，带产物契约、追踪链与阶段门禁。不适用于单点问答、无方案取舍的机械操作与一次性脚本。
 ---
 
 # sdlc-workflow
@@ -50,7 +50,7 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 7. **证据**：完成结论必须附文件内容、diff、命令输出、截图或对话确认；不接受「已实现」「应该可以」。
 8. **依赖与降级**：Node.js ≥ 18、宿主文件读写与命令执行是硬依赖；`ui-ux-pro-max` 在 UI 相关环节必用，缺失时推荐安装，用户拒绝则按 `references/ui-engineering/pro-max.md` 记录降级；截图执行器不可用时按 `references/ui-engineering/ui-validation.md` 处理；不得静默跳过或伪造结论。
 9. **宿主无关**：阶段协议、模板、检查器不写宿主专有语法；宿主差异集中在 `references/host-compatibility.md`。
-10. **UI 复用与一致性**：§3.1 必含组件复用表与参考页面。已有公共组件优先复用，重复的可复用实现先抽离。B1 声明用处、B2 同步资产清单，B3 按登记逐条核验实际引用，不硬编码已有页面。 业务页面实际渲染的组件库控件也登记用处；脚本双向检查漏登记和登记未渲染。视觉证据含 `UI验收.json`，按 v2 检查设计对照、自动化证据、阻断项和用户确认，`--ui-only` 通过后进入正式测试与归档。
+10. **前端 UI 与组件验收**。§3.1 先查复用、声明用处与参考页，实施时同步实现登记和候选规范。每次前端 UI 验收（含独立维护、复验和 FAIL）都按[组件资产协议](references/ui-engineering/asset-sop.md)核对实际使用、复用和新增，按[证据协议](references/ui-engineering/ui-evidence.md)填写 `UI验收.md` 的「组件验收」及 `UI验收.json` 的 `reuse`。组件、自动化、设计对照和用户确认分别核验，`--ui-only` 通过后才进入正式测试与归档。
 11. **默认不提交**：不自动提交、推送或创建 PR；用户明确要求时才走 `git-commit`。
 
 ## 运行时目录
@@ -95,7 +95,7 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
     └── 证据/
 ```
 
-项目级 UI 资产可放 `docs/ui-assets.md` 与 `docs/pending-specs/`（按需），其归属见 `references/ui-engineering/asset-sop.md`。
+项目组件及库控件的实际使用登记在 `docs/ui-assets.md`。未收录的可复用组件按[候选规范模板](assets/ui-engineering/候选组件.md)写入 `docs/pending-specs/<组件名>.md`。验收使用 [UI 验收模板](assets/templates/UI验收.md)。
 
 `requirements/flows/<feature>/` 的 `<feature>` 用需求规格中的 feature slug；每个功能目录下放业务、边界、异常三张纵向流程图的可编辑源文件、SVG 与同名 PNG 预览；复杂异常按需增加 `异常子流程-<nn>.<源格式>` 与 `.svg`/`.png`。
 

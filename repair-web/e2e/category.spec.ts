@@ -7,7 +7,16 @@ const evidence = process.env.CATEGORY_EVIDENCE_DIR ?? '../.BearWhite/sdlc-workfl
 /** 用真实账号登录。 */
 async function login(page: Page, user = 'admin1') {
   await page.goto('/login')
-  await page.getByLabel('学号 / 工号').fill('E-' + user)
+  await page.getByLabel('学号 / 工号').fill(
+    (
+      {
+        reporter1: '2026031700001',
+        worker1: '2026031700002',
+        first1: '2026031700003',
+        admin1: '2026031700004',
+      } as Record<string, string>
+    )[user],
+  )
   await page.getByLabel('密码').fill('Init#12345')
   await page.getByRole('button', { name: '登录', exact: true }).click()
   await expect(page).toHaveURL(user === 'admin1' ? /\/admin\/categories$/ : /\/worker\/tasks$/)
@@ -25,7 +34,8 @@ test('TC-category-S-01 真实分类管理与三档布局', async ({ page }) => {
   await login(page)
   await expect(page).toHaveURL(/\/admin\/categories$/)
   await expect(page.getByRole('heading', { name: '故障分类', exact: true })).toBeVisible()
-  await expect(page.getByRole('cell', { name: '照明', exact: true })).toBeVisible()
+  await expect(page.locator('header').getByText('故障分类', { exact: true })).toBeVisible()
+  await expect(page.getByText('照明', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: '新增分类', exact: true })).toBeEnabled()
   for (const width of [1440, 768, 390]) {
     await page.setViewportSize({ width, height: 960 })
@@ -33,6 +43,7 @@ test('TC-category-S-01 真实分类管理与三档布局', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
     await page.getByRole('button', { name: '新增分类', exact: true }).click()
     await page.getByLabel('分类名称', { exact: true }).fill('门禁')
+    await page.getByRole('button', { name: '选择分类图标' }).click()
     await shot(page, `create-${width}`)
     await page.getByRole('button', { name: '取消', exact: true }).click()
     await expect(page.getByRole('dialog')).not.toBeVisible()
@@ -59,7 +70,7 @@ test('TC-category-S-01 真实分类管理与三档布局', async ({ page }) => {
   await page.getByLabel('分类名称', { exact: true }).fill(name)
   await page.getByRole('button', { name: '保存', exact: true }).click()
   await expect(page.getByRole('dialog')).not.toBeVisible()
-  await expect(page.getByRole('cell', { name, exact: true })).toBeVisible()
+  await expect(page.getByText(name, { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: '停用' + name, exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '停用', exact: true }).click()
@@ -69,13 +80,15 @@ test('TC-category-S-01 真实分类管理与三档布局', async ({ page }) => {
   expect((await options.json()).data.some((row: { name: string }) => row.name === name)).toBe(false)
 
   await page.getByRole('button', { name: '编辑' + name, exact: true }).click()
+  await page.getByRole('button', { name: '选择分类图标' }).click()
+  await page.getByRole('button', { name: '门窗', exact: true }).click()
   await page.getByLabel('说明', { exact: true }).fill('门禁读卡器')
   await page.getByRole('button', { name: '保存', exact: true }).click()
   await expect(page.getByRole('dialog')).not.toBeVisible()
   await page.getByRole('button', { name: '删除' + name, exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '删除', exact: true }).click()
   await expect(page.getByRole('dialog')).not.toBeVisible()
-  await expect(page.getByRole('cell', { name, exact: true })).toHaveCount(0)
+  await expect(page.getByText(name, { exact: true })).toHaveCount(0)
 })
 
 test('TC-category-I-08 非管理员不能直达管理页', async ({ page }) => {
@@ -104,7 +117,7 @@ test('TC-category-S-02 失败恢复、空态及加载态', async ({ page }) => {
   await shot(page, 'error-390')
   await page.unroute('**/api/admin/categories?*')
   await page.getByRole('button', { name: '重试', exact: true }).click()
-  await expect(page.getByRole('cell', { name: '照明', exact: true })).toBeVisible()
+  await expect(page.getByText('照明', { exact: true })).toBeVisible()
   await page.route('**/api/admin/categories?*', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1000))
     await route.fulfill({ json: { code: 0, data: { items: [], total: 0, page: 1, size: 20 } } })

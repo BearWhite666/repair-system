@@ -19,11 +19,11 @@ public class UserNumberService {
 
     /** Allocate a new number while holding the college row lock. */
     @Transactional(propagation = Propagation.MANDATORY)
-    public String issue(Organization organization, String type, int year) {
+    public String issue(Organization organization, int year) {
         int sequence = repository.lockCounter(organization.collegeId());
         while (sequence < 99999) {
-            String number = String.format(Locale.ROOT, "%s-%04d-%s-%05d",
-                    "STUDENT".equals(type) ? "S" : "E", year, organization.orgCode(), ++sequence);
+            String number = String.format(Locale.ROOT, "%04d%s%05d",
+                    year, organization.orgCode(), ++sequence);
             if (!repository.numberExists(number)) {
                 repository.saveCounter(organization.collegeId(), sequence);
                 return number;
