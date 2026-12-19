@@ -148,7 +148,7 @@ class AuthControllerTest {
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"employeeNo":"E-reporter1","password":"WrongPass1!"}
+                                {"employeeNo":"2026031700001","password":"WrongPass1!"}
                                 """))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value(40101));
@@ -324,7 +324,7 @@ class AuthControllerTest {
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"employeeNo":"E-reporter1","password":"TestPass1!"}
+                                {"employeeNo":"2026031700001","password":"TestPass1!"}
                                 """))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value(40101));
@@ -345,7 +345,7 @@ class AuthControllerTest {
     private String login(String username, String password) throws Exception {
         String body = mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new LoginRequest("E-" + username, password))))
+                        .content(objectMapper.writeValueAsString(new LoginRequest(testNumber(username), password))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(0))
                 .andReturn()
@@ -408,7 +408,13 @@ class AuthControllerTest {
         UserProfile profile = new UserProfile();
         profile.setUserId(user.getId());
         profile.setDisplayName(displayName);
-        profile.setEmployeeNo("E-" + username);
+        profile.setEmployeeNo(testNumber(username));
         userProfileMapper.insert(profile);
+    }
+
+    /** Stable numeric login fixture for each test account. */
+    private static String testNumber(String username) {
+        return "reporter1".equals(username) ? "2026031700001"
+                : "202" + String.format(java.util.Locale.ROOT, "%010d", Integer.toUnsignedLong(username.hashCode()));
     }
 }

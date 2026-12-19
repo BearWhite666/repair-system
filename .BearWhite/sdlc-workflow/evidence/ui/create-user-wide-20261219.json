@@ -1,0 +1,138 @@
+{
+  "scope": "新建用户弹窗，仅布局，保留编辑和批量导入布局；本地模拟 API。",
+  "recordedAt": "2026-12-19T12:38:18.128Z",
+  "playwright": {
+    "exitCode": 0,
+    "passed": 16,
+    "existingRegression": 10,
+    "layoutRegression": 6,
+    "command": "playwright.users.config.ts; corrected geometry tests rerun separately"
+  },
+  "frontend": ".BearWhite/sdlc-workflow/evidence/ui/create-user-wide-20261219-checks.json",
+  "category": ".BearWhite/sdlc-workflow/build/archive/category/证据/create-user-wide-20261219-browser.json",
+  "shots": [
+    {
+      "width": 1440,
+      "height": 900,
+      "columns": 3,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/create-user-wide-20261219/create-1440-900.png",
+      "sha256": "28b3e1aa7e2543c813e68fd304229260f436fbf7dbd656ae95f37f826b78c6f5"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "columns": 3,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/create-user-wide-20261219/create-1366-768.png",
+      "sha256": "072c52a2220db6708047c8eaf17671f0ae7ee78eef884b83aee9f0b70f9f2828"
+    },
+    {
+      "width": 1024,
+      "height": 520,
+      "columns": 3,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/create-user-wide-20261219/create-1024-520.png",
+      "sha256": "ca2b8eec23613ed85529f8c7fff1509ffad1533222097b280c3e885759c7e63c"
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "columns": 2,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/create-user-wide-20261219/create-768-844.png",
+      "sha256": "7cd298927b671cf7272bf46dac093388b6759f1495a028b5586ed16abe2e0120"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "columns": 1,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/create-user-wide-20261219/create-390-844.png",
+      "sha256": "3d0b4a1b5b92f463f70d971a2154eb3b23cad34bcc43891dc02754d0f3d05dfc"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "columns": 1,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/create-user-wide-20261219/create-320-640.png",
+      "sha256": "6490185a07126cefcd65a890339efb0ef69b3b48311c6cc930c158e8d8188d52"
+    }
+  ],
+  "geometry": [
+    {
+      "width": 1440,
+      "height": 900,
+      "measured": {
+        "width": 640,
+        "left": 392.5,
+        "right": 1032.5,
+        "columns": 3,
+        "isScrollable": false,
+        "scrollTop": 0,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "measured": {
+        "width": 640,
+        "left": 355.5,
+        "right": 995.5,
+        "columns": 3,
+        "isScrollable": false,
+        "scrollTop": 0,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "width": 1024,
+      "height": 520,
+      "measured": {
+        "width": 640,
+        "left": 184.5,
+        "right": 824.5,
+        "columns": 3,
+        "isScrollable": true,
+        "scrollTop": 0,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "measured": {
+        "width": 600,
+        "left": 76.5,
+        "right": 676.5,
+        "columns": 2,
+        "isScrollable": false,
+        "scrollTop": 0,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "measured": {
+        "width": 343,
+        "left": 16,
+        "right": 359,
+        "columns": 1,
+        "isScrollable": true,
+        "scrollTop": 0,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "measured": {
+        "width": 273,
+        "left": 16,
+        "right": 289,
+        "columns": 1,
+        "isScrollable": true,
+        "scrollTop": 0,
+        "horizontalOverflow": false
+      }
+    }
+  ],
+  "verification": "几何断言验证列数、宽度、桌面无需内部滚动、权限区域和保存可见、移动/短窗口滚动与无溢出、Tab 顺序；现有用户管理回归同时执行。"
+}

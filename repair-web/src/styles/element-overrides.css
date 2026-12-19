@@ -2,12 +2,20 @@
    选择器用 :root（与 Element 同特异性且后加载）覆盖其默认色板。 */
 :root,
 html.dark {
+  --el-fill-color: var(--bx-color-soft);
+  --el-fill-color-light: var(--bx-color-surface-sunken);
+  --el-fill-color-lighter: var(--bx-color-row-hover);
+  --el-fill-color-extra-light: var(--bx-color-field);
+  --el-disabled-bg-color: var(--bx-color-surface-sunken);
+  --el-overlay-color-lighter: var(--bx-mask-soft);
+  --el-component-size: var(--bx-size-control);
+  --el-component-size-large: var(--bx-size-field);
   --el-color-primary: var(--bx-color-primary);
-  --el-color-primary-light-3: var(--bx-blue-400);
-  --el-color-primary-light-5: var(--bx-blue-300);
-  --el-color-primary-light-7: var(--bx-blue-100);
-  --el-color-primary-light-9: var(--bx-blue-50);
-  --el-color-primary-dark-2: var(--bx-blue-700);
+  --el-color-primary-light-3: color-mix(in srgb, var(--bx-color-primary), var(--bx-color-surface) 30%);
+  --el-color-primary-light-5: color-mix(in srgb, var(--bx-color-primary), var(--bx-color-surface) 50%);
+  --el-color-primary-light-7: color-mix(in srgb, var(--bx-color-primary), var(--bx-color-surface) 70%);
+  --el-color-primary-light-9: color-mix(in srgb, var(--bx-color-primary), var(--bx-color-surface) 90%);
+  --el-color-primary-dark-2: var(--bx-color-primary-active);
 
   --el-color-success: var(--bx-color-success);
   --el-color-warning: var(--bx-color-warning);
@@ -32,14 +40,14 @@ html.dark {
   --el-border-color-extra-light: var(--bx-border-divider);
   --el-border-color-dark: var(--bx-border-strong);
 
-  --el-border-radius-base: var(--bx-radius-md);
+  --el-border-radius-base: var(--bx-radius-control);
   --el-border-radius-small: var(--bx-radius-sm);
   --el-border-radius-round: var(--bx-radius-pill);
 
   --el-font-family: var(--bx-font-sans);
-  --el-font-size-base: var(--bx-text-13);
+  --el-font-size-base: var(--bx-text-14);
   --el-font-size-small: var(--bx-text-12);
-  --el-font-size-large: var(--bx-text-14);
+  --el-font-size-large: var(--bx-text-16);
 
   --el-box-shadow: var(--bx-shadow-md);
   --el-box-shadow-light: var(--bx-shadow-sm);
@@ -66,7 +74,7 @@ html.dark {
   box-shadow: var(--bx-shadow-focus);
 }
 
-/* 输入框：默认输入底色、Hover/焦点边框与 3px 焦点环、成功/禁用态。 */
+/* 输入框：默认输入底色、Hover/焦点边框与 焦点环、成功/禁用态。 */
 .el-input__wrapper,
 .el-textarea__inner,
 .el-select__wrapper:not(.is-disabled) {
@@ -95,7 +103,7 @@ html.dark {
   box-shadow: var(--bx-shadow-input-danger);
 }
 
-/* 校验态获得焦点时仍保留 3px 焦点环（覆盖校验态边框）。 */
+/* 校验态获得焦点时仍保留 焦点环（覆盖校验态边框）。 */
 .el-form-item.is-success .el-input__wrapper.is-focus,
 .el-form-item.is-error .el-input__wrapper.is-focus {
   box-shadow: var(--bx-shadow-input-focus), var(--bx-shadow-focus);
@@ -116,7 +124,7 @@ html.dark {
   --el-message-text-color: var(--bx-text-primary);
 }
 
-/* 表单：字段间距与标签字重按 design.md §4.3、§9.2.4。 */
+/* 表单：字段间距与标签字重按 design.md §4.3。 */
 .el-form-item {
   margin-bottom: var(--bx-form-gap);
 }
@@ -134,5 +142,131 @@ html.dark {
 
   .el-button--large {
     min-height: 44px;
+  }
+}
+
+.el-button:not(.is-link, .is-text, .is-circle) {
+  border-radius: var(--bx-radius-pill);
+}
+.el-button:not([class*='el-button--'], .is-link, .is-text, .is-plain, .is-circle) {
+  --el-button-bg-color: var(--bx-color-soft);
+  --el-button-border-color: transparent;
+  --el-button-text-color: var(--bx-text-primary);
+}
+.el-button--danger:not(.is-link, .is-text, .is-plain) {
+  --el-button-hover-bg-color: var(--bx-color-danger-hover);
+  --el-button-active-bg-color: var(--bx-color-danger-active);
+}
+.el-card {
+  --el-card-bg-color: var(--bx-color-surface);
+  --el-card-border-radius: var(--bx-radius-table);
+  --el-card-border-color: var(--bx-border-divider);
+  --el-card-padding: var(--bx-card-padding);
+}
+.el-table {
+  --el-table-bg-color: var(--bx-color-surface);
+  --el-table-tr-bg-color: var(--bx-color-surface);
+  --el-table-header-bg-color: var(--bx-color-th-bg);
+  --el-table-header-text-color: var(--bx-text-caption);
+  --el-table-row-hover-bg-color: var(--bx-color-row-hover);
+  --el-table-current-row-bg-color: var(--bx-color-row-selected);
+  --el-table-border-color: var(--bx-border-divider);
+  --el-table-text-color: var(--bx-text-primary);
+}
+.el-table .el-table__header th.el-table__cell {
+  height: var(--bx-size-touch);
+  font-size: var(--bx-text-13);
+  font-weight: var(--bx-font-regular);
+}
+.el-table .el-table__body td.el-table__cell {
+  height: var(--bx-table-row);
+}
+.el-table .el-table__body tr:has(.el-checkbox.is-checked) > td.el-table__cell {
+  background: var(--bx-color-row-selected);
+}
+.el-pagination {
+  --el-pagination-button-width: var(--bx-size-pager);
+  --el-pagination-button-height: var(--bx-size-pager);
+}
+.el-pagination :is(.el-pager li, .btn-prev, .btn-next) {
+  min-width: var(--bx-size-pager);
+  height: var(--bx-size-pager);
+  margin-inline: var(--bx-space-half);
+  border-radius: var(--bx-radius-pill);
+  font-size: var(--bx-text-14);
+  font-variant-numeric: tabular-nums;
+}
+.el-pagination .el-pager li.is-active {
+  background: var(--bx-color-primary);
+  color: var(--bx-color-on-primary);
+}
+.el-overlay:has(.el-dialog) {
+  backdrop-filter: blur(var(--bx-space-1));
+}
+.el-dialog,
+.el-message-box {
+  --el-dialog-width: min(var(--bx-dialog-width), calc(100% - var(--bx-space-8)));
+  --el-dialog-padding-primary: var(--bx-space-6);
+  --el-dialog-border-radius: var(--bx-radius-dialog);
+  --el-messagebox-border-radius: var(--bx-radius-dialog);
+  --el-messagebox-width: var(--bx-dialog-width);
+  background: var(--bx-color-popover);
+  border: 1px solid var(--bx-border-input);
+  border-radius: var(--bx-radius-dialog);
+  box-shadow: var(--bx-shadow-lg);
+  max-width: calc(100% - var(--bx-space-8));
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+.el-dialog__title,
+.el-message-box__title {
+  font-size: var(--bx-text-20);
+  font-weight: var(--bx-font-semibold);
+}
+.el-dialog__header {
+  padding-bottom: var(--bx-space-5);
+}
+.el-dialog__footer,
+.el-message-box__btns {
+  padding-top: var(--bx-space-6);
+}
+:is(.el-dialog__footer, .el-message-box__btns, .user-footer) .el-button:not(.is-link, .is-text, .is-circle) {
+  min-width: calc(2 * var(--bx-space-10));
+  border-radius: var(--bx-radius-group);
+}
+:is(.el-dialog, .el-message-box) :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner) {
+  background-color: var(--bx-color-field);
+  min-height: var(--bx-size-field);
+}
+.el-select__popper.el-popper,
+.el-dropdown__popper.el-popper {
+  border-radius: var(--bx-radius-lg);
+  box-shadow: var(--bx-shadow-md);
+  overflow: hidden;
+}
+.el-select-dropdown__list,
+.el-dropdown-menu {
+  padding: var(--bx-space-compact);
+}
+.el-select-dropdown__item,
+.el-dropdown-menu__item {
+  min-height: var(--bx-size-option);
+  border-radius: var(--bx-radius-md);
+}
+.el-select-dropdown__item.is-selected {
+  color: var(--bx-color-link);
+  background: var(--bx-color-primary-subtle);
+}
+.el-message {
+  border-radius: var(--bx-radius-xl);
+  box-shadow: var(--bx-shadow-md);
+}
+@media (max-width: 767px) {
+  .el-button:not(.is-link),
+  .el-input__wrapper,
+  .el-select__wrapper,
+  .el-select-dropdown__item,
+  .el-dropdown-menu__item {
+    min-height: var(--bx-size-touch);
   }
 }

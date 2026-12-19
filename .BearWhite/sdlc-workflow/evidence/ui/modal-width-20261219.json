@@ -1,0 +1,130 @@
+{
+  "recordedAt": "2026-12-19T09:07:23.540Z",
+  "scenario": "1440px Edge with non-overlay native scrollbar, user directory with vertical overflow",
+  "red": {
+    "cardWidthBefore": 1097,
+    "cardWidthWhileOpen": 1082,
+    "rightBefore": 1379,
+    "rightWhileOpen": 1364
+  },
+  "green": {
+    "cardWidthBefore": 1097,
+    "cardWidthWhileOpen": 1097,
+    "cardWidthAfter": 1097,
+    "rightBefore": 1379,
+    "rightWhileOpen": 1379,
+    "rightAfter": 1379,
+    "scrollLockedWhileOpen": true
+  },
+  "browserRegression": {
+    "command": "node node_modules/@playwright/test/cli.js test -c playwright.users.config.ts --timeout=60000 --fully-parallel --workers=2",
+    "passed": 6,
+    "widths": [
+      1920,
+      1440,
+      768,
+      390
+    ]
+  },
+  "checks": [
+    {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run format:check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run stylelint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run test:unit",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    }
+  ],
+  "checkerTests": {
+    "passed": 66,
+    "failed": 0
+  },
+  "reuse": {
+    "renderingRelationships": 75,
+    "passed": true
+  },
+  "measuredRoutes": {
+    "auth": [
+      "/login",
+      "/change-password"
+    ],
+    "category": [
+      "/admin/categories"
+    ],
+    "users": [
+      "/admin/users",
+      "/admin/users/import"
+    ]
+  },
+  "inputBoundaryMinimum": {
+    "/login": [
+      {
+        "width": 1440,
+        "ratio": 7.58
+      },
+      {
+        "width": 768,
+        "ratio": 7.58
+      },
+      {
+        "width": 390,
+        "ratio": 7.58
+      }
+    ],
+    "/change-password": [
+      {
+        "width": 1440,
+        "ratio": 4.07
+      },
+      {
+        "width": 768,
+        "ratio": 4.07
+      },
+      {
+        "width": 390,
+        "ratio": 4.07
+      }
+    ],
+    "/admin/categories": [
+      {
+        "width": 1440,
+        "ratio": 4.44
+      },
+      {
+        "width": 768,
+        "ratio": 4.44
+      },
+      {
+        "width": 390,
+        "ratio": 4.44
+      }
+    ],
+    "/admin/users": [
+      {
+        "width": 1440,
+        "ratio": 4.07
+      },
+      {
+        "width": 768,
+        "ratio": 4.07
+      },
+      {
+        "width": 390,
+        "ratio": 4.07
+      }
+    ]
+  }
+}

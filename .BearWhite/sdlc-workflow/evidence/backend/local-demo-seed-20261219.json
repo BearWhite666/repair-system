@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19",
+  "scope": "Only the backed-up local MySQL repair schema, authorized by its instance marker. No change to Flyway V1–V3.",
+  "firstStartup": {
+    "newUsers": 100,
+    "newOrganizations": 4,
+    "newBuildings": 4
+  },
+  "restart": {
+    "newUsers": 0,
+    "skippedUsers": 100,
+    "profilesUnchanged": true,
+    "backendHealthy": true,
+    "anonymousProxyStatus": 401
+  },
+  "oldDemoCleanup": {
+    "approved": true,
+    "deletedTaggedAccounts": 5,
+    "deletedUnreferencedOrganizations": 3,
+    "administratorPreserved": true
+  },
+  "finalState": {
+    "accounts": 101,
+    "activeAdmin": 1,
+    "studentsSeeded": 50,
+    "staffSeeded": 50,
+    "invalidAffiliationOrBuilding": 0,
+    "categories": 4,
+    "flywayVersion": 3
+  },
+  "verification": {
+    "mavenTests": 9,
+    "checkstylePassed": true,
+    "authenticatedAdminBrowserNotRun": true
+  }
+}

@@ -5,6 +5,7 @@ import edu.campus.repair.common.dto.UserAdminModels.Actor;
 import edu.campus.repair.common.dto.UserAdminModels.Edit;
 import edu.campus.repair.common.dto.UserAdminModels.Job;
 import edu.campus.repair.common.dto.UserAdminModels.Organization;
+import edu.campus.repair.common.dto.UserAdminModels.BuildingOption;
 import edu.campus.repair.common.dto.UserAdminModels.Reset;
 import edu.campus.repair.common.dto.UserAdminModels.Row;
 import edu.campus.repair.common.dto.UserAdminModels.Status;
@@ -50,8 +51,9 @@ public class UserAdminController {
     @GetMapping
     public ApiResponse<PageResult<User>> list(@RequestParam(defaultValue = "") String role,
             @RequestParam(defaultValue = "") String status, @RequestParam(defaultValue = "") String q,
+            @RequestParam(defaultValue = "") String personType, @RequestParam(defaultValue = "") String department,
             @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.list(role, status, q, page, size));
+        return ApiResponse.ok(service.list(role, status, q, personType, department, page, size));
     }
 
     /** Load profile details for editing. */
@@ -64,6 +66,11 @@ public class UserAdminController {
     @GetMapping("/numbering-options")
     public ApiResponse<List<Organization>> options() {
         return ApiResponse.ok(service.organizations());
+    }
+
+    @GetMapping("/building-options")
+    public ApiResponse<List<BuildingOption>> buildingOptions() {
+        return ApiResponse.ok(service.buildingOptions());
     }
 
     /** Create an account. */

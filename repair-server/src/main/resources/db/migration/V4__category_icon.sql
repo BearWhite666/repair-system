@@ -1,0 +1,1 @@
+ALTER TABLE category ADD COLUMN icon VARCHAR(32) NOT NULL DEFAULT 'wrench';

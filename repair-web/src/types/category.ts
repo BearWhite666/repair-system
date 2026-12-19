@@ -4,6 +4,7 @@ export interface CategoryOption {
   id: string
   name: string
   description: string | null
+  icon?: string
   sortOrder: number
 }
 
@@ -17,6 +18,7 @@ export interface Category extends CategoryOption {
 export interface CategoryInput {
   name: string
   description: string | null
+  icon?: string
   sortOrder: number
   status?: CategoryStatus
 }

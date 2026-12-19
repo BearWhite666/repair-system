@@ -498,7 +498,7 @@ class AuthMySqlIntegrationTest {
      * @return 请求体
      */
     private static Map<String, String> loginBody(String username, String password) {
-        return rawLoginBody("E-" + username, password);
+        return rawLoginBody(testNumber(username), password);
     }
 
     private static Map<String, String> rawLoginBody(String employeeNo, String password) {
@@ -687,7 +687,7 @@ class AuthMySqlIntegrationTest {
         UserProfile profile = new UserProfile();
         profile.setUserId(user.getId());
         profile.setDisplayName(account.username());
-        profile.setEmployeeNo("E-" + account.username());
+        profile.setEmployeeNo(testNumber(account.username()));
         userProfileMapper.insert(profile);
     }
 
@@ -704,5 +704,11 @@ class AuthMySqlIntegrationTest {
         } catch (IOException ex) {
             throw new UncheckedIOException(ex);
         }
+    }
+
+    /** Stable numeric login fixture for each test account. */
+    private static String testNumber(String username) {
+        return "reporter1".equals(username) ? "2026031700001"
+                : "202" + String.format(java.util.Locale.ROOT, "%010d", Integer.toUnsignedLong(username.hashCode()));
     }
 }

@@ -7,18 +7,20 @@ export const categoryApi = {
   async options() {
     return (await http.get<ApiResponse<CategoryOption[]>>('/categories')).data.data
   },
-  async page(page: number, size: number) {
-    return (await http.get<ApiResponse<CategoryPage>>('/admin/categories', { params: { page, size } })).data.data
+  async page(page: number, size: number, q = '', status: CategoryStatus | '' = '') {
+    return (await http.get<ApiResponse<CategoryPage>>('/admin/categories', { params: { page, size, q, status } })).data
+      .data
   },
   async create(input: CategoryInput) {
     return (await http.post<ApiResponse<Category>>('/admin/categories', input)).data.data
   },
   async update(row: Category, input: CategoryInput) {
-    const { name, description, sortOrder } = input
+    const { name, description, icon, sortOrder } = input
     return (
       await http.put<ApiResponse<Category>>(`/admin/categories/${row.id}`, {
         name,
         description,
+        icon,
         sortOrder,
         version: row.version,
       })

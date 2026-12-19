@@ -5,6 +5,88 @@ import { createHash } from 'node:crypto';
 
 export const hash = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
+/** Validate the component evidence for every verdict, including incomplete visual reviews. */
+function checkComponents({ report, markdown, assets, libraries, sources, evidence, read }) {
+  const { reuse, pages } = report;
+  const section = markdown.split(/^## 组件验收[ \t]*\r?$/m)[1]?.split(/^## /m)[0];
+  if (!section?.includes('待收录') || !section.includes('回归')) throw Error('组件验收缺少待收录说明或回归结果');
+  if (!Array.isArray(reuse?.components) || !reuse.libraryUsage || typeof reuse.libraryUsage !== 'object'
+    || Array.isArray(reuse.libraryUsage)) throw Error('缺少组件验收明细 components 或 libraryUsage');
+  evidence(reuse.evidence);
+  const routes = new Set((pages ?? []).map(page => page.route));
+  const consumers = new Set((pages ?? []).map(page => page.source));
+  const components = new Map();
+  for (const c of reuse.components) {
+    if (!c.name?.trim() || components.has(c.name) || !['直接复用','扩展复用','抽离复用','新增组件','页面专属'].includes(c.action)
+      || !c.reason?.trim() || !section.includes(c.name) || !section.includes(c.action)) throw Error('组件处理方式、名称或理由无效 ' + c.name);
+    if (!sources.has(c.path)) throw Error('组件源码未记录快照 ' + c.path);
+    if (!Array.isArray(c.consumers) || !c.consumers.length || new Set(c.consumers).size !== c.consumers.length
+      || c.consumers.some(target => !routes.has(target) && !sources.has(target))) throw Error(c.name + ' 使用位置缺失或未核验');
+    evidence(c.evidence);
+    components.set(c.name, c);
+    const asset = assets.get(c.name);
+    if (c.action === '页面专属') {
+      if (asset?.status === '已抽离' || c.spec !== '页面专属') throw Error(c.name + ' 页面专属声明与登记不一致');
+      continue;
+    }
+    if (!asset || asset.location !== c.path || asset.status === '已废弃'
+      || (c.action !== '新增组件' && asset.status !== '已抽离')) throw Error(c.name + ' 与资产登记不一致');
+    const candidate = 'docs/pending-specs/' + c.name + '.md';
+    const spec = asset.review.includes(candidate) ? candidate : asset.review.match(/design\.md §8(?:\.\d+)+/)?.[0];
+    if (!spec || spec !== c.spec || !section.includes(spec)) throw Error(c.name + ' 缺少候选规范或已收录小节');
+    if (spec === candidate) {
+      const doc = read(candidate);
+      for (const heading of ['尺寸规格', '状态颜色', '交互反馈']) {
+        const part = doc.split('## ' + heading)[1]?.split(/^## /m)[0];
+        const rows = part?.trim().split(/\r?\n/).filter(line => line.trim().startsWith('|')) ?? [];
+        if (!rows.slice(2).some(row => row.replace(/[|\s-]/g, ''))) throw Error(candidate + ' 缺少' + heading + '明细');
+      }
+    } else {
+      const headings = read('.BearWhite/sdlc-workflow/ui/design.md').split(/\r?\n/);
+      if (!headings.some(line => line.replace(/^#+\s+§?/, '').split(/\s/)[0] === spec.split('§')[1])) throw Error('规范小节不存在 ' + spec);
+    }
+  }
+
+  // Resolve shared layouts and nested consumers from the registry without loading application code.
+  const expected = new Map();
+  for (const file of consumers) {
+    for (const [name, asset] of assets) {
+      if (asset.status !== '已抽离') continue;
+      for (const declaration of asset.usage) {
+        const matches = declaration === 'template:' + file ? [file] : [];
+        if (declaration.startsWith('router-tree:')) {
+          const parent = declaration.slice('router-tree:'.length);
+          matches.push(...[...routes].filter(route => route.startsWith(parent + '/')));
+        }
+        if (!matches.length) continue;
+        consumers.add(asset.location);
+        if (!expected.has(name)) expected.set(name, new Set());
+        for (const target of matches) expected.get(name).add(target);
+      }
+    }
+  }
+  for (const [name, targets] of expected) {
+    const component = components.get(name);
+    if (!component || [...targets].some(target => !component.consumers.includes(target))) throw Error('漏记组件或使用位置 ' + name);
+  }
+  for (const c of components.values()) consumers.add(c.path);
+  for (const [file, controls] of Object.entries(reuse.libraryUsage)) {
+    if (!consumers.has(file) || !sources.has(file) || !Array.isArray(controls) || !controls.length
+      || new Set(controls).size !== controls.length || !section.includes(path.posix.basename(file))) throw Error('组件库使用位置无效 ' + file);
+    for (const control of controls) {
+      if (!libraries.get(file)?.has(control) || !section.includes(control.split(':').pop())) throw Error('库控件与登记不一致 ' + control);
+    }
+  }
+  for (const file of consumers) {
+    for (const control of libraries.get(file) ?? []) {
+      if (!reuse.libraryUsage[file]?.includes(control)) throw Error('漏记库控件 ' + control + ' ' + file);
+    }
+  }
+  if (!components.size && !section.includes('无项目组件')) throw Error('需说明无项目组件的原因');
+  if (!Object.keys(reuse.libraryUsage).length && !section.includes('无库控件')) throw Error('需说明无库控件的原因');
+  if (reuse.passed !== true) throw Error('组件复用检查未通过');
+}
+
 /** Validate records without executing project code or interpreting visual quality. */
 export function checkUi(root, { strict = true } = {}) {
   const results = [];
@@ -23,14 +105,26 @@ export function checkUi(root, { strict = true } = {}) {
     items.forEach(file);
   };
   const assets = new Map();
+  const libraries = new Map();
+  let inLibraries = false;
   const manifest = text(path.join(root, 'docs/ui-assets.md'));
   for (const line of manifest.split(/\r?\n/)) {
     const cells = line.split('|').slice(1, -1).map(s => s.trim().replaceAll('`', ''));
+    if (cells.join('|') === '库|组件|实际用处') { inLibraries = true; continue; }
+    if (!cells.length) inLibraries = false;
+    if (inLibraries && cells.length === 3 && !cells.every(c => /^:?-+:?$/.test(c))) {
+      const [library, name, list] = cells;
+      for (const consumer of list.split(';').map(item => item.trim())) {
+        if (!libraries.has(consumer)) libraries.set(consumer, new Set());
+        libraries.get(consumer).add(library + ':' + name);
+      }
+      continue;
+    }
     if (cells.length < 4 || cells[0] === '名称' || cells.every(c => /^:?-+:?$/.test(c))) continue;
-    const [name, location, , status] = cells;
+    const [name, location, , status, review = '', declarations = ''] = cells;
     if (!['未抽离', '已抽离', '已废弃'].includes(status)) { gap(`组件资产 ${name} 状态无效 ${status}`); continue; }
     if (assets.has(name)) gap(`组件资产名称重复 ${name}`);
-    assets.set(name, { location, status });
+    assets.set(name, { location, status, review, usage: declarations.split(';').map(item => item.trim()) });
     if (status !== '已废弃') {
       try { file(location); } catch (error) { gap(`组件资产 ${name} 路径无效 ${location} (${error.message})`); }
     }
@@ -54,7 +148,7 @@ export function checkUi(root, { strict = true } = {}) {
       const r = JSON.parse(text(report));
       if (r.version !== 2 || r.feature !== slug || !['PASS', 'FAIL', 'ACCEPTED'].includes(r.status)) throw Error('当前 UI 证据必须为 v2，且功能及结论有效');
       if (!/组件复用表/.test(design) || !/参考页面/.test(design)) throw Error('功能设计缺少组件复用表或参考页面');
-      file(path.relative(root, path.join(folder, '证据/UI验收.md')));
+      const markdown = text(file(path.relative(root, path.join(folder, '证据/UI验收.md'))));
       if (!Array.isArray(r.sources) || !r.sources.length) throw Error('缺少审查源码快照');
       const sources = new Set();
       for (const s of r.sources) {
@@ -63,6 +157,7 @@ export function checkUi(root, { strict = true } = {}) {
       }
       const designRelative = path.relative(root, path.join(folder, '功能设计.md')).replaceAll('\\', '/');
       if (!sources.has(designRelative)) throw Error('源码快照必须包含当前功能设计');
+      checkComponents({ report: r, markdown, assets, libraries, sources, evidence, read: relative => text(file(relative)) });
       // A FAIL report records incomplete work. It must remain blocking without misrepresenting its result.
       const awaitingAcceptance = r.status === 'FAIL' && r.pendingAcceptance?.technicalReady === true;
       if (r.status === 'FAIL' && !awaitingAcceptance) {
@@ -84,17 +179,6 @@ export function checkUi(root, { strict = true } = {}) {
         const entries = r.automation.filter(item => item.kind === kind);
         if (entries.length !== 1 || entries[0].passed !== true || typeof entries[0].command !== 'string' || !entries[0].command.trim()) throw Error('自动化检查未通过或未执行: ' + kind);
         evidence(entries[0].evidence);
-      }
-      if (r.reuse?.passed !== true || !Array.isArray(r.reuse.components)) throw Error('组件复用检查未通过');
-      evidence(r.reuse.evidence);
-      for (const c of r.reuse.components) {
-        if (!c.name?.trim() || !['直接复用', '扩展复用', '抽离复用', '新增组件', '页面专属'].includes(c.action) || !c.reason?.trim()) throw Error('组件处理方式或理由缺失');
-        file(c.path);
-        if (!sources.has(c.path)) throw Error(`组件源码未记录快照 ${c.path}`);
-        const asset = assets.get(c.name);
-        if (['直接复用', '扩展复用', '抽离复用'].includes(c.action) && (!asset || asset.status !== '已抽离' || asset.location !== c.path)) throw Error(`组件 ${c.name} 与资产登记不一致`);
-        if (c.action === '新增组件' && asset && asset.status !== '已废弃' && asset.location !== c.path) throw Error(`组件 ${c.name} 已存在，不应重复新增`);
-        evidence(c.evidence);
       }
       if (!Array.isArray(r.pages) || !r.pages.length) throw Error('缺少页面审查矩阵');
       const routes = new Set();

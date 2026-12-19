@@ -1,0 +1,55 @@
+{
+  "recordedAt": "2026-12-19T09:44:37.223Z",
+  "scope": "只调整用户表单标签及排版。数据库、接口、权限规则和静态组件登记未改变。",
+  "automatedChecks": [
+    {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run format:check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run stylelint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run test:unit",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    }
+  ],
+  "playwright": {
+    "passed": 8,
+    "widths": [
+      390,
+      768,
+      1440,
+      1920
+    ],
+    "focused": [
+      "只读身份与学工号显示在同一字段",
+      "同为报修人的学生和教职工有不同归属选项",
+      "权限角色独立显示，保存参数不变"
+    ],
+    "environment": "Edge with synthetic API"
+  },
+  "screenshots": [
+    {
+      "state": "profile-catalogs",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-role-20261219/admin-users-profile-permissions-1440.png",
+      "sha256": "879cecb2095d52bdf1518b30945a599ce99fd7ace4eaf95069c649a5883813e5"
+    },
+    {
+      "state": "profile-catalogs",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-role-20261219/admin-users-profile-permissions-390.png",
+      "sha256": "d6a55585d1c78192243a035b502820d697f2300908613b37d2c7d7558c014e85"
+    }
+  ]
+}

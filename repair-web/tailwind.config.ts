@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss'
 
 /**
  * Tailwind 映射：只消费 tokens.css 中的语义 Token，不重复定义色值。
- * Token 唯一来源：.BearWhite/sdlc-workflow/ui/design.md v1.0
+ * Token 唯一来源：.BearWhite/sdlc-workflow/ui/design.md v2.0
  */
 export default {
   darkMode: 'class',
@@ -27,6 +27,11 @@ export default {
           sunken: 'var(--bx-color-surface-sunken)',
           popover: 'var(--bx-color-popover)',
         },
+        field: 'var(--bx-color-field)',
+        soft: 'var(--bx-color-soft)',
+        'row-selected': 'var(--bx-color-row-selected)',
+        'row-hover': 'var(--bx-color-row-hover)',
+        'table-head': 'var(--bx-color-th-bg)',
         input: 'var(--bx-color-input-bg)',
         ink: {
           DEFAULT: 'var(--bx-text-primary)',
@@ -77,12 +82,19 @@ export default {
         body: ['var(--bx-text-14)', { lineHeight: '21px' }],
         'title-sm': ['var(--bx-text-16)', { lineHeight: '24px' }],
         title: ['var(--bx-text-18)', { lineHeight: '26px' }],
-        'page-title': ['var(--bx-text-20)', { lineHeight: '28px' }],
+        'page-title': ['var(--bx-text-page)', { lineHeight: '42px', letterSpacing: '-1px' }],
         display: ['var(--bx-text-24)', { lineHeight: '32px' }],
         metric: ['var(--bx-text-28)', { lineHeight: '36px' }],
         'metric-lg': ['var(--bx-text-32)', { lineHeight: '40px' }],
       },
       spacing: {
+        mini: 'var(--bx-sidebar-mini)',
+        control: 'var(--bx-size-control)',
+        field: 'var(--bx-size-field)',
+        tool: 'var(--bx-size-tool)',
+        pager: 'var(--bx-size-pager)',
+        touch: 'var(--bx-size-touch)',
+        row: 'var(--bx-table-row)',
         page: 'var(--bx-page-padding)',
         card: 'var(--bx-card-padding)',
         'card-gap': 'var(--bx-card-gap)',
@@ -93,6 +105,10 @@ export default {
         sidebar: 'var(--bx-sidebar-width)',
       },
       borderRadius: {
+        control: 'var(--bx-radius-control)',
+        group: 'var(--bx-radius-group)',
+        table: 'var(--bx-radius-table)',
+        dialog: 'var(--bx-radius-dialog)',
         sm: 'var(--bx-radius-sm)',
         md: 'var(--bx-radius-md)',
         lg: 'var(--bx-radius-lg)',

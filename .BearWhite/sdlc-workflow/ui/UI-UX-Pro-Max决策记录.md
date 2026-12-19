@@ -145,3 +145,26 @@
 - 查询 `python <ui-ux-pro-max>/scripts/search.py "form validation accessibility" --stack vue`，返回校验库、语义元素、动态 ARIA。采纳语义和动态 ARIA，继续使用既有 Element Plus 校验，不增加第二套表单库。
 - 本轮保持既有风格、配色、字体与图标方案。为现有 @iconify/vue 注册按需打包的 Phosphor 数据，修复运行时远程请求导致图标缺失的问题。未改变全局边框 Token，非文本对比度作为 P2 明示。
 - 落点为三个功能 §3.1、各功能证据/UI验收.json、.BearWhite/sdlc-workflow/evidence/ui/ui-control-measurements.json。
+
+## 2026-12-18 · sdlc:ui · v2 桌面风格
+
+- 查询: `campus maintenance admin dashboard apple light dark --design-system`、`enterprise data table dashboard --design-system`
+- 候选: Glassmorphism、Real-Time / Operations Landing、Data-Dense Dashboard
+- 决策: 部分采纳
+- 理由: 已确认的管理端保留侧栏与遮罩模糊、紧凑表内操作。营销页结构和全屏玻璃背景会影响表格阅读，保留用户选定的蓝色和明暗基调。
+- 落点: ui/design.md §2、§6–9
+
+## 2026-12-18 · sdlc:ui · v2 键盘与动效
+
+- 查询: `keyboard focus contrast reduced motion --domain ux -n 3`
+- 候选: Reduced Motion、Focus Appearance、Focus States
+- 决策: 采纳
+- 理由: 保证弹窗与浮层焦点可见，减少动态效果时保留切换结果。2px 焦点环为项目设计选择。
+- 落点: ui/design.md §6–8、§10
+
+## 2026-12-19 · auth 登录页独立维护 · 插画与表单
+
+- 查询 `"responsive images web" --domain ux -n 2`。命中 Image Scaling、Horizontal Scroll。采纳容器内缩放与横向溢出检查。装饰图随主题选取，窄屏限高并裁切，品牌名保留为可读文字。
+- 查询 `"accessible authentication" --domain ux -n 2`。命中 Accessible Authentication、ARIA Labels。保留粘贴、密码管理器、可见标签与错误关联，装饰图标对辅助技术隐藏。未引入新的认证方式。
+- 查询 `"form input binding" --stack vue -n 2`。命中 v-model 和校验库建议。保留 v-model 与当前 Element Plus 校验，两字段登录表单无需额外校验库。
+- 视觉方向依据用户对留白与表现力的反馈以及既有品牌蓝，由本次设计选用校园日夜场景，待用户确认。落点为 `build/archive/auth/功能设计.md` §3.1 的登录页维护增量。

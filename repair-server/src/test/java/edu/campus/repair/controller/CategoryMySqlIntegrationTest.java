@@ -41,13 +41,13 @@ class CategoryMySqlIntegrationTest extends CategoryControllerTest {
     /** 同名并发创建仅成功一次，同版本编辑与停用也仅成功一次。 */
     @Test
     void concurrentWrites() throws Exception {
-        race(() -> categories.create(new CategoryCreateRequest("门禁", null, 0, null), 1));
+        race(() -> categories.create(new CategoryCreateRequest("门禁", null, null, 0, null), 1));
         assertThat(database.queryForObject("SELECT COUNT(*) FROM category WHERE name='门禁'", Long.class)).isEqualTo(1L);
         var start = new CountDownLatch(1);
         var pool = Executors.newFixedThreadPool(2);
         try {
             var a = pool.submit(() -> attempt(start,
-                    () -> categories.update(10, new CategoryUpdateRequest("照明", null, 5, 0L), 1)));
+                    () -> categories.update(10, new CategoryUpdateRequest("照明", null, null, 5, 0L), 1)));
             var b = pool.submit(() -> attempt(start, () -> {
                 categories.changeStatus(10, "DISABLED", 0L, 1);
                 return null;

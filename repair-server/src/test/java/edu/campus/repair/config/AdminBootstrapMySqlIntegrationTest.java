@@ -16,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @EnabledIfEnvironmentVariable(named = "BOOTSTRAP_MYSQL_TEST_URL",
         matches = "jdbc:mysql://127\\.0\\.0\\.1:[0-9]+/bootstrap_sdlc_test(?:\\?.*)?")
 class AdminBootstrapMySqlIntegrationTest {
-    private static final String EXPECTED_STAFF_NUMBER = "E-2024-0317-00001";
+    private static final String EXPECTED_STAFF_NUMBER = "2024031700001";
 
     @Test
     void firstAdministratorUsesStaffFormatAndKeepsNumberOnRestart() {

@@ -1,0 +1,958 @@
+{
+  "feature": "users",
+  "run": "profile-readonly-20261219",
+  "finishedAt": "2026-12-19T09:52:01.876Z",
+  "environment": {
+    "api": "isolated deterministic synthetic responses, no real backend or user credentials",
+    "browser": "Microsoft Edge",
+    "origin": "http://127.0.0.1:5195",
+    "version": "159.0.4402.55"
+  },
+  "failures": [],
+  "interactions": [
+    {
+      "route": "/admin/users",
+      "width": 1440,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "新建用户",
+        "width": 116,
+        "height": 40,
+        "outline": "2px solid color(srgb 0.5 0.721569 0.945098)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/users",
+      "width": 1440,
+      "type": "confirmation keyboard",
+      "cancelDefault": true,
+      "escapeCloses": true
+    },
+    {
+      "route": "/admin/users",
+      "width": 768,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "新建用户",
+        "width": 116,
+        "height": 40,
+        "outline": "2px solid color(srgb 0.5 0.721569 0.945098)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/users",
+      "width": 768,
+      "type": "confirmation keyboard",
+      "cancelDefault": true,
+      "escapeCloses": true
+    },
+    {
+      "route": "/admin/users",
+      "width": 390,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "新建用户",
+        "width": 116,
+        "height": 44,
+        "outline": "3px solid oklab(0.999994 0.0000455678 0.0000200868)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/users",
+      "width": 390,
+      "type": "confirmation keyboard",
+      "cancelDefault": true,
+      "escapeCloses": true
+    }
+  ],
+  "measurements": [
+    {
+      "state": "default",
+      "width": 1440,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 1440,
+      "scrollWidth": 1425
+    },
+    {
+      "state": "keyboard",
+      "width": 1440,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 1440,
+      "scrollWidth": 1425
+    },
+    {
+      "state": "create",
+      "width": 1440,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        }
+      ],
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-create-1440.png",
+      "sha256": "9550b679eb2977eee51cec3f08db04b9ac8c986250fbb25aa7ed07caf57ce7f9"
+    },
+    {
+      "state": "edit",
+      "width": 1440,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        }
+      ],
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-edit-1440.png",
+      "sha256": "5ab144487940fc9678b61840ee82c998bce4512396e2e7c38485ddc0d9ba3bc1"
+    },
+    {
+      "state": "reset-confirm",
+      "width": 1440,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 1440,
+      "scrollWidth": 1425
+    },
+    {
+      "state": "disable-confirm",
+      "width": 1440,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 1440,
+      "scrollWidth": 1425
+    },
+    {
+      "state": "default",
+      "width": 768,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 768,
+      "scrollWidth": 753
+    },
+    {
+      "state": "keyboard",
+      "width": 768,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 768,
+      "scrollWidth": 753
+    },
+    {
+      "state": "create",
+      "width": 768,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        }
+      ],
+      "viewport": 768,
+      "scrollWidth": 753,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-create-768.png",
+      "sha256": "e7a903c31423f853b0f12de2520300f36fa5663da22f8696419d8cd8b6fb5d66"
+    },
+    {
+      "state": "edit",
+      "width": 768,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        }
+      ],
+      "viewport": 768,
+      "scrollWidth": 753,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-edit-768.png",
+      "sha256": "480c2d29d65770e47b0cc5660381d0a1c3594fd7848d9ec8fa6d54de30411e84"
+    },
+    {
+      "state": "reset-confirm",
+      "width": 768,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 768,
+      "scrollWidth": 753
+    },
+    {
+      "state": "disable-confirm",
+      "width": 768,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 768,
+      "scrollWidth": 753
+    },
+    {
+      "state": "default",
+      "width": 390,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 390,
+      "scrollWidth": 375
+    },
+    {
+      "state": "keyboard",
+      "width": 390,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 390,
+      "scrollWidth": 375
+    },
+    {
+      "state": "create",
+      "width": 390,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        }
+      ],
+      "viewport": 390,
+      "scrollWidth": 375,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-create-390.png",
+      "sha256": "3b09a5f679f4cd6e9a3723aec11d16af28a737e348c652753113ab56f902e3e3"
+    },
+    {
+      "state": "edit",
+      "width": 390,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        },
+        {
+          "control": "rounded border px-2 py-1",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            255,
+            255,
+            255
+          ],
+          "outer": [
+            246,
+            247,
+            250
+          ],
+          "ratios": [
+            4.76,
+            4.44
+          ]
+        }
+      ],
+      "viewport": 390,
+      "scrollWidth": 375,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-readonly-20261219/admin-users-edit-390.png",
+      "sha256": "b59be30489e8226f177be5656e001d0306448443293df901ac414198f43422b0"
+    },
+    {
+      "state": "reset-confirm",
+      "width": 390,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 390,
+      "scrollWidth": 375
+    },
+    {
+      "state": "disable-confirm",
+      "width": 390,
+      "route": "/admin/users",
+      "controls": [
+        {
+          "control": "el-input__wrapper",
+          "color": "rgb(100, 116, 139)",
+          "inner": [
+            237,
+            237,
+            239
+          ],
+          "outer": [
+            250.57999999999998,
+            250.57999999999998,
+            252.58
+          ],
+          "ratios": [
+            4.07,
+            4.59
+          ]
+        }
+      ],
+      "viewport": 390,
+      "scrollWidth": 375
+    }
+  ]
+}

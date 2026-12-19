@@ -1,0 +1,1209 @@
+{
+  "feature": "category",
+  "run": "gate-refresh-20261219",
+  "startedAt": "2026-12-18T17:21:45.953Z",
+  "environment": {
+    "api": "isolated deterministic synthetic responses, no real backend or user credentials",
+    "browser": "Microsoft Edge",
+    "origin": "http://127.0.0.1:5187",
+    "version": "159.0.4402.55"
+  },
+  "shots": [
+    {
+      "route": "/admin/categories",
+      "state": "loading",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "empty",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 16,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "error",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 16,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "forbidden",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 16,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219/admin-categories-default-1440.png",
+      "sha256": "d4ff47e130b0b32e5d24dc9966aa225b5880bfbc9db935f4612fac8b862bdd4e",
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "keyboard",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "create",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219/admin-categories-create-1440.png",
+      "sha256": "f4de25d317a60348415803fb84d4668140a35681f75696f68eace76436620f9d",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              3.3,
+              3.08
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "validation",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              3.3,
+              3.08
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "edit",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disable-confirm",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "delete-confirm",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "referenced",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disabled",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "duplicate",
+      "width": 1440,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              3.3,
+              3.08
+            ]
+          }
+        ],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "conflict",
+      "width": 1440,
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "height": 960,
+        "icons": 15,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "loading",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "empty",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 13,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "error",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 13,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "forbidden",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 13,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219/admin-categories-default-768.png",
+      "sha256": "87477303ef601af6e9a81025bdd0fda200306950759b2baa3c3b603434be7feb",
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "keyboard",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "create",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219/admin-categories-create-768.png",
+      "sha256": "32fe927523579812c8b90cfd1a2874c417eefa16f029b259ae75c22290ed2965",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              3.3,
+              3.08
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "validation",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              3.3,
+              3.08
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "edit",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disable-confirm",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "delete-confirm",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "referenced",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disabled",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "duplicate",
+      "width": 768,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              3.3,
+              3.08
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "conflict",
+      "width": 768,
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 768,
+        "height": 960,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "loading",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "empty",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 13,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "error",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 13,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "forbidden",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 13,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219/admin-categories-default-390.png",
+      "sha256": "fa92e6436518332976f1316ae03248c64e39947261380f8d3a8b80d01b24dc99",
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "table-actions",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "keyboard",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "create",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219/admin-categories-create-390.png",
+      "sha256": "9538936949d77cd538c171ec532526204fd2cf7a198944c1cddb713d0c4b629e",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              3.3,
+              3.08
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "validation",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              3.3,
+              3.08
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "edit",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-textarea__inner",
+            "color": "rgb(71, 85, 105)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              7.58,
+              7.07
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disable-confirm",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "delete-confirm",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "referenced",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disabled",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "duplicate",
+      "width": 390,
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-textarea__inner",
+            "color": "rgba(135, 150, 171, 0.19)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              1.19,
+              1.18
+            ]
+          },
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(22, 163, 74)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              3.3,
+              3.08
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "conflict",
+      "width": 390,
+      "geometry": {
+        "controls": [],
+        "viewport": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "icons": 12,
+        "unresolvedDescriptions": []
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "route": "/admin/categories",
+      "width": 1440,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "新增分类 ",
+        "width": 120,
+        "height": 40,
+        "outline": "3px solid oklab(0.999994 0.0000455678 0.0000200868)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "width": 1440,
+      "type": "keyboard dialog",
+      "trapEntry": true,
+      "cancelDefault": true,
+      "escapeCloses": true,
+      "focusRestored": true
+    },
+    {
+      "route": "/admin/categories",
+      "width": 768,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "新增分类 ",
+        "width": 120,
+        "height": 40,
+        "outline": "3px solid oklab(0.999994 0.0000455678 0.0000200868)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "width": 768,
+      "type": "keyboard dialog",
+      "trapEntry": true,
+      "cancelDefault": true,
+      "escapeCloses": true,
+      "focusRestored": true
+    },
+    {
+      "route": "/admin/categories",
+      "width": 390,
+      "type": "internal table scroll with visible hint and keyboard action access",
+      "bounds": {
+        "x": 196,
+        "y": 328.5,
+        "width": 46,
+        "height": 44
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "width": 390,
+      "type": "Tab traversal",
+      "focus": {
+        "text": "新增分类 ",
+        "width": 120,
+        "height": 44,
+        "outline": "3px solid oklab(0.999994 0.0000455678 0.0000200868)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+        "parentOutline": "3px none rgb(29, 29, 31)",
+        "parentShadow": "none",
+        "inViewport": true
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "width": 390,
+      "type": "keyboard dialog",
+      "trapEntry": true,
+      "cancelDefault": true,
+      "escapeCloses": true,
+      "focusRestored": true
+    }
+  ],
+  "failures": [],
+  "finishedAt": "2026-12-18T17:22:34.597Z",
+  "stateEvidenceNote": "所有状态均重新捕获并验证；只保留默认态和阻塞项截图，其余状态保留测量记录。"
+}

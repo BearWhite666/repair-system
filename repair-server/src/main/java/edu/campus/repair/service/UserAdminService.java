@@ -4,6 +4,7 @@ import edu.campus.repair.common.dto.UserAdminModels.Actor;
 import edu.campus.repair.common.dto.UserAdminModels.Edit;
 import edu.campus.repair.common.dto.UserAdminModels.EligibilityChanged;
 import edu.campus.repair.common.dto.UserAdminModels.Organization;
+import edu.campus.repair.common.dto.UserAdminModels.BuildingOption;
 import edu.campus.repair.common.dto.UserAdminModels.Reset;
 import edu.campus.repair.common.dto.UserAdminModels.User;
 import edu.campus.repair.common.error.BizException;
@@ -42,10 +43,16 @@ public class UserAdminService {
     private final ApplicationEventPublisher events;
 
     /** Return a filtered page and reject invalid filters rather than silently broadening it. */
-    public PageResult<User> list(String role, String status, String keyword, int page, int size) {
+    public PageResult<User> list(String role, String status, String keyword,
+                                 String personType, String department, int page, int size) {
         String r = optional(role, 16);
         String s = optional(status, 16);
         String q = optional(keyword, 64);
+        String type = optional(personType, 12);
+        String dept = optional(department, 128);
+        if (type != null && !"STUDENT".equals(type) && !"STAFF".equals(type)) {
+            throw invalid("INVALID_PERSON_TYPE", "Unknown person type");
+        }
         if (r != null) {
             role(r);
         }
@@ -55,7 +62,8 @@ public class UserAdminService {
         if (page < 1 || size < 1 || size > 100) {
             throw invalid("INVALID_PAGE", "Page or page size is invalid");
         }
-        return repo.list(r == null ? "" : r, s == null ? "" : s, q == null ? "" : q, page, size);
+        return repo.list(r == null ? "" : r, s == null ? "" : s, q == null ? "" : q,
+                type == null ? "" : type, dept == null ? "" : dept, page, size);
     }
 
     /** Load a profile (including the phone, for authorized editing). */
@@ -66,6 +74,10 @@ public class UserAdminService {
     /** Expose the configured and enabled organization dictionary. */
     public List<Organization> organizations() {
         return repo.organizations();
+    }
+
+    public List<BuildingOption> buildingOptions() {
+        return repo.buildingOptions();
     }
 
     /** Lookup the current effective set of worker IDs. */
@@ -85,6 +97,16 @@ public class UserAdminService {
         return createInternal(edit, actor, true);
     }
 
+    /** Local-only runner registers synthetic operations in its own ledger, not the user audit log. */
+    @Transactional
+    public User createForLocalSeed(Edit edit) {
+        if (edit.sourcePersonKey() == null || !edit.sourcePersonKey().startsWith("local-dev-v3:account:")
+                || "ADMIN".equals(edit.role())) {
+            throw new IllegalArgumentException("Invalid local demo account");
+        }
+        return createInternal(edit, null, false);
+    }
+
     /** Apply shared validation, allocate a number and save the aggregate. */
     private User createInternal(Edit edit, Actor actor, boolean imported) {
         if (edit.employeeNo() != null || edit.initialPassword() != null || edit.version() != null) {
@@ -93,7 +115,11 @@ public class UserAdminService {
         String username = required(edit.username(), 64);
         String displayName = required(edit.displayName(), 64);
         String phone = optional(edit.phone(), 32);
-        String building = optional(edit.building(), 64);
+        String building = imported ? optional(edit.building(), 64) : null;
+        if (!imported && (optional(edit.building(), 64) != null || edit.currentOrgCode() != null)) {
+            throw invalid("CATALOG_REQUIRED", "Select the organization and building from the directory");
+        }
+        BuildingOption buildingOption = buildingOption(edit);
         String source = optional(edit.sourcePersonKey(), 128);
         String type = required(edit.personType(), 12);
         int year = edit.startYear() == null ? 0 : edit.startYear();
@@ -112,11 +138,17 @@ public class UserAdminService {
         }
         Organization org = repo.organization(code)
                 .orElseThrow(() -> invalid("INVALID_ORG_CODE", "The organization code is not enabled"));
+        if (!imported) {
+            requireAffiliation(org, type);
+        }
+        if (buildingOption != null) {
+            building = buildingOption.buildingName();
+        }
         AccountStatus status = edit.status() == null ? AccountStatus.ACTIVE : status(edit.status());
         if (role == RoleCode.ADMIN) {
             repo.lockAdminRole();
         }
-        String number = numbers.issue(org, type, year);
+        String number = numbers.issue(org, year);
         UserAccount account = new UserAccount();
         account.setUsername(username);
         account.setStatus(status);
@@ -133,12 +165,18 @@ public class UserAdminService {
         profiles.insert(profile);
         try {
             repo.saveIssuance(account.getId(), org, type, year, source);
+            if (!imported) {
+                repo.updateProfile(account.getId(), displayName, phone, org.departmentName(), building,
+                        org.orgCode(), buildingOption == null ? null : buildingOption.buildingCode());
+            }
         } catch (DuplicateKeyException duplicate) {
             throw invalid("DUPLICATE_SOURCE_PERSON", "The roster reference already exists");
         }
         accounts.insertUserRole(account.getId(), roles.selectByCode(role).getId());
-        repo.audit(actor, imported ? "USER_IMPORT_CREATE" : "USER_CREATE", account.getId(),
-                null, snapshot(status.name(), role.name()));
+        if (actor != null) {
+            repo.audit(actor, imported ? "USER_IMPORT_CREATE" : "USER_CREATE", account.getId(),
+                    null, snapshot(status.name(), role.name()));
+        }
         return detail(account.getId());
     }
 
@@ -161,13 +199,33 @@ public class UserAdminService {
         if (roleChanged && newRole != RoleCode.ADMIN) {
             protectAdmin(before, id, actor);
         }
+        String department = before.department();
+        String currentOrgCode = before.currentOrgCode();
+        if (edit.currentOrgCode() != null) {
+            var org = repo.organization(required(edit.currentOrgCode(), 4))
+                    .orElseThrow(() -> invalid("INVALID_ORG_CODE", "The organization code is not enabled"));
+            requireAffiliation(org, before.personType());
+            department = org.departmentName();
+            currentOrgCode = org.orgCode();
+        } else if (edit.department() != null && !java.util.Objects.equals(optional(edit.department(), 128), department)) {
+            throw invalid("CATALOG_REQUIRED", "Select the organization from the directory");
+        }
+        String building = before.building();
+        String buildingCode = before.buildingCode();
+        BuildingOption chosen = buildingOption(edit);
+        if (chosen != null || Boolean.TRUE.equals(edit.clearBuilding())) {
+            building = chosen == null ? null : chosen.buildingName();
+            buildingCode = chosen == null ? null : chosen.buildingCode();
+        } else if (edit.building() != null && !java.util.Objects.equals(optional(edit.building(), 64), building)) {
+            throw invalid("CATALOG_REQUIRED", "Select the building from the directory");
+        }
         account.setUsername(required(edit.username(), 64));
         if (roleChanged) {
             account.setTokenVersion(account.getTokenVersion() + 1);
         }
         saveVersion(account);
         repo.updateProfile(id, required(edit.displayName(), 64), optional(edit.phone(), 32),
-                optional(edit.department(), 128), optional(edit.building(), 64));
+                department, building, currentOrgCode, buildingCode);
         if (roleChanged) {
             repo.clearRoles(id);
             accounts.insertUserRole(id, roles.selectByCode(newRole).getId());
@@ -176,6 +234,23 @@ public class UserAdminService {
         repo.audit(actor, roleChanged ? "USER_ROLE_CHANGE" : "USER_UPDATE", id,
                 snapshot(before.status(), before.role()), snapshot(before.status(), newRole.name()));
         return detail(id);
+    }
+
+    private void requireAffiliation(Organization organization, String personType) {
+        if (personType == null || !personType.equals(organization.personType())) {
+            throw invalid("ORG_TYPE_MISMATCH", "The organization is not configured for this person type");
+        }
+    }
+
+    private BuildingOption buildingOption(Edit edit) {
+        if (edit.buildingCode() == null) {
+            return null;
+        }
+        if (Boolean.TRUE.equals(edit.clearBuilding())) {
+            throw invalid("INVALID_BUILDING", "Choose one building or clear it, not both");
+        }
+        return repo.building(required(edit.buildingCode(), 64))
+                .orElseThrow(() -> invalid("INVALID_BUILDING", "Select an enabled building"));
     }
 
     /** Toggle login access; removing an enabled worker is visible immediately to candidate reads. */

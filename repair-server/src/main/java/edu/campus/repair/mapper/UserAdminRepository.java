@@ -2,6 +2,7 @@ package edu.campus.repair.mapper;
 
 import edu.campus.repair.common.dto.UserAdminModels.Actor;
 import edu.campus.repair.common.dto.UserAdminModels.Organization;
+import edu.campus.repair.common.dto.UserAdminModels.BuildingOption;
 import edu.campus.repair.common.dto.UserAdminModels.User;
 import edu.campus.repair.common.response.PageResult;
 import lombok.RequiredArgsConstructor;
@@ -21,23 +22,27 @@ public class UserAdminRepository {
             """;
     private static final String COLUMNS = """
             SELECT a.id,p.employee_no,a.username,p.display_name,p.phone,p.department,p.building,
-            a.status,a.version,a.must_change_password,p.person_type,p.start_year,p.issued_org_code,
+            a.status,a.version,a.last_login_at,a.must_change_password,p.person_type,p.start_year,p.issued_org_code,p.current_org_code,p.building_code,
             (SELECT r.code FROM user_role ur JOIN `role` r ON r.id=ur.role_id WHERE ur.user_id=a.id
              ORDER BY CASE r.code WHEN 'ADMIN' THEN 0 WHEN 'WORKER' THEN 1 ELSE 2 END LIMIT 1) AS role_code
             """;
     private final JdbcClient jdbc;
 
     /** Return a stable, filtered page and total. */
-    public PageResult<User> list(String role, String status, String keyword, int page, int size) {
+    public PageResult<User> list(String role, String status, String keyword,
+                                 String personType, String department, int page, int size) {
         String condition = """
                 WHERE (:status='' OR a.status=:status)
+                AND (:personType='' OR p.person_type=:personType)
+                AND (:department='' OR p.department=:department)
                 AND (:q='' OR a.username LIKE :pattern ESCAPE '!' OR p.display_name LIKE :pattern ESCAPE '!'
                 OR p.employee_no LIKE :pattern ESCAPE '!')
                 AND (:role='' OR EXISTS (SELECT 1 FROM user_role ur JOIN `role` r ON r.id=ur.role_id
                   WHERE ur.user_id=a.id AND r.code=:role))
                 """;
         String pattern = "%" + keyword.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
-        var params = java.util.Map.of("role", role, "status", status, "q", keyword, "pattern", pattern);
+        var params = java.util.Map.of("role", role, "status", status, "q", keyword, "pattern", pattern,
+                "personType", personType, "department", department);
         long count = jdbc.sql("SELECT COUNT(*) " + FROM + condition).params(params).query(Long.class).single();
         List<User> rows = jdbc.sql(COLUMNS + FROM + condition + " ORDER BY a.id DESC LIMIT :size OFFSET :offset")
                 .params(params).param("size", size).param("offset", ((long) page - 1) * size)
@@ -61,13 +66,15 @@ public class UserAdminRepository {
                 rs.getString("display_name"), phone, rs.getString("department"), rs.getString("building"),
                 rs.getString("status"), rs.getString("role_code"), rs.getInt("version"),
                 rs.getBoolean("must_change_password"), rs.getString("person_type"),
-                rs.getObject("start_year", Integer.class), rs.getString("issued_org_code"));
+                rs.getObject("start_year", Integer.class), rs.getString("issued_org_code"),
+                rs.getTimestamp("last_login_at") == null ? null : rs.getTimestamp("last_login_at").toInstant(),
+                rs.getString("current_org_code"), rs.getString("building_code"));
     }
 
     /** Get approved organization options. */
     public List<Organization> organizations() {
         return jdbc.sql("""
-                SELECT org_code,college_id,college_name,department_name FROM user_numbering_org
+                SELECT org_code,college_id,college_name,department_name,person_type FROM user_numbering_org
                 WHERE active=TRUE ORDER BY college_name,department_name,org_code
                 """).query(Organization.class).list();
     }
@@ -75,9 +82,25 @@ public class UserAdminRepository {
     /** Look up an opaque school-issued organization code. */
     public Optional<Organization> organization(String code) {
         return jdbc.sql("""
-                SELECT org_code,college_id,college_name,department_name FROM user_numbering_org
+                SELECT org_code,college_id,college_name,department_name,person_type FROM user_numbering_org
                 WHERE active=TRUE AND org_code=:code
                 """).param("code", code).query(Organization.class).optional();
+    }
+
+    /** Read enabled leaves only; grouping nodes are not selectable keys. */
+    public List<BuildingOption> buildingOptions() {
+        return jdbc.sql("""
+                SELECT building_code,campus_name,zone_name,building_name FROM user_building_option
+                WHERE active=TRUE ORDER BY campus_name,zone_name,building_name,building_code
+                """).query(BuildingOption.class).list();
+    }
+
+    /** Resolve an enabled building leaf by its stable catalog code. */
+    public Optional<BuildingOption> building(String code) {
+        return jdbc.sql("""
+                SELECT building_code,campus_name,zone_name,building_name FROM user_building_option
+                WHERE active=TRUE AND building_code=:code
+                """).param("code", code).query(BuildingOption.class).optional();
     }
 
     /** Initialize and lock the counter for exactly one college. */
@@ -143,12 +166,15 @@ public class UserAdminRepository {
     }
 
     /** Persist editable profile values including intentional nulls. */
-    public void updateProfile(long id, String name, String phone, String department, String building) {
+    public void updateProfile(long id, String name, String phone, String department, String building,
+                              String currentOrgCode, String buildingCode) {
         jdbc.sql("""
-                UPDATE user_profile SET display_name=:name,phone=:phone,department=:department,building=:building
+                UPDATE user_profile SET display_name=:name,phone=:phone,department=:department,building=:building,
+                current_org_code=:currentOrgCode,building_code=:buildingCode
                 WHERE user_id=:id
                 """).param("id", id).param("name", name).param("phone", phone)
-                .param("department", department).param("building", building).update();
+                .param("department", department).param("building", building)
+                .param("currentOrgCode", currentOrgCode).param("buildingCode", buildingCode).update();
     }
 
     /** Append a sanitized audit record in the surrounding transaction. */

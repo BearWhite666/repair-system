@@ -14,3 +14,105 @@ body {
   color: var(--bx-text-primary);
   font-family: var(--bx-font-sans);
 }
+
+.brand-panel {
+  background: var(--bx-gradient-panel);
+}
+.admin-scene {
+  background: var(--bx-gradient-admin-scene);
+  background-attachment: fixed;
+}
+.admin-sidebar-surface {
+  background: var(--bx-color-surface-sidebar);
+  backdrop-filter: blur(var(--bx-blur-sidebar));
+}
+.admin-content-surface {
+  background-color: var(--bx-color-bg);
+  background-clip: content-box;
+}
+:where(button, a, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--bx-border-focus);
+  outline-offset: 2px;
+}
+
+.bx-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--bx-size-tool);
+  height: var(--bx-size-tool);
+  border-radius: var(--bx-radius-pill);
+  background: var(--bx-gradient-avatar);
+  color: var(--bx-color-avatar);
+  font-size: var(--bx-text-15);
+  font-weight: var(--bx-font-semibold);
+  text-shadow: var(--bx-shadow-avatar-text);
+  box-shadow: var(--bx-shadow-avatar);
+}
+
+.admin-nav-group {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bx-space-6);
+  margin-top: var(--bx-space-nav-group);
+  margin-bottom: var(--bx-space-2);
+  padding: 0 var(--bx-space-3);
+  color: var(--bx-text-caption);
+  font-size: var(--bx-text-12);
+  font-weight: var(--bx-font-semibold);
+}
+.admin-workspace-nav {
+  margin-bottom: var(--bx-space-4);
+}
+.admin-upcoming-row {
+  display: flex;
+  min-height: var(--bx-nav-item-height);
+  align-items: center;
+  gap: var(--bx-space-3);
+  padding-inline: var(--bx-space-nav-inline);
+  color: var(--bx-text-caption);
+  font-size: var(--bx-text-15);
+}
+.admin-upcoming-row > svg,
+.admin-nav-item > svg {
+  color: var(--bx-color-nav-icon);
+}
+.admin-upcoming-row > svg {
+  height: var(--bx-icon-md);
+  width: var(--bx-icon-md);
+}
+.admin-nav-item {
+  min-height: var(--bx-nav-item-height);
+  border-radius: var(--bx-radius-nav);
+  font-size: var(--bx-text-15);
+}
+.admin-nav-item[aria-current] {
+  background: var(--bx-color-nav-active-bg);
+  color: var(--bx-color-nav-active-text);
+}
+.admin-nav-divider {
+  width: var(--bx-space-5);
+  margin: var(--bx-space-4) auto var(--bx-space-2);
+  border-top: 1px solid var(--bx-border-divider);
+}
+@media (max-width: 767px) {
+  .admin-workspace-nav {
+    display: none;
+  }
+  .admin-nav-item {
+    min-height: var(--bx-size-touch);
+  }
+}
+
+html:has(#admin-sidebar) {
+  scrollbar-gutter: stable;
+}
+
+@supports (scrollbar-gutter: stable) {
+  html:has(#admin-sidebar) body.el-popup-parent--hidden {
+    /* The root gutter already accounts for the scrollbar; keep Element Plus's scroll lock only. */
+    width: auto !important;
+  }
+}

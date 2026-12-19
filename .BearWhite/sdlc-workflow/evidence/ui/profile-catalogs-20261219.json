@@ -1,0 +1,353 @@
+{
+  "recordedAt": "2026-12-19T09:24:20.327Z",
+  "claims": {
+    "playwright": {
+      "passed": 8,
+      "failed": 0,
+      "mode": "synthetic API; desktop and mobile"
+    },
+    "jdbc": {
+      "passed": 6,
+      "failed": 0,
+      "mode": "isolated H2; no real database writes"
+    },
+    "checker": {
+      "passed": 66,
+      "failed": 0
+    },
+    "reuse": {
+      "passed": true,
+      "relationships": 78
+    }
+  },
+  "commands": [
+    {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run format:check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run stylelint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run test:unit",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    }
+  ],
+  "coveredRoutes": {
+    "auth": {
+      "/login": {
+        "default": [
+          1440,
+          768,
+          390
+        ],
+        "disabled": [
+          1440,
+          768,
+          390
+        ],
+        "error": [
+          1440,
+          768,
+          390
+        ],
+        "keyboard": [
+          1440,
+          768,
+          390
+        ],
+        "loading": [
+          1440,
+          768,
+          390
+        ],
+        "validation": [
+          1440,
+          768,
+          390
+        ]
+      },
+      "/change-password": {
+        "default": [
+          1440,
+          768,
+          390
+        ],
+        "disabled": [
+          1440,
+          768,
+          390
+        ],
+        "error": [
+          1440,
+          768,
+          390
+        ],
+        "keyboard": [
+          1440,
+          768,
+          390
+        ],
+        "loading": [
+          1440,
+          768,
+          390
+        ],
+        "validation": [
+          1440,
+          768,
+          390
+        ]
+      }
+    },
+    "category": {
+      "/admin/categories": {
+        "default": [
+          1440,
+          768,
+          390
+        ],
+        "conflict": [
+          1440,
+          768,
+          390
+        ],
+        "create": [
+          1440,
+          768,
+          390
+        ],
+        "delete-confirm": [
+          1440,
+          768,
+          390
+        ],
+        "disable-confirm": [
+          1440,
+          768,
+          390
+        ],
+        "disabled": [
+          1440,
+          768,
+          390
+        ],
+        "duplicate": [
+          1440,
+          768,
+          390
+        ],
+        "edit": [
+          1440,
+          768,
+          390
+        ],
+        "empty": [
+          1440,
+          768,
+          390
+        ],
+        "error": [
+          1440,
+          768,
+          390
+        ],
+        "forbidden": [
+          1440,
+          768,
+          390
+        ],
+        "keyboard": [
+          1440,
+          768,
+          390
+        ],
+        "loading": [
+          1440,
+          768,
+          390
+        ],
+        "referenced": [
+          1440,
+          768,
+          390
+        ],
+        "validation": [
+          1440,
+          768,
+          390
+        ]
+      }
+    },
+    "users": {
+      "/admin/users": {
+        "default": [
+          1440,
+          768,
+          390
+        ],
+        "conflict": [
+          1440,
+          768,
+          390
+        ],
+        "create": [
+          1440,
+          768,
+          390
+        ],
+        "disable-confirm": [
+          1440,
+          768,
+          390
+        ],
+        "disabled": [
+          1440,
+          768,
+          390
+        ],
+        "edit": [
+          1440,
+          768,
+          390
+        ],
+        "empty": [
+          1440,
+          768,
+          390
+        ],
+        "error": [
+          1440,
+          768,
+          390
+        ],
+        "forbidden": [
+          1440,
+          768,
+          390
+        ],
+        "form-error": [
+          1440,
+          768,
+          390
+        ],
+        "keyboard": [
+          1440,
+          768,
+          390
+        ],
+        "loading": [
+          1440,
+          768,
+          390
+        ],
+        "reset-confirm": [
+          1440,
+          768,
+          390
+        ]
+      },
+      "/admin/users/import": {
+        "default": [
+          1440,
+          768,
+          390
+        ],
+        "complete": [
+          1440,
+          768,
+          390
+        ],
+        "disabled": [
+          1440,
+          768,
+          390
+        ],
+        "empty": [
+          1440,
+          768,
+          390
+        ],
+        "error": [
+          1440,
+          768,
+          390
+        ],
+        "file-error": [
+          1440,
+          768,
+          390
+        ],
+        "forbidden": [
+          1440,
+          768,
+          390
+        ],
+        "interrupted": [
+          1440,
+          768,
+          390
+        ],
+        "keyboard": [
+          1440,
+          768,
+          390
+        ],
+        "loading": [
+          1440,
+          768,
+          390
+        ],
+        "queued": [
+          1440,
+          768,
+          390
+        ],
+        "running": [
+          1440,
+          768,
+          390
+        ],
+        "selected": [
+          1440,
+          768,
+          390
+        ],
+        "status-error": [
+          1440,
+          768,
+          390
+        ],
+        "uploading": [
+          1440,
+          768,
+          390
+        ]
+      }
+    }
+  },
+  "profileShots": [
+    {
+      "state": "profile-catalogs",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-catalogs-20261219/admin-users-affiliation-1440.png",
+      "sha256": "a572cfd159419f99202119a4f065f360d9b28aff80e5df3e27fd6aee3d1b1a2a"
+    },
+    {
+      "state": "profile-catalogs",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/profile-catalogs-20261219/admin-users-affiliation-390.png",
+      "sha256": "ba0566db8082dab8202581e0e87c8a7759f651e7a0a8fac171c3527baca5cf7f"
+    }
+  ],
+  "deployed": false
+}

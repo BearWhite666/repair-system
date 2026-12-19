@@ -1,0 +1,42 @@
+[
+  {
+    "command": "npm run lint",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-19T12:36:09.164Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 lint\n> eslint src\n\n",
+    "stderr": ""
+  },
+  {
+    "command": "npm run format:check",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-19T12:36:13.626Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 format:check\n> prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n",
+    "stderr": ""
+  },
+  {
+    "command": "npm run stylelint",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-19T12:36:18.665Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 stylelint\n> stylelint \"src/**/*.css\"\n\n",
+    "stderr": ""
+  },
+  {
+    "command": "npm run test:unit",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-19T12:36:23.460Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 test:unit\n> vitest run\n\n\n RUN  v5.1.2 C:/Development/Projects/repair-system/repair-web\n\n\n Test Files  7 passed (7)\n      Tests  43 passed (43)\n   Start at  20:36:25\n   Duration  12.05s (environment 86%, import 11%, transform 2%, tests 1%)\n\n",
+    "stderr": ""
+  },
+  {
+    "command": "npm run build",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-19T12:36:37.985Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 build\n> vue-tsc -b && vite build\n\nvite v6.4.6 building for production...\ntransforming...\n✓ 1786 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                             0.40 kB │ gzip:   0.29 kB\ndist/assets/campus-night-C6GFUuI-.webp                                    267.21 kB\ndist/assets/campus-day-DNtHebfP.webp                                      278.27 kB\ndist/assets/logo-BoSO-7vu.png                                           1,777.76 kB\ndist/assets/AdminPage-CoMs6JTK.css                                          0.35 kB │ gzip:   0.20 kB\ndist/assets/LoginView-D9GkMaZS.css                                          0.76 kB │ gzip:   0.29 kB\ndist/assets/AuthShell-ahRcqRot.css                                          1.32 kB │ gzip:   0.41 kB\ndist/assets/users-DZ0BXfEy.css                                              1.43 kB │ gzip:   0.47 kB\ndist/assets/UserImportDialog-BX6XhlhY.css                                   4.95 kB │ gzip:   1.29 kB\ndist/assets/UserImportView-Ca8T4kqS.css                                     5.34 kB │ gzip:   1.16 kB\ndist/assets/UserAdminView-CsAHvwiD.css                                     18.32 kB │ gzip:   3.49 kB\ndist/assets/index-T8PStL-g.css                                            408.73 kB │ gzip:  58.82 kB\ndist/assets/logo-C0gruR8l.js                                                0.05 kB │ gzip:   0.07 kB\ndist/assets/UserAvatar.vue_vue_type_script_setup_true_lang-dwQkkL5l.js      0.39 kB │ gzip:   0.30 kB\ndist/assets/AdminPage-CQYajI3E.js                                           0.98 kB │ gzip:   0.54 kB\ndist/assets/users-Bkgu4F-J.js                                               1.76 kB │ gzip:   0.79 kB\ndist/assets/UnavailableWorkspaceView-JQaoMORH.js                            2.04 kB │ gzip:   1.21 kB\ndist/assets/AuthShell-ByJbgzsi.js                                           2.30 kB │ gzip:   1.14 kB\ndist/assets/LoginView-TPLS5dtm.js                                           4.56 kB │ gzip:   2.17 kB\ndist/assets/ChangePasswordView-zluHI8PL.js                                  5.22 kB │ gzip:   2.23 kB\ndist/assets/UserImportView-ctvtDg94.js                                      5.77 kB │ gzip:   2.41 kB\ndist/assets/UserImportDialog-bYdFidxx.js                                   11.81 kB │ gzip:   5.67 kB\ndist/assets/AdminLayout-DCZ_Vv5R.js                                        14.60 kB │ gzip:   5.63 kB\ndist/assets/CategoryView-BaOGX2U_.js                                       14.82 kB │ gzip:   5.35 kB\ndist/assets/UserAdminView-Ag0XBjvJ.js                                      35.99 kB │ gzip:  12.28 kB\ndist/assets/index-BarWXvOm.js                                           1,170.86 kB │ gzip: 389.57 kB\n✓ built in 16.78s\n",
+    "stderr": "\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+  }
+]

@@ -42,6 +42,9 @@ management:
         enabled: true
 
 app:
+  dev-seed:
+    # No-op unless this checkout has a machine-bound dev-seed/.enabled marker.
+    enabled: ${APP_DEV_SEED_ENABLED:true}
   jwt:
     secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
     issuer: campus-repair

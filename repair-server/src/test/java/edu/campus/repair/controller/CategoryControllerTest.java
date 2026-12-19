@@ -81,13 +81,14 @@ class CategoryControllerTest {
     @Test
     void adminHasAllCategoryAccess() throws Exception {
         String body = mvc.perform(as(post("/api/admin/categories"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"name\":\"门禁\",\"sortOrder\":-1}"))
+                        .content("{\"name\":\"门禁\",\"icon\":\"wifi-high\",\"sortOrder\":-1}"))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.data.version").value(0))
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         String id = json.readTree(body).path("data").path("id").asText();
         mvc.perform(as(put("/api/admin/categories/" + id), "ADMIN").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":\"新门禁\",\"description\":null,\"sortOrder\":-2,\"version\":0}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.data.description").doesNotExist())
+                .andExpect(jsonPath("$.data.icon").value("wifi-high"))
                 .andExpect(jsonPath("$.data.version").value(1));
         mvc.perform(as(patch("/api/admin/categories/" + id + "/status"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"status\":\"DISABLED\",\"version\":1}")).andExpect(status().isNoContent());
@@ -142,7 +143,8 @@ class CategoryControllerTest {
         }
         mvc.perform(as(post("/api/admin/categories"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
                 .content(json.writeValueAsString(Map.of("name", "𠀀".repeat(64))))).andExpect(status().isCreated());
-        for (String input : List.of("{\"name\":\"门禁\",\"sortOrder\":1.5}",
+        for (String input : List.of("{\"name\":\"门禁\",\"icon\":\"unknown\"}",
+                "{\"name\":\"门禁\",\"sortOrder\":1.5}",
                 "{\"name\":\"门禁\",\"sortOrder\":2147483648}", "{\"name\":\"门禁\",\"status\":\"PAUSED\"}",
                 "{\"name\":\"门禁\",\"description\":\"" + "字".repeat(256) + "\"}")) {
             mvc.perform(as(post("/api/admin/categories"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
@@ -203,5 +205,15 @@ class CategoryControllerTest {
         assertThat(tx.<String>execute(status -> service.requireEnabled(10).getName())).isEqualTo("照明");
         assertThatThrownBy(() -> tx.execute(status -> service.requireEnabled(14)))
                 .hasMessageContaining("分类已停用");
+    }
+
+    /** 名称与状态先筛选再分页，计数采用相同条件。 */
+    @Test
+    void filterDirectory() throws Exception {
+        mvc.perform(as(get("/api/admin/categories").param("q", " 电 ").param("status", "ENABLED")
+                .param("size", "1"), "ADMIN")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.items[0].name").value("水电")).andExpect(jsonPath("$.data.total").value(1));
+        mvc.perform(as(get("/api/admin/categories").param("status", "OTHER"), "ADMIN"))
+                .andExpect(status().isBadRequest());
     }
 }
