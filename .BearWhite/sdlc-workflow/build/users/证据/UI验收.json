@@ -1,8 +1,8 @@
 {
   "version": 2,
   "feature": "users",
-  "status": "FAIL",
-  "recordedAt": "2026-12-19T12:38:18.132Z",
+  "status": "ACCEPTED",
+  "recordedAt": "2026-12-19T13:43:43.748Z",
   "historicalAcceptance": {
     "status": "ACCEPTED",
     "recordUrl": "https://github.com/BearWhite666/repair-system/blob/f85f99b1b045ca84204db38ee98dcef22ce73653/.BearWhite/sdlc-workflow/build/users/%E8%AF%81%E6%8D%AE/%E8%A7%86%E8%A7%89%E5%AE%A1%E6%9F%A5-v1-accepted-20261218.json",
@@ -328,7 +328,7 @@
       ".BearWhite/sdlc-workflow/build/users/证据/import-history-redesign-final-20261219-browser.json",
       ".BearWhite/sdlc-workflow/evidence/ui/create-user-wide-20261219.json"
     ],
-    "result": "用户列表、独立导入与分类页标题对齐。移动端筛选换行，列表内部滚动，导入记录和中断状态可访问。 新建、编辑和批量调整按人员身份筛选目录；具体楼栋按路径选择。 编辑页将身份与只读学工号放在同一个字段标题，权限角色独立展示。 学工号改为可复制的纯文本，编辑不渲染输入，新建仅提示自动生成。 楼栋树弹层按实际可用空间定位，搜索与清空固定，长目录独立滚动。 独立导入页按确认的记录优先布局实现；抽屉明细复用现有结果加载；实现视觉待用户复查。 新建表单宽屏三列、短窗口字段独立滚动；实际视觉待确认。",
+    "result": "用户列表、独立导入与分类页标题对齐。移动端筛选换行，列表内部滚动，导入记录和中断状态可访问。 新建、编辑和批量调整按人员身份筛选目录；具体楼栋按路径选择。 编辑页将身份与只读学工号放在同一个字段标题，权限角色独立展示。 学工号改为可复制的纯文本，编辑不渲染输入，新建仅提示自动生成。 楼栋树弹层按实际可用空间定位，搜索与清空固定，长目录独立滚动。 独立导入页按确认的记录优先布局实现；抽屉明细复用现有结果加载；用户已确认独立导入页布局。 新建表单宽屏三列、短窗口字段独立滚动；用户已确认新建用户弹窗布局。",
     "approval": [
       ".BearWhite/sdlc-workflow/build/archive/users/导入用户独立页-实施基线.md",
       ".BearWhite/sdlc-workflow/build/archive/users/新建用户弹窗-宽屏实施基线.md"
@@ -1652,8 +1652,9 @@
       ".BearWhite/sdlc-workflow/evidence/backend/local-demo-seed-20261219.json"
     ]
   },
-  "pendingAcceptance": {
-    "technicalReady": true,
-    "reason": "独立导入与新建用户布局的实现截图待最终视觉确认"
-  }
+  "acceptance": [
+    ".BearWhite/sdlc-workflow/build/users/证据/UI验收.md",
+    ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-create-1440.png",
+    ".BearWhite/sdlc-workflow/build/users/证据/视觉截图/gate-refresh-20261219-final/admin-users-import-default-1440.png"
+  ]
 }
