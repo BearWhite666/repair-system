@@ -131,12 +131,23 @@ test('review follows the parent layout and its controls without importing siblin
   assert.ok(!consumers.has('UserImportView'))
 })
 
-test('a reused view records the standalone route as well as the embedding template', t => {
-  const { evidence } = checkReuse(fixture(t))
+test('a reused view records the standalone route as well as the embedding template', () => {
   const users = { route: '/admin/users', source: 'repair-web/src/views/admin/UserAdminView.vue' }
   const imports = { route: '/admin/users/import', source: 'repair-web/src/views/admin/UserImportView.vue' }
+  const evidence = [{ asset: 'UserImportView', page: users.source, component: imports.source }]
   assert.deepEqual(componentUsage([imports], evidence).consumers.get('UserImportView'), [imports.route])
   assert.deepEqual(componentUsage([users, imports], evidence).consumers.get('UserImportView'), [users.source, imports.route])
+})
+
+test('user directory and import history share the upload dialog without embedding the history page', t => {
+  const { evidence } = checkReuse(fixture(t))
+  const pages = [
+    { route: '/admin/users', source: 'repair-web/src/views/admin/UserAdminView.vue' },
+    { route: '/admin/users/import', source: 'repair-web/src/views/admin/UserImportView.vue' },
+  ]
+  const { consumers } = componentUsage(pages, evidence)
+  assert.deepEqual(consumers.get('UserImportDialog'), pages.map(page => page.source))
+  assert.equal(consumers.has('UserImportView'), false)
 })
 
 function reviewFixture(t) {

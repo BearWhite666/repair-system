@@ -66,7 +66,7 @@ test.describe('TC-auth-E-01 按角色直接进入工作区', () => {
     }
     await page.reload()
     await expect(page).toHaveURL(/\/admin\/categories$/)
-    await expect(page.getByRole('cell', { name: '照明', exact: true })).toBeVisible()
+    await expect(page.getByRole('region', { name: '分类列表' }).getByText('照明', { exact: true })).toBeVisible()
     await shot(page, 'E2E-E01-admin-landing')
   })
 
