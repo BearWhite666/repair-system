@@ -69,7 +69,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
     public ResponseEntity<ApiResponse<Void>> handleUploadSize(Exception ex) {
         return ResponseEntity.badRequest().body(ApiResponse.error(BizCode.VALIDATION,
-                "FILE_TOO_LARGE: CSV must not exceed 2 MiB", TraceIdUtil.current()));
+                "FILE_TOO_LARGE: 附件不能超过 5 MiB，CSV 文件不能超过 2 MiB", TraceIdUtil.current()));
     }
 
     /** Map otherwise unexpected failures to a generic server error. */

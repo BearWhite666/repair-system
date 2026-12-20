@@ -21,7 +21,7 @@ describe('角色入口分流', () => {
   it.each([
     [['ADMIN'], 'admin-categories'],
     [['WORKER'], 'worker-tasks'],
-    [['REPORTER'], 'user-report'],
+    [['REPORTER'], 'user-home'],
     [['REPORTER', 'WORKER', 'ADMIN'], 'admin-categories'],
     [['REPORTER', 'WORKER'], 'worker-tasks'],
     [[], 'access-denied'],
@@ -107,10 +107,26 @@ describe('resolveNavigation', () => {
         destination('worker-tasks', { requiresAuth: true, requiredRole: 'WORKER' }),
         auth({ user: { roles: ['REPORTER'] } }),
       ),
-    ).toEqual({ name: 'user-report', query: { denied: 'workspace' } })
+    ).toEqual({ name: 'user-home', query: { denied: 'workspace' } })
   })
 
-  it('ADMIN 拥有其他角色页面的访问权限', async () => {
+  it.each([['ADMIN'], ['ADMIN', 'REPORTER']].map((roles) => ({ roles })))(
+    '管理员 $roles 从用户端深链返回管理后台',
+    async ({ roles }) => {
+      const target = destination('user-help', { requiresAuth: true, requiredRole: 'REPORTER' }, '/user/help')
+      expect(await resolveNavigation(target, auth({ user: { roles } }))).toEqual({
+        name: 'admin-categories',
+        replace: true,
+      })
+    },
+  )
+
+  it('报修人仍可打开帮助中心', async () => {
+    const target = destination('user-help', { requiresAuth: true, requiredRole: 'REPORTER' }, '/user/help')
+    expect(await resolveNavigation(target, auth({ user: { roles: ['REPORTER'] } }))).toBe(true)
+  })
+
+  it('ADMIN 保留维修工作区访问权限', async () => {
     expect(
       await resolveNavigation(destination('worker-tasks', { requiresAuth: true, requiredRole: 'WORKER' }), auth()),
     ).toBe(true)

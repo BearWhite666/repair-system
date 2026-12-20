@@ -9,7 +9,7 @@ export interface LandingUser {
 export function landingRoute(user: LandingUser | null): { name: string } {
   if (user?.roles?.includes('ADMIN')) return { name: 'admin-categories' }
   if (user?.roles?.includes('WORKER')) return { name: 'worker-tasks' }
-  if (user?.roles?.includes('REPORTER')) return { name: 'user-report' }
+  if (user?.roles?.includes('REPORTER')) return { name: 'user-home' }
   return { name: 'access-denied' }
 }
 

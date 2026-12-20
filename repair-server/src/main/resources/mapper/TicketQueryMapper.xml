@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.campus.repair.mapper.TicketQueryMapper">
+  <sql id="visible">
+    <choose>
+    <when test="s.reporter and !s.worker and !s.admin">t.reporter_id=#{s.uid}</when>
+    <otherwise>(1=0
+      <if test="s.admin">OR 1=1</if>
+      <if test="s.reporter">OR t.reporter_id=#{s.uid}</if>
+      <if test="s.worker">OR t.assignee_id=#{s.uid} OR EXISTS (
+        SELECT 1 FROM ticket_collaborator tc WHERE tc.ticket_id=t.id AND tc.worker_id=#{s.uid}
+      )</if>
+    )</otherwise>
+    </choose>
+  </sql>
+  <sql id="filters">
+    WHERE <include refid="visible"/>
+    <choose>
+      <when test="f.status == 'PROCESSING'">AND t.status IN ('PROCESSING','ASSIGNED','IN_PROGRESS')</when>
+      <when test="f.status != null">AND t.status=#{f.status}</when>
+    </choose>
+    <if test="f.categoryId != null">AND t.category_id=#{f.categoryId}</if>
+    <if test="f.from != null">AND t.created_at &gt;= #{f.from}</if>
+    <if test="f.to != null">AND t.created_at &lt; #{f.to}</if>
+  </sql>
+  <sql id="summary">
+    t.id,t.ticket_no,t.title,t.building,t.room,t.category_id,c.name AS category_name,t.priority,t.status,t.created_at
+  </sql>
+  <select id="count" resultType="long">
+    SELECT COUNT(*) FROM ticket t <include refid="filters"/>
+  </select>
+  <select id="rows" resultType="edu.campus.repair.common.dto.TicketQueryModels$Row">
+    SELECT <include refid="summary"/>, NULL AS description,NULL AS sla_deadline,NULL AS assignee_name
+    FROM (SELECT t.id
+          FROM ticket t <include refid="filters"/>
+          ORDER BY t.created_at DESC,t.id DESC LIMIT #{f.size} OFFSET #{f.offset}) selected
+    JOIN ticket t ON t.id=selected.id
+    JOIN category c ON c.id=t.category_id ORDER BY t.created_at DESC,t.id DESC
+  </select>
+  <select id="options" resultType="edu.campus.repair.common.dto.TicketQueryModels$Option">
+    SELECT c.id,c.name FROM category c WHERE EXISTS (
+      SELECT 1 FROM ticket t WHERE t.category_id=c.id AND <include refid="visible"/>
+    ) ORDER BY c.name,c.id
+  </select>
+  <select id="detail" resultType="edu.campus.repair.common.dto.TicketQueryModels$Row">
+    SELECT <include refid="summary"/>,t.description,t.sla_deadline,
+      COALESCE(p.display_name, CASE WHEN t.assignee_id IS NOT NULL THEN '维修工' END) AS assignee_name
+    FROM ticket t JOIN category c ON c.id=t.category_id LEFT JOIN user_profile p ON p.user_id=t.assignee_id
+    WHERE t.id=#{id} AND <include refid="visible"/>
+  </select>
+  <select id="exists" resultType="boolean">SELECT COUNT(*) FROM ticket WHERE id=#{id}</select>
+  <select id="timeline" resultType="edu.campus.repair.common.dto.TicketQueryModels$Event">
+    SELECT l.action,l.from_status,l.to_status,l.created_at,COALESCE(p.display_name,
+      CASE l.actor_role WHEN 'REPORTER' THEN '报修人' WHEN 'WORKER' THEN '维修工' ELSE '管理员' END),l.remark
+    FROM ticket t JOIN ticket_log l ON l.ticket_id=t.id LEFT JOIN user_profile p ON p.user_id=l.actor_id
+    WHERE t.id=#{id} AND <include refid="visible"/> ORDER BY l.created_at,l.id
+  </select>
+</mapper>

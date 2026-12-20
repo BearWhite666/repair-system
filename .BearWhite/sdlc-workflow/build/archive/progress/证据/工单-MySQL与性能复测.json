@@ -1,0 +1,31 @@
+{
+  "recordedAt": "2026-12-20T06:08:52.061Z",
+  "mockMvcH2": {
+    "passed": 4,
+    "p95WarmMs": [
+      32,
+      21,
+      29
+    ],
+    "coldFirstListMs": [
+      608,
+      609
+    ],
+    "notes": "并发 10，1 万条，预热后 100 样本；冷首批不达 500ms，未改阈值。"
+  },
+  "mysql": {
+    "version": "8.0.40",
+    "migration": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "testsPassed": 5,
+    "skipped": 1,
+    "notes": "隔离实例上 Flyway 空库及真实 MySQL 的 MockMvc 建单→列表→详情→时间线链路。不是生产数据或带浏览器的部署联调。"
+  },
+  "upgrade": "MySQL 8.0.40: V5 fixture retained; V6 remark is NULL for old log; both indexes present; collaborator inserted with FKs."
+}

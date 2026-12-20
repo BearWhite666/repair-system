@@ -180,9 +180,15 @@ function checkRenderedLibraries(markdown, assets, source, template, records, evi
     seen.add(file)
     const { ast, descriptor } = template(file)
     const runtime = runtimeBindings(parseScript(file, descriptor.scriptSetup?.content || ''))
-    function node(n) {
+    function node(n, routerSlot = false) {
       if (n.type === 1 && n.tagType === 1) {
         const tag = kebab(n.tag)
+        // Only the Component supplied by RouterView resolves to the child routes checked below.
+        if (tag === 'router-view') {
+          routerSlot = n.props.some(p => p.name === 'slot' && /^\{\s*Component\s*\}$/.test(p.exp?.content ?? ''))
+        }
+        const routeOutlet = routerSlot && tag === 'component' && n.props.some(p =>
+          p.name === 'bind' && p.arg?.content === 'is' && p.exp?.content === 'Component')
         const b = runtime.get(tag)
         let provider
         let identifier
@@ -198,7 +204,7 @@ function checkRenderedLibraries(markdown, assets, source, template, records, evi
           if (b || !app.plugins.has('element-plus')) throw Error(file + ' \u7684 ' + n.tag + ' \u672a\u7531 Element Plus \u5b9e\u9645\u63d0\u4f9b')
           provider = 'element-plus'
           identifier = element.get(tag)
-        } else if (!frameworkTags.has(tag)) {
+        } else if (!frameworkTags.has(tag) && !routeOutlet) {
           throw Error(file + ' \u7684\u6a21\u677f\u7ec4\u4ef6 ' + n.tag + ' \u672a\u8bc6\u522b\uff0c\u987b\u663e\u5f0f\u767b\u8bb0\u53d7\u652f\u6301\u7684\u6765\u6e90')
         }
         if (provider) {
@@ -211,7 +217,7 @@ function checkRenderedLibraries(markdown, assets, source, template, records, evi
           observed.get(key).add(file)
         }
       }
-      if (Array.isArray(n.children)) n.children.forEach(node)
+      if (Array.isArray(n.children)) n.children.forEach(child => node(child, routerSlot))
     }
     node(ast)
   }

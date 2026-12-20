@@ -13,7 +13,7 @@ const selected = new Set((process.env.UI_FEATURES || 'auth,category,users').spli
 const folders = {
   auth: '.BearWhite/sdlc-workflow/build/archive/auth/证据',
   category: '.BearWhite/sdlc-workflow/build/archive/category/证据',
-  users: '.BearWhite/sdlc-workflow/build/users/证据',
+  users: '.BearWhite/sdlc-workflow/build/archive/users/证据',
 }
 const actor = { id: '900', username: '2026031700001', displayName: '陈明', roles: ['ADMIN'], permissions: [], mustChangePassword: false }
 const user = { id: '12', employeeNo: '2026031700001', username: 'linxia', displayName: '林夏', phone: null, department: '信息学院', building: '一号楼', personType: 'STUDENT', status: 'ACTIVE', role: 'REPORTER', version: 0, mustChangePassword: true }

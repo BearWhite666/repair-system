@@ -44,10 +44,10 @@ test.describe('TC-auth-E-01 按角色直接进入工作区', () => {
     await shot(page, 'E2E-E01-worker-landing')
   })
 
-  test('报修人直接进入报修入口', async ({ page }) => {
+  test('报修人进入服务首页', async ({ page }) => {
     await login(page, 'reporter1')
-    await expect(page).toHaveURL(/\/user\/report$/)
-    await expect(page.getByRole('heading', { name: '提交报修' })).toBeVisible()
+    await expect(page).toHaveURL(/\/user\/home$/)
+    await expect(page.locator('main').getByText('我要报修')).toBeVisible()
     await expect(page.getByText('管理后台', { exact: true })).toHaveCount(0)
     await expect(page.getByRole('heading', { name: '登录成功' })).toHaveCount(0)
     await shot(page, 'E2E-E01-reporter-landing')
@@ -90,14 +90,16 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
     await page.getByLabel('新密码', { exact: true }).fill(NEW_PASSWORD)
     await page.getByLabel('确认新密码').fill(NEW_PASSWORD)
     await page.getByRole('button', { name: '保存并进入' }).click()
-    await expect(page).toHaveURL(/\/user\/report$/)
-    await expect(page.getByRole('heading', { name: '提交报修' })).toBeVisible()
+    await expect(page).toHaveURL(/\/user\/home$/)
+    await expect(page.locator('main').getByText('我要报修')).toBeVisible()
     await shot(page, 'E2E-E02-workspace-after-change')
 
+    await page.goto('/user/me')
     await page.getByRole('button', { name: '退出登录' }).click()
     await expect(page).toHaveURL(/\/login$/)
     await login(page, 'first1', NEW_PASSWORD)
-    await expect(page).toHaveURL(/\/user\/report$/)
+    await expect(page).toHaveURL(/\/user\/home$/)
+    await page.goto('/user/me')
     await page.getByRole('button', { name: '退出登录' }).click()
     await expect(page).toHaveURL(/\/login$/)
     await login(page, 'first1')

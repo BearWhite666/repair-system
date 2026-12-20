@@ -1,0 +1,649 @@
+<script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, onDeactivated, reactive, ref, watch } from 'vue'
+import { onBeforeRouteLeave } from 'vue-router'
+import cameraPlus from '@iconify-icons/ph/camera-plus'
+import wand from '@iconify-icons/ph/magic-wand'
+import { Icon } from '@iconify/vue'
+import { ElMessageBox, type FormInstance, type UploadFile } from 'element-plus'
+
+import * as api from '@/api/report'
+import type { ApiError } from '@/api/http'
+
+onBeforeRouteLeave(() => !sending.value)
+const initial = (): api.Fields => ({
+  description: '',
+  categoryId: '',
+  buildingCode: '',
+  room: '',
+  title: '',
+  priority: 'NORMAL',
+})
+const fields = reactive(initial())
+const levels = Object.keys(api.priorities) as api.Priority[]
+let gesture: { id: number; x: number } | undefined
+function startSlide(event: PointerEvent) {
+  if (event.isPrimary && event.button === 0 && !sending.value) {
+    gesture = { id: event.pointerId, x: event.clientX }
+  }
+}
+function slide(event: PointerEvent) {
+  if (gesture?.id !== event.pointerId || sending.value || !event.buttons) return
+  const track = event.currentTarget as HTMLElement
+  if (!track.hasPointerCapture(event.pointerId)) {
+    if (Math.abs(event.clientX - gesture.x) < 4) return
+    track.setPointerCapture(event.pointerId)
+  }
+  const { left, width } = track.getBoundingClientRect()
+  const index = Math.floor(((event.clientX - left) / width) * levels.length)
+  fields.priority = levels[Math.max(0, Math.min(index, levels.length - 1))]
+}
+function endSlide(event: PointerEvent) {
+  if (gesture?.id === event.pointerId) gesture = undefined
+}
+const form = ref<FormInstance>()
+const choices = ref<api.Options>()
+const loading = ref(false)
+const optionError = ref('')
+const error = ref('')
+const suggestion = ref<api.Suggestion>()
+const hint = ref('')
+const thinking = ref(false)
+const accepted = ref(false)
+const sending = ref(false)
+const receipt = ref<api.Receipt>()
+const dialog = ref(false)
+const fileError = ref('')
+type Attachment = { file: File; url: string; id?: string; busy: boolean; problem: string }
+const files = ref<Attachment[]>([])
+const preview = ref<Attachment>()
+const selected = computed(() => choices.value?.buildings.find((b) => b.code === fields.buildingCode))
+const chosenCategory = computed(() => choices.value?.categories.find((c) => c.id === fields.categoryId)?.name)
+const address = computed(() => [selected.value?.name, fields.room.trim()].filter(Boolean).join(' · '))
+const categoryName = computed(() => choices.value?.categories.find((c) => c.id === suggestion.value?.categoryId)?.name)
+const summary = computed(() => {
+  const s = suggestion.value
+  return s
+    ? [categoryName.value, s.building, s.room, s.priority && api.priorities[s.priority], s.title]
+        .filter(Boolean)
+        .join(' · ')
+    : ''
+})
+let version = 0
+let previous = ''
+let key = ''
+const count = (s: string) => Array.from(s).length
+watch(
+  () => fields.description,
+  () => {
+    version++
+    thinking.value = false
+    hint.value = ''
+    suggestion.value = undefined
+    accepted.value = false
+  },
+)
+async function load() {
+  loading.value = true
+  optionError.value = ''
+  try {
+    choices.value = await api.options()
+    if (!choices.value.categories.length || !choices.value.buildings.length)
+      optionError.value = '暂无可选分类或楼栋，请联系管理员维护目录。'
+  } catch (e) {
+    optionError.value =
+      (e as Error).message === 'INTERNAL_ERROR' ? '暂时无法加载分类和楼栋，请稍后重试。' : (e as Error).message
+  } finally {
+    loading.value = false
+  }
+}
+void load()
+async function prefill() {
+  if (!(await form.value?.validateField('description').catch(() => false))) return
+  const current = ++version
+  thinking.value = true
+  accepted.value = false
+  suggestion.value = undefined
+  hint.value = ''
+  try {
+    const result = await api.suggest(fields.description)
+    if (current !== version) return
+    suggestion.value = result.data
+    if (result.data.degraded) hint.value = '智能服务暂不可用，仍可手动填写。追踪号 ' + result.traceId
+  } catch (e) {
+    if (current === version) hint.value = (e as Error).message + '，可继续手动填写。'
+  } finally {
+    if (current === version) thinking.value = false
+  }
+}
+async function applySuggestion() {
+  const s = suggestion.value
+  if (!s) return
+  const buildings = choices.value?.buildings.filter((b) => b.name === s.building)
+  const changes = {
+    categoryId: s.categoryId,
+    buildingCode: buildings?.length === 1 ? buildings[0].code : undefined,
+    room: s.room,
+    title: s.title,
+    priority: s.priority,
+  }
+  if (
+    Object.entries(changes).some(([k, v]) => v && fields[k as keyof api.Fields] && fields[k as keyof api.Fields] !== v)
+  ) {
+    try {
+      await ElMessageBox.confirm('建议将替换已填写的对应内容，其他字段保持不变。', '采纳建议', {
+        confirmButtonText: '替换',
+        cancelButtonText: '取消',
+      })
+    } catch {
+      return
+    }
+  }
+  if (s !== suggestion.value) return
+  Object.assign(fields, Object.fromEntries(Object.entries(changes).filter(([, v]) => v)))
+  accepted.value = true
+  form.value?.clearValidate()
+}
+async function sendFile(item: Attachment) {
+  item.busy = true
+  item.problem = ''
+  try {
+    item.id = await api.upload(item.file)
+  } catch (e) {
+    item.problem = (e as Error).message
+  } finally {
+    item.busy = false
+  }
+}
+function choose(item: UploadFile) {
+  if (!item.raw || !choices.value) return
+  fileError.value =
+    files.value.length >= choices.value.maxFiles
+      ? '最多上传 3 个附件'
+      : api.validateAttachment(item.raw, choices.value.maxBytes)
+  if (fileError.value) return
+  files.value.push({ file: item.raw, url: URL.createObjectURL(item.raw), busy: true, problem: '' })
+  void sendFile(files.value[files.value.length - 1])
+}
+async function remove(item: Attachment) {
+  item.busy = true
+  try {
+    if (item.id) await api.discard(item.id)
+    URL.revokeObjectURL(item.url)
+    files.value = files.value.filter((f) => f !== item)
+    fileError.value = ''
+  } catch (e) {
+    fileError.value = (e as Error).message
+  } finally {
+    item.busy = false
+  }
+}
+function release() {
+  files.value.forEach((f) => URL.revokeObjectURL(f.url))
+  files.value = []
+}
+onBeforeUnmount(release)
+function keepVisible(e: FocusEvent) {
+  const field = e.target as HTMLElement
+  if (window.innerWidth < 768 && field.matches('input,textarea,button')) {
+    requestAnimationFrame(() => {
+      if (field.getBoundingClientRect().bottom > window.innerHeight - 90) field.scrollIntoView({ block: 'center' })
+    })
+  }
+}
+async function submit() {
+  if (sending.value || receipt.value || (!selected.value && optionError.value)) return
+  error.value = ''
+  if (!(await form.value?.validate().catch(() => false)) || !selected.value) {
+    await nextTick()
+    document.querySelector<HTMLElement>('.is-error textarea,.is-error input')?.focus()
+    return
+  }
+  if (sending.value || receipt.value || files.value.some((f) => !f.id || f.busy)) return
+  const payload = {
+    ...fields,
+    building: selected.value.name,
+    source: suggestion.value?.source ?? 'NONE',
+    accepted: accepted.value,
+    fileIds: files.value.map((f) => f.id!),
+  }
+  const fingerprint = JSON.stringify(payload)
+  if (previous !== fingerprint) {
+    key = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+    previous = fingerprint
+  }
+  sending.value = true
+  try {
+    receipt.value = await api.submit(payload, key)
+    dialog.value = true
+  } catch (e) {
+    const failure = e as ApiError
+    error.value = failure.message
+    if (['CATEGORY_DISABLED', 'CATEGORY_NOT_FOUND', 'BUILDING_INVALID'].includes(failure.reason ?? '')) {
+      if (failure.reason === 'BUILDING_INVALID') fields.buildingCode = ''
+      else fields.categoryId = ''
+      await load()
+      await form.value?.validate().catch(() => false)
+    }
+  } finally {
+    sending.value = false
+  }
+}
+function resetSubmitted() {
+  if (!receipt.value) return
+  preview.value = undefined
+  release()
+  previous = ''
+  form.value?.resetFields()
+  receipt.value = undefined
+  fileError.value = ''
+  dialog.value = false
+}
+// KeepAlive 只保留未提交的草稿。查看工单或浏览器返回时也要清理已提交的回执。
+onDeactivated(resetSubmitted)
+function finishReceipt() {
+  if (!receipt.value) return
+  resetSubmitted()
+  window.scrollTo(0, 0)
+}
+</script>
+
+<template>
+  <div class="bg-page text-ink">
+    <main class="mx-auto w-[92%] max-w-[1080px] py-6">
+      <p v-if="$route.query.denied" role="alert" class="mb-3 text-danger-fg">
+        {{
+          $route.query.denied === 'admin'
+            ? '无权访问管理后台，已返回当前工作区。'
+            : '无权访问该工作区，已返回当前工作区。'
+        }}
+      </p>
+      <h1 class="mb-5 text-display font-semibold">提交报修</h1>
+      <el-form
+        ref="form"
+        :model="fields"
+        :disabled="sending"
+        label-position="top"
+        size="large"
+        scroll-to-error
+        class="report-form grid items-start gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]"
+        hide-required-asterisk
+        @submit.prevent="submit"
+        @focusin="keepVisible"
+      >
+        <div class="grid min-w-0 gap-5">
+          <section class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6">
+            <h2 class="mb-4 text-title-sm font-semibold">故障描述</h2>
+            <el-form-item
+              prop="description"
+              :rules="[
+                { required: true, whitespace: true, message: '请填写故障描述' },
+                { validator: () => count(fields.description.trim()) <= 1000, message: '描述最多 1000 字' },
+              ]"
+            >
+              <el-input
+                v-model="fields.description"
+                aria-label="故障描述"
+                type="textarea"
+                :rows="4"
+                placeholder="例如：图书馆三楼西侧的灯管一直闪烁"
+              />
+            </el-form-item>
+            <div class="flex items-center justify-between gap-2">
+              <el-button
+                link
+                type="primary"
+                :loading="thinking"
+                :disabled="!fields.description.trim() || !choices"
+                @click="prefill"
+                ><Icon :icon="wand" v-if="!thinking" class="mr-2 h-5 w-5" />智能预填</el-button
+              >
+              <span class="text-body-sm text-ink-caption">{{ count(fields.description.trim()) }} / 1000</span>
+            </div>
+            <el-alert v-if="hint" type="info" class="mt-3 break-all" :closable="false" :title="hint" />
+            <div v-if="summary" class="mt-3 rounded-md bg-primary-subtle p-3 text-body">
+              <p class="break-words">{{ suggestion?.source === 'AI' ? '智能建议' : '规则建议' }} · {{ summary }}</p>
+              <p v-if="accepted" role="status" class="mt-2 font-medium text-ink">已采纳</p>
+              <el-button v-else link type="primary" @click="applySuggestion">采纳建议</el-button>
+            </div>
+          </section>
+          <section class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6">
+            <h2 class="mb-4 text-title-sm font-semibold">报修信息</h2>
+            <div v-if="optionError" role="alert" class="mb-3 text-danger-fg">
+              {{ optionError }} <el-button link type="primary" @click="load">重试</el-button>
+            </div>
+            <el-form-item label="故障分类" prop="categoryId" :rules="[{ required: true, message: '请选择故障分类' }]">
+              <el-select v-model="fields.categoryId" :loading="loading" placeholder="请选择故障分类">
+                <el-option v-for="c in choices?.categories" :key="c.id" :label="c.name" :value="c.id" /> </el-select
+            ></el-form-item>
+            <div class="grid gap-x-4 sm:grid-cols-2">
+              <el-form-item label="楼栋" prop="buildingCode" :rules="[{ required: true, message: '请选择楼栋' }]">
+                <el-select v-model="fields.buildingCode" filterable placeholder="搜索或选择楼栋">
+                  <el-option
+                    v-for="b in choices?.buildings"
+                    :key="b.code"
+                    :label="[b.campus, b.zone, b.name].filter(Boolean).join(' / ')"
+                    :value="b.code"
+                  /> </el-select
+              ></el-form-item>
+              <el-form-item
+                label="房间或具体位置"
+                prop="room"
+                :rules="[{ required: true, whitespace: true, message: '请填写具体位置' }]"
+              >
+                <el-input v-model="fields.room" maxlength="255" placeholder="例如：301 室、三楼西侧" />
+              </el-form-item>
+            </div>
+            <el-form-item
+              label="标题（选填）"
+              prop="title"
+              :rules="[{ validator: () => count(fields.title) <= 100, message: '标题最多 100 字' }]"
+              ><el-input v-model="fields.title" placeholder="简要概括故障"
+            /></el-form-item>
+            <el-form-item class="priority" label="优先级" prop="priority">
+              <el-radio-group
+                v-model="fields.priority"
+                :data-level="fields.priority"
+                @pointerdown="startSlide"
+                @pointermove="slide"
+                @pointerup="endSlide"
+                @pointercancel="endSlide"
+                ><el-radio-button v-for="(label, value) in api.priorities" :key="value" :value="value">{{
+                  label
+                }}</el-radio-button></el-radio-group
+              >
+            </el-form-item>
+          </section>
+        </div>
+        <aside class="grid min-w-0 gap-5">
+          <section class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <h2 class="text-title-sm font-semibold">现场照片或视频</h2>
+              <span class="text-body-sm text-ink-caption">{{ files.length }} / 3</span>
+            </div>
+            <el-upload
+              drag
+              multiple
+              :disabled="!choices || sending"
+              :auto-upload="false"
+              :show-file-list="false"
+              accept=".jpg,.jpeg,.png,.webp,.mp4"
+              :on-change="choose"
+            >
+              <div class="flex min-h-28 flex-col items-center justify-center gap-2 px-2">
+                <Icon :icon="cameraPlus" class="h-8 w-8 text-ink-secondary" aria-hidden="true" />
+                <span class="font-medium text-ink">添加照片或视频</span>
+                <span class="text-body-sm text-ink-caption"
+                  >JPG、PNG、WebP、MP4<br />最多 3 个文件，每个不超过 5 MiB</span
+                >
+              </div></el-upload
+            >
+            <p v-if="fileError" role="alert" class="mt-2 text-body-sm text-danger-fg">{{ fileError }}</p>
+            <div v-for="item in files" :key="item.url" class="mt-3 rounded-md bg-surface-sunken p-3">
+              <button type="button" class="block w-full truncate text-left text-link" @click="preview = item">
+                {{ item.file.name }}
+              </button>
+              <div class="flex flex-wrap items-center justify-between text-body-sm text-ink-secondary">
+                <span
+                  >{{ Math.ceil(item.file.size / 1024) }} KB ·
+                  {{ item.busy ? '处理中' : item.problem ? '上传失败' : '已上传' }}</span
+                >
+                <el-button v-if="item.problem" link @click="sendFile(item)">重试</el-button>
+                <el-button link :disabled="item.busy" @click="remove(item)">移除</el-button>
+              </div>
+              <p v-if="item.problem" role="alert" class="text-danger-fg">{{ item.problem }}</p>
+            </div>
+          </section>
+          <section
+            aria-label="报修摘要"
+            class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6"
+          >
+            <h2 class="mb-5 text-title-sm font-semibold">报修摘要</h2>
+            <dl class="overview grid gap-5 text-body">
+              <div>
+                <dt>故障分类</dt>
+                <dd>{{ chosenCategory || '待选择' }}</dd>
+              </div>
+              <div>
+                <dt>报修位置</dt>
+                <dd>{{ address || '待填写' }}</dd>
+              </div>
+              <div>
+                <dt>优先级</dt>
+                <dd>{{ api.priorities[fields.priority] }}</dd>
+              </div>
+              <div class="border-t border-line pt-5">
+                <dt>处理时限</dt>
+                <dd>{{ choices ? choices.priorities[fields.priority] + ' 小时' : '—' }}</dd>
+              </div>
+            </dl>
+            <div class="mt-6">
+              <p v-if="error" role="alert" class="mb-2 text-danger-fg">{{ error }}</p>
+              <el-button
+                native-type="submit"
+                round
+                type="primary"
+                class="submit w-full"
+                :loading="sending"
+                :disabled="loading || !!optionError || files.some((f) => f.busy || !f.id)"
+                >提交报修</el-button
+              >
+            </div>
+          </section>
+        </aside>
+      </el-form>
+      <el-dialog
+        v-model="dialog"
+        title="报修已提交"
+        width="min(560px, 94vw)"
+        align-center
+        destroy-on-close
+        @closed="finishReceipt"
+      >
+        <template #header><span class="sr-only">报修已提交</span></template>
+        <section v-if="receipt" class="text-ink">
+          <div class="text-center">
+            <Icon icon="ph:check-circle" class="mx-auto h-14 w-14 text-primary" aria-hidden="true" />
+            <h2 class="mt-3 text-display font-semibold">报修已提交</h2>
+            <p class="mt-2 text-body-sm text-ink-caption">你可以在「我的工单」中跟踪维修进度</p>
+          </div>
+          <div class="mt-5 max-h-[45dvh] overflow-y-auto rounded-xl bg-row-hover p-3 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+              <div>
+                <p class="text-caption text-ink-caption">工单号</p>
+                <p class="mt-1 select-all font-semibold tabular-nums">{{ receipt.ticketNo }}</p>
+              </div>
+              <el-tag round type="warning">待处理</el-tag>
+            </div>
+            <dl class="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 break-words text-body-sm">
+              <dt class="text-ink-caption">故障分类</dt>
+              <dd>{{ chosenCategory }}</dd>
+              <dt class="text-ink-caption">报修位置</dt>
+              <dd>{{ address }}</dd>
+              <dt class="text-ink-caption">处理截止时间</dt>
+              <dd class="tabular-nums">
+                {{
+                  new Date(receipt.slaDeadline).toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false,
+                  })
+                }}
+              </dd>
+              <dt class="text-ink-caption">故障描述</dt>
+              <dd class="whitespace-pre-wrap">{{ fields.description }}</dd>
+              <template v-if="files.length">
+                <dt class="text-ink-caption">现场附件</dt>
+                <dd>
+                  <button
+                    v-for="item in files"
+                    :key="item.url"
+                    class="block max-w-full truncate text-link hover:underline"
+                    @click="preview = item"
+                  >
+                    {{ item.file.name }}
+                  </button>
+                </dd>
+              </template>
+            </dl>
+          </div>
+          <div class="mt-6 grid grid-cols-2 items-center gap-3">
+            <el-button round size="large" class="w-full" @click="dialog = false">再报一单</el-button>
+            <RouterLink
+              class="flex min-h-11 items-center justify-center rounded-full bg-primary text-body font-medium text-primary-on hover:bg-primary-hover"
+              :to="'/user/orders/' + receipt.id"
+              >查看工单</RouterLink
+            >
+          </div>
+        </section>
+      </el-dialog>
+      <el-dialog
+        :model-value="!!preview"
+        title="附件预览"
+        width="min(720px, 92vw)"
+        align-center
+        @close="preview = undefined"
+      >
+        <template v-if="preview"
+          ><video
+            v-if="preview.file.type === 'video/mp4'"
+            controls
+            :src="preview.url"
+            class="max-h-[70vh] w-full" /><img
+            v-else
+            :src="preview.url"
+            :alt="preview.file.name"
+            class="mx-auto max-h-[70vh] max-w-full"
+        /></template>
+      </el-dialog>
+    </main>
+  </div>
+</template>
+
+<style scoped>
+/* 组合控件由圆角外框显示焦点，避免内部输入框再绘制一圈。 */
+.report-form :deep(.el-select__wrapper.is-focused .el-select__input:focus-visible),
+.report-form :deep(.el-input__wrapper.is-focus .el-input__inner:focus-visible) {
+  outline: none;
+}
+.report-form :deep(.el-form-item.is-error .el-select__wrapper.is-focused) {
+  box-shadow: var(--bx-shadow-input-danger), var(--bx-shadow-focus);
+}
+.report-form
+  :deep(
+    .el-form-item:not(.is-error)
+      :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner):not(:focus, .is-focus, .is-focused)
+  ) {
+  background: var(--bx-color-row-hover);
+  box-shadow: none;
+}
+.report-form
+  :deep(
+    .el-form-item:not(.is-error)
+      :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner):hover:not(:focus, .is-focus, .is-focused)
+  ) {
+  background: var(--bx-color-soft);
+}
+.report-form :deep(.el-textarea__inner) {
+  padding: var(--bx-space-3) var(--bx-space-4);
+  line-height: var(--bx-leading-relaxed);
+}
+.report-form :deep(.el-upload-dragger) {
+  background: var(--bx-color-bg);
+  border: 1px dashed var(--bx-border-strong);
+  border-radius: var(--bx-radius-upload);
+  padding: var(--bx-space-5) var(--bx-space-2);
+}
+.report-form :deep(.el-upload-dragger:is(:hover, .is-dragover)) {
+  border-color: var(--bx-color-primary);
+  background: var(--bx-color-primary-subtle);
+}
+.report-form .priority {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bx-space-2);
+  margin-bottom: 0;
+  padding-top: var(--bx-space-4);
+  border-top: 1px solid var(--bx-border-default);
+}
+.priority :deep(.el-form-item__label) {
+  margin: 0;
+}
+.priority :deep(.el-form-item__content) {
+  flex: auto;
+  justify-content: flex-end;
+}
+.priority :deep(.el-radio-group) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  border-radius: var(--bx-radius-group);
+  background: var(--bx-color-soft);
+}
+.priority :deep(.el-radio-group::before) {
+  content: '';
+  position: absolute;
+  inset: var(--bx-space-1) auto var(--bx-space-1) var(--bx-space-1);
+  width: calc(100% / 3 - 2 * var(--bx-space-1));
+  border-radius: var(--bx-radius-control);
+  background: var(--bx-color-surface);
+  box-shadow: var(--bx-shadow-sm);
+  transition: left var(--bx-duration-medium) var(--bx-ease-standard);
+}
+.priority :deep([data-level='NORMAL']::before) {
+  left: calc(100% / 3 + var(--bx-space-1));
+}
+.priority :deep([data-level='HIGH']::before) {
+  left: calc(200% / 3 + var(--bx-space-1));
+}
+.priority :deep(.el-radio-button) {
+  position: relative;
+  padding-block: var(--bx-space-1);
+}
+.priority :deep(.el-radio-button .el-radio-button__inner) {
+  width: 100%;
+  min-width: var(--bx-space-16);
+  color: var(--bx-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--bx-radius-control);
+  box-shadow: none;
+  padding-inline: var(--bx-space-3);
+}
+.priority :deep(.el-radio-button.is-active .el-radio-button__original-radio + .el-radio-button__inner) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--bx-text-primary);
+  font-weight: var(--bx-font-semibold);
+}
+.overview div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bx-space-4);
+}
+.overview dt {
+  color: var(--bx-text-caption);
+  flex-shrink: 0;
+}
+.overview dd {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.report-form .submit {
+  height: var(--bx-space-12);
+}
+/* 让校验提示占据独立一行，换行时也能撑开表单项。 */
+:deep(.el-form-item__error) {
+  position: static;
+  flex-basis: 100%;
+  padding-top: var(--bx-space-2);
+  line-height: var(--bx-leading-tight);
+}
+</style>
