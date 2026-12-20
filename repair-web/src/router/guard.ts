@@ -32,6 +32,9 @@ export async function resolveNavigation(
   }
   const admin = auth.user?.roles?.includes('ADMIN')
   const role = typeof to.meta.requiredRole === 'string' ? to.meta.requiredRole : undefined
+  if (admin && role === 'REPORTER') {
+    return { ...landingRoute(auth.user), replace: true }
+  }
   if ((to.meta.requiresAdmin && !admin) || (role && !admin && !auth.user?.roles?.includes(role))) {
     return { ...landingRoute(auth.user), query: { denied: to.meta.requiresAdmin ? 'admin' : 'workspace' } }
   }

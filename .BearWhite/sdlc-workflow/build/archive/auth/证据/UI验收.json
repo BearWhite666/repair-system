@@ -2,7 +2,7 @@
   "version": 2,
   "feature": "auth",
   "status": "PASS",
-  "recordedAt": "2026-12-19T12:08:09.971Z",
+  "recordedAt": "2026-12-20T06:21:25.775Z",
   "historicalAcceptance": {
     "status": "ACCEPTED",
     "recordUrl": "https://github.com/BearWhite666/repair-system/blob/f85f99b1b045ca84204db38ee98dcef22ce73653/.BearWhite/sdlc-workflow/build/archive/auth/%E8%AF%81%E6%8D%AE/%E8%A7%86%E8%A7%89%E5%AE%A1%E6%9F%A5-v1-accepted-20261218.json",
@@ -43,7 +43,7 @@
     },
     {
       "path": "repair-web/src/icons.ts",
-      "sha256": "c426dab76b5ecee9e90f9c3218d1e3345263efe1cf8e25aaf97c055b6efc5023"
+      "sha256": "5f0d260da47655874e7a4ce20bbed5a01071a289871de5628aa057d3e3b6d641"
     },
     {
       "path": "repair-web/src/main.ts",
@@ -51,15 +51,15 @@
     },
     {
       "path": "repair-web/src/router/guard.ts",
-      "sha256": "342b0c79a79404d8799233c0e2b64ce90e1db0cecd530f432818a2ff497db15c"
+      "sha256": "e6434ef84148203df4309c190299e2445331a4560faadd13a2d85117a7833b67"
     },
     {
       "path": "repair-web/src/router/index.ts",
-      "sha256": "6c182f83a7d5d2ab9cf2255670f1da8a24890eea17823e3bbbc8b0aef9222ff3"
+      "sha256": "58fbab1428285eb0136550f99adda58a229cd67e4b3dcabcee4b090d6d6e9fb2"
     },
     {
       "path": "repair-web/src/router/landing.ts",
-      "sha256": "8fdcbe97f8a66d6dd7e0a5020d217347fbf954b9027735254cb2a1051de1fb6a"
+      "sha256": "c68ee58289435363213ad14218147ccc8a6ede94fb73b15b36d3ce32c9abe21e"
     },
     {
       "path": "repair-web/src/stores/auth.ts",
@@ -75,7 +75,7 @@
     },
     {
       "path": "repair-web/src/styles/tokens.css",
-      "sha256": "4b95caed5e91bfb3c0307c090804d4b250f4326a02cf943811fa5c7f661007be"
+      "sha256": "d279328cf543229460ca168524754b145d940acf8f1702894a302b18339be48e"
     },
     {
       "path": "repair-web/src/views/auth/ChangePasswordView.vue",
@@ -91,11 +91,11 @@
     },
     {
       "path": "scripts/check-ui-reuse.mjs",
-      "sha256": "50c205beb8f185d651479aeff41050864b0471ba3a1b49df8ecbadf9473b4894"
+      "sha256": "43f39941d041347e17fb2be0b71fb9288fa9be12da86082db83f85cec5b5ae3b"
     },
     {
       "path": "scripts/collect-ui-evidence.mjs",
-      "sha256": "010db501e1758728be7f48936c147b3b5aff1cc8d38635c27dfff86f601dd4ee"
+      "sha256": "6c103d327837ab4dbe68730fc9765618ddbcea24ad0d2c1aacf8baf5e585f177"
     },
     {
       "path": "scripts/measure-ui-controls.mjs",
@@ -103,7 +103,7 @@
     },
     {
       "path": "docs/ui-assets.md",
-      "sha256": "898059bc0df32c34a1dde417105b772d6aab5aa5566bdaee6424a8b119723d4b"
+      "sha256": "1065684c799dabbb310a0d095cea38ae7d5552528e990555f8e89b01010f7ab5"
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -167,7 +167,7 @@
     },
     {
       "path": "repair-web/e2e/auth.spec.ts",
-      "sha256": "82eb2af4c118ef317ba32f08dbd35ba733ad7e1c3ce9496d5a3ac38d2f2342d6"
+      "sha256": "683b102e7acf40c1f626dec5e3973843d8b8b280f59da18aa8f0f4da29c53132"
     }
   ],
   "design": {
@@ -753,5 +753,58 @@
     "change": "CI reference path only; seed bytes unchanged by move",
     "locallyVerified": true,
     "remoteCI": false
+  },
+  "portalRegression": {
+    "scope": "共享导航、图标和主题回归。Edge 构建产物，模拟接口，仅校验入口、主控件与横向溢出。原业务验收范围不变。 登录和改密断言随新首页调整，真实改密未重跑。",
+    "shots": [
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/login-1440.png",
+        "width": 1440,
+        "sha256": "3f7163094aa6841096e2ccddbc7fc053375a6950370db1a511608e8c1f2bf541"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/login-390.png",
+        "width": 390,
+        "sha256": "f5300926ed56f83dfa3f55dcb639b0437ce2b5834f2328b605f4ac259a7a357d"
+      }
+    ],
+    "changes": [
+      {
+        "path": "repair-web/src/icons.ts",
+        "sha256": "c426dab76b5ecee9e90f9c3218d1e3345263efe1cf8e25aaf97c055b6efc5023"
+      },
+      {
+        "path": "repair-web/src/router/index.ts",
+        "sha256": "7ac37dbd706459b9864baf4f5733a55a667d552761b3df6045729b66108cc18c"
+      },
+      {
+        "path": "repair-web/src/router/landing.ts",
+        "sha256": "8fdcbe97f8a66d6dd7e0a5020d217347fbf954b9027735254cb2a1051de1fb6a"
+      },
+      {
+        "path": "repair-web/src/styles/tokens.css",
+        "sha256": "4b95caed5e91bfb3c0307c090804d4b250f4326a02cf943811fa5c7f661007be"
+      },
+      {
+        "path": "scripts/check-ui-reuse.mjs",
+        "sha256": "50c205beb8f185d651479aeff41050864b0471ba3a1b49df8ecbadf9473b4894"
+      },
+      {
+        "path": "docs/ui-assets.md",
+        "sha256": "82673f0e058c623189a6738f4ba95ffc5f48fc01bfe705dc8ea8d0b4f2fd6ab3"
+      },
+      {
+        "path": "repair-web/e2e/auth.spec.ts",
+        "sha256": "82eb2af4c118ef317ba32f08dbd35ba733ad7e1c3ce9496d5a3ac38d2f2342d6"
+      }
+    ]
+  },
+  "adminRouteRegression": {
+    "previous": {
+      "path": "repair-web/src/router/guard.ts",
+      "sha256": "342b0c79a79404d8799233c0e2b64ce90e1db0cecd530f432818a2ff497db15c"
+    },
+    "test": "repair-web/src/router/guard.test.ts",
+    "result": "Vitest 30/30。Edge 模拟账号直达 /user/{help,home,report,orders,ai,messages,me}，ADMIN 均返回 /admin/categories。ADMIN + REPORTER 访问帮助中心同样返回后台，REPORTER 可正常访问。"
   }
 }

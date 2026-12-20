@@ -42,7 +42,15 @@ import warningCircle from '@iconify-icons/ph/warning-circle'
 import wrench from '@iconify-icons/ph/wrench'
 
 /** Register the project's existing Phosphor icons before rendering, including offline sessions. */
+import house from '@iconify-icons/ph/house'
+import chat from '@iconify-icons/ph/chat-circle-dots'
+import toolbox from '@iconify-icons/ph/toolbox'
+import pulse from '@iconify-icons/ph/pulse'
 const icons = {
+  house,
+  'chat-circle-dots': chat,
+  toolbox,
+  pulse,
   'pencil-simple': pencilSimple,
   'magnifying-glass': magnifyingGlass,
   'sliders-horizontal': slidersHorizontal,

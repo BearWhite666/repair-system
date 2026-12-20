@@ -123,7 +123,7 @@
 
 | 上游 | 下游 | 关系 | 证据 |
 |---|---|---|---|
-| AC-report-01 | TC-report-U-01、TC-report-U-02、TC-report-U-03、TC-report-P-01、TC-report-P-02、TC-report-I-01、TC-report-I-05、TC-report-I-07、TC-report-I-08、TC-report-I-09、TC-report-E-01、TC-global-A-03 | 单元/包间/接口/端到端/验收验证 | 测试计划 §6.1、§6.3–§6.6 |
+| AC-report-01 | TC-report-I-10、TC-report-U-01、TC-report-U-02、TC-report-U-03、TC-report-P-01、TC-report-P-02、TC-report-I-01、TC-report-I-05、TC-report-I-07、TC-report-I-08、TC-report-I-09、TC-report-E-01、TC-global-A-03 | 单元/包间/接口/端到端/验收验证 | 测试计划 §6.1、§6.3–§6.6 |
 | AC-report-02 | TC-report-U-04、TC-report-U-05、TC-report-I-02、TC-report-I-06、TC-report-E-02、TC-report-S-01、TC-global-A-03 | 单元/接口/端到端/系统/验收验证 | 测试计划 §6.1、§6.3–§6.6 |
 | AC-report-03 | TC-report-U-01、TC-report-I-03、TC-report-I-05、TC-report-E-03 | 单元/接口/端到端验证 | 测试计划 §6.1、§6.3、§6.4 |
 | AC-report-04 | TC-report-U-01、TC-report-I-04、TC-report-E-03、TC-global-A-03 | 单元/接口/端到端/验收验证 | 测试计划 §6.1、§6.3、§6.4、§6.6 |
@@ -156,7 +156,7 @@
 | 上游 | 下游 | 关系 | 证据 |
 |---|---|---|---|
 | AC-progress-01 | TC-progress-U-01、TC-progress-I-03、TC-progress-E-01、TC-global-A-05 | 时间线验证 | 测试计划 §8.1–§8.6 |
-| AC-progress-02 | TC-progress-U-01、TC-progress-I-01、TC-progress-E-01 | 列表范围验证 | 测试计划 §8.1、§8.3、§8.4 |
+| AC-progress-02 | TC-progress-U-01、TC-progress-I-01、TC-progress-E-01、TC-progress-P-01、TC-progress-I-04、TC-progress-E-02 | 列表范围验证 | 测试计划 §8.1、§8.3、§8.4 |
 | AC-progress-03 | TC-progress-U-01、TC-progress-I-02 | 越权验证 | 测试计划 §8.1、§8.3 |
 | AC-acceptance-01 | TC-acceptance-U-01、TC-acceptance-I-01、TC-acceptance-P-01、TC-global-A-05 | 验收通过验证 | 测试计划 §8.1–§8.6 |
 | AC-acceptance-02 | TC-acceptance-U-01、TC-acceptance-I-02、TC-acceptance-P-01 | 返工验证 | 测试计划 §8.1–§8.3 |
@@ -267,6 +267,8 @@
 | REQ-users-01 | PKG-users-01 | 包映射 | `架构设计 §2` |
 | REQ-category-01 | PKG-category-01、CLS-category-01 至 CLS-category-08、API-category-01 至 API-category-06、TBL-category-01 | 分类管理已验收归档 | `build/archive/category/功能设计.md` §2–7、`architecture/功能实现索引.md` category、测试计划 §5.7 |
 | REQ-report-01 | PKG-report-01 | 包映射 | `架构设计 §2` |
+| REQ-report-01 | API-report-01、API-report-02、API-report-03 | 接口 | build/report/功能设计.md §5 |
+| REQ-report-01 | TBL-report-01、TBL-report-02、TBL-report-03 | 表 | build/report/功能设计.md §6 |
 | REQ-file-01 | PKG-file-01 | 包映射 | `架构设计 §2` |
 | REQ-dispatch-01 | PKG-dispatch-01 | 包映射 | `架构设计 §2` |
 | REQ-task-01 | PKG-task-01 | 包映射 | `架构设计 §2` |
@@ -342,4 +344,6 @@
 |---|---|---|---|
 | AC-auth-01、AC-auth-05、AC-auth-06 | TC-auth-S-90 | 认证状态及键盘回归 | build/archive/auth/证据/UI验收.json |
 | AC-category-01、AC-category-02、AC-category-03 | TC-category-S-90 | 分类状态及横滚回归 | build/archive/category/证据/UI验收.json |
-| AC-users-01、AC-users-03、AC-users-05、AC-users-06 | TC-users-S-90 | 用户和导入状态回归 | build/users/证据/UI验收.json |
+| AC-users-01、AC-users-03、AC-users-05、AC-users-06 | TC-users-S-90 | 用户和导入状态回归 | build/archive/users/证据/UI验收.json |
+
+| REQ-progress-01 | API-progress-01 至 03、TBL-progress-01/02、TC-progress-P-01、I-04、E-02 | 我的工单实现与验证 | build/archive/progress/功能设计.md §3–7、TicketQueryTest、progress.spec.ts |

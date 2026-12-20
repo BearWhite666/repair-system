@@ -1,0 +1,112 @@
+{
+  "recordedAt": "2026-12-20T05:50:48.220Z",
+  "scope": "已归档 report 的提交成功回执增量；无真实工单或数据库变更",
+  "command": "node node_modules/@playwright/test/cli.js test -c playwright.report.config.ts",
+  "browser": "Microsoft Edge / 模拟 API",
+  "verified": [
+    {
+      "width": 1440,
+      "action": "查看工单"
+    },
+    {
+      "width": 768,
+      "action": "再报一单"
+    },
+    {
+      "width": 390,
+      "action": "关闭按钮"
+    },
+    {
+      "width": 320,
+      "action": "Esc"
+    }
+  ],
+  "expectation": "再次点击我要报修不出现旧回执；输入框与附件清空；本次只发出一次提交",
+  "screenshots": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/success-1440.png",
+      "state": "success",
+      "width": 1440,
+      "height": 994,
+      "sha256": "bc22b18ec89a9b7bac1a2786c492859b0326acb4a07a8a41fe18991cc6dffd76"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/receipt-1440.png",
+      "state": "receipt",
+      "width": 1440,
+      "height": 994,
+      "sha256": "bc22b18ec89a9b7bac1a2786c492859b0326acb4a07a8a41fe18991cc6dffd76"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/receipt-dark-1440.png",
+      "state": "receipt-dark",
+      "width": 1440,
+      "height": 994,
+      "sha256": "4fb170981a351d8c20b02cf70d0d0ab0c4d507fbc2ae796ac8b73360da8d5eff"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/success-768.png",
+      "state": "success",
+      "width": 768,
+      "height": 1766,
+      "sha256": "2cb2aedfa7fd5492b1ecf88e57d28d46831498f648c7c282650e52e5e47f7020"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/receipt-768.png",
+      "state": "receipt",
+      "width": 768,
+      "height": 1766,
+      "sha256": "2cb2aedfa7fd5492b1ecf88e57d28d46831498f648c7c282650e52e5e47f7020"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/receipt-dark-768.png",
+      "state": "receipt-dark",
+      "width": 768,
+      "height": 1766,
+      "sha256": "0d05d712597f9b0337280e6da7104f884222a63beea2c8ad7986084e5a545e80"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/success-390.png",
+      "state": "success",
+      "width": 390,
+      "height": 844,
+      "sha256": "f094aa0a9575c9336852756ae899108e0f49dfccac4141f392606e2c98c79c74"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/receipt-390.png",
+      "state": "receipt",
+      "width": 390,
+      "height": 844,
+      "sha256": "f094aa0a9575c9336852756ae899108e0f49dfccac4141f392606e2c98c79c74"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/receipt-dark-390.png",
+      "state": "receipt-dark",
+      "width": 390,
+      "height": 844,
+      "sha256": "4a9d6282e49db0ab212883026c83d15bc2356ee61716612e38a826277dd94212"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/success-320.png",
+      "state": "success",
+      "width": 320,
+      "height": 844,
+      "sha256": "0648676b63bcd99866083e56e28756fe6879025e128dc848e14f6e091f07bbbc"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/receipt-320.png",
+      "state": "receipt",
+      "width": 320,
+      "height": 844,
+      "sha256": "0648676b63bcd99866083e56e28756fe6879025e128dc848e14f6e091f07bbbc"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/receipt-modal-20261220/receipt-dark-320.png",
+      "state": "receipt-dark",
+      "width": 320,
+      "height": 844,
+      "sha256": "a777b1d53b4d6c6ac063cec6a0a22b2d5ec25664b5a230cd72c0a85b5bdaa06a"
+    }
+  ],
+  "console": "[WebServer] (node:27864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] (node:16204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n\nRunning 4 tests using 1 worker\n\n(node:37412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 [desktop] › e2e\\report.spec.ts:5:3 › 报修预填、附件和回执 1440 (8.4s)\n  ok 2 [desktop] › e2e\\report.spec.ts:5:3 › 报修预填、附件和回执 768 (7.2s)\n  ok 3 [desktop] › e2e\\report.spec.ts:5:3 › 报修预填、附件和回执 390 (5.9s)\n  ok 4 [desktop] › e2e\\report.spec.ts:5:3 › 报修预填、附件和回执 320 (5.2s)\n\n  4 passed (30.8s)\n"
+}

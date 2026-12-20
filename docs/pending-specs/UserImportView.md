@@ -1,6 +1,6 @@
 # 用户导入共享组件候选规范
 
-[用户管理功能设计](../../.BearWhite/sdlc-workflow/build/users/功能设计.md) · [实现登记](../ui-assets.md)
+[用户管理功能设计](../../.BearWhite/sdlc-workflow/build/archive/users/功能设计.md) · [实现登记](../ui-assets.md)
 
 独立历史页和用户列表共用 `UserImportDialog`（弹窗）、`UserImportForm`（单份 CSV 上传）与 `UserImportTaskResult` 的共用逻辑。结果组件在上传弹窗用紧凑样式，在历史面板用摘要布局。此处记录共用合同，页面级布局见功能设计 §3.1；不重复 CSV 业务规则。
 

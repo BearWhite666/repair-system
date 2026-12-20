@@ -1,6 +1,6 @@
 # UserImportForm 候选规范
 
-[用户管理功能设计](../../.BearWhite/sdlc-workflow/build/users/功能设计.md)
+[用户管理功能设计](../../.BearWhite/sdlc-workflow/build/archive/users/功能设计.md)
 
 ## 尺寸规格
 

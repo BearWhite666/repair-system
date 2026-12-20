@@ -11,6 +11,9 @@
 
 ## 组件验收
 
+补充回归仅覆盖原 /user/report 入口。历史占位页证据保留在 portalRegression.originalPlaceholder。现由 ReportView.vue 承接，直接复用 UserLayout.vue，嵌套 ThemeToggle（design.md §8.10），待收录 docs/pending-specs/UserLayout.md。顶栏 Icon、ElDropdown、ElDropdownItem、ElDropdownMenu，报修表单 ElForm、ElFormItem、ElInput、ElSelect、ElOption、ElRadioGroup、ElRadioButton、ElButton、ElAlert、ElDialog、ElTag、ElUpload 随 report 四档回归通过。分类业务范围不变。
+
+
 分类页直接复用 DirectorySelect.vue（design.md §8.2，每页条数，内嵌 ElPopover）与 AdminDialogHeading（design.md §8.8，新增和编辑标题），与用户目录保持一致。原生表格替代 ElTable，无新增候选。分辨率见视觉截图/directory-*.png，模拟数据覆盖列表和图标编辑。用户管理共享目录样式后以模拟数据验证用户行渲染通过。
 
 CategoryView 直接复用 ElFormItem、ElButton，嵌套 Icon 展示本地预设，替换数字排序以便直观选择。页面内实现，无新增候选组件。模拟接口编辑弹窗 1440、768、390 选择保存通过，未覆盖真实库及整页验收。 见视觉截图/icon-{1440,768,390}.png。
@@ -60,3 +63,13 @@ CategoryView 直接复用 ElFormItem、ElButton，嵌套 Icon 展示本地预设
 ## 新建用户宽屏改动影响复验
 
 - 共享后台页面重新验证；见[浏览器证据](create-user-wide-20261219-browser.json)。
+
+## progress 共享入口复核
+仅工单子路由、用户布局、回执和资产登记有增量。保留原验收范围和截图。已检查角色守卫单测、用户端四档页面、管理分类入口和用户管理布局回归。未重跑真实登录写操作。
+
+## 提交报修校验间距复核
+仅报修页错误提示改为随内容排版。Edge 模拟接口在 1440、768、390、320px 均通过，故障描述与分类提示距下方内容至少 8px。截图见 report/证据/视觉截图/validation-review/validation-*.png。原验收范围不变。
+
+## 报修回执改动的共享页面复测
+
+后台分类页面模拟回归已完成，见[浏览器证据](receipt-modal-regression-20261220-browser.json)。

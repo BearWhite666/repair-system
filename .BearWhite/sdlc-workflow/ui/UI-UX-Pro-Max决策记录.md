@@ -112,26 +112,26 @@
 
 - UX 查询：`file upload validation --domain ux`，命中 Inline Validation、Content Jumping、Focusable Error Summary。建议采纳稳定的结果容器和可聚焦的错误摘要；上传文件不像文本框，没有逐键校验，改为选择后提示、提交后显示权威行错误。
 - Vue 查询：`file upload form --stack vue` 无匹配；改查 `forms validation --stack vue`，命中表单校验库及 v-model 修饰符。未采纳新增校验库；页面只有单文件选择，使用现有 Element Plus 状态，CSV 由服务端校验。不使用数字修饰符处理学工号，避免前导零丢失。
-- 落点：`build/users/功能设计.md` §3.1；B1 草稿待审阅，B2/B3 实施和审查另行记录。
+- 落点：`build/archive/users/功能设计.md` §3.1；B1 草稿待审阅，B2/B3 实施和审查另行记录。
 - B1 修订：`long running progress feedback --domain ux` 命中 Progress Indicators；采纳后台处理进度，区分上传与导入，进度以已处理/实际总数显示，管理员刷新后仍可查询任务。
 
 ## 2026-12-18 · B1 · users 完整用户管理
 
 - `destructive confirmation dialog --domain ux` 命中确认对话框和操作反馈。采用明确目标及后果的启停/重置确认、默认焦点在取消、完成后可感知反馈；不为日常筛选增加确认。
 - `list rendering pagination --stack vue` 命中稳定 key 与列表 memo 建议。采用账户 ID 作为 row-key；不预先加 v-memo，优先用后端分页，实测性能后再决定。
-- 页面合同见 `build/users/功能设计.md` §3.1；B1 待审阅，不代表视觉门通过。
+- 页面合同见 `build/archive/users/功能设计.md` §3.1；B1 待审阅，不代表视觉门通过。
 
 ## 2026-12-18 · B1 · 学号/工号登录
 
-- `accessible authentication field labels --domain ux` 命中 Accessible Authentication 与 Error Placement；采用可见「学号 / 工号」标签、允许粘贴和密码管理器、格式错误与输入关联，认证失败不提示账号是否存在。保留现有布局与组件。见 `build/users/功能设计.md` §2.2；B1 待审阅。
+- `accessible authentication field labels --domain ux` 命中 Accessible Authentication 与 Error Placement；采用可见「学号 / 工号」标签、允许粘贴和密码管理器、格式错误与输入关联，认证失败不提示账号是否存在。保留现有布局与组件。见 `build/archive/users/功能设计.md` §2.2；B1 待审阅。
 
 ## 2026-12-18 · B1 · 学号/工号自动生成
 
-- `read only field form guidance --domain ux` 命中 Error Placement、Submit Feedback。建号表单不提供可编辑编号栏，提示保存后生成；年份与组织错误放在对应字段下，保存成功显示可复制的编号，不只用颜色反馈。见 `build/users/功能设计.md` §2.3/§3.1，待审阅。
+- `read only field form guidance --domain ux` 命中 Error Placement、Submit Feedback。建号表单不提供可编辑编号栏，提示保存后生成；年份与组织错误放在对应字段下，保存成功显示可复制的编号，不只用颜色反馈。见 `build/archive/users/功能设计.md` §2.3/§3.1，待审阅。
 
 ## 2026-12-18 · users 实现与响应式复核
 
-- `v-for unique key --stack vue`：列表用稳定账户 ID，导入行用原文件行号。`dialog keyboard focus not obscured --domain ux`：拆分表单滚动区和固定操作区域；窄屏固定显示操作入口，失败行过滤后直接呈现原因。三档 Playwright 证据见 `build/users/证据/UI验收.md`。
+- `v-for unique key --stack vue`：列表用稳定账户 ID，导入行用原文件行号。`dialog keyboard focus not obscured --domain ux`：拆分表单滚动区和固定操作区域；窄屏固定显示操作入口，失败行过滤后直接呈现原因。三档 Playwright 证据见 `build/archive/users/证据/UI验收.md`。
 
 ## 2026-12-18 · B3 · users 首轮视觉问题修复
 
@@ -168,3 +168,22 @@
 - 查询 `"accessible authentication" --domain ux -n 2`。命中 Accessible Authentication、ARIA Labels。保留粘贴、密码管理器、可见标签与错误关联，装饰图标对辅助技术隐藏。未引入新的认证方式。
 - 查询 `"form input binding" --stack vue -n 2`。命中 v-model 和校验库建议。保留 v-model 与当前 Element Plus 校验，两字段登录表单无需额外校验库。
 - 视觉方向依据用户对留白与表现力的反馈以及既有品牌蓝，由本次设计选用校园日夜场景，待用户确认。落点为 `build/archive/auth/功能设计.md` §3.1 的登录页维护增量。
+
+### report-B1 · 2026-12-19
+
+search.py “form validation file upload” --domain ux -n 2 采纳常驻标签和提交中、成功、失败反馈。search.py “form reactive validation” --stack vue -n 1 建议集中表单校验，沿用 Element Plus ElForm 规则，不再引入 VeeValidate 或 FormKit。
+
+### report-B2 · 2026-12-19
+
+沿用本轮 vue 栈 form reactive validation 查询。ReportView 采用 ElForm 规则集中校验，提交时定位首错。上传校验函数单独覆盖大小与格式边界。
+
+### report 视觉返工（提案）
+
+查询 form grouping error recovery --domain ux -n 2。采纳 Error Recovery 和 Error Messages，目录加载失败在相应分组中以可朗读中文提示并提供重试。详见 build/report/改版对照/方案.md。
+
+### 用户端首页 A · 校园服务门户提案
+
+查询 mobile bottom navigation --domain ux -n 1，采纳后续实现保留返回历史。首页提案仅静态展示，复用 campus-day.webp、项目 Token 与 @iconify/vue。
+
+### progress-B1 我的工单
+filter list navigation --stack vue -n 1 返回 v-memo。每页仅 10 条，暂不采用以免遗漏状态更新。filter empty state --domain ux -n 1 采纳空态引导，区分首次报修和清除筛选。

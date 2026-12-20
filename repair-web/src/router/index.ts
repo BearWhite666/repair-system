@@ -34,10 +34,18 @@ const router = createRouter({
       meta: { requiresAuth: true, requiredRole: 'WORKER' },
     },
     {
-      path: '/user/report',
-      name: 'user-report',
-      component: () => import('@/views/UnavailableWorkspaceView.vue'),
-      props: { workspace: 'reporter' },
+      path: '/user',
+      component: () => import('@/views/user/UserLayout.vue'),
+      children: [
+        { path: '', redirect: { name: 'user-home' } },
+        { path: 'report', name: 'user-report', component: () => import('@/views/user/ReportView.vue') },
+        { path: 'home', name: 'user-home', component: () => import('@/views/user/UserHomeView.vue') },
+        { path: 'orders/:id?', name: 'user-orders', component: () => import('@/views/user/UserOrdersView.vue') },
+        { path: 'help', name: 'user-help', component: () => import('@/views/user/UserHomeView.vue') },
+        { path: 'ai', name: 'user-ai', component: () => import('@/views/user/UserHomeView.vue') },
+        { path: 'messages', name: 'user-messages', component: () => import('@/views/user/UserHomeView.vue') },
+        { path: 'me', name: 'user-me', component: () => import('@/views/user/UserHomeView.vue') },
+      ],
       meta: { requiresAuth: true, requiredRole: 'REPORTER' },
     },
     {

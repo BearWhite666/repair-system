@@ -3,7 +3,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 const require = createRequire(path.resolve('repair-web/package.json'))
 const { chromium } = require('@playwright/test')
-const folders = ['.BearWhite/sdlc-workflow/build/archive/auth/证据', '.BearWhite/sdlc-workflow/build/archive/category/证据', '.BearWhite/sdlc-workflow/build/users/证据']
+const folders = ['.BearWhite/sdlc-workflow/build/archive/auth/证据', '.BearWhite/sdlc-workflow/build/archive/category/证据', '.BearWhite/sdlc-workflow/build/archive/users/证据']
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })

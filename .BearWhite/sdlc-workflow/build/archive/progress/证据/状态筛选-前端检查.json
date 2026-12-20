@@ -1,0 +1,42 @@
+[
+  {
+    "command": "npm run lint",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-20T06:07:46.446Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 lint\n> eslint src\n\n",
+    "stderr": ""
+  },
+  {
+    "command": "npm run format:check",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-20T06:07:50.556Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 format:check\n> prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n",
+    "stderr": ""
+  },
+  {
+    "command": "npm run stylelint",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-20T06:07:53.496Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 stylelint\n> stylelint \"src/**/*.css\"\n\n",
+    "stderr": ""
+  },
+  {
+    "command": "npm run test:unit",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-20T06:07:54.657Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 test:unit\n> vitest run\n\n\n RUN  v5.1.2 C:/Development/Projects/repair-system/repair-web\n\n\n Test Files  9 passed (9)\n      Tests  52 passed (52)\n   Start at  14:07:55\n   Duration  7.59s (environment 86%, import 11%, transform 2%, tests 1%)\n\n",
+    "stderr": ""
+  },
+  {
+    "command": "npm run build",
+    "cwd": "repair-web",
+    "startedAt": "2026-12-20T06:08:03.346Z",
+    "exitCode": 0,
+    "stdout": "\n> repair-web@0.1.0 build\n> vue-tsc -b && vite build\n\nvite v6.4.6 building for production...\ntransforming...\n✓ 1824 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                              0.40 kB │ gzip:   0.29 kB\ndist/assets/campus-night-C6GFUuI-.webp                                     267.21 kB\ndist/assets/campus-day-DNtHebfP.webp                                       278.27 kB\ndist/assets/logo-BoSO-7vu.png                                            1,777.76 kB\ndist/assets/UserLayout-Dl61QFjW.css                                          0.07 kB │ gzip:   0.09 kB\ndist/assets/AdminPage-CoMs6JTK.css                                           0.35 kB │ gzip:   0.20 kB\ndist/assets/UserHomeView-CMMSF0Gu.css                                        0.52 kB │ gzip:   0.26 kB\ndist/assets/LoginView-D9GkMaZS.css                                           0.76 kB │ gzip:   0.29 kB\ndist/assets/AuthShell-ahRcqRot.css                                           1.32 kB │ gzip:   0.41 kB\ndist/assets/AdminDialogHeading-DZ0BXfEy.css                                  1.43 kB │ gzip:   0.47 kB\ndist/assets/UserOrdersView-BtjJ8gTw.css                                      1.97 kB │ gzip:   0.65 kB\ndist/assets/DirectorySelect-DO3b-eEz.css                                     3.36 kB │ gzip:   0.90 kB\ndist/assets/ReportView-nl7WH6Fv.css                                          3.43 kB │ gzip:   1.00 kB\ndist/assets/CategoryView-ag-0CtQb.css                                        3.67 kB │ gzip:   0.94 kB\ndist/assets/UserImportDialog-BX6XhlhY.css                                    4.95 kB │ gzip:   1.29 kB\ndist/assets/UserImportView-Ca8T4kqS.css                                      5.34 kB │ gzip:   1.16 kB\ndist/assets/UserAdminView-B7af9JsF.css                                      14.96 kB │ gzip:   3.03 kB\ndist/assets/index-Cd164jP-.css                                             415.08 kB │ gzip:  60.00 kB\ndist/assets/logo-C0gruR8l.js                                                 0.05 kB │ gzip:   0.07 kB\ndist/assets/UserAvatar.vue_vue_type_script_setup_true_lang-BhpJaymB.js       0.39 kB │ gzip:   0.30 kB\ndist/assets/report-vzBqyQ-h.js                                               0.66 kB │ gzip:   0.48 kB\ndist/assets/AdminDialogHeading-DUo5M0z8.js                                   0.68 kB │ gzip:   0.44 kB\ndist/assets/AdminPage-CqhXS3S0.js                                            0.98 kB │ gzip:   0.54 kB\ndist/assets/users-ORW9yGLd.js                                                1.13 kB │ gzip:   0.44 kB\ndist/assets/ThemeToggle.vue_vue_type_script_setup_true_lang-HnPsjDvv.js      1.14 kB │ gzip:   0.77 kB\ndist/assets/wifi-high-nRLLsv1I.js                                            1.58 kB │ gzip:   0.70 kB\ndist/assets/UnavailableWorkspaceView-GhA7lNZF.js                             2.04 kB │ gzip:   1.21 kB\ndist/assets/AuthShell-BpvImPkO.js                                            2.30 kB │ gzip:   1.14 kB\ndist/assets/OrderRow.vue_vue_type_script_setup_true_lang-DGW87z4T.js         2.54 kB │ gzip:   1.49 kB\ndist/assets/UserLayout-nnfyQBWj.js                                           3.00 kB │ gzip:   1.53 kB\ndist/assets/DirectorySelect-BGHJiOGL.js                                      4.48 kB │ gzip:   2.04 kB\ndist/assets/LoginView-CW8ZJDQX.js                                            4.56 kB │ gzip:   2.17 kB\ndist/assets/ChangePasswordView-BCfbjmuI.js                                   5.23 kB │ gzip:   2.23 kB\ndist/assets/UserImportView-_88XPkBQ.js                                       5.81 kB │ gzip:   2.43 kB\ndist/assets/UserHomeView-Bjb5I74L.js                                         6.28 kB │ gzip:   3.00 kB\ndist/assets/UserOrdersView-CPOywfRM.js                                      11.12 kB │ gzip:   4.59 kB\ndist/assets/UserImportDialog-DEugwGcp.js                                    11.87 kB │ gzip:   5.70 kB\ndist/assets/AdminLayout-CyAP7UUU.js                                         13.69 kB │ gzip:   5.24 kB\ndist/assets/ReportView-Bszc5XoM.js                                          17.49 kB │ gzip:   7.00 kB\ndist/assets/CategoryView-RqXLsqfP.js                                        21.98 kB │ gzip:   8.39 kB\ndist/assets/UserAdminView-DFC9sEoQ.js                                       31.80 kB │ gzip:  11.19 kB\ndist/assets/index-9G4ukHX7.js                                            1,177.28 kB │ gzip: 391.88 kB\n✓ built in 9.46s\n",
+    "stderr": "\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+  }
+]

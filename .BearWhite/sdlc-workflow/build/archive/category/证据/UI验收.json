@@ -2,7 +2,7 @@
   "version": 2,
   "feature": "category",
   "status": "PASS",
-  "recordedAt": "2026-12-19T12:38:18.135Z",
+  "recordedAt": "2026-12-20T06:21:25.778Z",
   "historicalAcceptance": {
     "status": "ACCEPTED",
     "recordUrl": "https://github.com/BearWhite666/repair-system/blob/f85f99b1b045ca84204db38ee98dcef22ce73653/.BearWhite/sdlc-workflow/build/archive/category/%E8%AF%81%E6%8D%AE/%E8%A7%86%E8%A7%89%E5%AE%A1%E6%9F%A5-v1-accepted-20261218.json",
@@ -47,7 +47,7 @@
     },
     {
       "path": "repair-web/src/icons.ts",
-      "sha256": "c426dab76b5ecee9e90f9c3218d1e3345263efe1cf8e25aaf97c055b6efc5023"
+      "sha256": "5f0d260da47655874e7a4ce20bbed5a01071a289871de5628aa057d3e3b6d641"
     },
     {
       "path": "repair-web/src/main.ts",
@@ -55,15 +55,15 @@
     },
     {
       "path": "repair-web/src/router/guard.ts",
-      "sha256": "342b0c79a79404d8799233c0e2b64ce90e1db0cecd530f432818a2ff497db15c"
+      "sha256": "e6434ef84148203df4309c190299e2445331a4560faadd13a2d85117a7833b67"
     },
     {
       "path": "repair-web/src/router/index.ts",
-      "sha256": "6c182f83a7d5d2ab9cf2255670f1da8a24890eea17823e3bbbc8b0aef9222ff3"
+      "sha256": "58fbab1428285eb0136550f99adda58a229cd67e4b3dcabcee4b090d6d6e9fb2"
     },
     {
       "path": "repair-web/src/router/landing.ts",
-      "sha256": "8fdcbe97f8a66d6dd7e0a5020d217347fbf954b9027735254cb2a1051de1fb6a"
+      "sha256": "c68ee58289435363213ad14218147ccc8a6ede94fb73b15b36d3ce32c9abe21e"
     },
     {
       "path": "repair-web/src/stores/auth.ts",
@@ -79,7 +79,7 @@
     },
     {
       "path": "repair-web/src/styles/tokens.css",
-      "sha256": "4b95caed5e91bfb3c0307c090804d4b250f4326a02cf943811fa5c7f661007be"
+      "sha256": "d279328cf543229460ca168524754b145d940acf8f1702894a302b18339be48e"
     },
     {
       "path": "repair-web/src/views/admin/AdminLayout.vue",
@@ -95,11 +95,11 @@
     },
     {
       "path": "scripts/check-ui-reuse.mjs",
-      "sha256": "50c205beb8f185d651479aeff41050864b0471ba3a1b49df8ecbadf9473b4894"
+      "sha256": "43f39941d041347e17fb2be0b71fb9288fa9be12da86082db83f85cec5b5ae3b"
     },
     {
       "path": "scripts/collect-ui-evidence.mjs",
-      "sha256": "010db501e1758728be7f48936c147b3b5aff1cc8d38635c27dfff86f601dd4ee"
+      "sha256": "6c103d327837ab4dbe68730fc9765618ddbcea24ad0d2c1aacf8baf5e585f177"
     },
     {
       "path": "scripts/measure-ui-controls.mjs",
@@ -115,7 +115,7 @@
     },
     {
       "path": "docs/ui-assets.md",
-      "sha256": "898059bc0df32c34a1dde417105b772d6aab5aa5566bdaee6424a8b119723d4b"
+      "sha256": "1065684c799dabbb310a0d095cea38ae7d5552528e990555f8e89b01010f7ab5"
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -224,6 +224,14 @@
     {
       "path": "repair-web/src/views/admin/UserAdminView.vue",
       "sha256": "385c36768a5ea56cc21d5d7148f5260a1e9697cb89c9539091d62e834df02fd0"
+    },
+    {
+      "path": "repair-web/src/views/user/UserLayout.vue",
+      "sha256": "ad91a7cacca36f24a05bc5f0194f34d1eb089d59bb0122a84ca048aa6e73f694"
+    },
+    {
+      "path": "repair-web/src/views/user/ReportView.vue",
+      "sha256": "e3238d6ca0df2b11a28ac0c4ead55f6dfdf87c1ac8c913146c84763da5355391"
     }
   ],
   "design": {
@@ -252,7 +260,8 @@
       ".BearWhite/sdlc-workflow/build/archive/category/证据/profile-catalogs-20261219-browser.json",
       ".BearWhite/sdlc-workflow/evidence/ui/profile-catalogs-20261219.json",
       ".BearWhite/sdlc-workflow/build/archive/category/证据/import-history-redesign-final-20261219-browser.json",
-      ".BearWhite/sdlc-workflow/build/archive/category/证据/create-user-wide-20261219-browser.json"
+      ".BearWhite/sdlc-workflow/build/archive/category/证据/create-user-wide-20261219-browser.json",
+      ".BearWhite/sdlc-workflow/build/archive/category/证据/receipt-modal-regression-20261220-browser.json"
     ],
     "result": "分类列表和用户管理共用标题与导航。窄屏操作区换行，创建、冲突与确认弹窗可操作。角色入口三档共 18 项通过。"
   },
@@ -296,7 +305,8 @@
         ".BearWhite/sdlc-workflow/build/archive/category/证据/profile-catalogs-20261219-browser.json",
         ".BearWhite/sdlc-workflow/build/archive/category/证据/import-actions-category-20261219-browser.json",
         ".BearWhite/sdlc-workflow/build/archive/category/证据/import-history-redesign-final-20261219-browser.json",
-        ".BearWhite/sdlc-workflow/build/archive/category/证据/create-user-wide-20261219-browser.json"
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/create-user-wide-20261219-browser.json",
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/receipt-modal-regression-20261220-browser.json"
       ]
     }
   ],
@@ -378,7 +388,8 @@
         "action": "直接复用",
         "reason": "由共享顶栏统一切换并记住明暗主题。",
         "consumers": [
-          "repair-web/src/components/AdminHeader.vue"
+          "repair-web/src/components/AdminHeader.vue",
+          "repair-web/src/views/user/UserLayout.vue"
         ],
         "spec": "design.md §8.10",
         "evidence": [
@@ -415,6 +426,19 @@
           ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/directory-1440.png",
           ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/directory-768.png",
           ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/directory-390.png"
+        ]
+      },
+      {
+        "name": "UserLayout",
+        "path": "repair-web/src/views/user/UserLayout.vue",
+        "consumers": [
+          "/user/report"
+        ],
+        "action": "直接复用",
+        "reason": "报修人独立导航和草稿生命周期",
+        "spec": "docs/pending-specs/UserLayout.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/default-1440.png"
         ]
       }
     ],
@@ -462,6 +486,27 @@
       "repair-web/src/components/DirectorySelect.vue": [
         "@iconify/vue:Icon",
         "element-plus:ElPopover"
+      ],
+      "repair-web/src/views/user/UserLayout.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownMenu",
+        "element-plus:ElDropdownItem"
+      ],
+      "repair-web/src/views/user/ReportView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElAlert",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElForm",
+        "element-plus:ElFormItem",
+        "element-plus:ElInput",
+        "element-plus:ElRadioGroup",
+        "element-plus:ElTag",
+        "element-plus:ElOption",
+        "element-plus:ElRadioButton",
+        "element-plus:ElSelect",
+        "element-plus:ElUpload"
       ]
     },
     "reviewedAt": "2026-12-19T08:42:35.272953+00:00",
@@ -504,7 +549,8 @@
           ".BearWhite/sdlc-workflow/build/archive/category/证据/profile-catalogs-20261219-browser.json",
           ".BearWhite/sdlc-workflow/evidence/ui/profile-catalogs-20261219.json",
           ".BearWhite/sdlc-workflow/build/archive/category/证据/import-history-redesign-final-20261219-browser.json",
-          ".BearWhite/sdlc-workflow/build/archive/category/证据/create-user-wide-20261219-browser.json"
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/create-user-wide-20261219-browser.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/receipt-modal-regression-20261220-browser.json"
         ],
         "scope": "分类列表和用户管理共用标题与导航。窄屏操作区换行，创建、冲突与确认弹窗可操作。角色入口三档共 18 项通过。"
       },
@@ -964,76 +1010,145 @@
     },
     {
       "route": "/user/report",
-      "source": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "source": "repair-web/src/views/user/ReportView.vue",
       "reference": {
-        "reason": "参考同一角色工作区视图的另一入口，保留相同壳和空态语义",
+        "reason": "按品牌单色版 §3.1，手机提交按钮随表单滚动，避免遮挡底栏。",
         "evidence": [
-          ".BearWhite/sdlc-workflow/ui/design.md",
-          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219-role/user-report-default-1440.png",
-          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219-role/user-report-default-768.png",
-          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219-role/user-report-default-390.png"
+          ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md"
         ]
       },
       "consistency": {
         "passed": true,
         "evidence": [
-          ".BearWhite/sdlc-workflow/build/archive/category/证据/ui-recheck-role.json",
-          ".BearWhite/sdlc-workflow/evidence/ui/ui-recheck/复核.md"
-        ],
-        "scope": "角色入口与无权限回退，含退出操作。"
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md"
+        ]
       },
       "states": [
         "default",
-        "forbidden"
+        "dark",
+        "error",
+        "success",
+        "degraded",
+        "validation",
+        "upload"
       ],
       "viewports": [
         1440,
         768,
         390
       ],
-      "stateEvidence": {
-        "forbidden": [
-          ".BearWhite/sdlc-workflow/build/archive/category/证据/ui-recheck-role.json"
-        ]
-      },
       "shots": [
         {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/default-1440.png",
           "width": 1440,
+          "height": 1033,
           "state": "default",
-          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-default-1440.png",
-          "sha256": "3bf2d3f17d87d8081209861827edec2ab9c02211875d3e1bcbc244cbdfc8410d"
+          "sha256": "1d541bf6ce12c1cfbdabf9838b6386f71899dba705c6e485ab056a72f2448de7"
         },
         {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/dark-1440.png",
           "width": 1440,
-          "state": "forbidden",
-          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-forbidden-1440.png",
-          "sha256": "9c4eabd712d75eb9e7a5ff52e6615de06e2ad83c35d7e9696bb0f746b41eec14"
+          "height": 1033,
+          "state": "dark",
+          "sha256": "ac3152d42b5feeeae96409f338cb0b7e4b7f53cf1bf97f6ba0968859a011fb7b"
         },
         {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/success-1440.png",
+          "width": 1440,
+          "height": 1033,
+          "state": "success",
+          "sha256": "57d0fbbe06e30d277bd3d25c00d1807887e5845df779275bff38e8cf9d2f2539"
+        },
+        {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/error-1440.png",
+          "width": 1440,
+          "height": 1033,
+          "state": "error",
+          "sha256": "531f7b3745ca70feffb30b155148bb964667ba56f6f725ba04d5ae9b2d215dba"
+        },
+        {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/default-768.png",
           "width": 768,
+          "height": 1286,
           "state": "default",
-          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-default-768.png",
-          "sha256": "13461c876f862eeeffcad0a5f6331fa09a521cafae5687aca22a4df524173f8b"
+          "sha256": "bff404fce604a60f6a24ab0d780dc0d9d06a1f68d2094e24e9eda9371f884541"
         },
         {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/dark-768.png",
           "width": 768,
-          "state": "forbidden",
-          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-forbidden-768.png",
-          "sha256": "34f66b1ebf8e64347999e18cfbd69ab6426391e9508712c42105cb388296c25e"
+          "height": 1509,
+          "state": "dark",
+          "sha256": "3f972ade8c1efe75dbbd537aec7b911db80c01bfba94fa3669664bd857b606da"
         },
         {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/success-768.png",
+          "width": 768,
+          "height": 1113,
+          "state": "success",
+          "sha256": "65bcac4c168df26a3dbf8c07b1b670b6c453ee3627c49c1072ad609c5ec15a20"
+        },
+        {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/error-768.png",
+          "width": 768,
+          "height": 1460,
+          "state": "error",
+          "sha256": "fde08be8cfd029b16dbdbdebc15836728f24bcb432c4b0967b03ff8b55fa2aaf"
+        },
+        {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/default-390.png",
           "width": 390,
+          "height": 844,
           "state": "default",
-          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-default-390.png",
-          "sha256": "990c057fb522d761c478997ba94bdb935621e54cece95e0a74a6845f30c48bc9"
+          "sha256": "af3cca4a33132ffc356ac594c96de58a6b4666db344038f70c5b5a8b7f543c69"
         },
         {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/dark-390.png",
           "width": 390,
-          "state": "forbidden",
-          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-forbidden-390.png",
-          "sha256": "963ffec03cdf17d33102fee3d757032a8833c9a86eb8eb413cb774e3679d1ca6"
+          "height": 844,
+          "state": "dark",
+          "sha256": "29e9b0b498250cbab34b3494694e5dc7d2e90ab47022f37033f980a963a7a16e"
+        },
+        {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/success-390.png",
+          "width": 390,
+          "height": 844,
+          "state": "success",
+          "sha256": "9009599963d847af8757fcf5a8cf365fa25cb99ae12699bdb920ba175bdc8098"
+        },
+        {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/error-390.png",
+          "width": 390,
+          "height": 844,
+          "state": "error",
+          "sha256": "bbce45cdb0b361ae57682e274eb0ca42be63678fcf7a67d05dddb6ecc109010b"
         }
-      ]
+      ],
+      "stateEvidence": {
+        "dark": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md",
+          "repair-web/e2e/report.spec.ts"
+        ],
+        "error": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md",
+          "repair-web/e2e/report.spec.ts"
+        ],
+        "success": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md",
+          "repair-web/e2e/report.spec.ts"
+        ],
+        "degraded": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md",
+          "repair-web/e2e/report.spec.ts"
+        ],
+        "validation": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md",
+          "repair-web/e2e/report.spec.ts"
+        ],
+        "upload": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md",
+          "repair-web/e2e/report.spec.ts"
+        ]
+      }
     },
     {
       "route": "/access-denied",
@@ -1166,5 +1281,127 @@
     "change": "CI reference path only; seed bytes unchanged by move",
     "locallyVerified": true,
     "remoteCI": false
+  },
+  "portalRegression": {
+    "scope": "共享导航、图标和主题回归。Edge 构建产物，模拟接口，仅校验入口、主控件与横向溢出。原业务验收范围不变。",
+    "shots": [
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/admin-categories-1440.png",
+        "width": 1440,
+        "sha256": "e9796fc58cf79c97e3c69686fa1adb6a0e3255b3de318bd1f64a58560910fd0d"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/admin-categories-390.png",
+        "width": 390,
+        "sha256": "e3a31b0292c7867f39f3725016b5778c5fd9cbe32a751a8b665c198998a990f0"
+      }
+    ],
+    "changes": [
+      {
+        "path": "repair-web/src/icons.ts",
+        "sha256": "c426dab76b5ecee9e90f9c3218d1e3345263efe1cf8e25aaf97c055b6efc5023"
+      },
+      {
+        "path": "repair-web/src/router/index.ts",
+        "sha256": "7ac37dbd706459b9864baf4f5733a55a667d552761b3df6045729b66108cc18c"
+      },
+      {
+        "path": "repair-web/src/router/landing.ts",
+        "sha256": "8fdcbe97f8a66d6dd7e0a5020d217347fbf954b9027735254cb2a1051de1fb6a"
+      },
+      {
+        "path": "repair-web/src/styles/tokens.css",
+        "sha256": "4b95caed5e91bfb3c0307c090804d4b250f4326a02cf943811fa5c7f661007be"
+      },
+      {
+        "path": "scripts/check-ui-reuse.mjs",
+        "sha256": "50c205beb8f185d651479aeff41050864b0471ba3a1b49df8ecbadf9473b4894"
+      },
+      {
+        "path": "docs/ui-assets.md",
+        "sha256": "82673f0e058c623189a6738f4ba95ffc5f48fc01bfe705dc8ea8d0b4f2fd6ab3"
+      }
+    ],
+    "originalPlaceholder": {
+      "route": "/user/report",
+      "source": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "reference": {
+        "reason": "参考同一角色工作区视图的另一入口，保留相同壳和空态语义",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219-role/user-report-default-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219-role/user-report-default-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/gate-refresh-20261219-role/user-report-default-390.png"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/ui-recheck-role.json",
+          ".BearWhite/sdlc-workflow/evidence/ui/ui-recheck/复核.md"
+        ],
+        "scope": "角色入口与无权限回退，含退出操作。"
+      },
+      "states": [
+        "default",
+        "forbidden"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "forbidden": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/ui-recheck-role.json"
+        ]
+      },
+      "shots": [
+        {
+          "width": 1440,
+          "state": "default",
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-default-1440.png",
+          "sha256": "3bf2d3f17d87d8081209861827edec2ab9c02211875d3e1bcbc244cbdfc8410d"
+        },
+        {
+          "width": 1440,
+          "state": "forbidden",
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-forbidden-1440.png",
+          "sha256": "9c4eabd712d75eb9e7a5ff52e6615de06e2ad83c35d7e9696bb0f746b41eec14"
+        },
+        {
+          "width": 768,
+          "state": "default",
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-default-768.png",
+          "sha256": "13461c876f862eeeffcad0a5f6331fa09a521cafae5687aca22a4df524173f8b"
+        },
+        {
+          "width": 768,
+          "state": "forbidden",
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-forbidden-768.png",
+          "sha256": "34f66b1ebf8e64347999e18cfbd69ab6426391e9508712c42105cb388296c25e"
+        },
+        {
+          "width": 390,
+          "state": "default",
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-default-390.png",
+          "sha256": "990c057fb522d761c478997ba94bdb935621e54cece95e0a74a6845f30c48bc9"
+        },
+        {
+          "width": 390,
+          "state": "forbidden",
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/ui-recheck-role/user-report-forbidden-390.png",
+          "sha256": "963ffec03cdf17d33102fee3d757032a8833c9a86eb8eb413cb774e3679d1ca6"
+        }
+      ]
+    }
+  },
+  "adminRouteRegression": {
+    "previous": {
+      "path": "repair-web/src/router/guard.ts",
+      "sha256": "342b0c79a79404d8799233c0e2b64ce90e1db0cecd530f432818a2ff497db15c"
+    },
+    "test": "repair-web/src/router/guard.test.ts",
+    "result": "Vitest 30/30。Edge 模拟账号直达 /user/{help,home,report,orders,ai,messages,me}，ADMIN 均返回 /admin/categories。ADMIN + REPORTER 访问帮助中心同样返回后台，REPORTER 可正常访问。"
   }
 }
