@@ -1,0 +1,38 @@
+{
+  "platform": "Windows CPython 3.12.9",
+  "cleanPipCheck": "pass",
+  "lockPins": {
+    "windows": 52,
+    "linux": 51
+  },
+  "linuxWheelsVerified": 51,
+  "linuxMetadataClosure": "pass",
+  "linuxJobsExecuted": false,
+  "originalGitStatusEntries": 631,
+  "originalGitStatusMissing": 0,
+  "originalStatusSha256": "8b69d07cd632973024b9c8ee9fbbf5cf2544277753caa30226cc16c7d472f71c",
+  "testsByMarker": {
+    "unit": 32,
+    "integration": 19,
+    "contract": 26
+  },
+  "static": {
+    "ruffCheck": "pass",
+    "ruffFormat": "pass",
+    "mypyStrictFiles": 16,
+    "importContracts": 3,
+    "importModules": 16,
+    "importEdges": 11,
+    "ruffRules": [
+      "E4",
+      "E7",
+      "E9",
+      "F",
+      "I",
+      "N",
+      "UP"
+    ]
+  },
+  "providerRequests": 0,
+  "businessDbAccess": false
+}

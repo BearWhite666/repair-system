@@ -1,0 +1,58 @@
+[
+  {
+    "case": "bad-format",
+    "entrypoint": "static",
+    "exitCode": 1,
+    "expectedDiagnostic": "would reformat"
+  },
+  {
+    "case": "wrong-type",
+    "entrypoint": "static",
+    "exitCode": 1,
+    "expectedDiagnostic": "incompatible return value type"
+  },
+  {
+    "case": "reverse-import",
+    "entrypoint": "static",
+    "exitCode": 1,
+    "expectedDiagnostic": "Services cannot import controllers BROKEN"
+  },
+  {
+    "case": "direct-provider-import",
+    "entrypoint": "static",
+    "exitCode": 1,
+    "expectedDiagnostic": "Controllers cannot directly import the LLM provider BROKEN"
+  },
+  {
+    "case": "failed-assertion",
+    "entrypoint": "tests",
+    "exitCode": 1,
+    "expectedDiagnostic": "test_deliberate_failure"
+  },
+  {
+    "case": "low-line-coverage",
+    "entrypoint": "tests",
+    "exitCode": 1,
+    "expectedDiagnostic": "Core line coverage below 85%"
+  },
+  {
+    "case": "low-branch-coverage",
+    "entrypoint": "tests",
+    "exitCode": 1,
+    "expectedDiagnostic": "Core branch coverage below 75%",
+    "core": {
+      "covered_lines": 436,
+      "num_statements": 495,
+      "covered_branches": 76,
+      "num_branches": 124,
+      "linePercent": 88.08080808080808,
+      "branchPercent": 61.29032258064516
+    }
+  },
+  {
+    "case": "unexpected-network",
+    "entrypoint": "tests",
+    "exitCode": 1,
+    "expectedDiagnostic": "SocketConnectBlockedError"
+  }
+]
