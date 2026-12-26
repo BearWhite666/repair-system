@@ -1,1 +1,1 @@
-"""Repair AI package."""
+"""AI 服务通用工具包。"""

@@ -1,4 +1,4 @@
-"""One bounded, non-retrying DeepSeek evaluation on the checked-in synthetic corpus."""
+"""对仓库中的合成样本执行一次有调用上限、无重试的 DeepSeek 评测。"""
 
 import argparse
 import json
@@ -26,7 +26,7 @@ USAGE_FIELDS = {
 
 
 def latency(rows):
-    """Summarize observed latencies and count requests exceeding the service budget."""
+    """汇总实测请求延迟，并统计超过服务时限的请求数量。"""
 
     values = sorted(row["latencyMs"] for row in rows)
     return {
@@ -38,7 +38,7 @@ def latency(rows):
 
 
 def run(cfg, cases, fixture_sha, output, provider=http_transport):
-    """Run the approved bounded evaluation and checkpoint redacted evidence to a new file."""
+    """执行已授权的受限评测，并将脱敏证据逐步保存到新文件。"""
 
     key = validate_api_key(cfg.api_key)
     if (cfg.endpoint, cfg.model, cfg.eval_timeout_seconds) != (
@@ -187,7 +187,7 @@ def run(cfg, cases, fixture_sha, output, provider=http_transport):
             "rows": rows,
         }
 
-    # Refuse overwriting prior evidence. Checkpoint after every case, not just at end.
+    # 禁止覆盖已有证据；每个用例结束后立即保存进度，而非只在最后保存。
     with output.open("x", encoding="utf-8") as stream:
         json.dump(build_report(), stream, ensure_ascii=False, indent=2)
     consecutive = 0
@@ -197,7 +197,7 @@ def run(cfg, cases, fixture_sha, output, provider=http_transport):
         try:
             decision = agent.classify(current["signal"])
         except Exception:
-            # Never print exceptions: provider exceptions may carry confidential request information.
+            # 不输出异常内容，模型服务异常可能包含敏感请求信息。
             if len(attempts) > previous_attempts:
                 decisions[case_id] = Decision("internal_error")
             stopped = {"id": case_id, "reason": "internal_or_outbound_guard"}
@@ -247,7 +247,7 @@ def run(cfg, cases, fixture_sha, output, provider=http_transport):
 
 
 def main():
-    """Load configured credentials and run the guarded evaluation into a new report."""
+    """加载已配置的凭证，执行受限评测并写入新报告。"""
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)

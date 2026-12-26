@@ -1,4 +1,4 @@
-"""Exercise the configured Ruff public API docstring gate with isolated source fixtures."""
+"""使用隔离的源码样例验证 Ruff 公开 API 文档字符串门禁配置。"""
 
 import json
 import shutil
@@ -43,7 +43,7 @@ def public_function():
 
 
 def run_ruff(workspace, relative, source):
-    """Run the pinned Ruff using an exact copy of the project lint configuration."""
+    """使用项目检查配置的精确副本运行锁定版本的 Ruff。"""
     shutil.copyfile(ROOT / "pyproject.toml", workspace / "pyproject.toml")
     path = workspace / relative
     path.parent.mkdir(parents=True, exist_ok=True)

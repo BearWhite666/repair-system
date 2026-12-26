@@ -1,4 +1,4 @@
-"""LangChain adapter for the fixed DeepSeek HTTPS endpoint."""
+"""固定 DeepSeek HTTPS 端点的 LangChain 适配器。"""
 
 import json
 import urllib.request
@@ -15,18 +15,18 @@ Transport = Callable[[urllib.request.Request, float], bytes]
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
-    """Disable HTTP redirects so provider credentials are not forwarded to another URL."""
+    """禁用 HTTP 重定向，防止模型服务凭证被转发至其他地址。"""
 
     def redirect_request(
         self, req: object, fp: object, code: int, msg: str, headers: object, newurl: str
     ) -> None:
-        """Return no replacement request, causing urllib to reject the redirect."""
+        """不返回替代请求，使 urllib 拒绝重定向。"""
 
         return None
 
 
 def http_transport(request: urllib.request.Request, timeout: float) -> bytes:
-    """Send the provider request without ambient proxies and bound the response size."""
+    """绕过进程默认代理发送模型服务请求，并限制响应数据大小。"""
 
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     with opener.open(request, timeout=timeout) as response:
@@ -34,7 +34,7 @@ def http_transport(request: urllib.request.Request, timeout: float) -> bytes:
 
 
 class DeepSeekModel:
-    """Keep the provider transport injectable for full offline graph testing."""
+    """允许注入模型服务传输层，以便对完整执行图开展离线测试。"""
 
     def __init__(
         self,
@@ -45,7 +45,7 @@ class DeepSeekModel:
         endpoint: str = ENDPOINT,
         model: str = MODEL,
     ) -> None:
-        """Configure a validated provider target, injected transport, and LangChain runnable."""
+        """配置已校验的服务目标、可注入的传输层及 LangChain 可运行组件。"""
 
         validate_target(endpoint, model)
         self._endpoint = endpoint

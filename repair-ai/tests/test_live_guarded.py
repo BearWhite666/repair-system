@@ -1,4 +1,4 @@
-"""Guarded live entrypoint tests always inject a fake provider."""
+"""受限真实评测入口的测试始终注入模拟模型服务。"""
 
 import io
 import json

@@ -1,4 +1,4 @@
-"""Independent DeepSeek triage agent for labeled synthetic repair reports."""
+"""面向标注合成报修样本的独立 DeepSeek 险情分流 Agent。"""
 
 import asyncio
 import json
@@ -38,13 +38,13 @@ PHONE = re.compile(
 
 
 def redact_contact(text: str) -> str:
-    """Mask common Chinese telephone and email formats, without claiming full anonymization."""
+    """遮盖常见中国电话号码和电子邮箱，但不保证实现完全匿名化。"""
     text = unicodedata.normalize("NFKC", text)
     return PHONE.sub("[号码已隐去]", EMAIL.sub("[邮箱已隐去]", text))
 
 
 def unique_keys(items: list[tuple[str, Any]]) -> dict[str, Any]:
-    """Reject duplicate keys when decoding provider JSON objects."""
+    """解析模型服务返回的 JSON 对象时拒绝重复键。"""
 
     result: dict[str, Any] = {}
     for key, value in items:
@@ -56,7 +56,7 @@ def unique_keys(items: list[tuple[str, Any]]) -> dict[str, Any]:
 
 @dataclass(frozen=True)
 class Signal:
-    """Represent the only three work-order fields authorized for the classifier."""
+    """表示获准发送给分类器的三个工单字段，禁止引入其他字段。"""
 
     category: str
     site_options: tuple[str, ...]
@@ -64,7 +64,7 @@ class Signal:
 
     @classmethod
     def from_json(cls, value: object) -> "Signal":
-        """Validate that the input has exactly the allowed fields and their required types."""
+        """校验输入仅包含允许的字段且字段类型符合要求。"""
 
         if not isinstance(value, dict) or set(value) != {"category", "siteOptions", "description"}:
             raise ValueError("模型输入仅限故障分类、现场选项和描述")
@@ -85,7 +85,7 @@ class Signal:
         return cls(category, tuple(options), description)
 
     def payload(self) -> dict[str, str | list[str]]:
-        """Return the normalized, contact-redacted classifier payload."""
+        """返回规范化且已遮盖联系方式的分类请求数据。"""
 
         return {
             "category": redact_contact(self.category),
@@ -96,7 +96,7 @@ class Signal:
 
 @dataclass(frozen=True)
 class Decision:
-    """Represent classification status and optional validated prediction and HTTP metadata."""
+    """记录分类状态，以及可选的已校验预测结果和 HTTP 元数据。"""
 
     status: str
     prediction: dict[str, str] | None = None
@@ -104,7 +104,7 @@ class Decision:
     latency_ms: float = 0
 
     def route(self) -> dict[str, str]:
-        """Map the prediction into alarm, human review, or unknown-review routing."""
+        """将预测结果映射为告警、人工审核或无法判断待核查的分流结果。"""
 
         if self.prediction is None:
             return {"outcome": "UNKNOWN", "route": "NEEDS_REVIEW"}
@@ -113,7 +113,7 @@ class Decision:
 
 
 def parse_response(raw: bytes) -> dict[str, str] | None:
-    """Validate and sanitize a bounded model response, returning None when invalid."""
+    """校验并清理受大小限制的模型响应；无效响应返回 None。"""
 
     if len(raw) > MAX_RESPONSE_BYTES:
         return None
@@ -140,7 +140,7 @@ def parse_response(raw: bytes) -> dict[str, str] | None:
 
 
 class TriageState(TypedDict, total=False):
-    """Carry the input, elapsed-time origin, provider data, and result through the graph."""
+    """在执行图中传递输入、计时起点、模型服务数据及结果。"""
 
     signal: Signal
     started: float
@@ -150,7 +150,7 @@ class TriageState(TypedDict, total=False):
 
 
 class EmergencyAgent:
-    """Classify a signal without access to work orders, queues or notifications."""
+    """对险情信号进行分类，不访问工单、派单队列或通知系统。"""
 
     def __init__(
         self,
@@ -161,7 +161,7 @@ class EmergencyAgent:
         endpoint: str = ENDPOINT,
         model: str = MODEL,
     ) -> None:
-        """Build the validated triage graph with an injectable provider and bounded timeout."""
+        """构建经校验的分流执行图，支持注入模型服务并限制超时时间。"""
 
         api_key = validate_api_key(api_key)
         if not 0 < timeout_seconds <= 60:
@@ -198,7 +198,7 @@ class EmergencyAgent:
         self._graph = builder.compile()
 
     def classify(self, signal: Signal) -> Decision:
-        """Run the same graph used by the HTTP service."""
+        """执行与 HTTP 服务共用的险情分流图。"""
         return self._run(signal, time.monotonic())
 
     def _run(self, signal: Signal, started: float) -> Decision:
@@ -207,7 +207,7 @@ class EmergencyAgent:
             return result["result"]
 
     async def classify_async(self, signal: Signal) -> Decision:
-        """Bound the HTTP-facing wait even if the transport stalls."""
+        """即使模型传输层阻塞，也限制 HTTP 服务等待时间。"""
         started = time.monotonic()
         try:
             async with asyncio.timeout(self.timeout_seconds):

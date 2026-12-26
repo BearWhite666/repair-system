@@ -33,8 +33,8 @@ extend-exclude = [".quality", ".venv"]
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "N", "UP", "D101", "D102", "D103", "D106", "D107", "D419"]
 
-# Test functions and fixture classes are not public application APIs. Empty docstrings
-# are invalid everywhere; do not exempt D419 or any production/maintenance file.
+# 测试函数和测试夹具类不属于应用的公开 API。所有文件均禁止空文档字符串，
+# 不豁免 D419，也不为生产源码或维护脚本设置例外。
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["D101", "D102", "D103", "D106", "D107"]
 

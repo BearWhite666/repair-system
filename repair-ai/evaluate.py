@@ -1,4 +1,4 @@
-"""Evaluate the emergency agent on checked-in synthetic work orders."""
+"""使用仓库中已标注的合成报修工单评测险情分流 Agent。"""
 
 import argparse
 import json
@@ -18,7 +18,7 @@ LABELS = ("ALERT", "REVIEW", "UNKNOWN")
 
 
 def load_cases():
-    """Read and validate the fixed labeled corpus, returning its cases and SHA-256 digest."""
+    """读取并校验固定的标注样本集，返回样本列表及其 SHA-256 摘要。"""
 
     raw = FIXTURE.read_bytes()
     data = json.loads(raw)
@@ -62,7 +62,7 @@ def load_cases():
 
 
 def response(route, summary, finish="stop"):
-    """Build a synthetic provider envelope for offline contract and replay fixtures."""
+    """构造模拟模型服务响应，用于离线契约验证和结果回放。"""
 
     content = json.dumps({"route": route, "summary": summary}, ensure_ascii=False)
     return json.dumps(
@@ -71,7 +71,7 @@ def response(route, summary, finish="stop"):
 
 
 def mock_transport(row):
-    """Return a case-specific offline provider that verifies the exact request contract."""
+    """返回针对当前样本的离线模拟服务，并严格验证请求契约。"""
 
     def send(request, _timeout):
         body = json.loads(request.data)
@@ -92,7 +92,7 @@ def mock_transport(row):
             raise TimeoutError("模拟超时")
         if row.get("transport") == "INVALID":
             return response("ASSIGN_DIRECTLY", "模拟无效枚举")
-        # Label-driven responses test the contract and give no information about model quality.
+        # 按标注构造的响应仅用于验证契约，不能用于衡量模型质量。
         replies = {
             "ALERT": ("HAZARD", "模拟输出：描述提示当前疑似险情。"),
             "REVIEW": ("REVIEW", "模拟输出：现场待人工审核。"),
@@ -104,7 +104,7 @@ def mock_transport(row):
 
 
 def metrics(rows):
-    """Summarize evaluated rows into a confusion matrix, error IDs, and latency percentiles."""
+    """汇总已评测样本，生成混淆矩阵、异常样本编号及延迟分位数。"""
 
     matrix = {expected: {actual: 0 for actual in LABELS} for expected in LABELS}
     for row in rows:
@@ -130,7 +130,7 @@ def metrics(rows):
 
 
 def evaluate(cases, client=None):
-    """Evaluate cases, simulate fault injections, and reuse earlier duplicate decisions."""
+    """逐条评测样本，模拟故障注入，并复用先前的重复样本判定结果。"""
 
     rows = {}
     live_requests = simulated_requests = 0
@@ -180,7 +180,7 @@ def evaluate(cases, client=None):
 
 
 def main():
-    """Run the offline evaluation or delegate explicitly requested live runs to the guard."""
+    """执行离线评测；显式请求真实评测时，交由受限评测入口执行。"""
 
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -190,7 +190,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.live:
-            # Compatibility only: there is no unguarded provider-call CLI.
+            # 仅保留兼容入口，不提供无安全约束的真实模型调用命令。
             if args.output is None:
                 parser.error(
                     "--live requires --output; use evaluate_live_guarded.py --output <new path>"

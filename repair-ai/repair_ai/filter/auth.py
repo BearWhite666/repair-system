@@ -4,7 +4,7 @@ from fastapi import HTTPException, Request
 
 
 def require_service_token(request: Request) -> None:
-    """Require exactly one matching Bearer token or raise HTTP 401."""
+    """要求请求仅包含一个匹配的 Bearer 令牌，否则返回 HTTP 401。"""
 
     tokens = request.headers.getlist("authorization")
     expected = f"Bearer {request.app.state.settings.token}".encode()

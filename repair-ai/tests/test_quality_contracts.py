@@ -1,4 +1,4 @@
-"""Negative-path contract checks; all providers and credentials are synthetic."""
+"""异常路径契约检查；全部模型服务与凭证均为模拟数据。"""
 
 import asyncio
 import json

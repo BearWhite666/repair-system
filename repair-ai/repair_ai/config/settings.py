@@ -16,7 +16,7 @@ ALLOWED_ENDPOINTS = frozenset({ENDPOINT, "https://api.deepseek.com/v1/chat/compl
 
 
 def validate_target(endpoint: str, model: str) -> None:
-    """Reject endpoints outside the official allowlist or invalid model identifiers."""
+    """拒绝不在官方端点白名单内的地址及不合法的模型标识。"""
 
     if endpoint not in ALLOWED_ENDPOINTS:
         raise ValueError("DEEPSEEK_API_URL must be an official DeepSeek chat-completions HTTPS URL")
@@ -25,7 +25,7 @@ def validate_target(endpoint: str, model: str) -> None:
 
 
 def validate_api_key(key: str | None) -> str:
-    """Return a nonempty visible-ASCII key or raise ValueError without disclosing it."""
+    """返回非空且仅含可见 ASCII 字符的密钥；否则抛出不泄露密钥的 ValueError。"""
 
     stripped = (key or "").strip(" 	")
     if not stripped:
@@ -36,14 +36,14 @@ def validate_api_key(key: str | None) -> str:
 
 
 def configuration_values() -> dict[str, str | None]:
-    """Merge the project dotenv and process environment, giving the process precedence."""
+    """合并项目 dotenv 文件与进程环境变量，后者优先。"""
 
     file_values = dotenv_values(ENV_FILE, interpolate=False, encoding="utf-8-sig")
     return {**file_values, **os.environ}
 
 
 def timeout_value(values: Mapping[str, str | None], key: str, default: float) -> float:
-    """Parse the named timeout in seconds or raise ValueError for invalid values."""
+    """解析指定配置项的超时时间（秒）；无效数值将引发 ValueError。"""
 
     try:
         raw = values.get(key, default)
@@ -57,7 +57,7 @@ def timeout_value(values: Mapping[str, str | None], key: str, default: float) ->
 
 
 def validate_timeout(value: float, key: str) -> None:
-    """Require a finite timeout greater than zero and no longer than sixty seconds."""
+    """要求超时时间为大于零且不超过六十秒的有限数值。"""
 
     if not math.isfinite(value) or not 0 < value <= 60:
         raise ValueError(f"{key} must be greater than 0 and at most 60")
@@ -65,7 +65,7 @@ def validate_timeout(value: float, key: str) -> None:
 
 @dataclass(frozen=True)
 class DeepSeekSettings:
-    """Hold validated provider settings and separate service and evaluation timeouts."""
+    """保存已校验的模型服务配置，以及分别用于在线服务和评测的超时时间。"""
 
     endpoint: str = ENDPOINT
     model: str = MODEL
@@ -80,7 +80,7 @@ class DeepSeekSettings:
 
     @classmethod
     def from_values(cls, values: Mapping[str, str | None]) -> DeepSeekSettings:
-        """Construct provider settings from an explicit mapping and configured defaults."""
+        """根据显式配置映射与默认值构造模型服务配置。"""
 
         return cls(
             endpoint=values.get("DEEPSEEK_API_URL") or ENDPOINT,
@@ -92,14 +92,14 @@ class DeepSeekSettings:
 
     @classmethod
     def from_env(cls) -> DeepSeekSettings:
-        """Load provider settings from the project dotenv and process environment."""
+        """从项目 dotenv 文件和进程环境变量加载模型服务配置。"""
 
         return cls.from_values(configuration_values())
 
 
 @dataclass(frozen=True)
 class Settings:
-    """Hold validated internal server authentication, mode, and provider settings."""
+    """保存已校验的内部服务鉴权、运行模式和模型服务配置。"""
 
     token: str = field(repr=False)
     mode: str = "offline"
@@ -122,7 +122,7 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> Settings:
-        """Load service configuration and enforce its mode and credential requirements."""
+        """加载服务配置，并校验运行模式与凭证是否满足要求。"""
 
         values = configuration_values()
         deepseek = DeepSeekSettings.from_values(values)

@@ -1,4 +1,4 @@
-"""Run the same Python quality gates locally and in CI."""
+"""在本地和 CI 中运行同一套 Python 质量门禁。"""
 
 import argparse
 import json
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run(*arguments, capture=False):
-    """Execute a checked subprocess in the project directory, optionally capturing stdout."""
+    """在项目目录执行子进程，检查退出状态，并按需捕获标准输出。"""
 
     result = subprocess.run(
         [str(arg) for arg in arguments],
@@ -26,13 +26,13 @@ def run(*arguments, capture=False):
 
 
 def module(name, *args, capture=False):
-    """Invoke a Python module with the current interpreter using the shared subprocess policy."""
+    """通过共用子进程执行策略，使用当前解释器运行指定 Python 模块。"""
 
     return run(sys.executable, "-B", "-m", name, *args, capture=capture)
 
 
 def static():
-    """Run Ruff, strict Mypy, and import-contract checks against the actual package graph."""
+    """执行 Ruff、strict Mypy 及基于真实包依赖图的导入契约检查。"""
 
     module("ruff", "check", ".")
     module("ruff", "format", "--check", ".")
@@ -41,7 +41,7 @@ def static():
         "lint-imports.exe" if os.name == "nt" else "lint-imports"
     )
     run(executable, "--config", "pyproject.toml", "--no-cache")
-    # The import graph must contain actual modules and edges, not a vacuous lint.
+    # 导入图必须包含真实模块及依赖边，避免空图形式上通过检查。
     import grimp
 
     sys.path.insert(0, str(ROOT))
@@ -53,7 +53,7 @@ def static():
 
 
 def totals(files):
-    """Aggregate separate covered-line and branch counts, rejecting missing denominators."""
+    """分别汇总语句覆盖与分支覆盖计数，拒绝缺少分母的报告。"""
 
     keys = ("covered_lines", "num_statements", "covered_branches", "num_branches")
     values = {k: sum(item["summary"][k] for item in files) for k in keys}
@@ -65,7 +65,7 @@ def totals(files):
 
 
 def tests(output):
-    """Run isolated pytest, preserve baseline cases, and enforce separate coverage thresholds."""
+    """运行隔离的 pytest，验证基线用例仍被收集，并分别约束两种覆盖率门槛。"""
 
     output.mkdir(parents=True, exist_ok=True)
     coverage = output / "coverage.json"
@@ -110,7 +110,7 @@ def tests(output):
         "Guard line {covered_lines}/{num_statements} = {linePercent:.2f}%; "
         "branch {covered_branches}/{num_branches} = {branchPercent:.2f}%".format(**guard)
     )
-    # Use the separate exact denominators; coverage's overall combined percentage is not this gate.
+    # 分别使用精确分母计算覆盖率；coverage 总体百分比不是本门禁的判断依据。
     if core["covered_lines"] * 100 < core["num_statements"] * 85:
         raise ValueError("Core line coverage below 85%")
     if core["covered_branches"] * 100 < core["num_branches"] * 75:
@@ -118,7 +118,7 @@ def tests(output):
 
 
 def main():
-    """Dispatch requested quality gates and return a failing exit code if any gate rejects."""
+    """执行指定质量门禁；任一门禁不通过时返回非零退出码。"""
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("all", "static", "tests"))

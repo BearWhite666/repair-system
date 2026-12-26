@@ -1,1 +1,1 @@
-"""Repair AI package."""
+"""AI 服务业务逻辑包。"""

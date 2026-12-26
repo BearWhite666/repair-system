@@ -1,4 +1,4 @@
-"""Test shared dotenv loading without reading a developer's private file."""
+"""验证共用 dotenv 加载逻辑，不读取开发者的私有配置文件。"""
 
 import json
 import os

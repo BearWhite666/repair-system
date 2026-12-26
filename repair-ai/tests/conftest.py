@@ -1,4 +1,4 @@
-"""Tests never read the developer dotenv or call real services."""
+"""测试不读取开发者 dotenv 文件，也不调用真实服务。"""
 
 import socket
 from pathlib import Path
@@ -9,7 +9,7 @@ from pytest_socket import SocketConnectBlockedError
 
 
 def pytest_configure(config):
-    """Install test-only environment before collection and prevent external DNS lookups."""
+    """在用例收集前设置测试专用环境，并阻止外部 DNS 查询。"""
     from repair_ai.config import settings
 
     patch = pytest.MonkeyPatch()
@@ -32,8 +32,8 @@ def pytest_configure(config):
     for name in ("LANGSMITH_API_KEY", "LANGCHAIN_API_KEY"):
         patch.delenv(name, raising=False)
 
-    # pytest-socket blocks non-loopback TCP connections. Also forbid external DNS so
-    # even a mistakenly enabled real provider cannot resolve an external address.
+    # pytest-socket 阻止非回环 TCP 连接；这里同时禁止外部 DNS 查询，
+    # 确保误启用真实模型服务时也无法解析外部地址。
     original = socket.getaddrinfo
     allowed = [None, "localhost", "127.0.0.1", "::1"]
 
@@ -54,7 +54,7 @@ def pytest_unconfigure(config):
 
 
 def pytest_collection_modifyitems(items):
-    """Classify in place: the original 37 node ids remain stable."""
+    """就地分类用例，确保原有 37 个测试节点标识保持不变。"""
     for item in items:
         if any(item.get_closest_marker(name) for name in ("unit", "integration", "contract")):
             continue

@@ -1,4 +1,4 @@
-"""Run the isolated Java/H2 test against the Python HTTP Agent and a controlled upstream."""
+"""在受控上游条件下，通过 Python HTTP Agent 执行隔离的 Java/H2 联调测试。"""
 
 import json
 import os
@@ -30,7 +30,7 @@ RESPONSES = {
 
 
 def main():
-    """Confirm Python receives each supported signal once and Java persists the expected decision."""
+    """确认 Python 对每种受支持信号只接收一次，且 Java 按预期持久化分流结果。"""
     root = Path(__file__).resolve().parents[2]
     corpus_path = (
         root / ".BearWhite/sdlc-workflow/build/dispatch/fixtures/emergency-classification.json"
@@ -44,7 +44,7 @@ def main():
     calls = Counter()
 
     def transport(request, timeout):
-        """Check the complete forwarded payload and return a provider-shaped simulated response."""
+        """检查完整的转发请求数据，并返回符合模型服务响应结构的模拟结果。"""
         outbound = json.loads(json.loads(request.data)["messages"][1]["content"])
         case = samples.get(outbound.get("description"))
         if case is None:
@@ -84,7 +84,7 @@ def main():
 
     @app.middleware("http")
     async def delay_hazard_reply(request, call_next):
-        """Make the H03 reply late after a successful graph result."""
+        """在执行图成功给出结果后，故意延迟 H03 请求的响应。"""
         data = await request.json()
         response = await call_next(request)
         if samples[normalize("NFKC", data["description"])]["id"] == "H03":

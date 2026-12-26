@@ -4,7 +4,7 @@ import uvicorn
 
 
 def main() -> None:
-    """Parse the local server port and start the loopback-only FastAPI application."""
+    """解析本地服务端口，启动仅监听回环地址的 FastAPI 应用。"""
 
     parser = ArgumentParser()
     parser.add_argument("--port", type=int, default=18765)

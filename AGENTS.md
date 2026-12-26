@@ -66,5 +66,5 @@
 ## Python 工程质量
 - `repair-ai` 使用 CPython 3.12、FastAPI、LangChain、LangGraph；运行和 test/dev 依赖均由 `pyproject.toml` 声明，分别锁定 Windows/Linux CPython 3.12 完整依赖闭包，变更后执行 pip check。
 - Python 修改默认运行 `python -B scripts/check.py all`（repair-ai 目录），含 Ruff 格式/导入排序/命名 N/现代语法 UP、strict Mypy（全部 repair_ai 源码）、Import Linter（services 不反向依赖 controller；config/filter/util 不依赖 controller/service/app；controller 不直接调用 llm provider）、pytest 单元/集成/契约和覆盖率门禁（核心语句 ≥85%、分支 ≥75%）。
-- Python 公开类、方法（含显式构造方法）、函数和嵌套公开类必须有描述职责的非空 docstring（Ruff D101/D102/D103/D106/D107/D419），必要时说明输入、结果、异常或副作用。适用于生产模块及公开维护脚本；仅 tests 目录可豁免缺失文档的五项规则，D419 不豁免。该规则由既有 python-static CI 的 Ruff 检查强制执行。
+- Python 公开类、方法（含显式构造方法）、函数和嵌套公开类必须使用中文编写描述职责的非空 docstring（Ruff D101/D102/D103/D106/D107/D419），必要时说明输入、结果、异常或副作用。说明性代码注释也使用中文，技术名称及工具指令保留原样。适用于生产模块及公开维护脚本；仅 tests 目录可豁免缺失文档的五项规则，D419 不豁免。中文规范由代码审查落实；既有 python-static CI 的 Ruff 强制检查缺失或空 docstring，不判断注释语言。
 - 默认测试禁止真实 API、真实业务库与真实通知：使用临时配置、合成凭证、fake/mock provider 和最小 loopback 许可；H2 单独隔离联调。CI 增量 `python-static`、`python-tests` 使用同一入口并保存测试/覆盖率证据。真实 API 评测须独立授权，不属于此门禁。

@@ -16,14 +16,14 @@ MAX_REQUEST_BYTES = 8192
 
 @router.get("/health/live")
 async def live() -> dict[str, str]:
-    """Report that the internal HTTP service is running."""
+    """返回内部 HTTP 服务的存活状态。"""
 
     return {"status": "ok"}
 
 
 @router.get("/health/ready")
 async def ready(request: Request) -> dict[str, str]:
-    """Report readiness or return HTTP 503 before the application is ready."""
+    """返回应用就绪状态；未就绪时返回 HTTP 503。"""
 
     if not request.app.state.ready:
         raise HTTPException(503, "service_unavailable")
@@ -32,7 +32,7 @@ async def ready(request: Request) -> dict[str, str]:
 
 @router.get("/internal/v1/agent/smoke", dependencies=[Depends(require_service_token)])
 async def smoke(request: Request) -> dict[str, object]:
-    """Run the authenticated offline probe and report unavailable results as HTTP 503."""
+    """执行经过鉴权的离线探测；结果不可用时返回 HTTP 503。"""
 
     with tracing_context(enabled=False):
         agent: AgentRuntime = request.app.state.smoke_agent
@@ -43,7 +43,7 @@ async def smoke(request: Request) -> dict[str, object]:
 
 
 def unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    """Build a JSON object while rejecting duplicated keys."""
+    """构造 JSON 对象，并拒绝重复的键。"""
 
     result: dict[str, Any] = {}
     for key, value in pairs:
@@ -54,7 +54,7 @@ def unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 async def read_signal(request: Request) -> Signal:
-    """Validate media type, declared size, stream limits, and the minimal request schema."""
+    """校验请求媒体类型、声明大小、读取流的大小上限及最小请求结构。"""
 
     media_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if media_type != "application/json" or "transfer-encoding" in request.headers:
@@ -86,7 +86,7 @@ async def read_signal(request: Request) -> Signal:
 
 @router.post("/v1/triage", dependencies=[Depends(require_service_token)])
 async def triage(request: Request, signal: Signal = Depends(read_signal)) -> dict[str, object]:
-    """Classify an authenticated signal within the service deadline or route it to review."""
+    """在服务时限内对已鉴权的险情信号进行分类，否则转入人工核查。"""
 
     agent: EmergencyAgent | None = request.app.state.triage_agent
     if agent is None:

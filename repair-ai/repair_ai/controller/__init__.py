@@ -1,1 +1,1 @@
-"""Repair AI package."""
+"""内部 HTTP 接口控制器包。"""

@@ -1,1 +1,1 @@
-"""Repair AI package."""
+"""AI 服务配置加载与校验包。"""

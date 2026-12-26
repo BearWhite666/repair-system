@@ -1,1 +1,1 @@
-"""Repair AI package."""
+"""校园报修系统的 AI 服务包。"""

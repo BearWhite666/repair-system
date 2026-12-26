@@ -17,7 +17,7 @@ from repair_ai.util.observability import trace_request
 def create_app(
     settings: Settings | None = None, *, triage_agent: EmergencyAgent | None = None
 ) -> FastAPI:
-    """Assemble one application with private, service-token-protected agent routes."""
+    """组装 FastAPI 应用，并使用服务令牌保护内部 Agent 路由。"""
     settings = settings if settings is not None else Settings.from_env()
 
     @asynccontextmanager
