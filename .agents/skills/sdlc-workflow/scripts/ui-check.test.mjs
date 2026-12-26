@@ -178,3 +178,32 @@ test('native-only pages declare the empty scope without fake components', t => {
   f.save();
   assert.deepEqual(f.gaps(),[]);
 });
+
+test('a GitHub workflow is rejected as UI source even with a matching digest',t=>{
+  const f=fixture(t);const workflow='.github/workflows/ci.yml';
+  f.r.sources.push({path:workflow,sha256:hash(f.put(workflow,'jobs: {}'))});f.save();
+  assert.match(f.gaps().map(x=>x.msg).join('\n'),/CI 工作流不得纳入 UI 源码快照/);
+});
+test('workflow source path normalization cannot bypass the rule',t=>{
+  const f=fixture(t);const workflow='.github/workflows/ci.yml';
+  f.r.sources.push({path:'./.github/workflows/../workflows/ci.yml',sha256:hash(f.put(workflow,'jobs: {}'))});f.save();
+  assert.match(f.gaps().map(x=>x.msg).join('\n'),/CI 工作流不得纳入 UI 源码快照/);
+});
+test('unrelated CI changes do not invalidate actual UI evidence',t=>{
+  const f=fixture(t);const workflow='.github/workflows/ci.yml';
+  f.put(workflow,'jobs: { frontend: {} }');assert.deepEqual(f.gaps(),[]);
+  f.put(workflow,'jobs: { frontend: {}, python: {} }');assert.deepEqual(f.gaps(),[]);
+  f.put('src/Shell.vue','changed UI');assert.match(f.gaps().map(x=>x.msg).join('\n'),/源文件已变更/);
+});
+
+test('the UI checker itself is validation infrastructure, not a page source',t=>{
+  const f=fixture(t);const checker='.agents/skills/sdlc-workflow/scripts/ui-check.mjs';
+  f.r.sources.push({path:checker,sha256:hash(f.put(checker,'synthetic validation code'))});f.save();
+  assert.match(f.gaps().map(x=>x.msg).join('\n'),/UI 验收检查器实现不得纳入页面源码快照/);
+});
+test('checker implementation and CI changes are independent of page fingerprints',t=>{
+  const f=fixture(t);const checker='.agents/skills/sdlc-workflow/scripts/ui-check.mjs';
+  f.put(checker,'before');assert.deepEqual(f.gaps(),[]);
+  f.put(checker,'after');assert.deepEqual(f.gaps(),[]);
+  f.put('src/Page.vue','changed actual UI');assert.match(f.gaps().map(x=>x.msg).join('\n'),/源文件已变更/);
+});

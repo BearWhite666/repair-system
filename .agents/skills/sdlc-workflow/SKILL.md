@@ -50,7 +50,7 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 7. **证据**：完成结论必须附文件内容、diff、命令输出、截图或对话确认；不接受「已实现」「应该可以」。
 8. **依赖与降级**：Node.js ≥ 18、宿主文件读写与命令执行是硬依赖；`ui-ux-pro-max` 在 UI 相关环节必用，缺失时推荐安装，用户拒绝则按 `references/ui-engineering/pro-max.md` 记录降级；截图执行器不可用时按 `references/ui-engineering/ui-validation.md` 处理；不得静默跳过或伪造结论。
 9. **宿主无关**：阶段协议、模板、检查器不写宿主专有语法；宿主差异集中在 `references/host-compatibility.md`。
-10. **前端 UI 与组件验收**。§3.1 先查复用、声明用处与参考页，实施时同步实现登记和候选规范。每次前端 UI 验收（含独立维护、复验和 FAIL）都按[组件资产协议](references/ui-engineering/asset-sop.md)核对实际使用、复用和新增，按[证据协议](references/ui-engineering/ui-evidence.md)填写 `UI验收.md` 的「组件验收」及 `UI验收.json` 的 `reuse`。组件、自动化、设计对照和用户确认分别核验，`--ui-only` 通过后才进入正式测试与归档。
+10. **前端 UI 与组件验收**。§3.1 先查复用、声明用处与参考页，实施时同步实现登记和候选规范。每次前端 UI 验收（含独立维护、复验和 FAIL）都按[组件资产协议](references/ui-engineering/asset-sop.md)核对实际使用、复用和新增，按[证据协议](references/ui-engineering/ui-evidence.md)填写 `UI验收.md` 的「组件验收」及 `UI验收.json` 的 `reuse`。组件、自动化、设计对照和用户确认分别核验，`--ui-only` 通过后才进入正式测试与归档。 UI 源码快照不得将 .github/workflows/** 或 .agents/skills/sdlc-workflow/scripts/ui-check.mjs 纳入 sources；CI 命令完整性走独立项目检查，页面检查器走自身回归测试，不能用 UI 截图指纹替代验证门禁。真实 UI 源变更仍须复测。
 11. **默认不提交**：不自动提交、推送或创建 PR；用户明确要求时才走 `git-commit`。
 
 ## 运行时目录
@@ -157,4 +157,4 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 
 ## 本项目执行配置
 
-项目使用本目录完整协议，不依赖用户全局安装。build 在 state.md 记录当前子阶段 B1–B6。B1 允许草稿，B2 起必须有确认后的实施基线，B3 起要求结构化 UI 证据，B5 起要求测试报告，B6 要求功能归档。在途 archive/<feature>/功能设计.md 不表示已交付。所有已实施历史归档严格检查，无旧版豁免。项目 Vue 引用核验入口为 node scripts/check-ui-reuse.mjs。
+项目使用本目录完整协议，不依赖用户全局安装。build 在 state.md 记录当前子阶段 B1–B6。B1 允许草稿，B2 起必须有确认后的实施基线，B3 起要求结构化 UI 证据，B5 起要求测试报告，B6 要求功能归档。在途 archive/<feature>/功能设计.md 不表示已交付。所有已实施历史归档严格检查，无旧版豁免。项目 Vue 引用核验入口为 node scripts/check-ui-reuse.mjs。 项目独立 CI 完整性入口为 node scripts/check-ui-ci.mjs（npm ci 后执行，依赖锁中的 YAML 解析器），在 frontend-build 中运行；现有 frontend-lint Node 回归覆盖其规则。该检查不替代分支保护，也不能防止所有检查机制被同时删除。

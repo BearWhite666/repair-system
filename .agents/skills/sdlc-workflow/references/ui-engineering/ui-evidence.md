@@ -5,7 +5,7 @@
 | 字段 | 要求 |
 |---|---|
 | version / feature / status | 2；当前功能 slug；PASS、FAIL 或 ACCEPTED。 |
-| sources | 页面合同、组件、Token、路由等实际影响文件的 path 和 sha256。 |
+| sources | 页面合同、组件、Token、路由等实际影响文件的 path 和 sha256；不得加入 .github/workflows/** 或 .agents/skills/sdlc-workflow/scripts/ui-check.mjs。 |
 | design | mode 为 baseline（沿用已确认的样板）或 design-change（新的关键设计）；baseline 为基准图／规范文件数组，evidence 为对照稿与差异记录数组；design-change 额外要求 approval，引用人确认。 |
 | automation | 恰好三条 kind：style、unit、browser，各有实际 command、passed、evidence；同类多条命令可在一份运行证据里列明。 |
 | reuse | 组件验收必填，含 `passed`、`evidence`、`components`、`libraryUsage`，字段与范围见下文。 |
@@ -13,6 +13,7 @@
 | issues / acceptance | 保留 P0／P1／P2 问题记录；fixed 附 fixEvidence，accepted 附 acceptance。ACCEPTED 的顶级 acceptance 记录用户确认，不能由自动化代填。 |
 
 - states 必含 default 和合同适用状态；非 default 可用 stateEvidence 的同名键引用测试记录或截图。viewports 从 1440、768、390 选择，关键设计全选；沿用样板而少于三档时填 viewportReason。每个声明视口必须有唯一一张 default PNG，附 route 对应的 state、width、path、sha256。追加的状态截图也校验文件与哈希。
+- UI 证据与 CI 完整性分开核验：UI sources 必须覆盖真实 UI 输入，禁止将 .github/workflows/** 整份工作流或 .agents/skills/sdlc-workflow/scripts/ui-check.mjs 检查器实现本身作为 UI 源文件。检查器由自身回归测试覆盖，自身代码调整不应造成所有页面指纹失效。独立 CI 检查应解析实际配置，核对受保护任务实际执行的命令、工作目录、必要条件及失败传播，不能只搜索文本；新增无关后端任务不必刷新 UI 截图。旧证据迁移仅删除错误纳入的工作流与上述检查器实现 source 项，保持其余 UI 源、截图及已记录验收结论不变；如真实 UI 输入变更仍须重新复测，不得凭迁移豁免。CI 完整性由项目适配器、必需检查与分支保护共同维护；不得因 CI 配置不在 sources 中忽略 CI 门禁。
 - 工作区门禁只读取 v2。旧验收结论保存在 Git 历史，不重打分、不把旧格式作为现行依据。历史链接可以作为追溯说明，但不替代当前文件证据。
 - `sdlc-check.mjs --root <项目根> --ui-only` 核验当前证据，`--strict-ui` 同时执行完整项目门禁。检查器只验证文件、结构与已记录结果，不会执行应用或判断审美。旧证据、基准或代码发生变化时按实际复测，不得只刷新哈希。
 
