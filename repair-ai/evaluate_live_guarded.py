@@ -26,6 +26,8 @@ USAGE_FIELDS = {
 
 
 def latency(rows):
+    """Summarize observed latencies and count requests exceeding the service budget."""
+
     values = sorted(row["latencyMs"] for row in rows)
     return {
         "p50": values[ceil(len(values) * 0.5) - 1] if values else None,
@@ -36,6 +38,8 @@ def latency(rows):
 
 
 def run(cfg, cases, fixture_sha, output, provider=http_transport):
+    """Run the approved bounded evaluation and checkpoint redacted evidence to a new file."""
+
     key = validate_api_key(cfg.api_key)
     if (cfg.endpoint, cfg.model, cfg.eval_timeout_seconds) != (
         evaluation.ENDPOINT,
@@ -243,6 +247,8 @@ def run(cfg, cases, fixture_sha, output, provider=http_transport):
 
 
 def main():
+    """Load configured credentials and run the guarded evaluation into a new report."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

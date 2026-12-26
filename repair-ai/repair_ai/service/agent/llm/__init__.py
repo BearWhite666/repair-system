@@ -15,13 +15,19 @@ Transport = Callable[[urllib.request.Request, float], bytes]
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Disable HTTP redirects so provider credentials are not forwarded to another URL."""
+
     def redirect_request(
         self, req: object, fp: object, code: int, msg: str, headers: object, newurl: str
     ) -> None:
+        """Return no replacement request, causing urllib to reject the redirect."""
+
         return None
 
 
 def http_transport(request: urllib.request.Request, timeout: float) -> bytes:
+    """Send the provider request without ambient proxies and bound the response size."""
+
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     with opener.open(request, timeout=timeout) as response:
         return cast(bytes, response.read(MAX_RESPONSE_BYTES + 1))
@@ -39,6 +45,8 @@ class DeepSeekModel:
         endpoint: str = ENDPOINT,
         model: str = MODEL,
     ) -> None:
+        """Configure a validated provider target, injected transport, and LangChain runnable."""
+
         validate_target(endpoint, model)
         self._endpoint = endpoint
         self._model = model

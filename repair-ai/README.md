@@ -24,7 +24,8 @@ python3.12 -m venv .venv
 .venv/bin/python -B scripts/check.py all
 ```
 
-入口 `scripts/check.py` 支持 `static`（Ruff 检查、格式、命名 N 和现代语法 UP、strict Mypy 全部 repair_ai 模块、Import Linter 真实导入图）与 `tests`（原 37 用例必须仍能收集、pytest 单元/集成/契约、JUnit 与覆盖率）；`all` 依次执行两组。
+入口 `scripts/check.py` 支持 `static`（Ruff 检查、格式、命名 N、现代语法 UP、公开 API 非空 docstring（D101/D102/D103/D106/D107/D419）、strict Mypy 全部 repair_ai 模块、Import Linter 真实导入图）与 `tests`（原 37 用例必须仍能收集、pytest 单元/集成/契约、JUnit 与覆盖率）；`all` 依次执行两组。
+公开类、方法、显式构造方法、函数及公开嵌套类需编写有意义的 docstring；维护脚本与服务源码同等检查。仅 tests 目录可豁免缺失 docstring 的五项规则，不得使用空 docstring（D419）。不需要另加 CI job 或新依赖，现有 python-static 运行 Ruff 并阻断违规。
 核心语句覆盖率至少 85%、分支覆盖率至少 75%，按两种计数独立判定；真实评测守卫模块单独统计。默认结果目录为 `.quality/`，忽略于 Git。测试前替换成合成凭证和临时 dotenv、关闭追踪，pytest-socket 约束连接到最小回环地址，并禁止外部 DNS；供应商采用注入的 fake/mock transport。不需要真实 API Key 或业务服务器。
 新 CI job `python-static` / `python-tests` 用同一入口和 Linux 锁，后者上传 JUnit、覆盖率 JSON 与分项摘要；独立 Java/H2 跨服务回放不属于常规 pytest，按下方专用命令执行。
 

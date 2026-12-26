@@ -18,6 +18,8 @@ LABELS = ("ALERT", "REVIEW", "UNKNOWN")
 
 
 def load_cases():
+    """Read and validate the fixed labeled corpus, returning its cases and SHA-256 digest."""
+
     raw = FIXTURE.read_bytes()
     data = json.loads(raw)
     if (
@@ -60,6 +62,8 @@ def load_cases():
 
 
 def response(route, summary, finish="stop"):
+    """Build a synthetic provider envelope for offline contract and replay fixtures."""
+
     content = json.dumps({"route": route, "summary": summary}, ensure_ascii=False)
     return json.dumps(
         {"choices": [{"finish_reason": finish, "message": {"content": content}}]}
@@ -67,6 +71,8 @@ def response(route, summary, finish="stop"):
 
 
 def mock_transport(row):
+    """Return a case-specific offline provider that verifies the exact request contract."""
+
     def send(request, _timeout):
         body = json.loads(request.data)
         messages = [
@@ -98,6 +104,8 @@ def mock_transport(row):
 
 
 def metrics(rows):
+    """Summarize evaluated rows into a confusion matrix, error IDs, and latency percentiles."""
+
     matrix = {expected: {actual: 0 for actual in LABELS} for expected in LABELS}
     for row in rows:
         matrix[row["expected"]["outcome"]][row["actual"]["outcome"]] += 1
@@ -122,6 +130,8 @@ def metrics(rows):
 
 
 def evaluate(cases, client=None):
+    """Evaluate cases, simulate fault injections, and reuse earlier duplicate decisions."""
+
     rows = {}
     live_requests = simulated_requests = 0
     stopped = None
@@ -170,6 +180,8 @@ def evaluate(cases, client=None):
 
 
 def main():
+    """Run the offline evaluation or delegate explicitly requested live runs to the guard."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--offline", action="store_true")

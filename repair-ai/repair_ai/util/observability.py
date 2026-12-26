@@ -14,6 +14,8 @@ TRACEPARENT = re.compile(r"00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})")
 async def trace_request(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
+    """Set trace and cache-control headers; log only route, status, trace ID, and elapsed time."""
+
     start = monotonic()
     incoming = request.headers.getlist("traceparent")
     parent = TRACEPARENT.fullmatch(incoming[0]) if len(incoming) == 1 else None

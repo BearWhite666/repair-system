@@ -16,6 +16,8 @@ ALLOWED_ENDPOINTS = frozenset({ENDPOINT, "https://api.deepseek.com/v1/chat/compl
 
 
 def validate_target(endpoint: str, model: str) -> None:
+    """Reject endpoints outside the official allowlist or invalid model identifiers."""
+
     if endpoint not in ALLOWED_ENDPOINTS:
         raise ValueError("DEEPSEEK_API_URL must be an official DeepSeek chat-completions HTTPS URL")
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}", model):
@@ -23,6 +25,8 @@ def validate_target(endpoint: str, model: str) -> None:
 
 
 def validate_api_key(key: str | None) -> str:
+    """Return a nonempty visible-ASCII key or raise ValueError without disclosing it."""
+
     stripped = (key or "").strip(" 	")
     if not stripped:
         raise ValueError("DEEPSEEK_API_KEY is required")
@@ -32,11 +36,15 @@ def validate_api_key(key: str | None) -> str:
 
 
 def configuration_values() -> dict[str, str | None]:
+    """Merge the project dotenv and process environment, giving the process precedence."""
+
     file_values = dotenv_values(ENV_FILE, interpolate=False, encoding="utf-8-sig")
     return {**file_values, **os.environ}
 
 
 def timeout_value(values: Mapping[str, str | None], key: str, default: float) -> float:
+    """Parse the named timeout in seconds or raise ValueError for invalid values."""
+
     try:
         raw = values.get(key, default)
         if raw is None:
@@ -49,12 +57,16 @@ def timeout_value(values: Mapping[str, str | None], key: str, default: float) ->
 
 
 def validate_timeout(value: float, key: str) -> None:
+    """Require a finite timeout greater than zero and no longer than sixty seconds."""
+
     if not math.isfinite(value) or not 0 < value <= 60:
         raise ValueError(f"{key} must be greater than 0 and at most 60")
 
 
 @dataclass(frozen=True)
 class DeepSeekSettings:
+    """Hold validated provider settings and separate service and evaluation timeouts."""
+
     endpoint: str = ENDPOINT
     model: str = MODEL
     api_key: str | None = field(default=None, repr=False)
@@ -68,6 +80,8 @@ class DeepSeekSettings:
 
     @classmethod
     def from_values(cls, values: Mapping[str, str | None]) -> DeepSeekSettings:
+        """Construct provider settings from an explicit mapping and configured defaults."""
+
         return cls(
             endpoint=values.get("DEEPSEEK_API_URL") or ENDPOINT,
             model=values.get("DEEPSEEK_MODEL") or MODEL,
@@ -78,11 +92,15 @@ class DeepSeekSettings:
 
     @classmethod
     def from_env(cls) -> DeepSeekSettings:
+        """Load provider settings from the project dotenv and process environment."""
+
         return cls.from_values(configuration_values())
 
 
 @dataclass(frozen=True)
 class Settings:
+    """Hold validated internal server authentication, mode, and provider settings."""
+
     token: str = field(repr=False)
     mode: str = "offline"
     api_key: str | None = field(default=None, repr=False)
@@ -104,6 +122,8 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> Settings:
+        """Load service configuration and enforce its mode and credential requirements."""
+
         values = configuration_values()
         deepseek = DeepSeekSettings.from_values(values)
         return cls(

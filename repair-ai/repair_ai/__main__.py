@@ -4,6 +4,8 @@ import uvicorn
 
 
 def main() -> None:
+    """Parse the local server port and start the loopback-only FastAPI application."""
+
     parser = ArgumentParser()
     parser.add_argument("--port", type=int, default=18765)
     args = parser.parse_args()

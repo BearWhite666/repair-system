@@ -44,6 +44,8 @@ def redact_contact(text: str) -> str:
 
 
 def unique_keys(items: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject duplicate keys when decoding provider JSON objects."""
+
     result: dict[str, Any] = {}
     for key, value in items:
         if key in result:
@@ -54,12 +56,16 @@ def unique_keys(items: list[tuple[str, Any]]) -> dict[str, Any]:
 
 @dataclass(frozen=True)
 class Signal:
+    """Represent the only three work-order fields authorized for the classifier."""
+
     category: str
     site_options: tuple[str, ...]
     description: str
 
     @classmethod
     def from_json(cls, value: object) -> "Signal":
+        """Validate that the input has exactly the allowed fields and their required types."""
+
         if not isinstance(value, dict) or set(value) != {"category", "siteOptions", "description"}:
             raise ValueError("模型输入仅限故障分类、现场选项和描述")
         category, options, description = (
@@ -79,6 +85,8 @@ class Signal:
         return cls(category, tuple(options), description)
 
     def payload(self) -> dict[str, str | list[str]]:
+        """Return the normalized, contact-redacted classifier payload."""
+
         return {
             "category": redact_contact(self.category),
             "siteOptions": [redact_contact(option) for option in self.site_options],
@@ -88,12 +96,16 @@ class Signal:
 
 @dataclass(frozen=True)
 class Decision:
+    """Represent classification status and optional validated prediction and HTTP metadata."""
+
     status: str
     prediction: dict[str, str] | None = None
     http_status: int | None = None
     latency_ms: float = 0
 
     def route(self) -> dict[str, str]:
+        """Map the prediction into alarm, human review, or unknown-review routing."""
+
         if self.prediction is None:
             return {"outcome": "UNKNOWN", "route": "NEEDS_REVIEW"}
         route = "ALERT" if self.prediction["route"] == "HAZARD" else "REVIEW"
@@ -101,6 +113,8 @@ class Decision:
 
 
 def parse_response(raw: bytes) -> dict[str, str] | None:
+    """Validate and sanitize a bounded model response, returning None when invalid."""
+
     if len(raw) > MAX_RESPONSE_BYTES:
         return None
     try:
@@ -126,6 +140,8 @@ def parse_response(raw: bytes) -> dict[str, str] | None:
 
 
 class TriageState(TypedDict, total=False):
+    """Carry the input, elapsed-time origin, provider data, and result through the graph."""
+
     signal: Signal
     started: float
     payload: str
@@ -145,6 +161,8 @@ class EmergencyAgent:
         endpoint: str = ENDPOINT,
         model: str = MODEL,
     ) -> None:
+        """Build the validated triage graph with an injectable provider and bounded timeout."""
+
         api_key = validate_api_key(api_key)
         if not 0 < timeout_seconds <= 60:
             raise ValueError("超时须大于零且不超过 60 秒")

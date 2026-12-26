@@ -31,7 +31,12 @@ line-length = 100
 extend-exclude = [".quality", ".venv"]
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I", "N", "UP"]
+select = ["E4", "E7", "E9", "F", "I", "N", "UP", "D101", "D102", "D103", "D106", "D107", "D419"]
+
+# Test functions and fixture classes are not public application APIs. Empty docstrings
+# are invalid everywhere; do not exempt D419 or any production/maintenance file.
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D101", "D102", "D103", "D106", "D107"]
 
 [tool.mypy]
 python_version = "3.12"

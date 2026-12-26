@@ -17,12 +17,16 @@ Status = Literal["ok", "timeout", "invalid", "unavailable"]
 
 @dataclass(frozen=True)
 class AgentResult:
+    """Represent the offline probe outcome, optional text, and number of model calls."""
+
     status: Status
     text: str | None
     calls: int
 
 
 class AgentState(TypedDict, total=False):
+    """Carry the result produced by the fixed graph probe."""
+
     result: AgentResult
 
 
@@ -30,6 +34,8 @@ class AgentRuntime:
     """Hold the compiled graph and run each probe with an isolated state."""
 
     def __init__(self, model: BaseChatModel, timeout_seconds: float):
+        """Compile an isolated probe graph with a finite positive model timeout."""
+
         if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be finite and positive")
 
@@ -52,14 +58,20 @@ class AgentRuntime:
         self._graph = builder.compile()
 
     async def run(self) -> AgentResult:
+        """Invoke the offline probe graph and return its final result with tracing disabled."""
+
         with tracing_context(enabled=False):
             result = cast(AgentState, await self._graph.ainvoke({}))
             return result["result"]
 
 
 def build_agent(model: BaseChatModel, timeout_seconds: float = 1.0) -> AgentRuntime:
+    """Wrap a chat model and timeout in the single-probe graph runtime."""
+
     return AgentRuntime(model, timeout_seconds)
 
 
 def build_offline_agent() -> AgentRuntime:
+    """Create the deterministic fake-model probe without external provider requests."""
+
     return build_agent(FakeListChatModel(responses=[READY], cache=False))

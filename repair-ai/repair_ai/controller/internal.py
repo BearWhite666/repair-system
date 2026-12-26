@@ -16,11 +16,15 @@ MAX_REQUEST_BYTES = 8192
 
 @router.get("/health/live")
 async def live() -> dict[str, str]:
+    """Report that the internal HTTP service is running."""
+
     return {"status": "ok"}
 
 
 @router.get("/health/ready")
 async def ready(request: Request) -> dict[str, str]:
+    """Report readiness or return HTTP 503 before the application is ready."""
+
     if not request.app.state.ready:
         raise HTTPException(503, "service_unavailable")
     return {"status": "ok"}
@@ -28,6 +32,8 @@ async def ready(request: Request) -> dict[str, str]:
 
 @router.get("/internal/v1/agent/smoke", dependencies=[Depends(require_service_token)])
 async def smoke(request: Request) -> dict[str, object]:
+    """Run the authenticated offline probe and report unavailable results as HTTP 503."""
+
     with tracing_context(enabled=False):
         agent: AgentRuntime = request.app.state.smoke_agent
         result = await agent.run()
@@ -37,6 +43,8 @@ async def smoke(request: Request) -> dict[str, object]:
 
 
 def unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Build a JSON object while rejecting duplicated keys."""
+
     result: dict[str, Any] = {}
     for key, value in pairs:
         if key in result:
@@ -46,6 +54,8 @@ def unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 async def read_signal(request: Request) -> Signal:
+    """Validate media type, declared size, stream limits, and the minimal request schema."""
+
     media_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if media_type != "application/json" or "transfer-encoding" in request.headers:
         raise HTTPException(415, "unsupported_content")
@@ -76,6 +86,8 @@ async def read_signal(request: Request) -> Signal:
 
 @router.post("/v1/triage", dependencies=[Depends(require_service_token)])
 async def triage(request: Request, signal: Signal = Depends(read_signal)) -> dict[str, object]:
+    """Classify an authenticated signal within the service deadline or route it to review."""
+
     agent: EmergencyAgent | None = request.app.state.triage_agent
     if agent is None:
         result = Decision("unavailable")

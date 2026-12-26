@@ -54,5 +54,47 @@
     "entrypoint": "tests",
     "exitCode": 1,
     "expectedDiagnostic": "SocketConnectBlockedError"
+  },
+  {
+    "case": "public-api-docstring-D101",
+    "entrypoint": "static (configured ruff check)",
+    "exitCode": 1,
+    "actualDiagnostic": "D101"
+  },
+  {
+    "case": "public-api-docstring-D102",
+    "entrypoint": "static (configured ruff check)",
+    "exitCode": 1,
+    "actualDiagnostic": "D102"
+  },
+  {
+    "case": "public-api-docstring-D103",
+    "entrypoint": "static (configured ruff check)",
+    "exitCode": 1,
+    "actualDiagnostic": "D103"
+  },
+  {
+    "case": "public-api-docstring-D106",
+    "entrypoint": "static (configured ruff check)",
+    "exitCode": 1,
+    "actualDiagnostic": "D106"
+  },
+  {
+    "case": "public-api-docstring-D107",
+    "entrypoint": "static (configured ruff check)",
+    "exitCode": 1,
+    "actualDiagnostic": "D107"
+  },
+  {
+    "case": "public-api-docstring-D419",
+    "entrypoint": "static (configured ruff check)",
+    "exitCode": 1,
+    "actualDiagnostic": "D419"
+  },
+  {
+    "case": "empty-test-docstring-D419",
+    "entrypoint": "static (configured ruff check)",
+    "exitCode": 1,
+    "actualDiagnostic": "D419"
   }
 ]

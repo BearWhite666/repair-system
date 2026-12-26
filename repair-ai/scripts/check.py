@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run(*arguments, capture=False):
+    """Execute a checked subprocess in the project directory, optionally capturing stdout."""
+
     result = subprocess.run(
         [str(arg) for arg in arguments],
         cwd=ROOT,
@@ -24,10 +26,14 @@ def run(*arguments, capture=False):
 
 
 def module(name, *args, capture=False):
+    """Invoke a Python module with the current interpreter using the shared subprocess policy."""
+
     return run(sys.executable, "-B", "-m", name, *args, capture=capture)
 
 
 def static():
+    """Run Ruff, strict Mypy, and import-contract checks against the actual package graph."""
+
     module("ruff", "check", ".")
     module("ruff", "format", "--check", ".")
     module("mypy", "repair_ai")
@@ -47,6 +53,8 @@ def static():
 
 
 def totals(files):
+    """Aggregate separate covered-line and branch counts, rejecting missing denominators."""
+
     keys = ("covered_lines", "num_statements", "covered_branches", "num_branches")
     values = {k: sum(item["summary"][k] for item in files) for k in keys}
     if not values["num_statements"] or not values["num_branches"]:
@@ -57,6 +65,8 @@ def totals(files):
 
 
 def tests(output):
+    """Run isolated pytest, preserve baseline cases, and enforce separate coverage thresholds."""
+
     output.mkdir(parents=True, exist_ok=True)
     coverage = output / "coverage.json"
     junit = output / "junit.xml"
@@ -108,6 +118,8 @@ def tests(output):
 
 
 def main():
+    """Dispatch requested quality gates and return a failing exit code if any gate rejects."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("all", "static", "tests"))
     parser.add_argument("--output-dir", type=Path, default=ROOT / ".quality")

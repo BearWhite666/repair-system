@@ -12,7 +12,7 @@
   "originalGitStatusMissing": 0,
   "originalStatusSha256": "8b69d07cd632973024b9c8ee9fbbf5cf2544277753caa30226cc16c7d472f71c",
   "testsByMarker": {
-    "unit": 32,
+    "unit": 41,
     "integration": 19,
     "contract": 26
   },
@@ -30,9 +30,43 @@
       "F",
       "I",
       "N",
-      "UP"
+      "UP",
+      "D101",
+      "D102",
+      "D103",
+      "D106",
+      "D107",
+      "D419"
     ]
   },
   "providerRequests": 0,
-  "businessDbAccess": false
+  "businessDbAccess": false,
+  "docstringEnforcement": {
+    "ruffVersion": "0.11.13",
+    "rules": [
+      "D101",
+      "D102",
+      "D103",
+      "D106",
+      "D107",
+      "D419"
+    ],
+    "testDirectoryMissingOnlyExceptions": [
+      "D101",
+      "D102",
+      "D103",
+      "D106",
+      "D107"
+    ],
+    "emptyDocstringException": false,
+    "documentedPublicDefinitions": 53,
+    "documentedSourceFiles": 11,
+    "astParityIgnoringDocstrings": true,
+    "previousCollectedTestsRetained": 77,
+    "newDocstringRegressionTests": 9,
+    "cleanPipCheck": "pass",
+    "candidateBase": "fc6f619",
+    "providerRequests": 0,
+    "businessDbAccess": false
+  }
 }
