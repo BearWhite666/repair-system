@@ -57,6 +57,9 @@ jobs:
         working-directory: repair-web
         run: npm ci --prefer-offline --no-audit
 
+      - name: Verify UI CI contract
+        run: node scripts/check-ui-ci.mjs
+
       - name: Type check and build
         working-directory: repair-web
         run: npm run build

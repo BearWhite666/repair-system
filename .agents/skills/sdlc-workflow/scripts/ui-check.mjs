@@ -152,6 +152,10 @@ export function checkUi(root, { strict = true } = {}) {
       if (!Array.isArray(r.sources) || !r.sources.length) throw Error('缺少审查源码快照');
       const sources = new Set();
       for (const s of r.sources) {
+        // Workflow configuration and this checker implementation are independent validation infrastructure, not UI sources.
+        const normalized = typeof s.path === 'string' ? path.posix.normalize(s.path.replaceAll('\\', '/')) : '';
+        if (/^\.github\/workflows(?:\/|$)/i.test(normalized)) throw Error('CI 工作流不得纳入 UI 源码快照，按独立 CI 完整性检查核验 ' + s.path);
+        if (normalized.toLowerCase() === '.agents/skills/sdlc-workflow/scripts/ui-check.mjs') throw Error('UI 验收检查器实现不得纳入页面源码快照，按独立检查器回归测试核验 ' + s.path);
         if (hash(file(s.path)) !== s.sha256) throw Error(`审查后源文件已变更 ${s.path}`);
         sources.add(s.path);
       }
