@@ -1,0 +1,100 @@
+{
+  "recordedAt": "2026-12-26T16:24:07.395262+00:00",
+  "scope": "正式管理端真实前端 mock 数据，不接业务数据库；已确认方案的 UI 实现增量，旧用户验收不更新。",
+  "command": "playwright test e2e/dispatch.spec.ts -g 紧凑派单历史与单条展开|管理员调度队列与配置|调度双卡共享空状态",
+  "result": "10/10 PASS (34.3s)",
+  "newHistory": 3,
+  "existingDispatch": 4,
+  "existingEmpty": 3,
+  "assertions": [
+    "1440真实五列、工单标题/维修工/派单方式/派单时间/操作；390/320紧凑响应式，页面无横向溢出",
+    "默认所有行无匹配理由和分数；点击查看详情展开同一行下方，68.4分和原因原量保留",
+    "打开另一条自动收起上一条，一次仅一条；再次点击收起，切换派单记录/待派单重新加载默认折叠",
+    "原派单队列/配置/空状态四档与三档保持正常"
+  ],
+  "shots": [
+    {
+      "viewport": 1440,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/紧凑派单记录-20261227/history-collapsed-1440.png",
+      "sha256": "a5d9194a2d31748c7e041a30b090a6814e1868ee7bf893ab490b878649a20106"
+    },
+    {
+      "viewport": 1440,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/紧凑派单记录-20261227/history-expanded-1440.png",
+      "sha256": "5260dea8e284672e8c1c566a7b14ee7076c4cb6c627e2437a1a0d1049366bdac"
+    },
+    {
+      "viewport": 390,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/紧凑派单记录-20261227/history-collapsed-390.png",
+      "sha256": "431d6712397eb885860a4983b10f02258fe4dcd5925df0d713c9516d061fcd89"
+    },
+    {
+      "viewport": 390,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/紧凑派单记录-20261227/history-expanded-390.png",
+      "sha256": "569fec00e63369a242c30bffc0572129a06df42131db7d486eb897ae13e59ee6"
+    },
+    {
+      "viewport": 320,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/紧凑派单记录-20261227/history-collapsed-320.png",
+      "sha256": "548abc43a5a2482ba86800393d646bf0113d3a0559ff19d25b5607d9a7878739"
+    },
+    {
+      "viewport": 320,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/紧凑派单记录-20261227/history-expanded-320.png",
+      "sha256": "3224c29ef3c60df7abad5a1e1b5564e946e2f22a3afc43d28aeaa737d8673aa9"
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "396facefda330be8f8d5e57622a8a9cdee50bad96965c6f86707e1ad593b5f02"
+    },
+    {
+      "path": "repair-web/src/views/admin/directory.css",
+      "sha256": "39c4900fc51ebbd9ec16cbd50aba864b949112a41a877ad61dbe3f928fbae0fb"
+    },
+    {
+      "path": "repair-web/src/components/UserAvatar.vue",
+      "sha256": "a0044e1237981c44f275dcc9254596edef525b81470067c4b6484a46b3020cf0"
+    },
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "repair-web/e2e/dispatch.spec.ts",
+      "sha256": "597cd305be888f7361ca5f6b2fb19d3fb358e69387b0b60a79b0a4c5e8567bc9"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "1ca9ab645abd1eb25214ed7b3791f49fcef17b6d91362b69e0ffed11e1f4b1a1"
+    }
+  ],
+  "gates": {
+    "format": "PASS",
+    "lint": "PASS",
+    "stylelint": "PASS",
+    "unit": "52/52",
+    "build": "PASS（既有chunk-size提示）",
+    "tokens": "35文件PASS",
+    "reuse": "当前dispatch登记一致；仅既有archive/category WorkerTasksView组件清单差异",
+    "strictUi": {
+      "exitCode": 1,
+      "summary": "结果: OK 69, GAP 6, WARN 0",
+      "gaps": [
+        "[GAP] dispatch UI 门禁 审查后源文件已变更 docs/ui-assets.md",
+        "[GAP] auth UI 门禁 审查后源文件已变更 repair-web/src/icons.ts",
+        "[GAP] category UI 门禁 审查后源文件已变更 repair-web/src/icons.ts",
+        "[GAP] progress UI 门禁 审查后源文件已变更 docs/ui-assets.md",
+        "[GAP] report UI 门禁 审查后源文件已变更 repair-web/src/views/user/ReportView.vue",
+        "[GAP] users UI 门禁 审查后源文件已变更 repair-web/src/icons.ts"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1485 @@
+[
+  {
+    "feature": "notification",
+    "changed": [
+      "docs/pending-specs/OrderRow.md",
+      "docs/ui-assets.md",
+      "repair-web/src/views/user/OrderRow.vue",
+      "repair-web/src/views/user/UserOrdersView.vue",
+      "repair-web/src/views/worker/WorkerTasksView.vue",
+      ".BearWhite/sdlc-workflow/build/notification/功能设计.md",
+      "repair-web/e2e/notification.spec.ts"
+    ],
+    "missing": [],
+    "refreshed": [
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/dismiss-reporter-light-1440.png",
+        "state": "default",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "d2d9965c5d09113bddb3993cda03ebcc4b6addd57f81fcfdb6bc7d2fcba66771"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/dismiss-reporter-light-768.png",
+        "state": "default",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "aa32a9096d27455cb1beaabb08d75daf3fa4631a6614e03380b018cdc146e6ed"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/dismiss-reporter-light-390.png",
+        "state": "default",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "a9068ee0cd3cc3fd388b6985502f572ddccad4cba8d235af37e360c0f24042e3"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/dismiss-reporter-dark-1440.png",
+        "state": "dark",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "0553babf646ad54bcaa1dbf8d5390f36f92020f89c0848003ded9c5c70928a41"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/dismiss-reporter-dark-768.png",
+        "state": "dark",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "5c69c63f97d481823460860beeaf7238b44629164bdbf250705289e394b51650"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/dismiss-reporter-dark-390.png",
+        "state": "dark",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "dc9fdf92b8c7f3720194bcfdb5c8925a3063c18b0402c090b8ddb1c02e074dd9"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/confirm-reporter-light-1440.png",
+        "state": "confirm-light",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "c64e914b9c113c50e3ceb61943cb05e28e5cf1dc93cdc37b3dd64d1d1fc369fe"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/confirm-reporter-light-768.png",
+        "state": "confirm-light",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "d6be27e0e5a2177ff6f4d4e250768b029b738585b49b2ec2edcaf335a6507d8b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/confirm-reporter-light-390.png",
+        "state": "confirm-light",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ad996cb1e30a960e153fafac846ee97aa17905912b9294564e43a0beb5172504"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/confirm-reporter-dark-1440.png",
+        "state": "confirm-dark",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "56b00c5f057cebf870573e74983473e68e0a77258a22e7e4ec2c76c7c42e4763"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/confirm-reporter-dark-768.png",
+        "state": "confirm-dark",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "01697e3b4d77349383a3c8c6e79199a70a64c552d122439ee4946d8da2567291"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/confirm-reporter-dark-390.png",
+        "state": "confirm-dark",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "6cbba88460ba3aa635382c2e68aa3cf2c5df282549f53a46ff79835b67fc340b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-REPORTER-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-REPORTER-light-1440.png",
+        "state": "p2-detail-light",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "67e27b37472d1587e01b18f9a49c4937255cb45ec96b1d518811ab8c97035907"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-REPORTER-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-REPORTER-light-768.png",
+        "state": "p2-detail-light",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "21742b9c353de7ec12f18f62046d442200eaf358de40e1a2f913ebd5ffa590e3"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-REPORTER-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-REPORTER-light-390.png",
+        "state": "p2-detail-light",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "a6627452d1c7d0309c8195b8c32874ff072d86a10c8f323a555d9649f660cb9e"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-REPORTER-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-REPORTER-dark-1440.png",
+        "state": "p2-detail-dark",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "72804f5207a66e8976abea80132001230d2f9fd0092e1713d1925eee928a4efa"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-REPORTER-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-REPORTER-dark-768.png",
+        "state": "p2-detail-dark",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "d7f18e4a5db2a3a35ab69680e88448879e466ebd8f501ef0093f488b64e964d0"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-REPORTER-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-REPORTER-dark-390.png",
+        "state": "p2-detail-dark",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ba37459d53859f6057005d141b766f0b179406d030054876e6421ef3fa1ef79e"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-REPORTER-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-REPORTER-light-1440.png",
+        "state": "p2-chat-light",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "69b45c7f23b19ed6178552dfd681d65be7b144943de2a740f97723118c3d5fc1"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-REPORTER-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-REPORTER-light-768.png",
+        "state": "p2-chat-light",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "a05da66127177c7ea2a5d5063702e10f40bd3ed6c2abb1c65c74dc5630f2d76c"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-REPORTER-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-REPORTER-light-390.png",
+        "state": "p2-chat-light",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "0445e0cd43851e1edc475086a395d5bc10ece9275826187bc81260814c6afd5c"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-REPORTER-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-REPORTER-dark-1440.png",
+        "state": "p2-chat-dark",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "471bdb3a0c1678495a1287f68d4a31e9f9dae221e40d51d4d4bcf12b030ca979"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-REPORTER-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-REPORTER-dark-768.png",
+        "state": "p2-chat-dark",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "76f342a7c2db2aa7efd0d3494b6ad98375b2ae4cbdf1a5509d7f897449d75b96"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-REPORTER-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-REPORTER-dark-390.png",
+        "state": "p2-chat-dark",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "f93fcfaac8766f97ea6c8be8cdaea0777891186dd46433ea418e238c84d985ad"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-tasks-light-1440.png",
+        "state": "default",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "c5ddc484dc78bb56cf687ff3e0789814a1d1d35f61a22d4640acf5c700b8b228"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-list-light-768.png",
+        "state": "default",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "6f13e2880c0b3880ccc28154b31ab47db6311993b125cb237e82d1a5249721d7"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-list-light-390.png",
+        "state": "default",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "7773f62654ab3ebbd5304b006980ec72e88fc5a6bf8a74e2fe0185205f037193"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-tasks-dark-1440.png",
+        "state": "dark",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "355ce7ac56175aa8406140f637ebfe31f877c0f2cacdcbff3eeca0ad53d1a45f"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-list-dark-768.png",
+        "state": "dark",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "528f5289eb8baccf36baee0b60dd746e22f624e96869302cd6321904c9ad39b7"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-list-dark-390.png",
+        "state": "dark",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "2762ed8d2aaaaef5dffc6539835dbc37dcdc0e5ce9160b238b694be93cb855e8"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-notice-tasks-light-1440.png",
+        "state": "notice-light",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "a327028db7855026d28555499edc4883ae51a97770feedaf004adcbf2191d712"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-notice-tasks-light-768.png",
+        "state": "notice-light",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "e2a3cfbeb8dd7f7cac30564511de0e1fac1bb9df2f2e9e66bf1f46bd38d6925c"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-notice-tasks-light-390.png",
+        "state": "notice-light",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "5750f852fe53b339b3dc62c6fd04b7d68ee6a1e91e0d68f1b8827ac761905748"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-tasks-light-768.png",
+        "state": "detail-light",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "a5ccc1c388da57681cc14437ba43d2432bce743a7e0e926e01aa2c4ffb1eebc2"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-tasks-light-390.png",
+        "state": "detail-light",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "e88df5cfe134b6e5e4393f1bbba9c72ec53124610b663a8a56076d435f1e9d5d"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-notice-tasks-dark-1440.png",
+        "state": "notice-dark",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "ef02d59cf6c6fd941647736218f1cfba870b75473656de3eaa07bdd57ce8a89f"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-notice-tasks-dark-768.png",
+        "state": "notice-dark",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "4da4eb63ebc75eec839487001e8af7a40b92b0efb47a1969ce4fed9f3c9b4658"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-notice-tasks-dark-390.png",
+        "state": "notice-dark",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "81c3da43c343d0ffc74164e5dbebcebb66ab4222ca4a7cae3277ec6e78eddc83"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-tasks-dark-768.png",
+        "state": "detail-dark",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "1573c6486d0bd8eea4bcb71715e4f4c48c57d26eca2f27afe916c1c0f75341ff"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-tasks-dark-390.png",
+        "state": "detail-dark",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "b6c0054954963adf004f7bb8d860a961369b2443e27993dae865812c3a4812ee"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-heading-no-outline-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-heading-no-outline-1440.png",
+        "state": "task-title-focus",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "0161746def1996b77b71039efc6ee6ad2feed5f18959902ee802a8e703a4f491"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-heading-no-outline-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-heading-no-outline-390.png",
+        "state": "task-title-focus",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "ce6900e2fb29df3144266b8201611cc4613fbbe69154d8fac39cd77717206291"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-button-keyboard-focus-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-button-keyboard-focus-1440.png",
+        "state": "task-control-focus",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "9aa41e046fef2b8cd90c77e0d7fdd36bb761df5cf6f59ca66fbeac70249cf4e4"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-button-keyboard-focus-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-button-keyboard-focus-390.png",
+        "state": "task-control-focus",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "242e3f6cbb19eda158df215e0271f166e0ef3cc1ffc813e584f2f863fc639970"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/worker-task-without-duty-banner-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-task-without-duty-banner-1440.png",
+        "state": "no-duty-banner",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "41eefeb4aa5706522461c7d7299ebb058e5ccd9f8ce875bb6b4fd89123796758"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/worker-task-without-duty-banner-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-task-without-duty-banner-390.png",
+        "state": "no-duty-banner",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "e6f632253f59829a99ff1e2cf83100c3ba69cd20b390ab8b56c48cc1bec1bf66"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/worker-task-linked-emergency-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-task-linked-emergency-1440.png",
+        "state": "linked-emergency-preserved",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "bd89a3d4c728391531930338e48474d9c6f5b4418513bb540c04ca17d640e90d"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/worker-task-linked-emergency-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-task-linked-emergency-390.png",
+        "state": "linked-emergency-preserved",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "ce6900e2fb29df3144266b8201611cc4613fbbe69154d8fac39cd77717206291"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-WORKER-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-WORKER-light-1440.png",
+        "state": "p2-detail-light",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "808f349e902081231da175f267cfe3ba6154a7b24fdca4cf552d29af902b57ff"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-WORKER-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-WORKER-light-768.png",
+        "state": "p2-detail-light",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "c099c6d2fd01a98c4f44f96e8d024824a82929a1d1952f0ad8f526ed92462003"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-WORKER-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-WORKER-light-390.png",
+        "state": "p2-detail-light",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "8beb4b7a73a61819165dde35bfcd062196150641d7770bb2f01cb4b03e70bd5e"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-WORKER-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-WORKER-dark-1440.png",
+        "state": "p2-detail-dark",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "1a6129cc8d9092b6377fb230785de2362037b00541e6cab53261ada5d8d3d31b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-WORKER-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-WORKER-dark-768.png",
+        "state": "p2-detail-dark",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "ff3037627022f312deba0c8c3b95e45d9d638a6cd2b2cb00ae02586e136d1fa9"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-detail-WORKER-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-detail-WORKER-dark-390.png",
+        "state": "p2-detail-dark",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "44868d73db2cd710daa0ebe951938aaadbc373f251f65f995fff96a12c6c5131"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-WORKER-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-WORKER-light-1440.png",
+        "state": "p2-chat-light",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "743b45c780929ae55e16867061e0dccd2594715df7904be31dd081d44527eaf3"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-WORKER-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-WORKER-light-768.png",
+        "state": "p2-chat-light",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "b81281b09747cf178359a2a9e72586d7285b731de2780b0c11a429cf2f78d3f2"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-WORKER-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-WORKER-light-390.png",
+        "state": "p2-chat-light",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "4f4783caa0fbd851337a217d238ac76c7b10005ab10cf3305153351bc158f14c"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-WORKER-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-WORKER-dark-1440.png",
+        "state": "p2-chat-dark",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "478ca9493577b92fb5c0a6e3be0556f51ff09e1ee786bf893e76c6496c260ac8"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-WORKER-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-WORKER-dark-768.png",
+        "state": "p2-chat-dark",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "e37074d44f910aac077743dbd9498bc3b57aeaac19c2fc96ada0a07632a8369a"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/窄屏首屏修正/视觉截图/p2-chat-WORKER-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/p2-chat-WORKER-dark-390.png",
+        "state": "p2-chat-dark",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "835fd6fd3128da3b7b321fbbc82f4ace36ea114e33b2c0650e19fc7dc3d1da8b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-hazard-list-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-hazard-list-light-1440.png",
+        "state": "v14-hazard-list-light",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "112968f54ffb663af3ec3bfb7755dc5643b8fb6591765ec271e99e0e8c61a55b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-hazard-list-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-hazard-list-light-768.png",
+        "state": "v14-hazard-list-light",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "b6f4d7028fcc9f63ab912ca01b6bdf9c18a3af3e00920b0bfa191cac5865bbef"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-hazard-list-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-hazard-list-light-390.png",
+        "state": "v14-hazard-list-light",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "e6f632253f59829a99ff1e2cf83100c3ba69cd20b390ab8b56c48cc1bec1bf66"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-hazard-list-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-hazard-list-dark-1440.png",
+        "state": "v14-hazard-list-dark",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "dd72581433f60172822408aabe96bbe5e23e9a02ecd7e942d4a0cdab613bd8e1"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-hazard-list-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-hazard-list-dark-768.png",
+        "state": "v14-hazard-list-dark",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "528f5289eb8baccf36baee0b60dd746e22f624e96869302cd6321904c9ad39b7"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-hazard-list-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-hazard-list-dark-390.png",
+        "state": "v14-hazard-list-dark",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "6e8931b3b34070405f7799bd270ffb539a16aa3865a8de79c4a7375aaa9d2262"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-completion-light-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-completion-light-1440.png",
+        "state": "v14-completion-light",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "51ca530f806a5c050c8de026a00cd8811f2ad80e101e24e76236c44faf5e3513"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-completion-light-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-completion-light-768.png",
+        "state": "v14-completion-light",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "4ce45447eb9fbb83720aed62ac8e69d7bda3dbe8b7e29d735621b53400901f1c"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-completion-light-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-completion-light-390.png",
+        "state": "v14-completion-light",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "aca7704e3d297a70f93aeac2e7e61849e23abcce99d89f817e2617f46caca6b6"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-completion-dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-completion-dark-1440.png",
+        "state": "v14-completion-dark",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "86d3ed41d0be69d30632dae223a444362282d73e77275b994eb291725c2b8ef3"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-completion-dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-completion-dark-768.png",
+        "state": "v14-completion-dark",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "ce7c2fc8483128d54cb00d1ecba548a5aead37adabafa332d3f3e30864a588db"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/v14-completion-dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/v14-completion-dark-390.png",
+        "state": "v14-completion-dark",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "7248fdf8a4b5dfa07659b92dc3927c335c74b4b614d91ecddfd28deb41bb970b"
+      }
+    ]
+  },
+  {
+    "feature": "archive/auth",
+    "changed": [
+      "docs/ui-assets.md"
+    ],
+    "missing": [],
+    "refreshed": []
+  },
+  {
+    "feature": "archive/category",
+    "changed": [
+      "docs/ui-assets.md",
+      "repair-web/src/views/worker/WorkerTasksView.vue",
+      "repair-web/src/views/user/OrderRow.vue",
+      "docs/pending-specs/OrderRow.md"
+    ],
+    "missing": [],
+    "refreshed": [
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-1440.png",
+        "state": "default",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "e341ebec7e903f71871009021b1d01b47d6fa0fe793a2ff91c599521c97586dd"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-768.png",
+        "state": "default",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "b0d236b0ea68e3a928adb17d868f4751fac7421f00c4602ddc5551f3f1687355"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-390.png",
+        "state": "default",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "2732f1bfb387bb40511df58ad7dad24aad4625bfe53eb86b868430135d6ca539"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-notices-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-notices-1440.png",
+        "state": "notices",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "914d39cfb3e3d2c2c3ff0bbc20567db834e81b9cab138a2bcb8661a111422bda"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-notices-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-notices-768.png",
+        "state": "notices",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "829914af018773c785242de9dd45c777f7bb1a58a3fcf1ad11c426ab8c17750b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-notices-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-notices-390.png",
+        "state": "notices",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "492b0afd58a6d0ff1049de59f81cf4e9de02f5cae62a4c025391d17dea8a478f"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-forbidden-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-forbidden-1440.png",
+        "state": "forbidden",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "2f369f73c660729781a592e92ff638794868f897e65f63ab0243bd94b41f0cd2"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-forbidden-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-forbidden-768.png",
+        "state": "forbidden",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "459f7648b7054ee2edbf4293d4a1c11d692dcb6841b77cad0cc2d05e6e684062"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-forbidden-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-forbidden-390.png",
+        "state": "forbidden",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "610c2cc124d434c5e627a815ee34732d5da99f2fcc192e1c2f66314560c26eb3"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-heading-no-outline-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-heading-no-outline-1440.png",
+        "state": "detail-heading-auto-focus",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "0161746def1996b77b71039efc6ee6ad2feed5f18959902ee802a8e703a4f491"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-heading-no-outline-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-heading-no-outline-390.png",
+        "state": "detail-heading-auto-focus",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "ce6900e2fb29df3144266b8201611cc4613fbbe69154d8fac39cd77717206291"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-button-keyboard-focus-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-button-keyboard-focus-1440.png",
+        "state": "detail-action-keyboard-focus",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "9aa41e046fef2b8cd90c77e0d7fdd36bb761df5cf6f59ca66fbeac70249cf4e4"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-button-keyboard-focus-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-button-keyboard-focus-390.png",
+        "state": "detail-action-keyboard-focus",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "242e3f6cbb19eda158df215e0271f166e0ef3cc1ffc813e584f2f863fc639970"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/worker-task-without-duty-banner-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-task-without-duty-banner-1440.png",
+        "state": "duty-banner-removed",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "41eefeb4aa5706522461c7d7299ebb058e5ccd9f8ce875bb6b4fd89123796758"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/worker-task-without-duty-banner-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-task-without-duty-banner-390.png",
+        "state": "duty-banner-removed",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "e6f632253f59829a99ff1e2cf83100c3ba69cd20b390ab8b56c48cc1bec1bf66"
+      }
+    ]
+  },
+  {
+    "feature": "archive/dispatch",
+    "changed": [
+      "docs/pending-specs/OrderRow.md",
+      "docs/ui-assets.md",
+      "repair-web/e2e/progress.spec.ts",
+      "repair-web/src/views/user/OrderRow.vue",
+      "repair-web/src/views/user/UserOrdersView.vue",
+      "repair-web/src/views/worker/WorkerTasksView.vue"
+    ],
+    "missing": [],
+    "refreshed": [
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-1440.png",
+        "state": "default",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "e341ebec7e903f71871009021b1d01b47d6fa0fe793a2ff91c599521c97586dd"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-768.png",
+        "state": "default",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "b0d236b0ea68e3a928adb17d868f4751fac7421f00c4602ddc5551f3f1687355"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-390.png",
+        "state": "default",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "2732f1bfb387bb40511df58ad7dad24aad4625bfe53eb86b868430135d6ca539"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-notices-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-notices-1440.png",
+        "state": "notices",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "914d39cfb3e3d2c2c3ff0bbc20567db834e81b9cab138a2bcb8661a111422bda"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-notices-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-notices-768.png",
+        "state": "notices",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "829914af018773c785242de9dd45c777f7bb1a58a3fcf1ad11c426ab8c17750b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-notices-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-notices-390.png",
+        "state": "notices",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "492b0afd58a6d0ff1049de59f81cf4e9de02f5cae62a4c025391d17dea8a478f"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-forbidden-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-forbidden-1440.png",
+        "state": "forbidden",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "2f369f73c660729781a592e92ff638794868f897e65f63ab0243bd94b41f0cd2"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-forbidden-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-forbidden-768.png",
+        "state": "forbidden",
+        "width": 768,
+        "route": "/worker/tasks",
+        "sha256": "459f7648b7054ee2edbf4293d4a1c11d692dcb6841b77cad0cc2d05e6e684062"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/dispatch/worker-tasks-forbidden-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/dispatch/worker-tasks-forbidden-390.png",
+        "state": "forbidden",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "610c2cc124d434c5e627a815ee34732d5da99f2fcc192e1c2f66314560c26eb3"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/emergency/repair-complete-selection-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/emergency/repair-complete-selection-1440.png",
+        "state": "repair-complete-selection",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "2bae96761de2c4c25b3cb94e24d74795e0849156853d5d9ecddab685cb48b6eb"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/emergency/repair-complete-linked-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/emergency/repair-complete-linked-1440.png",
+        "state": "repair-complete-linked",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "7eb91c411837a3c1d72e12c08b57a99da12d95b9bf8ca644b780f601de4204d2"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-heading-no-outline-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-heading-no-outline-1440.png",
+        "state": "detail-heading-auto-focus",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "0161746def1996b77b71039efc6ee6ad2feed5f18959902ee802a8e703a4f491"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-heading-no-outline-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-heading-no-outline-390.png",
+        "state": "detail-heading-auto-focus",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "ce6900e2fb29df3144266b8201611cc4613fbbe69154d8fac39cd77717206291"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-button-keyboard-focus-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-button-keyboard-focus-1440.png",
+        "state": "detail-action-keyboard-focus",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "9aa41e046fef2b8cd90c77e0d7fdd36bb761df5cf6f59ca66fbeac70249cf4e4"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/task-button-keyboard-focus-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/task-button-keyboard-focus-390.png",
+        "state": "detail-action-keyboard-focus",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "242e3f6cbb19eda158df215e0271f166e0ef3cc1ffc813e584f2f863fc639970"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/worker-task-without-duty-banner-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-task-without-duty-banner-1440.png",
+        "state": "duty-banner-removed",
+        "width": 1440,
+        "route": "/worker/tasks",
+        "sha256": "41eefeb4aa5706522461c7d7299ebb058e5ccd9f8ce875bb6b4fd89123796758"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/视觉截图/worker-task-without-duty-banner-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/notification/worker-task-without-duty-banner-390.png",
+        "state": "duty-banner-removed",
+        "width": 390,
+        "route": "/worker/tasks",
+        "sha256": "e6f632253f59829a99ff1e2cf83100c3ba69cd20b390ab8b56c48cc1bec1bf66"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/default-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/default-1440.png",
+        "state": "default",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "368548e7e7822b1f61387e8eb25554d79041fc23aa0f354c994f6fb80cd8f2e9"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/default-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/default-768.png",
+        "state": "default",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "2a47709ef29266a4f3ee2ab0f0cbf141974ee7e1016eccecf1425592932ef18b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/default-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/default-390.png",
+        "state": "default",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ad89f5308faeb145e47eb2fc8d10d8c1fa36b41e6a845e6277823cf6dd3081ab"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/emergency-matrix/supplement-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/emergency-matrix/supplement-1440.png",
+        "state": "supplement",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "f15bee5e5e83941eb48247ed23a911c869270bb1915ff1749e3c2ff90e13fba1"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/emergency-matrix/supplement-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/emergency-matrix/supplement-768.png",
+        "state": "supplement",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "8d728ec40cc8e90875ebb58b8b7e94533d23592366cbb2b7a4e2077f083791ab"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/emergency-matrix/supplement-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/emergency-matrix/supplement-390.png",
+        "state": "supplement",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "16524401741bb9c1e156888a67f47f18fe9c014bb2ea55dec301a3f0aaa3efb5"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/detail-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/detail-1440.png",
+        "state": "detail",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "e919a123a21d9a7b8ac4c792e92e5dca30ef587e58ee51efe321738edcfc17e8"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/detail-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/detail-768.png",
+        "state": "detail",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "4fa9ab4ea675a909adb6c94212860cfcdd722152f4e42695617565d6d6efebce"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/detail-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/detail-390.png",
+        "state": "detail",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "a8a442d8a580f6373b452a9617c75a05cd9efe6ef5dc2a0b4ffd651a40f73776"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/empty-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/empty-1440.png",
+        "state": "empty",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/empty-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/empty-768.png",
+        "state": "empty",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/empty-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/empty-390.png",
+        "state": "empty",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/error-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/error-1440.png",
+        "state": "error",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "299fa6ff98bd1956b86851f7ad1e6eee79a9b725b5dacc23947bb8a515193717"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/error-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/error-768.png",
+        "state": "error",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "991c9bab5448511b4c7e7a9ea46cd6a8b65068351b11df383ae2eb59442e6460"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/error-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/error-390.png",
+        "state": "error",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "f82683f26be485815c2be7e65a2d843a573fcedc427aba619085627cdc1f54a1"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/acceptance/待确认-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/acceptance/待确认-1440.png",
+        "state": "confirmation",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "3d9945019806030523ec34cc13b7b7a77535ff7e01a009632544cd7b2724d010"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/acceptance/待确认-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/acceptance/待确认-390.png",
+        "state": "confirmation",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "bd7184f3fd6f66852779a8e9425889879a05d4b9b89aea3c6169be4e0f842bc9"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/acceptance/填写返工原因-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/acceptance/填写返工原因-1440.png",
+        "state": "rework",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "34915350a52deff85f6763fa891feec57b4149213bce18de33464e23a50abdc9"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/acceptance/填写返工原因-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/acceptance/填写返工原因-390.png",
+        "state": "rework",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "62c8987e713cc04b73fc4fb0a94b572ea324c081031e35e6a0ab91ee9001f5a3"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/acceptance/暂停自动确认-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/acceptance/暂停自动确认-1440.png",
+        "state": "hazard-active",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "b8befc818172ff960a78970b4075cfd31e00622e1661199818ca3c2512de3c2f"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/acceptance/暂停自动确认-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/acceptance/暂停自动确认-390.png",
+        "state": "hazard-active",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "00986ba8543bef198111fb77776c7cb381912922447d267cdd053436e5535f4d"
+      }
+    ]
+  },
+  {
+    "feature": "archive/progress",
+    "changed": [
+      "docs/ui-assets.md",
+      "repair-web/src/views/user/OrderRow.vue",
+      "repair-web/src/views/user/UserOrdersView.vue",
+      "repair-web/e2e/progress.spec.ts",
+      "docs/pending-specs/OrderRow.md"
+    ],
+    "missing": [],
+    "refreshed": [
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/default-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/default-1440.png",
+        "state": "default",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "368548e7e7822b1f61387e8eb25554d79041fc23aa0f354c994f6fb80cd8f2e9"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/default-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/default-768.png",
+        "state": "default",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "2a47709ef29266a4f3ee2ab0f0cbf141974ee7e1016eccecf1425592932ef18b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/default-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/default-390.png",
+        "state": "default",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ad89f5308faeb145e47eb2fc8d10d8c1fa36b41e6a845e6277823cf6dd3081ab"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/detail-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/detail-1440.png",
+        "state": "detail",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "e919a123a21d9a7b8ac4c792e92e5dca30ef587e58ee51efe321738edcfc17e8"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/detail-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/detail-768.png",
+        "state": "detail",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "4fa9ab4ea675a909adb6c94212860cfcdd722152f4e42695617565d6d6efebce"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/detail-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/detail-390.png",
+        "state": "detail",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "a8a442d8a580f6373b452a9617c75a05cd9efe6ef5dc2a0b4ffd651a40f73776"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/dark-1440.png",
+        "state": "dark",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "2de891881385af14e8470326fcc5c39435bf5cda5de58c7e8c6deeeef2fb46a7"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/dark-768.png",
+        "state": "dark",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "fea743f0f707d22888d861929594f652ab0cfdd1c8e4a4c68a3e7c915db70f9a"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/dark-390.png",
+        "state": "dark",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "07e6c1d60fd6f6d8a8da895efc694359645a415dda10ecf1a23753534bd00ad1"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/pending-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/pending-1440.png",
+        "state": "pending",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "b58c7b06c000b78bc69311b27f576170dfdc6f5217a002d6be999d0850cba796"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/pending-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/pending-768.png",
+        "state": "pending",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "6a960d04b6070dff3669bce094532978c5a59f7597b45a4749187396553fc0e9"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/pending-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/pending-390.png",
+        "state": "pending",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "58af3d8fa0661eeb2574ae52938a3baab03398a6f04f8d5afe02206be1ebfdab"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/empty-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/empty-1440.png",
+        "state": "empty",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/empty-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/empty-768.png",
+        "state": "empty",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/empty-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/empty-390.png",
+        "state": "empty",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/error-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/error-1440.png",
+        "state": "error",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "299fa6ff98bd1956b86851f7ad1e6eee79a9b725b5dacc23947bb8a515193717"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/error-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/error-768.png",
+        "state": "error",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "991c9bab5448511b4c7e7a9ea46cd6a8b65068351b11df383ae2eb59442e6460"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/error-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/error-390.png",
+        "state": "error",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "f82683f26be485815c2be7e65a2d843a573fcedc427aba619085627cdc1f54a1"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/history-empty-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/history-empty-1440.png",
+        "state": "history-empty",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "440a7aee67b8f081aa43f7b8ac64075a9759b719f24cd1f6a3f6e615505b6887"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/history-empty-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/history-empty-768.png",
+        "state": "history-empty",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "ed0e2fa8252378a0ecac54724c71377e4aabafb0ce89e4f840058cf301f9b305"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/history-empty-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/history-empty-390.png",
+        "state": "history-empty",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "91b9ffbef0886a801de6943cbc20befe2d79fc2f2c3c598c064164be2ea9e914"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/status-empty-stable-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/status-empty-stable-1440.png",
+        "state": "status-empty-stable",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "94ea95d6f2e55b45920a442c1f091ca6de6598826dd38f92aa7c7d9b293d7eec"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/calendar-zh-cn-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/calendar-zh-cn-1440.png",
+        "state": "calendar-zh-cn",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "87530c654d9a67860e576523f037530445dd08bc776f12da1541000855231e0d"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/calendar-zh-cn-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/calendar-zh-cn-768.png",
+        "state": "calendar-zh-cn",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "d2ddf6eba523baec859385c9e59777b6ae08dbd70c84d7d5ed6d44189969d055"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/calendar-zh-cn-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/calendar-zh-cn-390.png",
+        "state": "calendar-zh-cn",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ca7bb426be27b18b85cfa1b4fa9b3944b9ed71288941b6d324a02ed03f0d27d0"
+      }
+    ]
+  },
+  {
+    "feature": "archive/report",
+    "changed": [
+      "docs/ui-assets.md",
+      "repair-web/src/views/user/UserOrdersView.vue",
+      "repair-web/src/views/user/OrderRow.vue",
+      "repair-web/e2e/progress.spec.ts",
+      "docs/pending-specs/OrderRow.md"
+    ],
+    "missing": [],
+    "refreshed": [
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/default-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/default-1440.png",
+        "state": "default",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "368548e7e7822b1f61387e8eb25554d79041fc23aa0f354c994f6fb80cd8f2e9"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/default-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/default-768.png",
+        "state": "default",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "2a47709ef29266a4f3ee2ab0f0cbf141974ee7e1016eccecf1425592932ef18b"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/default-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/default-390.png",
+        "state": "default",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ad89f5308faeb145e47eb2fc8d10d8c1fa36b41e6a845e6277823cf6dd3081ab"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/detail-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/detail-1440.png",
+        "state": "detail",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "e919a123a21d9a7b8ac4c792e92e5dca30ef587e58ee51efe321738edcfc17e8"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/detail-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/detail-768.png",
+        "state": "detail",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "4fa9ab4ea675a909adb6c94212860cfcdd722152f4e42695617565d6d6efebce"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/detail-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/detail-390.png",
+        "state": "detail",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "a8a442d8a580f6373b452a9617c75a05cd9efe6ef5dc2a0b4ffd651a40f73776"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/dark-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/dark-1440.png",
+        "state": "dark",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "2de891881385af14e8470326fcc5c39435bf5cda5de58c7e8c6deeeef2fb46a7"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/dark-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/dark-768.png",
+        "state": "dark",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "fea743f0f707d22888d861929594f652ab0cfdd1c8e4a4c68a3e7c915db70f9a"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/dark-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/dark-390.png",
+        "state": "dark",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "07e6c1d60fd6f6d8a8da895efc694359645a415dda10ecf1a23753534bd00ad1"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/pending-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/pending-1440.png",
+        "state": "pending",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "b58c7b06c000b78bc69311b27f576170dfdc6f5217a002d6be999d0850cba796"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/pending-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/pending-768.png",
+        "state": "pending",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "6a960d04b6070dff3669bce094532978c5a59f7597b45a4749187396553fc0e9"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/pending-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/pending-390.png",
+        "state": "pending",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "58af3d8fa0661eeb2574ae52938a3baab03398a6f04f8d5afe02206be1ebfdab"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/empty-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/empty-1440.png",
+        "state": "empty",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/empty-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/empty-768.png",
+        "state": "empty",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/empty-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/empty-390.png",
+        "state": "empty",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/error-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/error-1440.png",
+        "state": "error",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "299fa6ff98bd1956b86851f7ad1e6eee79a9b725b5dacc23947bb8a515193717"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/error-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/error-768.png",
+        "state": "error",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "991c9bab5448511b4c7e7a9ea46cd6a8b65068351b11df383ae2eb59442e6460"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/error-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/error-390.png",
+        "state": "error",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "f82683f26be485815c2be7e65a2d843a573fcedc427aba619085627cdc1f54a1"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/history-empty-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/history-empty-1440.png",
+        "state": "history-empty",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "440a7aee67b8f081aa43f7b8ac64075a9759b719f24cd1f6a3f6e615505b6887"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/history-empty-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/history-empty-768.png",
+        "state": "history-empty",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "ed0e2fa8252378a0ecac54724c71377e4aabafb0ce89e4f840058cf301f9b305"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/history-empty-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/history-empty-390.png",
+        "state": "history-empty",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "91b9ffbef0886a801de6943cbc20befe2d79fc2f2c3c598c064164be2ea9e914"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/status-empty-stable-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/status-empty-stable-1440.png",
+        "state": "status-empty-stable",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "94ea95d6f2e55b45920a442c1f091ca6de6598826dd38f92aa7c7d9b293d7eec"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/calendar-zh-cn-1440.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/calendar-zh-cn-1440.png",
+        "state": "calendar-zh-cn",
+        "width": 1440,
+        "route": "/user/orders/:id?",
+        "sha256": "87530c654d9a67860e576523f037530445dd08bc776f12da1541000855231e0d"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/calendar-zh-cn-768.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/calendar-zh-cn-768.png",
+        "state": "calendar-zh-cn",
+        "width": 768,
+        "route": "/user/orders/:id?",
+        "sha256": "d2ddf6eba523baec859385c9e59777b6ae08dbd70c84d7d5ed6d44189969d055"
+      },
+      {
+        "prior": ".BearWhite/sdlc-workflow/build/notification/证据/V14维修完成证据与任务栏/历史同状态截图/progress/calendar-zh-cn-390.png",
+        "current": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/progress/calendar-zh-cn-390.png",
+        "state": "calendar-zh-cn",
+        "width": 390,
+        "route": "/user/orders/:id?",
+        "sha256": "ca7bb426be27b18b85cfa1b4fa9b3944b9ed71288941b6d324a02ed03f0d27d0"
+      }
+    ]
+  },
+  {
+    "feature": "archive/users",
+    "changed": [
+      "docs/ui-assets.md"
+    ],
+    "missing": [],
+    "refreshed": []
+  }
+]

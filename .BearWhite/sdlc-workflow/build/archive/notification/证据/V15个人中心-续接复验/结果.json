@@ -1,0 +1,55 @@
+{
+  "suite": "个人中心三角色合成浏览器独立验收",
+  "runAt": "2026-12-28T03:19:51.233Z",
+  "scope": "本机运行的前端、全业务 HTTP 和 WS 拦截、不触及业务数据",
+  "results": [
+    {
+      "key": "desktop-user",
+      "passed": true
+    },
+    {
+      "key": "desktop-worker",
+      "passed": true
+    },
+    {
+      "key": "desktop-admin",
+      "passed": true
+    },
+    {
+      "key": "mobile-user-390",
+      "passed": true
+    },
+    {
+      "key": "mobile-user-320",
+      "passed": true
+    },
+    {
+      "key": "mobile-worker-390",
+      "passed": true
+    },
+    {
+      "key": "mobile-worker-320",
+      "passed": true
+    },
+    {
+      "key": "desktop-avatar-entry",
+      "passed": true
+    },
+    {
+      "key": "deep-link-user",
+      "passed": true
+    },
+    {
+      "key": "deep-link-worker",
+      "passed": true
+    },
+    {
+      "key": "transient-profile-user",
+      "passed": true
+    },
+    {
+      "key": "transient-profile-worker",
+      "passed": true
+    }
+  ]
+}

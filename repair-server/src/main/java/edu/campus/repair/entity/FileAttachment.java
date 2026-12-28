@@ -14,6 +14,9 @@ public class FileAttachment {
     private String mime;
     private int sizeBytes;
     private String state;
+    private String stage;
+    private Long repairLogId;
+    private Integer repairVersion;
     private Instant createdAt;
     private Instant expiresAt;
 }

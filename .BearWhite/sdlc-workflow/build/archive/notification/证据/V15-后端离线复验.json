@@ -1,0 +1,443 @@
+{
+  "version": "V15",
+  "scope": "Maven 离线、Spring MockMvc 与 test profile H2 内存库，无运行库业务读写或测试数据注入",
+  "command": "mvn -o -Dtest=ProfileControllerTest,TicketQueryTest,AuthControllerTest,LocalDemoSeedRunnerTest,ArchitectureTest,TicketChatTest,TicketAcceptanceTest,NotificationFeedTest test checkstyle:check",
+  "completedAt": "2026-12-27T23:57:48+08:00",
+  "totals": {
+    "collected": 74,
+    "passed": 73,
+    "skipped": 1,
+    "errors": 0,
+    "failures": 0,
+    "checkstyleViolations": 0
+  },
+  "scopeClarifications": [
+    "旧性能开关 progress.performance 未启用；不对真实性能作结论。",
+    "首轮唯一断言失败为请求不存在的 URL；项目原通配异常处理返回500。已改为对存在的本人接口传 userId，严格拒绝 400。",
+    "未使用正式 MySQL 做业务图/联系方式写入。真实数据库迁移与后端运行由独立部署流程报告。"
+  ],
+  "suites": [
+    {
+      "suite": "ProfileControllerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "invalidImageDoesNotReplaceAvatar",
+          "skipped": false
+        },
+        {
+          "name": "contactChangesOnlyAllowListedFields",
+          "skipped": false
+        },
+        {
+          "name": "privateIdentityForThreeRoles",
+          "skipped": false
+        },
+        {
+          "name": "avatarIsNormalizedReplacedAndPrivate",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "TicketQueryTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "methods": [
+        {
+          "name": "performance",
+          "skipped": true
+        },
+        {
+          "name": "detail",
+          "skipped": false
+        },
+        {
+          "name": "list",
+          "skipped": false
+        },
+        {
+          "name": "history",
+          "skipped": false
+        },
+        {
+          "name": "activeAndHistoryPartitionBeforePaging",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "AuthControllerTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "wrongPasswordReturns40101",
+          "skipped": false
+        },
+        {
+          "name": "loginAndMe",
+          "skipped": false
+        },
+        {
+          "name": "tokenMissingFromAllowlistIsRejected",
+          "skipped": false
+        },
+        {
+          "name": "firstLoginIsRestrictedToPasswordChange",
+          "skipped": false
+        },
+        {
+          "name": "logoutReturnsUnifiedResponse",
+          "skipped": false
+        },
+        {
+          "name": "nonAdminCannotAccessAdminApi(String)[1]",
+          "skipped": false
+        },
+        {
+          "name": "nonAdminCannotAccessAdminApi(String)[2]",
+          "skipped": false
+        },
+        {
+          "name": "roleGetsOwnPermissionsAndDataScope(String, DataScope, List)[1]",
+          "skipped": false
+        },
+        {
+          "name": "roleGetsOwnPermissionsAndDataScope(String, DataScope, List)[2]",
+          "skipped": false
+        },
+        {
+          "name": "roleGetsOwnPermissionsAndDataScope(String, DataScope, List)[3]",
+          "skipped": false
+        },
+        {
+          "name": "changePasswordInvalidatesOldPassword",
+          "skipped": false
+        },
+        {
+          "name": "loginStoresTokenInAllowlist",
+          "skipped": false
+        },
+        {
+          "name": "adminIsNotForbiddenFromAdminArea",
+          "skipped": false
+        },
+        {
+          "name": "logoutRemovesTokenFromAllowlist",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "LocalDemoSeedRunnerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "acceptsOnlyLocalRepairMysql",
+          "skipped": false
+        },
+        {
+          "name": "requiresAnExplicitRuleForEachSuccessfulMigration",
+          "skipped": false
+        },
+        {
+          "name": "noMarkerNoRulesAcrossSupportedWorkingDirectories",
+          "skipped": false
+        },
+        {
+          "name": "repositoryRulesCoverMigrations",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "ArchitectureTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "controllerLayer",
+          "skipped": false
+        },
+        {
+          "name": "serviceLayer",
+          "skipped": false
+        },
+        {
+          "name": "mapperLayer",
+          "skipped": false
+        },
+        {
+          "name": "entityLayer",
+          "skipped": false
+        },
+        {
+          "name": "filterLayer",
+          "skipped": false
+        },
+        {
+          "name": "configLayer",
+          "skipped": false
+        },
+        {
+          "name": "utilLayer",
+          "skipped": false
+        },
+        {
+          "name": "commonLayer",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "TicketChatTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "messagesPersistAndOwnReadIsIndependentOfBell",
+          "skipped": false
+        },
+        {
+          "name": "imagesBindOnceAndLoseAccessOnReassignment",
+          "skipped": false
+        },
+        {
+          "name": "detailAndTimelineRespectWorkerAndReporterScope",
+          "skipped": false
+        },
+        {
+          "name": "pagedReadPreservesNewArrivalAndRollback",
+          "skipped": false
+        },
+        {
+          "name": "acceptsValidImageAboveTwoMibButRejectsOverFiveMib",
+          "skipped": false
+        },
+        {
+          "name": "roleChangesAndHistoricalConversationUseTheSameParticipantDefinition",
+          "skipped": false
+        },
+        {
+          "name": "currentParticipationAndTerminalStateAreEnforced",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "TicketAcceptanceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "batchHonorsExactDeadlineAndIsIdempotent",
+          "skipped": false
+        },
+        {
+          "name": "parallelAutomaticScansHaveOneWinner",
+          "skipped": false
+        },
+        {
+          "name": "allActiveProductionPhasesPauseButSimulationDoesNot",
+          "skipped": false
+        },
+        {
+          "name": "reworkReturnsToOriginalWorkerAndRestartsClock",
+          "skipped": false
+        },
+        {
+          "name": "conflictingConcurrentCommandsHaveOneWinner",
+          "skipped": false
+        },
+        {
+          "name": "manualAndAutomaticConfirmationHaveOneWinner",
+          "skipped": false
+        },
+        {
+          "name": "outsidersCannotMutateAcceptance",
+          "skipped": false
+        },
+        {
+          "name": "reworkAndAutomaticConfirmationHaveOneWinner",
+          "skipped": false
+        },
+        {
+          "name": "unresolvedProductionHazardPausesAutomaticAcceptance",
+          "skipped": false
+        },
+        {
+          "name": "reporterConfirmsOnce",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "NotificationFeedTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "concurrentSupplementWaitsForConsumerBeforeCoalescing",
+          "skipped": false
+        },
+        {
+          "name": "dismissOwnedReadIsSoftAndIdempotent",
+          "skipped": false
+        },
+        {
+          "name": "notificationTargetsUseTheirOwnCurrentPermissionScope",
+          "skipped": false
+        },
+        {
+          "name": "forgedAndCancelledSourceNeverCreateNotice",
+          "skipped": false
+        },
+        {
+          "name": "closedCaseCannotReplayFailedNotification",
+          "skipped": false
+        },
+        {
+          "name": "supplementalReopenPreservesIdentityAndVersion",
+          "skipped": false
+        },
+        {
+          "name": "generationAwareReadRejectsStaleAutomaticReadAndKeepsLegacyCompatibility",
+          "skipped": false
+        },
+        {
+          "name": "hiddenSupplementOnlyReappearsOnNewBusinessEvent",
+          "skipped": false
+        },
+        {
+          "name": "transferredHistoricalNoticeRedactsTicketAndOriginalKey",
+          "skipped": false
+        },
+        {
+          "name": "concurrentReadAndClearDoNotHideNewlyRead",
+          "skipped": false
+        },
+        {
+          "name": "leaseRecoveryLateAcknowledgementAndDuplicateAreSafe",
+          "skipped": false
+        },
+        {
+          "name": "emergencyLegacyAndFeedExcludeHiddenButKeepAudit",
+          "skipped": false
+        },
+        {
+          "name": "legacyMarkReadChangesOnlyTheOwnerOnce",
+          "skipped": false
+        },
+        {
+          "name": "emergencyHistoryUsesLiveDutyAndAdminPermission",
+          "skipped": false
+        },
+        {
+          "name": "readAllSnapshotDoesNotSwallowNewerNotice",
+          "skipped": false
+        },
+        {
+          "name": "unreadSupplementMergeAdvancesSequenceAndPreservesNewReminder",
+          "skipped": false
+        },
+        {
+          "name": "expiredCursorsForceFullSnapshot",
+          "skipped": false
+        },
+        {
+          "name": "rollbackAndBoundedRetryDoNotCreateGhosts",
+          "skipped": false
+        },
+        {
+          "name": "concurrentDeliveriesMaintainOneOrderedRevisionStream",
+          "skipped": false
+        },
+        {
+          "name": "clearReadRollbackKeepsNotificationsAndAuditUnchanged",
+          "skipped": false
+        },
+        {
+          "name": "feedDefaultsToTwenty",
+          "skipped": false
+        },
+        {
+          "name": "clearReadUsesReadRevisionAcrossAllPages",
+          "skipped": false
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/controller/ProfileController.java",
+      "sha256": "51063c44310c0dc6f83104410ac39bfcec61436a80cfc2496ab9862458c77012"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/SelfProfileService.java",
+      "sha256": "1d8326415e08ea2d15a9ad2d5bd42b5c2d653f27ae10d8f587caf87bbb74d80e"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/ProfileAvatarImage.java",
+      "sha256": "07e87e5f871dcd28ff04ef976d226ee975eaeefd311cc8428230a21b25a68a7d"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
+      "sha256": "ae1f1afde4fdc9855375440fe6cd32b3923248b47850b5838ac9b555d933f319"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
+      "sha256": "69a8b7671feeca74f534828a07ed5b4192ba925df511b84ae95f57fc25080919"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/mapper/TicketQueryMapper.java",
+      "sha256": "342504bcaacb14b7d041a813feb233aac70982f0891befa6f78a5e86bc6d6249"
+    },
+    {
+      "path": "repair-server/src/main/resources/mapper/TicketQueryMapper.xml",
+      "sha256": "0767ba1dfa765336ca9e618ea7ed469fe982671b6bd6060394e516032560696f"
+    },
+    {
+      "path": "repair-server/src/main/resources/db/migration/V15__self_profile.sql",
+      "sha256": "ed6dc99e73ab1ee279325814972eb8295bb452161e95d8a4f6c253f3b55e4482"
+    },
+    {
+      "path": "repair-server/dev-seed/V15__self_profile.json",
+      "sha256": "38c8e5699308cb5581779d4f6b6a65d4b3c3531a67a5d20ca32be7eeae334f70"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/controller/ProfileControllerTest.java",
+      "sha256": "1e3fdbfc30e32b8886866c24c6aad660754210dec2933b4561ebebb372b5e24a"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/controller/TicketQueryTest.java",
+      "sha256": "35be3868422bea0031013db900a75c3659f09199ac03e9e35aa4d271eeae541c"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/dev/LocalDemoSeedRunnerTest.java",
+      "sha256": "03853499bab040dfc86f4ecdbac9251cd8d6018e881e6149151230e007e09bd2"
+    },
+    {
+      "path": "repair-server/src/test/resources/schema-test.sql",
+      "sha256": "e7376e19ada30cff240e2a198102769a5cbfd51ce59b5651074ea408bec6d3b6"
+    }
+  ]
+}

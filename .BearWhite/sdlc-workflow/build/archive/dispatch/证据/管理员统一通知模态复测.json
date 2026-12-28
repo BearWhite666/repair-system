@@ -1,0 +1,320 @@
+{
+  "recordedAt": "2026-12-26T17:14:52.231019+00:00",
+  "scope": "用户确认管理员通知统一既有模态；真实应用前端模拟接口，不接真实DB、模型、通知；保留维修工入口。",
+  "command": "playwright test e2e/dispatch.spec.ts e2e/production-emergency.spec.ts e2e/users.spec.ts -g 管理员统一通知模态框|管理员调度队列与配置|维修工签到、本人任务及已读|跨页管理员通知|目录筛选、批量操作与部分失败反馈|standalone import retries history",
+  "result": "14/14 PASS (1.0m)",
+  "new": 3,
+  "oldDispatch": 4,
+  "oldWorker": 4,
+  "crossPage": 1,
+  "imports": 2,
+  "assertions": [
+    "管理员全局铃铛唯一入口，调度无独立派单通知；保留原模态壳、白色紧凑列表、36px图标、14/12px文字、4px细滚动，三档真实内容边界无溢出",
+    "通用本人通知包含险情，独立险情接口补齐截断之记录，合并ID唯一、总数不相加，9条/9未读；标记失败原状态不变，重试成功原行绿色已读非交互，计数8，跨页一致",
+    "真实caseId/待派工单ticket链接关闭模态后跳转、导入区域及查看记录入口、离线说明保留，维修工本人入口与已读行为旧回归"
+  ],
+  "shots": [
+    {
+      "viewport": 1440,
+      "state": "open",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-open-1440.png",
+      "sha256": "bcc9092794e054ebec0c1cc264dc5b0e1c7e4b83c911d23bb0437e80916a75fe"
+    },
+    {
+      "viewport": 1440,
+      "state": "read",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-read-1440.png",
+      "sha256": "b5574e3c7551732d6e8bd4326c63e640e33d2770dec2b8763e7a3d38e6f66f70"
+    },
+    {
+      "viewport": 1440,
+      "state": "scroll",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-scroll-1440.png",
+      "sha256": "a32d821b942658d7de42d155fb43cf2ac303cf11b567508a52ca143a840c1af6"
+    },
+    {
+      "viewport": 1440,
+      "state": "empty",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-empty-1440.png",
+      "sha256": "0c8deeebeb606e3abe49e656fc83271742ca14a7bcf777de847fb0c7b4c72c4d"
+    },
+    {
+      "viewport": 390,
+      "state": "open",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-open-390.png",
+      "sha256": "d68afdbb58faf9d33ec0ff260334a38bf2157602d2d8abe3d60d65cbdd66d393"
+    },
+    {
+      "viewport": 390,
+      "state": "read",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-read-390.png",
+      "sha256": "9b50ebecdd2e02dc3de041d1b15a06390d76f3a54121a107ab5c99dce33d0faa"
+    },
+    {
+      "viewport": 390,
+      "state": "scroll",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-scroll-390.png",
+      "sha256": "89f6c9bf8d11c7d14da1ccfa5073d2348a6867bb197098c4fc819ca86ebe872c"
+    },
+    {
+      "viewport": 390,
+      "state": "empty",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-empty-390.png",
+      "sha256": "e001e082fd033b8ad4fc469c940ca384a81a6aad13b2968cf43163ce1a0a0ad0"
+    },
+    {
+      "viewport": 320,
+      "state": "open",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-open-320.png",
+      "sha256": "f961d8c990fa97011515a8237f45d521df0ff5ea3323f6fa05c82f3fc1acdd98"
+    },
+    {
+      "viewport": 320,
+      "state": "read",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-read-320.png",
+      "sha256": "6d97efe7e5c29b52b7e9a17468da830d4cf85ef65a4df8b10ba70aa02a059bdb"
+    },
+    {
+      "viewport": 320,
+      "state": "scroll",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-scroll-320.png",
+      "sha256": "7671197047c3dc9bade4d36e8a64f9400deb1627a784099b5192a3f2f39efcbe"
+    },
+    {
+      "viewport": 320,
+      "state": "empty",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-empty-320.png",
+      "sha256": "a8f6f7c769903b0ad9a03fd737f5551f3c95b874a61a7bee6a9d26d4883bb463"
+    }
+  ],
+  "geometry": [
+    {
+      "viewport": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-geometry-1440.json",
+      "sha256": "4fa008b45be18a741781fb5837cafe04877e11816155b74980074866793371c2",
+      "layoutWidth": 1425,
+      "panel": {
+        "x": 485.5,
+        "y": 150.75,
+        "width": 454,
+        "height": 638.5,
+        "right": 939.5,
+        "bottom": 789.25,
+        "background": "rgb(246, 247, 250)",
+        "radius": "23px",
+        "font": "14px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "list": {
+        "x": 510.5,
+        "y": 281.25,
+        "width": 404,
+        "height": 304,
+        "right": 914.5,
+        "bottom": 585.25,
+        "scrollHeight": 922,
+        "clientHeight": 304,
+        "scrollWidth": 400,
+        "clientWidth": 400,
+        "scrollbar": "auto",
+        "scrollbarWidth": "4px"
+      },
+      "firstRowHeight": 98.796875,
+      "icon": {
+        "x": 526.5,
+        "y": 293.25,
+        "width": 36,
+        "height": 36,
+        "right": 562.5,
+        "bottom": 329.25,
+        "background": "rgb(254, 226, 226)",
+        "radius": "50%",
+        "font": "18px",
+        "color": "rgb(185, 28, 28)"
+      },
+      "titleFont": "14px",
+      "timeFont": "12px",
+      "importSection": {
+        "x": 510.5,
+        "y": 642.25,
+        "width": 404,
+        "height": 24,
+        "right": 914.5,
+        "bottom": 666.25
+      }
+    },
+    {
+      "viewport": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-geometry-390.json",
+      "sha256": "bdf691f07c3b8d8b41148736d13312e9e4ab9715fd148868d4782a267fce44ef",
+      "layoutWidth": 375,
+      "panel": {
+        "x": 16,
+        "y": 92.328125,
+        "width": 343,
+        "height": 659.328125,
+        "right": 359,
+        "bottom": 751.65625,
+        "background": "rgb(246, 247, 250)",
+        "radius": "23px",
+        "font": "14px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "list": {
+        "x": 41,
+        "y": 222.828125,
+        "width": 293,
+        "height": 303.828125,
+        "right": 334,
+        "bottom": 526.65625,
+        "scrollHeight": 1084,
+        "clientHeight": 304,
+        "scrollWidth": 289,
+        "clientWidth": 289,
+        "scrollbar": "auto",
+        "scrollbarWidth": "4px"
+      },
+      "firstRowHeight": 116.796875,
+      "icon": {
+        "x": 53,
+        "y": 234.828125,
+        "width": 36,
+        "height": 36,
+        "right": 89,
+        "bottom": 270.828125,
+        "background": "rgb(254, 226, 226)",
+        "radius": "50%",
+        "font": "18px",
+        "color": "rgb(185, 28, 28)"
+      },
+      "titleFont": "14px",
+      "timeFont": "12px",
+      "importSection": {
+        "x": 41,
+        "y": 583.65625,
+        "width": 293,
+        "height": 24,
+        "right": 334,
+        "bottom": 607.65625
+      }
+    },
+    {
+      "viewport": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/管理员统一通知模态-20261227/notice-geometry-320.json",
+      "sha256": "d9d9e5cfa02d594ef8d7fab302e47aba91abab9c86198a8a72480bd5a211c17e",
+      "layoutWidth": 305,
+      "panel": {
+        "x": 16,
+        "y": 73.328125,
+        "width": 273,
+        "height": 697.328125,
+        "right": 289,
+        "bottom": 770.65625,
+        "background": "rgb(246, 247, 250)",
+        "radius": "23px",
+        "font": "14px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "list": {
+        "x": 41,
+        "y": 221.828125,
+        "width": 223,
+        "height": 303.828125,
+        "right": 264,
+        "bottom": 525.65625,
+        "scrollHeight": 1101,
+        "clientHeight": 304,
+        "scrollWidth": 219,
+        "clientWidth": 219,
+        "scrollbar": "auto",
+        "scrollbarWidth": "4px"
+      },
+      "firstRowHeight": 116.796875,
+      "icon": {
+        "x": 53,
+        "y": 233.828125,
+        "width": 36,
+        "height": 36,
+        "right": 89,
+        "bottom": 269.828125,
+        "background": "rgb(254, 226, 226)",
+        "radius": "50%",
+        "font": "18px",
+        "color": "rgb(185, 28, 28)"
+      },
+      "titleFont": "14px",
+      "timeFont": "12px",
+      "importSection": {
+        "x": 41,
+        "y": 602.65625,
+        "width": 223,
+        "height": 24,
+        "right": 264,
+        "bottom": 626.65625
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/components/AdminHeader.vue",
+      "sha256": "a298a6f28a7fb7a00ed74d5c3d2849bb32ae1f373963aa4731cc9f50aa8b042e"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "sha256": "1b6f52d800db3a8e10792206da5c1bc25df5cbf5b4c1d7da143e4778802b2736"
+    },
+    {
+      "path": "repair-web/src/components/DispatchNotices.vue",
+      "sha256": "5fff0ed5dd658a7a90ebdf371a0a6a262b3e5f9eeb6ae807a5cdce025ec6ec68"
+    },
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "9da72fb0ea5ee0e2836a4ac2e84df0075b8a62c594c71ad5420540efd29fbc3e"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "d279328cf543229460ca168524754b145d940acf8f1702894a302b18339be48e"
+    },
+    {
+      "path": "repair-web/e2e/dispatch.spec.ts",
+      "sha256": "2826034bc778e700c68f6407866378e6fd920c84ea9d9fb6143bb96966f5e489"
+    },
+    {
+      "path": "repair-web/e2e/production-emergency.spec.ts",
+      "sha256": "5d31659afcb828fa8dae5100246ac0fef1604b5dce22c2076eb0a15156def797"
+    },
+    {
+      "path": "repair-web/e2e/users.spec.ts",
+      "sha256": "6270677e6b2de551dd4b867089ba7839bbaae738b0de7c6f57969766520e3a29"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "7b5efc79fe8ad81d47926ed64ba3dd4014f9652f43a6c007026368cdd522c595"
+    }
+  ],
+  "gates": {
+    "format": "PASS",
+    "lint": "PASS",
+    "stylelint": "PASS",
+    "unit": "52/52",
+    "build": "PASS（既有chunk-size提示）",
+    "tokens": "36文件PASS",
+    "strictUi": {
+      "exitCode": 1,
+      "summary": "OK 69, GAP 6, WARN 0",
+      "gaps": [
+        "dispatch docs/ui-assets.md",
+        "auth repair-web/src/icons.ts",
+        "category repair-web/src/icons.ts",
+        "progress docs/ui-assets.md",
+        "report repair-web/src/views/user/ReportView.vue",
+        "users repair-web/src/icons.ts"
+      ]
+    },
+    "reuse": "当前 dispatch 组件验收清单通过静态实际用处核验，后续历史 archive/category 项目组件清单仍需完整刷新（共享 AdminHeader 新增 NoticeList）。不修改历史验收。"
+  }
+}

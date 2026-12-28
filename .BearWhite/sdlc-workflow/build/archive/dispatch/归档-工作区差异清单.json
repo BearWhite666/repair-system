@@ -1,0 +1,330 @@
+{
+  "baseCommit": "7ed2dc638431121534708a848c9f95ac469d1269",
+  "scope": "本地未提交源码、测试、文档工作区快照；非发布提交，不含环境配置、数据、备份、密钥文件。可能包含共同维护增量，不把每项认定为单一功能专属。",
+  "tracked": [
+    "docs/pending-specs/AdminHeader.md",
+    "docs/pending-specs/AdminPage.md",
+    "docs/ui-assets.md",
+    "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
+    "repair-server/src/main/java/edu/campus/repair/common/dto/UserAdminModels.java",
+    "repair-server/src/main/java/edu/campus/repair/config/SecurityConfig.java",
+    "repair-server/src/main/java/edu/campus/repair/controller/ReportController.java",
+    "repair-server/src/main/java/edu/campus/repair/dev/LocalDemoSeedRunner.java",
+    "repair-server/src/main/java/edu/campus/repair/mapper/UserImportRepository.java",
+    "repair-server/src/main/java/edu/campus/repair/service/ReportService.java",
+    "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
+    "repair-server/src/test/java/edu/campus/repair/controller/ReportControllerTest.java",
+    "repair-server/src/test/java/edu/campus/repair/controller/ReportMySqlIntegrationTest.java",
+    "repair-server/src/test/java/edu/campus/repair/controller/UserAdminControllerTest.java",
+    "repair-server/src/test/java/edu/campus/repair/dev/LocalDemoSeedRunnerTest.java",
+    "repair-web/e2e/progress.spec.ts",
+    "repair-web/e2e/users.spec.ts",
+    "repair-web/src/api/progress.ts",
+    "repair-web/src/api/users.ts",
+    "repair-web/src/components/AdminHeader.vue",
+    "repair-web/src/components/AdminPage.vue",
+    "repair-web/src/icons.ts",
+    "repair-web/src/router/guard.ts",
+    "repair-web/src/router/index.ts",
+    "repair-web/src/styles/element-overrides.css",
+    "repair-web/src/styles/tokens.css",
+    "repair-web/src/views/admin/AdminLayout.vue",
+    "repair-web/src/views/admin/CategoryView.vue",
+    "repair-web/src/views/admin/UserAdminView.vue",
+    "repair-web/src/views/admin/UserImportTaskResult.vue",
+    "repair-web/src/views/admin/UserImportView.vue",
+    "repair-web/src/views/admin/directory.css",
+    "repair-web/src/views/auth/LoginView.vue",
+    "repair-web/src/views/user/ReportView.vue",
+    "repair-web/src/views/user/UserOrdersView.vue",
+    "scripts/check-ui-reuse.test.mjs",
+    "scripts/collect-role-workspace-evidence.mjs",
+    "scripts/collect-ui-evidence.mjs"
+  ],
+  "new": [
+    {
+      "path": "docs/pending-specs/AdminDirectoryLayout.md",
+      "sha256": "00d90cc671b46db4a902805ecbde308d19e3de3715c5422133fedd0289965200"
+    },
+    {
+      "path": "docs/pending-specs/AdminEmptyState.md",
+      "sha256": "b7beb2e763c6107568aaaf0b95548c3ba9237aa5af66e77b3054bd957ab57ad5"
+    },
+    {
+      "path": "docs/pending-specs/DispatchNotices.md",
+      "sha256": "0af847553cccf8090aa04bfb649f6a1d9f8dd713e9bacd8af275963078545d32"
+    },
+    {
+      "path": "docs/pending-specs/NoticeList.md",
+      "sha256": "560d26ab3f3f7541eed035e4a80ad1986583a2c4e4af3390b7e61203268c7860"
+    },
+    {
+      "path": "repair-server/dev-seed/V10__ticket_acceptance.json",
+      "sha256": "3cded7f628b64eb7a58c3bb428ef8e9a6b1a1446e9f270ab0137cfa97e142262"
+    },
+    {
+      "path": "repair-server/dev-seed/V7__dispatch.json",
+      "sha256": "c26a10995556607f6fe833af24ba3922710cb0ee10fe2c1502a8a6573c6ee0b2"
+    },
+    {
+      "path": "repair-server/dev-seed/V8__emergency.json",
+      "sha256": "1d84d6311328f603e40003c5ac210679ebed29866a67854792fc808b6ebfc251"
+    },
+    {
+      "path": "repair-server/dev-seed/V9__emergency_duty.json",
+      "sha256": "8dfab29f78e4ca78f7636b1381aef2d3116df15f978269166a0f4bad832881af"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/common/dto/EmergencyDutyModels.java",
+      "sha256": "a3bda16d3fe71da6949797b82cb9c6a1d3a0b21546571e169c6b39f7e063b599"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/common/dto/EmergencyModels.java",
+      "sha256": "2040f4e7392cceeee1990ba8b26c98c137a18ef0a6feaef32af12a30c2e915ab"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/common/dto/ProductionEmergencyModels.java",
+      "sha256": "b0ba3bcc146c3b722d67bba6c3afd1075ca19d76cff1d869021b5b38ec6f5677"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/controller/DispatchController.java",
+      "sha256": "2052f370aceeb915be24e6b6e427f5ab8c6cfb509ac8afc56e013a769f92a7df"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/controller/EmergencyController.java",
+      "sha256": "31b6c3bfee18254f8a4a447dc9ec035d117e4b13890d05d4c80b4cd2e442db01"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/controller/EmergencyDutyController.java",
+      "sha256": "71669b8ae897c692af9832fbc729fc5fdd6a1eff6d16bc6a93a5974ad444b682"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/controller/ProductionEmergencyController.java",
+      "sha256": "92c0e57c80d586f1eea073f04e6c7d807bd607d47e514ad49b4bccda09befd6f"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/controller/TicketAcceptanceController.java",
+      "sha256": "29c3cba6f2db0f4db174ad3acc1b7dfe3ba112c9c4002d429d8c6ff857c4f808"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/controller/WorkerTaskCompletionController.java",
+      "sha256": "e2b222e869d297652f6e1d0a64d89f6f925b534c9e34af9527df44448f5a1d65"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/mapper/DispatchQueueMapper.java",
+      "sha256": "611b7625fe682fb21b21004ec3bbf1f3e8ea8209c4482259bc99b376c394be6e"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/mapper/EmergencyDutyMapper.java",
+      "sha256": "7409ee8e4cbc16983426e1c881f31377b37e04b97dad0f2423a65aee2181903c"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/mapper/EmergencyMapper.java",
+      "sha256": "1d1b00f7be176950e9ebfe587a7147ad2834d926df370c66ef269ee5bf29c80a"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/mapper/ProductionEmergencyMapper.java",
+      "sha256": "0e190286f502e63830ade89656e8c7899fb57e0d0bd1f68e5e67fee204d9c317"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/mapper/TicketAcceptanceMapper.java",
+      "sha256": "7f140fa2dcac75b27e633e873a2802c2fe58803033a4f373f51322137acdc184"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/mapper/WorkerTaskCompletionMapper.java",
+      "sha256": "32582d8d62b45bdec3c73a36943f62fd8b73e7061279c30b12aa0d0bb082e80d"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/DispatchCandidateScorer.java",
+      "sha256": "44b5fb5dece2e9c6081b7ad4aeb759bd9fcf23f0630727da3c73d2d6161ea94e"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/DispatchDelivery.java",
+      "sha256": "d2c3c26249973288027b79b21d4a64db2b322a1ebb746de90ce76accd621e7eb"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/DispatchRepository.java",
+      "sha256": "c46f9927a2ad0416283b2a8a0b488ee46215e9f925c1f6f788d82195a92a7636"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/DispatchService.java",
+      "sha256": "23cdc89f857fd11742f21bb4f7dbd87cfe9c45863415d39c06154458d2414885"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/DispatchWorkerService.java",
+      "sha256": "8cdf2f34357cd12b6e82a1b59537b8e468a81b306d90cd41b63b9d1167567e93"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/EmergencyDutyCalendar.java",
+      "sha256": "3f80728f4d5fcb907d0a2de36f1c8c943952a9fcea0bcee5894c3e7a37be57e7"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/EmergencyDutyService.java",
+      "sha256": "a6900a8220edfcea087e8b9cdb80e34ca965463b2ae7f0318ed02ef51c4f0c61"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/EmergencyNoticeChannel.java",
+      "sha256": "d3198c46317bb5f0a99ccacd723c241aed08413bac05bef26b8acaa5f0623eae"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/EmergencyNoticeQueue.java",
+      "sha256": "dbe6edeaad18144fca48ee70bcce5bd5e384c13b3f9a3196a7f413db15ff7ea5"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/EmergencyPoller.java",
+      "sha256": "be447c95a6d79c4d91b5bab5b6971993df7d740fcd680ddc6d5ef4165db93471"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/EmergencyService.java",
+      "sha256": "e9c3e2edd12bcd6e4ec77c1441bb16ea1fc32d5c003b3008aa68d6b266aeccc3"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/ProductionEmergencyClassifier.java",
+      "sha256": "82398f0dbaced3d0dd082a8d6d6535bdd7966e674fed3b65dc22c55df962c17c"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/ProductionEmergencyPoller.java",
+      "sha256": "9053258626d20da0c610df207aee0d63d48208fc670252b96b626db7889d5d79"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/ProductionEmergencyService.java",
+      "sha256": "8fa855fc3b252f883a31993de00e914c489a395469c776ba0460a4786ce56f41"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/ProductionEmergencySettings.java",
+      "sha256": "5fe261017dfbbd864caf719ddf2d3021a9dfcb7cdd871388da4ca8d6a498ce6b"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/PythonEmergencyClassifier.java",
+      "sha256": "3541f5966c75ac26fe97a9752025fa31cba7422d65fee0e47c8008f446d8dc0f"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/TicketAcceptanceService.java",
+      "sha256": "ffdcd4220cafae27c925586c4be06d1544693d500275453fffa3da6c8bf772e1"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/service/WorkerTaskCompletionService.java",
+      "sha256": "faf9c98be57d18c4ebd26e0f1dc2f87d7932d42d2dd327c22ef6e5d1d4fa93e7"
+    },
+    {
+      "path": "repair-server/src/main/resources/db/migration/V10__ticket_acceptance.sql",
+      "sha256": "70e364f3cfb63ab788c225b35c448d0c648c37d3b113756fae140c6c259369e6"
+    },
+    {
+      "path": "repair-server/src/main/resources/db/migration/V7__dispatch.sql",
+      "sha256": "2d3c9d7111f6058d01a618004f3cab8a547fc03f25107bfd03ba696fc9806094"
+    },
+    {
+      "path": "repair-server/src/main/resources/db/migration/V8__emergency.sql",
+      "sha256": "f73583c6b10ccc5d71ab7148e68a0a5bb6f531f5f867a506408e6f68dfa73fd0"
+    },
+    {
+      "path": "repair-server/src/main/resources/db/migration/V9__emergency_duty.sql",
+      "sha256": "cbff88ad2978ac00bbfa83ffadaa1ec03276f851545810df7e07fe7894355ea5"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/controller/EmergencyBrowserTest.java",
+      "sha256": "91c07bcdb91b4ee9219af005785611ad290d6ea8de19a82189d5b5196dbc733a"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/controller/EmergencyDutyControllerTest.java",
+      "sha256": "4a888cd8ca2b17aa65386bb50dd93aec6f8ca217d4c7948db5af3b6ec6f492ab"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/controller/EmergencyFixture.java",
+      "sha256": "6d521b9353cb54177b67b456aaa61a2b1250e30be3762d0ba389a764124f3127"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/controller/ProductionEmergencyControllerTest.java",
+      "sha256": "3dcd161498d97396361086416f488e2e44a7b66fc2eda135e47b7f125db237e5"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/controller/TicketAcceptanceTest.java",
+      "sha256": "a310a0e126f28d5e4f861e87a8dcab76bd13c1e9d56be6405a8b5e17d9d54be1"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/service/ProductionEmergencyClassifierTest.java",
+      "sha256": "affd1ad97d10f1e6abd1fe2aece2f28086e8b1bd8012dc9a299c9ab39af81ad2"
+    },
+    {
+      "path": "repair-web/e2e/dispatch.spec.ts",
+      "sha256": "7d05c498f5e87bcd565c4a577a64165b4f3fd736843162eff1f078138edc9226"
+    },
+    {
+      "path": "repair-web/e2e/emergency-browser.mjs",
+      "sha256": "a5c2d7b904518cb29ee3bc049ccf064722a33d75dcfb72e5aa7fdf4fd0f15700"
+    },
+    {
+      "path": "repair-web/e2e/production-emergency.spec.ts",
+      "sha256": "20649346efb76db51884b5d0d77cf461e3d43bbbfdd891f274cd3c6ea4771d45"
+    },
+    {
+      "path": "repair-web/src/api/dispatch.ts",
+      "sha256": "395c3c7fa3341dc839a0d176cb77ca44c114a3dc6357dea6b427877a45cc5d07"
+    },
+    {
+      "path": "repair-web/src/api/emergencies.ts",
+      "sha256": "bbc1b00032000bf49d146b46aaf84039b0198e59596b022e17a1e0417ff1850f"
+    },
+    {
+      "path": "repair-web/src/api/productionEmergencies.ts",
+      "sha256": "b1ab6d159b5e7b26854fbf197adc959b28a6624d51176021b56db6067b8f22ca"
+    },
+    {
+      "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "sha256": "6a91d09f92e01b021d92f5d53a1f495c87cb2cfedfe934e70089b0a5b5af4ca8"
+    },
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "repair-web/src/components/DispatchNotices.vue",
+      "sha256": "5fff0ed5dd658a7a90ebdf371a0a6a262b3e5f9eeb6ae807a5cdce025ec6ec68"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "sha256": "cf7d1175ec1da1fb1de45f44a4e6ad2a41f5bfdbf00b44300214bd580bdb8b51"
+    },
+    {
+      "path": "repair-web/src/views/EmergencyEntryView.vue",
+      "sha256": "cab122ea92e02ef6468dc7d2803c74e447326ffefe7a52802e7217f2c512fa1a"
+    },
+    {
+      "path": "repair-web/src/views/EmergencyView.vue",
+      "sha256": "d6e2127a3f8c93de1e551355fa5770fe5473c3ade52593e4418acce14b02a15d"
+    },
+    {
+      "path": "repair-web/src/views/ProductionEmergencyView.vue",
+      "sha256": "c502c89ec1b51077e41e6f07966e39798c5f11355b8d58ba2b3e81fc9a0a0673"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "c15d43bf5b9eed7c427e18483f489d01e8b87fc2a4b868c090daf553aff965f9"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "sha256": "0de08f6657e23da2aea3b896b242be68a13e941b472ddb24c0a6557a5b916d1f"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "sha256": "010d876f6eb2fdad0a962ba9a54fb9b083ef02a3a9b460e1a28cb2e06a90ae2f"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+      "sha256": "523c22f4d366760c87543f07549dbcaf3ac4628c3b914289711804a6c5244762"
+    },
+    {
+      "path": "repair-web/src/views/admin/admin-segments.css",
+      "sha256": "f1a518259718057354462c5723ff0bebdb5ee3f01af177710aba3fbc9d7962a0"
+    },
+    {
+      "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "sha256": "43deb587c1618762e6fd92c58e1070947823f0186121640692edb2adb97dceaf"
+    },
+    {
+      "path": "scripts/dispatch-backfill.sql",
+      "sha256": "4012eeff7eef617092c9945111e420592bc53c473a91aa15dbacba38a3ac4300"
+    }
+  ]
+}

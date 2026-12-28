@@ -1,0 +1,912 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Development\\Lang\\node\\nvm\\nodejs\\node.exe",
+      "C:\\Development\\Projects\\repair-system\\repair-web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/notification.spec.ts",
+      "--grep",
+      "V14 |维修工详情标题程序聚焦|我的任务移除值班横幅|共享维修控制台 普通及险情完成|共享维修控制台 非首页精确",
+      "--reporter=json",
+      "--output",
+      "C:\\temp\\repair-v14-ui-20261227\\pw-initial"
+    ],
+    "configFile": "C:\\Development\\Projects\\repair-system\\repair-web\\playwright.config.ts",
+    "rootDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/temp/repair-v14-ui-20261227/pw-initial",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\temp\\repair-v14-ui-20261227\\pw-initial",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "snapshotDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:12639",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "notification.spec.ts",
+      "file": "notification.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "共享维修控制台 非首页精确通知、保留列表分页与在岗切换",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3515,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:20:12.602Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-4e733d33eba51a6330c9",
+          "file": "notification.spec.ts",
+          "line": 1416,
+          "column": 1
+        },
+        {
+          "title": "共享维修控制台 普通及险情完成保持原接口语义、失败可重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:20:16.519Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-9bd6383b55663aa6787e",
+          "file": "notification.spec.ts",
+          "line": 1453,
+          "column": 1
+        },
+        {
+          "title": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1652,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:20:19.672Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-bc8eccb48ffba73c7908",
+          "file": "notification.spec.ts",
+          "line": 1538,
+          "column": 3
+        },
+        {
+          "title": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:20:21.337Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-fbd9763a8c9e55a45dd0",
+          "file": "notification.spec.ts",
+          "line": 1538,
+          "column": 3
+        },
+        {
+          "title": "我的任务移除值班横幅但保留值班和关联险情 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:20:22.759Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-0aab20a5407fecffda69",
+          "file": "notification.spec.ts",
+          "line": 1561,
+          "column": 3
+        },
+        {
+          "title": "我的任务移除值班横幅但保留值班和关联险情 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1631,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:20:24.506Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-14d905a411e6a9fa611e",
+          "file": "notification.spec.ts",
+          "line": 1561,
+          "column": 3
+        },
+        {
+          "title": "V14 维修完成可选资料布局 1440 light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30349,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 69,
+                        "line": 1779
+                      },
+                      "message": "Error: locator.check: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '完成维修' }).getByRole('radio', { name: '未消除', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"radio\" value=\"open\" name=\"el-id-3090-19\" class=\"el-radio__original\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"el-radio__inner\"></span> intercepts pointer events\u001b[22m\n\u001b[2m  54 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span class=\"el-radio__inner\"></span> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n\n  1777 |       await dialog.locator('input[type=file]').setInputFiles(repairPng)\n  1778 |       await expect(dialog.getByText('已上传', { exact: true })).toBeVisible()\n> 1779 |       await dialog.getByRole('radio', { name: '未消除', exact: true }).check()\n       |                                                                     ^\n  1780 |       await expect(dialog.getByRole('button', { name: '确认完成' })).toBeEnabled()\n  1781 |       await workspaceShot(page, 'v14-completion-' + theme + '-' + width, width)\n  1782 |       await dialog.getByRole('button', { name: '确认完成' }).click()\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1779:69"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:20:26.146Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-维修完成可选资料布局-1440-light-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-维修完成可选资料布局-1440-light-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-维修完成可选资料布局-1440-light-desktop\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-dd50d75ca3cdb1f6c915",
+          "file": "notification.spec.ts",
+          "line": 1751,
+          "column": 5
+        },
+        {
+          "title": "V14 维修完成可选资料布局 1440 dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30387,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 69,
+                        "line": 1779
+                      },
+                      "message": "Error: locator.check: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '完成维修' }).getByRole('radio', { name: '未消除', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"radio\" value=\"open\" name=\"el-id-4424-19\" class=\"el-radio__original\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span class=\"el-radio__inner\"></span> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"el-radio__inner\"></span> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    54 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span class=\"el-radio__inner\"></span> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n\n  1777 |       await dialog.locator('input[type=file]').setInputFiles(repairPng)\n  1778 |       await expect(dialog.getByText('已上传', { exact: true })).toBeVisible()\n> 1779 |       await dialog.getByRole('radio', { name: '未消除', exact: true }).check()\n       |                                                                     ^\n  1780 |       await expect(dialog.getByRole('button', { name: '确认完成' })).toBeEnabled()\n  1781 |       await workspaceShot(page, 'v14-completion-' + theme + '-' + width, width)\n  1782 |       await dialog.getByRole('button', { name: '确认完成' }).click()\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1779:69"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:20:57.743Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-维修完成可选资料布局-1440-dark-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-维修完成可选资料布局-1440-dark-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-维修完成可选资料布局-1440-dark-desktop\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-f7c7254645114171c17c",
+          "file": "notification.spec.ts",
+          "line": 1751,
+          "column": 5
+        },
+        {
+          "title": "V14 维修完成可选资料布局 768 light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30585,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 69,
+                        "line": 1779
+                      },
+                      "message": "Error: locator.check: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '完成维修' }).getByRole('radio', { name: '未消除', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"radio\" value=\"open\" name=\"el-id-8672-20\" class=\"el-radio__original\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"el-radio__inner\"></span> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span class=\"el-radio__inner\"></span> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n\n  1777 |       await dialog.locator('input[type=file]').setInputFiles(repairPng)\n  1778 |       await expect(dialog.getByText('已上传', { exact: true })).toBeVisible()\n> 1779 |       await dialog.getByText('未消除', { exact: true }).click()\n       |                                                             ^\n  1780 |       await expect(dialog.getByRole('radio', { name: '未消除', exact: true })).toBeChecked()\n  1781 |       await expect(dialog.getByRole('button', { name: '确认完成' })).toBeEnabled()\n  1782 |       const footer = await dialog.getByRole('button', { name: '确认完成' }).boundingBox()\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1779:69"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:21:29.658Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-维修完成可选资料布局-768-light-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-维修完成可选资料布局-768-light-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-维修完成可选资料布局-768-light-desktop\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-08fb877849a165243a32",
+          "file": "notification.spec.ts",
+          "line": 1751,
+          "column": 5
+        },
+        {
+          "title": "V14 维修完成可选资料布局 768 dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3626,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:22:02.710Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-0d7531b46b4c4930ba18",
+          "file": "notification.spec.ts",
+          "line": 1751,
+          "column": 5
+        },
+        {
+          "title": "V14 维修完成可选资料布局 390 light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2504,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:22:06.917Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-8b45bdbb5dd9a9aead78",
+          "file": "notification.spec.ts",
+          "line": 1751,
+          "column": 5
+        },
+        {
+          "title": "V14 维修完成可选资料布局 390 dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2962,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:22:09.434Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-b26e318c6c3de409e5d0",
+          "file": "notification.spec.ts",
+          "line": 1751,
+          "column": 5
+        },
+        {
+          "title": "V14 维修完成可选资料布局 320 light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3014,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:22:12.409Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-cb05ec628580a3d30f2c",
+          "file": "notification.spec.ts",
+          "line": 1751,
+          "column": 5
+        },
+        {
+          "title": "V14 维修完成可选资料布局 320 dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2870,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:22:15.442Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-f5aaf03bbba6f1e4d684",
+          "file": "notification.spec.ts",
+          "line": 1751,
+          "column": 5
+        },
+        {
+          "title": "V14 普通无资料直接完成及旧V13无假入口",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4289,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:22:18.331Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-de86d29f3d4b3e75518d",
+          "file": "notification.spec.ts",
+          "line": 1801,
+          "column": 1
+        },
+        {
+          "title": "V14 上传失败草稿保留、重试及版本冲突必须重传本轮",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3032,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:22:22.639Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-a06898389176ae248007",
+          "file": "notification.spec.ts",
+          "line": 1820,
+          "column": 1
+        },
+        {
+          "title": "V14 双端同工单两轮完工资料各自时间轴 REPORTER",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7186,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\u001b[22m\n\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1882:71",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                      "column": 71,
+                      "line": 1882
+                    },
+                    "snippet": " \u001b[90m 1880 |\u001b[39m     \u001b[36mawait\u001b[39m expect(panel\u001b[33m.\u001b[39mgetByText(\u001b[32m'原轮固定安全说明'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m 1881 |\u001b[39m     \u001b[36mawait\u001b[39m expect(panel\u001b[33m.\u001b[39mgetByText(\u001b[32m'本轮固定安全说明'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1882 |\u001b[39m     \u001b[36mawait\u001b[39m expect(panel\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'预览图片 第一轮.png'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m      |\u001b[39m                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1883 |\u001b[39m     \u001b[36mawait\u001b[39m expect(panel\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'预览图片 第二轮.png'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m 1884 |\u001b[39m     \u001b[36mawait\u001b[39m workspaceShot(page\u001b[33m,\u001b[39m \u001b[32m'v14-two-round-'\u001b[39m \u001b[33m+\u001b[39m role\u001b[33m,\u001b[39m \u001b[35m1280\u001b[39m)\n \u001b[90m 1885 |\u001b[39m   })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 71,
+                        "line": 1882
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\u001b[22m\n\n\n  1880 |     await expect(panel.getByText('原轮固定安全说明', { exact: false })).toBeVisible()\n  1881 |     await expect(panel.getByText('本轮固定安全说明', { exact: false })).toBeVisible()\n> 1882 |     await expect(panel.getByRole('button', { name: '预览图片 第一轮.png' })).toBeVisible()\n       |                                                                       ^\n  1883 |     await expect(panel.getByRole('button', { name: '预览图片 第二轮.png' })).toBeVisible()\n  1884 |     await workspaceShot(page, 'v14-two-round-' + role, 1280)\n  1885 |   })\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1882:71"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:22:25.686Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-双端同工单两轮完工资料各自时间轴-REPORTER-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-双端同工单两轮完工资料各自时间轴-REPORTER-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-双端同工单两轮完工资料各自时间轴-REPORTER-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                    "column": 71,
+                    "line": 1882
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-cdada6524104b4551a2d",
+          "file": "notification.spec.ts",
+          "line": 1867,
+          "column": 3
+        },
+        {
+          "title": "V14 双端同工单两轮完工资料各自时间轴 WORKER",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7903,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\u001b[22m\n\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1882:71",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                      "column": 71,
+                      "line": 1882
+                    },
+                    "snippet": " \u001b[90m 1880 |\u001b[39m     \u001b[36mawait\u001b[39m expect(panel\u001b[33m.\u001b[39mgetByText(\u001b[32m'原轮固定安全说明'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m 1881 |\u001b[39m     \u001b[36mawait\u001b[39m expect(panel\u001b[33m.\u001b[39mgetByText(\u001b[32m'本轮固定安全说明'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1882 |\u001b[39m     \u001b[36mawait\u001b[39m expect(panel\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'预览图片 第一轮.png'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m      |\u001b[39m                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1883 |\u001b[39m     \u001b[36mawait\u001b[39m expect(panel\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'预览图片 第二轮.png'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m 1884 |\u001b[39m     \u001b[36mawait\u001b[39m workspaceShot(page\u001b[33m,\u001b[39m \u001b[32m'v14-two-round-'\u001b[39m \u001b[33m+\u001b[39m role\u001b[33m,\u001b[39m \u001b[35m1280\u001b[39m)\n \u001b[90m 1885 |\u001b[39m   })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 71,
+                        "line": 1882
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '工单详情' }).getByRole('button', { name: '预览图片 第一轮.png' })\u001b[22m\n\n\n  1880 |     await expect(panel.getByText('原轮固定安全说明', { exact: false })).toBeVisible()\n  1881 |     await expect(panel.getByText('本轮固定安全说明', { exact: false })).toBeVisible()\n> 1882 |     await expect(panel.getByRole('button', { name: '预览图片 第一轮.png' })).toBeVisible()\n       |                                                                       ^\n  1883 |     await expect(panel.getByRole('button', { name: '预览图片 第二轮.png' })).toBeVisible()\n  1884 |     await workspaceShot(page, 'v14-two-round-' + role, 1280)\n  1885 |   })\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1882:71"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T14:22:35.170Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-双端同工单两轮完工资料各自时间轴-WORKER-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-双端同工单两轮完工资料各自时间轴-WORKER-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-v14-ui-20261227\\pw-initial\\notification-V14-双端同工单两轮完工资料各自时间轴-WORKER-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                    "column": 71,
+                    "line": 1882
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-6ecf0990e92379d0e4d8",
+          "file": "notification.spec.ts",
+          "line": 1867,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T14:20:11.131Z",
+    "duration": 153133.66999999998,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

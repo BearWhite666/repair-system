@@ -1,0 +1,336 @@
+{
+  "scope": "Authorized V13 startup/migration only; no actual production chat, read, or business test. No Git change. Prior V12 Java, raw backups and persistent Redis data retained.",
+  "preflight": {
+    "candidate": {
+      "status": "PREPARED_ONLY",
+      "runtimeJavaPid": 22272,
+      "runtimeVitePid": 58768,
+      "runtimeHealth": "UP",
+      "candidateJar": "C:\\temp\\repair-ticket-chat-production-20261227\\repair-server-v13-candidate.jar",
+      "jarSHA": "007bb6bc5189deadfe54a3e65ea1d2fa41be182cf4c2e592733308a3718343a5",
+      "jarBytes": 51277507,
+      "sourceCount": 153,
+      "sourceManifestSHA": "c8b23413026351932771e6c5ca18e396239f4c5a2aebdcbe95e6c35b78ba99f5",
+      "matchesApprovedP2Source": true,
+      "seedSkipSHA": "e61d9bf52f77577cf06fa9823d6823fecd82bf20384dcafae70e7d005aada332",
+      "currentFormalJarPreserved": true,
+      "productionChanged": false
+    },
+    "actualBaselineCounts": {
+      "audit_log": 42,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 12,
+      "notification": 46,
+      "notification_change": 10,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "notifications": [
+      46,
+      "28",
+      "6"
+    ],
+    "outboxStates": [
+      [
+        "CANCELLED",
+        1
+      ],
+      [
+        "DELIVERED",
+        46
+      ]
+    ],
+    "pending": {
+      "outboxActive": 0,
+      "dispatchActive": 0,
+      "emergencyDue": 0,
+      "confirmationDue": 0
+    },
+    "oldJavaAlreadyStopped": true
+  },
+  "backupBefore": {
+    "basename": "repair-v12-before-v13-20261227-220622.sql",
+    "sha256": "54639b8748d22b7f4fb2d73a7720762f23d49bc865f1e6627436e46dd03dcf22",
+    "canonicalSha256": "b148371021603a37290f59a5cb165bef417cb80fc3b68cebecf90aaf8feb3eae",
+    "size": 139940,
+    "tableCount": 34
+  },
+  "backupFinal": {
+    "basename": "repair-v12-before-v13-final-20261227-220800.sql",
+    "sha256": "44f6f725cbd559c2edfedd123b1da97a2ad243dbcf86f1876813472dd379b2df",
+    "canonicalSha256": "b148371021603a37290f59a5cb165bef417cb80fc3b68cebecf90aaf8feb3eae",
+    "size": 139940,
+    "tableCount": 34
+  },
+  "finalDumpCanonicalMatchesActualRestoration": true,
+  "restoreProof": {
+    "status": "PASS",
+    "privateRestoreACL": true,
+    "actualRestorePort": 11449,
+    "backupSha256": "54639b8748d22b7f4fb2d73a7720762f23d49bc865f1e6627436e46dd03dcf22",
+    "restoredLegacyProjectionMatchesActualPreflight": true,
+    "migratedLegacyProjectionPreserved": true,
+    "legacyUniqueKeysPreserved": true,
+    "legacyIdsPreserved": true,
+    "notificationProjectionPreserved": true,
+    "flywayExecutions": [
+      1,
+      0
+    ],
+    "beforeCounts": {
+      "audit_log": 42,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 12,
+      "notification": 46,
+      "notification_change": 10,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "afterCounts": {
+      "audit_log": 42,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 13,
+      "notification": 46,
+      "notification_change": 10,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_chat_message": 0,
+      "ticket_chat_read": 0,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "allTablesCheckOK": 36,
+    "notificationProjection": [
+      46,
+      "28",
+      "6"
+    ],
+    "newChatMessages": 0,
+    "newChatReadRows": 0,
+    "migrationSha256": "1d764e8062b8b0bc20d8e0592ae35d590d23456f7c18d60ed36f853b027c30db",
+    "isolatedStoppedAndPrivateRestoreRemoved": true
+  },
+  "redisRestoration": {
+    "port": 16379,
+    "originalDumpSHA256": "ec02b7f0ac689984dc24cb64627cacc99546b832b903c363879194520e9af1ef",
+    "originalPortBlockedByWindowsExcludedRange": true,
+    "databaseKeyCount": "4",
+    "pid": 50332,
+    "configRepositoryUnchanged": true,
+    "diskLoadConfirmed": true,
+    "configUnchanged": true,
+    "redisPing": "PONG",
+    "status": "PASS",
+    "originalPort": 6379
+  },
+  "formalCandidate": {
+    "path": "C:\\Development\\Projects\\repair-system\\repair-server\\target\\repair-server-v13-chat.jar",
+    "sha256": "007bb6bc5189deadfe54a3e65ea1d2fa41be182cf4c2e592733308a3718343a5",
+    "originalV12JarRetained": true,
+    "sourceManifestSha256": "c8b23413026351932771e6c5ca18e396239f4c5a2aebdcbe95e6c35b78ba99f5"
+  },
+  "productionPost": {
+    "status": "PASS",
+    "backendPid": 20280,
+    "flags": {
+      "NOTIFICATION_DELIVERY_MODE": "AMQP",
+      "RABBITMQ_VIRTUAL_HOST": "repair-system",
+      "NOTIFICATION_RABBIT_HEALTH_ENABLED": "true",
+      "APP_DEV_SEED_ENABLED": "false",
+      "TICKET_ACCEPTANCE_SCHEDULER_ENABLED": "true",
+      "EMERGENCY_PRODUCTION_MODEL_ENABLED": "false",
+      "EMERGENCY_PRODUCTION_EXTERNAL_DATA_AUTHORIZED": "false",
+      "NOTIFICATION_WS_ORIGINS": "http://127.0.0.1:12636,http://localhost:12636",
+      "REDIS_HOST": "127.0.0.1",
+      "REDIS_PORT": "16379"
+    },
+    "health": "UP",
+    "actualConnectionsConfirmed": [
+      3306,
+      5672,
+      16379
+    ],
+    "redisActual16379": true,
+    "anonymousPrivateRoutes": {
+      "/api/chat/unread": {
+        "httpStatus": 401,
+        "businessCode": 40101
+      },
+      "/api/tickets/1/chat/messages": {
+        "httpStatus": 401,
+        "businessCode": 40101
+      },
+      "/api/notifications/feed": {
+        "httpStatus": 401,
+        "businessCode": 40101
+      },
+      "/api/notifications/ws-ticket": {
+        "httpStatus": 401,
+        "businessCode": 40101
+      }
+    },
+    "allLegacyFullProjectionsPreserved": true,
+    "oldIdsPreserved": true,
+    "oldUniqueKeysPreserved": true,
+    "flywayAppliedExactlyOnce": true,
+    "migrationLogLines": [
+      "2026-12-27T22:08:28.353+08:00  INFO 20280 --- [repair-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `repair` to version \"13 - ticket chat\"",
+      "2026-12-27T22:08:28.482+08:00  INFO 20280 --- [repair-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `repair`, now at version v13 (execution time 00:00.109s)"
+    ],
+    "beforeNotifications": [
+      46,
+      "28",
+      "6"
+    ],
+    "afterNotifications": [
+      46,
+      "28",
+      "6"
+    ],
+    "newChatMessages": 0,
+    "newChatReadRows": 0,
+    "outboxStates": [
+      [
+        "CANCELLED",
+        1
+      ],
+      [
+        "DELIVERED",
+        46
+      ]
+    ],
+    "tableCounts": {
+      "audit_log": 42,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 13,
+      "notification": 46,
+      "notification_change": 10,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_chat_message": 0,
+      "ticket_chat_read": 0,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "postAt": "2026-12-27 22:09:02.824000"
+  },
+  "rollback": "Stop and assess verified backup restore or forward fix with user approval; never blindly start old Jar after V13 nor delete Flyway history.",
+  "proofFileSHA": {
+    "candidate-artifact.json": "71fac29829fd979ced24b3ee2251c749dcf64aa3a25057d349ebf95130070f58",
+    "candidate-source-manifest.json": "c8b23413026351932771e6c5ca18e396239f4c5a2aebdcbe95e6c35b78ba99f5",
+    "preflight.json": "6192659775e49d2f35158e246168e78424a5ba2e00215ba2f5c4b90c8de1be1f",
+    "restore-proof.json": "c11789d760a475e39c68561ae14d507eb4254bf71f7c21b7d11afc356316f2eb",
+    "final-backup.json": "a318ded5133691e6f971c64840cb064eeedb31212f53f779c38d3035da5d0976",
+    "formal-artifact.json": "11e62039d4e3cdb0b8a4a10a3e0e43566f430d8d05c31e581fba3e1a5a0d16d7",
+    "redis-restore-proof.json": "c443003048fc8023a8c811437bce723778698903267d99d114019687748016ef",
+    "production-post-v13.json": "3a29a41aa59ec750ae4cd987aa0f4aa780ffc96d8a75df9521bcc25b6e06fc03",
+    "production-v13.stdout.log": "fbcfba28319a0c1551dc71b6572260d4e31078423438346cb7c871b159925418",
+    "production-v13.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "restore-flyway-1.log": "80cfb0496171a4fc7d478d71e1e4656c6dc26765a372949d2d8f45df630f4522",
+    "restore-flyway-2.log": "87faa214a0535471f26498c23e5876426ec5d244a73ed623eec076ef9cbc91f1"
+  }
+}

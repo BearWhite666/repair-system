@@ -1,0 +1,161 @@
+{
+  "checkedAt": "2026-12-20T11:04:03.162Z",
+  "route": "/admin/dispatch/workers",
+  "browser": "Microsoft Edge via Playwright",
+  "fixture": "模拟接口；未读写真实维修工配置",
+  "command": "node node_modules/@playwright/test/cli.js test --config playwright.dispatch.config.ts dispatch.spec.ts --grep \"1440|768|390|320\"",
+  "passed": 10,
+  "viewports": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "checks": [
+    "正式入口挂载 AdminDirectoryLayout",
+    "标题人数、表格卡片和分页由父组件提供",
+    "勾选工具条及取消选择",
+    "无横向溢出",
+    "翻页和每页条数",
+    "单人编辑和批量覆盖"
+  ],
+  "frontendChecks": [
+    "npm run lint",
+    "node scripts/check-ui-token-styles.mjs",
+    "npm run build"
+  ],
+  "screenshots": {
+    "default": [
+      {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-directory-shared-1440.png",
+        "sha256": "71dd3858aaacb54192337d21fe00b3575c97a5e5e7f6a6803d43c4de45bb0e05"
+      },
+      {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-directory-shared-768.png",
+        "sha256": "bc6097e523a359a771ed4eb40c62fa1eaa5553a804a4674e0931517f0e6000f9"
+      },
+      {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-directory-shared-390.png",
+        "sha256": "64562d78bcea11c0576e63a9c5a7840493a7f526104aae7b5ee53365c4a60085"
+      },
+      {
+        "state": "default",
+        "width": 320,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-directory-shared-320.png",
+        "sha256": "08910639bb15df265f7d8a63923efc4ee6f7e155268c275317f334ee80cd04e8"
+      }
+    ],
+    "selected": [
+      {
+        "state": "selected",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-directory-shared-selected-1440.png",
+        "sha256": "1b75c8a14032e1551a74f84d963aa36c8add2e597ce6361c3a7c6116a0daac1d"
+      },
+      {
+        "state": "selected",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-directory-shared-selected-768.png",
+        "sha256": "2e9f873e8ef1a03b3974b43e0e39cda4cae1cd70e913b2090e95a078853362a8"
+      },
+      {
+        "state": "selected",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-directory-shared-selected-390.png",
+        "sha256": "0882336f568a565c369a3071fb34f5207d3dbba0e2ae77f5fb76f99ea866650e"
+      },
+      {
+        "state": "selected",
+        "width": 320,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-directory-shared-selected-320.png",
+        "sha256": "4e86a9443ed61a81f2a05195cfc6b756f4ef800d13af208a7652f9cb9b439336"
+      }
+    ],
+    "edit": [
+      {
+        "state": "edit",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-setup-1440.png",
+        "sha256": "55e1515f7e1b80a4aa08a75e640a897a239d4c4614feb905ab7f48e29bb70eb5"
+      },
+      {
+        "state": "edit",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-setup-768.png",
+        "sha256": "5d83227345fd5c65c15bf92c5447b5a1700d760d66db5d5323430a777ecb065e"
+      },
+      {
+        "state": "edit",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-setup-390.png",
+        "sha256": "fb6d5404003fc5b3a246f11525317b6bdcfc302d432e76fc4fd3dd87e9daf669"
+      },
+      {
+        "state": "edit",
+        "width": 320,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-setup-320.png",
+        "sha256": "f51ef127444fda9a7610a08a3aef8fc8c9f7baca289b132151706d797f48def3"
+      }
+    ],
+    "skills-open": [
+      {
+        "state": "skills-open",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-skills-open-1440.png",
+        "sha256": "28e9ad960bf98e80bf9fd4229416830b5a3eafcce09401c1b905319d0923903b"
+      },
+      {
+        "state": "skills-open",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-skills-open-768.png",
+        "sha256": "8e574b7ff319d997b8d5b7801dad58c5770fa2e80b8fb6e6ec11923a6d613226"
+      },
+      {
+        "state": "skills-open",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-skills-open-390.png",
+        "sha256": "09bd3581e3c8c5f77ea867481849a2a379e5f63508eae1c9cae11701ec2c0308"
+      },
+      {
+        "state": "skills-open",
+        "width": 320,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-skills-open-320.png",
+        "sha256": "262f1021563703b15f9c7a1b87ef042a4ddbf8f6f27b2ccd067c510a03e48d00"
+      }
+    ],
+    "batch-review": [
+      {
+        "state": "batch-review",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-batch-review-1440.png",
+        "sha256": "c9772aa4b35917dcd5b1a1ebb993f1dab98ae92655208e2a4cc1ac1c0ef72a28"
+      },
+      {
+        "state": "batch-review",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-batch-review-390.png",
+        "sha256": "0bd6fae628910237b0396445e90a396edb563ce4ca24552017266f6af0d0c1bb"
+      }
+    ],
+    "batch-result": [
+      {
+        "state": "batch-result",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-batch-result-1440.png",
+        "sha256": "2b565bfd3cebdda3a2474ff78bc2b1d6ba63fc6a18eb70cf5401be4e6f334098"
+      },
+      {
+        "state": "batch-result",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/共用目录布局/worker-batch-result-390.png",
+        "sha256": "2e93c154211ed848cdc3901498b0cfea5f5581c90b69d2492f37cac47dfd37e2"
+      }
+    ]
+  }
+}

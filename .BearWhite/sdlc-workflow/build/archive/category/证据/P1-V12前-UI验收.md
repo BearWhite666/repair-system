@@ -1,0 +1,90 @@
+# 故障分类与角色工作区 UI 验收
+
+**现行状态：P1 共享通知改动后的历史技术复验 PASS。** 本文旧日期、用户原确认和验收结论均仅为历史记录；不代表用户已接受本轮版本。
+
+2026-12-19 技术复验 **PASS**。分类列表和用户管理共用标题与导航。窄屏操作区换行，创建、冲突与确认弹窗可操作。角色入口三档共 18 项通过。
+
+1440、768、390px 下原问题对应状态的最低边界对比度为 /admin/categories 4.44∶1，均达到 3∶1。修复前的测量保留在 [结构化记录](UI验收.json) 的 issues 中。默认输入边框使用明暗主题令牌，成功态使用成功前景色。
+
+[Edge 交互与测量](ui-recheck-browser.json)共 46 张截图，未发现页面横向溢出或未解析的描述引用。采用本地模拟接口，未扩展历史用户验收或 B5 范围。
+
+[角色工作区证据](ui-recheck-role.json)
+
+
+## 组件验收
+
+### P1 历史页面实际组件复用核对
+
+仅按实际 AST import/template/route 关系验证当前页面；历史组件清单保留在变更前快照，不把已废弃入口重新登记。下列候选仍待收录。本轮回归使用隔离浏览器和明确合成接口；仅技术 PASS，不代签用户新验收。
+
+| 组件 | 使用方 | 处理方式 | 规范 / 待收录 | 理由 |
+|---|---|---|---|---|
+| DirectorySelect | repair-web/src/views/admin/CategoryView.vue | 直接复用 | design.md §8.2 | 复用用户管理每页条数选择。 |
+| AdminDialogHeading | repair-web/src/views/admin/CategoryView.vue；repair-web/src/views/admin/AdminLayout.vue；repair-web/src/components/NotificationCenter.vue；repair-web/src/components/AdminHeader.vue | 直接复用 | design.md §8.8 | 个人资料、退出、通知和帮助共用标题与说明。分类新增编辑弹窗沿用用户管理标题。 |
+| AdminPage | repair-web/src/views/admin/CategoryView.vue | 抽离复用 | docs/pending-specs/AdminPage.md | 统一独立页面边界，嵌入时省略页面壳。 |
+| AdminLayout | /admin/categories | 直接复用 | docs/pending-specs/AdminLayout.md | 由 /admin 父路由统一提供侧栏、顶栏和账号操作，子页通过 RouterView 呈现。 |
+| NotificationCenter | repair-web/src/views/worker/WorkerTasksView.vue；repair-web/src/views/user/UserLayout.vue；repair-web/src/components/AdminHeader.vue | 直接复用 | docs/pending-specs/NotificationCenter.md | 现有角色工作区真实复用统一铃铛、模态和通知反馈。 |
+| UserLayout | /user/report | 直接复用 | docs/pending-specs/UserLayout.md | 报修人独立导航和草稿生命周期 |
+| UserAvatar | repair-web/src/views/admin/AdminLayout.vue | 直接复用 | design.md §8.14 | 账号区与个人资料使用同一头像规则。 |
+| AdminHeader | repair-web/src/views/admin/AdminLayout.vue | 抽离复用 | docs/pending-specs/AdminHeader.md | 管理端切页保持同一顶栏。 |
+| NoticeList | repair-web/src/components/NotificationCenter.vue | 抽离复用 | docs/pending-specs/NoticeList.md | 三端 NotificationCenter 统一承载紧凑通知列表，保留同一阅读与角色跳转语义。 |
+| ThemeToggle | repair-web/src/views/user/UserLayout.vue；repair-web/src/components/AdminHeader.vue | 直接复用 | design.md §8.10 | 由共享顶栏统一切换并记住明暗主题。 |
+| AdminEmptyState | repair-web/src/components/NoticeList.vue | 抽离复用 | docs/pending-specs/AdminEmptyState.md | 共享通知列表使用统一的无通知空态。 |
+
+库控件使用（实际模板回归）：
+
+- CategoryView.vue：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput, element-plus:ElPagination, element-plus:ElRadio, element-plus:ElRadioGroup, element-plus:ElSkeleton, element-plus:ElSkeletonItem, element-plus:ElTag
+- WorkerTasksView.vue：element-plus:ElButton, element-plus:ElDialog, element-plus:ElRadio, element-plus:ElRadioGroup, element-plus:ElTag
+- ReportView.vue：@iconify/vue:Icon, element-plus:ElAlert, element-plus:ElButton, element-plus:ElDialog, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput, element-plus:ElRadioGroup, element-plus:ElTag, element-plus:ElOption, element-plus:ElRadioButton, element-plus:ElSelect, element-plus:ElUpload
+- UnavailableWorkspaceView.vue：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElEmpty
+- DirectorySelect.vue：@iconify/vue:Icon, element-plus:ElPopover
+- AdminDialogHeading.vue：@iconify/vue:Icon
+- AdminLayout.vue：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElDrawer, element-plus:ElDropdown, element-plus:ElDropdownItem, element-plus:ElDropdownMenu, element-plus:ElTooltip
+- NotificationCenter.vue：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog
+- UserLayout.vue：@iconify/vue:Icon, element-plus:ElDropdown, element-plus:ElDropdownItem, element-plus:ElDropdownMenu
+- AdminHeader.vue：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog
+- NoticeList.vue：@iconify/vue:Icon, element-plus:ElButton
+- ThemeToggle.vue：@iconify/vue:Icon
+- AdminEmptyState.vue：@iconify/vue:Icon
+
+本轮实际复用及回归结果见 [P1历史技术复验.json](P1历史技术复验.json)。
+
+
+## 独立导入页改动影响复验
+
+- 共享布局、组件登记和采集脚本同步后重跑本功能浏览器场景；见[本轮证据](import-history-redesign-final-20261219-browser.json)。
+
+## 新建用户宽屏改动影响复验
+
+- 共享后台页面重新验证；见[浏览器证据](create-user-wide-20261219-browser.json)。
+
+## progress 共享入口复核
+仅工单子路由、用户布局、回执和资产登记有增量。保留原验收范围和截图。已检查角色守卫单测、用户端四档页面、管理分类入口和用户管理布局回归。未重跑真实登录写操作。
+
+## 提交报修校验间距复核
+仅报修页错误提示改为随内容排版。Edge 模拟接口在 1440、768、390、320px 均通过，故障描述与分类提示距下方内容至少 8px。截图见 report/证据/视觉截图/validation-review/validation-*.png。原验收范围不变。
+
+## 报修回执改动的共享页面复测
+
+后台分类页面模拟回归已完成，见[浏览器证据](receipt-modal-regression-20261220-browser.json)。
+
+
+## 自动派单路由影响复测
+
+保留原视觉验收；新增路由与共享侧栏变更后的 [三档入口复测](../../dispatch/证据/路由复测.json) 和 [自动化记录](../../dispatch/证据/验证记录.json)。未扩大原功能范围。
+
+
+## 2026-12-26 Python 非 UI 变更复核未完成
+
+本轮 mock 采集完成24张截图，但1440/768/390三档 dialogs 均未找到照明 cell，且角色工作区旧模拟夹具未覆盖 /api/tickets，脚本停止。失败发生在既有 UI 回归范围，未变更故障分类源码、测试断言或旧验收指纹。新失败证据见 python-quality-20261226-browser.json 与 .BearWhite/sdlc-workflow/build/archive/dispatch/证据/Python工程质量/ui-recheck.json；该模块 strict-ui 源指纹 GAP 暂保留。
+
+## 2026-12-27 P0 历史门禁快照
+
+分类三档含新建/编辑/确认/错误，390px 三个行操作可依序聚焦且无横向溢出。另复测维修工工作区、入口权限与报修，工作区拒绝只表示未授权访问管理端。 当前机器复验状态为 **PASS**；既有设计确认范围不变，不代表用户已验收当前快照。 三档 1440/768/390，共 75 张纳入结构化快照。使用隔离模拟响应，未连接业务数据库。
+
+[本轮浏览器、静态检查与组件复用核对](P0历史快照-核对.json)。沿用原「组件验收」的组件、库控件和方案，不新增组件或规范；当前源码直接引用检查为 208 条渲染关系、6 份组件记录通过。
+
+
+## P1 通知共享入口历史技术回归
+
+现技术 PASS，源指纹与新实拍已重核；历史确认范围保留在 [逐字节变更前报告](P1通知接入前-UI验收.json)、[原文](P1通知接入前-UI验收.md)。本次不是用户对 P1 的新接受。详见 [技术核对](P1历史技术复验.json)。

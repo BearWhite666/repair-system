@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "runAt": "2026-12-27T19:11:12.967415+08:00",
+  "isolation": {
+    "mysql": 11317,
+    "redis": 16397,
+    "appPorts": [
+      18081,
+      18082
+    ],
+    "rabbitVhost": "repair-notice-it-e2e-8d10eb462f8b",
+    "mode": "AMQP",
+    "syntheticOnly": true
+  },
+  "jarSha256": "8f0bdf4f9f647a5ab6d85841527f190bdd52ac27f544c3911b2976212a0410c5",
+  "sourceManifestSha256": "996c4b4f3cea09d35e6afbbed709ebd89a9a75855545931d8f5c034f85ed4b92",
+  "results": [
+    {
+      "name": "migration HTTP projections, pagination, delta reset, exact authorized task",
+      "status": "PASS",
+      "evidence": {
+        "oldNoticeIds": [
+          "92002",
+          "92001"
+        ],
+        "foreignTaskDenied": [
+          404,
+          40401
+        ]
+      }
+    },
+    {
+      "name": "WS origin, first-frame auth, cross-node single-use ticket and forbidden subscription",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "actual assignment -> Outbox -> RabbitMQ -> database -> both nodes WS",
+      "status": "PASS",
+      "evidence": {
+        "recipientCount": 1,
+        "rev": "3",
+        "httpWaitMs": 296.0,
+        "totalObservedMs": 1781.0
+      }
+    },
+    {
+      "name": "single read, both-device convergence, idempotence, cross-account denial",
+      "status": "PASS",
+      "evidence": {
+        "otherReadDenied": [
+          404,
+          40401
+        ],
+        "otherTokenDenied": [
+          400,
+          40001
+        ]
+      }
+    },
+    {
+      "name": "read-all snapshot preserves subsequent message, repeated token is idempotent",
+      "status": "PASS",
+      "evidence": {
+        "olderAffected": 1,
+        "afterNewMessageUnread": 1,
+        "finalUnread": 0
+      }
+    },
+    {
+      "name": "offline HTTP delta recovery then WS reconnect",
+      "status": "PASS",
+      "evidence": {
+        "missedNotificationRecovered": true,
+        "cursor": "8"
+      }
+    },
+    {
+      "name": "true RabbitMQ duplicate after read does not mutate row or revision",
+      "status": "PASS",
+      "evidence": {
+        "publisherConfirmed": true,
+        "rows": 1
+      }
+    },
+    {
+      "name": "true malformed frame isolated to durable dead queue without feed mutation",
+      "status": "PASS",
+      "evidence": {
+        "deadBefore": 1,
+        "deadAfter": 2
+      }
+    },
+    {
+      "name": "repair completion and rework deliver to proper recipients; V10 deadline and original assignee conserved",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "withdrawn assignment degrades former recipient historical notice and denies worker detail (isolated fixture transfer)",
+      "status": "PASS",
+      "evidence": {
+        "formerDetailDenied": [
+          404,
+          40401
+        ]
+      }
+    },
+    {
+      "name": "revoked token closes realtime session and rejects HTTP",
+      "status": "PASS",
+      "evidence": {
+        "httpDenied": [
+          401,
+          40101
+        ]
+      }
+    }
+  ],
+  "sourceCount": 146,
+  "sourceMatchesRepoAtArchive": true,
+  "archivedAt": "2026-12-27T19:11:45.125798+08:00",
+  "supportingFiles": {
+    "B2-真实消息链最终全源指纹.json": "996c4b4f3cea09d35e6afbbed709ebd89a9a75855545931d8f5c034f85ed4b92",
+    "B2-真实消息链最终测试.py": "9811f2cb29f183811667c2bc36475c741fdcbb115eb0a5c65ba53e403680ce1c"
+  },
+  "rabbitProbeEvidenceFile": "B2-隔离消息链RabbitProbe.java",
+  "rabbitProbeSha256": "f0c34f1c78685b66b3947239655734fc07fa6ef781f622845a4eeda7a4d7efee",
+  "supersedes": "B2-真实消息链路-精度修复前.json",
+  "newSnapshotRegression": "Full 11 groups re-executed from reset private synthetic fixture after millisecond precision alignment; browser fixture preserved.",
+  "limits": [
+    "Synthetic fixture only; no production connection.",
+    "HTTP/WS/SQL and real AMQP grouped checks only, not full B4 or user acceptance.",
+    "One measured sample is not an NFR latency distribution.",
+    "No live broker shutdown/production notification mode change; unauthorized former assignee simulated through SQL fixture only.",
+    "Browser chain separately verified by frontend agent."
+  ],
+  "sourceBuildLogSha256": "7530ae94f4d4025b255e272dd372518add87e1a85b7ffc7429b4e34ae856bfa3"
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-27",
+  "scope": "项目当前工作区；真实 Edge 浏览器、Vite 127.0.0.1:5193、mock API、VITE_API_TARGET=http://127.0.0.1:1；原用户确认范围沿用历史记录",
+  "changedOrAddedSources": [
+    "repair-web/src/views/user/ReportView.vue",
+    "docs/ui-assets.md",
+    "repair-web/src/router/index.ts",
+    "repair-web/src/styles/tokens.css",
+    ".BearWhite/sdlc-workflow/ui/design.md",
+    "repair-web/src/icons.ts",
+    "repair-web/src/views/user/UserOrdersView.vue",
+    "repair-web/src/api/progress.ts",
+    "repair-web/e2e/progress.spec.ts",
+    "repair-web/src/api/emergencies.ts",
+    "repair-web/src/api/productionEmergencies.ts"
+  ],
+  "browser": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/results.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/production-emergency/results.json"
+  ],
+  "staticAndUnit": [
+    {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run format:check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run stylelint -- --ignore-disables",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/check-ui-token-styles.mjs",
+      "exitCode": 0,
+      "files": 36
+    },
+    {
+      "command": "npm run test:unit",
+      "exitCode": 0,
+      "testFiles": 9,
+      "passed": 52
+    },
+    {
+      "command": "node scripts/check-ui-reuse.mjs",
+      "exitCode": 0,
+      "relationships": 208,
+      "componentReviews": 6
+    }
+  ],
+  "visualReview": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/default-1440.png",
+      "observation": "按 B 版保留四张卡片双栏，左侧描述和信息，右侧附件和摘要，主按钮位置一致"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/receipt-390.png",
+      "observation": "回执居中，绿色状态图标与标题，工单号、附件、查看工单及再报一单可见"
+    }
+  ]
+}

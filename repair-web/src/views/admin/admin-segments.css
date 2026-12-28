@@ -1,0 +1,22 @@
+.segments {
+  display: flex;
+  align-items: center;
+  overflow: auto;
+  max-width: 100%;
+  width: fit-content;
+  background: var(--bx-color-surface-sunken);
+  border-radius: var(--bx-radius-group);
+  padding: var(--bx-space-segment-inset);
+}
+.segments button {
+  flex: none;
+  height: 31px;
+  padding-inline: var(--bx-space-6);
+  font-size: var(--bx-text-13);
+  border-radius: var(--bx-radius-md);
+}
+.segments button:is([aria-pressed='true'], [aria-selected='true']) {
+  background: var(--bx-color-surface);
+  box-shadow: var(--bx-shadow-sm);
+  font-weight: var(--bx-font-bold);
+}

@@ -1,0 +1,49 @@
+{
+  "feature": "auth",
+  "status": "PASS",
+  "recordedAt": "2026-12-27T11:50:58.609130+00:00",
+  "scope": "V12 source revision with V11 capability absent and existing V10 compatibility; synthetic browser tests only, not deployment or new user acceptance",
+  "oldTechnicalSnapshot": ".BearWhite/sdlc-workflow/build/archive/auth/证据/P1-V12前-UI验收.json",
+  "oldTechnicalSnapshotSha256": "56e64de6b5b978c47dcf0f75151a3b27a3728e33909261a389d2a031044a6ebd",
+  "oldTechnicalMarkdown": ".BearWhite/sdlc-workflow/build/archive/auth/证据/P1-V12前-UI验收.md",
+  "oldTechnicalMarkdownSha256": "1322341317b4f7c9dc90a1a8bb04da37690ea461f2dcbdc9759f9a68aeda2795",
+  "changedSources": [
+    {
+      "path": "repair-web/src/icons.ts",
+      "before": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2",
+      "after": "1e3a06f49f53265dd0b8374c298f400d844ea7de84c04dc8bbe9535b5b81d2fa"
+    }
+  ],
+  "allCurrentSourceFingerprintsMatch": true,
+  "reuseAstEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/ui-reuse-evidence.json",
+  "runtimeSourceStableDuringExecution": true,
+  "documentationFinalizedDuringExecution": [
+    "docs/pending-specs/NoticeList.md",
+    "docs/pending-specs/NotificationCenter.md"
+  ],
+  "iconExactInverseVerified": {
+    "before": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2",
+    "reverseHash": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2",
+    "removedOnly": [
+      "import trash from '@iconify-icons/ph/trash'",
+      "  trash,"
+    ]
+  },
+  "standardScreens": 36,
+  "extra320Screens": 0,
+  "replacedVisibleModalScreens": 0,
+  "preservedScreens": 36,
+  "oldAndNewPngActualWidthAndShaChecked": true,
+  "retainedBoundary": "V12 only opt-in when feed advertises dismissalEnabled:true/readCount; without capability, current shared component retains mark/read/import and hides deletion. Unaffected historical state images retained because route, page, roles, token styles, layouts and old runtime source fingerprint (other than these six) unchanged; two candidate specification documents were finalized while tests ran, no runtime drift. Old user acceptance/history untouched.",
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/ui-reuse-evidence.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/auth-synthetic.json"
+  ],
+  "v11TargetCases": [],
+  "newUserAcceptance": false
+}

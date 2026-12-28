@@ -1,0 +1,253 @@
+{
+  "scope": "view-read correction: technical isolated and real isolated MySQL verified, formal reload authorized but actual deployment pending; B5 user acceptance pending, no V13",
+  "backendCollected": 100,
+  "backendPassed": 97,
+  "backendSkipped": 3,
+  "backendSuites": [
+    {
+      "suite": "ArchitectureTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "369fe075dd622c422d609449803b3f8340ec4bc757ae9be3f1e72a9afa8674c9",
+      "caseNames": [
+        "controllerLayer",
+        "serviceLayer",
+        "mapperLayer",
+        "entityLayer",
+        "filterLayer",
+        "configLayer",
+        "utilLayer",
+        "commonLayer"
+      ]
+    },
+    {
+      "suite": "EmergencyDutyControllerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "e84be58c31fbaee1f52ac42e810ea2949ecb789f036f12da57f4a525ae88ccb4",
+      "caseNames": [
+        "concurrentScheduleWrites",
+        "overnightOverlapVersionAndCurrentRoster",
+        "permissionsAndGapReporting",
+        "notificationOutboxIsScopedAndIdempotent"
+      ]
+    },
+    {
+      "suite": "NotificationFeedTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "bf50bd1a61ae61440968118b599aeb4a8fc1d47175ffd59b81bd456a4e5c2715",
+      "caseNames": [
+        "concurrentSupplementWaitsForConsumerBeforeCoalescing",
+        "dismissOwnedReadIsSoftAndIdempotent",
+        "notificationTargetsUseTheirOwnCurrentPermissionScope",
+        "forgedAndCancelledSourceNeverCreateNotice",
+        "closedCaseCannotReplayFailedNotification",
+        "supplementalReopenPreservesIdentityAndVersion",
+        "generationAwareReadRejectsStaleAutomaticReadAndKeepsLegacyCompatibility",
+        "hiddenSupplementOnlyReappearsOnNewBusinessEvent",
+        "transferredHistoricalNoticeRedactsTicketAndOriginalKey",
+        "concurrentReadAndClearDoNotHideNewlyRead",
+        "leaseRecoveryLateAcknowledgementAndDuplicateAreSafe",
+        "emergencyLegacyAndFeedExcludeHiddenButKeepAudit",
+        "legacyMarkReadChangesOnlyTheOwnerOnce",
+        "emergencyHistoryUsesLiveDutyAndAdminPermission",
+        "readAllSnapshotDoesNotSwallowNewerNotice",
+        "unreadSupplementMergeAdvancesSequenceAndPreservesNewReminder",
+        "expiredCursorsForceFullSnapshot",
+        "rollbackAndBoundedRetryDoNotCreateGhosts",
+        "concurrentDeliveriesMaintainOneOrderedRevisionStream",
+        "clearReadRollbackKeepsNotificationsAndAuditUnchanged",
+        "feedDefaultsToTwenty",
+        "clearReadUsesReadRevisionAcrossAllPages"
+      ]
+    },
+    {
+      "suite": "ProductionEmergencyControllerTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "f191b80d39a06087504fedc766656e3dff00645d2af0680329c5826ce42c52bc",
+      "caseNames": [
+        "suspectedAlertsCanBeVerifiedAndShowActualDispatch",
+        "humanConfirmationRaisesAlertAndStopsNoticesOnClose",
+        "unclearedHazardRemainsLinkedAfterRepair",
+        "legacyIsolation",
+        "hazardPriorityAndClaimConcurrency",
+        "unavailablePrimaryAndBackupTimeout",
+        "generationAndLeaseRejectStaleResults",
+        "confirmationManualFallbackAndQuota",
+        "routingReviewAndLegacyOptionsNeverCloseIncidents",
+        "concurrentCompletionAndHistoricalIsolation",
+        "dutyEscalationHandoverAndUnclaimed",
+        "manualReleasePreservesOriginalQueueAndLocation",
+        "photosRequireExistingAttachmentPermission",
+        "supplementFloodCoalescesNoticesButKeepsAllEvidence",
+        "ordinaryCompletionReleasesCapacityAndIsIdempotent",
+        "concurrentRegistrationAndCompletionDoNotDeadlock",
+        "hardDeadlineIndependentOfBusyModelExecutor",
+        "confirmedHazardClosesOnlyForActualAssigneeAndCurrentVersion"
+      ]
+    },
+    {
+      "suite": "ReportControllerTest",
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "reportSha256": "bc5fa691b59729a71ba8d3007a609e72f21954757c9f422f847d303fdfcd5b60",
+      "caseNames": [
+        "workerDirectoryUsesRealCountAndPageSize",
+        "emergencyPythonAgent",
+        "invalidInputs",
+        "create",
+        "options",
+        "dispatchAutomaticallyAndNotifyOnlyAssignedWorker",
+        "concurrentReplay",
+        "emergencyDutyAndAccountScope",
+        "emergencyMergeCorrectAndLimit",
+        "emergencyPriorityAndEscalation",
+        "emergencyReview(String)[1]",
+        "emergencyReview(String)[2]",
+        "emergencyReview(String)[3]",
+        "emergencyReview(String)[4]",
+        "emergencyReview(String)[5]",
+        "dispatchAfterCommitOnly",
+        "dispatchRetriesWithoutOverbooking",
+        "dispatchDifferentTicketsCannotOverbookLastSlot",
+        "emergencyModelReplay",
+        "dispatchExcludesIneligibleJobs",
+        "dispatchRacesManualClaim",
+        "emergencyLateResultAndReviewEscalation",
+        "dispatchSkipsUnmatchedPage(int)[1]",
+        "dispatchSkipsUnmatchedPage(int)[2]",
+        "dispatchSkipsUnmatchedPage(int)[3]",
+        "progressAfterCreate",
+        "emergencyRestartAndConcurrentClaims",
+        "emergencyRollbackAndOwnership",
+        "degrade",
+        "dispatchNoCandidateAndTenConcurrentRequests",
+        "emergencyDoesNotEnrollOldTickets"
+      ]
+    },
+    {
+      "suite": "TicketAcceptanceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "5fed4c6ad8ed433ca29bec887e551e0b15d3f7cee44ce74149b810605ca03cf5",
+      "caseNames": [
+        "batchHonorsExactDeadlineAndIsIdempotent",
+        "parallelAutomaticScansHaveOneWinner",
+        "allActiveProductionPhasesPauseButSimulationDoesNot",
+        "reworkReturnsToOriginalWorkerAndRestartsClock",
+        "conflictingConcurrentCommandsHaveOneWinner",
+        "manualAndAutomaticConfirmationHaveOneWinner",
+        "outsidersCannotMutateAcceptance",
+        "reworkAndAutomaticConfirmationHaveOneWinner",
+        "unresolvedProductionHazardPausesAutomaticAcceptance",
+        "reporterConfirmsOnce"
+      ]
+    },
+    {
+      "suite": "LocalDemoSeedRunnerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "5074161bd144ebf15d517ac7bab3f9d22f01329c6b3dc530e166909abfd4b6d3",
+      "caseNames": [
+        "acceptsOnlyLocalRepairMysql",
+        "requiresAnExplicitRuleForEachSuccessfulMigration",
+        "noMarkerNoRulesAcrossSupportedWorkingDirectories",
+        "repositoryRulesCoverMigrations"
+      ]
+    },
+    {
+      "suite": "NoticeSocketGatewayTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "25b09bb1d755807164a16c43e48daaf1436ffac434d607c04eaf12ab3476cdf1",
+      "caseNames": [
+        "requiresAuthenticationBeforeOtherFramesAndClosesExpiredHandshake",
+        "closesRevokedSessionBeforeItCanObserveAnotherHint",
+        "appliesOnlyAuthenticatedReceiversAndRejectsCallerSelectedSubscription"
+      ]
+    }
+  ],
+  "frontend": {
+    "vitest": 60,
+    "focusedViewCases": 16,
+    "visualCases": 32,
+    "newActualScreens": 64,
+    "uiSources": 52,
+    "verifiedStandardPng": 48
+  },
+  "history": {
+    "customCases": 26,
+    "initialPass": 24,
+    "correctedRerunPass": 2,
+    "oldTargetedCases": 23,
+    "standardShots": 413,
+    "extra320": 37,
+    "updatedSameStateRefs": 16,
+    "preservedRefs": 434,
+    "authUnchanged": true,
+    "historicalEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/historical-seal.json"
+  },
+  "currentStrict": {
+    "OK": 76,
+    "GAP": 0,
+    "WARN": 4
+  },
+  "limits": [
+    "No new migration or real notice writes",
+    "No new user acceptance; original no-auto-read semantic only old compatibility",
+    "No full rerun of previous 89 old frontend cases; no full NFR or production fault chain",
+    "Browser fixtures remain synthetic; real isolated MySQL/API proof added, not a full real new browser WS or Rabbit fault chain."
+  ],
+  "evidenceHashes": {
+    "UI验收.json": "7b449174e78026dac9c231bd8513f5da60fc082e226ab0953cbf55dd2b359b30",
+    "V12查看后标读/查看标读行为.json": "76455456943f69bb704bd2ab1886945ef6e7655df7af83d2c9564aaccf50fcd1",
+    "V12查看后标读/四入口实拍.json": "53d270d2ddc9cad68ea49db536e2b088b1fe174a1cf8150defc5f1e3ee66a9f2",
+    "V12查看后标读/前端单测.json": "246f2b27f4ccf44d6588450cd5b23a704c5cca671cf8b956e0c58ed783bfdc71",
+    "V12查看后标读/前端静态核验.log": "4dd4be839c027fa47b2a3fa3c6b655f8a4eebca8d8a600d0894f7b8b20ff1034",
+    "V12查看后标读/前端对照结论.md": "17fa3e4a43f1c6c7f40758f41774af2235016c39ef4333ea06dca677108f4e15",
+    "V12查看后标读/ui-reuse-evidence.json": "7cb91cc57dec72494dfc6cb91d71076618d1564e6e3ef78c2bde10975461a549",
+    "V12查看后标读/V12原始技术快照/测试报告.md": "7b9edaae81d41ad1e25c3fa0a94aa05be0be86d8070acc289d4815566561e962",
+    "V12查看后标读/真实隔离MySQL读取证明.json": "0267e042a2ded52d0fe526dd4384fabf200ce1b8bdb677b8b818b723c1ca68d0",
+    "V12查看后标读/后端147源最终指纹.json": "5fed75b086c5e10b55ddeaa1d3bc00d32a67f770c6237265216ceb7a1de11d7b"
+  },
+  "realIsolated": {
+    "status": "PASS",
+    "sourceCount": 147,
+    "sourceAllMatch": true,
+    "sourceSha256": "5fed75b086c5e10b55ddeaa1d3bc00d32a67f770c6237265216ceb7a1de11d7b",
+    "jarSha256": "b35c94c478fa6421123576fe08691aabe1b97f10c25708f2583e765c4e3c51dc",
+    "proof": "真实隔离MySQL读取证明.json",
+    "noProductionConnections": true,
+    "isolatedProcessesStopped": true
+  },
+  "independent": "Astra final source/UI no blocker",
+  "finalAffectedBackendRun": {
+    "collected": 34,
+    "passed": 34,
+    "suites": [
+      "NotificationFeedTest:22",
+      "EmergencyDutyControllerTest:4",
+      "ArchitectureTest:8"
+    ],
+    "checkstyleErrors": 0,
+    "reason": "Astra source review found shared dismissalOwned FOR UPDATE could violate read-only REPEATABLE_READ changes (potential defect, not observed production incident); split queryOwned(false)/lockedOwned(true); final real isolated proof HTTP200 after=0 hidden case; cumulative100 includes previous 66 other suites"
+  }
+}

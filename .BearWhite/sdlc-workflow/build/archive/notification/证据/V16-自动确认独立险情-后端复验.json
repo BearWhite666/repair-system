@@ -1,0 +1,378 @@
+{
+  "scope": "V16 后续增量：工单维修完成满360小时后独立自动验收，险情继续跟踪",
+  "executed": "2026-12-28T12:27:58+08:00",
+  "command": "mvn -o -B -Dtest=TicketAcceptanceTest,ProductionEmergencyControllerTest,RepairEvidenceTest,ReportControllerTest,TicketQueryTest test checkstyle:check",
+  "sourceHashes": {
+    "repair-server/src/main/java/edu/campus/repair/mapper/TicketAcceptanceMapper.java": "74aa5be5ada613aefc4b8807f917da130ed530098619f8d8e9070a52f5bfa2dd",
+    "repair-server/src/main/resources/mapper/TicketQueryMapper.xml": "4acc988da87976a9146c72580a3c47aa6a627bd1a7b428afb9bad065be9fce96",
+    "repair-server/src/test/java/edu/campus/repair/controller/TicketAcceptanceTest.java": "6163669c5bd11a9aa101abac3d30346c37e2e4e79e87b1089a970e83603a3570",
+    "repair-server/src/test/java/edu/campus/repair/controller/ProductionEmergencyControllerTest.java": "14b2061a0ba24867795f2f18f3e0127f43f97d9923a170f0c08eb6f29efc606b"
+  },
+  "suites": [
+    {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "TicketAcceptanceTest",
+      "sourceXML": "repair-server/target/surefire-reports/TEST-edu.campus.repair.controller.TicketAcceptanceTest.xml",
+      "xmlSha256": "7bffd2c93e07c655d17fb4619e95426cd2525fd223868de4407e2449de120a32",
+      "testCases": [
+        {
+          "name": "batchHonorsExactDeadlineAndIsIdempotent",
+          "result": "passed"
+        },
+        {
+          "name": "parallelAutomaticScansHaveOneWinner",
+          "result": "passed"
+        },
+        {
+          "name": "reworkReturnsToOriginalWorkerAndRestartsClock",
+          "result": "passed"
+        },
+        {
+          "name": "conflictingConcurrentCommandsHaveOneWinner",
+          "result": "passed"
+        },
+        {
+          "name": "manualAndAutomaticConfirmationHaveOneWinner",
+          "result": "passed"
+        },
+        {
+          "name": "activeProductionHazardContinuesAfterAutomaticAcceptance(String)[1]",
+          "result": "passed"
+        },
+        {
+          "name": "activeProductionHazardContinuesAfterAutomaticAcceptance(String)[2]",
+          "result": "passed"
+        },
+        {
+          "name": "activeProductionHazardContinuesAfterAutomaticAcceptance(String)[3]",
+          "result": "passed"
+        },
+        {
+          "name": "outsidersCannotMutateAcceptance",
+          "result": "passed"
+        },
+        {
+          "name": "reworkAndAutomaticConfirmationHaveOneWinner",
+          "result": "passed"
+        },
+        {
+          "name": "reporterConfirmsOnce",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "ProductionEmergencyControllerTest",
+      "sourceXML": "repair-server/target/surefire-reports/TEST-edu.campus.repair.controller.ProductionEmergencyControllerTest.xml",
+      "xmlSha256": "217ad5056a701d3edb939570ed1a1c2ec70a746c9a527389886de4c49bd4d8f9",
+      "testCases": [
+        {
+          "name": "suspectedAlertsCanBeVerifiedAndShowActualDispatch",
+          "result": "passed"
+        },
+        {
+          "name": "humanConfirmationRaisesAlertAndStopsNoticesOnClose",
+          "result": "passed"
+        },
+        {
+          "name": "unclearedHazardRemainsLinkedAfterRepair",
+          "result": "passed"
+        },
+        {
+          "name": "rejectsInvalidEmergencyPhotosWithoutPartialBinding",
+          "result": "passed"
+        },
+        {
+          "name": "legacyIsolation",
+          "result": "passed"
+        },
+        {
+          "name": "hazardPriorityAndClaimConcurrency",
+          "result": "passed"
+        },
+        {
+          "name": "unavailablePrimaryAndBackupTimeout",
+          "result": "passed"
+        },
+        {
+          "name": "generationAndLeaseRejectStaleResults",
+          "result": "passed"
+        },
+        {
+          "name": "confirmationManualFallbackAndQuota",
+          "result": "passed"
+        },
+        {
+          "name": "routingReviewAndLegacyOptionsNeverCloseIncidents",
+          "result": "passed"
+        },
+        {
+          "name": "concurrentCompletionAndHistoricalIsolation",
+          "result": "passed"
+        },
+        {
+          "name": "dutyEscalationHandoverAndUnclaimed",
+          "result": "passed"
+        },
+        {
+          "name": "manualReleasePreservesOriginalQueueAndLocation",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyPhotosBindPerReportAndUseLiveScope",
+          "result": "passed"
+        },
+        {
+          "name": "photosRequireExistingAttachmentPermission",
+          "result": "passed"
+        },
+        {
+          "name": "supplementFloodCoalescesNoticesButKeepsAllEvidence",
+          "result": "passed"
+        },
+        {
+          "name": "ordinaryCompletionReleasesCapacityAndIsIdempotent",
+          "result": "passed"
+        },
+        {
+          "name": "concurrentRegistrationAndCompletionDoNotDeadlock",
+          "result": "passed"
+        },
+        {
+          "name": "hardDeadlineIndependentOfBusyModelExecutor",
+          "result": "passed"
+        },
+        {
+          "name": "confirmedHazardClosesOnlyForActualAssigneeAndCurrentVersion",
+          "result": "passed"
+        },
+        {
+          "name": "noEmergencyPhotosReplayLegacyFingerprint",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "RepairEvidenceTest",
+      "sourceXML": "repair-server/target/surefire-reports/TEST-edu.campus.repair.controller.RepairEvidenceTest.xml",
+      "xmlSha256": "c7e2f82b700feca2c670c53d5bf620e1ee715a3b6ce36933b34d056c7aedb8b3",
+      "testCases": [
+        {
+          "name": "reworkDoesNotMixOldAndNewCompletionEvidence",
+          "result": "passed"
+        },
+        {
+          "name": "omittedOptionalEvidenceKeepsLegacyCompletion",
+          "result": "passed"
+        },
+        {
+          "name": "reworkPhotosFollowTheirOwnLog",
+          "result": "passed"
+        },
+        {
+          "name": "noteAndPhotoPersistOnceWithCurrentRoleAccess",
+          "result": "passed"
+        },
+        {
+          "name": "wrongPurposeAndInvalidSecondPhotoRollbackWholeCompletion",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "suite": "ReportControllerTest",
+      "sourceXML": "repair-server/target/surefire-reports/TEST-edu.campus.repair.controller.ReportControllerTest.xml",
+      "xmlSha256": "9466681a942dcab02c05c43ebebe6b180d51d9ad648ef657469b7cc2c1ec92fa",
+      "testCases": [
+        {
+          "name": "workerDirectoryUsesRealCountAndPageSize",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyPythonAgent",
+          "result": "skipped"
+        },
+        {
+          "name": "invalidInputs",
+          "result": "passed"
+        },
+        {
+          "name": "create",
+          "result": "passed"
+        },
+        {
+          "name": "options",
+          "result": "passed"
+        },
+        {
+          "name": "dispatchAutomaticallyAndNotifyOnlyAssignedWorker",
+          "result": "passed"
+        },
+        {
+          "name": "concurrentReplay",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyDutyAndAccountScope",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyMergeCorrectAndLimit",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyPriorityAndEscalation",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyReview(String)[1]",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyReview(String)[2]",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyReview(String)[3]",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyReview(String)[4]",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyReview(String)[5]",
+          "result": "passed"
+        },
+        {
+          "name": "dispatchAfterCommitOnly",
+          "result": "passed"
+        },
+        {
+          "name": "dispatchRetriesWithoutOverbooking",
+          "result": "passed"
+        },
+        {
+          "name": "dispatchDifferentTicketsCannotOverbookLastSlot",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyModelReplay",
+          "result": "skipped"
+        },
+        {
+          "name": "dispatchExcludesIneligibleJobs",
+          "result": "passed"
+        },
+        {
+          "name": "dispatchRacesManualClaim",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyLateResultAndReviewEscalation",
+          "result": "passed"
+        },
+        {
+          "name": "dispatchSkipsUnmatchedPage(int)[1]",
+          "result": "passed"
+        },
+        {
+          "name": "dispatchSkipsUnmatchedPage(int)[2]",
+          "result": "passed"
+        },
+        {
+          "name": "dispatchSkipsUnmatchedPage(int)[3]",
+          "result": "passed"
+        },
+        {
+          "name": "progressAfterCreate",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyRestartAndConcurrentClaims",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyRollbackAndOwnership",
+          "result": "passed"
+        },
+        {
+          "name": "degrade",
+          "result": "skipped"
+        },
+        {
+          "name": "dispatchNoCandidateAndTenConcurrentRequests",
+          "result": "passed"
+        },
+        {
+          "name": "emergencyDoesNotEnrollOldTickets",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "suite": "TicketQueryTest",
+      "sourceXML": "repair-server/target/surefire-reports/TEST-edu.campus.repair.controller.TicketQueryTest.xml",
+      "xmlSha256": "7a314c863b73c91151ad711482d3fe1e297e192e5fdfa81b09734b5006b024c8",
+      "testCases": [
+        {
+          "name": "performance",
+          "result": "skipped"
+        },
+        {
+          "name": "detail",
+          "result": "passed"
+        },
+        {
+          "name": "list",
+          "result": "passed"
+        },
+        {
+          "name": "history",
+          "result": "passed"
+        },
+        {
+          "name": "activeAndHistoryPartitionBeforePaging",
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "tests": 73,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 69
+  },
+  "build": "BUILD SUCCESS",
+  "checkstyleViolations": 0,
+  "migration": "无数据库迁移",
+  "realDatabase": "未查询、未修改；未切换运行服务",
+  "verified": [
+    "ROUTING、REVIEW、ALERT 到期前1ms不关单，到期只关单、原期限与险情全行保持不变",
+    "系统通知原报修人及原维修工各一次，重复扫描不重复",
+    "值班主岗接管后可在工单自动确认后查看并解除仍关联的险情，报修人可补报；报修人与维修工历史列表中保留险情状态",
+    "自动确认与返工、手动确认并发仅有一个胜者；未到期及返工轮次不错误收单",
+    "自动确认不新派单，不修改既有险情通知事件"
+  ]
+}

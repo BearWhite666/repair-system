@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AdminPage from '@/components/AdminPage.vue'
+import AdminDirectoryLayout from '@/components/AdminDirectoryLayout.vue'
 import UserAvatar from '@/components/UserAvatar.vue'
 import DirectorySelect from '@/components/DirectorySelect.vue'
 import BuildingTreeSelect from '@/components/BuildingTreeSelect.vue'
@@ -570,10 +570,27 @@ onMounted(() => {
 })
 </script>
 <template>
-  <AdminPage title="用户管理" class="directory">
-    <template #badge
-      ><span class="directory-count">{{ total }}</span></template
-    >
+  <AdminDirectoryLayout
+    title="用户管理"
+    class="directory"
+    count-label="位用户"
+    selection-unit="人"
+    :total="total"
+    :selected="selected.length"
+    :page="page"
+    :page-size="size"
+    :page-sizes="pageSizeOptions"
+    :table-visible="!loadError && !loading"
+    @clear-selection="selected = []"
+    @update:page-size="size = $event"
+    @page-size-change="changePageSize"
+    @page-change="
+      (n) => {
+        page = n
+        load()
+      }
+    "
+  >
     <template #actions>
       <div class="directory-actions" role="group" aria-label="用户管理操作">
         <RouterLink class="import-records-link" to="/admin/users/import#import-history">
@@ -585,30 +602,33 @@ onMounted(() => {
         </div>
       </div>
     </template>
-    <div class="segments" role="group" aria-label="用户分类" @keydown="moveTab">
-      <button
-        v-for="({ label: name }, index) in tabs"
-        :key="name"
-        :aria-pressed="tab === index"
-        :tabindex="tab === index ? 0 : -1"
-        @click="selectTab(index)"
+    <template #segments>
+      <div class="segments" role="group" aria-label="用户分类" @keydown="moveTab">
+        <button
+          v-for="({ label: name }, index) in tabs"
+          :key="name"
+          :aria-pressed="tab === index"
+          :tabindex="tab === index ? 0 : -1"
+          @click="selectTab(index)"
+        >
+          {{ name }}
+        </button>
+      </div>
+    </template>
+    <template #notices>
+      <el-alert v-if="savedNumber" class="mt-4" title="已创建账号" type="success" @close="savedNumber = ''"
+        >学号 / 工号：{{ savedNumber }}，首次登录须修改密码。</el-alert
       >
-        {{ name }}
-      </button>
-    </div>
-    <el-alert v-if="savedNumber" class="mt-4" title="已创建账号" type="success" @close="savedNumber = ''"
-      >学号 / 工号：{{ savedNumber }}，首次登录须修改密码。</el-alert
-    >
-    <el-alert
-      v-if="failures.length"
-      class="mt-4"
-      type="error"
-      :title="failures.length + ' 人操作失败'"
-      @close="failures = []"
-      ><p v-for="issue in failures" :key="issue">{{ issue }}</p></el-alert
-    >
-    <div v-if="selected.length" class="tools bulk">
-      <strong class="text-link">本页已选 {{ selected.length }} 人</strong>
+      <el-alert
+        v-if="failures.length"
+        class="mt-4"
+        type="error"
+        :title="failures.length + ' 人操作失败'"
+        @close="failures = []"
+        ><p v-for="issue in failures" :key="issue">{{ issue }}</p></el-alert
+      >
+    </template>
+    <template #selection>
       <button @click="ask('department', selected)"><Icon icon="ph:buildings" />调整组织</button>
       <button @click="ask('role', selected)"><Icon icon="ph:users" />分配角色</button>
       <button @click="exportList"><Icon icon="ph:download-simple" />导出名单</button>
@@ -618,45 +638,48 @@ onMounted(() => {
       <button class="disable" :disabled="!enabledUsers.length" @click="ask('DISABLED', enabledUsers)">
         <Icon icon="ph:prohibit" />批量禁用<small>{{ enabledUsers.length }}</small>
       </button>
-      <button class="cancel" @click="selected = []"><Icon icon="ph:x-circle" />取消选择</button>
-    </div>
-    <form v-else class="tools" @submit.prevent="search">
-      <el-input
-        v-model="filters.q"
-        aria-label="搜索用户"
-        placeholder="搜索姓名、学号或工号"
-        maxlength="64"
-        clearable
-        @input="schedule"
-        ><template #prefix
-          ><button aria-label="查询"><Icon icon="ph:magnifying-glass" /></button></template
-      ></el-input>
-      <DirectorySelect
-        v-model="filters.department"
-        class="directory-select--organization"
-        label="组织筛选"
-        search-placeholder="搜索组织"
-        :options="departmentOptions"
-        :busy="optionsLoading"
-        @opened="optionsError && loadOptions()"
-        @change="changeDepartment"
-      />
-      <DirectorySelect
-        v-model="filters.status"
-        class="directory-select--status"
-        label="账号状态"
-        :options="directoryStatus"
-        @change="search"
-      />
-      <button type="button" class="ml-auto flex items-center gap-2 text-link" @click="showColumns">
-        <Icon icon="ph:sliders-horizontal" />列设置
-      </button>
-    </form>
-    <div v-if="loadError" role="alert" class="empty text-danger-fg">
-      {{ loadError }}<el-button @click="load">重试</el-button>
-    </div>
-    <div v-else-if="loading" role="status" class="empty">正在加载用户列表…</div>
-    <div v-else class="user-table-card">
+    </template>
+    <template #filters>
+      <form class="tools" @submit.prevent="search">
+        <el-input
+          v-model="filters.q"
+          aria-label="搜索用户"
+          placeholder="搜索姓名、学号或工号"
+          maxlength="64"
+          clearable
+          @input="schedule"
+          ><template #prefix
+            ><button aria-label="查询"><Icon icon="ph:magnifying-glass" /></button></template
+        ></el-input>
+        <DirectorySelect
+          v-model="filters.department"
+          class="directory-select--organization"
+          label="组织筛选"
+          search-placeholder="搜索组织"
+          :options="departmentOptions"
+          :busy="optionsLoading"
+          @opened="optionsError && loadOptions()"
+          @change="changeDepartment"
+        />
+        <DirectorySelect
+          v-model="filters.status"
+          class="directory-select--status"
+          label="账号状态"
+          :options="directoryStatus"
+          @change="search"
+        />
+        <button type="button" class="ml-auto flex items-center gap-2 text-link" @click="showColumns">
+          <Icon icon="ph:sliders-horizontal" />列设置
+        </button>
+      </form>
+    </template>
+    <template #table-status>
+      <div v-if="loadError" role="alert" class="empty text-danger-fg">
+        {{ loadError }}<el-button @click="load">重试</el-button>
+      </div>
+      <div v-else-if="loading" role="status" class="empty">正在加载用户列表…</div>
+    </template>
+    <template #table>
       <table>
         <thead>
           <tr>
@@ -718,34 +741,7 @@ onMounted(() => {
           清空筛选
         </button>
       </div>
-    </div>
-    <footer
-      v-if="!loadError && !loading"
-      class="user-pagination mt-4 flex flex-wrap items-center gap-2 text-body-sm text-ink-caption"
-    >
-      <span class="mr-auto">共 {{ total }} 位用户</span>
-      <DirectorySelect
-        v-model="size"
-        class="directory-select--page"
-        label="每页条数"
-        :options="pageSizeOptions"
-        pill
-        @change="changePageSize"
-      />
-      <el-pagination
-        :current-page="page"
-        :page-size="size"
-        :total="total"
-        layout="prev, pager, next"
-        :pager-count="5"
-        @current-change="
-          (n: number) => {
-            page = n
-            load()
-          }
-        "
-      />
-    </footer>
+    </template>
     <el-dialog v-model="settings" title="列设置" align-center class="reference-dialog">
       <template #header="{ titleId }"
         ><AdminDialogHeading
@@ -986,10 +982,11 @@ onMounted(() => {
         </div>
       </form>
     </el-dialog>
-  </AdminPage>
+  </AdminDirectoryLayout>
 </template>
 
 <style scoped src="./directory.css"></style>
+<style scoped src="./admin-segments.css"></style>
 <style scoped>
 .tools :deep(.el-input__wrapper) {
   min-height: var(--bx-size-control);
@@ -1170,40 +1167,10 @@ onMounted(() => {
 .directory-select--status {
   width: 128px;
 }
-.bulk button {
-  width: clamp(112px, 9.5vw, 128px);
-  height: 35px;
-  justify-content: center;
-  gap: var(--bx-space-action-caption);
-  font-size: var(--bx-text-13);
-  border-radius: var(--bx-radius-control);
-  color: var(--bx-color-link);
-  background: var(--bx-color-primary-subtle);
-}
-.bulk .enable {
-  background: var(--bx-color-success-bg);
-  color: var(--bx-color-success-fg);
-}
-.bulk .disable {
-  background: var(--bx-color-danger-bg);
-  color: var(--bx-color-danger-fg);
-}
-.bulk .cancel {
-  background: var(--bx-color-soft);
-  color: var(--bx-text-secondary);
-  margin-left: auto;
-}
-.bulk small {
-  min-width: 18px;
-  border-radius: var(--bx-radius-pill);
-  background: var(--bx-color-bulk-count-bg);
-  color: inherit;
-}
 button:disabled {
   opacity: 0.5;
   cursor: default;
 }
-.bulk button:hover:not(:disabled),
 .row-tools button:hover:not(:disabled) {
   filter: brightness(0.93);
 }
@@ -1237,9 +1204,6 @@ tr.chosen {
   justify-items: center;
   gap: var(--bx-space-3);
   min-height: 190px;
-}
-.directory-select--page {
-  width: 122px;
 }
 .user-fields {
   max-height: 56dvh;
@@ -1330,15 +1294,6 @@ tr.chosen {
     width: calc(50% - 4px);
   }
   .tools .el-input {
-    width: 100%;
-  }
-  .bulk .cancel {
-    margin-left: 0;
-  }
-  .bulk button {
-    width: calc(50% - 4px);
-  }
-  .bulk strong {
     width: 100%;
   }
 }
@@ -1438,9 +1393,6 @@ tr.chosen {
   }
   .row-tools button {
     padding-inline: var(--bx-space-compact);
-  }
-  .user-pagination {
-    justify-content: center;
   }
 }
 </style>

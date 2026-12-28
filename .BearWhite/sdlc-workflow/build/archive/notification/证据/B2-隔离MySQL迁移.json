@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "schema": "repair_p1_it",
+  "mysqlPort": 11317,
+  "isolation": "synthetic V10 seed only; no production connection",
+  "mysqlVersion": "8.0.40",
+  "v10BaselineSha256": "ed05f1248726fff18bc9b5412619a850baffb687f21464f4c8535d19a245929e",
+  "sourceMigrationSha256": {
+    "V10__ticket_acceptance.sql": "70e364f3cfb63ab788c225b35c448d0c648c37d3b113756fae140c6c259369e6",
+    "V11__notification_delivery.sql": "3f473c1d3c1d29d999d6f545a5fcb92f8bef463928514a69ba5e3ea76f6e63f9",
+    "V1__auth_users_category.sql": "2ca71823330a75e25a08a6c8e99515a4d9ec639ea49dd42df911d8cf2b993370",
+    "V2__users.sql": "357f147c37e6619b0b36278142025637956d7440ec3eeebf6f818965a51c6ef5",
+    "V3__user_profile_catalogs.sql": "a2f23ecf69c1dbb8a7645bb841c2897e86656fa655ce88913cd0a3618c9f3696",
+    "V4__category_icon.sql": "23cd79cd0f0f1893fa0ca9987f659d939ce16271956c64f3bade2c8e64b4f016",
+    "V5__report.sql": "dfb71299d7390985c492ef0a6e6d055d1e1d489c2434a6dbc37c8aebbdc9658c",
+    "V6__ticket_progress.sql": "9663d020ee3ca026de4d120739f300f82206255b195b54077cb5bce880bb2a59",
+    "V7__dispatch.sql": "2d3c9d7111f6058d01a618004f3cab8a547fc03f25107bfd03ba696fc9806094",
+    "V8__emergency.sql": "f73583c6b10ccc5d71ab7148e68a0a5bb6f531f5f867a506408e6f68dfa73fd0",
+    "V9__emergency_duty.sql": "cbff88ad2978ac00bbfa83ffadaa1ec03276f851545810df7e07fe7894355ea5"
+  },
+  "flywayExecutions": [
+    1,
+    0
+  ],
+  "flywayHistory": [
+    "1\t1",
+    "2\t1",
+    "3\t1",
+    "4\t1",
+    "5\t1",
+    "6\t1",
+    "7\t1",
+    "8\t1",
+    "9\t1",
+    "10\t1",
+    "11\t1"
+  ],
+  "legacyTableCount": 31,
+  "v11TableCount": 33,
+  "legacyTableDeltas": {
+    "flyway_schema_history": [
+      10,
+      11
+    ]
+  },
+  "legacyProjectionsUnchanged": [
+    "ticketCore",
+    "notificationLegacy",
+    "eventLegacy",
+    "accountIds"
+  ],
+  "newTableCounts": {
+    "notification_feed_state": 2,
+    "notification_change": 0
+  },
+  "legacyNoticeSequences": [
+    "92001\t81002\t1",
+    "92002\t81002\t2",
+    "92003\t81003\t1"
+  ],
+  "initialFeedVersions": [
+    "81002\t2",
+    "81003\t1"
+  ],
+  "outboxLegacyDefaultsCount": 5,
+  "pendingConfirmationHours": 360,
+  "flywayLogSha256": {
+    "flyway-v11-1.log": "7ff8cc521a613a6e115b805f5a93b5f5293401b51d616fd7b565efa3ede4075c",
+    "flyway-v11-2.log": "39dc2f1396943f268aa76c0b2dd6aca5cee723b4bdd42170c84fdf8f43e516b5"
+  }
+}

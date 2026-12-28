@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "sourceSha256": "5fed75b086c5e10b55ddeaa1d3bc00d32a67f770c6237265216ceb7a1de11d7b",
+  "jarSha256": "b35c94c478fa6421123576fe08691aabe1b97f10c25708f2583e765c4e3c51dc",
+  "MySQLPort": 11429,
+  "RedisPort": 16429,
+  "AppPort": 18092,
+  "schema": "repair_view_read_it",
+  "capability": true,
+  "strictReadStale409": true,
+  "correctReadRevision": "2",
+  "repeatIdempotent": true,
+  "hiddenRevision": "3",
+  "realMySQLReadonlyChanges200": true,
+  "oldCreatedReadNullWithHidden": true,
+  "legacyReset": true,
+  "unchangedPhysicalRowAndOneHideAudit": true,
+  "noProductionConnections": true,
+  "isolatedProcessesStopped": true
+}

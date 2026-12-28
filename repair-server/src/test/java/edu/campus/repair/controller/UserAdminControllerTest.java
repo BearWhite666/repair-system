@@ -171,14 +171,37 @@ class UserAdminControllerTest {
                 .andExpect(status().isAccepted()).andExpect(jsonPath("$.data.total").value(3))
                 .andReturn().getResponse().getContentAsString();
         String id = json.readTree(response).path("data").path("id").asText();
+        // 创建时间必须来自本人任务的持久记录，而不是当前页面时间。
+        java.time.Instant createdAt = jdbc.queryForObject("SELECT created_at FROM user_import_job WHERE id=?",
+                (rs, row) -> rs.getTimestamp(1).toInstant(), id);
+        assertThat(java.time.Instant.parse(json.readTree(response).path("data").path("createdAt").asText()))
+                .isEqualTo(createdAt);
         mvc.perform(as(multipart("/api/admin/users/import").file(file), "ADMIN")
                         .header("Idempotency-Key", "users-fixture-key"))
                 .andExpect(status().isAccepted()).andExpect(jsonPath("$.data.id").value(id));
         importService.tick();
         String url = "/api/admin/users/imports/" + id;
-        mvc.perform(as(get(url), "ADMIN")).andExpect(status().isOk())
+        String detail = mvc.perform(as(get(url), "ADMIN")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("COMPLETE"))
-                .andExpect(jsonPath("$.data.success").value(2)).andExpect(jsonPath("$.data.failed").value(1));
+                .andExpect(jsonPath("$.data.success").value(2)).andExpect(jsonPath("$.data.failed").value(1))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(java.time.Instant.parse(json.readTree(detail).path("data").path("createdAt").asText()))
+                .isEqualTo(createdAt);
+        String history = mvc.perform(as(get("/api/admin/users/imports"), "ADMIN"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.items[0].id").value(id))
+                .andExpect(jsonPath("$.data.items[0].status").value("COMPLETE"))
+                .andExpect(jsonPath("$.data.items[0].success").value(2))
+                .andExpect(jsonPath("$.data.items[0].failed").value(1))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(java.time.Instant.parse(json.readTree(history).path("data").path("items").get(0)
+                .path("createdAt").asText())).isEqualTo(createdAt);
+        // 额外投影字段仍只允许本人获取，不向其他管理员暴露任务时间。
+        CurrentUser other = new CurrentUser(901L, "other-admin", "Other", List.of("ADMIN"), List.of(), false);
+        var otherAuth = authentication(new UsernamePasswordAuthenticationToken(other, null,
+                List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))));
+        mvc.perform(get("/api/admin/users/imports").with(otherAuth)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(0));
+        mvc.perform(get(url).with(otherAuth)).andExpect(status().isNotFound());
         mvc.perform(as(get(url + "/errors"), "ADMIN")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.items[0].line").value(3))
                 .andExpect(jsonPath("$.data.items[0].code").value("DUPLICATE_SOURCE_PERSON"));

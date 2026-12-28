@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { resolveNavigation, type NavigationAuth } from '@/router/guard'
+import { resolveNavigation, routeRoleDenial, type NavigationAuth } from '@/router/guard'
 import { landingRoute, loginDestination } from '@/router/landing'
 
 function auth(overrides: Partial<NavigationAuth> = {}): NavigationAuth {
@@ -126,9 +126,28 @@ describe('resolveNavigation', () => {
     expect(await resolveNavigation(target, auth({ user: { roles: ['REPORTER'] } }))).toBe(true)
   })
 
-  it('ADMIN 保留维修工作区访问权限', async () => {
+  it('实际维修工作区拒绝纯管理员伪造维修工身份，兼任WORKER仍按原角色进入', async () => {
+    const meta = { requiresAuth: true, requiredRole: 'WORKER', workspace: 'worker' }
+    const target = destination('worker-tasks', meta, '/worker/tasks')
+    expect(routeRoleDenial(meta, { roles: ['ADMIN'] })).toBe('workspace')
+    expect(await resolveNavigation(target, auth())).toEqual({
+      name: 'admin-categories',
+      query: { denied: 'workspace' },
+    })
+    expect(routeRoleDenial(meta, { roles: ['ADMIN', 'WORKER'] })).toBeUndefined()
+    expect(await resolveNavigation(target, auth({ user: { roles: ['ADMIN', 'WORKER'] } }))).toBe(true)
+    expect(await resolveNavigation(target, auth({ user: { roles: ['WORKER'] } }))).toBe(true)
+  })
+
+  it('模拟值班仍沿用原许可与管理员演练规则，不新增角色', async () => {
+    const target = destination('duty-emergencies', { requiresAuth: true, workspace: 'worker', requiresDuty: true })
+    expect(await resolveNavigation(target, auth())).toBe(true)
+    expect(await resolveNavigation(target, auth({ user: { roles: ['WORKER'] } }))).toEqual({
+      name: 'worker-tasks',
+      query: { denied: 'workspace' },
+    })
     expect(
-      await resolveNavigation(destination('worker-tasks', { requiresAuth: true, requiredRole: 'WORKER' }), auth()),
+      await resolveNavigation(target, auth({ user: { roles: ['WORKER'], permissions: ['emergency:handle'] } })),
     ).toBe(true)
   })
 })

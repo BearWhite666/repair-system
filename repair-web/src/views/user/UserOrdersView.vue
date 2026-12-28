@@ -1,25 +1,43 @@
 <script setup lang="ts">
+import { registerEmergency, simulation, uploadEmergencyPhoto } from '@/api/emergencies'
+import { getEmergencyCapability } from '@/api/productionEmergencies'
 import { computed, ref, watch, onUnmounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'
+import { ElMessage } from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import {
   orders,
   orderDetails,
+  confirmOrder,
+  reworkOrder,
+  uploadReworkPhoto,
   tagType,
   labels,
   dateRange,
   titleOf,
-  formatTime,
   type Page,
   type Detail,
   type Event,
 } from '@/api/progress'
-import { priorities } from '@/api/report'
+import type { ApiError } from '@/api/http'
+import { useNotificationStore, type NoticeOpenTarget } from '@/stores/notifications'
 import OrderRow from './OrderRow.vue'
+import TicketInformation from '@/components/TicketInformation.vue'
+import TicketTimeline from '@/components/TicketTimeline.vue'
+import TicketRepairProgress from '@/components/TicketRepairProgress.vue'
+import TicketChatEntry from '@/components/TicketChatEntry.vue'
+import TicketChatPanel from '@/components/TicketChatPanel.vue'
+import { useChatStore } from '@/stores/chat'
+import { useProfileStore } from '@/stores/profile'
+import { finishedTicket, userOrderRoute } from '@/router/profileRoutes'
 
+const props = defineProps<{ history?: boolean }>()
 const route = useRoute(),
   router = useRouter()
+const profile = useProfileStore()
+const listName = computed(() => userOrderRoute(!!props.history))
+const listQuery = computed(() => ({ ...route.query, chat: undefined }))
 const media = window.matchMedia('(min-width:901px)')
 const wide = ref(media.matches)
 function resize() {
@@ -27,8 +45,16 @@ function resize() {
 }
 media.addEventListener('change', resize)
 onUnmounted(() => media.removeEventListener('change', resize))
-const tabs = ['', 'PENDING', 'PROCESSING', 'PENDING_CONFIRM', 'COMPLETED']
-const status = computed(() => String(route.query.status || ''))
+const tabs = computed(() =>
+  props.history
+    ? ['', 'COMPLETED', 'CANCELLED', 'REJECTED']
+    : ['', 'PENDING', 'PROCESSING', 'PENDING_CONFIRM', ...(profile.supported ? [] : ['COMPLETED'])],
+)
+const status = computed(() => {
+  const value = String(route.query.status || '')
+  if (props.history) return finishedTicket(value) ? value : ''
+  return profile.supported && finishedTicket(value) ? '' : value
+})
 const category = computed(() => String(route.query.categoryId || ''))
 const date = computed(() => String(route.query.date || ''))
 const page = computed(() => Number(route.query.page || 1))
@@ -37,12 +63,12 @@ const data = ref<Page>()
 const failed = ref(false)
 const retry = ref(0)
 function change(key: string, value?: string) {
-  const query = { ...route.query, page: undefined, [key]: value || undefined }
-  void router.replace({ path: '/user/orders', query })
+  const query = { ...route.query, chat: undefined, page: undefined, [key]: value || undefined }
+  void router.replace({ name: listName.value, params: { id: undefined }, query })
   window.scrollTo(0, 0)
 }
 watch(
-  [status, category, date, page, retry],
+  [status, category, date, page, retry, () => profile.supported],
   async (_, __, cleanup) => {
     let current = true
     cleanup(() => {
@@ -50,14 +76,25 @@ watch(
     })
     data.value = undefined
     failed.value = false
+    if (!profile.supported && props.history) return
     try {
       const result = await orders({
+        bucket: profile.supported ? (props.history ? 'history' : 'active') : undefined,
         page: page.value,
         status: status.value || undefined,
         categoryId: category.value || undefined,
         ...dateRange(date.value),
       })
-      if (current) data.value = result
+      if (!current) return
+      if (
+        !result.result.items.length &&
+        page.value > 1 &&
+        result.result.total <= (page.value - 1) * result.result.size
+      ) {
+        change('page', String(Math.max(1, Math.ceil(result.result.total / result.result.size))))
+        return
+      }
+      data.value = result
     } catch {
       if (current) failed.value = true
     }
@@ -69,11 +106,55 @@ const detail = ref<Detail>()
 const events = ref<Event[]>([])
 const error = ref('')
 const reload = ref(0)
+const noticeStore = useNotificationStore()
+const chat = useChatStore()
+const chatOpen = computed(
+  () => route.query.chat === '1' && !!route.params.id && chat.enabled && detail.value?.chatAvailable === true,
+)
+watch(chatOpen, async (opened) => {
+  if (opened && !wide.value) {
+    await nextTick()
+    window.scrollTo(0, 0)
+  }
+})
+const chatNotice = ref<NoticeOpenTarget>()
+function openChat() {
+  if (detail.value?.chatAvailable && chat.enabled)
+    void router.push({ name: listName.value, params: { id: detail.value.id }, query: { ...route.query, chat: '1' } })
+}
+function closeChat() {
+  void router.replace({ query: { ...route.query, chat: undefined } })
+}
+function loadedChat(ticketId: string) {
+  if (chatOpen.value && id.value === ticketId) void noticeStore.authorizedTargetRead(chatNotice.value, ticketId)
+  chatNotice.value = undefined
+}
+let pendingNoticeRead: NoticeOpenTarget | undefined
+watch(
+  () => noticeStore.openNoticeTarget,
+  (target) => {
+    if (target?.name === listName.value && target.id === id.value) {
+      if (target.chat) chatNotice.value = target
+      else {
+        chatNotice.value = undefined
+        pendingNoticeRead = target
+      }
+      // 更新真实工单状态的列表投影，同时保留原路由筛选及选中项。
+      retry.value++
+      reload.value++
+    }
+  },
+)
+watch([id, () => route.query.chat], ([key, view]) => {
+  if (view !== '1' || chatNotice.value?.id !== key) chatNotice.value = undefined
+})
 const panel = ref<HTMLElement>()
 let scroll = 0
 watch(
-  [id, reload],
+  [id, () => route.params.id, reload, () => profile.supported],
   async ([key], [previous], cleanup) => {
+    const noticeIntent = pendingNoticeRead
+    pendingNoticeRead = undefined
     let current = true
     cleanup(() => {
       current = false
@@ -81,7 +162,7 @@ watch(
     detail.value = undefined
     events.value = []
     error.value = ''
-    if (!key) {
+    if (!key || (props.history && !profile.supported)) {
       if (!wide.value) {
         await nextTick()
         if (current) window.scrollTo(0, scroll)
@@ -101,8 +182,19 @@ watch(
       if (!/^[1-9]\d*$/.test(key)) throw new Error('工单编号无效')
       const [row, history] = await orderDetails(key)
       if (current) {
+        if (String(row.id) !== key) throw new Error('工单不匹配')
+        if (profile.supported && route.params.id && finishedTicket(row.status) !== !!props.history) {
+          await router.replace({
+            name: userOrderRoute(finishedTicket(row.status)),
+            params: { id: key },
+            query: route.query.chat === '1' ? { chat: '1' } : {},
+          })
+          return
+        }
         detail.value = row
         events.value = history
+        if (!noticeIntent?.chat && String(row.id) === key && route.params.id === key)
+          void noticeStore.authorizedTargetRead(noticeIntent, key)
       }
     } catch (e) {
       if (current) error.value = e instanceof Error ? e.message : '工单加载失败'
@@ -110,73 +202,345 @@ watch(
   },
   { immediate: true },
 )
-const actions: Record<string, string> = {
-  CREATE: '提交报修',
-  START: '开始维修',
-  ASSIGN: '已派单',
-  DISPATCH: '已派单',
-  REASSIGN: '重新派单',
-  ACCEPT: '已接单',
-  REWORK: '申请返工',
-  CONFIRM: '确认完成',
-}
-const currentStatuses: Record<string, { title: string; description: string; icon: string }> = {
-  PENDING: { title: '等待分配维修工', description: '报修已收到，分配后会在这里更新。', icon: 'ph:clock' },
-  NEEDS_DISPATCH: { title: '等待分配维修工', description: '报修已收到，分配后会在这里更新。', icon: 'ph:clock' },
-  PENDING_APPROVAL: { title: '等待审核', description: '审核结果会在这里更新。', icon: 'ph:clock' },
-  ASSIGNED: { title: '已分配维修工', description: '等待维修工开始处理。', icon: 'ph:wrench' },
-  PROCESSING: { title: '维修中', description: '维修记录会在这里更新。', icon: 'ph:wrench' },
-  IN_PROGRESS: { title: '维修中', description: '维修记录会在这里更新。', icon: 'ph:wrench' },
-  PENDING_CONFIRM: { title: '等待确认', description: '维修结果等待确认。', icon: 'ph:clock' },
-  COMPLETED: { title: '维修已完成', description: '这张工单已结束。', icon: 'ph:check-circle' },
-  REJECTED: { title: '工单已驳回', description: '如有说明，可在处理记录中查看。', icon: 'ph:info' },
-  CANCELLED: { title: '工单已取消', description: '这张工单已结束。', icon: 'ph:info' },
+const currentStatuses: Record<string, { title: string; description: string }> = {
+  PENDING: { title: '等待分配维修工', description: '报修已收到，分配后会在这里更新。' },
+  NEEDS_DISPATCH: { title: '等待分配维修工', description: '报修已收到，分配后会在这里更新。' },
+  PENDING_APPROVAL: { title: '等待审核', description: '审核结果会在这里更新。' },
+  ASSIGNED: { title: '', description: '等待维修工开始处理。' },
+  PROCESSING: { title: '', description: '维修记录会在这里更新。' },
+  IN_PROGRESS: { title: '', description: '维修记录会在这里更新。' },
+  PENDING_CONFIRM: { title: '', description: '维修结果等待确认。' },
+  COMPLETED: { title: '', description: '这张工单已结束。' },
+  REJECTED: { title: '工单已驳回', description: '如有说明，可在处理记录中查看。' },
+  CANCELLED: { title: '工单已取消', description: '这张工单已结束。' },
 }
 const currentProgress = computed(() => {
   const row = detail.value
+  if (row?.status === 'COMPLETED' && row.confirmationMethod) {
+    return {
+      ...currentStatuses.COMPLETED,
+      title: row.confirmationMethod === 'AUTO' ? '系统自动确认' : '报修人已确认',
+    }
+  }
   if (row && row.status === 'PENDING' && row.assigneeName) {
-    return { title: labels.PENDING, description: '', icon: 'ph:clock' }
+    return { title: labels.PENDING, description: '' }
   }
   return (
     (row && Object.hasOwn(currentStatuses, row.status) && currentStatuses[row.status]) || {
       title: '状态待更新',
       description: '可先查看下方处理记录。',
-      icon: 'ph:info',
     }
   )
 })
-function eventTitle(event: Event) {
-  if (Object.hasOwn(actions, event.action)) return actions[event.action]
-  return Object.hasOwn(labels, event.toStatus) ? labels[event.toStatus] : '工单状态更新'
+type ReviewAction = 'confirm' | 'rework'
+const reviewAction = ref<ReviewAction>()
+const reviewSubmitting = ref(false)
+const reviewReason = ref('')
+const reviewError = ref('')
+const photoInput = ref<HTMLInputElement>()
+const reworkPhotos = ref<{ file: File; url: string; id?: string }[]>([])
+function removeReworkPhoto(index: number) {
+  const [photo] = reworkPhotos.value.splice(index, 1)
+  if (photo) URL.revokeObjectURL(photo.url)
+  reviewError.value = ''
 }
-const recentEvents = computed(() =>
-  [...events.value].reverse().sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0)),
+function clearReviewPhotos() {
+  for (const photo of reworkPhotos.value) URL.revokeObjectURL(photo.url)
+  reworkPhotos.value = []
+}
+watch(reviewAction, clearReviewPhotos, { flush: 'sync' })
+onUnmounted(clearReviewPhotos)
+function selectReviewPhotos(event: globalThis.Event) {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files ?? [])
+  input.value = ''
+  if (reviewSubmitting.value || reviewAction.value !== 'rework') return
+  reviewError.value = ''
+  if (files.length + reworkPhotos.value.length > 3) {
+    reviewError.value = '最多添加3张照片，请重新选择。'
+    return
+  }
+  for (const file of files) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !file.size || file.size > 5 * 1024 * 1024) {
+      reviewError.value = '请选择不超过5 MiB的JPG、PNG或WebP图片。'
+      continue
+    }
+    reworkPhotos.value.push({ file, url: URL.createObjectURL(file) })
+  }
+}
+const reviewOpen = computed({
+  get: () => !!reviewAction.value,
+  set: (open) => {
+    if (!open) reviewAction.value = undefined
+  },
+})
+const now = ref(Date.now())
+const confirmationDue = computed(() => Date.parse(detail.value?.confirmationDueAt ?? ''))
+const remaining = computed(() => confirmationDue.value - now.value)
+const nearDeadline = computed(() => remaining.value < 3 * 24 * 60 * 60 * 1000)
+const countdown = computed(() => {
+  if (remaining.value <= 0) return '已到自动确认时间，等待系统更新'
+  const minutes = Math.ceil(remaining.value / 60000)
+  const days = Math.floor(minutes / 1440)
+  const hours = Math.floor((minutes % 1440) / 60)
+  const time = [days && days + ' 天', hours && hours + ' 小时', minutes % 60 && (minutes % 60) + ' 分钟']
+    .filter(Boolean)
+    .join(' ')
+  return '剩余 ' + time
+})
+watch(
+  [confirmationDue, () => detail.value?.confirmationPaused, () => detail.value?.status],
+  ([due, paused, status], _, cleanup) => {
+    now.value = Date.now()
+    if (status !== 'PENDING_CONFIRM' || paused || !Number.isFinite(due)) return
+    const timer = window.setInterval(() => (now.value = Date.now()), 1000)
+    cleanup(() => window.clearInterval(timer))
+  },
 )
+function reviewTime(raw: string) {
+  return new Intl.DateTimeFormat('zh-CN', {
+    dateStyle: 'long',
+    timeStyle: 'short',
+    hourCycle: 'h23',
+  }).format(new Date(raw))
+}
+function openReview(action: ReviewAction) {
+  reviewReason.value = ''
+  reviewError.value = ''
+  reviewAction.value = action
+}
+async function refreshReviewedOrder(ticketId: string, confirmed = false) {
+  if (ticketId === id.value) {
+    reviewOpen.value = false
+    if (confirmed && profile.supported && !props.history) {
+      retry.value++
+      await router.replace({ name: listName.value, params: { id: undefined }, query: listQuery.value })
+      return
+    }
+    // 固定当前详情，刷新筛选列表时保留刚操作的工单。
+    if (!route.params.id) await router.replace({ name: listName.value, params: { id: ticketId }, query: route.query })
+    reload.value++
+  }
+  retry.value++
+}
+async function submitReview() {
+  const row = detail.value
+  const action = reviewAction.value
+  const reason = reviewReason.value.trim()
+  if (!row?.canConfirm || row.version === undefined || !action || reviewSubmitting.value) return
+  if (action === 'rework' && !reason) return
+  reviewSubmitting.value = true
+  reviewError.value = ''
+  try {
+    if (action === 'confirm') await confirmOrder(row.id, row.version)
+    else {
+      const photos = reworkPhotos.value
+      const ids: string[] = []
+      for (const photo of photos) {
+        photo.id ??= await uploadReworkPhoto(row.id, row.version, photo.file)
+        if (photos !== reworkPhotos.value || row.id !== id.value) return
+        ids.push(photo.id)
+      }
+      await reworkOrder(row.id, row.version, reason, ids)
+    }
+    ElMessage.success(action === 'confirm' ? '已确认维修完成' : '已退回原维修工')
+    await refreshReviewedOrder(row.id, action === 'confirm')
+  } catch (e) {
+    const failure = e as ApiError
+    if (failure.reason === 'REWORK_PHOTO_INVALID') {
+      for (const photo of reworkPhotos.value) photo.id = undefined
+    }
+    if (failure.reason === 'TICKET_ACCEPTANCE_CONFLICT') {
+      ElMessage.warning(failure.message)
+      await refreshReviewedOrder(row.id)
+    } else if (row.id === id.value) {
+      reviewError.value = e instanceof Error ? e.message : '提交失败，请重试'
+    }
+  } finally {
+    reviewSubmitting.value = false
+  }
+}
+
+const formalEmergency = ref(false)
+const canAttachEmergencyPhotos = ref(false)
+const canReportEmergency = computed(() => {
+  const row = detail.value
+  return (
+    row &&
+    (simulation || formalEmergency.value) &&
+    (['PENDING', 'ASSIGNED', 'PROCESSING', 'IN_PROGRESS'].includes(row.status) || (!simulation && !!row.emergencyPhase))
+  )
+})
+if (!simulation)
+  void getEmergencyCapability().then((capability) => {
+    formalEmergency.value = !!capability?.canReport
+    canAttachEmergencyPhotos.value = capability?.canReport === true && capability.canAttachPhotos === true
+  })
+const emergencyOpen = ref(false),
+  submitting = ref(false),
+  supplement = ref(''),
+  emergencyError = ref(''),
+  feedback = ref('')
+const emergencyPhotoInput = ref<HTMLInputElement>()
+const emergencyPhotos = ref<{ file: File; url: string; id?: string }[]>([])
+const emergencyPhotoError = ref('')
+const emergencyUncertain = ref(false)
+function clearEmergencyPhotos() {
+  for (const photo of emergencyPhotos.value) URL.revokeObjectURL(photo.url)
+  emergencyPhotos.value = []
+  emergencyPhotoError.value = ''
+}
+function addEmergencyPhotos(files: File[]) {
+  if (!canAttachEmergencyPhotos.value || !emergencyOpen.value || submitting.value || !files.length) return
+  emergencyPhotoError.value = ''
+  if (files.length + emergencyPhotos.value.length > 3) {
+    emergencyPhotoError.value = '最多添加3张照片，请重新选择。'
+    return
+  }
+  for (const file of files) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !file.size || file.size > 5 * 1024 * 1024) {
+      emergencyPhotoError.value = '请选择不超过5 MiB的JPG、PNG或WebP图片。'
+      continue
+    }
+    emergencyPhotos.value.push({ file, url: URL.createObjectURL(file) })
+  }
+}
+function selectEmergencyPhotos(event: globalThis.Event) {
+  const input = event.target as HTMLInputElement
+  addEmergencyPhotos(Array.from(input.files ?? []))
+  input.value = ''
+}
+function pasteEmergencyPhotos(event: ClipboardEvent) {
+  if (!canAttachEmergencyPhotos.value || submitting.value) return
+  const files = Array.from(event.clipboardData?.files ?? []).filter((file) => file.type.startsWith('image/'))
+  if (!files.length) return
+  event.preventDefault()
+  addEmergencyPhotos(files)
+}
+function removeEmergencyPhoto(index: number) {
+  const [photo] = emergencyPhotos.value.splice(index, 1)
+  if (photo) URL.revokeObjectURL(photo.url)
+  emergencyPhotoError.value = ''
+}
+let lastBody = '',
+  requestKey = ''
+watch(
+  emergencyOpen,
+  (open) => {
+    if (!open && !emergencyUncertain.value) clearEmergencyPhotos()
+  },
+  { flush: 'sync' },
+)
+onUnmounted(clearEmergencyPhotos)
+watch(id, () => {
+  emergencyUncertain.value = false
+  clearEmergencyPhotos()
+  reviewOpen.value = false
+  emergencyOpen.value = false
+  feedback.value = ''
+  supplement.value = ''
+  emergencyError.value = ''
+})
+async function escalate() {
+  const ticketId = id.value,
+    description = supplement.value.trim()
+  if (!description || submitting.value) return
+  const photos = emergencyPhotos.value
+  submitting.value = true
+  emergencyError.value = ''
+  emergencyPhotoError.value = ''
+  let registering = false
+  try {
+    const attachmentIds: string[] = []
+    if (canAttachEmergencyPhotos.value) {
+      for (const photo of photos) {
+        photo.id ??= await uploadEmergencyPhoto(ticketId, photo.file)
+        if (ticketId !== id.value || photos !== emergencyPhotos.value || !emergencyOpen.value) return
+        attachmentIds.push(photo.id)
+      }
+    }
+    const body = JSON.stringify([ticketId, description, attachmentIds])
+    if (body !== lastBody) {
+      lastBody = body
+      requestKey = crypto.randomUUID()
+    }
+    registering = true
+    const result = await registerEmergency(requestKey, {
+      ticketId,
+      description,
+      ...(attachmentIds.length ? { attachmentIds } : {}),
+    })
+    if (ticketId !== id.value || photos !== emergencyPhotos.value) return
+    feedback.value = (simulation ? '模拟事件 #' : '险情事件 #') + result.id + ' 已登记或合并，登记不代表已接管。'
+    emergencyUncertain.value = false
+    lastBody = ''
+    supplement.value = ''
+    emergencyOpen.value = false
+  } catch (e) {
+    if (ticketId === id.value && photos === emergencyPhotos.value) {
+      const failure = e as ApiError
+      if (!registering) {
+        emergencyPhotoError.value = '图片上传失败，请重试。' + (failure.code === undefined ? '' : failure.message)
+        return
+      }
+      // 网络结果不确定时，关闭并重开同一工单仍应使用原草稿与请求身份。
+      emergencyUncertain.value = !simulation && (failure.code === undefined || (failure.status ?? 0) >= 500)
+      if (failure.reason === 'EMERGENCY_PHOTO_INVALID') {
+        for (const photo of photos) photo.id = undefined
+      }
+      emergencyError.value = emergencyUncertain.value
+        ? '暂无法确认登记结果。原请求已保留，请原内容重试并立即联系校园安全值班渠道。'
+        : failure.message
+    }
+  } finally {
+    submitting.value = false
+  }
+}
 </script>
 <template>
-  <main class="mx-auto w-[92%] max-w-[1080px] py-5 md:py-7">
+  <main :class="history ? 'min-w-0' : 'mx-auto w-[92%] max-w-[1080px] py-5 md:py-7'">
+    <RouterLink
+      v-if="history && !id"
+      :to="{ name: 'user-me' }"
+      class="mb-3 flex min-h-touch w-fit items-center gap-2 text-body-sm text-link min-[821px]:hidden"
+    >
+      <Icon icon="ph:arrow-left" aria-hidden="true" />返回个人中心
+    </RouterLink>
     <div v-if="wide || !id" class="mb-5 flex items-center justify-between">
-      <h1 class="text-title font-semibold md:text-display">我的工单</h1>
+      <h1 class="text-title font-semibold md:text-display">{{ history ? '历史工单' : '我的工单' }}</h1>
       <RouterLink
+        v-if="!history"
         to="/user/report"
         class="flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-body-sm text-primary-on hover:bg-primary-hover"
         ><Icon icon="ph:plus" />我要报修</RouterLink
       >
     </div>
     <RouterLink
-      v-else
+      v-else-if="!chatOpen"
       class="mb-4 flex items-center gap-1 text-link"
-      :to="{ path: '/user/orders', query: route.query }"
+      :to="{ name: listName, params: { id: undefined }, query: listQuery }"
       replace
-      ><Icon class="rotate-180" icon="ph:caret-right" />返回我的工单</RouterLink
+      ><Icon class="rotate-180" icon="ph:caret-right" />{{ history ? '返回历史工单' : '返回我的工单' }}</RouterLink
     >
-    <div class="order-workspace grid items-start gap-5" :class="wide && (id || !data) ? 'grid-cols-2' : 'grid-cols-1'">
+    <p v-if="history && !profile.supported" role="status" class="rounded-table border border-line bg-surface p-4">
+      当前版本暂未开放历史工单。
+    </p>
+    <div
+      v-else
+      class="order-workspace grid items-start gap-5"
+      :class="wide && (id || !data) ? 'grid-cols-2' : 'grid-cols-1'"
+    >
       <section
         v-show="wide || !id"
         class="min-w-0 overflow-hidden rounded-xl border border-line bg-surface shadow-card"
       >
         <div class="px-3 pt-3 md:px-5 md:pt-4">
-          <div class="order-status-tabs" role="group" aria-label="工单状态筛选">
+          <div
+            class="order-status-tabs"
+            :class="{ 'order-status-tabs-compact': tabs.length === 4 }"
+            role="group"
+            aria-label="工单状态筛选"
+          >
             <button
               v-for="tab in tabs"
               :key="tab"
@@ -219,7 +583,9 @@ const recentEvents = computed(() =>
         </div>
         <div v-if="failed" role="alert" class="p-8 text-center">
           工单加载失败 <button class="text-link" @click="retry++">重试</button
-          ><RouterLink v-if="filtered" class="ml-3 text-link" to="/user/orders">清空筛选</RouterLink>
+          ><RouterLink v-if="filtered" class="ml-3 text-link" :to="{ name: listName, params: { id: undefined } }"
+            >清空筛选</RouterLink
+          >
         </div>
         <el-skeleton v-else-if="!data" class="p-6" animated :rows="6" />
         <template v-else-if="data.result.items.length">
@@ -227,8 +593,9 @@ const recentEvents = computed(() =>
             v-for="row in data.result.items"
             :key="row.id"
             :row="row"
-            keep-filters
+            :destination="{ name: listName, params: { id: row.id }, query: listQuery }"
             :selected="wide && row.id === id"
+            :chat-unread="chat.unreadFor(row.id)"
           />
           <div class="flex items-center justify-center gap-4 border-t border-line py-4 text-body-sm text-ink-caption">
             <template v-if="data.result.total > 10">
@@ -242,10 +609,23 @@ const recentEvents = computed(() =>
         </template>
         <div v-else class="grid justify-items-center gap-3 border-t border-line py-12 text-ink-secondary">
           <Icon icon="ph:clipboard-text" class="h-9 w-9" />
-          <p>{{ filtered ? '没有符合条件的工单' : '还没有报修记录' }}</p>
-          <RouterLink class="text-link" :to="filtered ? '/user/orders' : '/user/report'">{{
-            filtered ? '清空筛选' : '去报修'
-          }}</RouterLink>
+          <p>
+            {{
+              filtered
+                ? '没有符合条件的工单'
+                : history
+                  ? '暂无历史工单'
+                  : profile.supported
+                    ? '暂无当前工单'
+                    : '还没有报修记录'
+            }}
+          </p>
+          <RouterLink
+            v-if="filtered || !history"
+            class="text-link"
+            :to="filtered ? { name: listName, params: { id: undefined } } : '/user/report'"
+            >{{ filtered ? '清空筛选' : '去报修' }}</RouterLink
+          >
         </div>
       </section>
       <section
@@ -260,11 +640,21 @@ const recentEvents = computed(() =>
           <RouterLink
             v-if="wide && route.params.id"
             class="ml-3 text-link"
-            :to="{ path: '/user/orders', query: route.query }"
+            :to="{ name: listName, params: { id: undefined }, query: listQuery }"
             >返回列表</RouterLink
           >
         </div>
         <el-skeleton v-else-if="!detail" animated :rows="8" />
+        <TicketChatPanel
+          v-else-if="chatOpen"
+          :key="detail.id"
+          :ticket-id="detail.id"
+          :title="titleOf(detail)"
+          :person="detail.assigneeName"
+          role="reporter"
+          @back="closeChat"
+          @loaded="loadedChat"
+        />
         <template v-else>
           <div class="flex items-start justify-between gap-3">
             <h2 class="min-w-0 text-title font-semibold">{{ titleOf(detail) }}</h2>
@@ -272,57 +662,267 @@ const recentEvents = computed(() =>
               labels[detail.status] || detail.status
             }}</el-tag>
           </div>
-          <p class="mt-2 text-caption text-ink-caption">工单号 {{ detail.ticketNo }}</p>
-          <dl class="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-3 text-body-sm">
-            <dt class="text-ink-caption">报修位置</dt>
-            <dd>{{ detail.building }} · {{ detail.room }}</dd>
-            <dt class="text-ink-caption">故障分类</dt>
-            <dd>{{ detail.categoryName }}</dd>
-            <dt class="text-ink-caption">优先级</dt>
-            <dd>{{ priorities[detail.priority] }}</dd>
-            <dt class="text-ink-caption">故障描述</dt>
-            <dd class="whitespace-pre-wrap">{{ detail.description }}</dd>
-          </dl>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3">
+            <p class="min-w-0 break-all text-caption text-ink-caption">
+              <span class="max-[359px]:sr-only">工单号 </span>{{ detail.ticketNo }}
+            </p>
+            <el-button
+              v-if="canReportEmergency"
+              link
+              class="min-h-11 shrink-0 sm:min-h-8"
+              @click="emergencyOpen = true"
+            >
+              <span class="inline-flex items-center gap-1 text-body-sm font-medium text-danger-fg">
+                <Icon icon="ph:warning" class="size-4" aria-hidden="true" />
+                {{ feedback || detail.emergencyPhase ? '补充现场情况' : '报告紧急情况' }}
+              </span>
+            </el-button>
+          </div>
+          <p
+            v-if="canReportEmergency && (feedback || simulation)"
+            role="status"
+            class="mt-1 text-body-sm text-ink-secondary"
+          >
+            {{ feedback || '模拟演练 · 不会发送真实通知' }}
+          </p>
+          <p
+            v-if="!simulation && detail.emergencyPhase"
+            role="status"
+            class="mt-3 text-body-sm"
+            :class="detail.emergencyPhase === 'ALERT' ? 'text-danger-fg' : 'text-ink-secondary'"
+          >
+            {{ detail.emergencyPhase === 'ALERT' ? '险情仍未解除，继续关联本工单跟踪。' : '紧急情况仍待核查。' }}
+          </p>
+          <TicketInformation :detail="detail" class="mt-4" />
           <section class="mt-6 border-t border-line pt-5" aria-labelledby="repair-progress-title">
             <h3 id="repair-progress-title" class="mb-3 font-semibold">维修进度</h3>
-            <div class="progress-current flex items-start gap-3 rounded-control border border-line p-3">
-              <span class="progress-symbol grid shrink-0 place-items-center rounded-control bg-surface text-link">
-                <Icon :icon="currentProgress.icon" class="h-5 w-5" aria-hidden="true" />
+            <TicketRepairProgress :status="detail.status">
+              <div class="flex flex-wrap gap-x-3 gap-y-1 rounded-control bg-primary-subtle p-3 text-body-sm">
+                <span class="text-ink-secondary">当前状态</span>
+                <span class="font-semibold">{{ currentProgress.title }}</span>
+              </div>
+            </TicketRepairProgress>
+            <div class="mt-3 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 text-body-sm">
+              <span v-if="detail.status === 'COMPLETED' && currentProgress.title" class="font-semibold text-success-fg">
+                {{ currentProgress.title }}
               </span>
-              <div class="min-w-0">
-                <p class="text-caption text-ink-secondary">当前状态</p>
-                <p class="font-semibold">{{ currentProgress.title }}</p>
-                <p class="mt-1 text-body-sm text-ink-secondary">
-                  {{ detail.assigneeName ? '维修工 · ' + detail.assigneeName : currentProgress.description }}
-                </p>
+              <span class="break-words text-ink-secondary">
+                {{ detail.assigneeName ? '维修工 · ' + detail.assigneeName : currentProgress.description }}
+              </span>
+            </div>
+            <div
+              v-if="
+                detail.status === 'PENDING_CONFIRM' &&
+                (detail.repairCompletedAt || detail.canConfirm || detail.confirmationPaused || detail.confirmationDueAt)
+              "
+              class="mt-4"
+            >
+              <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-body-sm">
+                <template v-if="detail.repairCompletedAt">
+                  <dt class="text-ink-caption">维修完成时间</dt>
+                  <dd>
+                    <time :datetime="detail.repairCompletedAt">{{ reviewTime(detail.repairCompletedAt) }}</time>
+                  </dd>
+                </template>
+                <template v-if="!detail.confirmationPaused && detail.confirmationDueAt">
+                  <dt class="text-ink-caption">自动确认时间</dt>
+                  <dd>
+                    <time :datetime="detail.confirmationDueAt">{{ reviewTime(detail.confirmationDueAt) }}</time>
+                  </dd>
+                </template>
+              </dl>
+              <p
+                v-if="detail.confirmationPaused || Number.isFinite(confirmationDue)"
+                class="mt-3 flex items-start gap-2 rounded-control px-3 py-2 text-body-sm"
+                :class="
+                  detail.confirmationPaused || nearDeadline
+                    ? 'bg-warning-bg text-warning-fg'
+                    : 'bg-primary-subtle text-ink-secondary'
+                "
+              >
+                <Icon icon="ph:clock" class="h-4 w-4 shrink-0 self-center" aria-hidden="true" />
+                <span>{{ detail.confirmationPaused ? '险情尚未解除，自动确认已暂停' : countdown }}</span>
+              </p>
+              <div v-if="detail.canConfirm" class="mt-3 flex flex-wrap gap-2">
+                <el-button
+                  class="!ml-0 max-md:min-h-[var(--bx-size-touch)]"
+                  type="primary"
+                  :disabled="reviewSubmitting"
+                  @click="openReview('confirm')"
+                >
+                  确认完成
+                </el-button>
+                <el-button
+                  class="!ml-0 max-md:min-h-[var(--bx-size-touch)]"
+                  :disabled="reviewSubmitting"
+                  @click="openReview('rework')"
+                >
+                  维修未解决
+                </el-button>
               </div>
             </div>
+            <p v-if="detail.status === 'COMPLETED' && detail.confirmedAt" class="mt-3 text-body-sm text-success-fg">
+              确认时间 <time :datetime="detail.confirmedAt">{{ reviewTime(detail.confirmedAt) }}</time>
+            </p>
+            <TicketChatEntry
+              v-if="chat.enabled && detail.chatAvailable"
+              class="mt-4"
+              label="联系维修工"
+              :person="detail.assigneeName"
+              :unread="chat.unreadFor(detail.id)"
+              @open="openChat"
+            />
             <h4 id="repair-history-title" class="mb-1 mt-4 text-body-sm font-semibold text-ink-secondary">处理记录</h4>
-            <ol v-if="recentEvents.length" class="progress-history" aria-labelledby="repair-history-title">
-              <li v-for="(event, i) in recentEvents" :key="i" class="progress-event">
-                <span class="progress-dot" aria-hidden="true"></span>
-                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <strong class="min-w-0 text-body-sm">{{ eventTitle(event) }}</strong>
-                  <time
-                    v-if="Number.isFinite(Date.parse(event.createdAt))"
-                    :datetime="event.createdAt"
-                    class="text-caption text-ink-caption"
-                    >{{ formatTime(event.createdAt) }}</time
-                  >
-                </div>
-                <p
-                  v-if="event.actorName || event.remark"
-                  class="mt-1 whitespace-pre-wrap text-body-sm text-ink-secondary"
-                >
-                  {{ [event.actorName, event.remark].filter(Boolean).join(' · ') }}
-                </p>
-              </li>
-            </ol>
-            <p v-else class="py-2 text-body-sm text-ink-caption">暂无处理记录</p>
+            <TicketTimeline :events="events" labelled-by="repair-history-title" />
           </section>
         </template>
       </section>
     </div>
+    <el-dialog
+      v-model="reviewOpen"
+      :align-center="reviewAction === 'rework'"
+      :title="reviewAction === 'rework' ? '维修未解决' : '确认维修完成'"
+      width="min(460px,92vw)"
+      :show-close="!reviewSubmitting"
+      :close-on-click-modal="false"
+      :close-on-press-escape="!reviewSubmitting"
+    >
+      <div v-if="reviewAction === 'rework'" class="max-h-[calc(100dvh-240px)] space-y-4 overflow-y-auto p-1">
+        <div>
+          <label for="rework-reason" class="mb-2 block text-body-sm font-semibold">未解决原因</label>
+          <el-input
+            id="rework-reason"
+            v-model="reviewReason"
+            type="textarea"
+            :rows="3"
+            maxlength="500"
+            show-word-limit
+            required
+            :aria-describedby="reviewError ? 'review-error' : undefined"
+            :disabled="reviewSubmitting"
+            placeholder="请说明仍然存在的问题"
+          />
+        </div>
+        <div class="space-y-2">
+          <p class="text-body-sm font-semibold">
+            现场照片 <span class="font-normal text-ink-caption">（选填，最多3张）</span>
+          </p>
+          <input
+            ref="photoInput"
+            type="file"
+            class="hidden"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            @change="selectReviewPhotos"
+          />
+          <el-button v-if="reworkPhotos.length < 3" :disabled="reviewSubmitting" @click="photoInput?.click()"
+            >添加照片</el-button
+          >
+          <ul v-if="reworkPhotos.length" class="space-y-2" aria-label="待提交返工照片">
+            <li
+              v-for="(photo, index) in reworkPhotos"
+              :key="photo.url"
+              class="flex min-w-0 items-center gap-2 rounded-control border border-line p-2"
+            >
+              <img
+                :src="photo.url"
+                :alt="photo.file.name + '预览'"
+                class="size-12 shrink-0 rounded-control object-cover"
+              />
+              <span class="min-w-0 flex-1 break-words text-caption">{{ photo.file.name }}</span>
+              <el-button text :disabled="reviewSubmitting" @click="removeReworkPhoto(index)">移除</el-button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p v-else class="text-body-sm">请确认故障已解决。确认后，这张工单将标记为已完成。</p>
+      <p v-if="reviewError" id="review-error" role="alert" class="mt-2 text-body-sm text-danger-fg">
+        {{ reviewError }}
+      </p>
+      <template #footer>
+        <el-button :disabled="reviewSubmitting" @click="reviewOpen = false">取消</el-button>
+        <el-button
+          type="primary"
+          :loading="reviewSubmitting"
+          :disabled="reviewAction === 'rework' && !reviewReason.trim()"
+          @click="submitReview"
+          >{{ reviewAction === 'rework' ? '提交返工' : '确认完成' }}</el-button
+        >
+      </template>
+    </el-dialog>
+    <el-dialog
+      v-if="simulation || formalEmergency"
+      v-model="emergencyOpen"
+      title="报告紧急情况"
+      :align-center="canAttachEmergencyPhotos"
+      width="min(460px,92vw)"
+      :show-close="!submitting"
+      :close-on-click-modal="false"
+      :close-on-press-escape="!submitting"
+    >
+      <div
+        :class="canAttachEmergencyPhotos && 'max-h-[calc(100dvh-210px)] overflow-y-auto p-1'"
+        @paste="pasteEmergencyPhotos"
+      >
+        <p class="mb-3">
+          {{ simulation ? '模拟登记至' : '确认紧急情况并登记至' }}原工单
+          {{ detail?.ticketNo }}。不会更换已指派的维修工。
+        </p>
+        <p v-if="!simulation" class="mb-3 text-body-sm text-ink-secondary">
+          站内提醒不能保证离线送达，请同时联系校园安全值班渠道。
+        </p>
+        <el-input
+          v-model="supplement"
+          aria-label="现场描述"
+          type="textarea"
+          :rows="4"
+          maxlength="1000"
+          show-word-limit
+          :disabled="submitting"
+          placeholder="请补充最新现场情况"
+        />
+        <div v-if="canAttachEmergencyPhotos" class="mt-4 space-y-2">
+          <p class="text-body-sm font-semibold">
+            现场照片 <span class="font-normal text-ink-caption">（选填，最多3张）</span>
+          </p>
+          <input
+            ref="emergencyPhotoInput"
+            type="file"
+            class="hidden"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            @change="selectEmergencyPhotos"
+          />
+          <div v-if="emergencyPhotos.length < 3" class="flex flex-wrap items-center gap-2">
+            <el-button :disabled="submitting" @click="emergencyPhotoInput?.click()">添加照片</el-button>
+            <span class="text-caption text-ink-caption">也可按 Ctrl+V 粘贴截图</span>
+          </div>
+          <ul v-if="emergencyPhotos.length" class="space-y-2" aria-label="待提交现场照片">
+            <li
+              v-for="(photo, index) in emergencyPhotos"
+              :key="photo.url"
+              class="flex min-w-0 items-center gap-2 rounded-control border border-line p-2"
+            >
+              <img
+                :src="photo.url"
+                :alt="photo.file.name + '预览'"
+                class="size-12 shrink-0 rounded-control object-cover"
+              />
+              <span class="min-w-0 flex-1 break-words text-caption">{{ photo.file.name }}</span>
+              <el-button text :disabled="submitting" @click="removeEmergencyPhoto(index)">移除</el-button>
+            </li>
+          </ul>
+          <p v-if="emergencyPhotoError" role="alert" class="text-body-sm text-danger-fg">{{ emergencyPhotoError }}</p>
+        </div>
+        <p v-if="emergencyError" role="alert" class="mt-2 text-danger-fg">{{ emergencyError }}</p>
+      </div>
+      <template #footer
+        ><el-button :disabled="submitting" @click="emergencyOpen = false">取消</el-button
+        ><el-button type="primary" :loading="submitting" :disabled="!supplement.trim()" @click="escalate">{{
+          simulation ? '提交现场情况' : '确认紧急并登记'
+        }}</el-button></template
+      >
+    </el-dialog>
   </main>
 </template>
 
@@ -335,6 +935,9 @@ const recentEvents = computed(() =>
   padding: var(--bx-space-segment-inset);
   border-radius: var(--bx-radius-group);
   background: var(--bx-color-surface-sunken);
+}
+.order-status-tabs-compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 @media (min-width: 901px) {
   .order-workspace {
@@ -378,40 +981,6 @@ const recentEvents = computed(() =>
   }
 }
 
-.progress-current {
-  background: var(--bx-color-primary-subtle);
-}
-.progress-symbol {
-  width: var(--bx-size-tool);
-  height: var(--bx-size-tool);
-}
-.progress-event {
-  position: relative;
-  min-width: 0;
-  padding-block: var(--bx-space-2);
-  padding-inline-start: var(--bx-space-5);
-  overflow-wrap: anywhere;
-}
-.progress-dot {
-  position: absolute;
-  inset-inline-start: 0;
-  top: var(--bx-space-3);
-  width: var(--bx-space-2);
-  height: var(--bx-space-2);
-  border-radius: var(--bx-radius-round);
-  background: var(--bx-color-status-off);
-}
-.progress-event:not(:last-child)::before {
-  position: absolute;
-  content: '';
-  inset-inline-start: var(--bx-space-1);
-  top: var(--bx-space-4);
-  bottom: calc(-1 * var(--bx-space-4));
-  border-inline-start: 1px solid var(--bx-border-divider);
-}
-.progress-event:first-child .progress-dot {
-  background: var(--bx-color-primary);
-}
 @media (max-width: 359px) {
   :global(.order-date-popper .el-date-picker) {
     width: calc(100vw - var(--bx-space-4));

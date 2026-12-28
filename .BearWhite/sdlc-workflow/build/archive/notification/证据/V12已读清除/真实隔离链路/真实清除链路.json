@@ -1,0 +1,27 @@
+{
+  "scope": "真实隔离浏览器、HTTP、WebSocket 与 MySQL V12；DIRECT模式，不测试RabbitMQ",
+  "origin": "http://127.0.0.1:12640",
+  "backend": "http://127.0.0.1:18091",
+  "fixture": "82011/82012",
+  "stages": [
+    {
+      "step": "三个独立合成会话真实鉴权及专属通知验证",
+      "pass": true
+    },
+    {
+      "step": "单条真实软隐藏、同账号第二会话补偿、外账号及未读保持",
+      "pass": true,
+      "secondSignal": true
+    },
+    {
+      "step": "取消二次确认不写入",
+      "pass": true
+    },
+    {
+      "step": "全部已读真实软隐藏、两会话一致、他人已读与本人未读保留",
+      "pass": true,
+      "secondSignal": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,79 @@
+{
+  "scope": "worker shared console frontend isolated; actual confirmed prototype preserved; B5 user acceptance pending; no backend/db migration or true business writes",
+  "contractOriginalSha": "37510fd720e6006239f6c7440515e6cf7a30c541520b04f282cfbbb1d6d700fb",
+  "contractActiveSha": "138146d52a6c37f980853b513a7dd1bd2ff5e084dbc3f91ba59f3fffbd514027",
+  "referenceSha": "35c6eaa086b7fddf3ac950beb6347b82da295b27033e6408470c579ae4956b28",
+  "frontend": {
+    "vitest": 61,
+    "mainSpecialty": 32,
+    "finalVisualCases": 16,
+    "narrowDutyDetail": 4,
+    "newCurrentScreens": 42,
+    "mainUISources": 55,
+    "mainStandardScreens": 54,
+    "reuseRelationships": 214,
+    "libraryTypes": 34
+  },
+  "history": {
+    "collectorScreens": 175,
+    "finalRoleCollector": 18,
+    "finalRoleMatrix": 16,
+    "viewMark": 26,
+    "latestWorkerViewMark": 5,
+    "dispatchFull": 20,
+    "productionFull": 15,
+    "reportProgress": 11,
+    "usersFull": 19,
+    "standardShotReferencesUpdated": 413,
+    "extra320ReferencesUpdated": 37,
+    "allReferenceScreensMatchedActualNewState": true,
+    "oldOriginalEvidencePreserved": true,
+    "noNewAcceptance": true,
+    "historicalSeal": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/historical-seal.json"
+  },
+  "independent": "GPT-6.2 Astra final source/visual/interaction PASS; final full strict 76 OK/0 GAP/4 historical warnings",
+  "limits": [
+    "frontend only no backend or permission migration",
+    "isolated browsers synthetic; no real-account B5 acceptance",
+    "full NFR/broker failure/real user acceptance not expanded",
+    "initial false mobile menu selector, genuine native keyboard tooltip interception, one old user768 navigation failure preserved; final repeated passes",
+    "initial stale worker row and small header/title overflow fixed and last-targeted proof"
+  ],
+  "evidenceHashes": {
+    "共享控制台专项.json": "7af81f44ff0ae258dd1cfe5429953709cde694f18983be9bab3acdf805eae7a5",
+    "前端单测.json": "e1cc669e594b322643693fc410055aaa0fd275e1559e8369d907ad738af2386c",
+    "前端对照结论.md": "a1af9ecfae55a79aa59ecf1af32df7cfeddf26b4c61ee9850f626406ba3e974a",
+    "前端静态核验.log": "ade7cc97fe29a050d2c375c7816ca070d77f673339e4dfac52d907db904cc918",
+    "最终页面通知实拍.json": "39c0046793cd884d60360f86f8ff928020e0759d16d32a59911ea9653e655f6f",
+    "窄屏险情详情.json": "653cf89e22dbab361c475d5412e2323fe45feb98ecfe91a0abd9db250c79c5ba",
+    "用户确认参考.png": "35c6eaa086b7fddf3ac950beb6347b82da295b27033e6408470c579ae4956b28",
+    "合同原始冻结.txt": "37510fd720e6006239f6c7440515e6cf7a30c541520b04f282cfbbb1d6d700fb",
+    "currentUI验收.json": "d4bfdff1c96a1422f63dca6ea313d4a2c445f262c7eaebb101810ad0da88434d"
+  },
+  "strictUI": {
+    "ok": 76,
+    "gap": 0,
+    "warn": 4
+  },
+  "runtimeReadOnly": {
+    "scope": "Root independent anonymous read-only existing normal runtime check, not authenticated task/notice/duty operation and not user acceptance",
+    "JavaPid": 22272,
+    "VitePid": 58768,
+    "restarted": false,
+    "javaHealthHTTP200UP": true,
+    "frontendRoutesHTTP200": [
+      "/worker/tasks",
+      "/duty/emergencies"
+    ],
+    "sourceHTTP200": [
+      "/src/views/admin/AdminLayout.vue",
+      "/src/views/worker/WorkerTasksView.vue",
+      "/src/router/index.ts"
+    ],
+    "layoutSourceHasWorkerAndDutyRouteMarkers": true,
+    "routerSourceOriginalRoutesPresent": true,
+    "actualRuntimeSourceAvailable": true,
+    "noRealDataMutation": true,
+    "userAcceptance": "pending"
+  }
+}

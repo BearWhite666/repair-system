@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "runAt": "2026-12-27T19:46:53.104872+08:00",
+  "isolation": {
+    "mysql": 11428,
+    "redis": 16428,
+    "appPort": 18091,
+    "mode": "DIRECT",
+    "syntheticOnly": true,
+    "rabbitConnected": false
+  },
+  "jarSha256": "f851d5e429676fe8634abc80f9eb2a00c6bbb2e72b21b2184a85674ef62ffb47",
+  "sourceManifestSha256": "94f5110664d8d66c56e9ab58735c8f909e49ca5953e1e3aa1bc9d279fd7229da",
+  "results": [
+    {
+      "name": "single soft-hide + same-generation repeat, unread/foreign protection, both-device WS and negotiated/legacy delta",
+      "status": "PASS",
+      "detail": {
+        "first": {
+          "affected": 1,
+          "unread": 1,
+          "readCount": 2,
+          "cursor": "8"
+        },
+        "repeat": {
+          "affected": 0,
+          "unread": 1,
+          "readCount": 2,
+          "cursor": "8"
+        },
+        "hiddenKind": "HIDDEN"
+      }
+    },
+    {
+      "name": "snapshot bulk excludes just-read old unread; cross-account/tampered token refused; repeated no-op",
+      "status": "PASS",
+      "detail": {
+        "affected": 2,
+        "newReadRetained": true,
+        "cursor": "11"
+      }
+    },
+    {
+      "name": "actual legal emergency supplement reopens same ID/new unread; stale generation rejected; duplicate request no change",
+      "status": "PASS",
+      "detail": {
+        "newRevision": "12",
+        "noticeId": "93003",
+        "oldHideAuditKept": true,
+        "staleDeleteStatus": 409
+      }
+    },
+    {
+      "name": "no physical row or Outbox key/state loss; original V10 360h deadline",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "56 cross-page bulk clear + 3 delta pages + stale page no revival, physical rows kept",
+      "status": "PASS",
+      "detail": {
+        "cleared": 56,
+        "deltaRows": 56,
+        "readRowsRetained": true
+      }
+    }
+  ],
+  "sourceCount": 147,
+  "sourceMatchesRepoAtArchive": true,
+  "archivedAt": "2026-12-27T19:48:05.331966+08:00",
+  "supportingFiles": {
+    "B2-已读清除-全源指纹.json": "94f5110664d8d66c56e9ab58735c8f909e49ca5953e1e3aa1bc9d279fd7229da",
+    "B2-已读清除-隔离HTTPWS测试.py": "6048f2c3ecfb1cabb2e3d18181064b4e09ea603558790b8e97ea62afcf4f0fd7"
+  },
+  "auditSqlCrosscheck": {
+    "persistentHideAudits": 61,
+    "ownTest59AndBrowser2": true,
+    "allActorRecipientAndResourceMatched": true,
+    "allRevisionAndGenerationMatched": true,
+    "allTraceIdsNonempty": true,
+    "onlyThreeRevisionMetadataFields": true
+  },
+  "visibleRowsSqlAfter": [
+    "82001\t1\t1\t0",
+    "82002\t4\t2\t1",
+    "82003\t56\t0\t0",
+    "82011\t3\t1\t1",
+    "82012\t1\t1\t0"
+  ],
+  "browserSyntheticSqlAfter": [
+    "93201\t82011\t0\t0",
+    "93202\t82011\t0\t0",
+    "93203\t82011\t1\t1",
+    "93204\t82012\t0\t1"
+  ],
+  "appEstablishedRemotePortsAtCheck": [
+    11428,
+    16428
+  ],
+  "limits": [
+    "Synthetic V11 migration and actual isolated DIRECT HTTP/WS/MySQL only; no production DB/backup read or service access.",
+    "No real RabbitMQ delivery manipulated or tested in this incremental suite; core unit/integration tests cover redelivery and transactional rollback.",
+    "Actual legal supplementary API tested with only a synthetic event timestamp placed in the configured merge interval before call.",
+    "First run stopped before any hide because concurrent separate browser fixture changed unscoped test row count; corrected harness scope and all five groups passed.",
+    "Validation is not production V12 activation or user acceptance."
+  ]
+}

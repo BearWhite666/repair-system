@@ -1,0 +1,27 @@
+{
+  "mode": "Edge, mock API",
+  "recordedAt": "2026-12-20T09:18:43.879Z",
+  "dispatchE2E": 8,
+  "widths": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "compared": [
+    "group height/padding/radius/background",
+    "selected button height/padding/radius/color/font size/weight/background/shadow"
+  ],
+  "assertions": [
+    "same computed style in user directory and dispatch at all four widths",
+    "dispatch count change keeps tab position and width",
+    "arrow keys and routing still pass"
+  ],
+  "evidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/滑块统一/admin-segments-comparison.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/滑块统一/users-segments-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/滑块统一/candidates-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/滑块统一/queue-390.png"
+  ],
+  "usersE2E": 16
+}

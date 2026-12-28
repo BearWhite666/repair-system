@@ -1,0 +1,89 @@
+{
+  "scope": "Isolated synthetic P2 only; production never connected. Both E2E and root approved exact independent fixture, no browser fixture overlap.",
+  "brokerVhost": "repair-notice-it-e2e-38e8984e90cc",
+  "input": {
+    "sameEnvelope": {
+      "schemaVersion": 1,
+      "eventKey": "chat:1",
+      "receiverId": 86103,
+      "ticketId": 96101,
+      "type": "CHAT_MESSAGE",
+      "caseId": null
+    },
+    "repeatedCount": 2,
+    "invalidMarker": {
+      "schemaVersion": 0
+    },
+    "invalidCount": 1
+  },
+  "publisher": {
+    "acknowledgements": 3,
+    "mandatoryReturns": 0,
+    "probeExit": 0
+  },
+  "before": {
+    "persistConsumers": 2,
+    "persistReady": 0,
+    "persistUnack": 0,
+    "retryQueuesReady": [
+      0,
+      0,
+      0
+    ],
+    "signalsReady": [
+      0,
+      0
+    ],
+    "deadReady": 0,
+    "sql": {
+      "physicalChatMessageCount": 1,
+      "outboxState": "DELIVERED",
+      "outboxAttempts": 1,
+      "noticeId": "98105",
+      "createdSeq": "3",
+      "readSeq": null,
+      "deletedSeq": null,
+      "receiverFeedRev": "5"
+    }
+  },
+  "after": {
+    "persistConsumers": 2,
+    "persistReady": 0,
+    "persistUnack": 0,
+    "retryQueuesReady": [
+      0,
+      0,
+      0
+    ],
+    "signalsReady": [
+      0,
+      0
+    ],
+    "deadReady": 1,
+    "deadUnack": 0,
+    "sql": {
+      "physicalChatMessageCount": 1,
+      "outboxState": "DELIVERED",
+      "outboxAttempts": 1,
+      "noticeId": "98105",
+      "createdSeq": "3",
+      "readSeq": null,
+      "deletedSeq": null,
+      "receiverFeedRev": "5"
+    },
+    "invalidMarkerWroteBusinessData": false
+  },
+  "sqlVerifiedBy": "Independent E2E executor through actual isolated MySQL pre/post read-only queries.",
+  "outcome": "Duplicate events remained single physical chat message and notification; original delivered state/attempt and receiver revision unchanged. Invalid marker quarantined in exactly one DLQ message.",
+  "cleanup": {
+    "isolatedAppsStoppedByE2EExecutor": true,
+    "allFiveDurableConsumers": 0,
+    "persistAndRetryReady": 0,
+    "syntheticDeadReadyBeforeCleanup": 1,
+    "unackAll": 0,
+    "dedicatedVhostUserCredentialRemoved": true,
+    "verifiedBothAbsent": true,
+    "brokerPing": "succeeded",
+    "productionTouched": false
+  }
+}

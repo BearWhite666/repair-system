@@ -1,0 +1,1176 @@
+{
+  "version": 2,
+  "feature": "report",
+  "status": "PASS",
+  "sources": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md",
+      "sha256": "fe225c7e8df1ff6141651be91ccb05c9b9a476c1f4d9b71e186b114778729f04"
+    },
+    {
+      "path": "repair-web/src/views/user/ReportView.vue",
+      "sha256": "9640c4d1463af9ba5153d148049510ea0e5c3ee5e4c4f042d706e54f7572d8e4"
+    },
+    {
+      "path": "repair-web/e2e/report.spec.ts",
+      "sha256": "27d7995ab34d528e01205096c80c2dfd0a969bfc90e1f0e465c9a6f77e6bf32e"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "1a85b657f4de77e96e55932c54d656b2e994301aa8303a21739d219accfd9ea6"
+    },
+    {
+      "path": "repair-web/src/api/report.ts",
+      "sha256": "e3626b65344bcc4bca75add1a41691a8c53c04f1beeec1fccac7a9b6d7ad3d29"
+    },
+    {
+      "path": "repair-web/src/api/report.test.ts",
+      "sha256": "dc8491e0c88fadf5d5d49fae9537c84c705e5f7d3b03d894a4718b7be13ea567"
+    },
+    {
+      "path": "repair-web/src/router/index.ts",
+      "sha256": "07471f273b33763604e8b9e9b9eefbd3611e25a6ab74c17c4a3c39d85e2b738f"
+    },
+    {
+      "path": "repair-web/playwright.report.config.ts",
+      "sha256": "a2e8b7f2d254e8beae1544e6e935003e0e1a4310e01dbc9a46574751c5b303cd"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "4895df840240ebde00acaf4fcfb25a14509f8112738942f2478d68b25ff85815"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/ui/design.md",
+      "sha256": "97635dfbb81b1a03d1302535db3b57348f5aa5f21be9317a95ed711f9ab9e7f0"
+    },
+    {
+      "path": "repair-web/src/views/user/UserLayout.vue",
+      "sha256": "250b50f686fe4bbbf1f26733a2831e528e6ca9c6a6353ebdfb23a1e4dda2f644"
+    },
+    {
+      "path": "repair-web/src/views/user/UserHomeView.vue",
+      "sha256": "09a9fa62564641296c23ec52d1a07036a431e21e34e879e34467d0cb7d90cc4c"
+    },
+    {
+      "path": "repair-web/src/components/ThemeToggle.vue",
+      "sha256": "64850b62f38c59113ec72c3acf4a8a7fc79f6c1fad06ec677f34e20742213ecb"
+    },
+    {
+      "path": "repair-web/src/router/landing.ts",
+      "sha256": "c68ee58289435363213ad14218147ccc8a6ede94fb73b15b36d3ce32c9abe21e"
+    },
+    {
+      "path": "repair-web/src/icons.ts",
+      "sha256": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2"
+    },
+    {
+      "path": "docs/pending-specs/UserLayout.md",
+      "sha256": "ac6bb807e97dd59fbd33161807f7519fb81d52a51ff6d5f049823fd1beac165f"
+    },
+    {
+      "path": "repair-web/src/views/user/UserOrdersView.vue",
+      "sha256": "328591fb80a00cc8c8b74bc565a36a7199b342f5d323f5135e08a46638b81bf1"
+    },
+    {
+      "path": "repair-web/src/views/user/OrderRow.vue",
+      "sha256": "b6e1e05c2d18bfc79665cd51645d910091c4b63bfd0441730d9dfa7fb24eeaea"
+    },
+    {
+      "path": "repair-web/src/api/progress.ts",
+      "sha256": "e16d2c4903ab669ee073fb7617c8e8ae4b00633def8cac3db87b0464b7111ac8"
+    },
+    {
+      "path": "repair-web/src/api/progress.test.ts",
+      "sha256": "ef5ea822092ed3f6cc7197300e6bf4e031ea11248e060abfb1bb1d19c5da8929"
+    },
+    {
+      "path": "repair-web/e2e/progress.spec.ts",
+      "sha256": "322f6e43d07a76b45d9c85d0350f299f607494ee3461c00f825a92074fe2cbc8"
+    },
+    {
+      "path": "docs/pending-specs/OrderRow.md",
+      "sha256": "b16825f371e20cdf2cb2d6e8485c688d6410353ad448867ef7fa673c87af6c71"
+    },
+    {
+      "path": "repair-web/src/api/emergencies.ts",
+      "sha256": "bbc1b00032000bf49d146b46aaf84039b0198e59596b022e17a1e0417ff1850f"
+    },
+    {
+      "path": "repair-web/src/api/productionEmergencies.ts",
+      "sha256": "13243c5eed80afcaec63f1116f59430999d60eb58c997d60478ce9d0944b4b77"
+    },
+    {
+      "path": "repair-web/src/components/NotificationCenter.vue",
+      "sha256": "b3582e3111bb435b1461782977f85fa236cd17171aed451dd18e1dae052b8c7a"
+    },
+    {
+      "path": "docs/pending-specs/NotificationCenter.md",
+      "sha256": "2414c04e7baaac8b8273bfc1d3a047eecf196d9282386c42554546d6327b9368"
+    },
+    {
+      "path": "repair-web/src/components/AdminDialogHeading.vue",
+      "sha256": "856498cada98978626ae82e339d5c9b5c53141a1590247d7d61a7f58cfddbea3"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "sha256": "ed7bc15613f2586b42f78858cb2befeda9110887473891ccc92ec2dbc9d29b01"
+    },
+    {
+      "path": "docs/pending-specs/NoticeList.md",
+      "sha256": "5eb625b60829995e2b8afbc887bb4319b848b55762ba1d3e33948c82d09baaaf"
+    },
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "docs/pending-specs/AdminEmptyState.md",
+      "sha256": "b7beb2e763c6107568aaaf0b95548c3ba9237aa5af66e77b3054bd957ab57ad5"
+    },
+    {
+      "path": "repair-web/src/api/http.ts",
+      "sha256": "13fab1e9be5f84ea7902f18a21915faace23b84080baee7e439325e5ca14f487"
+    },
+    {
+      "path": "repair-web/src/api/notification.ts",
+      "sha256": "235cfc3fd97a2f77ff9aaa772a85d8f5dc60b76096e8a3bf1c275f010085e127"
+    },
+    {
+      "path": "repair-web/src/stores/notificationFeed.ts",
+      "sha256": "2f55a0efe0518ec22d75f7c33b48467eee2765f10f6bcbf4cda4082e694bc614"
+    },
+    {
+      "path": "repair-web/src/stores/notifications.ts",
+      "sha256": "06fedd9eb96bd594f4bd970f7a567b6cb5ede37e97e7045a3ed8bf6539c8de84"
+    },
+    {
+      "path": "repair-web/src/components/notificationTargets.ts",
+      "sha256": "368d77429b13bd2d4e0565388f6b3c38bb865c2a7071f057ac8ca8a285db683c"
+    },
+    {
+      "path": "repair-web/vite.config.ts",
+      "sha256": "48d501cbf0ee45ab265e3dfae9c4bc747cbb39fc9a6afd0886f6c61c1811d25b"
+    }
+  ],
+  "design": {
+    "mode": "design-change",
+    "baseline": [
+      ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md",
+      ".BearWhite/sdlc-workflow/build/archive/report/提交页提案/B1440.png"
+    ],
+    "approval": [
+      ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md"
+    ],
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/report/证据/P0历史快照-核对.json",
+      ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md",
+      ".BearWhite/sdlc-workflow/build/archive/report/证据/receipt-modal-regression-20261220.json",
+      ".BearWhite/sdlc-workflow/build/archive/progress/证据/维修进度区-浏览器复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/progress/证据/状态筛选-浏览器复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/progress/证据/状态筛选-双栏宽度复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/progress/证据/状态筛选-宽度稳定复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/progress/证据/中文日历-浏览器复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json"
+    ]
+  },
+  "automation": [
+    {
+      "kind": "style",
+      "passed": true,
+      "command": "node scripts/check-ui-token-styles.mjs; npm run stylelint -- --ignore-disables; npm run lint",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/token.log",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/stylelint.log",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/lint.log",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/static-result.json"
+      ]
+    },
+    {
+      "kind": "unit",
+      "passed": true,
+      "command": "npm run test:unit",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/vitest.log",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/static-result.json"
+      ]
+    },
+    {
+      "kind": "browser",
+      "passed": true,
+      "command": "UI_EVIDENCE_ORIGIN/E2E_BASE_URL=5198 中间轮与 5199 最终精准回归; VITE_API_TARGET=http://127.0.0.1:1 node scripts/collect-ui-evidence.mjs / node scripts/collect-role-workspace-evidence.mjs / Playwright e2e (see per-suite results)",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+      ]
+    }
+  ],
+  "reuse": {
+    "passed": true,
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+      ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json"
+    ],
+    "components": [
+      {
+        "name": "UserLayout",
+        "path": "repair-web/src/views/user/UserLayout.vue",
+        "action": "新增组件",
+        "reason": "报修人独立导航和草稿生命周期",
+        "consumers": [
+          "/user/report",
+          "/user/home",
+          "/user/help",
+          "/user/ai",
+          "/user/me",
+          "/user/orders/:id?"
+        ],
+        "spec": "docs/pending-specs/UserLayout.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "OrderRow",
+        "path": "repair-web/src/views/user/OrderRow.vue",
+        "action": "抽离复用",
+        "reason": "首页与列表共享状态和标题规则",
+        "consumers": [
+          "repair-web/src/views/user/UserHomeView.vue",
+          "repair-web/src/views/user/UserOrdersView.vue"
+        ],
+        "spec": "docs/pending-specs/OrderRow.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "ThemeToggle",
+        "path": "repair-web/src/components/ThemeToggle.vue",
+        "action": "直接复用",
+        "reason": "共用主题偏好与切换动画",
+        "consumers": [
+          "repair-web/src/views/user/UserLayout.vue"
+        ],
+        "spec": "design.md §8.10",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "NotificationCenter",
+        "path": "repair-web/src/components/NotificationCenter.vue",
+        "action": "直接复用",
+        "reason": "现有角色工作区真实复用统一铃铛、模态和通知反馈。",
+        "consumers": [
+          "repair-web/src/views/user/UserLayout.vue"
+        ],
+        "spec": "docs/pending-specs/NotificationCenter.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "AdminDialogHeading",
+        "path": "repair-web/src/components/AdminDialogHeading.vue",
+        "action": "直接复用",
+        "reason": "使用项目登记的共享组件与统一通知入口，避免本页面重复实现。",
+        "consumers": [
+          "repair-web/src/components/NotificationCenter.vue"
+        ],
+        "spec": "design.md §8.8",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "NoticeList",
+        "path": "repair-web/src/components/NoticeList.vue",
+        "action": "直接复用",
+        "reason": "三端 NotificationCenter 统一承载紧凑通知列表，保留同一阅读与角色跳转语义。",
+        "consumers": [
+          "repair-web/src/components/NotificationCenter.vue"
+        ],
+        "spec": "docs/pending-specs/NoticeList.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "AdminEmptyState",
+        "path": "repair-web/src/components/AdminEmptyState.vue",
+        "action": "直接复用",
+        "reason": "使用项目登记的共享组件与统一通知入口，避免本页面重复实现。",
+        "consumers": [
+          "repair-web/src/components/NoticeList.vue"
+        ],
+        "spec": "docs/pending-specs/AdminEmptyState.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json"
+        ]
+      }
+    ],
+    "libraryUsage": {
+      "repair-web/src/views/user/ReportView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElAlert",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElForm",
+        "element-plus:ElFormItem",
+        "element-plus:ElInput",
+        "element-plus:ElRadioGroup",
+        "element-plus:ElTag",
+        "element-plus:ElOption",
+        "element-plus:ElRadioButton",
+        "element-plus:ElSelect",
+        "element-plus:ElUpload"
+      ],
+      "repair-web/src/views/user/UserHomeView.vue": [
+        "element-plus:ElCollapse",
+        "element-plus:ElCollapseItem",
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElSkeleton"
+      ],
+      "repair-web/src/views/user/UserOrdersView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElInput",
+        "element-plus:ElSkeleton",
+        "element-plus:ElTag",
+        "element-plus:ElOption",
+        "element-plus:ElSelect",
+        "element-plus:ElDatePicker",
+        "element-plus:ElConfigProvider"
+      ],
+      "repair-web/src/views/user/UserLayout.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownItem",
+        "element-plus:ElDropdownMenu"
+      ],
+      "repair-web/src/views/user/OrderRow.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/components/ThemeToggle.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/NotificationCenter.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog"
+      ],
+      "repair-web/src/components/AdminDialogHeading.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/NoticeList.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton"
+      ],
+      "repair-web/src/components/AdminEmptyState.vue": [
+        "@iconify/vue:Icon"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "route": "/user/report",
+      "source": "repair-web/src/views/user/ReportView.vue",
+      "reference": {
+        "reason": "按用户确认的 B 版分区双栏，移动端顺序堆叠。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md",
+          ".BearWhite/sdlc-workflow/build/archive/report/提交页提案/B1440.png"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ]
+      },
+      "states": [
+        "default",
+        "dark",
+        "error",
+        "success",
+        "degraded",
+        "validation",
+        "upload",
+        "summary",
+        "receipt",
+        "receipt-dark"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/default-1440.png",
+          "sha256": "8f468eebbbbc844c5aabcfbd867a3b3c021f6eee8caf5a41a099d58b7c313c2c"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/default-768.png",
+          "sha256": "110f321a8305a7664f46bc175a0c3b8b1e091cee000259bf5f8d8a0a8abb5f5c"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/default-390.png",
+          "sha256": "def629d88b61c534c756f69cefabac523eee2b1c64de009bb890f3e4b3006da9"
+        },
+        {
+          "state": "dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/dark-1440.png",
+          "sha256": "281d9ea562c86ca6b89732e2abf41f763275a6dbb0156683fe6ca354ea1ea45a"
+        },
+        {
+          "state": "dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/dark-768.png",
+          "sha256": "d99af81baa6902cfc9df26d759f2d20898bb890c1f498f3757b5ff1baa5f3a92"
+        },
+        {
+          "state": "dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/dark-390.png",
+          "sha256": "e8a47b1fa9721e62390b6fc23dff8d33fec725abe33f5540f8bf32a4c87432f7"
+        },
+        {
+          "state": "error",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-1440.png",
+          "sha256": "0ec24430de93a5ed2b334bd59ef5b4276c42eaf130f534df3b3c16041eb43c65"
+        },
+        {
+          "state": "error",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-768.png",
+          "sha256": "70f7170c7cb5e1c1ae28a7dba714635a1e78aeca8bd67eb5a8415ed5d9cb143a"
+        },
+        {
+          "state": "error",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-390.png",
+          "sha256": "b1707c634cd53ea322a480034111a11e6ae5bff5a7ab6dec1e99595d4c4382e1"
+        },
+        {
+          "state": "success",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/success-1440.png",
+          "sha256": "4836dbd9d2aefd4e1112e80cb05eb75b00c18cb8f0b09783852b25fbfb1cfee7"
+        },
+        {
+          "state": "success",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/success-768.png",
+          "sha256": "e3fac48b5cc8abb91b8a25558a7fe440ad885bbcfe5a5962854a83ebd8efd94f"
+        },
+        {
+          "state": "success",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/success-390.png",
+          "sha256": "03aec3fbb8d9886f696a2a71e6fba0bc4aab349625b7ed3ef4b1e6b74b76f83f"
+        },
+        {
+          "state": "validation",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/validation-1440.png",
+          "sha256": "9412574f219136292df977e67ffe38e888dbd57d15395e04c403d2625c3a1869"
+        },
+        {
+          "state": "validation",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/validation-768.png",
+          "sha256": "788eb438a4d49f5fbd136b3c515f532c3309b472a2d104e64adfd5a9364921d8"
+        },
+        {
+          "state": "validation",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/validation-390.png",
+          "sha256": "a1f5a0d119a473997c3c26f2e20931a7ab89dd220eb646e9db9616f91cf9366e"
+        },
+        {
+          "state": "summary",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/summary-1440.png",
+          "sha256": "8b901d424aa207f8ac0c91e5c681261b379d0247a1093857303b527351b9470e"
+        },
+        {
+          "state": "summary",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/summary-768.png",
+          "sha256": "b2952c509ef4adede85a3c17f61626484d96f45e74fd33dc722299c9b755b1d6"
+        },
+        {
+          "state": "summary",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/summary-390.png",
+          "sha256": "a318f0cab4fca362be26bb28fe085aec52d059dc50e8f66cc1572e01929d0f6d"
+        },
+        {
+          "state": "receipt",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-1440.png",
+          "sha256": "4836dbd9d2aefd4e1112e80cb05eb75b00c18cb8f0b09783852b25fbfb1cfee7"
+        },
+        {
+          "state": "receipt",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-768.png",
+          "sha256": "e3fac48b5cc8abb91b8a25558a7fe440ad885bbcfe5a5962854a83ebd8efd94f"
+        },
+        {
+          "state": "receipt",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-390.png",
+          "sha256": "03aec3fbb8d9886f696a2a71e6fba0bc4aab349625b7ed3ef4b1e6b74b76f83f"
+        },
+        {
+          "state": "receipt-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-dark-1440.png",
+          "sha256": "6e016fc49c0f6a4437cf794642215919ddc5574792cb590ee653df9b4d0b81a5"
+        },
+        {
+          "state": "receipt-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-dark-768.png",
+          "sha256": "dcf7e06f79b6515411605318ee140f5a61bd6dea596d042cde91d43eda6beb5d"
+        },
+        {
+          "state": "receipt-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-dark-390.png",
+          "sha256": "03ee5a42b8ff7fbaddc5af51b9554b7a3554b4cbb815fc06c77a71c13beba821"
+        }
+      ],
+      "stateEvidence": {
+        "dark": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/dark-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "error": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "success": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/success-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/success-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/success-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "degraded": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "validation": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/validation-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/validation-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/validation-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "upload": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "summary": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/summary-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/summary-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/summary-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "receipt": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "receipt-dark": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ]
+      }
+    },
+    {
+      "route": "/user/home",
+      "source": "repair-web/src/views/user/UserHomeView.vue",
+      "reference": {
+        "reason": "首页提案单色版及 §3.1，未开放入口不显示模拟数据；旧 /user/messages 为兼容重定向至 /user/home?notifications=open，现统一通知模态是首页附加状态，不再是独立渲染页面。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ]
+      },
+      "states": [
+        "default",
+        "legacy-notification-entry"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/home-1440.png",
+          "sha256": "14d8d83f0d7c6fef1b5b0a80481bf90c600eea795dd7bb856761927a049c755c"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/home-768.png",
+          "sha256": "4232255c4600530397bbf02a175e16377e9c177c608c5be765d7f6069fb17f81"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/home-390.png",
+          "sha256": "00e4ffd79cec74a4d01c08dffd9c7fd03ab09a37dd85b6cd50689a5f4bd5be2a"
+        },
+        {
+          "state": "legacy-notification-entry",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/messages-1440.png",
+          "sha256": "2af1d8e3f2c201cd8a57a3c500f8520829915542b9d6a4ba83348c45e4c16f99"
+        },
+        {
+          "state": "legacy-notification-entry",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/messages-768.png",
+          "sha256": "6fc94dd68543fd47d419fbfbd25f4ca355d11fbfdaad76013043cbb05c55e2da"
+        },
+        {
+          "state": "legacy-notification-entry",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/messages-390.png",
+          "sha256": "14de3390b32199cafbac1f9f8afbbf2e5d2f64d57ad7921d6044ff35c652a63f"
+        }
+      ],
+      "stateEvidence": {
+        "legacy-notification-entry": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/messages-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/messages-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/messages-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ]
+      }
+    },
+    {
+      "route": "/user/ai",
+      "source": "repair-web/src/views/user/UserHomeView.vue",
+      "reference": {
+        "reason": "首页提案单色版及 §3.1，未开放入口不显示模拟数据",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ]
+      },
+      "states": [
+        "default"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/ai-1440.png",
+          "sha256": "89392bbcb2b51dc61285662af041f0909aaff1d2837963c6553925296fffd03b"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/ai-768.png",
+          "sha256": "c3378d9bcf6a680c0ac1ca12b67d1d8f52c8c8c51ffee4b3d7245fff6d14a39d"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/ai-390.png",
+          "sha256": "40e5b3e12d9b7525bb0b156f11d04852dcc09750974942d84d79eaff38a4f495"
+        }
+      ],
+      "stateEvidence": {}
+    },
+    {
+      "route": "/user/help",
+      "source": "repair-web/src/views/user/UserHomeView.vue",
+      "reference": {
+        "reason": "首页提案单色版及 §3.1，未开放入口不显示模拟数据",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ]
+      },
+      "states": [
+        "default"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/help-1440.png",
+          "sha256": "3bf067704313ac43fad4c342188da374fc6a3c7d40edd14ba8a8aa78e9412a4f"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/help-768.png",
+          "sha256": "167a503100d70aba867ee69cbe3ed642ece45c885e92e659c038f0fcb46474cc"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/help-390.png",
+          "sha256": "417e063540f1026920300e95299450d6cb4cf292c80e072b297bf549e54a3b40"
+        }
+      ],
+      "stateEvidence": {}
+    },
+    {
+      "route": "/user/me",
+      "source": "repair-web/src/views/user/UserHomeView.vue",
+      "reference": {
+        "reason": "首页提案单色版及 §3.1，未开放入口不显示模拟数据",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ]
+      },
+      "states": [
+        "default"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/me-1440.png",
+          "sha256": "e7661b829a621c6e467a919e9163feb15dfc2112df3f1d6849bc49a3637a2689"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/me-768.png",
+          "sha256": "daa060bc16f1de43e61997a7d6f30e353c60efb26ff78d7e0fa11b5f254c408e"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/me-390.png",
+          "sha256": "72bd8799fff9a5225c38fb55709416805178e492f6445d4a354f0bf0aae5bfe8"
+        }
+      ],
+      "stateEvidence": {}
+    },
+    {
+      "route": "/user/orders/:id?",
+      "source": "repair-web/src/views/user/UserOrdersView.vue",
+      "reference": {
+        "reason": "沿用首页导航，按我的工单 §3.1 对照列表和详情",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/progress/功能设计.md",
+          ".BearWhite/sdlc-workflow/build/archive/progress/维修进度区-实施基线.md",
+          ".BearWhite/sdlc-workflow/build/archive/progress/状态筛选-实施基线.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ]
+      },
+      "states": [
+        "default",
+        "detail",
+        "dark",
+        "pending",
+        "empty",
+        "error",
+        "history-empty",
+        "status-empty-stable",
+        "calendar-zh-cn"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "detail": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "dark": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/dark-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "pending": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/pending-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/pending-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/pending-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "empty": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "error": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "history-empty": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/history-empty-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/history-empty-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/history-empty-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "status-empty-stable": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/status-empty-stable-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ],
+        "calendar-zh-cn": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/calendar-zh-cn-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/calendar-zh-cn-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/calendar-zh-cn-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/default-1440.png",
+          "sha256": "63f2fcbc93779bd02d1fbfae84986c45dbefb6081a51532ff3ef47c4e0f66cba"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/default-768.png",
+          "sha256": "28dcfaf285eca3ea172c92101c411563ebf7f08ff1011e3ca62a7a0fe4dd12b4"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/default-390.png",
+          "sha256": "6186dc1e477127cd631d34c23c805e67b2a56ee866dfef485c5264f5262cb4fb"
+        },
+        {
+          "state": "detail",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-1440.png",
+          "sha256": "1150c550c06ef89ac1ad8aa43eda4fc289991e2d16f531de16ec39b60a4234bb"
+        },
+        {
+          "state": "detail",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-768.png",
+          "sha256": "3cf6a53516a4052a719be93ad1f5bc7d2db2373cb062439e9da4c0cb5d5b7c4b"
+        },
+        {
+          "state": "detail",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-390.png",
+          "sha256": "4d0997dd8c1b445904a50fa65049e2a650873facd0765f81370485fa469a8c87"
+        },
+        {
+          "state": "dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/dark-1440.png",
+          "sha256": "ee6f5cce78d6ffdc5b35496d18635976b029c2e3c0474e792207c1375db64a69"
+        },
+        {
+          "state": "dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/dark-768.png",
+          "sha256": "3596a293b5f875b982648bf9d1ef3c4052fecc0e1168d45b349467ccfa1d2cf1"
+        },
+        {
+          "state": "dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/dark-390.png",
+          "sha256": "a6a952a9d288690325d0bda8da69d8d43f9d3eef3dbe6447ae19cdd27e35b4c4"
+        },
+        {
+          "state": "pending",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/pending-1440.png",
+          "sha256": "3229b12de86343a28421b0b15ce36c359815e69dbceb1fa7f51fa5b867116884"
+        },
+        {
+          "state": "pending",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/pending-768.png",
+          "sha256": "5219fb7dc02110d93b5fac4f4786f324fac249cfc510aa3063cb6236b6e41604"
+        },
+        {
+          "state": "pending",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/pending-390.png",
+          "sha256": "a8ea97790ff0816649992a8feb7cfa2f2982a029eb58cc6fef20e61148950527"
+        },
+        {
+          "state": "empty",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-1440.png",
+          "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+        },
+        {
+          "state": "empty",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-768.png",
+          "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+        },
+        {
+          "state": "empty",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-390.png",
+          "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+        },
+        {
+          "state": "error",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-1440.png",
+          "sha256": "7c8468a54fb51c7cf06889d685889bc805dde987dd6413b9fb3f4bae57980d8e"
+        },
+        {
+          "state": "error",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-768.png",
+          "sha256": "991c9bab5448511b4c7e7a9ea46cd6a8b65068351b11df383ae2eb59442e6460"
+        },
+        {
+          "state": "error",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-390.png",
+          "sha256": "226e02983e78c88110eec1f919de640a6827769922264667ea2ebcaa52e2a2e8"
+        },
+        {
+          "state": "history-empty",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/history-empty-1440.png",
+          "sha256": "4fb6fadaab8f583d665a28a605a9410996fac5986f139ba23885da909dc08329"
+        },
+        {
+          "state": "history-empty",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/history-empty-768.png",
+          "sha256": "4018becbd3f61cfb070306bc12071ef65732e971e93776f8e0078680aca8032f"
+        },
+        {
+          "state": "history-empty",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/history-empty-390.png",
+          "sha256": "d7362f8e3078e4cf3bdb9fed58137363a95ee64bfeedd731900ad0d823665b25"
+        },
+        {
+          "state": "status-empty-stable",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/status-empty-stable-1440.png",
+          "sha256": "94ea95d6f2e55b45920a442c1f091ca6de6598826dd38f92aa7c7d9b293d7eec"
+        },
+        {
+          "state": "calendar-zh-cn",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/calendar-zh-cn-1440.png",
+          "sha256": "4c2dd62ff3b941ce9422595f86b12ba79ae4e4dad66841dbc976017d93ab8e7d"
+        },
+        {
+          "state": "calendar-zh-cn",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/calendar-zh-cn-768.png",
+          "sha256": "81d8a362d3efd36d7686fbab421b5ea30abca2ed22ba50f51f5712739cf98f7a"
+        },
+        {
+          "state": "calendar-zh-cn",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/calendar-zh-cn-390.png",
+          "sha256": "ca7bb426be27b18b85cfa1b4fa9b3944b9ed71288941b6d324a02ed03f0d27d0"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "portalRegression": {
+    "originalPlaceholder": {
+      "route": "/user/orders",
+      "source": "repair-web/src/views/user/UserHomeView.vue",
+      "reference": {
+        "reason": "首页提案单色版及 §3.1，未开放入口不显示模拟数据",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/report/证据/UI验收.md"
+        ]
+      },
+      "states": [
+        "default"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "shots": [
+        {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/orders-1440.png",
+          "width": 1440,
+          "height": 960,
+          "state": "default",
+          "sha256": "a0a1533f7cf5cf9b2bc64dfd20075b4ec10d9580100cb782a67b5f38edafaed8"
+        },
+        {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/orders-768.png",
+          "width": 768,
+          "height": 960,
+          "state": "default",
+          "sha256": "58350ea702bae7c6eec3c246b560d613695d428fa3cd641783dec6fbab1f66c6"
+        },
+        {
+          "path": ".BearWhite/sdlc-workflow/build/archive/report/证据/视觉截图/portal/orders-390.png",
+          "width": 390,
+          "height": 844,
+          "state": "default",
+          "sha256": "62fe17cba6936ba0e5e6c641e7c3abd6b6e08ef833414a9abde91fabba4cdad1"
+        }
+      ],
+      "stateEvidence": {}
+    }
+  },
+  "recordedAt": "2026-12-20T06:21:25.773Z",
+  "receiptModalRegression": {
+    "evidence": ".BearWhite/sdlc-workflow/build/archive/report/证据/receipt-modal-regression-20261220.json",
+    "approvedBehavior": "用户明确要求以回执替换成功弹窗，任何退出方式重新进入不得重显",
+    "technicalResult": "PASS"
+  },
+  "dispatchRouteRegression": {
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/路由复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/验证记录.json"
+    ],
+    "scope": "原功能验收不改变；复测登录、改密、管理导航、维修工拒绝访问以及报修、我的工单和用户目录。"
+  },
+  "dispatchRedesignRegression": {
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/新版复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/共享导航改版复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/category/证据/dispatch-worker-v2-browser.json"
+    ],
+    "scope": "只核对共享导航与维修工入口变更，保留原功能的验收结论"
+  },
+  "p0HistoricalRegression": {
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/report/证据/P0历史快照-核对.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/results.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/progress/results.json"
+    ],
+    "originalUserAcceptanceScopePreserved": true,
+    "newUserAcceptance": false
+  },
+  "acceptance": [],
+  "p1HistoricalRegression": {
+    "beforeSnapshot": ".BearWhite/sdlc-workflow/build/archive/report/证据/P1通知接入前-UI验收.json",
+    "beforeSnapshotSha256": "c93fd2b44115b6982dac528e609e0430abb32f38026204901f47024d2cd669fb",
+    "beforeMarkdown": ".BearWhite/sdlc-workflow/build/archive/report/证据/P1通知接入前-UI验收.md",
+    "beforeMarkdownSha256": "d8bd8d2a839e536ee9a389da43c020a24700cad0e23359b9fcc983a944be6afb",
+    "currentEvidence": ".BearWhite/sdlc-workflow/build/archive/report/证据/P1历史技术复验.json",
+    "newUserAcceptance": false
+  }
+}

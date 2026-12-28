@@ -1,0 +1,201 @@
+{
+  "recordedAt": "2026-12-28T04:13:17.798279+00:00",
+  "status": "PASS",
+  "server": "纯静态专用端口12532/12533；无 API/WS 代理，业务数据完全合成",
+  "playwright": {
+    "summary": {
+      "startTime": "2026-12-28T04:10:18.422Z",
+      "duration": 159852.263,
+      "expected": 34,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "evidence": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/Playwright结果.json",
+    "visualRepeat": {
+      "startTime": "2026-12-28T04:12:41.149Z",
+      "duration": 11976.771,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "visualEvidence": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/五项新增功能实拍结果.json"
+  },
+  "category": {
+    "evidence": ".BearWhite/sdlc-workflow/build/archive/category/证据/V16分类同状态采集.json",
+    "widths": [
+      1440,
+      768,
+      390
+    ],
+    "note": "旧真后端账号用例不适用于本次无后端环境，采用既有合成分类收集器，不回避业务断言。"
+  },
+  "checks": {
+    "vueTsc": "PASS",
+    "lint": "PASS",
+    "stylelint": "PASS",
+    "token": "PASS 48 Vue files",
+    "vite": "PASS",
+    "vitest": "70/70",
+    "reuse": "PASS 262 relationships and 7 reviews"
+  },
+  "sourceSha256": {
+    "repair-web/src/api/emergencies.ts": "108d2394deceaabbf37521048ca135aa137068534f281b762e1b09ad0fb18e4f",
+    "repair-web/src/api/productionEmergencies.ts": "3797f032d3e5093b6e0b2833f304aa8f37d7805829dffa621231005479f09ee0",
+    "repair-web/src/views/user/UserOrdersView.vue": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5",
+    "repair-web/src/views/ProductionEmergencyView.vue": "3fcfa9dceee422b375980ca9b38b22c84ff14652cdc1c40a61fab816c5e4cd39",
+    "repair-web/e2e/emergency-photos.spec.ts": "1e1ecb3aad45ee9fbad637796640feef999f184391f37abc4d754f0c6fd94988"
+  },
+  "newScreenshots": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/登记-桌面.png",
+      "width": 1280,
+      "sha256": "f66fa1a74125f6b866c13b7fa32984c808f802fd23553b310c95dbe22b3c6a8e"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/补充-移动端.png",
+      "width": 390,
+      "sha256": "e78650434e2688492c279022a558fc5e72aa823572a8799d913b41acc8e5e25c"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/核查-分轮照片.png",
+      "width": 1280,
+      "sha256": "6292842309ec8d578d8b529acb3f1eb680f7b053cffc813f37b3b2671e222d70"
+    }
+  ],
+  "historicalReports": [
+    {
+      "feature": "archive/category",
+      "previousReport": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/V15原技术报告/category/UI验收.json",
+      "previousReportSha256": "83d13d970803ab162cc9da5d4b18908f7fb5188d248bc25f489e9c7c3693491c",
+      "sourceChanges": [
+        {
+          "path": "repair-web/src/api/emergencies.ts",
+          "before": "bbc1b00032000bf49d146b46aaf84039b0198e59596b022e17a1e0417ff1850f",
+          "after": "108d2394deceaabbf37521048ca135aa137068534f281b762e1b09ad0fb18e4f"
+        },
+        {
+          "path": "repair-web/src/api/productionEmergencies.ts",
+          "before": "13243c5eed80afcaec63f1116f59430999d60eb58c997d60478ce9d0944b4b77",
+          "after": "3797f032d3e5093b6e0b2833f304aa8f37d7805829dffa621231005479f09ee0"
+        }
+      ],
+      "recapturedSameState": 39,
+      "preservedPreviousShotCount": 42,
+      "technicalEvidence": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/复验范围.json",
+      "userAcceptancePreserved": true
+    },
+    {
+      "feature": "archive/dispatch",
+      "previousReport": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/V15原技术报告/dispatch/UI验收.json",
+      "previousReportSha256": "95905875bf36d393a71520ac6f63cb0e0a779de057bd85511e08afb70a038804",
+      "sourceChanges": [
+        {
+          "path": "repair-web/src/api/emergencies.ts",
+          "before": "bbc1b00032000bf49d146b46aaf84039b0198e59596b022e17a1e0417ff1850f",
+          "after": "108d2394deceaabbf37521048ca135aa137068534f281b762e1b09ad0fb18e4f"
+        },
+        {
+          "path": "repair-web/src/api/productionEmergencies.ts",
+          "before": "13243c5eed80afcaec63f1116f59430999d60eb58c997d60478ce9d0944b4b77",
+          "after": "3797f032d3e5093b6e0b2833f304aa8f37d7805829dffa621231005479f09ee0"
+        },
+        {
+          "path": "repair-web/src/views/ProductionEmergencyView.vue",
+          "before": "e376cec5d008c8271d92a1002e3acbee5da6eef7d4658dca5e8440fc8b8baaf9",
+          "after": "3fcfa9dceee422b375980ca9b38b22c84ff14652cdc1c40a61fab816c5e4cd39"
+        },
+        {
+          "path": "repair-web/src/views/user/UserOrdersView.vue",
+          "before": "92f526bc16ca608753f06e384f57b771364e2dbdf753e4edac85baf12a1032ca",
+          "after": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5"
+        }
+      ],
+      "recapturedSameState": 64,
+      "preservedPreviousShotCount": 51,
+      "technicalEvidence": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/复验范围.json",
+      "userAcceptancePreserved": true
+    },
+    {
+      "feature": "archive/progress",
+      "previousReport": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/V15原技术报告/progress/UI验收.json",
+      "previousReportSha256": "799df65bdad22793856346c7cebff9b498f1c275ef3c73990b319dd961873f73",
+      "sourceChanges": [
+        {
+          "path": "repair-web/src/views/user/UserOrdersView.vue",
+          "before": "92f526bc16ca608753f06e384f57b771364e2dbdf753e4edac85baf12a1032ca",
+          "after": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5"
+        },
+        {
+          "path": "repair-web/src/api/emergencies.ts",
+          "before": "bbc1b00032000bf49d146b46aaf84039b0198e59596b022e17a1e0417ff1850f",
+          "after": "108d2394deceaabbf37521048ca135aa137068534f281b762e1b09ad0fb18e4f"
+        },
+        {
+          "path": "repair-web/src/api/productionEmergencies.ts",
+          "before": "13243c5eed80afcaec63f1116f59430999d60eb58c997d60478ce9d0944b4b77",
+          "after": "3797f032d3e5093b6e0b2833f304aa8f37d7805829dffa621231005479f09ee0"
+        }
+      ],
+      "recapturedSameState": 25,
+      "preservedPreviousShotCount": 3,
+      "technicalEvidence": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/复验范围.json",
+      "userAcceptancePreserved": true
+    },
+    {
+      "feature": "archive/report",
+      "previousReport": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/V15原技术报告/report/UI验收.json",
+      "previousReportSha256": "e7318c9d7c835c54d2d8ef6ea90b9a8ff886060c98eb60dedf6130184e787554",
+      "sourceChanges": [
+        {
+          "path": "repair-web/src/views/user/UserOrdersView.vue",
+          "before": "92f526bc16ca608753f06e384f57b771364e2dbdf753e4edac85baf12a1032ca",
+          "after": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5"
+        },
+        {
+          "path": "repair-web/src/api/emergencies.ts",
+          "before": "bbc1b00032000bf49d146b46aaf84039b0198e59596b022e17a1e0417ff1850f",
+          "after": "108d2394deceaabbf37521048ca135aa137068534f281b762e1b09ad0fb18e4f"
+        },
+        {
+          "path": "repair-web/src/api/productionEmergencies.ts",
+          "before": "13243c5eed80afcaec63f1116f59430999d60eb58c997d60478ce9d0944b4b77",
+          "after": "3797f032d3e5093b6e0b2833f304aa8f37d7805829dffa621231005479f09ee0"
+        }
+      ],
+      "recapturedSameState": 49,
+      "preservedPreviousShotCount": 15,
+      "technicalEvidence": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/复验范围.json",
+      "userAcceptancePreserved": true
+    },
+    {
+      "feature": "notification",
+      "previousReport": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/V15原技术报告/notification/UI验收.json",
+      "previousReportSha256": "e6c9a5b46ddf1a20ac512f2faaeb8debe1456b8d7a1c7f8a3f71847e772f9fef",
+      "sourceChanges": [
+        {
+          "path": "repair-web/src/api/productionEmergencies.ts",
+          "before": "13243c5eed80afcaec63f1116f59430999d60eb58c997d60478ce9d0944b4b77",
+          "after": "3797f032d3e5093b6e0b2833f304aa8f37d7805829dffa621231005479f09ee0"
+        },
+        {
+          "path": "repair-web/src/views/ProductionEmergencyView.vue",
+          "before": "e376cec5d008c8271d92a1002e3acbee5da6eef7d4658dca5e8440fc8b8baaf9",
+          "after": "3fcfa9dceee422b375980ca9b38b22c84ff14652cdc1c40a61fab816c5e4cd39"
+        },
+        {
+          "path": "repair-web/src/views/user/UserOrdersView.vue",
+          "before": "92f526bc16ca608753f06e384f57b771364e2dbdf753e4edac85baf12a1032ca",
+          "after": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5"
+        }
+      ],
+      "recapturedSameState": 12,
+      "preservedPreviousShotCount": 140,
+      "technicalEvidence": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/复验范围.json",
+      "userAcceptancePreserved": true
+    }
+  ],
+  "userAcceptance": "未记录新版真实用户验收",
+  "productionWrite": false
+}

@@ -1,0 +1,43 @@
+npm run lint exit=0
+
+> repair-web@0.1.0 lint
+> eslint src
+
+npm run format:check exit=0
+
+> repair-web@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+npm run stylelint exit=0
+
+> repair-web@0.1.0 stylelint
+> stylelint "src/**/*.css"
+
+npm run test:unit exit=0
+> repair-web@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.1.2 C:/Development/Projects/repair-system/repair-web
+
+
+ Test Files  11 passed (11)
+      Tests  66 passed (66)
+   Start at  23:12:14
+   Duration  22.81s (environment 91%, import 7%, transform 1%)
+
+npm run build exit=0
+dist/assets/CategoryView-COYcxueg.js                                            21.64 kB │ gzip:   8.30 kB
+dist/assets/WorkerTasksView-Kr64EGgy.js                                         23.21 kB │ gzip:   8.62 kB
+dist/assets/UserOrdersView-YFBGtRuS.js                                          23.22 kB │ gzip:   9.24 kB
+dist/assets/UserAdminView-BpGE5r2P.js                                           26.28 kB │ gzip:   9.24 kB
+dist/assets/EmergencyEntryView-Cg3SD0fH.js                                      40.46 kB │ gzip:  13.45 kB
+dist/assets/index-CoIwTE2t.js                                                1,185.59 kB │ gzip: 394.60 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 10.82s

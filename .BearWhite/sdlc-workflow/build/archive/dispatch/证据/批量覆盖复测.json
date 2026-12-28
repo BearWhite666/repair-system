@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-12-20T10:37:00.958Z",
+  "dispatchE2E": 10,
+  "batchWidths": [
+    1440,
+    390
+  ],
+  "unit": 52,
+  "mode": "Edge; only mock API fixtures",
+  "asserted": [
+    "no write before explicit review and confirm",
+    "empty lists mean clear",
+    "only selected active workers",
+    "unchanged records skipped; stale record not overwritten",
+    "per-person outcome and failed selections retained"
+  ],
+  "evidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量覆盖/worker-batch-review-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量覆盖/worker-batch-result-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量覆盖/worker-batch-review-390.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量覆盖/worker-batch-result-390.png"
+  ]
+}

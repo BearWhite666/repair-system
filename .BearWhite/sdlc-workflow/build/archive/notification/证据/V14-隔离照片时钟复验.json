@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "firstTrialFixtureCorrection": {
+    "firstSyntheticTicket": 96121,
+    "problem": "test set expires_at from local NOW minus one minute, app UTC storage made fixture future; first cross-ticket validation rejected, expiry mislabeled in fixture only",
+    "initialWrongFixtureTimeZoneDifferenceHours": 8,
+    "rerunSyntheticTicket": 96128,
+    "rerunSetExpiredTo": "DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 1 DAY)",
+    "originalFirstTrialPreservedUntilIsolationCleanup": true
+  },
+  "productionCodeClock": {
+    "sourceClock": "Clock.systemUTC()",
+    "uploadCreatedAt": "clock.instant()",
+    "uploadExpiresAt": "createdAt plus 24 hours",
+    "bindRepairNow": "Timestamp.from(clock.instant()).toInstant()",
+    "bindPredicate": "expires_at > now"
+  },
+  "realSQLExpiryCheck": [
+    [
+      97285,
+      "REPAIR_TEMP",
+      "TEMP",
+      -23,
+      1
+    ],
+    [
+      97286,
+      "REPAIR_TEMP",
+      "TEMP",
+      24,
+      0
+    ]
+  ],
+  "realRerunPassed": true
+}

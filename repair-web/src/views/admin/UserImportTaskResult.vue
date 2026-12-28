@@ -96,13 +96,16 @@ onUnmounted(() => {
       <template v-if="!compact"
         ><bdi class="task-number">{{ active.id }}</bdi> ·
       </template>
-      {{ importStatuses[active.status] }} · {{ active.processed }}/{{ active.total
-      }}<template v-if="compact"> · 成功 {{ active.success }} · 失败 {{ active.failed }} </template>
+      <span :class="{ 'text-success-fg': active.status === 'COMPLETE' }">{{ importStatuses[active.status] }}</span> ·
+      {{ active.processed }}/{{ active.total
+      }}<template v-if="compact">
+        · <span class="text-success-fg">成功 {{ active.success }}</span> · 失败 {{ active.failed }}
+      </template>
     </p>
     <dl v-if="!compact" class="task-summary">
       <div>
-        <dt>成功</dt>
-        <dd>{{ active.success }}</dd>
+        <dt><span class="text-success-fg">成功</span></dt>
+        <dd class="text-success-fg">{{ active.success }}</dd>
       </div>
       <div>
         <dt>失败</dt>
@@ -147,7 +150,12 @@ onUnmounted(() => {
         <tbody>
           <tr v-for="row in loadingRows || rowsError ? [] : rows" :key="row.line">
             <td>{{ row.line }}</td>
-            <td :class="{ 'text-danger-fg': !compact && row.status !== 'SUCCESS' }">
+            <td
+              :class="{
+                'text-success-fg': row.status === 'SUCCESS',
+                'text-danger-fg': !compact && row.status !== 'SUCCESS',
+              }"
+            >
               {{ row.status === 'SUCCESS' ? '成功' : '失败' }}
             </td>
             <td>{{ row.code ? reasons[row.code] || '请核对该行数据' : row.employeeNo || '—' }}</td>

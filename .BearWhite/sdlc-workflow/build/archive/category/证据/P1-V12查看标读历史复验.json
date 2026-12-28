@@ -1,0 +1,240 @@
+{
+  "feature": "category",
+  "status": "PASS",
+  "recordedAt": "2026-12-27T12:13:30.216899+00:00",
+  "scope": "V12 view-read correction: success only when new capability and precise target authorized; V11/V12-old and V10 remain manual; synthetic browser tests only, not deployment/new user acceptance",
+  "oldTechnicalSnapshot": ".BearWhite/sdlc-workflow/build/archive/category/证据/P1-V12查看标读前-UI验收.json",
+  "oldTechnicalSnapshotSha256": "95801e53cbb5488370e52d80f635e069546f4514cacc83066a464171c3ce49aa",
+  "oldTechnicalMarkdown": ".BearWhite/sdlc-workflow/build/archive/category/证据/P1-V12查看标读前-UI验收.md",
+  "oldTechnicalMarkdownSha256": "9a22c1a57056e58bfcb685ec35d2414c3bae24817218dade238e34a07d9904b5",
+  "changedSources": [
+    {
+      "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "before": "42e436c162cd62566fdfd7fe5f884d289a4ee24d4f03341f36e691214c023d1d",
+      "after": "227cde5d1ffd1cbf43a5eeb8c70366a2e755f78317f2de561d72c9f6a2e600fd"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "before": "e911400264b94420e699529af6c1f1ee16304cfd72dbfdecd85a0533ed782378",
+      "after": "37e781f09956555eb96cbbb84ec5f66b9494c543abc819e773c341806ad59998"
+    },
+    {
+      "path": "docs/pending-specs/NoticeList.md",
+      "before": "f9751780a6d7af19cf611142a3f54114bd6baa5f0e8f5d0aaf00a48f84a3ad24",
+      "after": "d9b5e6bcd5fe70358f871ade5a7a01f0e31fc1116a44947ce9fa35bdba27b21e"
+    },
+    {
+      "path": "repair-web/src/components/NotificationCenter.vue",
+      "before": "8bbb50b8cd61e52bd87062eb23c07950b7168fd1662fec60b9a21974a47a1ee2",
+      "after": "d901f938823574d1c1e1c5813403d24ba718256048f7041ac336390b2df2064c"
+    },
+    {
+      "path": "docs/pending-specs/NotificationCenter.md",
+      "before": "95da6ce859d6185542c01346c573b2e85bcd43c504af4b5d2edc4441305cb8d7",
+      "after": "a4c03d948c39e58256210d0e2cccaec72e6e842d48ffd2b0dbcf3e2a6b5180a0"
+    },
+    {
+      "path": "repair-web/src/api/notification.ts",
+      "before": "cb55f1a753f8a6ed6ea5f4c3412d76de32be280628873eb56f4cc01fe389caee",
+      "after": "9c110a214c2e4019b3ff78741521e446423b10bc1196cd5805edb146470358d9"
+    },
+    {
+      "path": "repair-web/src/stores/notifications.ts",
+      "before": "454e0dcce0d24342696800eb398410fe82ec643dc6a009abe4c2b1e7dac03c0d",
+      "after": "90d7613e051f9060f3a42bad08f6f8fde98a8345039137bd7d675a82cedb56fe"
+    }
+  ],
+  "allCurrentSourceFingerprintsMatch": true,
+  "reuseAstEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/ui-reuse-evidence.json",
+  "runtimeSourceStableDuringExecution": true,
+  "documentationFinalizedDuringExecution": [
+    "docs/pending-specs/NoticeList.md",
+    "docs/pending-specs/NotificationCenter.md"
+  ],
+  "standardScreens": 75,
+  "extra320Screens": 0,
+  "replacedVisibleModalScreens": 3,
+  "preservedScreens": 72,
+  "oldAndNewPngActualWidthAndShaChecked": true,
+  "retainedBoundary": "V12 new readGenerationEnabled true only after authorized exact target fetch; V11/old V12/V10 manual fallback. User current behavior supersedes prior no-auto-read only for supported success. Unaffected historical states retained because shared visual markup/layout unchanged, direct target and closed states rechecked. Original user acceptance preserved.",
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat-initial.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/rerun/view-mark-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/ui-reuse-evidence.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/old-dispatch.json"
+  ],
+  "viewTargetCases": [
+    {
+      "route": "/worker/tasks",
+      "width": 1440,
+      "pass": true,
+      "mode": "V11",
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-V11-open.png",
+          "sha256": "5471b2ac11f648d735ea616d269910d170d015cebaa4c9c4bd474a0c9a52a5db"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-V11-target.png",
+          "sha256": "275fe2e92ffb7ac60ff69de3db60bc608dec75a2229ed7b648180c2f2b41630d"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-V11-reopen.png",
+          "sha256": "54496acf49562965c6807c8fdf4fb238c2718f0f2ad568bf48aad2758d605587"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "width": 1440,
+      "pass": true,
+      "mode": "V12-old",
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-V12-old-open.png",
+          "sha256": "5eefd70142ee412f587b25eef9c0bfe577a2d40aafd82549a0d4de0f575d02b5"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-V12-old-target.png",
+          "sha256": "275fe2e92ffb7ac60ff69de3db60bc608dec75a2229ed7b648180c2f2b41630d"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-V12-old-reopen.png",
+          "sha256": "b1061bbd34277b88558fecffe3e08c7217fb806858e2824d71998540fd1b3b70"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "width": 390,
+      "pass": true,
+      "mode": "new-success",
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-new-success-open.png",
+          "sha256": "48e57e2723efd03a23a079f8cc9fbfc0eb33247726e80662967fad40c714c95a"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-new-success-target.png",
+          "sha256": "11ffa014784d4fb10996e96dade1b2ed08eda6bd0dfba08aedb68abc562ef27b"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-new-success-reopen.png",
+          "sha256": "49a8e7a0200043522157200c700a15b4780cc64cf275ccd65c19364525821bb7"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "width": 1440,
+      "pass": true,
+      "mode": "new-denied",
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-new-denied-open.png",
+          "sha256": "5eefd70142ee412f587b25eef9c0bfe577a2d40aafd82549a0d4de0f575d02b5"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-new-denied-target.png",
+          "sha256": "b2a88ae9251a605ac90c6f1bd75b2e392b59ca69e1b873444309fce050081de3"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-new-denied-reopen.png",
+          "sha256": "1a3c0c5421d4d10ee9d58404a9d71bae9f7dc6e1e1bacdcf28ab680bfee5080e"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "width": 1440,
+      "pass": true,
+      "mode": "new-mark-fail",
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-new-mark-fail-open.png",
+          "sha256": "5eefd70142ee412f587b25eef9c0bfe577a2d40aafd82549a0d4de0f575d02b5"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-new-mark-fail-target.png",
+          "sha256": "275fe2e92ffb7ac60ff69de3db60bc608dec75a2229ed7b648180c2f2b41630d"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/worker-tasks-new-mark-fail-reopen.png",
+          "sha256": "043fd9dc1ac993384584ee28c375f1a70ab7233c8dbc39380588204803994fbc"
+        }
+      ]
+    },
+    {
+      "route": "/admin/categories",
+      "width": 1440,
+      "pass": true,
+      "mode": "V12-old",
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/admin-categories-V12-old-open.png",
+          "sha256": "977f7dc691429b260d55d70cae11f5f0efa46a7c906df5a5078598498dfc282c"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/admin-categories-V12-old-target.png",
+          "sha256": "b485258bf6bc16e406ea7debc4a97bb1ad5a43ccd6dd69e1a420a09b33006782"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/screens/admin-categories-V12-old-reopen.png",
+          "sha256": "b3d6fd213677d894bae6f9a16b3cc30d1ab8f65931de5ca906b8a259b7033236"
+        }
+      ]
+    },
+    {
+      "route": "/admin/categories",
+      "width": 390,
+      "pass": true,
+      "mode": "new-success",
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/rerun/screens/admin-categories-new-success-open.png",
+          "sha256": "f62574fc13cab8c72e24732897af98b5c76fa93296120f4e19dd19ab133ca641"
+        },
+        {
+          "stage": "target-before-back",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/rerun/screens/admin-categories-new-success-target-before-back.png",
+          "sha256": "f3797f6af061bbca601b0c13601af7b6a693e50f2bda0feb95f89eb48148ba57"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/rerun/screens/admin-categories-new-success-target.png",
+          "sha256": "9eb8617305a13ed494dfdbe7e92c6e274b7a32f9ed33abb807d9737b162c6571"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/rerun/screens/admin-categories-new-success-reopen.png",
+          "sha256": "c07ce404ea883e13520275d5a04c48ffd6f537810908b9c9fc765da40afea5da"
+        }
+      ]
+    }
+  ],
+  "newUserAcceptance": false
+}

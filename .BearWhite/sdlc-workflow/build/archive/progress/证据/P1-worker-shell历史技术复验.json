@@ -1,0 +1,123 @@
+{
+  "feature": "progress",
+  "status": "PASS",
+  "recordedAt": "2026-12-27T12:50:50.157733+00:00",
+  "scope": "Actual shared admin/worker shell and historical regression using isolated real browser; no user re-acceptance or production writes",
+  "changedSources": [
+    {
+      "path": "docs/ui-assets.md",
+      "before": "1a85b657f4de77e96e55932c54d656b2e994301aa8303a21739d219accfd9ea6",
+      "after": "b14e53fe42d9be46ffdf83379e83e1bd188fbb2a4cecfcf375b2a1168f157fe8"
+    },
+    {
+      "path": "repair-web/src/router/index.ts",
+      "before": "07471f273b33763604e8b9e9b9eefbd3611e25a6ab74c17c4a3c39d85e2b738f",
+      "after": "8e441bde86139689f7db04048df1079c6640966608598c025b4a83cc92a6f226"
+    },
+    {
+      "path": "repair-web/src/views/user/OrderRow.vue",
+      "before": "b6e1e05c2d18bfc79665cd51645d910091c4b63bfd0441730d9dfa7fb24eeaea",
+      "after": "594c1f1df26bfa1c170d1307b7b5f078c821798dc279d6f9fd867a0257d7ed7c"
+    },
+    {
+      "path": "docs/pending-specs/OrderRow.md",
+      "before": "b16825f371e20cdf2cb2d6e8485c688d6410353ad448867ef7fa673c87af6c71",
+      "after": "b17c88ed5c4bd85d6ae946db3474acc24255dbf3e3503f1aa8916fb1493ce4f7"
+    },
+    {
+      "path": "docs/pending-specs/NotificationCenter.md",
+      "before": "a4c03d948c39e58256210d0e2cccaec72e6e842d48ffd2b0dbcf3e2a6b5180a0",
+      "after": "08c24f947172da28e7eea49e75ae79eb0d0dcd132f51b9b113def9473e294494"
+    },
+    {
+      "path": "docs/pending-specs/AdminEmptyState.md",
+      "before": "b7beb2e763c6107568aaaf0b95548c3ba9237aa5af66e77b3054bd957ab57ad5",
+      "after": "71e83bfa705fb7694a2d6dbeefd05703ec7c65908899381e69fbbb8bae62c972"
+    }
+  ],
+  "addedActualReuseSources": [],
+  "sourceFingerprintAllCurrent": true,
+  "standardScreensVerified": 28,
+  "extra320Verified": 0,
+  "sameStateRealScreensReplaced": 28,
+  "preservedUnchangedLayoutStates": 0,
+  "retainedStates": [],
+  "allOldAndNewImageHashActualWidthChecked": true,
+  "oldTechnicalSnapshot": ".BearWhite/sdlc-workflow/build/archive/progress/证据/P1-worker-shell前-UI验收.json",
+  "oldTechnicalSnapshotSha256": "e196f73ec714787b02d619a424dedcd95b480ab0f7ef727fbe92731b38585119",
+  "oldTechnicalMarkdown": ".BearWhite/sdlc-workflow/build/archive/progress/证据/P1-worker-shell前-UI验收.md",
+  "oldTechnicalMarkdownSha256": "447b00c84fa474db5ac6362d2129143426d8885d8af2dbde432a622fd23d7187",
+  "runtimeSourceFinalRoundStable": true,
+  "lastDetailLayoutSourceDriftBeforeTargetedRerun": [
+    "repair-web/src/views/worker/WorkerTasksView.vue"
+  ],
+  "initialSourceDriftBeforeSpecificFinalReruns": {
+    "docs/pending-specs/AdminEmptyState.md": [
+      "b7beb2e763c6107568aaaf0b95548c3ba9237aa5af66e77b3054bd957ab57ad5",
+      "71e83bfa705fb7694a2d6dbeefd05703ec7c65908899381e69fbbb8bae62c972"
+    ],
+    "docs/pending-specs/AdminHeader.md": [
+      "30a02c05376d9e60feabc20f6224ed772334d637dd32dfcb31e332179d504c8e",
+      "fca6284c030a1b259f8d090b547fe4ca65180118cbaedcdf9feea6a4f531459b"
+    ],
+    "docs/pending-specs/AdminLayout.md": [
+      "5d6547f6e73e963736c5948c7dc5e9a43bfd2fb46c5e69d3eab96157c15c1298",
+      "540f63cb2162cc2927315af6e48248b027b917be562c8fcd96d0c51391d2f218"
+    ],
+    "docs/pending-specs/AdminPage.md": [
+      "ba8cccf35a5abc64b4c85e2e8f2f6df777bab7ba8851561fafed5e1712aa23ab",
+      "152ab8926e2476b793e66dd38306ef48cf12efb1d5ebb2c7e94bbdd6970e00f6"
+    ],
+    "docs/pending-specs/NotificationCenter.md": [
+      "a4c03d948c39e58256210d0e2cccaec72e6e842d48ffd2b0dbcf3e2a6b5180a0",
+      "08c24f947172da28e7eea49e75ae79eb0d0dcd132f51b9b113def9473e294494"
+    ],
+    "docs/pending-specs/OrderRow.md": [
+      "b16825f371e20cdf2cb2d6e8485c688d6410353ad448867ef7fa673c87af6c71",
+      "b17c88ed5c4bd85d6ae946db3474acc24255dbf3e3503f1aa8916fb1493ce4f7"
+    ],
+    "docs/ui-assets.md": [
+      "1a85b657f4de77e96e55932c54d656b2e994301aa8303a21739d219accfd9ea6",
+      "b14e53fe42d9be46ffdf83379e83e1bd188fbb2a4cecfcf375b2a1168f157fe8"
+    ],
+    "repair-web/src/views/worker/WorkerTasksView.vue": [
+      "889259398c82e2a3ab2adf9d8b3e31ddbafd1e978c6e6a18a76fe83b07cb2a9c",
+      "197e1b41fac614d2822aa3d8e370d1311de2a18d941d066f6f673bd99401f607"
+    ],
+    "scripts/collect-role-workspace-evidence.mjs": [
+      "25eb46db0afaadd15ba8116065d1f6688acb0cff0b5b4bd337f01e73346c1c1a",
+      "e0d3b992f68ddf86daaf0c7a543729938b28910d7c5e75770933b7b0fd80f5ad"
+    ]
+  },
+  "sharedAST214": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/actual-ast.json",
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/actual-ast.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/view-mark-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/view-mark-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/键盘退出初轮诊断.md",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/P1-维修工统一控制台-最终历史角色浏览器.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/dispatch.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/production.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report-progress.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/users.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/dispatch.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/production.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/users.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/dispatch.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/production.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/users.json"
+  ],
+  "notes": [
+    "Initial 175 auth/category/users screenshots real; final shared logout key fix did not change visual shell, role collector and matrix final rerun. Worker tasks visual screenshots based on last exact state, long-title and narrow detail-header fix. Full initial admin/worker dispatch20 and production15; prior final actually repeated full dispatch20/production15/users19, last changed header repeated full dispatch20/production15 plus five notification worker cases and users19. Counts are separate repeats, do not add to unique previous test counts. Reporter progress7/report4 initial layout unaffected by final AdminLayout/Worker source fixes.",
+    "Initial role matrix 12/16 because old mobile fixture searched sidebar; final actual drawer16/16. Real keyboard exit failure fixed via tooltip triggerKeys, final actual keyboard collector18/18. Initial users18/19 and exact768 rerun pass.",
+    "No current user acceptance and no real DB/backend access. Prior visual acceptance valid for its historical scope only."
+  ]
+}

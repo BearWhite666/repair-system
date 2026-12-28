@@ -1,0 +1,396 @@
+{
+  "recordedAt": "2026-12-26T17:34:05.530557+00:00",
+  "scope": "用户确认三处通知精简，真实浏览器模拟API与隔离H2验证，不接真实业务数据库、不重启现有服务。",
+  "command": "playwright test e2e/dispatch.spec.ts e2e/production-emergency.spec.ts e2e/users.spec.ts -g 管理员统一通知模态框|管理员调度队列与配置|维修工签到、本人任务及已读|跨页管理员通知|目录筛选、批量操作与部分失败反馈|standalone import retries history",
+  "result": "14/14 PASS (1.2m; 删除底栏后再测)",
+  "assertions": [
+    "同一列表中真实派单/险情9条加真实导入2条，notice:9/import:9不冲突，导入时间21:28按真实顺序位于险情21:31和21:21之间；旧API无时间显式“时间未提供”，源排序保持",
+    "导入任务真实状态/成功/失败与查看历史，不显示未读点及标记已读，不影响9→8计数；无导入不出现独立空态，仅导入0未读，全部为空仅一个共享空态",
+    "标记已读键盘焦点可见蓝环和浅蓝背景，鼠标/焦点无下划线，失败原状态、成功绿色已读；查看链接焦点不受影响",
+    "只删指定模态框冗余文字及独立导入区，实际接管语义不变，现有caseId/ticket/导入历史跳转、维修工入口保留",
+    "用户再次明确移除常驻底部查看导入记录快捷入口；三档真实断言无 .el-dialog__footer，真实导入行链接存在且实际跳转，无导入与全空没有任何导入快捷链接。其他页面及之前三处不变。"
+  ],
+  "shots": [
+    {
+      "viewport": 1440,
+      "state": "open",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-open-1440.png",
+      "sha256": "dc0d2087b709b96a2953c7de5173aba8fd6ef430231ba6e1e2ae18faaf3b83ff"
+    },
+    {
+      "viewport": 1440,
+      "state": "focus",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-focus-1440.png",
+      "sha256": "ff63dae5890a47a446105800d2000c8e8062c7df03a96cadc432a1d712d9f5a0"
+    },
+    {
+      "viewport": 1440,
+      "state": "read",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-read-1440.png",
+      "sha256": "54f2cf44e01b3a487de099925efbdc8ffe1dda8c6b162c6e7153ba4a178db943"
+    },
+    {
+      "viewport": 1440,
+      "state": "scroll",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-scroll-1440.png",
+      "sha256": "01e10480f5cbf329f6e57ba4cd15038d91e1f5f8346c1e43dce6cd40da381f44"
+    },
+    {
+      "viewport": 1440,
+      "state": "no-import",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-no-import-1440.png",
+      "sha256": "3bd13c7ce0b7de4b3146dcc032777e784c07fee69765d01144421d165b144488"
+    },
+    {
+      "viewport": 1440,
+      "state": "import-only",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-import-only-1440.png",
+      "sha256": "13e280f2ab59f6bbe71a97e416b921e4f6f65e4ce9738abf4c71655a329d6613"
+    },
+    {
+      "viewport": 1440,
+      "state": "empty",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-empty-1440.png",
+      "sha256": "f690bc8b37a23c6cc31111f253af590d12fb984e9473bf7b257f60fb17c924c3"
+    },
+    {
+      "viewport": 390,
+      "state": "open",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-open-390.png",
+      "sha256": "c8a80794aa0e95d94fcccec267cf80eede1eaa1dcc2c374854bb427e0c17d54c"
+    },
+    {
+      "viewport": 390,
+      "state": "focus",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-focus-390.png",
+      "sha256": "4c72c19c0dfd177a9802ab8a5876ea4b6109c759f9cb83c21d014b2093ac03c7"
+    },
+    {
+      "viewport": 390,
+      "state": "read",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-read-390.png",
+      "sha256": "ca0120d8e11257278f0623e6733d56a0207cb68a6092005f00fc2bd5522a19c7"
+    },
+    {
+      "viewport": 390,
+      "state": "scroll",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-scroll-390.png",
+      "sha256": "eaaceb0633c4a46e54ae4c2c4aa09ea607107e2f63529cd2f4176d774743e27c"
+    },
+    {
+      "viewport": 390,
+      "state": "no-import",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-no-import-390.png",
+      "sha256": "eb310ade6f4f4a9eb9ccc5ffe5069050d56891b01cff6da7461a2735acc0976b"
+    },
+    {
+      "viewport": 390,
+      "state": "import-only",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-import-only-390.png",
+      "sha256": "20f0227af4621adbe246bb72be91b2eee109463abdeeb9648d207b7b852e69c0"
+    },
+    {
+      "viewport": 390,
+      "state": "empty",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-empty-390.png",
+      "sha256": "cf0af077fbca7dd761915ada16d7b0bddce51efe4cc39df0f410ec56fc1cfaee"
+    },
+    {
+      "viewport": 320,
+      "state": "open",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-open-320.png",
+      "sha256": "4c5ab84dd274c7431f791b4431cd6bc52d49fdc9a12ffff94c08adf3e7379e51"
+    },
+    {
+      "viewport": 320,
+      "state": "focus",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-focus-320.png",
+      "sha256": "4beb48a84b8d5b92bd62d2ff28721b099e663204ae015808a9ced7bb6644450e"
+    },
+    {
+      "viewport": 320,
+      "state": "read",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-read-320.png",
+      "sha256": "0c46d3bf4e13775ac2b55d99dbde4e43645c257babf9c850e560a23ece8267df"
+    },
+    {
+      "viewport": 320,
+      "state": "scroll",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-scroll-320.png",
+      "sha256": "d1b9e379bb5d7cce0b2d3dc233fd8f7ab0467e891493725167305e12f4c8ff72"
+    },
+    {
+      "viewport": 320,
+      "state": "no-import",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-no-import-320.png",
+      "sha256": "0177ea75e206687673208456290556965e9770f4a0edcd10598d71bc219596d4"
+    },
+    {
+      "viewport": 320,
+      "state": "import-only",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-import-only-320.png",
+      "sha256": "f952612590c4e182cec4597399dbcb90f99c6fdefbc178c8ce239e746e3bc1c0"
+    },
+    {
+      "viewport": 320,
+      "state": "empty",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-empty-320.png",
+      "sha256": "a699bba7222287d668d837de6149cc0b0714072230a0de98d8a9a462917fbe80"
+    }
+  ],
+  "geometry": [
+    {
+      "viewport": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-geometry-1440.json",
+      "sha256": "3a36d849305c817a38fbd4960fc2e19f8e2cadd5a65726253743305247a7fbe4",
+      "layoutWidth": 1425,
+      "panel": {
+        "x": 485.5,
+        "y": 192.25,
+        "width": 454,
+        "height": 555.5,
+        "right": 939.5,
+        "bottom": 747.75,
+        "background": "rgb(246, 247, 250)",
+        "radius": "23px",
+        "font": "14px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "list": {
+        "x": 510.5,
+        "y": 322.75,
+        "width": 404,
+        "height": 400,
+        "right": 914.5,
+        "bottom": 722.75,
+        "scrollHeight": 1119,
+        "clientHeight": 400,
+        "scrollWidth": 400,
+        "clientWidth": 400,
+        "scrollbar": "auto",
+        "scrollbarWidth": "4px"
+      },
+      "firstRowHeight": 98.796875,
+      "importRows": 2,
+      "sources": [
+        "notice:9",
+        "import:9",
+        "notice:8",
+        "notice:7",
+        "notice:5",
+        "notice:4",
+        "notice:3",
+        "notice:2",
+        "notice:1",
+        "notice:6",
+        "import:LEGACY"
+      ],
+      "icon": {
+        "x": 526.5,
+        "y": 334.75,
+        "width": 36,
+        "height": 36,
+        "right": 562.5,
+        "bottom": 370.75,
+        "background": "rgb(254, 226, 226)",
+        "radius": "50%",
+        "font": "18px",
+        "color": "rgb(185, 28, 28)"
+      },
+      "titleFont": "14px",
+      "timeFont": "12px"
+    },
+    {
+      "viewport": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-geometry-390.json",
+      "sha256": "94739dbdcf739c142d81d8827f7dfc91e8fd5770585760a4e2cf570c5b0e4256",
+      "layoutWidth": 375,
+      "panel": {
+        "x": 16,
+        "y": 144.25,
+        "width": 343,
+        "height": 555.5,
+        "right": 359,
+        "bottom": 699.75,
+        "background": "rgb(246, 247, 250)",
+        "radius": "23px",
+        "font": "14px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "list": {
+        "x": 41,
+        "y": 274.75,
+        "width": 293,
+        "height": 400,
+        "right": 334,
+        "bottom": 674.75,
+        "scrollHeight": 1317,
+        "clientHeight": 400,
+        "scrollWidth": 289,
+        "clientWidth": 289,
+        "scrollbar": "auto",
+        "scrollbarWidth": "4px"
+      },
+      "firstRowHeight": 116.796875,
+      "importRows": 2,
+      "sources": [
+        "notice:9",
+        "import:9",
+        "notice:8",
+        "notice:7",
+        "notice:5",
+        "notice:4",
+        "notice:3",
+        "notice:2",
+        "notice:1",
+        "notice:6",
+        "import:LEGACY"
+      ],
+      "icon": {
+        "x": 53,
+        "y": 286.75,
+        "width": 36,
+        "height": 36,
+        "right": 89,
+        "bottom": 322.75,
+        "background": "rgb(254, 226, 226)",
+        "radius": "50%",
+        "font": "18px",
+        "color": "rgb(185, 28, 28)"
+      },
+      "titleFont": "14px",
+      "timeFont": "12px"
+    },
+    {
+      "viewport": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/全部通知合并精简-20261227-v2/notice-geometry-320.json",
+      "sha256": "ef7106ab28d0d08bd602bd7b2bdeeda3e339ee03e258f8af9d2aca05d1782fe3",
+      "layoutWidth": 305,
+      "panel": {
+        "x": 16,
+        "y": 144.25,
+        "width": 273,
+        "height": 555.5,
+        "right": 289,
+        "bottom": 699.75,
+        "background": "rgb(246, 247, 250)",
+        "radius": "23px",
+        "font": "14px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "list": {
+        "x": 41,
+        "y": 274.75,
+        "width": 223,
+        "height": 400,
+        "right": 264,
+        "bottom": 674.75,
+        "scrollHeight": 1368,
+        "clientHeight": 400,
+        "scrollWidth": 219,
+        "clientWidth": 219,
+        "scrollbar": "auto",
+        "scrollbarWidth": "4px"
+      },
+      "firstRowHeight": 116.796875,
+      "importRows": 2,
+      "sources": [
+        "notice:9",
+        "import:9",
+        "notice:8",
+        "notice:7",
+        "notice:5",
+        "notice:4",
+        "notice:3",
+        "notice:2",
+        "notice:1",
+        "notice:6",
+        "import:LEGACY"
+      ],
+      "icon": {
+        "x": 53,
+        "y": 286.75,
+        "width": 36,
+        "height": 36,
+        "right": 89,
+        "bottom": 322.75,
+        "background": "rgb(254, 226, 226)",
+        "radius": "50%",
+        "font": "18px",
+        "color": "rgb(185, 28, 28)"
+      },
+      "titleFont": "14px",
+      "timeFont": "12px"
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/components/AdminHeader.vue",
+      "sha256": "88f912a67c3f7c5d5786e977583f3be1f467de39ad92de767c7b617c212944b3"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "sha256": "7e8eb6a9c0620232f2096017732de6cecdd9c94f362ff72f3b4a3533f764e0c0"
+    },
+    {
+      "path": "repair-web/src/api/users.ts",
+      "sha256": "bb6c9bef86767a19fdf3981c9a9e731be7f20fcafec51e35c9a87123bdd448ee"
+    },
+    {
+      "path": "repair-web/src/components/DispatchNotices.vue",
+      "sha256": "5fff0ed5dd658a7a90ebdf371a0a6a262b3e5f9eeb6ae807a5cdce025ec6ec68"
+    },
+    {
+      "path": "repair-web/e2e/dispatch.spec.ts",
+      "sha256": "b15f5d4fabbe6c711c47b5315e285796652e779555be224808210af6b184d2df"
+    },
+    {
+      "path": "repair-web/e2e/users.spec.ts",
+      "sha256": "69aeea0f7ecd2c1bba08cd01a0ec8158fca709ed5d7196ca1c42226527e5689a"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/common/dto/UserAdminModels.java",
+      "sha256": "40201c8eee36669b3a081c2c304f41219a4443f66588970e70d91887163110f6"
+    },
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/mapper/UserImportRepository.java",
+      "sha256": "945111e86ee205c573b3ccd9801c9bd4dcd9533a5729bd2e12d5a2ab7d08827d"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/controller/UserAdminControllerTest.java",
+      "sha256": "81312619941e7183986d5fbef2ec4a243c76084a96c78bc115ab0006244a5d77"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/architecture/接口文档.md",
+      "sha256": "4d8a36ffa1617cf957f0fa4b7b16b11eff664e0bc9eb7f944894ec170fb52c42"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "7b5efc79fe8ad81d47926ed64ba3dd4014f9652f43a6c007026368cdd522c595"
+    },
+    {
+      "path": "repair-web/e2e/production-emergency.spec.ts",
+      "sha256": "293fb4ee04efe4cbfea68c10f55f8ad88933b0fe69f7291818e2d2740517a791"
+    }
+  ],
+  "gates": {
+    "frontend": "删除footer后复跑格式、ESLint、Stylelint、Vitest52/52、TypeScript/生产构建及Token36全部通过",
+    "java": "继承上一轮已通过的Java 6/6、Checkstyle0及其他管理员404权限测试；本轮仅HTML footer与前端测试，不改Java代码或重新启动服务。",
+    "reuse": "当前dispatch真组件清单通过，历史archive/category复用清单不一致（旧验收未刷新）。",
+    "strictUi": {
+      "exitCode": 1,
+      "summary": "OK 69 GAP 6 WARN 0",
+      "gaps": [
+        "dispatch docs/ui-assets.md",
+        "auth repair-web/src/icons.ts",
+        "category repair-web/src/icons.ts",
+        "progress docs/ui-assets.md",
+        "report repair-web/src/views/user/ReportView.vue",
+        "users repair-web/src/api/users.ts（新增可选createdAt导致原历史源指纹过期）"
+      ]
+    }
+  },
+  "javaCommand": "mvn -o -B checkstyle:check test -Dtest=UserAdminControllerTest -Ddispatch.scheduler.enabled=false",
+  "backendLimit": "现有开发服务未重启、未触真实库。CSV导入已有TIMESTAMP(3)读取为Instant；当前旧运行API不返回createdAt则前端真实提示时间未提供，待用户同意部署新版后端。",
+  "priorEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/全部通知合并精简复测-首轮.json"
+}

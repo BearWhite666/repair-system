@@ -1,0 +1,85 @@
+{
+  "results": {
+    "auth": {
+      "changedSources": 0,
+      "standard": 36,
+      "extra320": 0,
+      "refreshed": 0,
+      "retained": 36,
+      "reason": "Auth runtime and evidence source fingerprint identical; no source hash refresh or new user acceptance"
+    },
+    "category": {
+      "changedSources": 7,
+      "standard": 75,
+      "extra320": 0,
+      "refreshed": 3,
+      "retained": 72,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/category/证据/P1-V12查看标读历史复验.json"
+    },
+    "users": {
+      "changedSources": 6,
+      "standard": 101,
+      "extra320": 0,
+      "refreshed": 0,
+      "retained": 101,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/users/证据/P1-V12查看标读历史复验.json"
+    },
+    "progress": {
+      "changedSources": 7,
+      "standard": 28,
+      "extra320": 0,
+      "refreshed": 0,
+      "retained": 28,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/progress/证据/P1-V12查看标读历史复验.json"
+    },
+    "report": {
+      "changedSources": 7,
+      "standard": 64,
+      "extra320": 0,
+      "refreshed": 3,
+      "retained": 61,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/report/证据/P1-V12查看标读历史复验.json"
+    },
+    "dispatch": {
+      "changedSources": 11,
+      "standard": 109,
+      "extra320": 37,
+      "refreshed": 10,
+      "retained": 136,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看标读历史复验.json"
+    }
+  },
+  "viewCases": 26,
+  "initialPassed": 24,
+  "rerunPassed": 2,
+  "initialFixtureFailure": "Mobile admin target full-screen hides bell; actual read correct; rerun real return control and badge/reopen passed both",
+  "historicalTargetedBrowserCases": 23,
+  "allOldAndNewPngSHAAndWidthChecked": true,
+  "runtimeSourceStableBeforeAfter": true,
+  "documentationFinalizedDuringExecution": [
+    "docs/pending-specs/NoticeList.md",
+    "docs/pending-specs/NotificationCenter.md"
+  ],
+  "currentSourcesMatch": true,
+  "noNewUserAcceptance": true,
+  "isolation": {
+    "origin": "http://127.0.0.1:5202",
+    "proxy": "http://127.0.0.1:1",
+    "noRuntimeDBOr8080": true
+  },
+  "reviewedSamples": [
+    "rerun/screens/admin-dispatch-new-success-reopen.png",
+    "screens/user-orders-new-success-reopen.png",
+    "screens/duty-emergencies-new-success-reopen.png"
+  ],
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat-initial.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/rerun/view-mark-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/ui-reuse-evidence.json"
+  ]
+}

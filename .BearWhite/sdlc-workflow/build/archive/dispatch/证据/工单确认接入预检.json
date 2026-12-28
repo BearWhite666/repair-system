@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-27",
+  "phase": "正式接入预检；真实运行库仍V9，待独立审阅批准",
+  "newAcceptanceTests": 3,
+  "java": {
+    "command": "mvn -o -B checkstyle:check test -Dtest=TicketAcceptanceTest,ArchitectureTest,ReportControllerTest -Ddispatch.scheduler.enabled=false -Dticket.acceptance.scheduler-enabled=false",
+    "scope": "H2 test profile",
+    "collected": 49,
+    "passed": 46,
+    "skippedExistingOptIn": 3,
+    "acceptancePassed": 10,
+    "failed": 0,
+    "checkstyleViolations": 0
+  },
+  "browser": {
+    "scope": "真实浏览器、隔离Vite及mock API",
+    "command": "playwright test e2e/progress.spec.ts e2e/production-emergency.spec.ts e2e/dispatch.spec.ts -g 我的工单|报修人验收|完成维修|报修人原工单|维修工签到、本人任务及已读",
+    "passed": 14,
+    "failed": 0
+  },
+  "static": {
+    "format": 0,
+    "lint": 0,
+    "stylelint": 0,
+    "unitPassed": 52,
+    "build": 0,
+    "tokenCheck": 0,
+    "reuseExit": 1,
+    "reuseGap": "archive/category",
+    "strictUi": {
+      "ok": 69,
+      "gap": 6,
+      "warn": 4,
+      "exit": 1,
+      "fourWarnings": "既有TC-dispatch-AC-01..04编号不符SDLC格式；未改旧编号",
+      "gaps": [
+        "dispatch docs/ui-assets.md",
+        "auth UI design.md",
+        "category directory.css",
+        "progress docs/ui-assets.md",
+        "report ReportView.vue",
+        "users directory.css"
+      ]
+    }
+  },
+  "backup": {
+    "basename": "repair-v9-before-v10-20261227-154954.sql",
+    "bytes": 131718,
+    "sha256": "895d9a0445a1687502c779c53140a875b63b52edeb6a0ac2e2a9a381ce1790fb",
+    "createTableStatements": 32,
+    "completedMarker": true,
+    "storedLocallyOnly": true
+  },
+  "restore": {
+    "backupSha256": "895d9a0445a1687502c779c53140a875b63b52edeb6a0ac2e2a9a381ce1790fb",
+    "backupBytes": 131718,
+    "port": 11269,
+    "scope": "私有ACL回环MySQL实例恢复真实V9备份，无真实3306写操作",
+    "mysqlVersion": "8.0.40",
+    "restoredTableCounts": {
+      "audit_log": 36,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 9,
+      "notification": 46,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "restoredFlyway": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "1"
+      ],
+      [
+        "3",
+        "1"
+      ],
+      [
+        "4",
+        "1"
+      ],
+      [
+        "5",
+        "1"
+      ],
+      [
+        "6",
+        "1"
+      ],
+      [
+        "7",
+        "1"
+      ],
+      [
+        "8",
+        "1"
+      ],
+      [
+        "9",
+        "1"
+      ]
+    ],
+    "flywayExecutions": [
+      1,
+      0
+    ],
+    "sameRowCountsExceptFlyway": true,
+    "sameIdHashes": 7,
+    "sameTicketCoreRows": 12,
+    "pendingAfterMigration": {
+      "count": 10,
+      "trusted": 10,
+      "exact360h": 10,
+      "eligibleNow": 0,
+      "matchedLatestWorkerLog": 10
+    },
+    "checkTableOk": 32,
+    "status": "PASS",
+    "isolatedInstanceStopped": true,
+    "isolatedDataRemoved": true
+  },
+  "liveReadOnlyRecheck": {
+    "countsChangedSinceSnapshot": {},
+    "flywayVersion": 9,
+    "tickets": 12,
+    "assigned": 2,
+    "pendingConfirm": 10,
+    "trustedCompletion": 10,
+    "fallback": 0,
+    "activeHazardOnPending": 0,
+    "eligibleNow": 0
+  },
+  "sourceSha256": {
+    "repair-server/src/main/resources/db/migration/V10__ticket_acceptance.sql": "70e364f3cfb63ab788c225b35c448d0c648c37d3b113756fae140c6c259369e6",
+    "repair-server/src/main/java/edu/campus/repair/controller/TicketAcceptanceController.java": "29c3cba6f2db0f4db174ad3acc1b7dfe3ba112c9c4002d429d8c6ff857c4f808",
+    "repair-server/src/main/java/edu/campus/repair/mapper/TicketAcceptanceMapper.java": "7f140fa2dcac75b27e633e873a2802c2fe58803033a4f373f51322137acdc184",
+    "repair-server/src/main/java/edu/campus/repair/service/TicketAcceptanceService.java": "ffdcd4220cafae27c925586c4be06d1544693d500275453fffa3da6c8bf772e1",
+    "repair-server/src/test/java/edu/campus/repair/controller/TicketAcceptanceTest.java": "a310a0e126f28d5e4f861e87a8dcab76bd13c1e9d56be6405a8b5e17d9d54be1",
+    "repair-web/e2e/progress.spec.ts": "70e7ee782e3bc0f497e4735cd4f21c506d040e651e80b2fe48d90ecd64e03da7",
+    "repair-web/e2e/production-emergency.spec.ts": "80b347ab5c7cf9f99629a3011b05b842514b7363df0e2300f6d4629d1b72b65d",
+    "repair-web/e2e/dispatch.spec.ts": "e90fdaf8d0f689c858c5d4c7a9b7a9eccc220f608053235daf670b93e907e132"
+  },
+  "priorConversationScreenshots": {
+    "note": "原会话21张图像在本轮保留，未声称重新拍摄/人工验收",
+    "sha256": {
+      "证据/视觉截图/工单确认/二次确认-1440.png": "2c897413d0781183417e0fcf47f3803b29c8ec33189e4cb23d004f250f87d33d",
+      "证据/视觉截图/工单确认/二次确认-320.png": "5505d1c2662bcacb7d23f1a24ab9fc40299cae134a83bae1d40db2caed746f06",
+      "证据/视觉截图/工单确认/二次确认-390.png": "f7f12e90ade1bdf1f0e460a82d3d45b12cdcb9a2adcc5cf34fb7fafb54ff0939",
+      "证据/视觉截图/工单确认/填写返工原因-1440.png": "f24091234d3e02e0c600ddc67614e7f7632bd52a6c085c99381ba2b008886c78",
+      "证据/视觉截图/工单确认/填写返工原因-320.png": "a168941f7bb98055d492eec300c43fa071590bfbbed59cdd6c5edd64ce4a52b7",
+      "证据/视觉截图/工单确认/填写返工原因-390.png": "0cefbbd4064a1c8197d42a876da1827db3175513d0ed26b9dec96cb35ee008cb",
+      "证据/视觉截图/工单确认/已退回维修-1440.png": "9428b5d8959cf5610dd7adfb2398fe1a4815a73e07120b5f6f6a95ae7afbff49",
+      "证据/视觉截图/工单确认/已退回维修-320.png": "641834e2e60cca82e1cd1f0da0d5485f92d68e03396615205540115477bbdb31",
+      "证据/视觉截图/工单确认/已退回维修-390.png": "2af513e4585279507e2b8ff1ef14f00ecfead5f38143cdcd91eb39c0f92c3bb5",
+      "证据/视觉截图/工单确认/待确认-1440.png": "8361b01095dc9ee4602e0844acd4a0522ccf0da29cc983dfad828e1e9be53fd6",
+      "证据/视觉截图/工单确认/待确认-320.png": "fd3d7047aea4061aa828019b87d8d3bc4edc3efebbbed45bb2902d9b2f258d7f",
+      "证据/视觉截图/工单确认/待确认-390.png": "0d850d14a83c204c6d5bddfb5dc8cb36bd6a487f20ec33ecab5e38b229cd32c8",
+      "证据/视觉截图/工单确认/手动完成-1440.png": "eda214f3f0f9c9bae7f8799d7e8e0279df8af91ef0162786afdbd7beafccfe45",
+      "证据/视觉截图/工单确认/手动完成-320.png": "45bdec6b9a7f8712cd479db03c98179aff85a3512db6ab3fe688bd4ba94a390d",
+      "证据/视觉截图/工单确认/手动完成-390.png": "f912c974fe34d294723714ef1a8949fda553f80985ddb0d51c17e642b229bc39",
+      "证据/视觉截图/工单确认/暂停自动确认-1440.png": "275b97f3bf7e25a0913085bc2890536cffa24f15f035099adddce0957e651d05",
+      "证据/视觉截图/工单确认/暂停自动确认-320.png": "6af46d2c2f4b75ae75bc7017b02e03203893ab6097df42d4411c112438e38d87",
+      "证据/视觉截图/工单确认/暂停自动确认-390.png": "f2a3fdc4c9f590fa8324fcdb928aa092ca1c4995a5fde10a16737e10f4114cd5",
+      "证据/视觉截图/工单确认/自动完成-1440.png": "3e699f2fbbb759be4cec7a01327ed822f4eb0d9454f865c317c3ea96c2426581",
+      "证据/视觉截图/工单确认/自动完成-320.png": "1ff401b469cc58e25e8d2e37bec6b99c91bcb747fcfac404429b34359d950202",
+      "证据/视觉截图/工单确认/自动完成-390.png": "07a8f964d3b9f7a56f25ab3273b26fedd8dc0b5c7dd130b6635eb9c3d071df61"
+    }
+  },
+  "notVerified": [
+    "原计划完整69项逐项验收",
+    "5项性能专项",
+    "真实运行库迁移和正式HTTP启用（等待独立批准）",
+    "真模型/站外通知不执行",
+    "用户人工验收未关闭"
+  ]
+}

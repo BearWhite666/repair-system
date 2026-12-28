@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "style",
+    "cwd": "repair-web",
+    "command": "npm run lint",
+    "exitCode": 0,
+    "startedAt": "2026-12-27T10:29:19.587115+00:00",
+    "output": "\n> repair-web@0.1.0 lint\n> eslint src\n\n"
+  },
+  {
+    "kind": "style",
+    "cwd": "repair-web",
+    "command": "npm run format:check",
+    "exitCode": 0,
+    "startedAt": "2026-12-27T10:29:25.397542+00:00",
+    "output": "\n> repair-web@0.1.0 format:check\n> prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+  },
+  {
+    "kind": "style",
+    "cwd": "repair-web",
+    "command": "npm run stylelint -- --ignore-disables",
+    "exitCode": 0,
+    "startedAt": "2026-12-27T10:29:31.894357+00:00",
+    "output": "\n> repair-web@0.1.0 stylelint\n> stylelint \"src/**/*.css\" --ignore-disables\n\n"
+  },
+  {
+    "kind": "style",
+    "cwd": ".",
+    "command": "node scripts/check-ui-token-styles.mjs",
+    "exitCode": 0,
+    "startedAt": "2026-12-27T10:29:33.657161+00:00",
+    "output": "Vue style token check passed (36 files)\n"
+  },
+  {
+    "kind": "unit",
+    "cwd": "repair-web",
+    "command": "npm run test:unit",
+    "exitCode": 0,
+    "startedAt": "2026-12-27T10:29:35.741548+00:00",
+    "output": "\n> repair-web@0.1.0 test:unit\n> vitest run\n\n\n RUN  v5.1.2 C:/Development/Projects/repair-system/repair-web\n\n\n Test Files  9 passed (9)\n      Tests  52 passed (52)\n   Start at  18:29:37\n   Duration  8.68s (environment 85%, import 13%, transform 1%, tests 1%)\n\n"
+  },
+  {
+    "kind": "reuse",
+    "cwd": ".",
+    "command": "node scripts/check-ui-reuse.mjs",
+    "exitCode": 0,
+    "startedAt": "2026-12-27T10:29:46.455862+00:00",
+    "output": "UI reuse PASS (208 rendering relationships, 6 component reviews)\n"
+  }
+]

@@ -1,0 +1,1482 @@
+{
+  "origin": "http://127.0.0.1:12645",
+  "backend": "127.0.0.1:1",
+  "environment": "Edge 浏览器合成角色及接口。全部请求均指向隔离前端；正式业务服务未参与。",
+  "command": "E2E_BASE_URL=http://127.0.0.1:12645 Playwright notification、dispatch、progress、production-emergency 定向复验；UI_EVIDENCE_ORIGIN=http://127.0.0.1:12645 的登录、分类、导入合成场景。",
+  "uniquePlaywrightCases": 71,
+  "passed": true,
+  "followUp": "原专项桌面详情焦点夹具等待数据超时，单用例重跑通过，并补采标题程序聚焦和键盘按钮焦点两张实拍。真实后端依赖类测试在指向不可用代理的环境中无法登录，同模块改用全合成入口验证。前者失败记录保留，后者不计入合成通过数。",
+  "runs": [
+    {
+      "suite": "notification",
+      "startTime": "2026-12-27T15:10:20.403Z",
+      "duration": 117104.13799999999,
+      "expected": 56,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "cases": [
+        {
+          "name": "V12 删除入口与确认 reporter 1440 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V12 删除入口与确认 reporter 1440 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V12 删除入口与确认 reporter 768 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V12 删除入口与确认 reporter 768 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V12 删除入口与确认 reporter 390 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V12 删除入口与确认 reporter 390 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V12 删除入口与确认 reporter 320 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V12 删除入口与确认 reporter 320 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 tasks 1440 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 duty 1440 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 tasks 1440 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 duty 1440 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 tasks 768 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 duty 768 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 tasks 768 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 duty 768 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 tasks 390 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 duty 390 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 tasks 390 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 duty 390 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 tasks 320 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 duty 320 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 tasks 320 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "共享维修控制台 实拍 duty 320 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 1440",
+          "file": "notification.spec.ts",
+          "outcome": "failed",
+          "failedAssertion": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('[data-worker-ticket=\"77\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('[data-worker-ticket=\"77\"]') with timeout 5000ms\n  - waiting for locator('[data-worker-ticket=\"77\"]')"
+        },
+        {
+          "name": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 390",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "我的任务移除值班横幅但保留值班和关联险情 1440",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "我的任务移除值班横幅但保留值班和关联险情 390",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 REPORTER 1440 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 REPORTER 1440 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 REPORTER 768 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 REPORTER 768 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 REPORTER 390 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 REPORTER 390 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 REPORTER 320 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 REPORTER 320 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 WORKER 1440 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 WORKER 1440 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 WORKER 768 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 WORKER 768 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 WORKER 390 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 WORKER 390 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 WORKER 320 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "P2 真实组件合成合同 详情与聊天 WORKER 320 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 维修完成可选资料布局 1440 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 维修完成可选资料布局 1440 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 维修完成可选资料布局 768 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 维修完成可选资料布局 768 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 维修完成可选资料布局 390 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 维修完成可选资料布局 390 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 维修完成可选资料布局 320 light",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 维修完成可选资料布局 320 dark",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 普通无资料直接完成及旧V13无假入口",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 上传失败草稿保留、重试及版本冲突必须重传本轮",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 双端同工单两轮完工资料各自时间轴 REPORTER",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 双端同工单两轮完工资料各自时间轴 WORKER",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "V14 完工照片已失效保留本地原图和说明并明确重传",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "history",
+      "startTime": "2026-12-27T15:10:19.542Z",
+      "duration": 70799.05099999999,
+      "expected": 14,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "cases": [
+        {
+          "name": "维修工签到、本人任务及已读 1440",
+          "file": "dispatch.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "维修工签到、本人任务及已读 768",
+          "file": "dispatch.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "维修工签到、本人任务及已读 390",
+          "file": "dispatch.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "维修工签到、本人任务及已读 320",
+          "file": "dispatch.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "完成维修：已消除/未消除与普通任务 1440",
+          "file": "production-emergency.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "完成维修：已消除/未消除与普通任务 320",
+          "file": "production-emergency.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "报修人原工单待确认仍展示并允许补报未解除险情",
+          "file": "production-emergency.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "我的工单 1440",
+          "file": "progress.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "我的工单 768",
+          "file": "progress.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "我的工单 390",
+          "file": "progress.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "我的工单 320",
+          "file": "progress.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "报修人验收 1440",
+          "file": "progress.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "报修人验收 390",
+          "file": "progress.spec.ts",
+          "outcome": "passed"
+        },
+        {
+          "name": "报修人验收 320",
+          "file": "progress.spec.ts",
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "focus",
+      "startTime": "2026-12-27T15:12:25.493Z",
+      "duration": 3660.249,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "cases": [
+        {
+          "name": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 1440",
+          "file": "notification.spec.ts",
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "auxiliary": [
+    {
+      "feature": "auth",
+      "shots": [
+        {
+          "route": "/login",
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/auth-默认1440.png",
+          "sha256": "2502245b83f402f1a4f715856e91571f4578a15f4466b77588808064ea427233",
+          "geometry": {
+            "controls": [
+              {
+                "control": "el-input__wrapper",
+                "color": "rgb(71, 85, 105)",
+                "inner": [
+                  255,
+                  255,
+                  255
+                ],
+                "outer": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratios": [
+                  7.58,
+                  7.58
+                ]
+              },
+              {
+                "control": "el-input__wrapper",
+                "color": "rgb(71, 85, 105)",
+                "inner": [
+                  255,
+                  255,
+                  255
+                ],
+                "outer": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratios": [
+                  7.58,
+                  7.58
+                ]
+              }
+            ],
+            "viewport": 1440,
+            "scrollWidth": 1440,
+            "height": 960,
+            "icons": 6,
+            "contrast": [
+              {
+                "text": "校园报修平台",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  226,
+                  239,
+                  255
+                ],
+                "ratio": 14.45,
+                "fontSize": "24px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "让校园报修更简单",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  226,
+                  239,
+                  255
+                ],
+                "ratio": 14.45,
+                "fontSize": "33px",
+                "fontWeight": "700"
+              },
+              {
+                "text": "进度追踪",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  226,
+                  239,
+                  255
+                ],
+                "ratio": 7.77,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "超时升级",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  226,
+                  239,
+                  255
+                ],
+                "ratio": 7.77,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "验收评价",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  226,
+                  239,
+                  255
+                ],
+                "ratio": 7.77,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "欢迎登录",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratio": 16.83,
+                "fontSize": "33px",
+                "fontWeight": "700"
+              },
+              {
+                "text": "请使用管理员分配的账号登录",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratio": 5.52,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "学号 / 工号",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratio": 16.83,
+                "fontSize": "14px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "密码",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratio": 16.83,
+                "fontSize": "14px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "登录",
+                "color": "rgb(255, 255, 255)",
+                "background": [
+                  0,
+                  113,
+                  227
+                ],
+                "ratio": 4.7,
+                "fontSize": "14px",
+                "fontWeight": "500"
+              },
+              {
+                "text": "首次登录需修改初始密码。账号问题请联系管理员。",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratio": 5.52,
+                "fontSize": "12px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "校园报修平台 · 后勤保障处",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  251.001372,
+                  251.001372,
+                  253.000686
+                ],
+                "ratio": 5.34,
+                "fontSize": "12px",
+                "fontWeight": "400"
+              }
+            ],
+            "unresolvedDescriptions": []
+          }
+        }
+      ],
+      "count": 24,
+      "interactionResults": [
+        {
+          "route": "/login",
+          "width": 1440,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "请输入13位数字学号 / 工号",
+            "width": 276,
+            "height": 40,
+            "outline": "3px none rgb(65, 73, 88)",
+            "boxShadow": "none",
+            "parentOutline": "3px none rgb(29, 29, 31)",
+            "parentShadow": "rgb(0, 103, 203) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/login",
+          "width": 1440,
+          "type": "pending submit guard",
+          "loadingClass": true,
+          "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+        },
+        {
+          "route": "/change-password",
+          "width": 1440,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "请输入当前密码",
+            "width": 282,
+            "height": 40,
+            "outline": "3px none rgb(65, 73, 88)",
+            "boxShadow": "none",
+            "parentOutline": "3px none rgb(29, 29, 31)",
+            "parentShadow": "rgb(100, 116, 139) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/change-password",
+          "width": 1440,
+          "type": "pending submit guard",
+          "loadingClass": true,
+          "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+        },
+        {
+          "route": "/login",
+          "width": 390,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "请输入13位数字学号 / 工号",
+            "width": 250,
+            "height": 40,
+            "outline": "3px none rgb(65, 73, 88)",
+            "boxShadow": "none",
+            "parentOutline": "3px none rgb(29, 29, 31)",
+            "parentShadow": "rgb(0, 103, 203) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/login",
+          "width": 390,
+          "type": "pending submit guard",
+          "loadingClass": true,
+          "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+        },
+        {
+          "route": "/change-password",
+          "width": 390,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "请输入当前密码",
+            "width": 256,
+            "height": 40,
+            "outline": "3px none rgb(65, 73, 88)",
+            "boxShadow": "none",
+            "parentOutline": "3px none rgb(29, 29, 31)",
+            "parentShadow": "rgb(0, 103, 203) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/change-password",
+          "width": 390,
+          "type": "pending submit guard",
+          "loadingClass": true,
+          "note": "Element Plus loading state prevents repeated clicks; loading and disabled describe the same pending UI"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "feature": "category",
+      "shots": [
+        {
+          "route": "/admin/categories",
+          "state": "loading",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/category-默认1440.png",
+          "sha256": "5bff7ca9b98c5631e907035d2f084616a013c2db53388c7059b40ba83385991d",
+          "geometry": {
+            "controls": [
+              {
+                "control": "el-input__wrapper",
+                "color": "rgb(100, 116, 139)",
+                "inner": [
+                  237,
+                  237,
+                  239
+                ],
+                "outer": [
+                  250.57999999999998,
+                  250.57999999999998,
+                  252.58
+                ],
+                "ratios": [
+                  4.07,
+                  4.59
+                ]
+              }
+            ],
+            "viewport": 1440,
+            "scrollWidth": 1425,
+            "height": 960,
+            "icons": 15,
+            "contrast": [
+              {
+                "text": "校园报修",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 16.02,
+                "fontSize": "18px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "管理控制台",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "12px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "工作空间",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "12px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "工作台",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "15px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "工单管理",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "15px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "调度安排",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 8.62,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "系统管理",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "12px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "用户管理",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 8.62,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "故障分类",
+                "color": "rgb(0, 102, 207)",
+                "background": [
+                  224.28000000000003,
+                  236.48000000000002,
+                  250.824
+                ],
+                "ratio": 4.64,
+                "fontSize": "14px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "陈明",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 16.02,
+                "fontSize": "13px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "管理员",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "12px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "系统管理",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  250.98319999999998,
+                  250.98319999999998,
+                  252.9832
+                ],
+                "ratio": 8.76,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "故障分类",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  250.98319999999998,
+                  250.98319999999998,
+                  252.9832
+                ],
+                "ratio": 5.34,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "故障分类",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  250.57999999999998,
+                  250.57999999999998,
+                  252.58
+                ],
+                "ratio": 16.23,
+                "fontSize": "33px",
+                "fontWeight": "700"
+              },
+              {
+                "text": "0",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  235,
+                  235,
+                  239
+                ],
+                "ratio": 4.64,
+                "fontSize": "14px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "全部分类",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratio": 16.83,
+                "fontSize": "13px",
+                "fontWeight": "700"
+              },
+              {
+                "text": "启用",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  234,
+                  234,
+                  240
+                ],
+                "ratio": 14.05,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "停用",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  234,
+                  234,
+                  240
+                ],
+                "ratio": 14.05,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "分类名称",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  246,
+                  246,
+                  248
+                ],
+                "ratio": 5.11,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "状态",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  246,
+                  246,
+                  248
+                ],
+                "ratio": 5.11,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "操作",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  246,
+                  246,
+                  248
+                ],
+                "ratio": 5.11,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "共 0 个分类",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  250.57999999999998,
+                  250.57999999999998,
+                  252.58
+                ],
+                "ratio": 5.32,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "10 条 / 页",
+                "color": "rgb(36, 36, 38)",
+                "background": [
+                  237,
+                  237,
+                  239
+                ],
+                "ratio": 13.25,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              }
+            ],
+            "unresolvedDescriptions": []
+          }
+        }
+      ],
+      "count": 31,
+      "interactionResults": [
+        {
+          "route": "/admin/categories",
+          "width": 1440,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "新增分类 ",
+            "width": 114,
+            "height": 40,
+            "outline": "2px solid color(srgb 0.5 0.721569 0.945098)",
+            "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+            "parentOutline": "3px none rgb(29, 29, 31)",
+            "parentShadow": "none",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/admin/categories",
+          "width": 1440,
+          "type": "keyboard dialog",
+          "trapEntry": true,
+          "cancelDefault": true,
+          "escapeCloses": true,
+          "focusRestored": true
+        },
+        {
+          "route": "/admin/categories",
+          "width": 390,
+          "type": "mobile row action wrapping and keyboard access",
+          "noOverflow": true,
+          "actions": [
+            {
+              "name": "编辑照明",
+              "bounds": {
+                "x": 113,
+                "y": 324,
+                "width": 63,
+                "height": 44
+              }
+            },
+            {
+              "name": "停用照明",
+              "bounds": {
+                "x": 176,
+                "y": 324,
+                "width": 63,
+                "height": 44
+              }
+            },
+            {
+              "name": "删除照明",
+              "bounds": {
+                "x": 239,
+                "y": 324,
+                "width": 63,
+                "height": 44
+              }
+            }
+          ]
+        },
+        {
+          "route": "/admin/categories",
+          "width": 390,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "新增分类 ",
+            "width": 114,
+            "height": 44,
+            "outline": "2px solid color(srgb 0.5 0.721569 0.945098)",
+            "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+            "parentOutline": "3px none rgb(29, 29, 31)",
+            "parentShadow": "none",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/admin/categories",
+          "width": 390,
+          "type": "keyboard dialog",
+          "trapEntry": true,
+          "cancelDefault": true,
+          "escapeCloses": true,
+          "focusRestored": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "feature": "users",
+      "shots": [
+        {
+          "route": "/admin/users/import",
+          "state": "loading",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/任务分组与双端进度/历史同状态实拍/users-默认1440.png",
+          "sha256": "fa4929b5641ab8fc7d3b68f4bd22621e4511364ad6627c22c475a55440895727",
+          "geometry": {
+            "controls": [],
+            "viewport": 1440,
+            "scrollWidth": 1425,
+            "height": 960,
+            "icons": 14,
+            "contrast": [
+              {
+                "text": "校园报修",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 16.02,
+                "fontSize": "18px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "管理控制台",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "12px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "工作空间",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "12px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "工作台",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "15px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "工单管理",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "15px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "调度安排",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 8.62,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "系统管理",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "12px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "用户管理",
+                "color": "rgb(0, 102, 207)",
+                "background": [
+                  224.28000000000003,
+                  236.48000000000002,
+                  250.824
+                ],
+                "ratio": 4.64,
+                "fontSize": "14px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "故障分类",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 8.62,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "陈明",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 16.02,
+                "fontSize": "13px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "管理员",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  249.20000000000002,
+                  249.20000000000002,
+                  250.36
+                ],
+                "ratio": 5.25,
+                "fontSize": "12px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "系统管理",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  250.98319999999998,
+                  250.98319999999998,
+                  252.9832
+                ],
+                "ratio": 8.76,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "用户管理 / 导入用户",
+                "color": "rgb(98, 105, 119)",
+                "background": [
+                  250.98319999999998,
+                  250.98319999999998,
+                  252.9832
+                ],
+                "ratio": 5.34,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "导入用户",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  250.57999999999998,
+                  250.57999999999998,
+                  252.58
+                ],
+                "ratio": 16.23,
+                "fontSize": "33px",
+                "fontWeight": "700"
+              },
+              {
+                "text": "批量添加用户，查看每次导入的处理结果。",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  250.57999999999998,
+                  250.57999999999998,
+                  252.58
+                ],
+                "ratio": 8.73,
+                "fontSize": "13px",
+                "fontWeight": "400"
+              },
+              {
+                "text": "返回用户管理",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratio": 16.83,
+                "fontSize": "14px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "批量导入",
+                "color": "rgb(255, 255, 255)",
+                "background": [
+                  0,
+                  113,
+                  227
+                ],
+                "ratio": 4.7,
+                "fontSize": "14px",
+                "fontWeight": "500"
+              },
+              {
+                "text": "我的导入记录",
+                "color": "rgb(29, 29, 31)",
+                "background": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratio": 16.83,
+                "fontSize": "18px",
+                "fontWeight": "600"
+              },
+              {
+                "text": "正在加载导入记录…",
+                "color": "rgb(65, 73, 88)",
+                "background": [
+                  255,
+                  255,
+                  255
+                ],
+                "ratio": 9.06,
+                "fontSize": "14px",
+                "fontWeight": "400"
+              }
+            ],
+            "unresolvedDescriptions": []
+          }
+        }
+      ],
+      "count": 62,
+      "interactionResults": [
+        {
+          "route": "/admin/users",
+          "width": 1440,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "新建用户",
+            "width": 116,
+            "height": 40,
+            "outline": "3px solid oklab(0.999994 0.0000455678 0.0000200868)",
+            "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+            "parentOutline": "3px none rgb(29, 29, 31)",
+            "parentShadow": "none",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/admin/users",
+          "width": 1440,
+          "type": "confirmation keyboard",
+          "cancelDefault": true,
+          "escapeCloses": true
+        },
+        {
+          "route": "/admin/users/import",
+          "width": 1440,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "选择 CSV",
+            "width": 428,
+            "height": 184,
+            "outline": "3px solid rgb(65, 73, 88)",
+            "boxShadow": "none",
+            "parentOutline": "3px solid rgb(65, 73, 88)",
+            "parentShadow": "none",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/admin/users",
+          "width": 390,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "新建用户",
+            "width": 116,
+            "height": 44,
+            "outline": "3px solid oklab(0.999994 0.0000455678 0.0000200868)",
+            "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 103, 203) 0px 0px 0px 4px",
+            "parentOutline": "3px none rgb(29, 29, 31)",
+            "parentShadow": "none",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/admin/users",
+          "width": 390,
+          "type": "confirmation keyboard",
+          "cancelDefault": true,
+          "escapeCloses": true
+        },
+        {
+          "route": "/admin/users/import",
+          "width": 390,
+          "type": "Tab traversal",
+          "focus": {
+            "text": "选择 CSV",
+            "width": 291,
+            "height": 184,
+            "outline": "3px solid rgb(65, 73, 88)",
+            "boxShadow": "none",
+            "parentOutline": "3px solid rgb(65, 73, 88)",
+            "parentShadow": "none",
+            "inViewport": true
+          }
+        },
+        {
+          "route": "/admin/users/import",
+          "width": 390,
+          "type": "history action not clipped",
+          "status": "QUEUED",
+          "bounds": {
+            "x": 242,
+            "y": 366,
+            "width": 100,
+            "height": 44
+          }
+        },
+        {
+          "route": "/admin/users/import",
+          "width": 390,
+          "type": "history action not clipped",
+          "status": "RUNNING",
+          "bounds": {
+            "x": 242,
+            "y": 366,
+            "width": 100,
+            "height": 44
+          }
+        },
+        {
+          "route": "/admin/users/import",
+          "width": 390,
+          "type": "history action not clipped",
+          "status": "COMPLETE",
+          "bounds": {
+            "x": 242,
+            "y": 366,
+            "width": 100,
+            "height": 44
+          }
+        },
+        {
+          "route": "/admin/users/import",
+          "width": 390,
+          "type": "history action not clipped",
+          "status": "INTERRUPTED",
+          "bounds": {
+            "x": 242,
+            "y": 366,
+            "width": 100,
+            "height": 44
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}

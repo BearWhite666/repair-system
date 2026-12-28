@@ -29,3 +29,13 @@ app:
   bootstrap:
     admin-username: admin
     admin-password: Admin@12345
+
+dispatch:
+  scheduler:
+    enabled: false
+
+emergency:
+  production:
+    scheduler-enabled: false
+    model-enabled: false
+    external-data-authorized: false

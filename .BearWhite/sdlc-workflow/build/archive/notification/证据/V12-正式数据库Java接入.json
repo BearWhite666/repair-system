@@ -1,0 +1,281 @@
+{
+  "scope": "Authorized V12 production migration only; no real clear/read/test notice operation or Git change. Prior legacy source backup retained.",
+  "backupBefore": {
+    "basename": "repair-v11-before-v12-20261227-195625.sql",
+    "sha256": "3ffdda9813fc3bf3a3edbdd91a73f59fe7e986bff000156bf539f20617039a19",
+    "size": 137024,
+    "tableCount": 34,
+    "canonicalSha256": "f8ab278d9e2805a472dda5db53fccfe4e4b318af12e5e08ffc5c8ad6a70b1fb7"
+  },
+  "finalBackup": {
+    "basename": "repair-v11-before-v12-final-20261227-195812.sql",
+    "sha256": "dffd177a918d0f49e774e9b4a13b02940edc8eb7012933f7f89a57b7438c1c2f",
+    "size": 137024,
+    "tableCount": 34,
+    "canonicalSha256": "f8ab278d9e2805a472dda5db53fccfe4e4b318af12e5e08ffc5c8ad6a70b1fb7"
+  },
+  "restoration": {
+    "status": "PASS",
+    "backupSha256": "3ffdda9813fc3bf3a3edbdd91a73f59fe7e986bff000156bf539f20617039a19",
+    "privateACL": true,
+    "restoredAllLegacyProjectionsMatch": true,
+    "allLegacyProjectionsPreserved": true,
+    "uniqueNoticeIndexesPreserved": true,
+    "flywayExecutions": [
+      1,
+      0
+    ],
+    "tableCheckOK": 34,
+    "beforeCounts": {
+      "audit_log": 36,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 11,
+      "notification": 46,
+      "notification_change": 2,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "afterCounts": {
+      "audit_log": 36,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 12,
+      "notification": 46,
+      "notification_change": 2,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "unreadPreserved": 35,
+    "v12": {
+      "readMismatch": 0,
+      "hidden": 0,
+      "hiddenChanges": 0,
+      "visible": 46
+    },
+    "actualRestorePort": 11438,
+    "sourceMigrationSha256": "4a664e15ee1e18a3ec75da40e7fafeb6b7346d4b85ab2fdaac55f6a89eec3211",
+    "isolatedInstanceStopped": true,
+    "privateRestoreRemoved": true
+  },
+  "candidate": {
+    "jar": "C:\\Development\\Projects\\repair-system\\repair-server\\target\\repair-server-v12-notification.jar",
+    "sha256": "9b7f2ff946a0ba068cdb701f283319a489fada4106d371a4f69749ae8110bf82",
+    "bytes": 51237444,
+    "sourceCount": 147,
+    "sourceManifestSha256": "94f5110664d8d66c56e9ab58735c8f909e49ca5953e1e3aa1bc9d279fd7229da"
+  },
+  "preflight": {
+    "oldPid": 28048,
+    "health": "UP",
+    "sourceMatchesApproved": true,
+    "migrationSha256": "4a664e15ee1e18a3ec75da40e7fafeb6b7346d4b85ab2fdaac55f6a89eec3211",
+    "seedSkipSha256": "5312cb872c5d8aedf827d4828736e2cbeed698ed43ccfb94b8007d6d86e40518",
+    "baselineCounts": {
+      "audit_log": 36,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 11,
+      "notification": 46,
+      "notification_change": 2,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "initialUnread": 35,
+    "oldStates": [
+      [
+        "CANCELLED",
+        1
+      ],
+      [
+        "DELIVERED",
+        46
+      ]
+    ],
+    "lastPending": {
+      "outboxActiveOrLease": 0,
+      "dispatchActive": 0,
+      "emergencyDue": 0
+    }
+  },
+  "post": {
+    "status": "PASS",
+    "backendPid": 57672,
+    "flags": {
+      "NOTIFICATION_DELIVERY_MODE": "AMQP",
+      "RABBITMQ_VIRTUAL_HOST": "repair-system",
+      "NOTIFICATION_RABBIT_HEALTH_ENABLED": "true",
+      "APP_DEV_SEED_ENABLED": "false",
+      "TICKET_ACCEPTANCE_SCHEDULER_ENABLED": "true",
+      "EMERGENCY_PRODUCTION_MODEL_ENABLED": "false",
+      "EMERGENCY_PRODUCTION_EXTERNAL_DATA_AUTHORIZED": "false",
+      "NOTIFICATION_WS_ORIGINS": "http://127.0.0.1:12636,http://localhost:12636"
+    },
+    "health": "UP",
+    "anonymousPrivateRoutes": {
+      "/api/notifications/feed": {
+        "httpStatus": 401,
+        "code": 40101
+      },
+      "/api/notifications/ws-ticket": {
+        "httpStatus": 401,
+        "code": 40101
+      }
+    },
+    "allLegacyFullProjectionsPreserved": true,
+    "oldIdSetsPreserved": true,
+    "oldUniqueIndexesPreserved": true,
+    "flywayAppliedExactlyOnce": true,
+    "tableCounts": {
+      "audit_log": 36,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 12,
+      "notification": 46,
+      "notification_change": 2,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "unread": 35,
+    "v12": {
+      "readMismatch": 0,
+      "hidden": 0,
+      "hiddenChanges": 0,
+      "visible": 46
+    },
+    "outboxStates": [
+      [
+        "CANCELLED",
+        1
+      ],
+      [
+        "DELIVERED",
+        46
+      ]
+    ],
+    "migrationLogLines": [
+      "2026-12-27T19:59:18.694+08:00  INFO 57672 --- [repair-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `repair` to version \"12 - notification read dismissal\"",
+      "2026-12-27T19:59:18.795+08:00  INFO 57672 --- [repair-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `repair`, now at version v12 (execution time 00:00.081s)"
+    ],
+    "postAt": "2026-12-27 19:59:21.610000"
+  },
+  "rollback": "If V12 migration fails, never start old V11 or alter Flyway history blindly. Stop and assess verified backup restore or forward repair with user approval.",
+  "proofFilesSha256": {
+    "build.log": "646ada605be2426a0c9a920dd2478e7078892112f1b9954d24601352197d379b",
+    "candidate-artifact.json": "9dd6c9f73c1b4410244797051194160cd76a4e6777b19b32dd99b75f16d74738",
+    "final-backup.json": "5f83a931c5133bafd231562237fe90273601aff50cbe5a4f52d754aa08d3a0e4",
+    "last-before-stop.json": "c1c3ea555aa07daf607b69c54754ce07f3c09848809ed40a94f13944ffd5f608",
+    "preflight.json": "7084d344abc9ecc25f0837e7874a7f253a2507619d828e6b8d9bc139a8f5a473",
+    "production-post-v12.json": "b409466e7ec5d7fa9061ce7d6ed5ee8c94f9211c8e77252564f12ff052bcb4b3",
+    "production-v12.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "production-v12.stdout.log": "d12b5fe61834476b96448a16dac0e21d6220ecf50f43c003caa0be99b07e3918",
+    "restore-flyway-1.log": "834c000208dc8cc5063ae444fafc3356573842d0553e184251670412f96c2d5f",
+    "restore-flyway-2.log": "6b74663070dab11304bc9f7a55efd8bd5ea1de4ecc76723a8823f123673f8bad",
+    "restore-proof.json": "2922ce1afc1077f92286a7976156b7541fc67483ede50d0f1c77cb1373086d37",
+    "source-manifest.json": "94f5110664d8d66c56e9ab58735c8f909e49ca5953e1e3aa1bc9d279fd7229da"
+  }
+}

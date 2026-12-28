@@ -1,0 +1,527 @@
+{
+  "browser": "159.0.4402.78",
+  "origin": "http://127.0.0.1:5203",
+  "scope": "synthetic role/API/WS isolated 5203, guarded new capability and V11/V12 legacy absence, no real server",
+  "results": [
+    {
+      "route": "/worker/tasks",
+      "role": "WORKER",
+      "mode": "V11",
+      "width": 1440,
+      "passed": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-V11-open.png",
+          "sha256": "44c5bc7a10835f2098b81531c6ceae1379d8a3413339b639068f82eb7901d01c"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-V11-target.png",
+          "sha256": "4d23ce84b38bf54042976703baf1d80c0f6398dcdd843cad0ebe76d2a54f97ce"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-V11-reopen.png",
+          "sha256": "083e250335bd195404cf3a724350fea07dad64876a619d7947133e322744b676"
+        }
+      ],
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks/77",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        }
+      ],
+      "detailHits": 1,
+      "readHits": 0,
+      "marked": false
+    },
+    {
+      "route": "/worker/tasks",
+      "role": "WORKER",
+      "mode": "V12-old",
+      "width": 1440,
+      "passed": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-V12-old-open.png",
+          "sha256": "f7a59ffd95d45352bfe2322da8730c32ef25cf0321987a6935dd30255f1e1d9f"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-V12-old-target.png",
+          "sha256": "4d23ce84b38bf54042976703baf1d80c0f6398dcdd843cad0ebe76d2a54f97ce"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-V12-old-reopen.png",
+          "sha256": "cf3958e8554dd88bf8caae0ad34b37a06870eb87872a66574e7c2596e40bf7e0"
+        }
+      ],
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks/77",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        }
+      ],
+      "detailHits": 1,
+      "readHits": 0,
+      "marked": false
+    },
+    {
+      "route": "/worker/tasks",
+      "role": "WORKER",
+      "mode": "new-success",
+      "width": 390,
+      "passed": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-new-success-open.png",
+          "sha256": "4fd585f29db092525e5225c4f40a15d2dd8995200afc227b5c64563d8e02c180"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-new-success-target.png",
+          "sha256": "1b8b681359764186746413244d72d5781eafeb7cd4364b59ce3639913985e357"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-new-success-reopen.png",
+          "sha256": "61d12b13b4821c9ea0ee3bf3924e548447019194bc0a1036674a4564aaf8ed87"
+        }
+      ],
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks/77",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "createdSeq": "2"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        }
+      ],
+      "detailHits": 1,
+      "readHits": 1,
+      "marked": true
+    },
+    {
+      "route": "/worker/tasks",
+      "role": "WORKER",
+      "mode": "new-denied",
+      "width": 1440,
+      "passed": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-new-denied-open.png",
+          "sha256": "f7a59ffd95d45352bfe2322da8730c32ef25cf0321987a6935dd30255f1e1d9f"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-new-denied-target.png",
+          "sha256": "f6e3b99631e5d0acf95bd3daac5f62bfe2aff4e764a711426cf3efe8dc3a2f7f"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-new-denied-reopen.png",
+          "sha256": "bc796fd8ad3f4ea98f144b2c6e7ccf8905d1bda707c63980ea813c974103fa50"
+        }
+      ],
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks/77",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        }
+      ],
+      "detailHits": 1,
+      "readHits": 0,
+      "marked": false
+    },
+    {
+      "route": "/worker/tasks",
+      "role": "WORKER",
+      "mode": "new-mark-fail",
+      "width": 1440,
+      "passed": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-new-mark-fail-open.png",
+          "sha256": "f7a59ffd95d45352bfe2322da8730c32ef25cf0321987a6935dd30255f1e1d9f"
+        },
+        {
+          "stage": "target",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-new-mark-fail-target.png",
+          "sha256": "a69dec8ff2f0bbfd3de2d86b848c3383a5111ddc7a57975b918186dba1a235da"
+        },
+        {
+          "stage": "reopen",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/screens/worker-tasks-new-mark-fail-reopen.png",
+          "sha256": "7a64ca53c2957bc253f3ec18a9859a2b55fa1e833333a973bbd98f4ef136b2ca"
+        }
+      ],
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/worker/tasks/77",
+          "method": "GET",
+          "createdSeq": null
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "createdSeq": "2"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "createdSeq": null
+        }
+      ],
+      "detailHits": 1,
+      "readHits": 1,
+      "marked": false
+    }
+  ]
+}

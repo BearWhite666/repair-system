@@ -1,0 +1,206 @@
+{
+  "recordedAt": "2026-12-26T16:35:03.022264+00:00",
+  "scope": "用户指出展开区设计不一致后的局部原型纠正，仅真实管理端 mock 前端，不访问真实数据库/模型/通知。原记录主列表及业务保持不变。",
+  "reference": "已批准的匹配依据原型（用户会话），非全页视觉验收。",
+  "command": "playwright test e2e/dispatch.spec.ts -g 紧凑派单历史与单条展开|管理员调度队列与配置|调度双卡共享空状态",
+  "result": "10/10 PASS (36.2s)",
+  "newHistory": 3,
+  "existingDispatch": 4,
+  "existingEmpty": 3,
+  "assertions": [
+    "匹配依据整行浅色底、内层透明，无内缩蓝卡；标题及分数与主标题左对齐，13px/18px",
+    "原始匹配理由白底、1px边框、8px圆角非交互矩形，1440四项同一直线且垂直居中，展开高67.5px",
+    "390两行、320四行；分数在左、原因在右；无页面或标签横向溢出",
+    "原折叠、展开/收起、单条切换、页签复位、派单队列和空卡保持正常"
+  ],
+  "shots": [
+    {
+      "viewport": 1440,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227/history-collapsed-1440.png",
+      "sha256": "a5d9194a2d31748c7e041a30b090a6814e1868ee7bf893ab490b878649a20106"
+    },
+    {
+      "viewport": 1440,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227/history-expanded-1440.png",
+      "sha256": "e3e3b2063a827b982291cf586c90ab76804e61dd9ba93cc12a166dd11e9557ad"
+    },
+    {
+      "viewport": 390,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227/history-collapsed-390.png",
+      "sha256": "431d6712397eb885860a4983b10f02258fe4dcd5925df0d713c9516d061fcd89"
+    },
+    {
+      "viewport": 390,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227/history-expanded-390.png",
+      "sha256": "86f50583f921338eb14ce23208eb152a406e9d57a63773000660102c49c5bc00"
+    },
+    {
+      "viewport": 320,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227/history-collapsed-320.png",
+      "sha256": "548abc43a5a2482ba86800393d646bf0113d3a0559ff19d25b5607d9a7878739"
+    },
+    {
+      "viewport": 320,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227/history-expanded-320.png",
+      "sha256": "8cfe07981a1768f3166994601c892420801999d3c75ec3766663125c00f4d5fd"
+    }
+  ],
+  "geometry": [
+    {
+      "viewport": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227/history-expanded-geometry-1440.json",
+      "sha256": "76a9c7ed6175375f07a96260930d895cf5629b4b5bda2a26f0f152e42126b747",
+      "rowHeight": 67.5,
+      "rowWidth": 1095,
+      "rowBackground": "rgb(247, 249, 253)",
+      "headingX": 299,
+      "titleX": 299,
+      "scoreX": 299,
+      "scoreFont": "18px",
+      "tagsX": [
+        459,
+        639,
+        819,
+        999
+      ],
+      "tagsY": [
+        459.75,
+        459.75,
+        459.75,
+        459.75
+      ],
+      "tagHeight": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "tagRadius": [
+        "8px",
+        "8px",
+        "8px",
+        "8px"
+      ],
+      "scrollWidth": 1425
+    },
+    {
+      "viewport": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227/history-expanded-geometry-390.json",
+      "sha256": "638153d2d07d75aa19e5da719e1158c30547838a3fbd37c2abe754a3fab9c0a5",
+      "rowHeight": 88,
+      "rowWidth": 293,
+      "rowBackground": "rgb(247, 249, 253)",
+      "headingX": 81,
+      "titleX": 81,
+      "scoreX": 81,
+      "scoreFont": "18px",
+      "tagsX": [
+        165,
+        243,
+        165,
+        256.90625
+      ],
+      "tagsY": [
+        558,
+        558,
+        598,
+        598
+      ],
+      "tagHeight": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "tagRadius": [
+        "8px",
+        "8px",
+        "8px",
+        "8px"
+      ],
+      "scrollWidth": 375
+    },
+    {
+      "viewport": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227/history-expanded-geometry-320.json",
+      "sha256": "132576b4e0b99032592414d95a60fe1c1e826afa61f6db0b49731f3513db260f",
+      "rowHeight": 168,
+      "rowWidth": 223,
+      "rowBackground": "rgb(247, 249, 253)",
+      "headingX": 81,
+      "titleX": 81,
+      "scoreX": 81,
+      "scoreFont": "18px",
+      "tagsX": [
+        165,
+        165,
+        165,
+        165
+      ],
+      "tagsY": [
+        610,
+        650,
+        690,
+        730
+      ],
+      "tagHeight": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "tagRadius": [
+        "8px",
+        "8px",
+        "8px",
+        "8px"
+      ],
+      "scrollWidth": 305
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "0a68e3d377bb97273a7e3e949648d18e04b42963a4ede12cc8f774e77c305191"
+    },
+    {
+      "path": "repair-web/e2e/dispatch.spec.ts",
+      "sha256": "db893879b5eb5239cdf4ebf55b00c05f10fb7731ec379bfaf5d8e1f06514289c"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "d279328cf543229460ca168524754b145d940acf8f1702894a302b18339be48e"
+    },
+    {
+      "path": "repair-web/src/views/admin/directory.css",
+      "sha256": "39c4900fc51ebbd9ec16cbd50aba864b949112a41a877ad61dbe3f928fbae0fb"
+    }
+  ],
+  "gates": {
+    "format": "PASS",
+    "lint": "PASS",
+    "stylelint": "PASS",
+    "unit": "52/52",
+    "build": "PASS（既有 chunk-size 提示）",
+    "tokens": "35 文件 PASS",
+    "reuse": "现有 archive/category WorkerTasksView 组件清单既有差异",
+    "strictUi": {
+      "exitCode": 1,
+      "summary": "OK 69, GAP 6, WARN 0",
+      "gaps": [
+        "dispatch docs/ui-assets.md",
+        "auth repair-web/src/icons.ts",
+        "category repair-web/src/icons.ts",
+        "progress docs/ui-assets.md",
+        "report repair-web/src/views/user/ReportView.vue",
+        "users repair-web/src/icons.ts"
+      ]
+    }
+  }
+}

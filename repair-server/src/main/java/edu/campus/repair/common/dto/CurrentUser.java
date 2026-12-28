@@ -1,5 +1,6 @@
 package edu.campus.repair.common.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 /**
@@ -20,6 +21,12 @@ public record CurrentUser(
         List<String> permissions,
         boolean mustChangePassword
 ) {
+    /** 当前版本支持个人中心与后端历史分组；非权限字段，不进入令牌。 */
+    @JsonProperty(value = "profileEnabled", access = JsonProperty.Access.READ_ONLY)
+    public boolean profileEnabled() {
+        return true;
+    }
+
     /**
      * 判断业务权限，ADMIN 拥有全部权限。
      * @param permission 权限码

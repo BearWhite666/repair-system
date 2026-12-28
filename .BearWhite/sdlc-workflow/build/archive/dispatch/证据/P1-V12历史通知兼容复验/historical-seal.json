@@ -1,0 +1,82 @@
+{
+  "results": {
+    "auth": {
+      "changedSources": 1,
+      "standard": 36,
+      "extra320": 0,
+      "refreshed": 0,
+      "retained": 36,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/auth/证据/P1-V12历史兼容复验.json"
+    },
+    "category": {
+      "changedSources": 8,
+      "standard": 75,
+      "extra320": 0,
+      "refreshed": 3,
+      "retained": 72,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/category/证据/P1-V12历史兼容复验.json"
+    },
+    "users": {
+      "changedSources": 8,
+      "standard": 101,
+      "extra320": 0,
+      "refreshed": 0,
+      "retained": 101,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/users/证据/P1-V12历史兼容复验.json"
+    },
+    "progress": {
+      "changedSources": 7,
+      "standard": 28,
+      "extra320": 0,
+      "refreshed": 0,
+      "retained": 28,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/progress/证据/P1-V12历史兼容复验.json"
+    },
+    "report": {
+      "changedSources": 8,
+      "standard": 64,
+      "extra320": 0,
+      "refreshed": 3,
+      "retained": 61,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/report/证据/P1-V12历史兼容复验.json"
+    },
+    "dispatch": {
+      "changedSources": 7,
+      "standard": 109,
+      "extra320": 37,
+      "refreshed": 10,
+      "retained": 136,
+      "rec": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史兼容复验.json"
+    }
+  },
+  "v11Cases": 24,
+  "v11Screens": 48,
+  "historicalTargetedBrowserCases": 24,
+  "allOldAndNewPngSHAAndWidthChecked": true,
+  "runtimeSourceStableBeforeAfter": true,
+  "documentationFinalizedDuringExecution": [
+    "docs/pending-specs/NoticeList.md",
+    "docs/pending-specs/NotificationCenter.md"
+  ],
+  "currentSourcesMatch": true,
+  "noNewUserAcceptance": true,
+  "isolation": {
+    "origin": "http://127.0.0.1:5201",
+    "proxy": "http://127.0.0.1:1",
+    "noRuntimeDBOr8080": true
+  },
+  "reviewedSamples": [
+    "admin-dispatch-320-open.png",
+    "worker-tasks-390-read.png",
+    "user-home-390-open.png",
+    "admin-users-1440-open.png"
+  ],
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/ui-reuse-evidence.json"
+  ]
+}

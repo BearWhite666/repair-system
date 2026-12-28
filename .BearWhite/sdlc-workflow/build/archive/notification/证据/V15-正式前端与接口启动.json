@@ -1,0 +1,33 @@
+{
+  "testedAt": "2026-12-28T11:26:23.229392+08:00",
+  "health": "UP",
+  "frontendRoutes": {
+    "/": 200,
+    "/login": 200,
+    "/user/me/profile": 200,
+    "/user/me/security": 200,
+    "/user/me/history": 200,
+    "/worker/me/profile": 200,
+    "/worker/me/security": 200,
+    "/worker/me/history": 200,
+    "/admin/me/profile": 200,
+    "/admin/me/security": 200
+  },
+  "anonymousProtectedOperations": {
+    "direct:GET /api/profile/me": 401,
+    "viaFrontend:GET /api/profile/me": 401,
+    "direct:GET /api/profile/me/avatar": 401,
+    "viaFrontend:GET /api/profile/me/avatar": 401,
+    "direct:GET /api/tickets?bucket=history": 401,
+    "viaFrontend:GET /api/tickets?bucket=history": 401,
+    "direct:GET /api/notifications/feed": 401,
+    "viaFrontend:GET /api/notifications/feed": 401,
+    "direct:POST /api/notifications/ws-ticket": 401,
+    "viaFrontend:POST /api/notifications/ws-ticket": 401
+  },
+  "websocket": {
+    "upgrade": 101,
+    "unauthenticated": "40101"
+  },
+  "scope": "Anonymous protected endpoints and real same-port proxy; no production account login and no real business writes."
+}

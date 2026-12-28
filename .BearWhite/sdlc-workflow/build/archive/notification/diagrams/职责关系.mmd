@@ -1,0 +1,20 @@
+classDiagram
+    class BusinessProducer
+    class ExistingDispatchOutbox
+    class OutboxPublisher
+    class DirectDispatcher
+    class NoticeConsumer
+    class NotificationFeedService
+    class AuthorizedSocketGateway
+    class NotificationCenter
+    class NoticeList
+    BusinessProducer --> ExistingDispatchOutbox : 同事务落箱
+    OutboxPublisher --> ExistingDispatchOutbox : AMQP模式持租约
+    DirectDispatcher --> ExistingDispatchOutbox : 仅DIRECT模式
+    OutboxPublisher ..> NoticeConsumer : 持久队列至少一次
+    DirectDispatcher --> NotificationFeedService
+    NoticeConsumer --> NotificationFeedService : 幂等写入
+    NotificationFeedService ..> AuthorizedSocketGateway : 提交后提示
+    NotificationCenter --> AuthorizedSocketGateway : 仅本人连接
+    NotificationCenter --> NotificationFeedService : 经HTTP快照/增量/已读
+    NotificationCenter --> NoticeList : 渲染同一列表

@@ -115,7 +115,7 @@ onUnmounted(() => generation++)
                 </td>
                 <td class="progress-count">{{ job.processed }} / {{ job.total }}</td>
                 <td class="job-counts">
-                  <span>成功 {{ job.success }}</span
+                  <span class="text-success-fg">成功 {{ job.success }}</span
                   ><span :class="{ 'has-failures': job.failed > 0 }">失败 {{ job.failed }}</span>
                 </td>
                 <td>
@@ -140,7 +140,7 @@ onUnmounted(() => generation++)
               </p>
               <div class="history-item-summary">
                 <span class="job-counts"
-                  ><span>成功 {{ job.success }}</span
+                  ><span class="text-success-fg">成功 {{ job.success }}</span
                   ><span :class="{ 'has-failures': job.failed > 0 }">失败 {{ job.failed }}</span></span
                 >
                 <button type="button" class="history-action" :title="'任务 ' + job.id" @click="viewJob(job)">

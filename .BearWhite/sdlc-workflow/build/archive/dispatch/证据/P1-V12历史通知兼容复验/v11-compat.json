@@ -1,0 +1,2181 @@
+{
+  "browser": "159.0.4402.78",
+  "origin": "http://127.0.0.1:5201",
+  "scope": "V11 feed without dismissalEnabled/readCount; all API/WS traffic intercepted, proxy cannot connect active backend",
+  "results": [
+    {
+      "route": "/admin/dispatch",
+      "role": "ADMIN",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-1440-open.png",
+          "sha256": "9ac84ef52fcaa7f570dcc036326b638f727afdbadb0bdf9afc3d8f482fb7b56e"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-1440-read.png",
+          "sha256": "963e145ff004a768439ad1bafb525fc815f159ae5440691cfc99a1098be38177"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 1425,
+        "viewport": 1440,
+        "inner": 1440,
+        "overflow": 1425,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/dispatch/queue",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/dispatch/workers",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/admin/dispatch",
+      "role": "ADMIN",
+      "width": 768,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-768-open.png",
+          "sha256": "f20ca23b4defbc0c297053609bd4e7dd312b1347d5655fb2f742f6c950c9cad4"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-768-read.png",
+          "sha256": "c6434b01ed995445dfa7a6ce929ccb3ff75b7c8293e95b1c99628c8e89ceb0d4"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 753,
+        "viewport": 768,
+        "inner": 768,
+        "overflow": 753,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/dispatch/queue",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/dispatch/workers",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/read-all",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/admin/dispatch",
+      "role": "ADMIN",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-390-open.png",
+          "sha256": "c9cb1bc7451335c334768b9944c9e0d71dff57a26deb251ed958091c646864c3"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-390-read.png",
+          "sha256": "500a32ebe5945cea6bc2f07fd1c27070bf5f398e63e4389612d306cd3e447729"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 375,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 375,
+        "listScroll": 289,
+        "listWidth": 289
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/dispatch/queue",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/dispatch/workers",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/admin/dispatch",
+      "role": "ADMIN",
+      "width": 320,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-320-open.png",
+          "sha256": "cc88ddf3fad62c77ce5d781a2339dff13007066d169c85c383ec0740cf5d4e5e"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-320-read.png",
+          "sha256": "62f740daf564266455cb96fe5920cb4fa5038306e84e9b5e7d9f7e8ea118f6d3"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 305,
+        "viewport": 320,
+        "inner": 320,
+        "overflow": 305,
+        "listScroll": 219,
+        "listWidth": 219
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/dispatch/queue",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/dispatch/workers",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/worker/tasks",
+      "role": "WORKER",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-1440-open.png",
+          "sha256": "ec9ecab3bc0596941a53a1b9d5690352437b258a38bf933bce933218d2b00808"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-1440-read.png",
+          "sha256": "7fe4fd542e175fd0551e565f65b40a2ac2b2910230ec8e15dd4da7b850c33995"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 1440,
+        "viewport": 1440,
+        "inner": 1440,
+        "overflow": 1440,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/worker/tasks",
+      "role": "WORKER",
+      "width": 768,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-768-open.png",
+          "sha256": "c265a2e19de29a0cb05c704026b16a0d3fd55ff87b8158d0b55086183f862d08"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-768-read.png",
+          "sha256": "1b21fffd64558ed684eaa9ccd889523fc3f5fef478bf70d95fe8939a3e73b410"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 768,
+        "viewport": 768,
+        "inner": 768,
+        "overflow": 768,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/read-all",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/worker/tasks",
+      "role": "WORKER",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-390-open.png",
+          "sha256": "e4895296f0b8167fa3ca59ec4eb8f6543a3370a81f6fae1c66688daec4136858"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-390-read.png",
+          "sha256": "85cbb3aa63a84637d600f4e8ab95e5b275dc12c616c202cc93b962658d293df1"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 390,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 390,
+        "listScroll": 304,
+        "listWidth": 304
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/worker/tasks",
+      "role": "WORKER",
+      "width": 320,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-320-open.png",
+          "sha256": "9f81e0e08983a2b6c9fe25ee38833bfab7a944c2babea8334f5d30c66e16e899"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-320-read.png",
+          "sha256": "a1365842d7205e01a508888443b03dd42d4d62a5d91377fbfb9613a1a5d75507"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 320,
+        "viewport": 320,
+        "inner": 320,
+        "overflow": 320,
+        "listScroll": 234,
+        "listWidth": 234
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/user/home",
+      "role": "REPORTER",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-home-1440-open.png",
+          "sha256": "e20c06f32a84d2c67b75a7b94c210169ba4e5c25fb8bb9da27cdbcb299599b83"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-home-1440-read.png",
+          "sha256": "656e2af102d2eb3d3e45891ef0d57b0c3993c27499ac73d9aa22a82b1d30be52"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 1440,
+        "viewport": 1440,
+        "inner": 1440,
+        "overflow": 1440,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/user/home",
+      "role": "REPORTER",
+      "width": 768,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-home-768-open.png",
+          "sha256": "27779d444170c802e760e9db85a5457fb99bcf514d4adcb28ae4afaaff0c2506"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-home-768-read.png",
+          "sha256": "fa1a74f0dd2d09ee9cd7c5ace814a3976507533cdc7fede5b2d523ab6ce0f4e3"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 768,
+        "viewport": 768,
+        "inner": 768,
+        "overflow": 768,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/read-all",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/user/home",
+      "role": "REPORTER",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-home-390-open.png",
+          "sha256": "ff13a7e055cb0cfbd8e8241da028eaa82167914fc6a376f064b71264587063b8"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-home-390-read.png",
+          "sha256": "eccb056a184ea7fb729438c071c75d21700198794ee67a918d5ae1753c97443f"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 390,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 390,
+        "listScroll": 304,
+        "listWidth": 304
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/user/home",
+      "role": "REPORTER",
+      "width": 320,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-home-320-open.png",
+          "sha256": "1ad4699a184bdad55fc27c8ce331d83bc0f1b8cb73a89d54ee153b69b3cb1228"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-home-320-read.png",
+          "sha256": "af195e4f0012c91d0e3dfb550a661e7a34623323fec0edcd5ada81f8f2243d81"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 320,
+        "viewport": 320,
+        "inner": 320,
+        "overflow": 320,
+        "listScroll": 234,
+        "listWidth": 234
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/user/messages",
+      "role": "REPORTER",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-messages-1440-open.png",
+          "sha256": "e20c06f32a84d2c67b75a7b94c210169ba4e5c25fb8bb9da27cdbcb299599b83"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-messages-1440-read.png",
+          "sha256": "656e2af102d2eb3d3e45891ef0d57b0c3993c27499ac73d9aa22a82b1d30be52"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 1440,
+        "viewport": 1440,
+        "inner": 1440,
+        "overflow": 1440,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/user/messages",
+      "role": "REPORTER",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-messages-390-open.png",
+          "sha256": "ff13a7e055cb0cfbd8e8241da028eaa82167914fc6a376f064b71264587063b8"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-messages-390-read.png",
+          "sha256": "170aad3dc2b829d2614011cdb92cc39cf07ad183157c9945fe60ff3d7600929c"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 390,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 390,
+        "listScroll": 304,
+        "listWidth": 304
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/user/orders",
+      "role": "REPORTER",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-orders-1440-open.png",
+          "sha256": "e76bafe5fad99572e39b7f92841fddf060161d222cfc6d6dbaaf555dbb3464c5"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-orders-1440-read.png",
+          "sha256": "5ce98b58086315b583638a840feb85b2e689e9afd8fa5b11f558687bef1c5f86"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 1440,
+        "viewport": 1440,
+        "inner": 1440,
+        "overflow": 1440,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/user/orders",
+      "role": "REPORTER",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-orders-390-open.png",
+          "sha256": "e2889496915231ae161835936d921c2fae3d724e3decd769c0a80f33b042bf64"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-orders-390-read.png",
+          "sha256": "26834ae9be9e5e2ad71310d1b04d2580c81384c7790281b6f09cdaf4ebfe11d4"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 390,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 390,
+        "listScroll": 304,
+        "listWidth": 304
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/user/report",
+      "role": "REPORTER",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-report-390-open.png",
+          "sha256": "ceb8d09aa54674025be3d4fd0d51ae51921433bffd1720fdfb7a7aaf273e8a07"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-report-390-read.png",
+          "sha256": "15deec2082ed6667306d02e26fe2572b520612d990b32b745ea62b259bb42e37"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 390,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 390,
+        "listScroll": 304,
+        "listWidth": 304
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/reports/form-options",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/admin/categories",
+      "role": "ADMIN",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-categories-1440-open.png",
+          "sha256": "d512d8b3eed0ec3a30f40d4daf4d5a14a280624a6db2d5fb3799a116b2391d18"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-categories-1440-read.png",
+          "sha256": "0f9a6d3c26fc05dc576eb162c6e98f1fcd479db96cfd8264582f51add6e778e2"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 1425,
+        "viewport": 1440,
+        "inner": 1440,
+        "overflow": 1425,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/categories",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/admin/categories",
+      "role": "ADMIN",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-categories-390-open.png",
+          "sha256": "c815e6e5e571ed70f06a2256d3de2a7d87dd756e08b353fa7244dbe62dbaab50"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-categories-390-read.png",
+          "sha256": "943c2a3a9f5343a047bb942846ebe5fab247e6c0c4cb0871f7c4056861d973b1"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 375,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 375,
+        "listScroll": 289,
+        "listWidth": 289
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/categories",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/admin/users",
+      "role": "ADMIN",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-1440-open.png",
+          "sha256": "3c25ad263b93a6e87bf4469859414829654731d62aa0be2ed2b0396680bd9a36"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-1440-read.png",
+          "sha256": "1a0e11f2b3b9eece82b1d9fa12366420d5f759f498747d9cc05f164066941a1e"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 1425,
+        "viewport": 1440,
+        "inner": 1440,
+        "overflow": 1425,
+        "listScroll": 400,
+        "listWidth": 400
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/numbering-options",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/admin/users",
+      "role": "ADMIN",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-390-open.png",
+          "sha256": "7e7caa8d85fd1a42fbd4bd82e7ce1ec7f837828c31412645d0865123ba753295"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-390-read.png",
+          "sha256": "4e2a04a58382a304530df5c37c7481567f647a80e4bb7b721620e63648480b9c"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 375,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 375,
+        "listScroll": 289,
+        "listWidth": 289
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/numbering-options",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/admin/users/import",
+      "role": "ADMIN",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-import-390-open.png",
+          "sha256": "53eb1504424a4fb569e5fda0d2aff73a5fc2067f8bc4b1972647bf662801bfca"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-import-390-read.png",
+          "sha256": "5a0e9a95da20525e106be85ea684dc5d800710e345db9f37e24d086e18a28bba"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 375,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 375,
+        "listScroll": 289,
+        "listWidth": 289
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/admin/emergencies",
+      "role": "ADMIN",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-emergencies-390-open.png",
+          "sha256": "15b6a200c7853eb14b5766d089eb76355446799bc04611b69cd0a5e501328424"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-emergencies-390-read.png",
+          "sha256": "e797c2a73bbfa8664c7be7b1e4d9a5bf8ee865e16a9a15a9f156899511f7e659"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 375,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 375,
+        "listScroll": 289,
+        "listWidth": 289
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/emergencies",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "route": "/duty/emergencies",
+      "role": "WORKER",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/duty-emergencies-390-open.png",
+          "sha256": "eeb141f3f4d286f12c46e2c781562b0100a9bf71dcf229504068c03e91ac95c3"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/duty-emergencies-390-read.png",
+          "sha256": "9110388d6ecb530772f5b36609134d3fe371a32bcf536c2c2db7f48cdbf385b8"
+        }
+      ],
+      "geometry": {
+        "x": 0,
+        "right": 390,
+        "viewport": 390,
+        "inner": 390,
+        "overflow": 390,
+        "listScroll": 304,
+        "listWidth": 304
+      },
+      "auth": true,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/601/read",
+          "method": "PUT",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET",
+          "supportsHidden": false
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET",
+          "supportsHidden": false
+        }
+      ],
+      "blockedExternalRequests": 0
+    }
+  ]
+}

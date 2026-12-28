@@ -1,0 +1,549 @@
+{
+  "recordedAt": "2026-12-27T19:22:29+08:00",
+  "status": "B2/B3技术PASS、B4有条件通过，待B5本人确认",
+  "backend": {
+    "total": 89,
+    "passed": 86,
+    "skipped": 3,
+    "failures": 0,
+    "errors": 0,
+    "classes": [
+      {
+        "class": "ArchitectureTest",
+        "counts": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "passed": 8,
+        "surefireResultSha256": "2cfc64a5069071546dee82df9dd0f703cd77f3b4b92873505bd0e67c862506f8",
+        "caseResults": [
+          {
+            "name": "controllerLayer",
+            "outcome": "passed"
+          },
+          {
+            "name": "serviceLayer",
+            "outcome": "passed"
+          },
+          {
+            "name": "mapperLayer",
+            "outcome": "passed"
+          },
+          {
+            "name": "entityLayer",
+            "outcome": "passed"
+          },
+          {
+            "name": "filterLayer",
+            "outcome": "passed"
+          },
+          {
+            "name": "configLayer",
+            "outcome": "passed"
+          },
+          {
+            "name": "utilLayer",
+            "outcome": "passed"
+          },
+          {
+            "name": "commonLayer",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "class": "EmergencyDutyControllerTest",
+        "counts": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "passed": 4,
+        "surefireResultSha256": "b424685183801b1d6938da8aa67f2a6bce6afe67d16c8d16f17753e78a5452a3",
+        "caseResults": [
+          {
+            "name": "concurrentScheduleWrites",
+            "outcome": "passed"
+          },
+          {
+            "name": "overnightOverlapVersionAndCurrentRoster",
+            "outcome": "passed"
+          },
+          {
+            "name": "permissionsAndGapReporting",
+            "outcome": "passed"
+          },
+          {
+            "name": "notificationOutboxIsScopedAndIdempotent",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "class": "NotificationFeedTest",
+        "counts": {
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "passed": 15,
+        "surefireResultSha256": "1ffb26a0e64651b08a0f6fffcb302f5d6e3283cf4e1edc697687823f1069e84f",
+        "caseResults": [
+          {
+            "name": "concurrentSupplementWaitsForConsumerBeforeCoalescing",
+            "outcome": "passed"
+          },
+          {
+            "name": "notificationTargetsUseTheirOwnCurrentPermissionScope",
+            "outcome": "passed"
+          },
+          {
+            "name": "forgedAndCancelledSourceNeverCreateNotice",
+            "outcome": "passed"
+          },
+          {
+            "name": "closedCaseCannotReplayFailedNotification",
+            "outcome": "passed"
+          },
+          {
+            "name": "supplementalReopenPreservesIdentityAndVersion",
+            "outcome": "passed"
+          },
+          {
+            "name": "transferredHistoricalNoticeRedactsTicketAndOriginalKey",
+            "outcome": "passed"
+          },
+          {
+            "name": "leaseRecoveryLateAcknowledgementAndDuplicateAreSafe",
+            "outcome": "passed"
+          },
+          {
+            "name": "legacyMarkReadChangesOnlyTheOwnerOnce",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyHistoryUsesLiveDutyAndAdminPermission",
+            "outcome": "passed"
+          },
+          {
+            "name": "readAllSnapshotDoesNotSwallowNewerNotice",
+            "outcome": "passed"
+          },
+          {
+            "name": "unreadSupplementMergeAdvancesSequenceAndPreservesNewReminder",
+            "outcome": "passed"
+          },
+          {
+            "name": "expiredCursorsForceFullSnapshot",
+            "outcome": "passed"
+          },
+          {
+            "name": "rollbackAndBoundedRetryDoNotCreateGhosts",
+            "outcome": "passed"
+          },
+          {
+            "name": "concurrentDeliveriesMaintainOneOrderedRevisionStream",
+            "outcome": "passed"
+          },
+          {
+            "name": "feedDefaultsToTwenty",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "class": "ProductionEmergencyControllerTest",
+        "counts": {
+          "tests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "passed": 18,
+        "surefireResultSha256": "2ca2a82a2185c16793d060fff54cab2275bf082bceb374e29c06466570f689b7",
+        "caseResults": [
+          {
+            "name": "suspectedAlertsCanBeVerifiedAndShowActualDispatch",
+            "outcome": "passed"
+          },
+          {
+            "name": "humanConfirmationRaisesAlertAndStopsNoticesOnClose",
+            "outcome": "passed"
+          },
+          {
+            "name": "unclearedHazardRemainsLinkedAfterRepair",
+            "outcome": "passed"
+          },
+          {
+            "name": "legacyIsolation",
+            "outcome": "passed"
+          },
+          {
+            "name": "hazardPriorityAndClaimConcurrency",
+            "outcome": "passed"
+          },
+          {
+            "name": "unavailablePrimaryAndBackupTimeout",
+            "outcome": "passed"
+          },
+          {
+            "name": "generationAndLeaseRejectStaleResults",
+            "outcome": "passed"
+          },
+          {
+            "name": "confirmationManualFallbackAndQuota",
+            "outcome": "passed"
+          },
+          {
+            "name": "routingReviewAndLegacyOptionsNeverCloseIncidents",
+            "outcome": "passed"
+          },
+          {
+            "name": "concurrentCompletionAndHistoricalIsolation",
+            "outcome": "passed"
+          },
+          {
+            "name": "dutyEscalationHandoverAndUnclaimed",
+            "outcome": "passed"
+          },
+          {
+            "name": "manualReleasePreservesOriginalQueueAndLocation",
+            "outcome": "passed"
+          },
+          {
+            "name": "photosRequireExistingAttachmentPermission",
+            "outcome": "passed"
+          },
+          {
+            "name": "supplementFloodCoalescesNoticesButKeepsAllEvidence",
+            "outcome": "passed"
+          },
+          {
+            "name": "ordinaryCompletionReleasesCapacityAndIsIdempotent",
+            "outcome": "passed"
+          },
+          {
+            "name": "concurrentRegistrationAndCompletionDoNotDeadlock",
+            "outcome": "passed"
+          },
+          {
+            "name": "hardDeadlineIndependentOfBusyModelExecutor",
+            "outcome": "passed"
+          },
+          {
+            "name": "confirmedHazardClosesOnlyForActualAssigneeAndCurrentVersion",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "class": "ReportControllerTest",
+        "counts": {
+          "tests": 31,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 3
+        },
+        "passed": 28,
+        "surefireResultSha256": "23d6ec1666cab8d04ad093d577b2a44685d79f972afa64593a326952c542e112",
+        "caseResults": [
+          {
+            "name": "workerDirectoryUsesRealCountAndPageSize",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyPythonAgent",
+            "outcome": "skipped"
+          },
+          {
+            "name": "invalidInputs",
+            "outcome": "passed"
+          },
+          {
+            "name": "create",
+            "outcome": "passed"
+          },
+          {
+            "name": "options",
+            "outcome": "passed"
+          },
+          {
+            "name": "dispatchAutomaticallyAndNotifyOnlyAssignedWorker",
+            "outcome": "passed"
+          },
+          {
+            "name": "concurrentReplay",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyDutyAndAccountScope",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyMergeCorrectAndLimit",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyPriorityAndEscalation",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyReview(String)[1]",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyReview(String)[2]",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyReview(String)[3]",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyReview(String)[4]",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyReview(String)[5]",
+            "outcome": "passed"
+          },
+          {
+            "name": "dispatchAfterCommitOnly",
+            "outcome": "passed"
+          },
+          {
+            "name": "dispatchRetriesWithoutOverbooking",
+            "outcome": "passed"
+          },
+          {
+            "name": "dispatchDifferentTicketsCannotOverbookLastSlot",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyModelReplay",
+            "outcome": "skipped"
+          },
+          {
+            "name": "dispatchExcludesIneligibleJobs",
+            "outcome": "passed"
+          },
+          {
+            "name": "dispatchRacesManualClaim",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyLateResultAndReviewEscalation",
+            "outcome": "passed"
+          },
+          {
+            "name": "dispatchSkipsUnmatchedPage(int)[1]",
+            "outcome": "passed"
+          },
+          {
+            "name": "dispatchSkipsUnmatchedPage(int)[2]",
+            "outcome": "passed"
+          },
+          {
+            "name": "dispatchSkipsUnmatchedPage(int)[3]",
+            "outcome": "passed"
+          },
+          {
+            "name": "progressAfterCreate",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyRestartAndConcurrentClaims",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyRollbackAndOwnership",
+            "outcome": "passed"
+          },
+          {
+            "name": "degrade",
+            "outcome": "skipped"
+          },
+          {
+            "name": "dispatchNoCandidateAndTenConcurrentRequests",
+            "outcome": "passed"
+          },
+          {
+            "name": "emergencyDoesNotEnrollOldTickets",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "class": "TicketAcceptanceTest",
+        "counts": {
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "passed": 10,
+        "surefireResultSha256": "c4e86a69008f60a936431bc2d917316cae877f963468d96dd8efa622d4118b27",
+        "caseResults": [
+          {
+            "name": "batchHonorsExactDeadlineAndIsIdempotent",
+            "outcome": "passed"
+          },
+          {
+            "name": "parallelAutomaticScansHaveOneWinner",
+            "outcome": "passed"
+          },
+          {
+            "name": "allActiveProductionPhasesPauseButSimulationDoesNot",
+            "outcome": "passed"
+          },
+          {
+            "name": "reworkReturnsToOriginalWorkerAndRestartsClock",
+            "outcome": "passed"
+          },
+          {
+            "name": "conflictingConcurrentCommandsHaveOneWinner",
+            "outcome": "passed"
+          },
+          {
+            "name": "manualAndAutomaticConfirmationHaveOneWinner",
+            "outcome": "passed"
+          },
+          {
+            "name": "outsidersCannotMutateAcceptance",
+            "outcome": "passed"
+          },
+          {
+            "name": "reworkAndAutomaticConfirmationHaveOneWinner",
+            "outcome": "passed"
+          },
+          {
+            "name": "unresolvedProductionHazardPausesAutomaticAcceptance",
+            "outcome": "passed"
+          },
+          {
+            "name": "reporterConfirmsOnce",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "class": "NoticeSocketGatewayTest",
+        "counts": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "passed": 3,
+        "surefireResultSha256": "e8f63d673a02b80354561c3a32535de019f7d553d729595b7eb079ebeb4409f8",
+        "caseResults": [
+          {
+            "name": "requiresAuthenticationBeforeOtherFramesAndClosesExpiredHandshake",
+            "outcome": "passed"
+          },
+          {
+            "name": "closesRevokedSessionBeforeItCanObserveAnotherHint",
+            "outcome": "passed"
+          },
+          {
+            "name": "appliesOnlyAuthenticatedReceiversAndRejectsCallerSelectedSubscription",
+            "outcome": "passed"
+          }
+        ]
+      }
+    ],
+    "rabbitSeparate": {
+      "class": "NoticeRabbitIntegrationTest",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 5,
+      "surefireResultSha256": "6a3868fc22ee672cf6102e3247d20554b3355ac35f6d726e9e721ad2c50806b0",
+      "caseResults": [
+        {
+          "name": "redeliveryAfterCommittedTerminalIntentCannotReconsumeOrDuplicate",
+          "outcome": "passed"
+        },
+        {
+          "name": "terminalWriteFailureKeepsOriginalUntilDurableIntentAndOnlyOneDeadLetter",
+          "outcome": "passed"
+        },
+        {
+          "name": "transientPersistenceFailureReturnsThroughRealTtlQueue",
+          "outcome": "passed"
+        },
+        {
+          "name": "confirmsRoutedMessagesButRejectsUnroutableMandatoryReturns",
+          "outcome": "passed"
+        },
+        {
+          "name": "exhaustingThreeRetriesTransfersDeadBeforeConfirmingOriginalAndRejectsInvalidEnvelope",
+          "outcome": "passed"
+        }
+      ]
+    },
+    "checkstyleViolations": 0,
+    "checkstyleResultSha256": "f249bd2ec6c35336dd288b8ccbf7b8e662791f5c002150c1eb5752fd8f2e0af3"
+  },
+  "frontend": {
+    "vitest": 57,
+    "browser": 49,
+    "standardPng": 24,
+    "extra320Png": 8,
+    "uiReportSha256": "3906013033329b084abfbf402e3625cbc6519b5b48b01b64fbf69a975a2513f1",
+    "playwrightReportSha256": "2647737474bf392bbe986446f2d1dbe53d68e667e7585f05a748f73b61bba053"
+  },
+  "realChain": {
+    "groups": 11,
+    "finalSourceFingerprintCount": 146,
+    "currentSourcesAllMatch": true,
+    "manifestSha256": "996c4b4f3cea09d35e6afbbed709ebd89a9a75855545931d8f5c034f85ed4b92",
+    "jarSha256RecordedAtIsolation": "8f0bdf4f9f647a5ab6d85841527f190bdd52ac27f544c3911b2976212a0410c5",
+    "isolatedMysqlMigration": [
+      1,
+      0
+    ],
+    "earlierBrowser91011Failed": true,
+    "browser91016Pass": true
+  },
+  "historyUI": {
+    "modules": 6,
+    "shotReferences": 413,
+    "allTechnicalPass": true,
+    "oldAcceptancePreserved": true
+  },
+  "limits": [
+    "No production change",
+    "NFR performance/load, actual whole-broker crash and real MySQL outage not tested",
+    "No Docker or user acceptance",
+    "No full coverage declaration for unexecuted candidates"
+  ],
+  "independentFinalReview": {
+    "reviewer": "GPT-6.2 Astra",
+    "fullStrict": {
+      "ok": 76,
+      "gap": 0,
+      "warn": 4
+    },
+    "uiOnly": {
+      "ok": 7,
+      "gap": 0,
+      "warn": 0
+    },
+    "componentReuse": {
+      "relationships": 210,
+      "reports": 7
+    },
+    "frontendSourcesVerified": 49,
+    "standardScreenshotsVerified": 24,
+    "extra320ScreenshotsVerified": 8,
+    "result": "技术阻断均关闭，支持PASS；不代表B5用户确认或生产接入。"
+  }
+}

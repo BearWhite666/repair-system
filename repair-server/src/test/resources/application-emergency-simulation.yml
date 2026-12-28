@@ -1,0 +1,11 @@
+emergency:
+  primary: 301
+  backup: 302
+  supervisor: 303
+  phone: 'TEST-555-0100'
+  quota: 2
+  window-seconds: 60
+  route-seconds: 5
+  claim-seconds: 10
+  review-seconds: 30
+  initial-ms: 3600000

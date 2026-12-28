@@ -1,0 +1,441 @@
+{
+  "feature": "users",
+  "run": "V15-static-legacy-queued-20261228",
+  "startedAt": "2026-12-28T03:20:08.206Z",
+  "environment": {
+    "api": "isolated deterministic synthetic responses, no real backend or user credentials",
+    "browser": "Microsoft Edge",
+    "origin": "http://127.0.0.1:7983",
+    "version": "159.0.4402.78"
+  },
+  "shots": [
+    {
+      "route": "/admin/users/import",
+      "state": "queued",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/users/证据/视觉截图/V15-static-legacy-queued-20261228/admin-users-import-queued-768.png",
+      "sha256": "aa6cd87f7c6521c363ed536c9f4d1fa464ecef552987175b166266915b614d1c",
+      "geometry": {
+        "controls": [],
+        "viewport": 768,
+        "scrollWidth": 753,
+        "height": 960,
+        "icons": 16,
+        "contrast": [
+          {
+            "text": "系统管理",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              250.98319999999998,
+              250.98319999999998,
+              252.9832
+            ],
+            "ratio": 8.76,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户管理 / 导入用户",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              250.98319999999998,
+              250.98319999999998,
+              252.9832
+            ],
+            "ratio": 5.34,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "导入用户",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 16.23,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "批量添加用户，查看每次导入的处理结果。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 8.73,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "返回用户管理",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "批量导入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "我的导入记录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "1 条",
+            "color": "rgb(71, 85, 105)",
+            "background": [
+              233,
+              239,
+              248
+            ],
+            "ratio": 6.56,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "刷新",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "任务编号",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 7.56,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "状态",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 7.56,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "已处理",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 7.56,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "导入结果",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 7.56,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "操作",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 7.56,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "20261218",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "排队中",
+            "color": "rgb(71, 85, 105)",
+            "background": [
+              233,
+              239,
+              248
+            ],
+            "ratio": 6.56,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "0 / 2",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "成功 0",
+            "color": "rgb(21, 128, 61)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.02,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "失败 0",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "查看进度",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "共 1 条",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "1",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "导入结果",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "20261218-import-01",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "·",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "排队中",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "· 0/2",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "成功",
+            "color": "rgb(21, 128, 61)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 4.19,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "0",
+            "color": "rgb(21, 128, 61)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 4.19,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "失败",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 7.56,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "0",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "未处理",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 7.56,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "2",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "0%",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 9.06,
+            "fontSize": "14.4px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    }
+  ],
+  "interactions": [],
+  "failures": [],
+  "finishedAt": "2026-12-28T03:20:29.825Z"
+}

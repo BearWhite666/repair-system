@@ -1,0 +1,562 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Development\\Lang\\node\\nvm\\nodejs\\node.exe",
+      "C:\\Development\\Projects\\repair-system\\repair-web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/progress.spec.ts",
+      "--config",
+      "playwright.config.ts",
+      "--workers",
+      "1",
+      "--retries",
+      "0",
+      "--reporter",
+      "list,json",
+      "--output",
+      "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright"
+    ],
+    "configFile": "C:\\Development\\Projects\\repair-system\\repair-web\\playwright.config.ts",
+    "rootDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Development/Projects/repair-system/.BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/progress/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "snapshotDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5196",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "progress.spec.ts",
+      "file": "progress.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "我的工单 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1553,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:31:32",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                      "column": 32,
+                      "line": 31
+                    },
+                    "snippet": " \u001b[90m 29 |\u001b[39m           \u001b[36mreturn\u001b[39m ok({ id\u001b[33m:\u001b[39m \u001b[35m100\u001b[39m\u001b[33m,\u001b[39m displayName\u001b[33m:\u001b[39m \u001b[32m'陈同学'\u001b[39m\u001b[33m,\u001b[39m roles\u001b[33m:\u001b[39m [\u001b[32m'REPORTER'\u001b[39m]\u001b[33m,\u001b[39m permissions\u001b[33m:\u001b[39m []\u001b[33m,\u001b[39m mustChangePassword\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m })\n \u001b[90m 30 |\u001b[39m         \u001b[36mif\u001b[39m (pathname \u001b[33m===\u001b[39m \u001b[32m'/api/emergencies/capability'\u001b[39m) \u001b[36mreturn\u001b[39m ok(\u001b[36mnull\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m         expect(q\u001b[33m.\u001b[39mget(\u001b[32m'scope'\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m'mine'\u001b[39m)\n \u001b[90m    |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 32 |\u001b[39m         \u001b[36mif\u001b[39m (pathname \u001b[33m===\u001b[39m \u001b[32m'/api/tickets'\u001b[39m) {\n \u001b[90m 33 |\u001b[39m           \u001b[36mif\u001b[39m (fail) \u001b[36mreturn\u001b[39m route\u001b[33m.\u001b[39mabort()\n \u001b[90m 34 |\u001b[39m           \u001b[36mconst\u001b[39m rows \u001b[33m=\u001b[39m (emptyForProcessing \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39mget(\u001b[32m'status'\u001b[39m) \u001b[33m===\u001b[39m \u001b[32m'PROCESSING'\u001b[39m \u001b[33m?\u001b[39m [] \u001b[33m:\u001b[39m items)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                        "column": 32,
+                        "line": 31
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  29 |           return ok({ id: 100, displayName: '陈同学', roles: ['REPORTER'], permissions: [], mustChangePassword: false })\n  30 |         if (pathname === '/api/emergencies/capability') return ok(null)\n> 31 |         expect(q.get('scope')).toBe('mine')\n     |                                ^\n  32 |         if (pathname === '/api/tickets') {\n  33 |           if (fail) return route.abort()\n  34 |           const rows = (emptyForProcessing && q.get('status') === 'PROCESSING' ? [] : items)\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:31:32"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                        "column": 59,
+                        "line": 78
+                      },
+                      "message": "Error: locator.click: Test ended.\nCall log:\n\u001b[2m  - waiting for getByText('查看全部', { exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <a data-v-be0496bd=\"\" href=\"/user/orders\" class=\"flex items-center gap-1 text-body-sm text-ink-caption\">…</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\n\n  76 |     await expect(page.locator('main a[href^=\"/user/orders/\"]')).toHaveCount(3)\n  77 |     await shot('home')\n> 78 |     await page.getByText('查看全部', { exact: true }).first().click()\n     |                                                           ^\n  79 |     const rows = page.locator('main a[href^=\"/user/orders/\"]')\n  80 |     await expect(rows).toHaveCount(5)\n  81 |     const statusFilter = page.getByRole('group', { name: '工单状态筛选' })\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:78:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T11:07:06.180Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-1440-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-1440-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-1440-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                    "column": 32,
+                    "line": 31
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-98f2855d68e489eb489a",
+          "file": "progress.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "我的工单 768",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1410,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:31:32",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                      "column": 32,
+                      "line": 31
+                    },
+                    "snippet": " \u001b[90m 29 |\u001b[39m           \u001b[36mreturn\u001b[39m ok({ id\u001b[33m:\u001b[39m \u001b[35m100\u001b[39m\u001b[33m,\u001b[39m displayName\u001b[33m:\u001b[39m \u001b[32m'陈同学'\u001b[39m\u001b[33m,\u001b[39m roles\u001b[33m:\u001b[39m [\u001b[32m'REPORTER'\u001b[39m]\u001b[33m,\u001b[39m permissions\u001b[33m:\u001b[39m []\u001b[33m,\u001b[39m mustChangePassword\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m })\n \u001b[90m 30 |\u001b[39m         \u001b[36mif\u001b[39m (pathname \u001b[33m===\u001b[39m \u001b[32m'/api/emergencies/capability'\u001b[39m) \u001b[36mreturn\u001b[39m ok(\u001b[36mnull\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m         expect(q\u001b[33m.\u001b[39mget(\u001b[32m'scope'\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m'mine'\u001b[39m)\n \u001b[90m    |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 32 |\u001b[39m         \u001b[36mif\u001b[39m (pathname \u001b[33m===\u001b[39m \u001b[32m'/api/tickets'\u001b[39m) {\n \u001b[90m 33 |\u001b[39m           \u001b[36mif\u001b[39m (fail) \u001b[36mreturn\u001b[39m route\u001b[33m.\u001b[39mabort()\n \u001b[90m 34 |\u001b[39m           \u001b[36mconst\u001b[39m rows \u001b[33m=\u001b[39m (emptyForProcessing \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39mget(\u001b[32m'status'\u001b[39m) \u001b[33m===\u001b[39m \u001b[32m'PROCESSING'\u001b[39m \u001b[33m?\u001b[39m [] \u001b[33m:\u001b[39m items)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                        "column": 32,
+                        "line": 31
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  29 |           return ok({ id: 100, displayName: '陈同学', roles: ['REPORTER'], permissions: [], mustChangePassword: false })\n  30 |         if (pathname === '/api/emergencies/capability') return ok(null)\n> 31 |         expect(q.get('scope')).toBe('mine')\n     |                                ^\n  32 |         if (pathname === '/api/tickets') {\n  33 |           if (fail) return route.abort()\n  34 |           const rows = (emptyForProcessing && q.get('status') === 'PROCESSING' ? [] : items)\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:31:32"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                        "column": 59,
+                        "line": 78
+                      },
+                      "message": "Error: locator.click: Test ended.\nCall log:\n\u001b[2m  - waiting for getByText('查看全部', { exact: true }).first()\u001b[22m\n\n\n  76 |     await expect(page.locator('main a[href^=\"/user/orders/\"]')).toHaveCount(3)\n  77 |     await shot('home')\n> 78 |     await page.getByText('查看全部', { exact: true }).first().click()\n     |                                                           ^\n  79 |     const rows = page.locator('main a[href^=\"/user/orders/\"]')\n  80 |     await expect(rows).toHaveCount(5)\n  81 |     const statusFilter = page.getByRole('group', { name: '工单状态筛选' })\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:78:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T11:07:08.928Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-768-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-768-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-768-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                    "column": 32,
+                    "line": 31
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-f98588b6a71bae36dbb6",
+          "file": "progress.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "我的工单 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1438,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:31:32",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                      "column": 32,
+                      "line": 31
+                    },
+                    "snippet": " \u001b[90m 29 |\u001b[39m           \u001b[36mreturn\u001b[39m ok({ id\u001b[33m:\u001b[39m \u001b[35m100\u001b[39m\u001b[33m,\u001b[39m displayName\u001b[33m:\u001b[39m \u001b[32m'陈同学'\u001b[39m\u001b[33m,\u001b[39m roles\u001b[33m:\u001b[39m [\u001b[32m'REPORTER'\u001b[39m]\u001b[33m,\u001b[39m permissions\u001b[33m:\u001b[39m []\u001b[33m,\u001b[39m mustChangePassword\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m })\n \u001b[90m 30 |\u001b[39m         \u001b[36mif\u001b[39m (pathname \u001b[33m===\u001b[39m \u001b[32m'/api/emergencies/capability'\u001b[39m) \u001b[36mreturn\u001b[39m ok(\u001b[36mnull\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m         expect(q\u001b[33m.\u001b[39mget(\u001b[32m'scope'\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m'mine'\u001b[39m)\n \u001b[90m    |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 32 |\u001b[39m         \u001b[36mif\u001b[39m (pathname \u001b[33m===\u001b[39m \u001b[32m'/api/tickets'\u001b[39m) {\n \u001b[90m 33 |\u001b[39m           \u001b[36mif\u001b[39m (fail) \u001b[36mreturn\u001b[39m route\u001b[33m.\u001b[39mabort()\n \u001b[90m 34 |\u001b[39m           \u001b[36mconst\u001b[39m rows \u001b[33m=\u001b[39m (emptyForProcessing \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39mget(\u001b[32m'status'\u001b[39m) \u001b[33m===\u001b[39m \u001b[32m'PROCESSING'\u001b[39m \u001b[33m?\u001b[39m [] \u001b[33m:\u001b[39m items)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                        "column": 32,
+                        "line": 31
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  29 |           return ok({ id: 100, displayName: '陈同学', roles: ['REPORTER'], permissions: [], mustChangePassword: false })\n  30 |         if (pathname === '/api/emergencies/capability') return ok(null)\n> 31 |         expect(q.get('scope')).toBe('mine')\n     |                                ^\n  32 |         if (pathname === '/api/tickets') {\n  33 |           if (fail) return route.abort()\n  34 |           const rows = (emptyForProcessing && q.get('status') === 'PROCESSING' ? [] : items)\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:31:32"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                        "column": 24,
+                        "line": 80
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('main a[href^=\"/user/orders/\"]')\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m3\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('main a[href^=\"/user/orders/\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main a[href^=\"/user/orders/\"]')\u001b[22m\n\u001b[2m    2 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n\u001b[2m  - Test ended.\u001b[22m\n\n\n  78 |     await page.getByText('查看全部', { exact: true }).first().click()\n  79 |     const rows = page.locator('main a[href^=\"/user/orders/\"]')\n> 80 |     await expect(rows).toHaveCount(5)\n     |                        ^\n  81 |     const statusFilter = page.getByRole('group', { name: '工单状态筛选' })\n  82 |     await expect(statusFilter.getByRole('button')).toHaveCount(5)\n  83 |     await expect(statusFilter.getByRole('button', { name: '全部' })).toHaveAttribute('aria-pressed', 'true')\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:80:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T11:07:11.455Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-390-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-390-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-390-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                    "column": 32,
+                    "line": 31
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-680352fa9fe08194784c",
+          "file": "progress.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "我的工单 320",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1398,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:31:32",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                      "column": 32,
+                      "line": 31
+                    },
+                    "snippet": " \u001b[90m 29 |\u001b[39m           \u001b[36mreturn\u001b[39m ok({ id\u001b[33m:\u001b[39m \u001b[35m100\u001b[39m\u001b[33m,\u001b[39m displayName\u001b[33m:\u001b[39m \u001b[32m'陈同学'\u001b[39m\u001b[33m,\u001b[39m roles\u001b[33m:\u001b[39m [\u001b[32m'REPORTER'\u001b[39m]\u001b[33m,\u001b[39m permissions\u001b[33m:\u001b[39m []\u001b[33m,\u001b[39m mustChangePassword\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m })\n \u001b[90m 30 |\u001b[39m         \u001b[36mif\u001b[39m (pathname \u001b[33m===\u001b[39m \u001b[32m'/api/emergencies/capability'\u001b[39m) \u001b[36mreturn\u001b[39m ok(\u001b[36mnull\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m         expect(q\u001b[33m.\u001b[39mget(\u001b[32m'scope'\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m'mine'\u001b[39m)\n \u001b[90m    |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 32 |\u001b[39m         \u001b[36mif\u001b[39m (pathname \u001b[33m===\u001b[39m \u001b[32m'/api/tickets'\u001b[39m) {\n \u001b[90m 33 |\u001b[39m           \u001b[36mif\u001b[39m (fail) \u001b[36mreturn\u001b[39m route\u001b[33m.\u001b[39mabort()\n \u001b[90m 34 |\u001b[39m           \u001b[36mconst\u001b[39m rows \u001b[33m=\u001b[39m (emptyForProcessing \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39mget(\u001b[32m'status'\u001b[39m) \u001b[33m===\u001b[39m \u001b[32m'PROCESSING'\u001b[39m \u001b[33m?\u001b[39m [] \u001b[33m:\u001b[39m items)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                        "column": 32,
+                        "line": 31
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"mine\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  29 |           return ok({ id: 100, displayName: '陈同学', roles: ['REPORTER'], permissions: [], mustChangePassword: false })\n  30 |         if (pathname === '/api/emergencies/capability') return ok(null)\n> 31 |         expect(q.get('scope')).toBe('mine')\n     |                                ^\n  32 |         if (pathname === '/api/tickets') {\n  33 |           if (fail) return route.abort()\n  34 |           const rows = (emptyForProcessing && q.get('status') === 'PROCESSING' ? [] : items)\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:31:32"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                        "column": 24,
+                        "line": 80
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('main a[href^=\"/user/orders/\"]')\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m3\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('main a[href^=\"/user/orders/\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main a[href^=\"/user/orders/\"]')\u001b[22m\n\u001b[2m    - locator resolved to 3 elements\u001b[22m\n\u001b[2m    - unexpected value \"3\"\u001b[22m\n\u001b[2m  - Test ended.\u001b[22m\n\n\n  78 |     await page.getByText('查看全部', { exact: true }).first().click()\n  79 |     const rows = page.locator('main a[href^=\"/user/orders/\"]')\n> 80 |     await expect(rows).toHaveCount(5)\n     |                        ^\n  81 |     const statusFilter = page.getByRole('group', { name: '工单状态筛选' })\n  82 |     await expect(statusFilter.getByRole('button')).toHaveCount(5)\n  83 |     await expect(statusFilter.getByRole('button', { name: '全部' })).toHaveAttribute('aria-pressed', 'true')\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts:80:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T11:07:14.066Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-320-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-320-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1历史模块复验\\progress\\playwright\\progress-我的工单-320-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\progress.spec.ts",
+                    "column": 32,
+                    "line": 31
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-7beb6278f4fd55f14e6d",
+          "file": "progress.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "报修人验收 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12492,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T11:07:16.650Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-3f9a1078000530d843a6",
+          "file": "progress.spec.ts",
+          "line": 202,
+          "column": 3
+        },
+        {
+          "title": "报修人验收 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11183,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T11:07:29.389Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-3a3ea34856b4d5813d4b",
+          "file": "progress.spec.ts",
+          "line": 202,
+          "column": 3
+        },
+        {
+          "title": "报修人验收 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11360,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T11:07:40.582Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-538a0c0e869ab4ef1435",
+          "file": "progress.spec.ts",
+          "line": 202,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T11:07:05.466Z",
+    "duration": 46733.409,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "phase": "P2 integrated source transport",
+  "time": "2026-12-27T21:25:00+08:00",
+  "command": "mvn -o -B -ntp -Dtest=NoticeSocketGatewayTest,NoticeRabbitIntegrationTest test checkstyle:check",
+  "mavenExit": 0,
+  "tests": {
+    "NoticeRabbitIntegrationTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "redeliveryAfterCommittedTerminalIntentCannotReconsumeOrDuplicate",
+          "seconds": "2.101"
+        },
+        {
+          "name": "terminalWriteFailureKeepsOriginalUntilDurableIntentAndOnlyOneDeadLetter",
+          "seconds": "4.301"
+        },
+        {
+          "name": "transientPersistenceFailureReturnsThroughRealTtlQueue",
+          "seconds": "1.336"
+        },
+        {
+          "name": "confirmsRoutedMessagesButRejectsUnroutableMandatoryReturns",
+          "seconds": "0.009"
+        },
+        {
+          "name": "personalChatAndLegacyFeedHintsFanoutAcrossIndependentActualBrokerConnections",
+          "seconds": "0.13"
+        },
+        {
+          "name": "exhaustingThreeRetriesTransfersDeadBeforeConfirmingOriginalAndRejectsInvalidEnvelope",
+          "seconds": "1.86"
+        }
+      ]
+    },
+    "NoticeSocketGatewayTest": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "requiresAuthenticationBeforeOtherFramesAndClosesExpiredHandshake",
+          "seconds": "0.05"
+        },
+        {
+          "name": "chatHintHasNoBusinessIdentifiersAndReachesOnlyValidOwnSessionDevices",
+          "seconds": "0.011"
+        },
+        {
+          "name": "closesRevokedSessionBeforeItCanObserveAnotherHint",
+          "seconds": "0.003"
+        },
+        {
+          "name": "appliesOnlyAuthenticatedReceiversAndRejectsCallerSelectedSubscription",
+          "seconds": "0.005"
+        },
+        {
+          "name": "malformedOrUnknownFanoutPayloadCannotBecomeAValidChatOrLegacyNoticeHint",
+          "seconds": "0.114"
+        }
+      ]
+    }
+  },
+  "checkstyleViolations": 0,
+  "sourceSha256": {
+    "repair-server/src/main/java/edu/campus/repair/common/dto/ChatModels.java": "16c5939a977da17bf7fce7802c42de4a31bd2c31b8f5bafc032d67d75ef6e481",
+    "repair-server/src/main/java/edu/campus/repair/common/dto/NotificationFeedModels.java": "482e64a91476ea475d4e79d86fc5348b876cfceb0a96f7f806ed2a27531b7c76",
+    "repair-server/src/main/java/edu/campus/repair/config/NoticeAmqpConfiguration.java": "5a8ed35d6b359eba929e50d64adb0159e6506d5f894982d949b64a2c5d259dca",
+    "repair-server/src/main/java/edu/campus/repair/transport/notification/NoticeSignalRelay.java": "aa82f6de6c5d5c98d3c1cd3e64b4b02c1b4bab9717ca7fb240cd4efbb8e8c8b7",
+    "repair-server/src/main/java/edu/campus/repair/transport/notification/NoticeSignalDispatcher.java": "88b4a04651d5c0dd2c57015f163b22e0ce13e7baa85a706983f6e38544c2bf96",
+    "repair-server/src/main/java/edu/campus/repair/transport/notification/NoticeSocketGateway.java": "eb76cc585f757ab029c1d8360a25fb6afb5d207d83d53701c929e4f44b2ef5c7",
+    "repair-server/src/main/java/edu/campus/repair/transport/notification/NoticeWireFormat.java": "906d0870eebf28b037ee01feee0569641dfc3f7909e91ea92738026c173e85ab",
+    "repair-server/src/main/java/edu/campus/repair/transport/notification/NoticeQueueConsumer.java": "1a52c627f4c7de3ee62672f6f0ebba52987936e1f5f15f477356c977b0a85f7b",
+    "repair-server/src/test/java/edu/campus/repair/transport/notification/NoticeRabbitIntegrationTest.java": "e5196ff683ec4912849cdf8b7bb055f1283774f425e0238771cf5408d6d49e43",
+    "repair-server/src/test/java/edu/campus/repair/transport/notification/NoticeSocketGatewayTest.java": "ce2c7ed4fd35a4f5b340f0311e94795640863eac9e154ecb6278f6d7c3a76c3b"
+  },
+  "rabbit": {
+    "isolatedNamespace": "repair-notice-it-transport-38e8984e90cc",
+    "actualConnections": 2,
+    "queuePostcheck": {
+      "durableQueueCount": 5,
+      "ready": 0,
+      "unack": 0,
+      "consumer": 0
+    },
+    "ping": "succeeded",
+    "scope": "Only transport test vhost; H2 controlled failure injection. No production or business messages."
+  },
+  "coverage": [
+    "actual independent Rabbit connections both receive chat.changed internal only kind+receiverId; original P1 FeedChanged unchanged",
+    "websocket personal chat hint type only; multi-device, unauthenticated/revoked/cross-account constraints",
+    "invalid signal fields, type, receiver ID rejected",
+    "five preexisting AMQP durable/TTL/DLX/terminal intent reliability tests retained"
+  ],
+  "limits": [
+    "not a production deployment or frontend/E2E acceptance",
+    "no duplicated count from standalone first-stage validation"
+  ]
+}

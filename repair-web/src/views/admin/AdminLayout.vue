@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import { simulation } from '@/api/emergencies'
+import { getEmergencyCapability } from '@/api/productionEmergencies'
 import UserAvatar from '@/components/UserAvatar.vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
 import { Icon } from '@iconify/vue'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { routeRoleDenial } from '@/router/guard'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useProfileStore } from '@/stores/profile'
+import { useChatStore } from '@/stores/chat'
+import { personalLinks } from '@/router/profileRoutes'
+import MobileWorkspaceTabs from '@/components/MobileWorkspaceTabs.vue'
 
 import logo from '@/assets/logo.png'
 import AdminHeader from '@/components/AdminHeader.vue'
@@ -12,14 +19,30 @@ import AdminHeader from '@/components/AdminHeader.vue'
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const account = useProfileStore()
+const chat = useChatStore()
+const workerWorkspace = computed(() => route.meta.workspace === 'worker')
+const workerRole = computed(() => auth.user?.roles.includes('WORKER') === true)
+const accountRole = computed(() => (workerWorkspace.value && workerRole.value ? '维修工' : '管理员'))
 const preferenceKey = 'bx_admin_sidebar'
 const large = window.matchMedia('(min-width: 1024px)')
 const tablet = window.matchMedia('(min-width: 768px)')
 const wide = ref(large.matches)
 const mobile = ref(!tablet.matches)
+const workerMobile = computed(() => workerWorkspace.value && mobile.value && account.supported)
+const mobileChat = computed(
+  () => workerMobile.value && route.query.chat === '1' && chat.enabled && chat.ticket === route.query.ticket,
+)
+const dispatchMobileDetail = computed(
+  () =>
+    !wide.value &&
+    route.name === 'admin-dispatch' &&
+    typeof route.query.ticket === 'string' &&
+    Boolean(route.query.ticket),
+)
 const preference = ref<'expanded' | 'collapsed' | null>(readPreference())
 const drawerOpen = ref(false)
-const accountName = computed(() => auth.user?.displayName || '管理员')
+const accountName = computed(() => auth.user?.displayName || accountRole.value)
 const loggingOut = ref(false)
 const profile = ref(false)
 const logoutConfirm = ref(false)
@@ -30,17 +53,80 @@ function requestLogout() {
 }
 const expanded = computed(() => !mobile.value && (preference.value ? preference.value === 'expanded' : wide.value))
 const workspaceOpen = ref(true)
+const personalOpen = ref(true)
 const workspaceItems = [
   { label: '工作台', icon: 'ph:squares-four' },
   { label: '工单管理', icon: 'ph:clipboard-text' },
-  { label: '调度安排', icon: 'ph:calendar-blank' },
 ]
-const items = [
-  { name: 'admin-users', path: '/admin/users', label: '用户管理', icon: 'ph:users' },
-  { name: 'admin-categories', path: '/admin/categories', label: '故障分类', icon: 'ph:squares-four' },
-] as const
+const formalEmergency = ref(false)
+const formalDuty = ref(false)
+const canNavigate = (name: string) => !!auth.user && !routeRoleDenial(router.resolve({ name }).meta, auth.user)
+const workspaceLinks = computed(() =>
+  workerWorkspace.value
+    ? workerRole.value
+      ? [
+          { name: 'worker-tasks', path: '/worker/tasks', label: '我的任务', icon: 'ph:clipboard-text' },
+          ...(simulation || formalDuty.value
+            ? [{ name: 'duty-emergencies', path: '/duty/emergencies', label: '险情值班', icon: 'ph:shield' }]
+            : []),
+        ].filter((item) => canNavigate(item.name))
+      : []
+    : [{ name: 'admin-dispatch', path: '/admin/dispatch', label: '调度安排', icon: 'ph:calendar-blank' }].filter(
+        (item) => canNavigate(item.name),
+      ),
+)
+const items = computed(() =>
+  workerWorkspace.value
+    ? []
+    : [
+        ...(simulation || formalEmergency.value
+          ? [{ name: 'admin-emergencies', path: '/admin/emergencies', label: '险情处理', icon: 'ph:warning-circle' }]
+          : []),
+        { name: 'admin-users', path: '/admin/users', label: '用户管理', icon: 'ph:users' },
+        { name: 'admin-categories', path: '/admin/categories', label: '故障分类', icon: 'ph:squares-four' },
+      ].filter((item) => canNavigate(item.name)),
+)
+const personal = computed(() =>
+  account.supported
+    ? personalLinks(workerWorkspace.value ? 'worker' : 'admin').filter((item) => canNavigate(item.name))
+    : [],
+)
+const personalPage = computed(() => personal.value.find((item) => item.name === route.name))
+const mobileTabs = computed(() => [
+  ...workspaceLinks.value.map((item) => ({
+    to: item.path,
+    label: item.label,
+    icon: item.icon,
+    current: item.name === route.name,
+  })),
+  {
+    to: '/worker/me',
+    label: '我',
+    icon: 'ph:user-circle',
+    current: route.path === '/worker/me' || route.path.startsWith('/worker/me/'),
+  },
+])
+function openProfile() {
+  if (account.supported) void router.push({ name: workerWorkspace.value ? 'worker-profile' : 'admin-profile' })
+  else profile.value = true
+}
 const breadcrumb = computed(() =>
-  route.name === 'admin-users-import' ? '用户管理 / 导入用户' : items.find((item) => item.name === route.name)?.label,
+  personalPage.value
+    ? personalPage.value.label
+    : workerWorkspace.value
+      ? (workspaceLinks.value.find((item) => item.name === route.name)?.label ??
+        (route.name === 'duty-emergencies' ? '险情值班' : '我的任务'))
+      : route.name === 'admin-tickets-layout-preview'
+        ? '工单管理（开发预览）'
+        : route.name === 'admin-dispatch-duty'
+          ? '调度安排 / 值班安排'
+          : route.name === 'admin-dispatch-workers'
+            ? '调度安排 / 维修工配置'
+            : route.name === 'admin-dispatch'
+              ? '调度安排'
+              : route.name === 'admin-users-import'
+                ? '用户管理 / 导入用户'
+                : items.value.find((item) => item.name === route.name)?.label,
 )
 
 function readPreference() {
@@ -71,8 +157,12 @@ function toggle() {
   }
 }
 
-function active(name: (typeof items)[number]['name']) {
-  return route.name === name || (name === 'admin-users' && route.name === 'admin-users-import')
+function active(name: string) {
+  return (
+    route.name === name ||
+    (name === 'admin-users' && route.name === 'admin-users-import') ||
+    (name === 'admin-dispatch' && String(route.name).startsWith('admin-dispatch'))
+  )
 }
 
 async function logout() {
@@ -88,6 +178,26 @@ async function logout() {
   }
 }
 
+// 角色切换后作废旧能力响应，未成功取得值班资格不能显示菜单。
+watch(
+  () => auth.user?.id,
+  (id, _, cleanup) => {
+    let current = true
+    cleanup(() => {
+      current = false
+    })
+    formalEmergency.value = false
+    formalDuty.value = false
+    if (!simulation && id != null)
+      void getEmergencyCapability().then((capability) => {
+        if (current) {
+          formalEmergency.value = !!capability?.canManage
+          formalDuty.value = !!capability?.canDuty
+        }
+      })
+  },
+  { immediate: true },
+)
 onMounted(() => {
   large.addEventListener('change', syncViewport)
   tablet.addEventListener('change', syncViewport)
@@ -101,6 +211,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="admin-scene min-h-screen text-ink">
     <aside
+      v-show="!dispatchMobileDetail && !workerMobile"
       id="admin-sidebar"
       class="fixed inset-y-0 left-0 z-sticky flex flex-col border-r border-line admin-sidebar-surface transition-[width] duration-medium"
       :class="expanded ? 'w-sidebar' : 'w-12 md:w-mini'"
@@ -117,7 +228,7 @@ onBeforeUnmount(() => {
       <nav
         class="mt-6 min-h-0 flex-1 space-y-1 overflow-y-auto"
         :class="expanded ? 'px-4' : 'px-1 md:px-3'"
-        aria-label="管理导航"
+        :aria-label="workerWorkspace ? '维修导航' : '管理导航'"
       >
         <div class="admin-workspace-nav">
           <button
@@ -130,7 +241,7 @@ onBeforeUnmount(() => {
             工作空间<Icon icon="ph:caret-down" :class="{ '-rotate-90': !workspaceOpen }" />
           </button>
           <div v-else class="admin-nav-divider" aria-hidden="true"></div>
-          <ul v-if="workspaceOpen || !expanded" aria-label="尚未开放的工作空间模块">
+          <ul v-if="!workerWorkspace && (workspaceOpen || !expanded)" aria-label="尚未开放的工作空间模块">
             <li
               v-for="item in workspaceItems"
               :key="item.label"
@@ -141,8 +252,30 @@ onBeforeUnmount(() => {
               <Icon :icon="item.icon" aria-hidden="true" /><span v-if="expanded">{{ item.label }}</span>
             </li>
           </ul>
+          <template v-if="workspaceOpen || !expanded">
+            <RouterLink
+              v-for="item in workspaceLinks"
+              :key="item.name"
+              :to="item.path"
+              :aria-label="item.label"
+              :aria-current="route.name === item.name ? 'page' : active(item.name) ? 'location' : undefined"
+              class="admin-nav-item flex items-center gap-3 rounded-control focus-visible:shadow-focus"
+              :class="[
+                expanded ? 'px-3' : 'justify-center',
+                active(item.name)
+                  ? 'bg-primary-subtle font-semibold text-link'
+                  : 'text-ink-secondary hover:bg-primary-subtle hover:text-link',
+              ]"
+            >
+              <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" /><span
+                v-if="expanded"
+                class="text-body"
+                >{{ item.label }}</span
+              >
+            </RouterLink>
+          </template>
         </div>
-        <div v-if="expanded" class="admin-nav-group">系统管理</div>
+        <div v-if="expanded && !workerWorkspace" class="admin-nav-group">系统管理</div>
         <el-tooltip v-for="item in items" :key="item.name" :content="item.label" :disabled="expanded" placement="right">
           <RouterLink
             :to="item.path"
@@ -160,6 +293,42 @@ onBeforeUnmount(() => {
             <span v-if="expanded" class="text-body">{{ item.label }}</span>
           </RouterLink>
         </el-tooltip>
+        <template v-if="personal.length">
+          <button
+            v-if="expanded"
+            type="button"
+            class="admin-nav-group"
+            :aria-expanded="personalOpen"
+            @click="personalOpen = !personalOpen"
+          >
+            个人中心<Icon icon="ph:caret-down" :class="{ '-rotate-90': !personalOpen }" aria-hidden="true" />
+          </button>
+          <div v-else class="admin-nav-divider" aria-hidden="true"></div>
+          <template v-if="personalOpen || !expanded">
+            <el-tooltip
+              v-for="item in personal"
+              :key="item.name"
+              :content="item.label"
+              :disabled="expanded"
+              placement="right"
+            >
+              <RouterLink
+                :to="{ name: item.name }"
+                :aria-label="item.label"
+                class="admin-nav-item flex items-center gap-3 rounded-control focus-visible:shadow-focus"
+                :class="[
+                  expanded ? 'px-3' : 'justify-center',
+                  active(item.name)
+                    ? 'bg-primary-subtle font-semibold text-link'
+                    : 'text-ink-secondary hover:bg-primary-subtle hover:text-link',
+                ]"
+              >
+                <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span v-if="expanded" class="text-body">{{ item.label }}</span>
+              </RouterLink>
+            </el-tooltip>
+          </template>
+        </template>
       </nav>
       <div class="shrink-0 border-t border-line" :class="expanded ? 'p-3' : 'py-2'">
         <div v-if="expanded" class="flex min-w-0 items-center gap-2 p-2">
@@ -167,15 +336,16 @@ onBeforeUnmount(() => {
             type="button"
             class="flex min-w-0 flex-1 items-center gap-2 rounded-control text-left focus-visible:shadow-focus"
             aria-label="个人资料"
-            @click="profile = true"
+            @click="openProfile"
           >
-            <UserAvatar :name="accountName" :identity="auth.user?.id ?? accountName" />
+            <UserAvatar :name="accountName" :identity="auth.user?.id ?? accountName" :photo="account.avatarUrl" />
             <span class="min-w-0 flex-1">
               <span class="block truncate text-body-sm font-semibold" :title="accountName">{{ accountName }}</span>
-              <small class="block text-caption text-ink-caption">管理员</small>
+              <small class="block text-caption text-ink-caption">{{ accountRole }}</small>
             </span>
           </button>
-          <el-tooltip content="退出登录" placement="top">
+          <!-- 悬浮提示不截获原生退出按钮的 Enter / Space，键盘与点击均走确认弹窗。 -->
+          <el-tooltip content="退出登录" placement="top" :trigger-keys="[]">
             <button
               type="button"
               aria-label="退出登录"
@@ -192,14 +362,14 @@ onBeforeUnmount(() => {
             <button
               type="button"
               class="grid h-11 w-11 place-items-center rounded-control text-link hover:bg-primary-subtle focus-visible:shadow-focus"
-              aria-label="管理员账号菜单"
+              :aria-label="accountRole + '账号菜单'"
               :disabled="loggingOut"
             >
               <Icon icon="ph:user-circle" class="h-6 w-6" aria-hidden="true" />
             </button>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item class="!max-w-56" @click="profile = true">
+                <el-dropdown-item class="!max-w-56" @click="openProfile">
                   <span class="truncate">{{ accountName }}</span>
                 </el-dropdown-item>
                 <el-dropdown-item divided @click="requestLogout">
@@ -214,27 +384,45 @@ onBeforeUnmount(() => {
     </aside>
 
     <div
-      class="admin-content-surface min-h-screen min-w-0 transition-[padding] duration-medium"
-      :class="expanded ? 'pl-sidebar' : 'pl-12 md:pl-mini'"
+      class="admin-content-surface min-h-screen min-w-0"
+      :class="[
+        dispatchMobileDetail || workerMobile ? '' : expanded ? 'pl-sidebar' : 'pl-12 md:pl-mini',
+        workerMobile && !mobileChat && 'pb-24',
+        !(route.name === 'admin-dispatch' && !wide) && 'transition-[padding] duration-medium',
+      ]"
     >
       <AdminHeader
+        v-if="!dispatchMobileDetail"
         :mobile="mobile"
         :expanded="expanded"
         :drawer-open="drawerOpen"
         :breadcrumb="breadcrumb"
         :category="route.name === 'admin-categories'"
+        :formal-emergency="formalEmergency"
+        :workspace="workerWorkspace ? 'worker' : 'admin'"
+        :worker-mobile-tabs="workerMobile"
+        :personal="!!personalPage"
         @toggle="toggle"
       />
-      <RouterView />
+      <RouterView v-slot="{ Component }">
+        <component :is="Component" :key="String($route.name)" />
+      </RouterView>
+      <MobileWorkspaceTabs v-if="workerMobile && !mobileChat" :items="mobileTabs" />
       <el-dialog v-model="profile" title="个人资料" class="reference-dialog" align-center>
         <template #header="{ titleId }"
-          ><AdminDialogHeading :id="titleId" title="个人资料" subtitle="校园报修管理台" icon="ph:user-circle"
+          ><AdminDialogHeading
+            :id="titleId"
+            title="个人资料"
+            :subtitle="workerWorkspace ? '校园报修维修工作区' : '校园报修管理台'"
+            icon="ph:user-circle"
         /></template>
         <div class="flex items-center gap-3 rounded-control bg-field p-4">
           <UserAvatar :name="accountName" :identity="auth.user?.id ?? accountName" />
           <div class="min-w-0 break-all">
             <strong>{{ accountName }}</strong>
-            <p class="text-body-sm text-ink-caption">系统管理员 · 校园报修管理台</p>
+            <p class="text-body-sm text-ink-caption">
+              {{ workerWorkspace && workerRole ? '维修工 · 校园报修工作区' : '系统管理员 · 校园报修管理台' }}
+            </p>
           </div>
         </div>
         <template #footer>
@@ -264,7 +452,21 @@ onBeforeUnmount(() => {
     </div>
 
     <el-drawer v-model="drawerOpen" title="校园报修" direction="ltr" size="240px">
-      <nav id="admin-mobile-nav" class="space-y-1" aria-label="移动端管理导航">
+      <nav id="admin-mobile-nav" class="space-y-1" :aria-label="workerWorkspace ? '移动端维修导航' : '移动端管理导航'">
+        <RouterLink
+          v-for="item in workspaceLinks"
+          :key="item.name"
+          :to="item.path"
+          :aria-current="route.name === item.name ? 'page' : active(item.name) ? 'location' : undefined"
+          class="flex min-h-11 items-center gap-3 rounded-control px-3 focus-visible:shadow-focus"
+          :class="
+            active(item.name)
+              ? 'bg-primary-subtle font-semibold text-link'
+              : 'text-ink-secondary hover:bg-primary-subtle'
+          "
+          @click="drawerOpen = false"
+          ><Icon :icon="item.icon" class="h-5 w-5" aria-hidden="true" />{{ item.label }}</RouterLink
+        >
         <RouterLink
           v-for="item in items"
           :key="item.name"
@@ -281,6 +483,19 @@ onBeforeUnmount(() => {
           <Icon :icon="item.icon" class="h-5 w-5" aria-hidden="true" />
           {{ item.label }}
         </RouterLink>
+        <RouterLink
+          v-for="item in personal"
+          :key="item.name"
+          :to="{ name: item.name }"
+          class="flex min-h-touch items-center gap-3 rounded-control px-3 focus-visible:shadow-focus"
+          :class="
+            active(item.name)
+              ? 'bg-primary-subtle font-semibold text-link'
+              : 'text-ink-secondary hover:bg-primary-subtle'
+          "
+          @click="drawerOpen = false"
+          ><Icon :icon="item.icon" class="h-5 w-5" aria-hidden="true" />{{ item.label }}</RouterLink
+        >
       </nav>
     </el-drawer>
   </div>

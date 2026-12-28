@@ -1,0 +1,42 @@
+{
+  "passed": false,
+  "proof": [
+    "桌面真实两工单，只有ALERT左侧标识且右栏无返回",
+    "真实维修工提交图文，报修人从本轮时间轴看到授权图文",
+    "真实返修后第二轮独立保存，双方旧轮和新轮不覆盖"
+  ],
+  "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: '工单详情' }).getByText('等待报修人确认')\nExpected: visible\nError: strict mode violation: getByRole('region', { name: '工单详情' }).getByText('等待报修人确认') resolved to 2 elements:\n    1) <p data-v-924a1bec=\"\" data-v-6c1a438c-s=\"\" class=\"font-semibold\">等待报修人确认</p> aka getByText('等待报修人确认', { exact: true })\n    2) <p data-v-657ad79f=\"\" class=\"mt-1 whitespace-pre-wrap text-body-sm text-ink-secondary\">Synthetic WORKER 87107 · 维修已完成，等待报修人确认；险情仍未解除，继续关…</p> aka getByText('Synthetic WORKER 87107 · 维修已完成，等待报修人确认；险情仍未解除，继续关联原工单跟踪')\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: '工单详情' }).getByText('等待报修人确认') with timeout 5000ms\n  - waiting for getByRole('region', { name: '工单详情' }).getByText('等待报修人确认')\n",
+  "requests": [
+    {
+      "path": "/api/worker/tasks/96131/complete",
+      "body": {
+        "version": 1,
+        "repairNote": "第一轮实际完工说明 96131",
+        "photoIds": [
+          "97127"
+        ]
+      }
+    },
+    {
+      "path": "/api/worker/tasks/96131/complete",
+      "body": {
+        "version": 3,
+        "repairNote": "第二轮实际完工说明 96131",
+        "photoIds": [
+          "97128"
+        ]
+      }
+    },
+    {
+      "path": "/api/worker/tasks/96132/complete",
+      "body": {
+        "version": 1,
+        "dangerCleared": false,
+        "caseId": "94132",
+        "caseVersion": 1,
+        "repairNote": "",
+        "photoIds": []
+      }
+    }
+  ]
+}

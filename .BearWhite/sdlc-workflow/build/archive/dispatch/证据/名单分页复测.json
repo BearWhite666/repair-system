@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-12-20T10:14:41.583Z",
+  "widths": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "dispatchE2E": 8,
+  "backendH2": {
+    "passed": 9,
+    "skipped": 1
+  },
+  "asserted": [
+    "single/partial/all page selection",
+    "clearing selection does not modify accounts",
+    "numbered page and page-size change use server total",
+    "API validates size and deterministically pages all workers",
+    "skills popup regression still passes"
+  ],
+  "evidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/名单分页/worker-directory-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/名单分页/worker-directory-768.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/名单分页/worker-directory-390.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/名单分页/worker-directory-320.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/名单分页/worker-directory-pagination-1440.png"
+  ]
+}

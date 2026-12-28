@@ -1,6 +1,7 @@
 import http from './http'
 import type { ApiResponse } from '@/types/auth'
 import type { Priority } from './report'
+import type { TicketPhoto } from './chat'
 
 export interface Order {
   id: string
@@ -13,11 +14,25 @@ export interface Order {
   priority: Priority
   status: string
   createdAt: string
+  version?: number
+  emergencyPhase?: 'ROUTING' | 'REVIEW' | 'ALERT'
+  emergencyCaseId?: string
+  emergencyCaseVersion?: number
 }
 export interface Detail extends Order {
   description: string
+  reporterName?: string
+  photographs?: TicketPhoto[]
+  chatAvailable?: boolean
+  repairEvidenceEnabled?: boolean
   slaDeadline: string
   assigneeName?: string
+  repairCompletedAt?: string | null
+  confirmationDueAt?: string | null
+  confirmedAt?: string | null
+  confirmationMethod?: 'MANUAL' | 'AUTO' | null
+  confirmationPaused?: boolean
+  canConfirm?: boolean
 }
 export interface Event {
   action: string
@@ -26,6 +41,7 @@ export interface Event {
   createdAt: string
   actorName: string
   remark?: string
+  repairEvidence?: { note: string | null; photographs: TicketPhoto[] }
 }
 export interface Page {
   result: { items: Order[]; total: number; page: number; size: number }
@@ -64,9 +80,42 @@ export function dateRange(day: string) {
 async function get<T>(path: string, params: object = {}) {
   return (await http.get<ApiResponse<T>>('/tickets' + path, { params: { ...params, scope: 'mine' } })).data.data
 }
-export const orders = (params: object) => get<Page>('', params)
+export type OrderBucket = 'active' | 'history'
+export const orders = (params: {
+  page?: number
+  size?: number
+  status?: string
+  categoryId?: string
+  from?: string
+  to?: string
+  bucket?: OrderBucket
+}) => get<Page>('', params)
+export const orderDetail = (id: string) => get<Detail>('/' + encodeURIComponent(id))
 export const orderDetails = (id: string) =>
-  Promise.all([get<Detail>('/' + encodeURIComponent(id)), get<Event[]>('/' + encodeURIComponent(id) + '/timeline')])
+  Promise.all([orderDetail(id), get<Event[]>('/' + encodeURIComponent(id) + '/timeline')])
+
+export const confirmOrder = (id: string, version: number) =>
+  http.post('/tickets/' + encodeURIComponent(id) + '/confirm', { version })
+
+/** 上传本轮返工照片，临时编号仅可用于对应工单和验收版本。 */
+export async function uploadReworkPhoto(id: string, version: number, file: File) {
+  const body = new FormData()
+  body.append('file', file)
+  const response = await http.post<ApiResponse<{ id: string }>>(
+    '/tickets/' + encodeURIComponent(id) + '/rework/uploads',
+    body,
+    { params: { version } },
+  )
+  const photoId = response.data.data.id
+  if (!/^[1-9]\d*$/.test(photoId)) throw new Error('上传响应无效，请重试。')
+  return photoId
+}
+export const reworkOrder = (id: string, version: number, reason: string, photoIds: string[] = []) =>
+  http.post('/tickets/' + encodeURIComponent(id) + '/rework', {
+    version,
+    reason,
+    ...(photoIds.length ? { photoIds } : {}),
+  })
 
 export function tagType(status: string) {
   if (status === 'COMPLETED') return 'success'

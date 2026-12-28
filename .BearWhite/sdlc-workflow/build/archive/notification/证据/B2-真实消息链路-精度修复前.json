@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "runAt": "2026-12-27T19:07:27.476542+08:00",
+  "isolation": {
+    "mysql": 11317,
+    "redis": 16397,
+    "appPorts": [
+      18081,
+      18082
+    ],
+    "rabbitVhost": "repair-notice-it-e2e-8d10eb462f8b",
+    "mode": "AMQP",
+    "syntheticOnly": true
+  },
+  "jarSha256": "ba81c47c2f0ec73f2c5bb3a9f1e1ac8317e04ca93f9cac60845fb8b5a37b2593",
+  "sourceManifestSha256": "653f065ca37b9dc128b0469afdb7258249e69f1e687b6f1c00927a4365b1ee71",
+  "results": [
+    {
+      "name": "migration HTTP projections, pagination, delta reset, exact authorized task",
+      "status": "PASS",
+      "evidence": {
+        "oldNoticeIds": [
+          "92002",
+          "92001"
+        ],
+        "foreignTaskDenied": [
+          404,
+          40401
+        ]
+      }
+    },
+    {
+      "name": "WS origin, first-frame auth, cross-node single-use ticket and forbidden subscription",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "actual assignment -> Outbox -> RabbitMQ -> database -> both nodes WS",
+      "status": "PASS",
+      "evidence": {
+        "recipientCount": 1,
+        "rev": "3",
+        "httpWaitMs": 281.0,
+        "totalObservedMs": 1625.0
+      }
+    },
+    {
+      "name": "single read, both-device convergence, idempotence, cross-account denial",
+      "status": "PASS",
+      "evidence": {
+        "otherReadDenied": [
+          404,
+          40401
+        ],
+        "otherTokenDenied": [
+          400,
+          40001
+        ]
+      }
+    },
+    {
+      "name": "read-all snapshot preserves subsequent message, repeated token is idempotent",
+      "status": "PASS",
+      "evidence": {
+        "olderAffected": 1,
+        "afterNewMessageUnread": 1,
+        "finalUnread": 0
+      }
+    },
+    {
+      "name": "offline HTTP delta recovery then WS reconnect",
+      "status": "PASS",
+      "evidence": {
+        "missedNotificationRecovered": true,
+        "cursor": "8"
+      }
+    },
+    {
+      "name": "true RabbitMQ duplicate after read does not mutate row or revision",
+      "status": "PASS",
+      "evidence": {
+        "publisherConfirmed": true,
+        "rows": 1
+      }
+    },
+    {
+      "name": "true malformed frame isolated to durable dead queue without feed mutation",
+      "status": "PASS",
+      "evidence": {
+        "deadBefore": 0,
+        "deadAfter": 1
+      }
+    },
+    {
+      "name": "repair completion and rework deliver to proper recipients; V10 deadline and original assignee conserved",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "withdrawn assignment degrades former recipient historical notice and denies worker detail (isolated fixture transfer)",
+      "status": "PASS",
+      "evidence": {
+        "formerDetailDenied": [
+          404,
+          40401
+        ]
+      }
+    },
+    {
+      "name": "revoked token closes realtime session and rejects HTTP",
+      "status": "PASS",
+      "evidence": {
+        "httpDenied": [
+          401,
+          40101
+        ]
+      }
+    }
+  ],
+  "sourceCount": 146,
+  "sourceMatchesRepoAtArchive": false,
+  "laterChangedSources": [
+    "src/main/java/edu/campus/repair/service/DispatchService.java",
+    "src/main/java/edu/campus/repair/service/NotificationDeliveryService.java"
+  ],
+  "archivedAt": "2026-12-27T19:09:08.790314+08:00",
+  "supportingFiles": {
+    "B2-消息链精度修复前全源指纹.json": "653f065ca37b9dc128b0469afdb7258249e69f1e687b6f1c00927a4365b1ee71",
+    "B2-隔离消息链测试.py": "d48116a8939ad3a42f6cc0fcf722bc4bfc2b6bdd400ba2de0423407bdb024da8",
+    "B2-隔离消息链RabbitProbe.java": "f0c34f1c78685b66b3947239655734fc07fa6ef781f622845a4eeda7a4d7efee"
+  },
+  "limits": [
+    "This records the exact tested snapshot before subsequent millisecond alignment patch. Rerun against final commitless source is separate.",
+    "Synthetic V10 fixture only; no production connection.",
+    "HTTP/WS/SQL and real AMQP grouped checks only, not full B4 or user acceptance.",
+    "One measured sample is not an NFR latency distribution.",
+    "No live broker shutdown/production notification mode change; unauthorized former assignee simulated through SQL fixture only.",
+    "Browser chain separately verified by frontend agent.",
+    "First run passed four groups but stopped on harness builtin shadowing; corrected harness and reset only its synthetic fixture before full pass."
+  ],
+  "sourceBuildLogSha256": "a6b25a61de44ccd42d268b58e9c613f4a566a49172bcb53ac1f835eb0d2c1472"
+}

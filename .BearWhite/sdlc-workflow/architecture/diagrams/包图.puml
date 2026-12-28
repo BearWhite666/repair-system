@@ -24,7 +24,7 @@ componentDiagram {
   arrow     { LineColor #000000; LineThickness 0.75 }
 }
 </style>
-title 包图：前端、Java 分层、Python AI（规划中）
+title 包图：前端、Java 分层、Python AI
 left to right direction
 
 component "repair-web（Vue 3 SPA）\nviews · components · api · ws\nstores · router · types\nstyles · assets" as WebPkg
@@ -40,11 +40,11 @@ package "repair-api（Java / Spring Boot 3）" as ApiPkg {
   component "config\nSecurityConfig · MybatisPlusConfig\nAppConfig" as Cfg
 }
 
-package "repair-ai（Python / FastAPI，规划中未初始化）" as AiPkg {
-  component "controller\nInternal API / SSE" as AiC
-  component "service\nagent（tools/rag、llm）\nkb_index（索引构建）" as AiS
-  component "mapper\nChroma / KB 索引客户端" as AiM
-  component "entity\n诊断 / FAQ / 工具调用模型" as AiE
+package "repair-ai（FastAPI + LangChain + LangGraph）" as AiPkg {
+  component "controller\n内部 HTTP / SSE（规划）" as AiC
+  component "service\nagent（triage、llm）\n规划：assistant、tools/rag、kb_index" as AiS
+  component "mapper\nChroma / KB 索引客户端（规划）" as AiM
+  component "entity\n诊断 / FAQ / 工具调用模型（规划）" as AiE
   component "common\nresponse · error · dto · security · safety" as AiCommon
   component "util\ntrace · text · JSON 日志" as AiU
   component "filter\n服务令牌校验" as AiF
@@ -54,9 +54,9 @@ package "repair-ai（Python / FastAPI，规划中未初始化）" as AiPkg {
 queue "RabbitMQ\n领域事件 / 通知\nKB 索引重建" as MQ
 
 WebPkg --> ApiPkg : HTTP/WS
-ApiPkg --> AiPkg : REST/SSE
-AiPkg ..> ApiPkg : KB 快照 / FAQ 兜底
-AiPkg ..> MQ : 订阅 KB 索引重建
+ApiPkg --> AiPkg : REST / SSE（规划）
+AiPkg ..> ApiPkg : KB 快照 / FAQ 兜底（规划）
+AiPkg ..> MQ : 订阅 KB 索引重建（规划）
 
 C --> S : 调用
 S --> M : 数据访问
@@ -79,7 +79,7 @@ legend bottom
   实线：调用/依赖；虚线：事件/快照
   逻辑模块 auth/users/category/ticket/report/... 是职责边界，不单独建物理包；
   代码按 controller → service → mapper → entity 落包；util/filter/config 横切；common 再分四包。
-  repair-ai 与 RabbitMQ 规划中（未初始化），包图保留目标结构；初始化时按功能设计落地。
+  repair-ai 已实现隔离险情分流；正式部署、诊断助手、知识库和 RabbitMQ 集成仍在规划。
   前端不直接访问 Python；Python 不直连 MySQL；业务写入只走 Java。
 endlegend
 

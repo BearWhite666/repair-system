@@ -79,6 +79,12 @@ test.describe('TC-auth-E-01 按角色直接进入工作区', () => {
   })
 })
 
+async function logoutReporter(page: Page) {
+  await page.getByRole('button', { name: '账号菜单' }).click()
+  await page.getByRole('menuitem', { name: '退出登录' }).click()
+  await expect(page).toHaveURL(/\/login$/)
+}
+
 test.describe('TC-auth-E-02 首登改密旅程', () => {
   test('首登先改密，再直接进入对应工作区，旧密码失效', async ({ page }) => {
     await login(page, 'first1')
@@ -94,14 +100,10 @@ test.describe('TC-auth-E-02 首登改密旅程', () => {
     await expect(page.locator('main').getByText('我要报修')).toBeVisible()
     await shot(page, 'E2E-E02-workspace-after-change')
 
-    await page.goto('/user/me')
-    await page.getByRole('button', { name: '退出登录' }).click()
-    await expect(page).toHaveURL(/\/login$/)
+    await logoutReporter(page)
     await login(page, 'first1', NEW_PASSWORD)
     await expect(page).toHaveURL(/\/user\/home$/)
-    await page.goto('/user/me')
-    await page.getByRole('button', { name: '退出登录' }).click()
-    await expect(page).toHaveURL(/\/login$/)
+    await logoutReporter(page)
     await login(page, 'first1')
     await expect(page.locator('main [role="alert"]')).toContainText('学号、工号或密码错误')
     await expect(page).toHaveURL(/\/login$/)

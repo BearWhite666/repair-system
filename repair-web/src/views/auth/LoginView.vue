@@ -173,11 +173,17 @@ async function submit() {
   background-color: var(--bx-color-field);
 }
 
-.login-form :deep(.el-form-item:not(.is-error) .el-input__wrapper:not(.is-focus)) {
+/* 覆盖浏览器自动填充底色，保留外层的聚焦和校验边框。 */
+.login-form :deep(.el-input__inner:is(:autofill, :-webkit-autofill)) {
+  box-shadow: var(--bx-shadow-input-autofill);
+  -webkit-text-fill-color: var(--bx-text-primary);
+}
+
+.login-form :deep(.el-form-item:not(.is-error, .is-success) .el-input__wrapper:not(.is-focus)) {
   box-shadow: var(--bx-shadow-input-hover);
 }
 
-.login-form :deep(.el-form-item:not(.is-error) .el-input__wrapper:not(.is-focus):hover) {
+.login-form :deep(.el-form-item:not(.is-error, .is-success) .el-input__wrapper:not(.is-focus):hover) {
   box-shadow: var(--bx-shadow-input-focus);
 }
 

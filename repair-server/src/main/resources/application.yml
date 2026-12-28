@@ -1,8 +1,8 @@
 spring:
   servlet:
     multipart:
-      max-file-size: 2MB
-      max-request-size: 3MB
+      max-file-size: 5MB
+      max-request-size: 6MB
   application:
     name: repair-api
   datasource:
@@ -14,6 +14,20 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    virtual-host: ${RABBITMQ_VIRTUAL_HOST:/}
+    username: ${RABBITMQ_USERNAME:}
+    password: ${RABBITMQ_PASSWORD:}
+    connection-timeout: 3s
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        prefetch: 8
   data:
     redis:
       host: ${REDIS_HOST:127.0.0.1}
@@ -32,6 +46,9 @@ server:
   port: 8080
 
 management:
+  health:
+    rabbit:
+      enabled: ${NOTIFICATION_RABBIT_HEALTH_ENABLED:false}
   endpoints:
     web:
       exposure:
@@ -54,3 +71,10 @@ app:
     admin-start-year: ${ADMIN_START_YEAR:0}
     admin-username: ${ADMIN_USERNAME:admin}
     admin-password: ${ADMIN_INITIAL_PASSWORD:Admin@12345}
+# 默认保留直接投递；实环境切换 AMQP 前须排空旧投递者并统一配置。
+notification:
+  delivery:
+    mode: ${NOTIFICATION_DELIVERY_MODE:DIRECT}
+  websocket:
+    # 仅精确来源，部署时限定为用户访问站点的 HTTPS Origin。
+    allowed-origins: ${NOTIFICATION_WS_ORIGINS:http://127.0.0.1:12636,http://localhost:12636}

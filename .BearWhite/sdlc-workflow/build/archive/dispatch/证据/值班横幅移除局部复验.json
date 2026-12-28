@@ -1,0 +1,238 @@
+{
+  "status": "PASS",
+  "feature": "dispatch",
+  "userInstruction": "2026-12-27 21:05 UTC+08，确认删除我的任务顶部险情值班任务横幅，仅去掉冗余入口",
+  "scope": "仅 WorkerTasksView.vue；原左侧有资格值班菜单、原角色授权、值班列表与工单内关联险情，以及完成维修与通知行为不变。真实隔离13/13，四宽亮暗任务/铃铛矩阵32图；未连接正式业务服务/数据库。",
+  "previousReport": {
+    "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/值班横幅移除前-UI验收.json",
+    "sha256": "a796bbcb162ac387f39c627ad5febbc74985c43476f8554ea97250b686dd8562"
+  },
+  "previousMarkdown": {
+    "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/值班横幅移除前-UI验收.md",
+    "sha256": "269a5c61356b4faf6f1ff4d174a4ab2c6d65b17feea806405292436e6d8227a2"
+  },
+  "sourceChange": {
+    "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+    "previousSha256": "b7014151a299ffdcaa820fd2ba637f6b280d459cdce217cf5f71ef4c5118cc6c",
+    "currentSha256": "34c7f19145bbb3716dec4d0c6a87fbf928a3ed66f7ac838324707d155540ba49"
+  },
+  "browser": {
+    "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/定向浏览器.json",
+    "sha256": "4b5c92bb21cf7591eaa58435665bfdb9b7f308f32e88c0df0ea0e80cf17556f5",
+    "stats": {
+      "startTime": "2026-12-27T13:06:45.076Z",
+      "duration": 19498.192000000003,
+      "expected": 13,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "baseUrl": "http://127.0.0.1:12639",
+    "backendIsolation": "127.0.0.1:1"
+  },
+  "evidence": [
+    ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/定向浏览器.json",
+    ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/对照结论.md",
+    ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/首轮夹具断言不符.json",
+    ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/静态检查.log"
+  ],
+  "replacedScreenshotReferences": [
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/dispatch/worker-tasks-1440.png",
+        "sha256": "c74f146d51816df6afce2a482d1f5efc877c41ddd39313932ea7ac2408b106aa"
+      },
+      "current": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-1440.png",
+        "sha256": "4a42db3b4a3da48b74e35f60b65fa17248493e8cb2a15acb5c1b7747b2c3181e"
+      }
+    },
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/dispatch/worker-tasks-768.png",
+        "sha256": "724660b3c8f3aa37edc28a3b2a95af06c18204aabe4eea1fd2ae32ca43698b04"
+      },
+      "current": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-768.png",
+        "sha256": "16ea84a320ee6025437450f1264f39958a8bae8af59f9877340a92da43415273"
+      }
+    },
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/dispatch/worker-tasks-390.png",
+        "sha256": "f4c4979312ceb6d3840edbaf2f7e095492bc92e38c0628c9f1b6891222568508"
+      },
+      "current": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-390.png",
+        "sha256": "7fa589ad228d671fed7076a6bb6f34edc9b191830e3230fdc188bd927e498686"
+      }
+    },
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "notices",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/dispatch/worker-notices-1440.png",
+        "sha256": "41aa4a5c6764a7d06f6b1b0bf25443c414ccb3ceb5a3dca323d09ef1c9f083fb"
+      },
+      "current": {
+        "state": "notices",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-1440.png",
+        "sha256": "b7c351011456a3222ca87492d2267223bfefdcfaae8861dd71b4c947b110a687"
+      }
+    },
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "notices",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/dispatch/worker-notices-768.png",
+        "sha256": "d43a27cc04c87aa0cd67ce82c86ab07a84255c9cee6c17437571287260da5c19"
+      },
+      "current": {
+        "state": "notices",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-768.png",
+        "sha256": "06e63fae33433b1a0c260ceb12054defa98ae4c0f79797e7cf2c99c4ba8c71e4"
+      }
+    },
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "notices",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/dispatch/worker-notices-390.png",
+        "sha256": "3a3ecae811c463ad1b3fbaa310cba0f24fb5a995ef8fd496cf08aea0140328c2"
+      },
+      "current": {
+        "state": "notices",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-390.png",
+        "sha256": "4657e04e8dadfe8843e5a4539781ffe5b1dd0212e3c3a16c1cc99e732543ae48"
+      }
+    },
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "detail-heading-auto-focus",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/视觉截图/task-heading-no-outline-1440.png",
+        "sha256": "d226fddb1f6cd32aab4b4a587991ff7a0ca7933f95fe6b802fe9f80f24bba51d"
+      },
+      "current": {
+        "state": "detail-heading-auto-focus",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-heading-no-outline-1440.png",
+        "sha256": "58a326a5387d84aca86cb3b4bd57f21f2f79eb423919e0311ad085461d23e604"
+      }
+    },
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "detail-heading-auto-focus",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/视觉截图/task-heading-no-outline-390.png",
+        "sha256": "00a3352ba75bc8a19207978e2de2138c97732055e5af680cb8789e13eebb4b7a"
+      },
+      "current": {
+        "state": "detail-heading-auto-focus",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-heading-no-outline-390.png",
+        "sha256": "4164f4d043c4e5827ef973cacc697569b52f16b2dc3bcd8f0e0732e6a1175eb8"
+      }
+    },
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "detail-action-keyboard-focus",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/视觉截图/task-button-keyboard-focus-1440.png",
+        "sha256": "960881e815d6b6d4b10a6e733dc9dd19b015e90f73c6283de9424d9a30f9e147"
+      },
+      "current": {
+        "state": "detail-action-keyboard-focus",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-button-keyboard-focus-1440.png",
+        "sha256": "9783c0aec37af3249751a90611354f5a04ad9e168ff8d5247e8d23e483799c85"
+      }
+    },
+    {
+      "kind": "shots",
+      "previous": {
+        "state": "detail-action-keyboard-focus",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/视觉截图/task-button-keyboard-focus-390.png",
+        "sha256": "04e3befc8aa79415f7c15ec84158ca11cce5a673ed761c699a4e130c405befcf"
+      },
+      "current": {
+        "state": "detail-action-keyboard-focus",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-button-keyboard-focus-390.png",
+        "sha256": "03e89034a2c7d0dbd64b403fa48ca2f3a14bc55131cfb96aaaae1ad44ce1ec31"
+      }
+    },
+    {
+      "kind": "responsiveExtra",
+      "previous": {
+        "state": "default",
+        "width": 320,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/dispatch/worker-tasks-320.png",
+        "sha256": "6144a97f38836fb4ac0dfb3bb86f5d73720f7ab98f619c3e0f750282b00adca6"
+      },
+      "current": {
+        "state": "default",
+        "width": 320,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-320.png",
+        "sha256": "9de1eecf8a45d61fcb4ce45319f39d0af935d10d9ee296422bf7a375462e8eea"
+      }
+    },
+    {
+      "kind": "responsiveExtra",
+      "previous": {
+        "state": "notices",
+        "width": 320,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-worker-detail/dispatch/worker-notices-320.png",
+        "sha256": "eba53c5d8b0847df40ae1affd7d0a5e3a7e6c0d5ea5f0b1564c05979b9ba3eb2"
+      },
+      "current": {
+        "state": "notices",
+        "width": 320,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-320.png",
+        "sha256": "315b8cde1f16b584c85facb4b6bbc0f063b10ebea6ef48d0d3bd34f1e8971387"
+      }
+    }
+  ],
+  "newBannerState": [
+    {
+      "state": "duty-banner-removed",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-without-duty-banner-1440.png",
+      "sha256": "21f70b3c11f31fc6bf021aef4b8b84e4d2a3a5fef31fe23ababfb51388da7283"
+    },
+    {
+      "state": "duty-banner-removed",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-without-duty-banner-390.png",
+      "sha256": "a33fc6c9f6fd49eb869d029cb46a55c42aa691b9ee64b35e6cda6c4c9a630a4d"
+    }
+  ],
+  "unchangedHistoricalScreenshotScope": "forbidden 及旧普通维修工完成维修选择/关联状态的夹具为无值班资格，不渲染被删横幅；原图与原验收记录留存。独立新用例重新验证正常/险情完成、失败重试和普通/值班/工单内关联入口。",
+  "historicalAcceptanceUnchanged": true,
+  "personalAcceptanceNotClaimed": true
+}

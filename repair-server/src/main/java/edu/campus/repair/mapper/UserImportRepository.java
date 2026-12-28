@@ -18,7 +18,7 @@ public class UserImportRepository {
     public record Work(Job job, Actor actor, String hash, byte[] payload) { }
 
     private static final String VIEW = """
-            SELECT id,status,total,processed,success,failed,total-processed AS unprocessed,trace_id
+            SELECT id,status,total,processed,success,failed,total-processed AS unprocessed,trace_id,created_at
             FROM user_import_job
             """;
     private final JdbcClient jdbc;
@@ -49,13 +49,13 @@ public class UserImportRepository {
 
     /** Lock the job state for one atomic row result. */
     public Job lock(String id) {
-        return jdbc.sql(VIEW + " WHERE id=:id FOR UPDATE").param("id", id).query(Job.class).single();
+        return jdbc.sql(VIEW + " WHERE id=:id FOR UPDATE").param("id", id).query(this::job).single();
     }
 
     /** One caller-owned job. */
     public Optional<Job> find(String id, long actor) {
         return jdbc.sql(VIEW + " WHERE id=:id AND actor_user_id=:actor")
-                .param("id", id).param("actor", actor).query(Job.class).optional();
+                .param("id", id).param("actor", actor).query(this::job).optional();
     }
 
     /** List jobs owned by the caller. */
@@ -63,7 +63,7 @@ public class UserImportRepository {
         long count = jdbc.sql("SELECT COUNT(*) FROM user_import_job WHERE actor_user_id=:actor")
                 .param("actor", actor).query(Long.class).single();
         var items = jdbc.sql(VIEW + " WHERE actor_user_id=:actor ORDER BY created_at DESC,id DESC LIMIT :s OFFSET :o")
-                .param("actor", actor).param("s", size).param("o", ((long) page - 1) * size).query(Job.class).list();
+                .param("actor", actor).param("s", size).param("o", ((long) page - 1) * size).query(this::job).list();
         return new PageResult<>(items, count, page, size);
     }
 
@@ -109,13 +109,19 @@ public class UserImportRepository {
                 .param("cutoff", java.sql.Timestamp.from(cutoff)).update();
     }
 
-    /** Convert durable queue state to internal job data. */
-    private Work work(java.sql.ResultSet rs, int ignored) throws java.sql.SQLException {
+    /** 统一读取导入任务投影，使用数据库已有时间，不推断任务创建时间。 */
+    private Job job(java.sql.ResultSet rs, int ignored) throws java.sql.SQLException {
         int total = rs.getInt("total");
         int processed = rs.getInt("processed");
+        return new Job(rs.getString("id"), rs.getString("status"), total, processed,
+                rs.getInt("success"), rs.getInt("failed"), total - processed, rs.getString("trace_id"),
+                rs.getTimestamp("created_at").toInstant());
+    }
+
+    /** 将持久队列行转换为内部工作数据，复用只读任务投影。 */
+    private Work work(java.sql.ResultSet rs, int ignored) throws java.sql.SQLException {
         String trace = rs.getString("trace_id");
-        return new Work(new Job(rs.getString("id"), rs.getString("status"), total, processed,
-                rs.getInt("success"), rs.getInt("failed"), total - processed, trace),
+        return new Work(job(rs, ignored),
                 new Actor(rs.getLong("actor_user_id"), rs.getString("client_ip"), rs.getString("user_agent"), trace),
                 rs.getString("file_hash"), rs.getBytes("payload"));
     }

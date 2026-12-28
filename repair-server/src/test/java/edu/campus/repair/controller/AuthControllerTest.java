@@ -135,7 +135,8 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.code").value(0))
                 .andExpect(jsonPath("$.data.username").value("reporter1"))
                 .andExpect(jsonPath("$.data.displayName").value("张三"))
-                .andExpect(jsonPath("$.data.roles[0]").value("REPORTER"));
+                .andExpect(jsonPath("$.data.roles[0]").value("REPORTER"))
+                .andExpect(jsonPath("$.data.profileEnabled").value(true));
     }
 
     /**
@@ -175,7 +176,8 @@ class AuthControllerTest {
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(0))
-                .andExpect(jsonPath("$.data.user.mustChangePassword").value(false));
+                .andExpect(jsonPath("$.data.user.mustChangePassword").value(false))
+                .andExpect(jsonPath("$.data.user.profileEnabled").value(true));
     }
 
     /**
@@ -348,6 +350,7 @@ class AuthControllerTest {
                         .content(objectMapper.writeValueAsString(new LoginRequest(testNumber(username), password))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data.user.profileEnabled").value(true))
                 .andReturn()
                 .getResponse()
                 .getContentAsString();

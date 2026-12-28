@@ -1,0 +1,32 @@
+{
+  "mode": "Edge with synthetic API fixtures",
+  "recordedAt": "2026-12-20T09:50:55.945Z",
+  "widths": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "optionCount": 44,
+  "dispatchE2E": 8,
+  "unit": 52,
+  "asserted": [
+    "menu scrolls internally, search narrows results",
+    "summary shows first two and remaining count, no height change",
+    "existing selected skills preserved on save",
+    "retired skills not silently removed",
+    "cancel does not submit and restores removed building",
+    "skill and max load aligned on desktop",
+    "building section full width with selected rows"
+  ],
+  "evidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/技能多选-实测/worker-setup-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/技能多选-实测/worker-skills-open-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/技能多选-实测/worker-setup-768.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/技能多选-实测/worker-skills-open-768.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/技能多选-实测/worker-setup-390.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/技能多选-实测/worker-skills-open-390.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/技能多选-实测/worker-setup-320.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/技能多选-实测/worker-skills-open-320.png"
+  ]
+}

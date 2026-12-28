@@ -1,0 +1,1027 @@
+{
+  "scope": "isolated real Edge, all HTTP/WS synthetic, no production; role/routing/navigation ownership and old admin/reporter surfaces",
+  "origin": "http://127.0.0.1:5205",
+  "browser": "159.0.4402.78",
+  "results": [
+    {
+      "label": "worker-landing",
+      "roles": [
+        "WORKER"
+      ],
+      "cap": true,
+      "start": "/",
+      "expected": "/worker/tasks",
+      "workspace": "worker",
+      "menuDuty": true,
+      "width": 1440,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-landing-workspace.png",
+          "sha256": "e882e00e8be7bc7ce33c0feaea491a977df4d69aefd868806168d55af6ea4776"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-landing-notification.png",
+          "sha256": "02a0609e154fdd2853669cea042a301e7d0dd9038908a81d0c771e42cacb754c"
+        }
+      ],
+      "geometry": {
+        "viewport": 1440,
+        "document": 1425
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "worker-no-duty",
+      "roles": [
+        "WORKER"
+      ],
+      "cap": false,
+      "start": "/worker/tasks",
+      "expected": "/worker/tasks",
+      "workspace": "worker",
+      "menuDuty": false,
+      "width": 1440,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-no-duty-workspace.png",
+          "sha256": "8db74e8157c17413c82c21c700f614b3824068e78af022cd0d76ca1f983c2081"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-no-duty-notification.png",
+          "sha256": "418d69f98b2ae639f0d363bac3545c889b3be491535371b500e90c6b5e02834a"
+        }
+      ],
+      "geometry": {
+        "viewport": 1440,
+        "document": 1425
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "worker-cap-error",
+      "roles": [
+        "WORKER"
+      ],
+      "cap": "error",
+      "start": "/worker/tasks",
+      "expected": "/worker/tasks",
+      "workspace": "worker",
+      "menuDuty": false,
+      "width": 390,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "drawer",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-cap-error-drawer.png",
+          "sha256": "79c42fbd0efcff4788aa240a6472cd289b9beaaf8a65fa587e84f261f9fc42ba"
+        },
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-cap-error-workspace.png",
+          "sha256": "db770ac5609b72bcc5b33e0a45c3332181236b4d3310cf83c427719dd1826e3c"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-cap-error-notification.png",
+          "sha256": "49d82c7797cb4c74d794f4dacff1b93c5519ceb142dfda5272cf9c0bde8cf1ad"
+        }
+      ],
+      "geometry": {
+        "viewport": 390,
+        "document": 375
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "worker-duty-deeplink",
+      "roles": [
+        "WORKER"
+      ],
+      "cap": true,
+      "start": "/duty/emergencies?event=88",
+      "expected": "/duty/emergencies",
+      "workspace": "worker",
+      "menuDuty": true,
+      "width": 390,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "drawer",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-duty-deeplink-drawer.png",
+          "sha256": "00d85ca3d7d6c2eac86ff9813fa69e98aeda173a7a6f09ddff55d99ac0f6a62b"
+        },
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-duty-deeplink-workspace.png",
+          "sha256": "2a465b75e089ae956ceb632e9c668806fc947535f449851385f39c26e270a990"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-duty-deeplink-notification.png",
+          "sha256": "18dc54fccc499c58f22f1f843a426d8dc6f5bc0d806b7a1d1cab3d665870c8dd"
+        }
+      ],
+      "geometry": {
+        "viewport": 390,
+        "document": 375
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/me/emergencies",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/emergencies/88",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "worker-duty-noauth",
+      "roles": [
+        "WORKER"
+      ],
+      "cap": false,
+      "start": "/duty/emergencies?event=88",
+      "expected": "/worker/tasks",
+      "workspace": "worker",
+      "menuDuty": false,
+      "width": 1440,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-duty-noauth-workspace.png",
+          "sha256": "8db74e8157c17413c82c21c700f614b3824068e78af022cd0d76ca1f983c2081"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-duty-noauth-notification.png",
+          "sha256": "418d69f98b2ae639f0d363bac3545c889b3be491535371b500e90c6b5e02834a"
+        }
+      ],
+      "geometry": {
+        "viewport": 1440,
+        "document": 1425
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "worker-duty-failed-cap",
+      "roles": [
+        "WORKER"
+      ],
+      "cap": "error",
+      "start": "/duty/emergencies?event=88",
+      "expected": "/worker/tasks",
+      "workspace": "worker",
+      "menuDuty": false,
+      "width": 320,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "drawer",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-duty-failed-cap-drawer.png",
+          "sha256": "da3ef7217c4230e31f8f1e3892bf407b6dd0431b4bbad0134bb190dd9cb32a3a"
+        },
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-duty-failed-cap-workspace.png",
+          "sha256": "a4d04a7211fe52fea5ab6d2648a2e49f7a7cd47fa8a9fe16cab5e58314e65edc"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-duty-failed-cap-notification.png",
+          "sha256": "4fc9599510a00bde443e844b92262bbfbaa9df7eaf494a7bdef3859b398d3715"
+        }
+      ],
+      "geometry": {
+        "viewport": 320,
+        "document": 305
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "worker-admin-forbidden",
+      "roles": [
+        "WORKER"
+      ],
+      "cap": true,
+      "start": "/admin/categories",
+      "expected": "/worker/tasks",
+      "workspace": "worker",
+      "menuDuty": true,
+      "width": 768,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-admin-forbidden-workspace.png",
+          "sha256": "1748d08dc1a14ae1bfbdbafbf4266859cbdb6f5f8f352170b211dd4b70668dd7"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/worker-admin-forbidden-notification.png",
+          "sha256": "8c440e814a58e588c63d866b122ff9711935dac42a0bc52f7681139bd2d5594d"
+        }
+      ],
+      "geometry": {
+        "viewport": 768,
+        "document": 753
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "admin-landing",
+      "roles": [
+        "ADMIN"
+      ],
+      "cap": true,
+      "start": "/",
+      "expected": "/admin/categories",
+      "workspace": "admin",
+      "width": 1440,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/admin-landing-workspace.png",
+          "sha256": "c072323fe77ddef4e742050897cb59556e1761fbf9a1e1f104b66ee2e25eda39"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/admin-landing-notification.png",
+          "sha256": "b45a54d54bb09ca5d968316e89789218d0d934e211eabd445aeba43e92ced8e6"
+        }
+      ],
+      "geometry": {
+        "viewport": 1440,
+        "document": 1425
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/categories",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "admin-worker-denied",
+      "roles": [
+        "ADMIN"
+      ],
+      "cap": true,
+      "start": "/worker/tasks?ticket=77",
+      "expected": "/admin/categories",
+      "workspace": "admin",
+      "width": 390,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/admin-worker-denied-workspace.png",
+          "sha256": "98d41ba87bafbebdc3417f515df787db7cdde6e26d8295f83a4313804f17a1b8"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/admin-worker-denied-notification.png",
+          "sha256": "a0fce73bf5994dc88302a418d4d2a204d9c7178a3d206fee9807315a41c4461c"
+        }
+      ],
+      "geometry": {
+        "viewport": 390,
+        "document": 375
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/categories",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "admin-duty-denied",
+      "roles": [
+        "ADMIN"
+      ],
+      "cap": true,
+      "start": "/duty/emergencies?event=88",
+      "expected": "/admin/categories",
+      "workspace": "admin",
+      "width": 1440,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/admin-duty-denied-workspace.png",
+          "sha256": "16c6203e781aed8439f3c55897a9205a1b40b70078276d911c489484adbbe813"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/admin-duty-denied-notification.png",
+          "sha256": "2fc248caadc8e2b66de108bf9285f2f10b5e98ff061103de6984dbab1fd1ad83"
+        }
+      ],
+      "geometry": {
+        "viewport": 1440,
+        "document": 1425
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/categories",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "dual-landing",
+      "roles": [
+        "ADMIN",
+        "WORKER"
+      ],
+      "cap": true,
+      "start": "/",
+      "expected": "/admin/categories",
+      "workspace": "admin",
+      "width": 1440,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/dual-landing-workspace.png",
+          "sha256": "16c6203e781aed8439f3c55897a9205a1b40b70078276d911c489484adbbe813"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/dual-landing-notification.png",
+          "sha256": "2fc248caadc8e2b66de108bf9285f2f10b5e98ff061103de6984dbab1fd1ad83"
+        }
+      ],
+      "geometry": {
+        "viewport": 1440,
+        "document": 1425
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/categories",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/users/imports",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "dual-worker-context",
+      "roles": [
+        "ADMIN",
+        "WORKER"
+      ],
+      "cap": true,
+      "start": "/worker/tasks?ticket=77",
+      "expected": "/worker/tasks",
+      "workspace": "worker",
+      "menuDuty": true,
+      "width": 1440,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/dual-worker-context-workspace.png",
+          "sha256": "3a9d6f6fffd2a53c1116a6fcfb60dc2bb012590cc36bbe16754f8e4a6004d070"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/dual-worker-context-notification.png",
+          "sha256": "e1dcf1f9a1995af8045e4194e6de53698da7e95d483f2ae5f4800c94e35c6b58"
+        }
+      ],
+      "geometry": {
+        "viewport": 1440,
+        "document": 1425
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/me/duty",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/tasks",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/worker/tasks/77",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "dual-duty-context",
+      "roles": [
+        "ADMIN",
+        "WORKER"
+      ],
+      "cap": true,
+      "start": "/duty/emergencies?event=88",
+      "expected": "/duty/emergencies",
+      "workspace": "worker",
+      "menuDuty": true,
+      "width": 390,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "drawer",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/dual-duty-context-drawer.png",
+          "sha256": "838d482302c75d59ea7d6465f18fe121315acb7fb0ece2555a680f891ef637d4"
+        },
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/dual-duty-context-workspace.png",
+          "sha256": "704c369af0bca51a49f3f8a43080fd6868d9d107628b7ae788d0357520b8620a"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/dual-duty-context-notification.png",
+          "sha256": "3c601bf6193474b920206a8dc2bf19215da2f6858469e11b44f977a2c4d7ed3f"
+        }
+      ],
+      "geometry": {
+        "viewport": 390,
+        "document": 375
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/emergencies/capability",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/emergencies",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/admin/emergencies/88",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "reporter-landing",
+      "roles": [
+        "REPORTER"
+      ],
+      "cap": false,
+      "start": "/",
+      "expected": "/user/home",
+      "workspace": "reporter",
+      "width": 1440,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/reporter-landing-workspace.png",
+          "sha256": "9f58ad074b7cfb810df6062cff476c30b5f79bc6ff49dcb8ea4a21a5213e35a9"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/reporter-landing-notification.png",
+          "sha256": "a0e4cbfbc77e08d9cd405af6abf2450eb909454d888a6a929c597a45886022e2"
+        }
+      ],
+      "geometry": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "reporter-worker-denied",
+      "roles": [
+        "REPORTER"
+      ],
+      "cap": true,
+      "start": "/worker/tasks?ticket=77",
+      "expected": "/user/home",
+      "workspace": "reporter",
+      "width": 390,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/reporter-worker-denied-workspace.png",
+          "sha256": "93da54f944bd4eb9d178a2a1840470c23e4350a180fe995ca25a9a338915f009"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/reporter-worker-denied-notification.png",
+          "sha256": "9cfa80baf24f0247dd5eba6a6006eacd3c1a348098101b9d863ae41600adb7a1"
+        }
+      ],
+      "geometry": {
+        "viewport": 390,
+        "document": 390
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "label": "reporter-duty-denied",
+      "roles": [
+        "REPORTER"
+      ],
+      "cap": true,
+      "start": "/duty/emergencies?event=88",
+      "expected": "/user/home",
+      "workspace": "reporter",
+      "width": 1440,
+      "passed": true,
+      "shots": [
+        {
+          "tag": "workspace",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/reporter-duty-denied-workspace.png",
+          "sha256": "a73119dd1d9e1fdd6008b5d494b623a1c6c49451fda0c9b0b9343b4d14053528"
+        },
+        {
+          "tag": "notification",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-screens/reporter-duty-denied-notification.png",
+          "sha256": "f4945456d9e3e3d48e0610489e42ea7f821f1b68439fde046ed3975bf2621458"
+        }
+      ],
+      "geometry": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "requests": [
+        {
+          "path": "/api/auth/me",
+          "method": "GET"
+        },
+        {
+          "path": "/api/tickets",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/ws-ticket",
+          "method": "POST"
+        },
+        {
+          "path": "/api/notifications/changes",
+          "method": "GET"
+        },
+        {
+          "path": "/api/notifications/feed",
+          "method": "GET"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3327 @@
+{
+  "feature": "users",
+  "run": "V15-static-legacy-retry-20261228",
+  "startedAt": "2026-12-28T03:17:52.546Z",
+  "environment": {
+    "api": "isolated deterministic synthetic responses, no real backend or user credentials",
+    "browser": "Microsoft Edge",
+    "origin": "http://127.0.0.1:12517",
+    "version": "159.0.4402.78"
+  },
+  "shots": [
+    {
+      "route": "/admin/users/import",
+      "state": "history-dark",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/users/证据/视觉截图/V15-static-legacy-retry-20261228/admin-users-import-history-dark-1440.png",
+      "sha256": "71ed0a4ae21c408e1968f23247df9e2ccca665b154e9a1edf67c8923a52d3d51",
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1425,
+        "height": 960,
+        "icons": 16,
+        "contrast": [
+          {
+            "text": "校园报修",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 16.34,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "管理控制台",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "工作空间",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "工作台",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "15px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "工单管理",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "15px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "调度安排",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 12.3,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "系统管理",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "用户管理",
+            "color": "rgb(164, 208, 255)",
+            "background": [
+              34,
+              61,
+              96
+            ],
+            "ratio": 6.85,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "故障分类",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 12.3,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "陈明",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 16.34,
+            "fontSize": "13px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "管理员",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "系统管理",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              17,
+              20,
+              28
+            ],
+            "ratio": 12.73,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户管理 / 导入用户",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              17,
+              20,
+              28
+            ],
+            "ratio": 9.51,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "导入用户",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              17,
+              20,
+              28
+            ],
+            "ratio": 16.91,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "批量添加用户，查看每次导入的处理结果。",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              17,
+              20,
+              28
+            ],
+            "ratio": 12.73,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "返回用户管理",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              45,
+              50,
+              62
+            ],
+            "ratio": 11.78,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "批量导入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "我的导入记录",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "1 条",
+            "color": "rgb(203, 213, 225)",
+            "background": [
+              50.56,
+              57.16,
+              70.6
+            ],
+            "ratio": 7.78,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "刷新",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              45,
+              50,
+              62
+            ],
+            "ratio": 11.78,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "任务编号",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "状态",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "已处理",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "导入结果",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "操作",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "20261218",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "处理完成",
+            "color": "rgb(74, 222, 128)",
+            "background": [
+              32.32,
+              62.599999999999994,
+              56.199999999999996
+            ],
+            "ratio": 6.61,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "2 / 2",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "成功 1",
+            "color": "rgb(74, 222, 128)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 8.79,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "失败 1",
+            "color": "rgb(248, 113, 113)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 5.54,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "查看结果",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              45,
+              50,
+              62
+            ],
+            "ratio": 11.78,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "共 1 条",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 10.6,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "1",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users/import",
+      "state": "detail-dark",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/users/证据/视觉截图/V15-static-legacy-retry-20261228/admin-users-import-detail-dark-1440.png",
+      "sha256": "76bd64abbe3e72537830bfc7c8e2b2f19aba8866240f1e5370e758b9bfc8ae37",
+      "geometry": {
+        "controls": [],
+        "viewport": 1440,
+        "scrollWidth": 1425,
+        "height": 960,
+        "icons": 16,
+        "contrast": [
+          {
+            "text": "校园报修",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 16.34,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "管理控制台",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "工作空间",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "工作台",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "15px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "工单管理",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "15px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "调度安排",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 12.3,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "系统管理",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "用户管理",
+            "color": "rgb(164, 208, 255)",
+            "background": [
+              34,
+              61,
+              96
+            ],
+            "ratio": 6.85,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "故障分类",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 12.3,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "陈明",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 16.34,
+            "fontSize": "13px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "管理员",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              20.808,
+              23.759999999999998,
+              31.631999999999998
+            ],
+            "ratio": 9.19,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "系统管理",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              17,
+              20,
+              28
+            ],
+            "ratio": 12.73,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户管理 / 导入用户",
+            "color": "rgb(176, 187, 206)",
+            "background": [
+              17,
+              20,
+              28
+            ],
+            "ratio": 9.51,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "导入用户",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              17,
+              20,
+              28
+            ],
+            "ratio": 16.91,
+            "fontSize": "33px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "批量添加用户，查看每次导入的处理结果。",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              17,
+              20,
+              28
+            ],
+            "ratio": 12.73,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "返回用户管理",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              45,
+              50,
+              62
+            ],
+            "ratio": 11.78,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "批量导入",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "我的导入记录",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "18px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "1 条",
+            "color": "rgb(203, 213, 225)",
+            "background": [
+              50.56,
+              57.16,
+              70.6
+            ],
+            "ratio": 7.78,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "刷新",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              45,
+              50,
+              62
+            ],
+            "ratio": 11.78,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "任务编号",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "状态",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "已处理",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "导入结果",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "操作",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "20261218",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "处理完成",
+            "color": "rgb(74, 222, 128)",
+            "background": [
+              32.32,
+              62.599999999999994,
+              56.199999999999996
+            ],
+            "ratio": 6.61,
+            "fontSize": "12px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "2 / 2",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "成功 1",
+            "color": "rgb(74, 222, 128)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 8.79,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "失败 1",
+            "color": "rgb(248, 113, 113)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 5.54,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "查看结果",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              45,
+              50,
+              62
+            ],
+            "ratio": 11.78,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "共 1 条",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 10.6,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "1",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "导入结果",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "20261218-import-01",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 10.6,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "·",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 10.6,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "处理完成",
+            "color": "rgb(74, 222, 128)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 8.79,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "· 2/2",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 10.6,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "成功",
+            "color": "rgb(74, 222, 128)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 7.46,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "1",
+            "color": "rgb(74, 222, 128)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 7.46,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "失败",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "1",
+            "color": "rgb(248, 113, 113)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 4.7,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "未处理",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "0",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 11.94,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "修正失败行后，仅重新导入这些行。",
+            "color": "rgb(251, 191, 36)",
+            "background": [
+              66.08,
+              56.36,
+              42.919999999999995
+            ],
+            "ratio": 6.84,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "逐行结果",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "只看失败行",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 10.6,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "行号",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "状态",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "结果详情",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              43,
+              49,
+              64
+            ],
+            "ratio": 8.99,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "2",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "成功",
+            "color": "rgb(74, 222, 128)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 8.79,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "2026031700001",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "3",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "失败",
+            "color": "rgb(248, 113, 113)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 5.54,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "四位组织代码无效或未启用",
+            "color": "rgb(244, 245, 250)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 14.07,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "共 2 条",
+            "color": "rgb(208, 215, 228)",
+            "background": [
+              32,
+              37,
+              49
+            ],
+            "ratio": 10.6,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "1",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "conflict",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/users/证据/视觉截图/V15-static-legacy-retry-20261228/admin-users-conflict-768.png",
+      "sha256": "98396c3d8ea9fa99453499db8db80b0083b53965628c9fc19c6dba488796a319",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": [
+              4.07,
+              4.59
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          }
+        ],
+        "viewport": 768,
+        "scrollWidth": 753,
+        "height": 960,
+        "icons": 27,
+        "contrast": [
+          {
+            "text": "系统管理",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              250.98319999999998,
+              250.98319999999998,
+              252.9832
+            ],
+            "ratio": 8.76,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户管理",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              250.98319999999998,
+              250.98319999999998,
+              252.9832
+            ],
+            "ratio": 5.34,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户管理",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 16.23,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "1",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              235,
+              235,
+              239
+            ],
+            "ratio": 4.64,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "导入记录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "批量导入",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              236,
+              236,
+              240
+            ],
+            "ratio": 14.28,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新建用户",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "全部用户",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "学生",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "教职工",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "维修人员",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "管理员",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "全部组织",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "账号状态",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "列设置",
+            "color": "rgb(0, 103, 203)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 5.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              246,
+              246,
+              248
+            ],
+            "ratio": 5.11,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "林夏",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "2026031700001",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "信息学院",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学生",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "正常",
+            "color": "rgb(21, 128, 61)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.02,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "未登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "编辑",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              243,
+              244,
+              246
+            ],
+            "ratio": 8.23,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "重置密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              243,
+              244,
+              246
+            ],
+            "ratio": 8.23,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "禁用",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              243,
+              244,
+              246
+            ],
+            "ratio": 5.88,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "共 1 位用户",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 5.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "10 条 / 页",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "1",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "编辑用户",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 15.71,
+            "fontSize": "19px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "学号或工号不可修改",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 5.15,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "资料已更新，请刷新后重试",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 6.04,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "姓名",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号或工号",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学生",
+            "color": "rgb(71, 85, 105)",
+            "background": [
+              233,
+              239,
+              248
+            ],
+            "ratio": 6.56,
+            "fontSize": "13px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "2026031700001",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 15.71,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户名",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "电话",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "所属院系",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "信息学院 / 信息学院（0317）",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 15.49,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "楼栋",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "一号楼",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 15.49,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "原楼栋未匹配，未修改时保留。",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "权限角色",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "报修人",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 15.49,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "决定此账号在系统中可执行的操作。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 5.15,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "取消",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              233,
+              235,
+              240
+            ],
+            "ratio": 14.11,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "保存",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              0.416549,
+              0.836784
+            ],
+            "ratio": 20.95,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "error",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/users/证据/视觉截图/V15-static-legacy-retry-20261228/admin-users-error-390.png",
+      "sha256": "09b984ef345ec3010c7c391c8ba0654fffde07c19fba266c100f85ad347e7c4e",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": [
+              4.07,
+              4.59
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 375,
+        "height": 844,
+        "icons": 19,
+        "contrast": [
+          {
+            "text": "系统管理",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              250.98319999999998,
+              250.98319999999998,
+              252.9832
+            ],
+            "ratio": 8.76,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户管理",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 16.23,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "0",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              235,
+              235,
+              239
+            ],
+            "ratio": 4.64,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "导入记录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "批量导入",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              236,
+              236,
+              240
+            ],
+            "ratio": 14.28,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新建用户",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "全部用户",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "学生",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "教职工",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "维修人员",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "管理员",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "全部组织",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "账号状态",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "列设置",
+            "color": "rgb(0, 103, 203)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 5.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "暂时无法加载用户列表",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 6.47,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "重试",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              233,
+              235,
+              240
+            ],
+            "ratio": 14.11,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "disabled",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/users/证据/视觉截图/V15-static-legacy-retry-20261228/admin-users-disabled-390.png",
+      "sha256": "624ff737c15636af3de8e63409250d90fc35619318c763796d9271b75f89f536",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": [
+              4.07,
+              4.59
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 375,
+        "height": 844,
+        "icons": 29,
+        "contrast": [
+          {
+            "text": "系统管理",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              250.98319999999998,
+              250.98319999999998,
+              252.9832
+            ],
+            "ratio": 8.76,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户管理",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 16.23,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "1",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              235,
+              235,
+              239
+            ],
+            "ratio": 4.64,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "导入记录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "批量导入",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              236,
+              236,
+              240
+            ],
+            "ratio": 14.28,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新建用户",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "全部用户",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "学生",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "教职工",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "维修人员",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "管理员",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "全部组织",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "账号状态",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "列设置",
+            "color": "rgb(0, 103, 203)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 5.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              246,
+              246,
+              248
+            ],
+            "ratio": 5.11,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "林夏",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "2026031700001",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "信息学院",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学生",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "正常",
+            "color": "rgb(21, 128, 61)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.02,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "未登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "编辑",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              243,
+              244,
+              246
+            ],
+            "ratio": 8.23,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "重置密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              243,
+              244,
+              246
+            ],
+            "ratio": 8.23,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "禁用",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              243,
+              244,
+              246
+            ],
+            "ratio": 5.88,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "共 1 位用户",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 5.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "10 条 / 页",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "1",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "新建用户",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 15.71,
+            "fontSize": "19px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "填写用户信息并分配角色",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 5.15,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "姓名",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户名",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号或工号",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存后自动生成",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "身份类型",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "入学年份",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "所属院系",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "电话",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "楼栋",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "状态",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "权限角色",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "决定此账号在系统中可执行的操作。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 5.15,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    },
+    {
+      "route": "/admin/users",
+      "state": "form-error",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/users/证据/视觉截图/V15-static-legacy-retry-20261228/admin-users-form-error-390.png",
+      "sha256": "6d6555558141f235d3f3342c594a1401c0ffbddd09eb8ce500afc19c2366865b",
+      "geometry": {
+        "controls": [
+          {
+            "control": "el-input__wrapper",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              237,
+              237,
+              239
+            ],
+            "outer": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratios": [
+              4.07,
+              4.59
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          },
+          {
+            "control": "rounded border px-2 py-1",
+            "color": "rgb(100, 116, 139)",
+            "inner": [
+              255,
+              255,
+              255
+            ],
+            "outer": [
+              246,
+              247,
+              250
+            ],
+            "ratios": [
+              4.76,
+              4.44
+            ]
+          }
+        ],
+        "viewport": 390,
+        "scrollWidth": 375,
+        "height": 844,
+        "icons": 29,
+        "contrast": [
+          {
+            "text": "系统管理",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              250.98319999999998,
+              250.98319999999998,
+              252.9832
+            ],
+            "ratio": 8.76,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户管理",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 16.23,
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "1",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              235,
+              235,
+              239
+            ],
+            "ratio": 4.64,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "导入记录",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "批量导入",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              236,
+              236,
+              240
+            ],
+            "ratio": 14.28,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "新建用户",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "全部用户",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "学生",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "教职工",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "维修人员",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "管理员",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              234,
+              234,
+              240
+            ],
+            "ratio": 14.05,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "全部组织",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "账号状态",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "列设置",
+            "color": "rgb(0, 103, 203)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 5.32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              246,
+              246,
+              248
+            ],
+            "ratio": 5.11,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "林夏",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "2026031700001",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "信息学院",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学生",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 16.83,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "正常",
+            "color": "rgb(21, 128, 61)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.02,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "未登录",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.52,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "编辑",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              243,
+              244,
+              246
+            ],
+            "ratio": 8.23,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "重置密码",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              243,
+              244,
+              246
+            ],
+            "ratio": 8.23,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "禁用",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              243,
+              244,
+              246
+            ],
+            "ratio": 5.88,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "共 1 位用户",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              250.57999999999998,
+              250.57999999999998,
+              252.58
+            ],
+            "ratio": 5.32,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "10 条 / 页",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              237,
+              237,
+              239
+            ],
+            "ratio": 13.25,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "1",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              113,
+              227
+            ],
+            "ratio": 4.7,
+            "fontSize": "14px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "新建用户",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 15.71,
+            "fontSize": "19px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "填写用户信息并分配角色",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 5.15,
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "四位组织代码无效或未启用",
+            "color": "rgb(185, 28, 28)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 6.04,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "姓名",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "用户名",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学号或工号",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "保存后自动生成",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "身份类型",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "学生",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 15.49,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "入学年份",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "所属院系",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "信息学院 / 信息学院（0317）",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 15.49,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "电话",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "楼栋",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "请选择楼栋",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 15.49,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "状态",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "启用",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 15.49,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "权限角色",
+            "color": "rgb(65, 73, 88)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 8.45,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "报修人",
+            "color": "rgb(36, 36, 38)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 15.49,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "决定此账号在系统中可执行的操作。",
+            "color": "rgb(98, 105, 119)",
+            "background": [
+              246,
+              247,
+              250
+            ],
+            "ratio": 5.15,
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          {
+            "text": "取消",
+            "color": "rgb(29, 29, 31)",
+            "background": [
+              233,
+              235,
+              240
+            ],
+            "ratio": 14.11,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          {
+            "text": "保存",
+            "color": "rgb(255, 255, 255)",
+            "background": [
+              0,
+              0.416549,
+              0.836784
+            ],
+            "ratio": 20.95,
+            "fontSize": "14px",
+            "fontWeight": "500"
+          }
+        ],
+        "unresolvedDescriptions": []
+      }
+    }
+  ],
+  "interactions": [],
+  "failures": [
+    {
+      "route": "/admin/users/import",
+      "width": 768,
+      "name": "QUEUED",
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: locator('h1')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('h1') with timeout 20000ms\n  - waiting for locator('h1')\n"
+    }
+  ],
+  "finishedAt": "2026-12-28T03:18:33.155Z"
+}

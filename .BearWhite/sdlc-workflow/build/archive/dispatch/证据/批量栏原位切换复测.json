@@ -1,0 +1,153 @@
+{
+  "runAt": "2026-12-20T11:21:28.764Z",
+  "browser": "Edge",
+  "route": "/admin/dispatch/workers",
+  "fixture": "模拟接口，不修改真实配置",
+  "viewports": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "passed": {
+    "dispatch": 10,
+    "users": 19
+  },
+  "headerMovementToleranceCssPx": 0.05,
+  "states": [
+    "未选",
+    "单选",
+    "全选",
+    "取消"
+  ],
+  "checks": [
+    "说明与批量栏在固定位置切换",
+    "表头和键盘焦点回归",
+    "完整批量覆盖流程",
+    "lint / build / UI token 检查",
+    "用户管理和工单布局预览完整回归"
+  ],
+  "compare": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/批量栏-本机实测对照.png",
+  "screenshots": [
+    {
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-directory-unselected-1440.png",
+      "sha256": "8409becee79fd2e36aae562b46f6b46d4d70192db28af0eb9164ba1d8aee4eae"
+    },
+    {
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-directory-unselected-768.png",
+      "sha256": "5e4e175f1c5dd501cbcdfcec117a0b857c6fc0a550e34651cbac781f8408db06"
+    },
+    {
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-directory-unselected-390.png",
+      "sha256": "89282f5e8817502352c47f68ce702e82ce0249aabc1191281335b9bd9e82dac6"
+    },
+    {
+      "state": "default",
+      "width": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-directory-unselected-320.png",
+      "sha256": "c989edaf8449533cde7983287a096ec080276761264312001990a06170e7a82d"
+    },
+    {
+      "state": "selected",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-directory-shared-selected-1440.png",
+      "sha256": "a8bfa38949709c014641441ef33e188b5f0d389310e4a401f07e853a742d928b"
+    },
+    {
+      "state": "selected",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-directory-shared-selected-768.png",
+      "sha256": "073bae6d978e9d8f565cc321c18572ed3d36f40bea6834ccf6c95b42c66cbf87"
+    },
+    {
+      "state": "selected",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-directory-shared-selected-390.png",
+      "sha256": "4fded60353256de27956e8e970ba9f4f4f9347edc1bc68391c48c8f1a1b1c8ce"
+    },
+    {
+      "state": "selected",
+      "width": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-directory-shared-selected-320.png",
+      "sha256": "97de0707bd3318bf48822486fe7d4a68756faa53b2b87e4253e387ace1ddfa72"
+    },
+    {
+      "state": "edit",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-setup-1440.png",
+      "sha256": "833f3aff3e3b30c5c0c071e7a2aa44dd0d22dee2f59afa000c1176de163ded93"
+    },
+    {
+      "state": "edit",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-setup-768.png",
+      "sha256": "08a6052543cc3bb4eebd3f40e9050bc84fbff369e331cff435426eb9d64a7629"
+    },
+    {
+      "state": "edit",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-setup-390.png",
+      "sha256": "fa1d587978cfb3d1bfd87c627c0c65a95b0c77a622384e01b1098066ab1448a8"
+    },
+    {
+      "state": "edit",
+      "width": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-setup-320.png",
+      "sha256": "3d77ef8c51beff90c49ca86fe48942de3e6a59b9be980c2df703d0621117dc8d"
+    },
+    {
+      "state": "skills-open",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-skills-open-1440.png",
+      "sha256": "4add4b46b69abf6500c4f46d2690697cee6055e029f3ffacb3cbaf702cf67941"
+    },
+    {
+      "state": "skills-open",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-skills-open-768.png",
+      "sha256": "c694c36e6dac1173870c10f2ed7f92b2b5db0bfe3f15ce471a1ef174891d203f"
+    },
+    {
+      "state": "skills-open",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-skills-open-390.png",
+      "sha256": "806b90ecb2fec2e3205f544ab96853795f7e07428c77bac3ea2e3b6dcec5fe55"
+    },
+    {
+      "state": "skills-open",
+      "width": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-skills-open-320.png",
+      "sha256": "0eabd9c8304cff86d32bac34946a2fa51603366dd2ff8817d2ca60a30543754f"
+    },
+    {
+      "state": "batch-review",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-batch-review-1440.png",
+      "sha256": "988a9fcacaec6bf12c7274bd9f4441353f8410c45ba17265f33eafc02ba6ff0b"
+    },
+    {
+      "state": "batch-review",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-batch-review-390.png",
+      "sha256": "dec14773fc2b6be31b9702425a9ced270659262209aa09bede3a7c34c90242fa"
+    },
+    {
+      "state": "batch-result",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-batch-result-1440.png",
+      "sha256": "966c9dc67cc636d95bb9845d0f9770d46c1a0ccda50cea7c2afc3bca9735574e"
+    },
+    {
+      "state": "batch-result",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量栏原位切换/worker-batch-result-390.png",
+      "sha256": "2a62bb62706278e9298cf0516936aa09a77a868ec18f67f90085d8c3f08b8cf7"
+    }
+  ]
+}

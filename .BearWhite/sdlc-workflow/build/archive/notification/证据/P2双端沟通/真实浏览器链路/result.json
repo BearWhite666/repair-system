@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "proof": [
+    "双方当前真实工单有权且可进入会话",
+    "真实两个维修工会话同时收到该工单独立未读",
+    "真实持久通知精确打开同单会话，跨设备读游标同步",
+    "维修工真实图文反向送达报修人及独立未读",
+    "刷新后双方真实图文持久化与认证Blob预览",
+    "非本人深链不会展示会话或正文"
+  ],
+  "ws": {
+    "reporter": {
+      "chat": 6,
+      "notice": 1,
+      "auth": 3
+    },
+    "worker": {
+      "chat": 6,
+      "notice": 4,
+      "auth": 2
+    },
+    "workerOtherDevice": {
+      "chat": 6,
+      "notice": 4,
+      "auth": 2
+    },
+    "outsider": {
+      "chat": 0,
+      "notice": 0,
+      "auth": 2
+    }
+  }
+}

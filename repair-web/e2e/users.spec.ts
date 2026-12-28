@@ -605,6 +605,11 @@ test('目录筛选、批量操作与部分失败反馈', async ({ page }, testIn
       const reply = (data: unknown) => route.fulfill({ json: envelope(data) })
       if (path === '/api/auth/me') return reply(actor)
       if (path === '/api/admin/users/imports') return reply(paged([]))
+      // V10 合成夹具明确模拟新 feed 尚不可用，旧通知合同仍返回真实空列表。
+      if (path === '/api/notifications/feed')
+        return route.fulfill({ status: 404, json: { code: 40401, message: 'feed not installed' } })
+      if (path === '/api/admin/emergencies/notifications') return reply({ items: [], unread: 0 })
+      if (path === '/api/notifications') return reply({ items: [], unread: 0 })
       if (path.endsWith('/building-options')) return reply([])
       if (path.endsWith('/numbering-options'))
         return reply(
@@ -716,14 +721,15 @@ test('目录筛选、批量操作与部分失败反馈', async ({ page }, testIn
   await expect(page.getByRole('row')).toHaveCount(8)
   await expect(page.getByRole('list', { name: '尚未开放的工作空间模块' })).toContainText('工单管理')
   const managementNav = page.getByRole('navigation', { name: '管理导航' })
-  await expect(managementNav.getByRole('link')).toHaveText(['用户管理', '故障分类'])
+  await expect(managementNav.getByRole('link')).toHaveText(['调度安排', '用户管理', '故障分类'])
   await expect(managementNav.getByRole('button', { name: /组织管理|用户管理子菜单|系统管理/ })).toHaveCount(0)
   await verifyGradient(false)
   await save('directory')
   await page.getByRole('button', { name: '通知', exact: true }).click()
   const notices = page.getByRole('dialog', { name: '通知' })
-  await expect(notices).toContainText('暂无导入通知')
-  await expect(notices.getByRole('link', { name: '查看导入记录' })).toBeVisible()
+  await expect(notices).toContainText('暂无通知')
+  await expect(notices.getByRole('link', { name: '查看导入记录' })).toHaveCount(0)
+  await expect(notices.locator('.el-dialog__footer')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(notices).toBeHidden()
   await page.getByRole('button', { name: '帮助', exact: true }).click()
@@ -1174,5 +1180,42 @@ for (const [width, height, columns] of [
       body: JSON.stringify({ width, height, measured: first, screenshot: file }),
       contentType: 'application/json',
     })
+  })
+}
+
+for (const width of [1440, 390, 320]) {
+  test('用户目录与工单开发预览共用真实布局 ' + width, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.addInitScript(() => localStorage.setItem('bx_token', 'directory-fixture'))
+    await page.route(
+      (url) => url.pathname.startsWith('/api/'),
+      async (route) => {
+        const path = new URL(route.request().url()).pathname
+        const data = path === '/api/auth/me' ? actor : path === '/api/admin/users' ? paged([user]) : []
+        await route.fulfill({ json: envelope(data) })
+      },
+    )
+    await page.goto('/admin/users')
+    const layout = page.locator('[data-admin-directory-layout]')
+    await expect(layout.getByRole('heading', { name: '用户管理' })).toBeVisible()
+    await layout.locator('tbody input[type=checkbox]').first().check()
+    await expect(layout.getByText('本页已选 1 人')).toBeVisible()
+    const style = () =>
+      layout.locator('.bulk').evaluate((bar) => {
+        const css = getComputedStyle(bar)
+        return [css.minHeight, css.gap, css.marginTop, css.marginBottom]
+      })
+    const users = await style()
+    await page.goto('/admin/tickets/layout-preview')
+    await expect(layout.getByRole('heading', { name: '工单管理' })).toBeVisible()
+    await expect(layout.getByRole('button', { name: /^每页条数/ })).toBeVisible()
+    await layout.getByRole('checkbox', { name: '选择教学楼走廊漏水' }).check()
+    await expect(layout.getByText('本页已选 1 条')).toBeVisible()
+    expect(await style()).toEqual(users)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    if (process.env.DIRECTORY_PREVIEW_SHOTS && width === 1440)
+      await page.screenshot({ path: process.env.DIRECTORY_PREVIEW_SHOTS + '/工单管理-共享布局实测.png' })
+    await layout.getByRole('button', { name: '取消选择' }).click()
+    await expect(layout.getByRole('textbox', { name: '搜索工单' })).toBeVisible()
   })
 }

@@ -1,0 +1,108 @@
+=== lint-final.log ===
+
+> repair-web@0.1.0 lint
+> eslint src
+
+
+=== format-final.log ===
+
+> repair-web@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+=== stylelint-final.log ===
+
+> repair-web@0.1.0 stylelint
+> stylelint "src/**/*.css" --ignore-disables
+
+
+=== build-final.log ===
+
+> repair-web@0.1.0 build
+> vue-tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+鉁?1896 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                                  0.40 kB 鈹?gzip:   0.29 kB
+dist/assets/campus-night-C6GFUuI-.webp                                         267.21 kB
+dist/assets/campus-day-DNtHebfP.webp                                           278.27 kB
+dist/assets/logo-BoSO-7vu.png                                                1,777.76 kB
+dist/assets/UserLayout-CsIwt38M.css                                              0.07 kB 鈹?gzip:   0.09 kB
+dist/assets/UserHomeView-CMMSF0Gu.css                                            0.52 kB 鈹?gzip:   0.26 kB
+dist/assets/WorkerTasksView-CeY8xM-v.css                                         0.60 kB 鈹?gzip:   0.28 kB
+dist/assets/AdminPage-Dl-2_kUB.css                                               0.71 kB 鈹?gzip:   0.30 kB
+dist/assets/TicketChatPanel-D2f5_FOL.css                                         0.99 kB 鈹?gzip:   0.42 kB
+dist/assets/LoginView-D8jU3azP.css                                               1.11 kB 鈹?gzip:   0.34 kB
+dist/assets/AuthShell-ahRcqRot.css                                               1.32 kB 鈹?gzip:   0.41 kB
+dist/assets/AdminDialogHeading-DZ0BXfEy.css                                      1.43 kB 鈹?gzip:   0.47 kB
+dist/assets/BuildingTreeSelect-DbGXmb_L.css                                      1.59 kB 鈹?gzip:   0.58 kB
+dist/assets/UserOrdersView-CZ0MGMJ-.css                                          1.67 kB 鈹?gzip:   0.61 kB
+dist/assets/AdminEmergencyDutyView-RTA_aNdc.css                                  2.80 kB 鈹?gzip:   0.94 kB
+dist/assets/DirectorySelect-DO3b-eEz.css                                         3.36 kB 鈹?gzip:   0.90 kB
+dist/assets/AdminTicketsLayoutPreview-DFCkzZso.css                               3.40 kB 鈹?gzip:   0.92 kB
+dist/assets/EmergencyEntryView-lHFGsItO.css                                      3.42 kB 鈹?gzip:   1.04 kB
+dist/assets/ReportView-BCoDr3Mo.css                                              3.43 kB 鈹?gzip:   1.00 kB
+dist/assets/CategoryView-OcGcTfFd.css                                            3.45 kB 鈹?gzip:   0.92 kB
+dist/assets/AdminDirectoryLayout-DvS_oAah.css                                    4.41 kB 鈹?gzip:   1.17 kB
+dist/assets/UserImportDialog-Dw9QOrso.css                                        4.95 kB 鈹?gzip:   1.28 kB
+dist/assets/UserImportView-SYuIalBV.css                                          5.34 kB 鈹?gzip:   1.16 kB
+dist/assets/NotificationCenter-C_pAMhmv.css                                      7.88 kB 鈹?gzip:   1.52 kB
+dist/assets/AdminDispatchWorkersView-CIRMiUX2.css                                7.90 kB 鈹?gzip:   1.74 kB
+dist/assets/AdminDispatchView-CFjVQTxp.css                                      10.27 kB 鈹?gzip:   2.09 kB
+dist/assets/UserAdminView-B2S-NaRa.css                                          12.14 kB 鈹?gzip:   2.56 kB
+dist/assets/index-DK_--FXU.css                                                 419.82 kB 鈹?gzip:  60.78 kB
+dist/assets/logo-C0gruR8l.js                                                     0.05 kB 鈹?gzip:   0.07 kB
+dist/assets/UserAvatar.vue_vue_type_script_setup_true_lang-MLMXSe1G.js           0.39 kB 鈹?gzip:   0.30 kB
+dist/assets/AdminEmptyState.vue_vue_type_script_setup_true_lang-CJ_6KQQq.js      0.60 kB 鈹?gzip:   0.42 kB
+dist/assets/report-CcpvapJQ.js                                                   0.66 kB 鈹?gzip:   0.48 kB
+dist/assets/AdminDialogHeading-3kFkYyaY.js                                       0.67 kB 鈹?gzip:   0.43 kB
+dist/assets/AdminPage-BaKzjKAA.js                                                1.09 kB 鈹?gzip:   0.60 kB
+dist/assets/users-XzIdA2i7.js                                                    1.32 kB 鈹?gzip:   0.58 kB
+dist/assets/progress-B59w6bwo.js                                                 1.38 kB 鈹?gzip:   0.81 kB
+dist/assets/wifi-high-CMalcArK.js                                                1.58 kB 鈹?gzip:   0.70 kB
+dist/assets/dispatch-BzcRzbvb.js                                                 1.71 kB 鈹?gzip:   0.59 kB
+dist/assets/UnavailableWorkspaceView-V6wn2cTH.js                                 2.04 kB 鈹?gzip:   1.21 kB
+dist/assets/OrderRow.vue_vue_type_script_setup_true_lang-DX-Vr3CO.js             2.29 kB 鈹?gzip:   1.23 kB
+dist/assets/AuthShell-edy5TcLI.js                                                2.31 kB 鈹?gzip:   1.14 kB
+dist/assets/AdminDirectoryLayout-CXX0GaOq.js                                     2.68 kB 鈹?gzip:   1.29 kB
+dist/assets/UserLayout-C0D0ePlM.js                                               3.51 kB 鈹?gzip:   1.81 kB
+dist/assets/LoginView-CxBNwaEn.js                                                4.37 kB 鈹?gzip:   2.04 kB
+dist/assets/AdminTicketsLayoutPreview-APmInTol.js                                4.45 kB 鈹?gzip:   2.13 kB
+dist/assets/DirectorySelect-D-TUDI32.js                                          4.48 kB 鈹?gzip:   2.04 kB
+dist/assets/BuildingTreeSelect-DkM7A-5u.js                                       5.22 kB 鈹?gzip:   2.37 kB
+dist/assets/ChangePasswordView-CDZjAliw.js                                       5.22 kB 鈹?gzip:   2.23 kB
+dist/assets/UserImportView-4GF1rFbd.js                                           5.86 kB 鈹?gzip:   2.45 kB
+dist/assets/UserHomeView-Dhff2Gz2.js                                             6.32 kB 鈹?gzip:   3.02 kB
+dist/assets/AdminEmergencyDutyView-C3aSjD2h.js                                  10.16 kB 鈹?gzip:   4.26 kB
+dist/assets/UserImportDialog-C7QdOplU.js                                        11.94 kB 鈹?gzip:   5.66 kB
+dist/assets/NotificationCenter-Cr9naGAs.js                                      15.02 kB 鈹?gzip:   6.08 kB
+dist/assets/TicketChatPanel-DgNv9chd.js                                         15.10 kB 鈹?gzip:   6.10 kB
+dist/assets/AdminLayout-BUh-KyZl.js                                             16.35 kB 鈹?gzip:   5.94 kB
+dist/assets/WorkerTasksView-YZUQsxco.js                                         16.87 kB 鈹?gzip:   6.27 kB
+dist/assets/notifications-gJamFJ9t.js                                           17.93 kB 鈹?gzip:   6.58 kB
+dist/assets/ReportView-BUV7j7gW.js                                              19.51 kB 鈹?gzip:   7.88 kB
+dist/assets/AdminDispatchView-zu7GWFQE.js                                       20.03 kB 鈹?gzip:   7.21 kB
+dist/assets/AdminDispatchWorkersView-CweHp1US.js                                20.34 kB 鈹?gzip:   7.52 kB
+dist/assets/CategoryView-Bo4lGDT4.js                                            21.64 kB 鈹?gzip:   8.30 kB
+dist/assets/UserOrdersView-Dg7s94yW.js                                          23.42 kB 鈹?gzip:   9.29 kB
+dist/assets/UserAdminView-DQz6yzqt.js                                           26.28 kB 鈹?gzip:   9.24 kB
+dist/assets/EmergencyEntryView-AxAdhqAD.js                                      40.46 kB 鈹?gzip:  13.45 kB
+dist/assets/index-CJQti1Yw.js                                                1,185.56 kB 鈹?gzip: 394.58 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+鉁?built in 16.76s
+
+=== tokens-final.log ===
+Vue style token check passed (42 files)
+
+=== static-final-status.log ===
+lint=0 format=0 style=0 build=0 token=0; 前端单测66/66另见vitest-final.json
+

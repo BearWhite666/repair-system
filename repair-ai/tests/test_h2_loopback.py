@@ -33,7 +33,8 @@ def main():
     """确认 Python 对每种受支持信号只接收一次，且 Java 按预期持久化分流结果。"""
     root = Path(__file__).resolve().parents[2]
     corpus_path = (
-        root / ".BearWhite/sdlc-workflow/build/dispatch/fixtures/emergency-classification.json"
+        root
+        / ".BearWhite/sdlc-workflow/build/archive/dispatch/fixtures/emergency-classification.json"
     )
     corpus = json.loads(corpus_path.read_text(encoding="utf-8"))["cases"]
     samples = {

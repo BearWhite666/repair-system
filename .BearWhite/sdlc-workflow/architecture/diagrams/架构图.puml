@@ -35,7 +35,7 @@ package "用户侧（公网）" {
 package "应用与内网服务（AI 服务不暴露公网）" as AppPkg {
   component "Nginx\n静态资源、/api 反向代理\n/ws 升级、SSE 不缓冲" as Nginx
   component "Java 业务网关 repair-api（Spring Boot 3）\nAuth/RBAC · Ticket/Task · Dispatch/SLA · Inventory/Assessment\nDashboard/Export · FAQ/KB · Notification/Chat · Audit\nAI Proxy：JWT/RBAC → 限流 → traceId/审计 → SSE 直通；不含 AI 逻辑" as Java
-  component "Python AI 服务 repair-ai（规划中，未初始化）\nFastAPI + LangChain\nInternal API/SSE · Agent Harness · Tool Registry · RAG\nRisk/Safety · Model Client · Session Store · KB Index Builder\nObservability：OTel + JSON 日志" as Python
+  component "Python AI 服务 repair-ai（已初始化，隔离验证）\nFastAPI + LangChain + LangGraph\n已实现：内部 HTTP · 险情分流 · 模型适配\n规划：SSE · 诊断助手 · 工具 · 会话 · 知识库" as Python
 }
 
 cloud "大模型 API（外部）\nOpenAI 兼容；视觉 / function calling\nJSON Schema 结构化输出；可替换" as LLM
@@ -52,15 +52,15 @@ package "数据与可观测性（内网）" {
 Browser -down-> Nginx : HTTPS / WS
 Web -down-> Nginx : /api, /ws
 Nginx -right-> Java : /api, /ws
-Java -right-> Python : REST/SSE
-Python -right-> LLM : HTTPS + Key
+Java -right-> Python : REST / SSE（规划）
+Python -right-> LLM : HTTPS + Key（真实模型待验证）
 Java -down-> MySQL : JDBC
 Java -down-> Redis : allowlist
 Java -down-> MQ : 事件
 Java -down-> FS : 文件卷
-Python -down-> Chroma : 索引
-Python ..> MQ : 订阅 KB 索引重建
-Python ..> Java : KB 快照 / FAQ 兜底
+Python ..> Chroma : 索引（规划）
+Python ..> MQ : 订阅 KB 索引重建（规划）
+Python ..> Java : KB 快照 / FAQ 兜底（规划）
 AppPkg ..> Obs : OTLP / 日志（Java/Python）
 
 legend bottom

@@ -1,0 +1,13 @@
+TypeScript exit=0
+ESLint exit=0
+
+> repair-web@0.1.0 lint
+> eslint src
+
+Stylelint exit=0
+
+> repair-web@0.1.0 stylelint
+> stylelint "src/**/*.css"
+
+UI Tokens exit=0
+Vue style token check passed (48 files)

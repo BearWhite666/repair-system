@@ -1,0 +1,130 @@
+{
+  "capturedAt": "2026-12-28T12:34:24.257002+08:00",
+  "version": 16,
+  "flywayUnchanged": true,
+  "tableCount": 38,
+  "allSchemaAndIndexesPreserved": true,
+  "ticketStateDeadlineAndDataUnchanged": true,
+  "activeEmergencyPhaseOwnerAndTicketUnchanged": true,
+  "attachmentsPreserved": true,
+  "due": {
+    "expiredActive": 0,
+    "pendingActive": 1,
+    "expiredAll": 0
+  },
+  "scheduledReminderChanges": {
+    "emergency_case": {
+      "oldRows": 8,
+      "newRows": 8,
+      "removed": 0,
+      "new": 0,
+      "changedColumns": [
+        "reminder_at",
+        "reminder_number",
+        "version"
+      ]
+    },
+    "emergency_log": {
+      "oldRows": 60,
+      "newRows": 61,
+      "removed": 0,
+      "new": 1,
+      "changedColumns": [],
+      "newRowTypes": [
+        {
+          "action": "'REMIND'",
+          "previous_phase": "'REVIEW'",
+          "phase": "'REVIEW'"
+        }
+      ]
+    },
+    "dispatch_event": {
+      "oldRows": 64,
+      "newRows": 65,
+      "removed": 0,
+      "new": 1,
+      "changedColumns": [],
+      "newRowTypes": [
+        {
+          "event_type": "'EMERGENCY_UNCLAIMED'",
+          "state": "'DELIVERED'"
+        }
+      ]
+    },
+    "notification": {
+      "oldRows": 63,
+      "newRows": 64,
+      "removed": 0,
+      "new": 1,
+      "changedColumns": [],
+      "newRowTypes": [
+        {
+          "event_type": "'EMERGENCY_UNCLAIMED'"
+        }
+      ]
+    },
+    "notification_change": {
+      "oldRows": 28,
+      "newRows": 29,
+      "removed": 0,
+      "new": 1,
+      "changedColumns": []
+    },
+    "notification_feed_state": {
+      "oldRows": 9,
+      "newRows": 9,
+      "removed": 0,
+      "new": 0,
+      "changedColumns": [
+        "current_rev"
+      ]
+    }
+  },
+  "backup": {
+    "basename": "repair-v16-before-auto-confirm-20261228-123220.sql",
+    "bytes": 943619,
+    "sha256": "b29cba1d61cea377a3e9d693d8569f46647a942fe21d750514ed7eb32a31ea5b",
+    "structuralCheck": "38 CREATE TABLE, completed dump"
+  },
+  "candidate": {
+    "newJar": "repair-server-v16-auto-confirm.jar",
+    "sha256": "f6c8776e6f056a33c3b526499571ec98d755fb9b3727b4f3acdbfb8f04685272",
+    "oldJar": "repair-server-v16-emergency-photo.jar",
+    "oldJarSHA256": "63b6f066814de1f8462836187253cb7e5fd5e0256bbf918d56a1b69360e6b34b",
+    "migrationSqlByteIdenticalCount": 16,
+    "sourceEvidenceHashes": {
+      "repair-server/src/main/java/edu/campus/repair/mapper/TicketAcceptanceMapper.java": "74aa5be5ada613aefc4b8807f917da130ed530098619f8d8e9070a52f5bfa2dd",
+      "repair-server/src/main/resources/mapper/TicketQueryMapper.xml": "4acc988da87976a9146c72580a3c47aa6a627bd1a7b428afb9bad065be9fce96",
+      "repair-server/src/test/java/edu/campus/repair/controller/TicketAcceptanceTest.java": "6163669c5bd11a9aa101abac3d30346c37e2e4e79e87b1089a970e83603a3570",
+      "repair-server/src/test/java/edu/campus/repair/controller/ProductionEmergencyControllerTest.java": "14b2061a0ba24867795f2f18f3e0127f43f97d9923a170f0c08eb6f29efc606b"
+    },
+    "dueBeforeStop": {
+      "expiredActive": 0,
+      "pendingActive": 1,
+      "expiredAll": 0
+    }
+  },
+  "running": {
+    "javaPid": 58144,
+    "vitePid": 47944,
+    "mysqlPid": 6636,
+    "redisPid": 25960,
+    "rabbitPid": 61840,
+    "health": "UP",
+    "frontend": 200,
+    "anonymousApi": {
+      "8080/api/tickets": 401,
+      "8080/api/emergencies/capability": 401,
+      "8080/api/profile/me": 401,
+      "8080/api/notifications/feed": 401,
+      "12636/api/tickets": 401,
+      "12636/api/emergencies/capability": 401,
+      "12636/api/profile/me": 401,
+      "12636/api/notifications/feed": 401
+    },
+    "ws": "101/40101",
+    "rabbit": "6 queues, ready/unack 0, persist/signal 1 each, prefetch8 manualAck active",
+    "redis": "PONG"
+  },
+  "scope": "Only Java restarted; no actual user login or business writes; existing scheduler emitted one original unclaimed reminder."
+}

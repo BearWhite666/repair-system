@@ -1,0 +1,55 @@
+{
+  "description": "Initial failure classification, extracted from the real retained Playwright trace network records. DEV-only layout tests need the development Vite frontend and are rerun separately; other cases were repeated with bounded static server backlog.",
+  "initialTraceCases": [
+    {
+      "suite": "dispatch",
+      "trace": "dispatch-管理员调度队列与配置-1440-desktop",
+      "localStaticResourceConnectionFailures": {
+        "net::ERR_CONNECTION_REFUSED": 6
+      }
+    },
+    {
+      "suite": "dispatch",
+      "trace": "dispatch-管理员调度队列与配置-320-desktop",
+      "localStaticResourceConnectionFailures": {
+        "net::ERR_CONNECTION_REFUSED": 12
+      }
+    },
+    {
+      "suite": "emergency",
+      "trace": "production-emergency-完成维修：已消除-未消除与普通任务-1440-desktop",
+      "localStaticResourceConnectionFailures": {
+        "net::ERR_CONNECTION_REFUSED": 15
+      }
+    },
+    {
+      "suite": "emergency",
+      "trace": "production-emergency-完成维修：已消除-未消除与普通任务-320-desktop",
+      "localStaticResourceConnectionFailures": {
+        "net::ERR_CONNECTION_REFUSED": 18
+      }
+    },
+    {
+      "suite": "emergency",
+      "trace": "production-emergency-险情核查工作台按进度分组并连续处理-1672-desktop",
+      "localStaticResourceConnectionFailures": {
+        "net::ERR_CONNECTION_REFUSED": 8
+      }
+    },
+    {
+      "suite": "users",
+      "trace": "users-用户目录与工单开发预览共用真实布局-1440-desktop",
+      "localStaticResourceConnectionFailures": {}
+    },
+    {
+      "suite": "users",
+      "trace": "users-用户目录与工单开发预览共用真实布局-320-desktop",
+      "localStaticResourceConnectionFailures": {}
+    },
+    {
+      "suite": "users",
+      "trace": "users-用户目录与工单开发预览共用真实布局-390-desktop",
+      "localStaticResourceConnectionFailures": {}
+    }
+  ]
+}

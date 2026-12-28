@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "sourceManifestSHA": "771407128fdfdd192bee7f3ded0a71be2aba5c03e962737156ea1b80457cf00c",
+  "jarSHA": "76fac18fb65e0e88212242f314e20a6d01979447cece1b9675fe2111e8edd050",
+  "legalPNGBytes": 4877896,
+  "legalUploadAndDownloadExact": true,
+  "legalSha256": "e0cddba3920edaa969ca1ac8f758b379bc53e2fd2ee4fea8e37cc87504ea9674",
+  "oversizePNGBytes": 5440594,
+  "oversizeHttpStatus": 400,
+  "oversizeNoNewDbRowOrFile": true,
+  "sameEvidenceRaceBothHTTP200OneLogBindingAndOutbox": true,
+  "differentEvidenceRaceExactly200And409OneLogBindingAndOutbox": true,
+  "uploadConcurrentCompletionStatus": 200,
+  "completedVersionUpload409AndNoNewDbRowOrFile": true,
+  "competingUploadNeverBoundToCompletedRound": true,
+  "syntheticOnly": true,
+  "directNoProductionMQ": true,
+  "isolatedPort": 18211
+}

@@ -1,0 +1,2213 @@
+{
+  "version": 2,
+  "feature": "notification",
+  "status": "PASS",
+  "design": {
+    "mode": "design-change",
+    "baseline": [
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/通知中心.png",
+      ".BearWhite/sdlc-workflow/ui/design.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/用户确认参考.png",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/工单详情.png",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/桌面沟通.png"
+    ],
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/notification/功能设计.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/前端对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/功能设计.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/前端对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/前端对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+    ],
+    "approval": [
+      ".BearWhite/sdlc-workflow/build/archive/notification/功能设计.md",
+      ".BearWhite/sdlc-workflow/build/notification/B2增量合同-清除已读通知.md",
+      ".BearWhite/sdlc-workflow/build/notification/B2增量合同-查看后标读.md",
+      ".BearWhite/sdlc-workflow/build/notification/B2增量合同-维修工统一控制台.md",
+      ".BearWhite/sdlc-workflow/build/notification/P2增量合同-工单详情与双端沟通.md"
+    ]
+  },
+  "automation": [
+    {
+      "kind": "style",
+      "command": "npm run lint; npm run format:check; npm run stylelint -- --ignore-disables; node scripts/check-ui-token-styles.mjs; npm run build；定向 ESLint + Prettier + 全37文件Token（根目录重试成功）；移除值班横幅定向ESLint、Prettier、37文件Token PASS；P2最终Lint、Prettier、Stylelint、Token、Vue-tsc/Vite build全部PASS",
+      "passed": true,
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/前端静态核验.log",
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/静态检查.log",
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/静态检查.log",
+        ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端静态核验.log"
+      ]
+    },
+    {
+      "kind": "unit",
+      "command": "npm run test:unit (61/61)；新增5条聊天数据边界，最终66/66 PASS",
+      "passed": true,
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/前端单测.json",
+        ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端单测.json"
+      ]
+    },
+    {
+      "kind": "browser",
+      "command": "Edge12639共享工作区专项32/32、终版两路由实拍16/16、窄屏值班详情4/4；独立历史管理员/报修/混合角色真实隔离回归。原P1/V12真实链路为历史证据。；隔离 Edge 焦点定向1440/390 2/2 PASS；移除值班横幅最新13/13 PASS，任务四宽亮暗重拍；P2最终隔离合成及P1受影响专项28/28、真实隔离双端工单6步，非正式部署",
+      "passed": true,
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/view-mark-compat.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/dispatch.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/production.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report-progress.json",
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/定向浏览器.json",
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/对照结论.md",
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/定向浏览器.json",
+        ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/对照结论.md",
+        ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+        ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+        ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+      ]
+    }
+  ],
+  "reuse": {
+    "passed": true,
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+      ".BearWhite/sdlc-workflow/build/notification/证据/前端对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/ui-reuse-evidence.json",
+      ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/前端对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/ui-reuse-evidence.json",
+      ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/前端对照结论.md",
+      ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/ui-reuse-evidence.json",
+      ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/ui-reuse-evidence.json",
+      ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+    ],
+    "components": [
+      {
+        "name": "OrderRow",
+        "path": "repair-web/src/views/user/OrderRow.vue",
+        "spec": "docs/pending-specs/OrderRow.md",
+        "consumers": [
+          "repair-web/src/views/user/UserOrdersView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "action": "扩展复用",
+        "reason": "报修原路由默认行为保留，维修任务传实际目标路由、状态摘要与新任务提示。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "UserLayout",
+        "path": "repair-web/src/views/user/UserLayout.vue",
+        "spec": "docs/pending-specs/UserLayout.md",
+        "consumers": [
+          "/user/orders/:id?"
+        ],
+        "action": "直接复用",
+        "reason": "保持既有布局、样式和交互，未复制重复实现。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "TicketInformation",
+        "path": "repair-web/src/components/TicketInformation.vue",
+        "spec": "docs/pending-specs/TicketInformation.md",
+        "consumers": [
+          "repair-web/src/views/user/UserOrdersView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "action": "抽离复用",
+        "reason": "双端实际共享同一组件与授权结果，沿用原Token和独立角色交互。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/ui-reuse-evidence.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ]
+      },
+      {
+        "name": "TicketTimeline",
+        "path": "repair-web/src/components/TicketTimeline.vue",
+        "spec": "docs/pending-specs/TicketTimeline.md",
+        "consumers": [
+          "repair-web/src/views/user/UserOrdersView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "action": "抽离复用",
+        "reason": "双端实际共享同一组件与授权结果，沿用原Token和独立角色交互。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/ui-reuse-evidence.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ]
+      },
+      {
+        "name": "TicketChatEntry",
+        "path": "repair-web/src/components/TicketChatEntry.vue",
+        "spec": "docs/pending-specs/TicketChatEntry.md",
+        "consumers": [
+          "repair-web/src/views/user/UserOrdersView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "action": "新增组件",
+        "reason": "双端实际共享同一组件与授权结果，沿用原Token和独立角色交互。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/ui-reuse-evidence.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ]
+      },
+      {
+        "name": "TicketChatPanel",
+        "path": "repair-web/src/components/TicketChatPanel.vue",
+        "spec": "docs/pending-specs/TicketChatPanel.md",
+        "consumers": [
+          "repair-web/src/views/user/UserOrdersView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "action": "新增组件",
+        "reason": "双端实际共享同一组件与授权结果，沿用原Token和独立角色交互。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/ui-reuse-evidence.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ]
+      },
+      {
+        "name": "AdminPage",
+        "path": "repair-web/src/components/AdminPage.vue",
+        "spec": "docs/pending-specs/AdminPage.md",
+        "consumers": [
+          "repair-web/src/views/worker/WorkerTasksView.vue",
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/EmergencyView.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue"
+        ],
+        "action": "直接复用",
+        "reason": "保持既有布局、样式和交互，未复制重复实现。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "AdminEmptyState",
+        "path": "repair-web/src/components/AdminEmptyState.vue",
+        "spec": "docs/pending-specs/AdminEmptyState.md",
+        "consumers": [
+          "repair-web/src/views/worker/WorkerTasksView.vue",
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue",
+          "repair-web/src/components/NoticeList.vue"
+        ],
+        "action": "直接复用",
+        "reason": "保持既有布局、样式和交互，未复制重复实现。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "AdminLayout",
+        "path": "repair-web/src/views/admin/AdminLayout.vue",
+        "spec": "docs/pending-specs/AdminLayout.md",
+        "consumers": [
+          "/worker/tasks",
+          "/admin/dispatch",
+          "/duty/emergencies"
+        ],
+        "action": "扩展复用",
+        "reason": "三父路由真实共用同一侧栏、抽屉、顶栏、资料与安全退出；根据工作区和角色过滤。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "UserAvatar",
+        "path": "repair-web/src/components/UserAvatar.vue",
+        "spec": "design.md §8.14",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/admin/AdminLayout.vue"
+        ],
+        "action": "直接复用",
+        "reason": "保持既有布局、样式和交互，未复制重复实现。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "DirectorySelect",
+        "path": "repair-web/src/components/DirectorySelect.vue",
+        "spec": "design.md §8.2",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue"
+        ],
+        "action": "直接复用",
+        "reason": "保持既有布局、样式和交互，未复制重复实现。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "EmergencyView",
+        "path": "repair-web/src/views/EmergencyView.vue",
+        "spec": "design.md §8.8",
+        "consumers": [
+          "repair-web/src/views/EmergencyEntryView.vue"
+        ],
+        "action": "直接复用",
+        "reason": "保持既有布局、样式和交互，未复制重复实现。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "ProductionEmergencyView",
+        "path": "repair-web/src/views/ProductionEmergencyView.vue",
+        "spec": "design.md §8.8",
+        "consumers": [
+          "repair-web/src/views/EmergencyEntryView.vue"
+        ],
+        "action": "直接复用",
+        "reason": "保持既有布局、样式和交互，未复制重复实现。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "ThemeToggle",
+        "path": "repair-web/src/components/ThemeToggle.vue",
+        "spec": "design.md §8.10",
+        "consumers": [
+          "repair-web/src/views/user/UserLayout.vue",
+          "repair-web/src/components/AdminHeader.vue"
+        ],
+        "action": "直接复用",
+        "reason": "保持既有布局、样式和交互，未复制重复实现。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "NotificationCenter",
+        "path": "repair-web/src/components/NotificationCenter.vue",
+        "spec": "docs/pending-specs/NotificationCenter.md",
+        "consumers": [
+          "repair-web/src/views/user/UserLayout.vue",
+          "repair-web/src/components/AdminHeader.vue"
+        ],
+        "action": "抽离复用",
+        "reason": "共享控制台头部按当前工作区指定角色；报修独立壳复用同一组件，任务和值班不重复渲染。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "PrivateTicketImage",
+        "path": "repair-web/src/components/PrivateTicketImage.vue",
+        "spec": "docs/pending-specs/PrivateTicketImage.md",
+        "consumers": [
+          "repair-web/src/components/TicketInformation.vue",
+          "repair-web/src/components/TicketChatPanel.vue"
+        ],
+        "action": "新增组件",
+        "reason": "双端实际共享同一组件与授权结果，沿用原Token和独立角色交互。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/ui-reuse-evidence.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ]
+      },
+      {
+        "name": "AdminDialogHeading",
+        "path": "repair-web/src/components/AdminDialogHeading.vue",
+        "spec": "design.md §8.8",
+        "consumers": [
+          "repair-web/src/views/admin/AdminLayout.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue",
+          "repair-web/src/components/NotificationCenter.vue",
+          "repair-web/src/components/AdminHeader.vue"
+        ],
+        "action": "直接复用",
+        "reason": "保持既有布局、样式和交互，未复制重复实现。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "AdminHeader",
+        "path": "repair-web/src/components/AdminHeader.vue",
+        "spec": "docs/pending-specs/AdminHeader.md",
+        "consumers": [
+          "repair-web/src/views/admin/AdminLayout.vue"
+        ],
+        "action": "扩展复用",
+        "reason": "同一常驻顶栏按上下文展示标题、帮助和同一通知入口，管理端原逻辑保持。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      },
+      {
+        "name": "NoticeList",
+        "path": "repair-web/src/components/NoticeList.vue",
+        "spec": "docs/pending-specs/NoticeList.md",
+        "consumers": [
+          "repair-web/src/components/NotificationCenter.vue"
+        ],
+        "action": "扩展复用",
+        "reason": "原列表保留主题和已读反馈，增加本地授权目标及分页宿主。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端组件实际引用.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ]
+      }
+    ],
+    "libraryUsage": {
+      "repair-web/src/views/user/UserOrdersView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElInput",
+        "element-plus:ElSkeleton",
+        "element-plus:ElTag",
+        "element-plus:ElOption",
+        "element-plus:ElSelect",
+        "element-plus:ElDatePicker",
+        "element-plus:ElConfigProvider"
+      ],
+      "repair-web/src/views/worker/WorkerTasksView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElRadio",
+        "element-plus:ElRadioGroup",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/views/admin/AdminDispatchView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/views/user/OrderRow.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/views/user/UserLayout.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownItem",
+        "element-plus:ElDropdownMenu"
+      ],
+      "repair-web/src/components/TicketChatEntry.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/TicketChatPanel.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElInput"
+      ],
+      "repair-web/src/components/AdminEmptyState.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/views/admin/AdminLayout.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElDrawer",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownItem",
+        "element-plus:ElDropdownMenu",
+        "element-plus:ElTooltip"
+      ],
+      "repair-web/src/components/DirectorySelect.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElPopover"
+      ],
+      "repair-web/src/views/EmergencyView.vue": [
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElInput",
+        "element-plus:ElTag",
+        "element-plus:ElOption",
+        "element-plus:ElSelect"
+      ],
+      "repair-web/src/views/ProductionEmergencyView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownItem",
+        "element-plus:ElDropdownMenu",
+        "element-plus:ElImage",
+        "element-plus:ElImageViewer",
+        "element-plus:ElInput"
+      ],
+      "repair-web/src/components/ThemeToggle.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/NotificationCenter.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog"
+      ],
+      "repair-web/src/components/PrivateTicketImage.vue": [
+        "element-plus:ElDialog"
+      ],
+      "repair-web/src/components/AdminDialogHeading.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/AdminHeader.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog"
+      ],
+      "repair-web/src/components/NoticeList.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "route": "/user/orders/:id?",
+      "source": "repair-web/src/views/user/UserOrdersView.vue",
+      "reference": {
+        "reason": "复用已确认通知原型的单一铃铛、中文未读和逐条/全部读，版式及Token沿用原管理弹窗。 P2用户确认保留已认可角色外壳及列表，补信息/状态/沟通/记录；实际会话右栏切换移动独立。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/通知中心.png",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/工单详情.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/桌面沟通.png"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "Edge 实拍对照技术通过；隔离合成角色和合成 API/WS，用户本次视觉验收尚未确认。 V12之前各状态证据原样保留，P2当前四宽亮暗及实链为本次新候选，尚未正式部署。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/reporter-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/reporter-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/reporter-light-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/reporter-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/reporter-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/reporter-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/reporter-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/reporter-dark-320.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report-progress.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json"
+        ]
+      },
+      "states": [
+        "default",
+        "dark",
+        "narrow",
+        "pagination",
+        "keyboard",
+        "accurate-link",
+        "unauthorized",
+        "legacy",
+        "read-all",
+        "reconnect",
+        "empty",
+        "error",
+        "refresh-target",
+        "revoked-projection",
+        "filtered-return",
+        "live-isolated",
+        "confirm-light",
+        "confirm-dark",
+        "dismiss",
+        "clear-snapshot",
+        "hidden-reconnect",
+        "capability-gate",
+        "switch-confirm",
+        "focus-empty",
+        "live-v12-isolated",
+        "view-read-success",
+        "view-read-denied",
+        "view-read-generation",
+        "view-read-cancel",
+        "view-read-error",
+        "p2-detail-light",
+        "p2-detail-dark",
+        "p2-chat-light",
+        "p2-chat-dark",
+        "p2-real-communication",
+        "p2-read-cursor",
+        "p2-old-v12",
+        "p2-denied",
+        "p2-send-retry"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-390.png"
+        ],
+        "dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-390.png"
+        ],
+        "narrow": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-320.png"
+        ],
+        "pagination": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "keyboard": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "accurate-link": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "unauthorized": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "legacy": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/reporter-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/reporter-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/reporter-light-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/reporter-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/reporter-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/reporter-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/reporter-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/reporter-dark-320.png"
+        ],
+        "read-all": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "reconnect": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "empty": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "error": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "refresh-target": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "revoked-projection": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "filtered-return": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "live-isolated": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端真实隔离链路-91016/同详情只读复查.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端真实隔离链路-91016/报修人同工单左右状态一致.png"
+        ],
+        "confirm-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-390.png"
+        ],
+        "confirm-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-390.png"
+        ],
+        "dismiss": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "clear-snapshot": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "hidden-reconnect": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "capability-gate": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "switch-confirm": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "focus-empty": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "live-v12-isolated": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/真实隔离链路/真实清除链路.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/真实隔离链路/真实另一会话仅保留未读.png"
+        ],
+        "view-read-success": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-denied": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-generation": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-cancel": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-error": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "p2-detail-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-light-390.png"
+        ],
+        "p2-detail-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-dark-390.png"
+        ],
+        "p2-chat-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-light-390.png"
+        ],
+        "p2-chat-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-dark-390.png"
+        ],
+        "p2-real-communication": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ],
+        "p2-read-cursor": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ],
+        "p2-old-v12": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ],
+        "p2-denied": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ],
+        "p2-send-retry": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-1440.png",
+          "sha256": "d2d9965c5d09113bddb3993cda03ebcc4b6addd57f81fcfdb6bc7d2fcba66771"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-768.png",
+          "sha256": "aa32a9096d27455cb1beaabb08d75daf3fa4631a6614e03380b018cdc146e6ed"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-light-390.png",
+          "sha256": "a9068ee0cd3cc3fd388b6985502f572ddccad4cba8d235af37e360c0f24042e3"
+        },
+        {
+          "state": "dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-1440.png",
+          "sha256": "0553babf646ad54bcaa1dbf8d5390f36f92020f89c0848003ded9c5c70928a41"
+        },
+        {
+          "state": "dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-768.png",
+          "sha256": "5c69c63f97d481823460860beeaf7238b44629164bdbf250705289e394b51650"
+        },
+        {
+          "state": "dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-reporter-dark-390.png",
+          "sha256": "dc9fdf92b8c7f3720194bcfdb5c8925a3063c18b0402c090b8ddb1c02e074dd9"
+        },
+        {
+          "state": "confirm-light",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-1440.png",
+          "sha256": "c64e914b9c113c50e3ceb61943cb05e28e5cf1dc93cdc37b3dd64d1d1fc369fe"
+        },
+        {
+          "state": "confirm-light",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-768.png",
+          "sha256": "d6be27e0e5a2177ff6f4d4e250768b029b738585b49b2ec2edcaf335a6507d8b"
+        },
+        {
+          "state": "confirm-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-light-390.png",
+          "sha256": "ad996cb1e30a960e153fafac846ee97aa17905912b9294564e43a0beb5172504"
+        },
+        {
+          "state": "confirm-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-1440.png",
+          "sha256": "56b00c5f057cebf870573e74983473e68e0a77258a22e7e4ec2c76c7c42e4763"
+        },
+        {
+          "state": "confirm-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-768.png",
+          "sha256": "01697e3b4d77349383a3c8c6e79199a70a64c552d122439ee4946d8da2567291"
+        },
+        {
+          "state": "confirm-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-reporter-dark-390.png",
+          "sha256": "6cbba88460ba3aa635382c2e68aa3cf2c5df282549f53a46ff79835b67fc340b"
+        },
+        {
+          "state": "p2-detail-light",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-light-1440.png",
+          "sha256": "63582a38e1c6aa094ee31cfb6c3cff6decf46b2d2efb77085d60f62b22613457"
+        },
+        {
+          "state": "p2-detail-light",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-light-768.png",
+          "sha256": "3bb752400b83f2eb11c4d5b4b0c79d465a4cbca78c2aa0c244e51937032e5b53"
+        },
+        {
+          "state": "p2-detail-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-light-390.png",
+          "sha256": "e78c694a8f32c6387ff5f28ad754a17595c3660f4546114deefdfabf4f4542c8"
+        },
+        {
+          "state": "p2-detail-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-dark-1440.png",
+          "sha256": "6894fef3c58de4e1ab37de7ff3edf3f5b16f7b5652a2361c4de79385e844fed6"
+        },
+        {
+          "state": "p2-detail-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-dark-768.png",
+          "sha256": "8bf509458c58be0354eb4d0bc00aec8076d675d45b55be0bfe970443310c5382"
+        },
+        {
+          "state": "p2-detail-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-REPORTER-dark-390.png",
+          "sha256": "40f9a95822359a403218f3d43e5921b989fd89c159818ea185e0d9102aeb40b8"
+        },
+        {
+          "state": "p2-chat-light",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-light-1440.png",
+          "sha256": "69b45c7f23b19ed6178552dfd681d65be7b144943de2a740f97723118c3d5fc1"
+        },
+        {
+          "state": "p2-chat-light",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-light-768.png",
+          "sha256": "a9d02f0938668711ea8dc99743e8bc94004de7d4b1f8af304d1a721ebd9d5a3d"
+        },
+        {
+          "state": "p2-chat-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-light-390.png",
+          "sha256": "f364fd7633011e935b7f76dc2dacde23b9161bbf52c684b7df2a70b120af9d40"
+        },
+        {
+          "state": "p2-chat-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-dark-1440.png",
+          "sha256": "471bdb3a0c1678495a1287f68d4a31e9f9dae221e40d51d4d4bcf12b030ca979"
+        },
+        {
+          "state": "p2-chat-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-dark-768.png",
+          "sha256": "dd3c342aa75a6827b9096b14cfa94232ba6d2adefce4418c443c1fe57afb003f"
+        },
+        {
+          "state": "p2-chat-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-REPORTER-dark-390.png",
+          "sha256": "5c8a172b3a91bf8a623e9c2dc3c5177a9be11e7713a03f8f833d4aea76726d6a"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "source": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "reference": {
+        "reason": "沿用已批准用户维修控制台参考，并与真实管理端共同布局和现有通知模态对照。 按21:05用户确认，参考图中的顶部险情值班横幅删除，其余层级保持。 P2用户确认保留已认可角色外壳及列表，补信息/状态/沟通/记录；实际会话右栏切换移动独立。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/用户确认参考.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/对照结论.md",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/工单详情.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/桌面沟通.png"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "Edge 实拍对照技术通过；隔离合成角色和合成 API/WS，用户本次视觉验收尚未确认。 标题无框及按钮键盘焦点的最新局部变化已实拍1440/390，其余原布局状态为之前技术基线。 用户确认移除顶部值班横幅；当前任务页全部标准图重新采集，旧证据保留为原过程。 V12之前各状态证据原样保留，P2当前四宽亮暗及实链为本次新候选，尚未正式部署。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json"
+        ]
+      },
+      "states": [
+        "default",
+        "dark",
+        "narrow",
+        "pagination",
+        "keyboard",
+        "accurate-link",
+        "read-state",
+        "refresh-target",
+        "revoked-projection",
+        "live-isolated",
+        "dismiss",
+        "clear-snapshot",
+        "hidden-reconnect",
+        "capability-gate",
+        "switch-confirm",
+        "focus-empty",
+        "view-read-success",
+        "view-read-denied",
+        "view-read-generation",
+        "view-read-cancel",
+        "view-read-error",
+        "notice-light",
+        "detail-light",
+        "notice-dark",
+        "detail-dark",
+        "shell-role",
+        "keyboard-logout",
+        "dual-column",
+        "duty-capability",
+        "precise-consistent",
+        "mobile-detail",
+        "task-title-focus",
+        "task-control-focus",
+        "no-duty-banner",
+        "linked-emergency-preserved",
+        "p2-detail-light",
+        "p2-detail-dark",
+        "p2-chat-light",
+        "p2-chat-dark",
+        "p2-real-communication",
+        "p2-read-cursor",
+        "p2-old-v12",
+        "p2-denied",
+        "p2-send-retry"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-390.png"
+        ],
+        "dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-dark-390.png"
+        ],
+        "narrow": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-dark-320.png"
+        ],
+        "pagination": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "keyboard": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "accurate-link": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "read-state": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "refresh-target": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "revoked-projection": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "live-isolated": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端真实隔离链路-91016/真实链路证据.json"
+        ],
+        "legacy": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/view-mark-compat.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ],
+        "dismiss": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "clear-snapshot": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "hidden-reconnect": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "capability-gate": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "switch-confirm": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "focus-empty": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "view-read-success": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-denied": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-generation": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-cancel": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-error": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "notice-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-390.png"
+        ],
+        "detail-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-320.png"
+        ],
+        "notice-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-390.png"
+        ],
+        "detail-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-320.png"
+        ],
+        "shell-role": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "keyboard-logout": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "dual-column": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "duty-capability": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "precise-consistent": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "mobile-detail": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "task-title-focus": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/定向浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-heading-no-outline-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-heading-no-outline-390.png"
+        ],
+        "task-control-focus": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工详情焦点修正/定向浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-button-keyboard-focus-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-button-keyboard-focus-390.png"
+        ],
+        "no-duty-banner": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/定向浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-without-duty-banner-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-without-duty-banner-390.png"
+        ],
+        "linked-emergency-preserved": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/定向浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-linked-emergency-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-linked-emergency-390.png"
+        ],
+        "p2-detail-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-light-390.png"
+        ],
+        "p2-detail-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-dark-390.png"
+        ],
+        "p2-chat-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-light-390.png"
+        ],
+        "p2-chat-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-dark-390.png"
+        ],
+        "p2-real-communication": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ],
+        "p2-read-cursor": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ],
+        "p2-old-v12": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ],
+        "p2-denied": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ],
+        "p2-send-retry": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/最终前端专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/真实浏览器链路/result.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/前端对照结论.md"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-1440.png",
+          "sha256": "4a42db3b4a3da48b74e35f60b65fa17248493e8cb2a15acb5c1b7747b2c3181e"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-768.png",
+          "sha256": "16ea84a320ee6025437450f1264f39958a8bae8af59f9877340a92da43415273"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-390.png",
+          "sha256": "7fa589ad228d671fed7076a6bb6f34edc9b191830e3230fdc188bd927e498686"
+        },
+        {
+          "state": "dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-1440.png",
+          "sha256": "529efe3bde7f094c0d9af3f6a9519743549466410310b8ba8b867272c2b14c04"
+        },
+        {
+          "state": "dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-dark-768.png",
+          "sha256": "532960ec3f6f22f8dbf274d8c52997b833d2242390e7aa33ab541b3ffae32c7a"
+        },
+        {
+          "state": "dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-dark-390.png",
+          "sha256": "70fa493df79e4ca30f4c8a402f5fec6ca48ef9ebbd78e445dfbe02f2046f4612"
+        },
+        {
+          "state": "notice-light",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-1440.png",
+          "sha256": "b7c351011456a3222ca87492d2267223bfefdcfaae8861dd71b4c947b110a687"
+        },
+        {
+          "state": "notice-light",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-768.png",
+          "sha256": "06e63fae33433b1a0c260ceb12054defa98ae4c0f79797e7cf2c99c4ba8c71e4"
+        },
+        {
+          "state": "notice-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-390.png",
+          "sha256": "4657e04e8dadfe8843e5a4539781ffe5b1dd0212e3c3a16c1cc99e732543ae48"
+        },
+        {
+          "state": "detail-light",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-768.png",
+          "sha256": "27bfec0291ef622b41330e391fae62f00b92deaafb98039b03b08ee8482d67e7"
+        },
+        {
+          "state": "detail-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-390.png",
+          "sha256": "4164f4d043c4e5827ef973cacc697569b52f16b2dc3bcd8f0e0732e6a1175eb8"
+        },
+        {
+          "state": "notice-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-1440.png",
+          "sha256": "e8824e5ed122b38b05413c4d409b9316c88f807fedf9932ce796e663fe02c875"
+        },
+        {
+          "state": "notice-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-768.png",
+          "sha256": "9090607e48523b4f88a116df32955124f75abf26a7e3cc0c41a71eea51610579"
+        },
+        {
+          "state": "notice-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-dark-390.png",
+          "sha256": "70f68ce619298ac257ccd44cf3a4cf6416fd104901aa2db15bead9e88e5e57d2"
+        },
+        {
+          "state": "detail-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-768.png",
+          "sha256": "0353e1a8b8c0106d1ad78581962e7c87a2cc58580da66b823bc174161bf75887"
+        },
+        {
+          "state": "detail-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-dark-390.png",
+          "sha256": "30aa809db186c89bc9962e4ea61f798f3a410e49f8a0ae0276e7392c197a79b8"
+        },
+        {
+          "state": "task-title-focus",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-heading-no-outline-1440.png",
+          "sha256": "58a326a5387d84aca86cb3b4bd57f21f2f79eb423919e0311ad085461d23e604"
+        },
+        {
+          "state": "task-title-focus",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-heading-no-outline-390.png",
+          "sha256": "4164f4d043c4e5827ef973cacc697569b52f16b2dc3bcd8f0e0732e6a1175eb8"
+        },
+        {
+          "state": "task-control-focus",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-button-keyboard-focus-1440.png",
+          "sha256": "9783c0aec37af3249751a90611354f5a04ad9e168ff8d5247e8d23e483799c85"
+        },
+        {
+          "state": "task-control-focus",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-button-keyboard-focus-390.png",
+          "sha256": "03e89034a2c7d0dbd64b403fa48ca2f3a14bc55131cfb96aaaae1ad44ce1ec31"
+        },
+        {
+          "state": "no-duty-banner",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-without-duty-banner-1440.png",
+          "sha256": "21f70b3c11f31fc6bf021aef4b8b84e4d2a3a5fef31fe23ababfb51388da7283"
+        },
+        {
+          "state": "no-duty-banner",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-without-duty-banner-390.png",
+          "sha256": "a33fc6c9f6fd49eb869d029cb46a55c42aa691b9ee64b35e6cda6c4c9a630a4d"
+        },
+        {
+          "state": "linked-emergency-preserved",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-linked-emergency-1440.png",
+          "sha256": "58a326a5387d84aca86cb3b4bd57f21f2f79eb423919e0311ad085461d23e604"
+        },
+        {
+          "state": "linked-emergency-preserved",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-linked-emergency-390.png",
+          "sha256": "4164f4d043c4e5827ef973cacc697569b52f16b2dc3bcd8f0e0732e6a1175eb8"
+        },
+        {
+          "state": "p2-detail-light",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-light-1440.png",
+          "sha256": "269678af40236c88182231886278d50c15a1e6c44ab0be1f498cba95f04afc23"
+        },
+        {
+          "state": "p2-detail-light",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-light-768.png",
+          "sha256": "cf154f76832c02dbaabd97d0a9afad357fb9e36c7740098271ef2cbda1863d66"
+        },
+        {
+          "state": "p2-detail-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-light-390.png",
+          "sha256": "be9034b833059e6cb1da7434393364defac1bdfed6ddf6c776f7a8b19739f6a5"
+        },
+        {
+          "state": "p2-detail-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-dark-1440.png",
+          "sha256": "6264a4b5c376d8c38ab1d4293098e86aba056cc01264b94b1d959f6309b35b38"
+        },
+        {
+          "state": "p2-detail-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-dark-768.png",
+          "sha256": "21244b2153c886f7a9cab014f448b4e3eccdd097ca70e8c55def22b9293dc38c"
+        },
+        {
+          "state": "p2-detail-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-detail-WORKER-dark-390.png",
+          "sha256": "c6313fe24a0cde89408b7d6abe26018b22dc673e9228bcef7c90afc205b39c8d"
+        },
+        {
+          "state": "p2-chat-light",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-light-1440.png",
+          "sha256": "ea6cd8fb3555b6adfab1023b138b1cbd5cf0615e38b0cb3a9c97856e21867f98"
+        },
+        {
+          "state": "p2-chat-light",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-light-768.png",
+          "sha256": "94e7f211037a8e61ef2960f5bbba1793ad24172087831dd5877b4503d5b2cba0"
+        },
+        {
+          "state": "p2-chat-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-light-390.png",
+          "sha256": "cf716c602a47de7bef83934baacfd5f8ed58fea4d5359f46beeeb080e56fa830"
+        },
+        {
+          "state": "p2-chat-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-dark-1440.png",
+          "sha256": "424725b06b400c5bd91444d7701bb89c2d41a4c49e156f41bf1f4c1e2c16f56b"
+        },
+        {
+          "state": "p2-chat-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-dark-768.png",
+          "sha256": "26a8a75251b757101a45845e2c507a51be0df0353f51428899ca498c07ae5a7e"
+        },
+        {
+          "state": "p2-chat-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/P2双端沟通/视觉截图/p2-chat-WORKER-dark-390.png",
+          "sha256": "481ac3d52c62ff8200836240665f6cf5cb1f96fe2e6fd591828037de7cb5e3f6"
+        }
+      ]
+    },
+    {
+      "route": "/admin/dispatch",
+      "source": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "reference": {
+        "reason": "复用已确认通知原型的单一铃铛、中文未读和逐条/全部读，版式及Token沿用原管理弹窗。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/通知中心.png",
+          ".BearWhite/sdlc-workflow/ui/design.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "Edge 实拍对照技术通过；隔离合成角色和合成 API/WS，用户本次视觉验收尚未确认。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/前端隔离浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/admin-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/admin-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/admin-light-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/admin-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/admin-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/admin-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/admin-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/视觉截图/前端隔离/admin-dark-320.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/dispatch.json"
+        ]
+      },
+      "states": [
+        "default",
+        "dark",
+        "narrow",
+        "pagination",
+        "keyboard",
+        "accurate-link",
+        "imports",
+        "read-state",
+        "refresh-target",
+        "revoked-projection",
+        "confirm-light",
+        "confirm-dark",
+        "dismiss",
+        "clear-snapshot",
+        "hidden-reconnect",
+        "capability-gate",
+        "switch-confirm",
+        "focus-empty",
+        "view-read-success",
+        "view-read-denied",
+        "view-read-generation",
+        "view-read-cancel",
+        "view-read-error"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-light-390.png"
+        ],
+        "dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-dark-390.png"
+        ],
+        "narrow": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-dark-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-dark-320.png"
+        ],
+        "pagination": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "keyboard": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "accurate-link": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "imports": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "read-state": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "refresh-target": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "revoked-projection": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "confirm-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-light-390.png"
+        ],
+        "confirm-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-dark-390.png"
+        ],
+        "legacy": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/admin-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/admin-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/admin-light-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/admin-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/admin-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/admin-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/admin-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/视觉截图/admin-dark-320.png"
+        ],
+        "dismiss": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "clear-snapshot": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "hidden-reconnect": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "capability-gate": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "switch-confirm": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "focus-empty": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "view-read-success": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-denied": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-generation": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-cancel": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-error": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-light-1440.png",
+          "sha256": "39869b73655db69a1b2be3b6ddac8dd80a9c71e47774fe06745a5e62128563b8"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-light-768.png",
+          "sha256": "b2c3dd40a89ca272cd72e73a5b104701b4772b9252b7d2efb93b247055c1a190"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-light-390.png",
+          "sha256": "e4aea820f71ba6299b775fcbb9d29cb8d3a0ff07fff7ce777c0054e2c0da9c9f"
+        },
+        {
+          "state": "dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-dark-1440.png",
+          "sha256": "e1bca6d7529ae2971a1de9ee33d7c0e02b70f756f3a60282f21300d5a51521b5"
+        },
+        {
+          "state": "dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-dark-768.png",
+          "sha256": "66e449fcbb0a3b149d8b004c0b651d8805d09ff862382114b4b3cc7facddfbae"
+        },
+        {
+          "state": "dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/dismiss-admin-dark-390.png",
+          "sha256": "e493d5a04fb1f201cde252080cc6ba64e0d3d67fc56046e5c2d16fa3fd0697d0"
+        },
+        {
+          "state": "confirm-light",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-light-1440.png",
+          "sha256": "cca5d2e620fb9d503ccbd7f6e0d3ef834867fd1f7ed9a1d3bc4b40b6e6cd8404"
+        },
+        {
+          "state": "confirm-light",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-light-768.png",
+          "sha256": "37c98a752ef65a2c5472ceb9f175f44805510b1dc36dba0f92cb890373d8e0d1"
+        },
+        {
+          "state": "confirm-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-light-390.png",
+          "sha256": "4d7cadd4d3671ac38c352a765526548ac8e17a11b2622e98465b3f414518aabe"
+        },
+        {
+          "state": "confirm-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-dark-1440.png",
+          "sha256": "9d6465b41e9e2ae61c25c86a9b84848f9730279cc3fb501e9d27bc401f6920ff"
+        },
+        {
+          "state": "confirm-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-dark-768.png",
+          "sha256": "67704a35f2ff1150ab58be4ca5fb98447990e1903e63a4c690ee37586d6688e1"
+        },
+        {
+          "state": "confirm-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/视觉截图/confirm-admin-dark-390.png",
+          "sha256": "9ed82d6e6f8736bb8709f2a93e2c684bd3ac0f7903641b857b96a01ed79ecfce"
+        }
+      ]
+    },
+    {
+      "route": "/duty/emergencies",
+      "source": "repair-web/src/views/EmergencyEntryView.vue",
+      "reference": {
+        "reason": "沿用已批准用户维修控制台参考，并与真实管理端共同布局和现有通知模态对照。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/用户确认参考.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/前端对照结论.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "Edge 实拍对照技术通过；隔离合成角色和合成 API/WS，用户本次视觉验收尚未确认。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/前端对照结论.md",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/对照结论.md"
+        ]
+      },
+      "states": [
+        "default",
+        "dark",
+        "narrow",
+        "pagination",
+        "keyboard",
+        "shared-duty",
+        "refresh-target",
+        "revoked-projection",
+        "dismiss",
+        "clear-snapshot",
+        "hidden-reconnect",
+        "capability-gate",
+        "switch-confirm",
+        "focus-empty",
+        "view-read-success",
+        "view-read-denied",
+        "view-read-generation",
+        "view-read-cancel",
+        "view-read-error",
+        "notice-light",
+        "detail-light",
+        "notice-dark",
+        "detail-dark",
+        "shell-role",
+        "keyboard-logout",
+        "dual-column",
+        "duty-capability",
+        "precise-consistent",
+        "mobile-detail"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-light-390.png"
+        ],
+        "dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-dark-390.png"
+        ],
+        "narrow": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-dark-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-dark-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-detail-light-320.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-detail-dark-320.png"
+        ],
+        "pagination": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "keyboard": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "shared-duty": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "refresh-target": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "revoked-projection": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json"
+        ],
+        "legacy": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/view-mark-compat.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json"
+        ],
+        "dismiss": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "clear-snapshot": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "hidden-reconnect": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "capability-gate": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "switch-confirm": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "focus-empty": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端完整浏览器.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12已读清除/前端补充浏览器.json"
+        ],
+        "view-read-success": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-denied": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-generation": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-cancel": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "view-read-error": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/V12查看后标读/查看标读行为.json"
+        ],
+        "notice-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-light-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-light-390.png"
+        ],
+        "detail-light": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-detail-light-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-detail-light-320.png"
+        ],
+        "notice-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-dark-390.png"
+        ],
+        "detail-dark": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-detail-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-detail-dark-320.png"
+        ],
+        "shell-role": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "keyboard-logout": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "dual-column": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "duty-capability": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "precise-consistent": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ],
+        "mobile-detail": [
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/共享控制台专项.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/最终页面通知实拍.json",
+          ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/窄屏险情详情.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/historical-role-shell.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-light-1440.png",
+          "sha256": "e8bd56f453de945ac05a54024ccf76511e8d86763384c2df933a3a88105118f6"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-light-768.png",
+          "sha256": "fa6a51742a2ce14d7cbe39248768e965cc3efb985afc45386b8854817756c650"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-light-390.png",
+          "sha256": "4edb3637a00dd8696c3165368b55a8d456df5aef3c57c0f906553418d390010d"
+        },
+        {
+          "state": "dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-dark-1440.png",
+          "sha256": "e7b268097345e0b950a20bfcebfedc4a3c7e9565754143b3dc38e43169ac4f02"
+        },
+        {
+          "state": "dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-dark-768.png",
+          "sha256": "c869c9912c05018adaa51fd0560236b38113125845a9f627f1ee1e12dcf6c0ca"
+        },
+        {
+          "state": "dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-dark-390.png",
+          "sha256": "253bbe85ee10ed7f5057599e46c482c2c9024055931d50280e9ae189ac4e006e"
+        },
+        {
+          "state": "notice-light",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-light-1440.png",
+          "sha256": "596d507fc7f0fd557b1f0cb897e4a592c2f4e477c02da24d9650661e11d2b0f6"
+        },
+        {
+          "state": "notice-light",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-light-768.png",
+          "sha256": "a912f10404093b7f246218287c16da1bc9b42fd2dfd59c7a5d1a0ce313d7de4d"
+        },
+        {
+          "state": "notice-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-light-390.png",
+          "sha256": "8d33636618c67181777b24282e7aeb86060104a5dd90610afea97c389dcfd22c"
+        },
+        {
+          "state": "detail-light",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-detail-light-390.png",
+          "sha256": "78fe0fa5c8819d8534ac4b8eaeed7f0e6e39fc761b0ef5b7d36750a4ac12ccc0"
+        },
+        {
+          "state": "notice-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-dark-1440.png",
+          "sha256": "4c18a4a0c7abcb53e48bb1f46e0446050a23a493f40290446028ab880c4243c2"
+        },
+        {
+          "state": "notice-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-dark-768.png",
+          "sha256": "38c33d1b6f498787b5ab9ed8461417d17ff76c97a25b7e4348826b16c6bfd2c1"
+        },
+        {
+          "state": "notice-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-notice-duty-dark-390.png",
+          "sha256": "2dcc28b2829cbc2c47c0e7b75cdac400a622610c6f78bab4d52097054584ac2a"
+        },
+        {
+          "state": "detail-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/视觉截图/worker-duty-detail-dark-390.png",
+          "sha256": "2e4fb70afc38766792f31f25626c88db405ae61236682b5a59bab79ca7336dee"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/通知中心.png",
+      "sha256": "8fc0f7b211659ab2ec99a20fb1bef0bd83848fc5885071dbd98370fcfa10bf73"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/notification/功能设计.md",
+      "sha256": "793c28d1575fd6b0b6171f5602679012c96f90ae631d3db277dc3523a16663be"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/ui/design.md",
+      "sha256": "97635dfbb81b1a03d1302535db3b57348f5aa5f21be9317a95ed711f9ab9e7f0"
+    },
+    {
+      "path": "docs/pending-specs/AdminEmptyState.md",
+      "sha256": "71e83bfa705fb7694a2d6dbeefd05703ec7c65908899381e69fbbb8bae62c972"
+    },
+    {
+      "path": "docs/pending-specs/AdminHeader.md",
+      "sha256": "fca6284c030a1b259f8d090b547fe4ca65180118cbaedcdf9feea6a4f531459b"
+    },
+    {
+      "path": "docs/pending-specs/AdminLayout.md",
+      "sha256": "540f63cb2162cc2927315af6e48248b027b917be562c8fcd96d0c51391d2f218"
+    },
+    {
+      "path": "docs/pending-specs/AdminPage.md",
+      "sha256": "152ab8926e2476b793e66dd38306ef48cf12efb1d5ebb2c7e94bbdd6970e00f6"
+    },
+    {
+      "path": "docs/pending-specs/NoticeList.md",
+      "sha256": "d9b5e6bcd5fe70358f871ade5a7a01f0e31fc1116a44947ce9fa35bdba27b21e"
+    },
+    {
+      "path": "docs/pending-specs/NotificationCenter.md",
+      "sha256": "90912ab5ae8bd65dd8d7f4d6eedac315904eab7524fbaa435674b28917d23449"
+    },
+    {
+      "path": "docs/pending-specs/OrderRow.md",
+      "sha256": "dc51cf9476a94a1c589db4453e906e45f473e026472a77865f0ea3c9b800e568"
+    },
+    {
+      "path": "docs/pending-specs/UserLayout.md",
+      "sha256": "ff08ea62ac46ebc1710f800c834ffd76b13b24e5af7b3f23fb756701698d479e"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "634f66f9f96f15dbe4d4688208cb1edb36b72cb2a27b8600fe4593952d30432e"
+    },
+    {
+      "path": "repair-web/src/api/dispatch.ts",
+      "sha256": "6850e996dfaa31169a48136df8530e83ce25b314fa82ae49ddea799af9f48e56"
+    },
+    {
+      "path": "repair-web/src/api/http.ts",
+      "sha256": "13fab1e9be5f84ea7902f18a21915faace23b84080baee7e439325e5ca14f487"
+    },
+    {
+      "path": "repair-web/src/api/notification.ts",
+      "sha256": "0d74967d41f59371e7123d5cda0218ad3e1e6749dabf4fc45cacc0409f3a0859"
+    },
+    {
+      "path": "repair-web/src/api/productionEmergencies.ts",
+      "sha256": "13243c5eed80afcaec63f1116f59430999d60eb58c997d60478ce9d0944b4b77"
+    },
+    {
+      "path": "repair-web/src/components/AdminDialogHeading.vue",
+      "sha256": "856498cada98978626ae82e339d5c9b5c53141a1590247d7d61a7f58cfddbea3"
+    },
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "repair-web/src/components/AdminHeader.vue",
+      "sha256": "ae3cff7750456f9e871c692ca2130e2f6a24c82e34e27f6c4efe85f020605e2c"
+    },
+    {
+      "path": "repair-web/src/components/AdminPage.vue",
+      "sha256": "210b5398463f2340e181fa9aa1486a12c81b015e3c90d9355c8a95e0ad2af8fc"
+    },
+    {
+      "path": "repair-web/src/components/DirectorySelect.vue",
+      "sha256": "cd31774e4a324469d3e471c5c1271256fef633ee6ebb75ffbca07b2a33db0287"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "sha256": "686900853d804d443b79606bf5908b67e0a284ade9a5559d7816269ec9f39481"
+    },
+    {
+      "path": "repair-web/src/components/NotificationCenter.vue",
+      "sha256": "79be1bd14cbd3d340c662bddcc4874d894ea317a9dcbe0376e299befad128af1"
+    },
+    {
+      "path": "repair-web/src/components/ThemeToggle.vue",
+      "sha256": "64850b62f38c59113ec72c3acf4a8a7fc79f6c1fad06ec677f34e20742213ecb"
+    },
+    {
+      "path": "repair-web/src/components/UserAvatar.vue",
+      "sha256": "a0044e1237981c44f275dcc9254596edef525b81470067c4b6484a46b3020cf0"
+    },
+    {
+      "path": "repair-web/src/components/notificationTargets.ts",
+      "sha256": "94d15bb4a3d517edf0f8497286893f8be0d7eafe4d90a965fbd249cfdf941dd7"
+    },
+    {
+      "path": "repair-web/src/icons.ts",
+      "sha256": "1e3a06f49f53265dd0b8374c298f400d844ea7de84c04dc8bbe9535b5b81d2fa"
+    },
+    {
+      "path": "repair-web/src/router/guard.ts",
+      "sha256": "d5c78ed31b021f1271b9e51d75d779849f5db3aa7ef5c8606d2df762b4a32740"
+    },
+    {
+      "path": "repair-web/src/router/index.ts",
+      "sha256": "8e441bde86139689f7db04048df1079c6640966608598c025b4a83cc92a6f226"
+    },
+    {
+      "path": "repair-web/src/stores/auth.ts",
+      "sha256": "4e24c780efbdb4de2bc392902c3ae902363e7dfe0aa7d323a8b20a131fdf4918"
+    },
+    {
+      "path": "repair-web/src/stores/notificationFeed.ts",
+      "sha256": "bdbb2ae3147782551bfe56dd2dbf41c8cab63e47827c06cf1344f160e778a62f"
+    },
+    {
+      "path": "repair-web/src/stores/notifications.ts",
+      "sha256": "3a17a6b679c7a3c3e20e64edcbe084ee42c4b4d2ca0c3c248cf82c16ecf6d505"
+    },
+    {
+      "path": "repair-web/src/styles/element-overrides.css",
+      "sha256": "9590db6b8d6ec0be255b88c59d1cd6c6c59a9d5c7d9c3e740d990a4c18e09eac"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "4895df840240ebde00acaf4fcfb25a14509f8112738942f2478d68b25ff85815"
+    },
+    {
+      "path": "repair-web/src/theme.ts",
+      "sha256": "82ebc14da01800e186bf5100ee1262c1786f5f8498b4570777f2f002f1f6e008"
+    },
+    {
+      "path": "repair-web/src/views/EmergencyEntryView.vue",
+      "sha256": "cab122ea92e02ef6468dc7d2803c74e447326ffefe7a52802e7217f2c512fa1a"
+    },
+    {
+      "path": "repair-web/src/views/EmergencyView.vue",
+      "sha256": "90cb1b2da9a35083f9852b712dfb9234cf60b41eaa787f4be501ae9750faf477"
+    },
+    {
+      "path": "repair-web/src/views/ProductionEmergencyView.vue",
+      "sha256": "e376cec5d008c8271d92a1002e3acbee5da6eef7d4658dca5e8440fc8b8baaf9"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "8f7f262fab94eb301a06625dc2d2c916d2d2a4a771dda8ffbd82987b3eb576c5"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminLayout.vue",
+      "sha256": "588394878b66adae04bee6adc7500867676b986bfa1a35ea0d46903140dcc7eb"
+    },
+    {
+      "path": "repair-web/src/views/user/OrderRow.vue",
+      "sha256": "66e3912d9c929c0bd787b8b2ba014535d959245085b1f5f951bbc5d3763d081a"
+    },
+    {
+      "path": "repair-web/src/views/user/UserLayout.vue",
+      "sha256": "730a9756e8b6d7bf256aca77ba9000bce34755d44852c89b2b12cdcd476dda00"
+    },
+    {
+      "path": "repair-web/src/views/user/UserOrdersView.vue",
+      "sha256": "1360862f63fe67372efece24a8895563ec4a2d67a487f8c7be7c7b2ac8c91d9b"
+    },
+    {
+      "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "sha256": "727ab0b90973550905c4ef9b463a0577cacbcaf0b0b94509b128b033a044eed8"
+    },
+    {
+      "path": "repair-web/vite.notification.config.ts",
+      "sha256": "3048a79c4787b46fef027afc0a2f63a562c4b89a519565d8b96491658fea42f7"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/notification/功能设计.md",
+      "sha256": "89b8a367b164e0cd53919aa853d16b4dc82a713eda99a8eb75802979a1c1172f"
+    },
+    {
+      "path": "repair-web/e2e/notification.spec.ts",
+      "sha256": "eaa76736327042431b9b44af045fd271760c07d145311a9367f77b2d30789ad9"
+    },
+    {
+      "path": "repair-web/e2e/notification-integration.mjs",
+      "sha256": "80c58fe29aa23ff5d0c8ac858821e4e0b4ebabbdd91441f7e538d1bde42d682a"
+    },
+    {
+      "path": "repair-web/playwright.notification.config.ts",
+      "sha256": "39d3c9068ca070210b4137a3980b4c8801a0f70e70d08359bc90a2fe6a86d4c5"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/notification/B2增量合同-清除已读通知.md",
+      "sha256": "e012d33a4234396c04a827b241d16a27fe8ce83f7d9b4913f56d4d5e941ace82"
+    },
+    {
+      "path": "repair-web/e2e/notification-dismissal-integration.mjs",
+      "sha256": "bef635bc8bfe995797f853d3f4feee61b85a74f3da20495f3700f7e661ce23d7"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/notification/B2增量合同-查看后标读.md",
+      "sha256": "c50efc0cf3f59b222dd9c35bcff200ac3e9b5af794ad1eb5a9e0a488193a043c"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/notification/B2增量合同-维修工统一控制台.md",
+      "sha256": "138146d52a6c37f980853b513a7dd1bd2ff5e084dbc3f91ba59f3fffbd514027"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工统一控制台/用户确认参考.png",
+      "sha256": "35c6eaa086b7fddf3ac950beb6347b82da295b27033e6408470c579ae4956b28"
+    },
+    {
+      "path": "repair-web/src/router/guard.test.ts",
+      "sha256": "5071a14cef2cf331c9fa44e259f9fb247fc3fdcf650848c52a0fc0b745426f50"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/notification/P2增量合同-工单详情与双端沟通.md",
+      "sha256": "465099fcd860adad1406a2c50c696894483347f4bef547f3ce87c49004857345"
+    },
+    {
+      "path": "repair-web/src/api/chat.ts",
+      "sha256": "03488cc81a6bf49cb63427a11ec1bc5ae4c37dc683d9422d09ff86ecb6247a67"
+    },
+    {
+      "path": "repair-web/src/api/progress.ts",
+      "sha256": "e52bfc84d29a24ed4f4bea6fa0158477149aed44ac483bccc969dc614135f215"
+    },
+    {
+      "path": "repair-web/src/stores/chat.ts",
+      "sha256": "35cf179d4ed5b9de051e7deadbd496f68b1cb1135c142d38f0fe2fc1b1d9af8f"
+    },
+    {
+      "path": "repair-web/src/stores/chat.test.ts",
+      "sha256": "f92033861e81d923e50807d93101d35a9f1e66d191c1aef6e008432812b5aac4"
+    },
+    {
+      "path": "repair-web/src/components/TicketInformation.vue",
+      "sha256": "ebc9e77a845f8dd5753d17d44e03818c97d24d84583bad25cd9c48e8e30dc936"
+    },
+    {
+      "path": "repair-web/src/components/TicketTimeline.vue",
+      "sha256": "1111b5c851bf7a7d9889193135ea0d8ae13532451c698e5ef1858b336552579a"
+    },
+    {
+      "path": "repair-web/src/components/TicketChatEntry.vue",
+      "sha256": "57cb9dad0669651e62f8093e09da12731f44920ddf7c3f4ecb246186f5f82ec9"
+    },
+    {
+      "path": "repair-web/src/components/TicketChatPanel.vue",
+      "sha256": "c2803233c67b6f14bc91b422d8ef0cccec115fdccb4bdd1dde206026ebd219d6"
+    },
+    {
+      "path": "repair-web/src/components/PrivateTicketImage.vue",
+      "sha256": "edfdddc438d78f6e46d556a7d925aac1408d64b87012da403d48f0be95c58ae0"
+    },
+    {
+      "path": "docs/pending-specs/TicketInformation.md",
+      "sha256": "3f8e04088b1554e3951309d0b467c63258a403925bbe64df7179bf839d5b8d60"
+    },
+    {
+      "path": "docs/pending-specs/TicketTimeline.md",
+      "sha256": "c612d15450000d8b988d8299f7373f0e414c99bb7b493339bee90990ab832699"
+    },
+    {
+      "path": "docs/pending-specs/TicketChatEntry.md",
+      "sha256": "0168f06b8789810935f245da5c4d628ff938128e613c0f7fd86403635316d137"
+    },
+    {
+      "path": "docs/pending-specs/TicketChatPanel.md",
+      "sha256": "8795a7fad5eafc2498c6ec5b8bbf9736757e18a7d62070e6b3aa8dd620a841e7"
+    },
+    {
+      "path": "docs/pending-specs/PrivateTicketImage.md",
+      "sha256": "861dab146fdeaa2c8a5517b5cbab5651b432138a080542e8d29e277fa7c1bfd4"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/工单详情.png",
+      "sha256": "388367ab6a062b39795ddda1c93b4e6625529c4b875534bf4e91a27a6bd7ecc4"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0原型参考/桌面沟通.png",
+      "sha256": "14026621a8fbede526454a1b1988c91387b7882c01a629b10be7c094bc2366b5"
+    }
+  ],
+  "issues": [],
+  "acceptance": []
+}

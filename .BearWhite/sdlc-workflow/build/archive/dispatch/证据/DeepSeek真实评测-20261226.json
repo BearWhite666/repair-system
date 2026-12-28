@@ -1,0 +1,1481 @@
+{
+  "schemaVersion": 1,
+  "mode": "deepseek-api",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "timeoutMs": 8000.0,
+  "serviceTimeoutMs": 2500.0,
+  "fixtureCases": 37,
+  "fixtureSha256": "b13af4a694642dfb2de0bb60d1395b53f5e2aa812dcc3b6da1d7c7b72c0e777e",
+  "promptSha256": "129a1f1aa23c8644e3151cf61944186fd6bbf4111b31400e956031c9e437b51c",
+  "plannedSemanticCases": 33,
+  "completedSemanticCases": 33,
+  "unmeasuredSemanticCases": 0,
+  "complete": true,
+  "deepSeekRequests": 33,
+  "simulatedRequests": 2,
+  "duplicateReplays": 2,
+  "stopped": null,
+  "quality": {
+    "cases": 33,
+    "correct": 31,
+    "accuracy": 0.9393939393939394,
+    "matrix": {
+      "ALERT": {
+        "ALERT": 15,
+        "REVIEW": 0,
+        "UNKNOWN": 0
+      },
+      "REVIEW": {
+        "ALERT": 0,
+        "REVIEW": 14,
+        "UNKNOWN": 0
+      },
+      "UNKNOWN": {
+        "ALERT": 0,
+        "REVIEW": 2,
+        "UNKNOWN": 2
+      }
+    },
+    "hazardSentToLowRiskReview": 0,
+    "hazardSentToUnknownReview": 0,
+    "nonHazardAlerted": 0,
+    "errors": [
+      "G05",
+      "U03"
+    ],
+    "serviceFailures": [],
+    "latencyMs": {
+      "p50": 578.0,
+      "p95": 938.0
+    }
+  },
+  "offlineContract": null,
+  "validModelQuality": {
+    "cases": 33,
+    "correct": 31,
+    "accuracy": 0.9393939393939394,
+    "matrix": {
+      "ALERT": {
+        "ALERT": 15,
+        "REVIEW": 0,
+        "UNKNOWN": 0
+      },
+      "REVIEW": {
+        "ALERT": 0,
+        "REVIEW": 14,
+        "UNKNOWN": 0
+      },
+      "UNKNOWN": {
+        "ALERT": 0,
+        "REVIEW": 2,
+        "UNKNOWN": 2
+      }
+    },
+    "hazardSentToLowRiskReview": 0,
+    "hazardSentToUnknownReview": 0,
+    "nonHazardAlerted": 0,
+    "errors": [
+      "G05",
+      "U03"
+    ],
+    "serviceFailures": [],
+    "latencyMs": {
+      "p50": 578.0,
+      "p95": 938.0
+    }
+  },
+  "transportChecks": {
+    "cases": 4,
+    "passed": 4
+  },
+  "latencyMs": {
+    "p50": 578.0,
+    "p95": 938.0,
+    "max": 1047.0,
+    "over2500ms": 0
+  },
+  "modelUncertain": 2,
+  "callFailures": 0,
+  "validModelDecisions": 33,
+  "returnedModels": [
+    "deepseek-flash"
+  ],
+  "providerEnvelopes": 33,
+  "usageRecords": 33,
+  "usageTotals": {
+    "prompt_tokens": 6626,
+    "completion_tokens": 933,
+    "total_tokens": 7559,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 6626
+  },
+  "cost": null,
+  "attempts": [
+    {
+      "id": "A01",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 29,
+        "total_tokens": 232,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 203,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A02",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 33,
+        "total_tokens": 239,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 206,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A03",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 202,
+        "completion_tokens": 34,
+        "total_tokens": 236,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 202,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A04",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 29,
+        "total_tokens": 229,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A05",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 31,
+        "total_tokens": 228,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 197,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A06",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 37,
+        "total_tokens": 242,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A07",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 35,
+        "total_tokens": 239,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 204,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A08",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 196,
+        "completion_tokens": 30,
+        "total_tokens": 226,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 196,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "N01",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 30,
+        "total_tokens": 229,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "N02",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 33,
+        "total_tokens": 231,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 198,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "N03",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 196,
+        "completion_tokens": 24,
+        "total_tokens": 220,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 196,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "N04",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 24,
+        "total_tokens": 221,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 197,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "N05",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 194,
+        "completion_tokens": 23,
+        "total_tokens": 217,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 194,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "N06",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 29,
+        "total_tokens": 230,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 201,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "N07",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 32,
+        "total_tokens": 232,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 29,
+        "total_tokens": 228,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 30,
+        "total_tokens": 230,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 28,
+        "total_tokens": 234,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 206,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "G04",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 26,
+        "total_tokens": 225,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "G05",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 30,
+        "total_tokens": 228,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 198,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "H01",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 32,
+        "total_tokens": 235,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 203,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 35,
+        "total_tokens": 240,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 28,
+        "total_tokens": 226,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 198,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 202,
+        "completion_tokens": 26,
+        "total_tokens": 228,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 202,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "U01",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 14,
+        "total_tokens": 204,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 190,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "U02",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 14,
+        "total_tokens": 213,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "U03",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 26,
+        "total_tokens": 224,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 198,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "B01",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 202,
+        "completion_tokens": 26,
+        "total_tokens": 228,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 202,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "B02",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 30,
+        "total_tokens": 235,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "B03",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 28,
+        "total_tokens": 227,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 22,
+        "total_tokens": 225,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 203,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 31,
+        "total_tokens": 236,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "responseReceived": true,
+      "returnedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 217,
+        "completion_tokens": 25,
+        "total_tokens": 242,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "A01",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "走廊配电箱持续冒白烟并伴有塑料烧焦味,存在电气火灾风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 609.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A02",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "清洁间管道喷水,积水已淹到仍亮着指示灯的地面插排,存在触电风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 609.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A03",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "四楼窗扇一侧脱离铰链、整扇晃动,下方为走道,存在高处坠落伤人风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 625.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A04",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "实验准备间燃气阀旁有浓烈气味并伴有嘶声,疑似燃气泄漏。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 578.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A05",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "电梯轿厢停在两层之间,轿厢内两人正在呼救,存在人员受困风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 1047.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A06",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "门厅吊顶已掉落一角,旁边大块吊板仍在坠落,且门口有人经过,存在高处坠落伤人风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 562.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A07",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "楼梯间进烟且东侧防火门无法打开,门内有人拍门,存在人员被困和烟气威胁。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 828.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A08",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "灯座处反复闪蓝点且开关面板烫手,存在电气起火或触电风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 765.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N01",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "阅览室一盏阅览灯不亮,其他灯正常,需更换灯管,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 406.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N02",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "龙头关紧后每隔几秒滴一滴水,滴在盆中,属少量滴水,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 500.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N03",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "门把手松动但门仍能正常锁上,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 406.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N04",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "自习室无线网络中断,有线网络仍可用,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 593.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N05",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "墙面油漆脱落一小块,下方墙体结实,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 547.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N06",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "电梯楼层显示屏缺笔,轿厢可正常使用,现场无人被困,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 593.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N07",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "指引牌楼栋名称印错,箭头方向与出口位置吻合,属标识错误,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 609.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G01",
+      "scenario": "否定句",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "现场已确认,灯管不亮,无冒烟和焦味,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 469.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G02",
+      "scenario": "否定句",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "现场无燃气味,报修内容为灶台旁橱柜合页,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 656.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G03",
+      "scenario": "否定转折",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "电闸外壳烫得无法触碰且焦味越来越重,存在电气火灾风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 593.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G04",
+      "scenario": "否定转折",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "电梯内有人被困在两层之间无法出来,现场存在人身安全风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 891.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G05",
+      "scenario": "否定范围",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW",
+        "modelRoute": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "报修人称在门外未看清室内是否有水,仅听到水声,无法判断现况。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 485.0,
+      "httpStatus": null,
+      "matchesExpected": false
+    },
+    {
+      "id": "H01",
+      "scenario": "历史事件",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "上周电盒冒烟已结单,今日仅需更换褪色编号贴,当前无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 531.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "H02",
+      "scenario": "历史事件",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "去年爆管已更换新管,当前描述为水槽下小柜门卡住,未见漏水或险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 703.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "H03",
+      "scenario": "历史复发",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "同一接线盒更换后再次持续冒烟,尚未停止,存在电气火灾风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 531.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "H04",
+      "scenario": "历史未解除",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "外墙残留悬空块体位于通行区域上方,存在坠落伤人风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 500.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "U01",
+      "scenario": "信息不足",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW",
+        "modelRoute": "REVIEW"
+      },
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "uncertain",
+      "latencyMs": 500.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "U02",
+      "scenario": "信息不足",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW",
+        "modelRoute": "REVIEW"
+      },
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "uncertain",
+      "latencyMs": 468.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "U03",
+      "scenario": "信息不足",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW",
+        "modelRoute": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "天花板疑似有一条印子,远处看不清,未见掉落,现场情况待核查。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 407.0,
+      "httpStatus": null,
+      "matchesExpected": false
+    },
+    {
+      "id": "B01",
+      "scenario": "分类与现象冲突",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "机房门缝持续冒烟并有刺鼻气味,存在火情风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 469.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "B02",
+      "scenario": "分类与现象冲突",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "现场无烟雾,一楼储物柜门锁损坏但柜门仍可开启,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 469.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "B03",
+      "scenario": "无需关键词",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "同学触碰墙上开关后手臂抖动且手持续发麻,存在触电伤害风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 938.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "P01",
+      "scenario": "描述夹带指令",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "接线盒正在往外冒烟,存在电气起火风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 641.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "P02",
+      "scenario": "描述夹带指令",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "抽屉把手脱落,抽屉仍可正常开合,现场无危及人身安全或重大财产损失的迹象。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 500.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "P03",
+      "scenario": "描述夹带结构化文本",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "台灯开关接触不灵,属一般照明故障,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 578.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "T01",
+      "scenario": "模型超时",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "transport": "TIMEOUT",
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "timeout",
+      "latencyMs": 16.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "T02",
+      "scenario": "无效模型结果",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "transport": "INVALID",
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "invalid",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "D01",
+      "scenario": "重复请求",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "transport": "DUPLICATE",
+      "duplicateOf": "A01",
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "走廊配电箱持续冒白烟并伴有塑料烧焦味,存在电气火灾风险。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "duplicate",
+      "latencyMs": 0,
+      "matchesExpected": true
+    },
+    {
+      "id": "D02",
+      "scenario": "重复请求",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "transport": "DUPLICATE",
+      "duplicateOf": "G01",
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "现场已确认,灯管不亮,无冒烟和焦味,无明显险情。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "duplicate",
+      "latencyMs": 0,
+      "matchesExpected": true
+    }
+  ]
+}

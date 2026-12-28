@@ -1,0 +1,253 @@
+{
+  "scope": "报修人待确认统一自动确认，与险情跟踪分离",
+  "appSourceChanged": false,
+  "testMode": "最新前端生产构建；随机本机静态端口，无任何上游；浏览器路由合成 API / WS，未进入真实系统",
+  "userAcceptance": false,
+  "strictUi": {
+    "OK": 76,
+    "GAP": 0,
+    "WARN": 4
+  },
+  "sourceSha256": {
+    "repair-web/src/views/user/UserOrdersView.vue": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5",
+    "repair-web/e2e/hazard-auto-confirm.spec.ts": "78aa1908a4360138fd7824fdbc64b395a21c19b841383b8c2a882550bdfd01c3",
+    "repair-web/e2e/progress.spec.ts": "7a7e264d77e8a5634bb91a3fa6b2a2ce3edc80b9b770b8d5e3faed7184fa7809",
+    "repair-web/e2e/profile-orders.spec.ts": "54ab4caeef4267b1ccafa40fb7a6fd8cc93de19b79e9ed7e44cf3e246d04e96b",
+    "repair-web/e2e/emergency-photos.spec.ts": "1e1ecb3aad45ee9fbad637796640feef999f184391f37abc4d754f0c6fd94988",
+    "repair-web/e2e/notification.spec.ts": "a774c8c65a7858720a0c58760797bc1798a66bc6abc853e7be1eb4f7910cd16a"
+  },
+  "browser": {
+    "progressAndHazard": {
+      "stats": {
+        "startTime": "2026-12-28T04:27:28.592Z",
+        "duration": 71313.77900000001,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "桌面首次登记：选择、粘贴、预览并移除，重试保留上传与请求键",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "窄屏补充：校验格式与上限，上传部分失败后重试",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "新版本不带图仍维持原请求",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "旧V15不带图仍维持原请求",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "管理员按轮次查看现场图，图片只从鉴权端点读取",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "待确认 ROUTING 同一 360 小时截止",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "待确认 REVIEW 同一 360 小时截止",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "待确认 ALERT 同一 360 小时截止",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "待确认 普通 同一 360 小时截止",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "V16 原服务器仍标暂停时不假显示倒计时",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "超时完成进入历史仍显示险情并可打开现场补充",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "V15 REPORTER 在资料暂时不可用时保持历史分桶与跨页",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "V15 WORKER 在资料暂时不可用时保持历史分桶与跨页",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "V14 无 capability 不请求新接口且原列表不藏数据",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "我的工单 1440",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "我的工单 768",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "我的工单 390",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "我的工单 320",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "报修人验收 1440",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "报修人验收 390",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "报修人验收 320",
+          "outcome": [
+            "expected"
+          ]
+        }
+      ],
+      "fixture": {
+        "origin": "http://127.0.0.1:11755",
+        "serverRequests": {
+          "static": 1187
+        },
+        "exitCode": 0
+      }
+    },
+    "notices": {
+      "stats": {
+        "startTime": "2026-12-28T04:28:33.016Z",
+        "duration": 9522.302,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "REPORTER 点击通知精确跳到非首页工单，查看成功标记指定代",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "报修人目标拒绝后留在准确 ID、不回退到其他工单、不自动标读",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "已在同一显式工单详情时点击通知，强制刷新真实状态后标读",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "ADMIN 自动标读：查看险情成功且只读相应代次",
+          "outcome": [
+            "expected"
+          ]
+        },
+        {
+          "title": "WORKER 自动标读：查看险情成功且只读相应代次",
+          "outcome": [
+            "expected"
+          ]
+        }
+      ],
+      "fixture": {
+        "origin": "http://127.0.0.1:13203",
+        "serverRequests": {
+          "static": 136
+        },
+        "exitCode": 0
+      }
+    }
+  },
+  "screenshots": {
+    "待确认-ROUTING.png": {
+      "width": 1440,
+      "height": 919,
+      "bytes": 80458,
+      "sha256": "01da95103281b5d3602ca1ce12fd39845645df80ef5fc0fc5874ed989feb84ff"
+    },
+    "旧V16暂停.png": {
+      "width": 1280,
+      "height": 720,
+      "bytes": 71004,
+      "sha256": "275249dcc96554f7cd61074fc57b91ef258c36276e308ecf933128119939cc37"
+    },
+    "待确认-ALERT-390.png": {
+      "width": 390,
+      "height": 990,
+      "bytes": 51142,
+      "sha256": "f3a047524ac432f1a8d93fcbe71d99225b4f22e261181bf98e703a80e9fcaf44"
+    },
+    "待确认-REVIEW.png": {
+      "width": 1440,
+      "height": 919,
+      "bytes": 80458,
+      "sha256": "01da95103281b5d3602ca1ce12fd39845645df80ef5fc0fc5874ed989feb84ff"
+    },
+    "待确认-普通.png": {
+      "width": 1440,
+      "height": 900,
+      "bytes": 76953,
+      "sha256": "0c24582abdd988f58c14b32fca0486ccb01e28db4177bd92e03c338373bf4109"
+    },
+    "历史已完成-320.png": {
+      "width": 320,
+      "height": 900,
+      "bytes": 44304,
+      "sha256": "92da4d1db05f2d903b2b44763e3bd67f951d6d30a35e9233e20959e010f572dc"
+    }
+  }
+}

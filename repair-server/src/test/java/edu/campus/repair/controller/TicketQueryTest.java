@@ -95,6 +95,45 @@ class TicketQueryTest {
                 .andExpect(jsonPath("$.data[0].remark").value("已提交"));
     }
 
+    /** 历史范围先于分页，报修端与维修端各自只读有权限的数据。 */
+    @Test
+    void activeAndHistoryPartitionBeforePaging() throws Exception {
+        db.update("UPDATE ticket SET status='COMPLETED' WHERE id=1");
+        db.update("UPDATE ticket SET status='PENDING_CONFIRM' WHERE id=2");
+        db.update("UPDATE ticket SET status='CANCELLED' WHERE id=3");
+        db.update("""
+                INSERT INTO ticket(id,ticket_no,reporter_id,category_id,building_code,building,room,description,priority,status,
+                  source,accepted,created_at,sla_deadline,assignee_id)
+                VALUES(4,'T4',100,10,'A','测试','301','测试','NORMAL','REJECTED','NONE',false,'2026-01-01','2026-01-02',103)
+                """);
+        var reporter = as(100, "REPORTER", "ADMIN");
+        mvc.perform(get("/api/tickets?scope=mine&bucket=history&page=1&size=1").with(reporter))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(2))
+                .andExpect(jsonPath("$.data.result.items[0].id").value("4"))
+                .andExpect(jsonPath("$.data.categories.length()").value(1));
+        mvc.perform(get("/api/tickets?scope=mine&bucket=history&page=2&size=1").with(reporter))
+                .andExpect(jsonPath("$.data.result.total").value(2)).andExpect(jsonPath("$.data.result.items[0].id").value("1"));
+        mvc.perform(get("/api/tickets?scope=mine&bucket=active").with(reporter))
+                .andExpect(jsonPath("$.data.result.total").value(1)).andExpect(jsonPath("$.data.result.items[0].id").value("2"));
+        mvc.perform(get("/api/tickets?scope=mine&bucket=history&status=REJECTED").with(reporter))
+                .andExpect(jsonPath("$.data.result.total").value(1));
+        mvc.perform(get("/api/tickets?scope=mine&bucket=active&status=COMPLETED").with(reporter))
+                .andExpect(jsonPath("$.data.result.total").value(0));
+        mvc.perform(get("/api/tickets?scope=mine").with(reporter)).andExpect(jsonPath("$.data.result.total").value(3));
+        mvc.perform(get("/api/tickets?scope=mine&bucket=other").with(reporter)).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/tickets?bucket=history").with(reporter)).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/tickets?scope=mine&bucket=history").with(as(101, "REPORTER")))
+                .andExpect(jsonPath("$.data.result.total").value(1)).andExpect(jsonPath("$.data.result.items[0].id").value("3"));
+        mvc.perform(get("/api/worker/tasks?bucket=history&size=1&page=2").with(as(102, "WORKER", "ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(2))
+                .andExpect(jsonPath("$.data.result.items[0].id").value("1"));
+        mvc.perform(get("/api/worker/tasks?bucket=history").with(as(103, "WORKER")))
+                .andExpect(jsonPath("$.data.result.total").value(2));
+        mvc.perform(get("/api/worker/tasks?bucket=active").with(as(103, "WORKER")))
+                .andExpect(jsonPath("$.data.result.total").value(0));
+        mvc.perform(get("/api/worker/tasks?bucket=history").with(as(100, "ADMIN"))).andExpect(status().isForbidden());
+    }
+
     /** 在独立的 H2 数据源中以十个客户端并发读取，不触碰开发库。 */
     @Test
     @org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "progress.performance", matches = "true")

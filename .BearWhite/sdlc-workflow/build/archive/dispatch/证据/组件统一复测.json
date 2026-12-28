@@ -1,0 +1,28 @@
+{
+  "mode": "Edge rendered local frontend with mock API, no database writes",
+  "recordedAt": "2026-12-20T08:40:59.633Z",
+  "widths": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "dispatchE2E": 8,
+  "vitest": 52,
+  "asserted": [
+    "shared admin ElButton and matching height",
+    "DirectorySelect options and Escape focus",
+    "ElTag statuses and UserAvatar",
+    "notice open/Escape, worker read and focus",
+    "keyboard tabs, fold/unfold, retry and manual assign",
+    "mobile return restores focus and geometry",
+    "no overflow in desktop and mobile states"
+  ],
+  "evidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/组件统一/candidates-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/组件统一/candidates-dark-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/组件统一/candidates-390.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/组件统一/queue-320.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/组件统一/worker-notices-320.png"
+  ]
+}

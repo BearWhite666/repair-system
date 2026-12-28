@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "phase": "V10 production acceptance integration evidence",
+  "result": "PASS",
+  "timeZone": "UTC+08:00",
+  "archivedAt": "2026-12-27T18:27:45+08:00",
+  "migration": {
+    "database": "repair",
+    "fromVersion": 9,
+    "toVersion": 10,
+    "validatedCount": 10,
+    "appliedCount": 1,
+    "startedAt": "2026-12-27T16:02:04.086+08:00",
+    "completedAt": "2026-12-27T16:02:04.295+08:00",
+    "applicationPidInStartupLog": 38804,
+    "migrationFile": "repair-server/src/main/resources/db/migration/V10__ticket_acceptance.sql",
+    "migrationSha256": "70e364f3cfb63ab788c225b35c448d0c648c37d3b113756fae140c6c259369e6",
+    "beforeHistory": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "afterHistory": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "preservation": {
+    "tablesCompared": 32,
+    "changedTableCounts": {
+      "flyway_schema_history": [
+        9,
+        10
+      ]
+    },
+    "tableCountsAfter": {
+      "audit_log": 36,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 10,
+      "notification": 46,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "unchangedIdSets": [
+      "emergency_case",
+      "emergency_duty_shift",
+      "notification",
+      "ticket",
+      "ticket_log",
+      "user_account"
+    ],
+    "unchangedTicketCoreDigest": true,
+    "ticketCount": 12,
+    "ticketStatus": {
+      "ASSIGNED": 2,
+      "PENDING_CONFIRM": 10
+    }
+  },
+  "acceptance": {
+    "pendingConfirm": 10,
+    "trustedLatestWorkerCompletion": 10,
+    "exact360HourDeadlines": 10,
+    "eligibleDuringMigrationCheck": 0,
+    "pendingWithConfirmationMethodUnset": 10,
+    "ticketsWithAutoConfirmationMethod": 0,
+    "schedulerEnabledAtRestart": true,
+    "externalModelEnabledAtRestart": false,
+    "externalDataAuthorizedAtRestart": false
+  },
+  "boot": {
+    "tomcatListeningAt": "2026-12-27T16:02:05.531+08:00",
+    "seedCheckedAt": "2026-12-27T16:02:05.720+08:00",
+    "localSeed": {
+      "newOrganizations": 0,
+      "newBuildings": 0,
+      "newAccounts": 0,
+      "skippedRegisteredAccounts": 100
+    }
+  },
+  "firstRealMySqlSchedulerScan": {
+    "executedAt": "2026-12-27T16:03:05.549855+08:00",
+    "observedByAt": "2026-12-27T16:03:06.363+08:00",
+    "executionCount": 1,
+    "matchedStatementDigestCount": 1,
+    "returnedRows": 0,
+    "errors": 0,
+    "scope": "Initial scan in MySQL performance_schema; does not certify later scans."
+  },
+  "backup": {
+    "copies": [
+      {
+        "basename": "repair-v9-before-v10-20261227-154954.sql",
+        "bytes": 131718,
+        "sha256": "895d9a0445a1687502c779c53140a875b63b52edeb6a0ac2e2a9a381ce1790fb",
+        "isolatedRestoreVerified": true,
+        "localOnly": true
+      },
+      {
+        "basename": "repair-v9-before-v10-final-20261227-160142.sql",
+        "bytes": 131718,
+        "sha256": "535dcfb339c6a75234731a9af4703272df56fedbcd64850c85dd220dc5c0b3a6",
+        "isolatedRestoreVerified": false,
+        "localOnly": true
+      }
+    ],
+    "tableDefinitionsRecordedPerDump": 32,
+    "finalComparedEqualExceptDumpCompletionTimestamp": true,
+    "backupContentsArchived": false,
+    "isolatedRestore": {
+      "status": "PASS",
+      "checkedTables": 32,
+      "flywayExecutions": [
+        1,
+        0
+      ],
+      "sourceEvidence": "工单确认接入预检.json",
+      "sourceEvidenceSha256": "352905bcf113eccb50f6c021c39717ffe70cb8353f1041f4ddae5c69eb86531a"
+    }
+  },
+  "archiveTimeHealthReadOnly": {
+    "checkedAt": "2026-12-27T18:27:45+08:00",
+    "backend": {
+      "httpStatus": 200,
+      "status": "UP"
+    },
+    "frontend": {
+      "httpStatus": 200
+    },
+    "scope": "Archive-time read-only observation, separate from the deployment snapshot."
+  },
+  "evidence": {
+    "captureFiles": {
+      "production-before.json": {
+        "sha256": "e244d44ef5824637aaee4e5b935e022fea46d30a0e269fea648ca2ce18e50f54",
+        "bytes": 2146
+      },
+      "production-after.json": {
+        "sha256": "8a31a02ca3e324817f428050455aa3f3b8b4f70c1fae6ed3848eb502b2d86fcc",
+        "bytes": 2504
+      },
+      "production-scan.json": {
+        "sha256": "d6a246fd49ae21c24689769132b1eedc09efee0fd823538ae65a5e715f9c2b33",
+        "bytes": 174
+      },
+      "production-start.json": {
+        "sha256": "0d9f56e6990eabdc5e2c662f7e478ac01458cd222b4a24bd56e93f75758402f5",
+        "bytes": 166
+      },
+      "production-final-backup.json": {
+        "sha256": "b714beec5ded8d3fc5873f16bb53edfde06a536059926d314ee68ed473462614",
+        "bytes": 439
+      }
+    },
+    "stdout": {
+      "file": "production-spring.stdout.log",
+      "exactMatchingHistoricalLinesSha256": "0578835d9cc355d33c4cb35289fa3857973c02f9e7ca29c8ae426c917b5e342b",
+      "lineCount": 6,
+      "scope": "Exact UTF-8 historical lines only; source log can grow."
+    }
+  },
+  "limits": [
+    "Historical deployment snapshot; later business changes are outside its scope.",
+    "Full plan, performance suite, user acceptance, and external delivery were not certified by these checks.",
+    "Archive step did not modify the database or modify or restart services."
+  ]
+}
