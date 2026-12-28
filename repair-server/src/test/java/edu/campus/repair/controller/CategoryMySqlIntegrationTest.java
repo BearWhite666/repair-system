@@ -1,10 +1,10 @@
 package edu.campus.repair.controller;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import edu.campus.repair.support.PipelineTestEnvironment;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import edu.campus.repair.common.dto.CategoryCreateRequest;
@@ -18,7 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /** 在一次性 MySQL 库重跑全部分类契约，并验证实际并发锁及唯一约束。 */
 @SpringBootTest
-@EnabledIfEnvironmentVariable(named = "IT_DB_URL", matches = ".+")
+@org.junit.jupiter.api.Tag("mysql")
 class CategoryMySqlIntegrationTest extends CategoryControllerTest {
     @Autowired
     private org.springframework.context.ApplicationContext context;
@@ -30,12 +30,7 @@ class CategoryMySqlIntegrationTest extends CategoryControllerTest {
     /** @param registry 一次性 MySQL 数据源与 Flyway 配置 */
     @DynamicPropertySource
     static void mysql(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", () -> System.getenv("IT_DB_URL"));
-        registry.add("spring.datasource.driver-class-name", () -> "com.mysql.cj.jdbc.Driver");
-        registry.add("spring.datasource.username", () -> System.getenv().getOrDefault("IT_DB_USERNAME", "root"));
-        registry.add("spring.datasource.password", () -> System.getenv().getOrDefault("IT_DB_PASSWORD", "1234"));
-        registry.add("spring.sql.init.mode", () -> "never");
-        registry.add("spring.flyway.enabled", () -> true);
+        PipelineTestEnvironment.mysql(registry, "tp_category");
     }
 
     /** 同名并发创建仅成功一次，同版本编辑与停用也仅成功一次。 */

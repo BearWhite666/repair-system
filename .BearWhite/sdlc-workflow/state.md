@@ -1,13 +1,15 @@
 # sdlc-workflow 状态
 
+**测试体系重构已通过用户验收并正式归档。**
+
 - 项目: 校园报修工单与调度平台
 - profile: full
 - 当前阶段: build
 - 当前功能: 无
 - 当前子阶段: B6
 - UI 证据协议: 2
-- 最新复查（2026-12-28，task）：用户本人 18:03 确认交付功能手测；上传时 B3/B4 技术独立闭合，B5 原始确认与 B6 归档证据完整。见[功能归档](build/archive/task/功能归档.md)。
-- 当前进度: task B5 原话已记录、B6 已归档；后续 Git 在独立复核后按已批准 feat/task-management 分支提交并创建草稿 PR；正式V17未二次重启。
+- 最新复查（2026-12-28，test-pipeline）：6.2 Astra 二轮独立技术复审 PASS；用户本人 20:47:54 +08 明确确认验收并归档。见[功能归档](build/archive/test-pipeline/功能归档.md)。
+- 当前进度: test-pipeline B5 用户原话已记录，B6 归档完成；正式服务未变更，未授权 Git 提交、推送或合并；远端 CI 未执行。
 - 跳过阶段: 无
 - 图表渲染器: plantuml skill（本地 JAR）
 - 下一步命令: sdlc:build
@@ -21,7 +23,7 @@
 | requirements | frozen | requirements/需求规格.md | 2026-12-07 原基线确认，users、task 与 dispatch 页面归属修订见正文 | 19 个功能，源图/SVG/PNG 各 57 |
 | architecture | frozen | architecture/架构设计.md、接口文档.md、数据库表.md、功能实现索引.md | 原基线确认 | 设计视图与维护视图同次同步 |
 | ui | frozen | ui/design.md、ui/UI-UX-Pro-Max决策记录.md | 2026-12-07 原基线确认 | 页面布局只写功能设计 §3.1 |
-| build | in_progress | build/archive/task/功能归档.md | task 本人确认 + 独立技术门 | B6 已归档；后续下一个功能需选择 |
+| build | in_progress | build/archive/test-pipeline/功能归档.md | 用户本人确认 + Astra 独立技术门 | B6 已归档，下一功能待选择 |
 
 ## 待定项
 
@@ -31,8 +33,8 @@
 
 ## 断点
 
-- 最后完成: notification 当前交付范围完成归档。
-- 下一步动作: 按 sdlc:build 先实现无迁移只读目录，再补调度办理与协办。
+- 最后完成: test-pipeline B6 已完成归档。
+- 下一步动作: 等待用户选择下一功能，或另行授权 Git 操作；不自动提交。
 
 - 2026-12-26 21:14–21:15（UTC+8）经用户确认，本地开发库 repair V8→V9 升级并启动正常模式；Flyway 9 条迁移均成功，启用原机器绑定 seed 后新增组织/楼栋/账号/维修工配置均为 0。101 账号、101 档案、5 工单的原 ID 集合与升级前完全一致。正常前端 12636、Java 8080、Python 18765 均 HTTP 200；当前值班表为空，用户手工测试待进行。真实模型外发、站外通知仍关闭，B4 与严格 UI 证据 GAP 未关闭。
 

@@ -1,27 +1,23 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const isCI = Boolean(process.env.CI)
-
+// 默认仅发现真实旅程。无隔离环境时仅允许列举，禁止回落至开发站点。
 export default defineConfig({
   testDir: './e2e',
-  timeout: 30_000,
-  globalTimeout: isCI ? 20 * 60_000 : undefined,
+  testMatch: '**/system/**/*.spec.ts',
+  outputDir: 'test-results/system-run',
+  timeout: 60_000,
+  globalTimeout: 10 * 60_000,
   fullyParallel: false,
   workers: 1,
-  retries: isCI ? 2 : 0,
-  reporter: [['list']],
+  retries: 0,
+  forbidOnly: true,
+  reporter: [['list'], ['json', { outputFile: 'test-results/system.json' }]],
   use: {
-    baseURL: process.env.E2E_BASE_URL ?? 'http://127.0.0.1:12636',
-    trace: isCI ? 'on-first-retry' : 'retain-on-failure',
+    ...(process.platform === 'win32' ? { channel: 'msedge' } : {}),
+    baseURL: 'http://127.0.0.1:5174',
+    trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
-  projects: [
-    {
-      name: 'desktop',
-      use: {
-        ...devices['Desktop Chrome'],
-        ...(isCI ? {} : { channel: 'msedge' }),
-      },
-    },
-  ],
+  globalSetup: './e2e/check-isolation.ts',
+  projects: [{ name: 'desktop', use: { ...devices['Desktop Chrome'] } }],
 })

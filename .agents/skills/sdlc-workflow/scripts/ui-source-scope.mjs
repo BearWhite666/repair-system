@@ -1,0 +1,54 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+
+const scopeFile = '.BearWhite/sdlc-workflow/ui/历史证据来源分类.json';
+const npm = 'repair-web/package.json';
+const toolFiles = new Set(['repair-web/playwright.config.ts', 'repair-web/e2e/emergency-browser.mjs']);
+const npmTestScripts = new Set(['test:unit', 'test:e2e', 'test:system', 'test:ui', 'test:ui:affected', 'test:ui:all', 'typecheck:system']);
+const digest = data => createHash('sha256').update(data).digest('hex');
+const hashPattern = /^[a-f0-9]{64}$/;
+
+/** Only approved test-entry script fields may differ in the archived npm runtime snapshot. */
+export function npmRuntimeProjection(bytes) {
+  const json = JSON.parse(bytes.toString('utf8'));
+  for (const script of npmTestScripts) delete json.scripts?.[script];
+  return JSON.stringify(json);
+}
+
+/** Verify historic report/source bytes from an immutable Git tree instead of rewriting the old hashes. */
+export function validateHistoricToolSource({
+  manifest, archived, reportPath, report, source, current, historical,
+}) {
+  if (!manifest || !archived || manifest.version !== 1 ||
+      !/^[a-f0-9]{40}$/.test(manifest.baseline) ||
+      !/^\.BearWhite\/sdlc-workflow\/build\/archive\/[a-z][a-z0-9-]*\/证据\/UI验收\.json$/.test(reportPath)) return false;
+  const declaration = manifest.sources?.[source.path];
+  const reportHash = manifest.reports?.[reportPath];
+  if (!declaration?.reports?.includes(reportPath) || !hashPattern.test(reportHash ?? '') ||
+      digest(report) !== reportHash || declaration.sha256 !== source.sha256 ||
+      !hashPattern.test(source.sha256)) return false;
+  const kind = source.path === npm ? 'npm-test-entry' : toolFiles.has(source.path) ? 'test-harness' : undefined;
+  if (!kind || declaration.kind !== kind) return false;
+  const before = historical(source.path);
+  if (digest(historical(reportPath)) !== reportHash || digest(before) !== source.sha256) return false;
+  return kind === 'test-harness' || npmRuntimeProjection(before) === npmRuntimeProjection(current);
+}
+
+/** Lazily read Git only for the enumerated archived source migrations. */
+export function historicToolSourceValidator(root) {
+  const file = path.join(root, scopeFile);
+  if (!fs.existsSync(file)) return () => false;
+  const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const cache = new Map();
+  const historical = relative => {
+    if (!cache.has(relative)) {
+      cache.set(relative, execFileSync('git', ['show', manifest.baseline + ':' + relative], {
+        cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 5 * 1024 * 1024,
+      }));
+    }
+    return cache.get(relative);
+  };
+  return details => validateHistoricToolSource({ manifest, historical, ...details });
+}

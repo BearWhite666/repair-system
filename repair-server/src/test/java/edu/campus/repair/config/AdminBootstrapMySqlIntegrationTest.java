@@ -1,9 +1,9 @@
 package edu.campus.repair.config;
 
 import edu.campus.repair.RepairApplication;
+import edu.campus.repair.support.PipelineTestEnvironment;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -13,16 +13,17 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** Verifies production bootstrap on a freshly migrated, disposable MySQL database. */
-@EnabledIfEnvironmentVariable(named = "BOOTSTRAP_MYSQL_TEST_URL",
-        matches = "jdbc:mysql://127\\.0\\.0\\.1:[0-9]+/bootstrap_sdlc_test(?:\\?.*)?")
+@org.junit.jupiter.api.Tag("mysql")
 class AdminBootstrapMySqlIntegrationTest {
     private static final String EXPECTED_STAFF_NUMBER = "2024031700001";
 
     @Test
     void firstAdministratorUsesStaffFormatAndKeepsNumberOnRestart() {
-        String url = System.getenv("BOOTSTRAP_MYSQL_TEST_URL");
-        String user = System.getenv().getOrDefault("IT_DB_USERNAME", "root");
-        String password = System.getenv().getOrDefault("IT_DB_PASSWORD", "");
+        PipelineTestEnvironment.storage();
+        var database = PipelineTestEnvironment.database("bootstrap_sdlc_test");
+        String url = database.url();
+        String user = database.user();
+        String password = database.password();
         Flyway.configure().dataSource(url, user, password).load().migrate();
         JdbcTemplate jdbc = new JdbcTemplate(new DriverManagerDataSource(url, user, password));
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM user_account", Integer.class)).isZero();
@@ -45,9 +46,15 @@ class AdminBootstrapMySqlIntegrationTest {
     private ConfigurableApplicationContext start(String url, String user, String password) {
         return new SpringApplicationBuilder(RepairApplication.class).web(WebApplicationType.SERVLET).run(
                 "--spring.profiles.active=bootstrap-verification", "--server.port=0",
+                "--server.address=127.0.0.1", "--spring.datasource.hikari.jdbc-url=" + url,
                 "--spring.datasource.url=" + url, "--spring.datasource.username=" + user,
                 "--spring.datasource.password=" + password, "--spring.sql.init.mode=never",
-                "--spring.flyway.enabled=true", "--app.bootstrap.admin-org-code=0317",
+                "--spring.flyway.url=" + url, "--spring.flyway.user=" + user,
+                "--spring.flyway.password=" + password, "--spring.flyway.schemas=" + user,
+                "--spring.flyway.enabled=true", "--app.dev-seed.enabled=false",
+                "--report.storage=" + PipelineTestEnvironment.storage().resolve("bootstrap_sdlc_test"),
+                "--report.ai.url=", "--notification.delivery.mode=DIRECT", "--dispatch.scheduler.enabled=false",
+                "--ticket.acceptance.scheduler-enabled=false", "--app.bootstrap.admin-org-code=0317",
                 "--app.bootstrap.admin-start-year=2024", "--app.bootstrap.admin-username=bootstrap-fixture",
                 "--app.bootstrap.admin-password=BootstrapFixture!123");
     }

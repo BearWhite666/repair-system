@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { historicToolSourceValidator } from './ui-source-scope.mjs';
 
 export const hash = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
@@ -134,6 +135,7 @@ export function checkUi(root, { strict = true } = {}) {
   const dirs = (folder) => fs.existsSync(folder) ? fs.readdirSync(folder, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name) : [];
   const active = dirs(build).filter(s => s !== 'archive');
   const locations = [...active.map(slug => [slug, path.join(build, slug), false]), ...dirs(path.join(build, 'archive')).filter(s => !active.includes(s)).map(slug => [slug, path.join(build, 'archive', slug), true])];
+  let migrateSource;
   for (const [slug, folder, archived] of locations) {
     const design = text(path.join(folder, '功能设计.md'));
     if (!/\.(vue|tsx|jsx|svelte|astro)\b|###\s*3\.1\s*前端 UI 增量/.test(design)) continue;
@@ -156,7 +158,14 @@ export function checkUi(root, { strict = true } = {}) {
         const normalized = typeof s.path === 'string' ? path.posix.normalize(s.path.replaceAll('\\', '/')) : '';
         if (/^\.github\/workflows(?:\/|$)/i.test(normalized)) throw Error('CI 工作流不得纳入 UI 源码快照，按独立 CI 完整性检查核验 ' + s.path);
         if (normalized.toLowerCase() === '.agents/skills/sdlc-workflow/scripts/ui-check.mjs') throw Error('UI 验收检查器实现不得纳入页面源码快照，按独立检查器回归测试核验 ' + s.path);
-        if (hash(file(s.path)) !== s.sha256) throw Error(`审查后源文件已变更 ${s.path}`);
+        const current = file(s.path);
+        if (hash(current) !== s.sha256) {
+          migrateSource ??= historicToolSourceValidator(root);
+          if (!migrateSource({
+            archived, reportPath: path.relative(root, report).replaceAll('\\', '/'),
+            report: fs.readFileSync(report), source: s, current: fs.readFileSync(current),
+          })) throw Error(`审查后源文件已变更 ${s.path}`);
+        }
         sources.add(s.path);
       }
       const designRelative = path.relative(root, path.join(folder, '功能设计.md')).replaceAll('\\', '/');

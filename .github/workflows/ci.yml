@@ -2,14 +2,14 @@ name: CI
 
 on:
   push:
-    branches: ['**']
+    branches: [main, master]
   pull_request:
     branches: [main, master]
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -63,6 +63,10 @@ jobs:
       - name: Type check and build
         working-directory: repair-web
         run: npm run build
+
+      - name: Type check system tests
+        working-directory: repair-web
+        run: npm run typecheck:system
 # 代码检查
   frontend-lint:
     name: frontend-lint
@@ -100,8 +104,14 @@ jobs:
       - name: SDLC checker regression tests # SDLC 检查回归测试（组件复用的检查器）
         run: node --test .agents/skills/sdlc-workflow/scripts/*.test.mjs scripts/*.test.mjs
 
+      - name: Verify test inventory
+        run: node scripts/check-test-inventory.mjs
+
       - name: Verify shared UI rendering relationships # 检查组件是否复用的脚本
         run: node scripts/check-ui-reuse.mjs
+
+      - name: Fetch historical UI evidence baseline
+        run: git fetch --no-tags --depth=1 origin ec18a540e2160213d4316e65d6d3ab051f1478f6
 
       - name: Strict SDLC and UI evidence gate # 验收检查器，检查组件复用和 UI 证据
         run: node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui
@@ -130,31 +140,28 @@ jobs:
 # 系统测试
   frontend-e2e:
     name: frontend-e2e
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     services:
       mysql:
         image: mysql:8.0
         env:
           MYSQL_ROOT_PASSWORD: root
-          MYSQL_ROOT_HOST: '%'
-          MYSQL_DATABASE: repair_e2e
-        ports:
-          - 3306:3306
+        ports: ['13328:3306']
         options: >-
           --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
+          --health-interval 5s --health-timeout 5s --health-retries 20
       redis:
         image: redis:7
-        ports:
-          - 6379:6379
+        ports: ['16407:6379']
         options: >-
           --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      rabbitmq:
+        image: rabbitmq:4.2
+        ports: ['15682:5672']
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping"
+          --health-interval 5s --health-timeout 8s --health-retries 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -173,79 +180,47 @@ jobs:
           cache: npm
           cache-dependency-path: repair-web/package-lock.json
 
-      - name: Build backend
-        working-directory: repair-server
-        run: mvn -B -DskipTests package
-
-      - name: Start backend
-        working-directory: repair-server
-        env:
-          # E2E owns its own fixture administrators and seeds them after Flyway.
-          SPRING_PROFILES_ACTIVE: test
-          SPRING_FLYWAY_ENABLED: "true"
-          SPRING_SQL_INIT_MODE: never
-          DB_URL: jdbc:mysql://127.0.0.1:3306/repair_e2e?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
-          DB_USERNAME: root
-          DB_PASSWORD: root
-          REDIS_HOST: 127.0.0.1
-          REDIS_PORT: '6379'
-        run: |
-          nohup java -jar target/repair-server-0.1.0-SNAPSHOT.jar --server.port=18080 > backend.log 2>&1 &
-          for i in $(seq 1 90); do
-            if curl -fsS http://127.0.0.1:18080/actuator/health > /dev/null; then
-              exit 0
-            fi
-            sleep 2
-          done
-          cat backend.log
-          exit 1
-
-      - name: Seed E2E accounts
-        working-directory: repair-server
-        run: |
-          docker run --rm --network host -i mysql:8.0 \
-            mysql --default-character-set=utf8mb4 -h127.0.0.1 -P3306 -uroot -proot repair_e2e \
-            < src/test/resources/db/seed/e2e-seed.sql
-
       - name: Install dependencies
         working-directory: repair-web
         run: npm ci --prefer-offline --no-audit
+
+
+      - name: Build backend
+        working-directory: repair-server
+        run: mvn -B -DskipTests package
 
       - name: Install Playwright browser
         working-directory: repair-web
         run: npx playwright install --with-deps chromium
 
-      - name: Start frontend
-        working-directory: repair-web
+      - name: Prepare isolated services
         env:
-          VITE_API_TARGET: http://127.0.0.1:18080
-        run: |
-          nohup npm run dev -- --port 5174 --host 127.0.0.1 > frontend.log 2>&1 &
-          for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:5174 > /dev/null; then
-              exit 0
-            fi
-            sleep 1
-          done
-          cat frontend.log
-          exit 1
+          MYSQL_ID: ${{ job.services.mysql.id }}
+          REDIS_ID: ${{ job.services.redis.id }}
+          RABBIT_ID: ${{ job.services.rabbitmq.id }}
+        run: bash scripts/ci-isolation.sh system
+
+      - name: Start isolated application and seed
+        env:
+          MYSQL_ID: ${{ job.services.mysql.id }}
+        run: bash scripts/ci-browser.sh system
 
       - name: Run E2E
         working-directory: repair-web
         env:
           E2E_BASE_URL: http://127.0.0.1:5174
           E2E_EVIDENCE_DIR: test-results/evidence
-        run: npx playwright test
+        run: npm run test:system
 
+      - name: Verify system journeys
+        run: node scripts/check-test-results.mjs system
       - name: Upload E2E evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-evidence
-          path: |
-            repair-web/test-results/
-            repair-web/playwright-report/
-          if-no-files-found: ignore
+          name: system-evidence
+          path: repair-web/test-results/
+          if-no-files-found: warn
 # 后端单元测试
   backend-tests:
     name: backend-tests
@@ -275,6 +250,9 @@ jobs:
         working-directory: repair-server
         run: mvn -B test
 
+      - name: Verify backend results
+        run: node scripts/check-test-results.mjs backend
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -291,24 +269,22 @@ jobs:
         image: mysql:8.0
         env:
           MYSQL_ROOT_PASSWORD: root
-          MYSQL_ROOT_HOST: '%'
-          MYSQL_DATABASE: repair_it
-        ports:
-          - 3306:3306
+        ports: ['13328:3306']
         options: >-
           --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
+          --health-interval 5s --health-timeout 5s --health-retries 20
       redis:
         image: redis:7
-        ports:
-          - 6379:6379
+        ports: ['16407:6379']
         options: >-
           --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      rabbitmq:
+        image: rabbitmq:4.2
+        ports: ['15682:5672']
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping"
+          --health-interval 5s --health-timeout 8s --health-retries 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -320,21 +296,19 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Create isolated first-admin database
-        run: |
-          docker exec "${{ job.services.mysql.id }}" mysql -uroot -proot \
-            -e "CREATE DATABASE bootstrap_sdlc_test"
-
-      - name: Run MySQL integration tests
-        working-directory: repair-server
+      - name: Prepare isolated services
         env:
-          IT_DB_URL: jdbc:mysql://127.0.0.1:3306/repair_it?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
-          IT_DB_USERNAME: root
-          IT_DB_PASSWORD: root
-          BOOTSTRAP_MYSQL_TEST_URL: jdbc:mysql://127.0.0.1:3306/bootstrap_sdlc_test?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
-          REDIS_HOST: 127.0.0.1
-          REDIS_PORT: '6379'
-        run: mvn -B test -Dtest=AuthMySqlIntegrationTest,AdminBootstrapMySqlIntegrationTest
+          MYSQL_ID: ${{ job.services.mysql.id }}
+          REDIS_ID: ${{ job.services.redis.id }}
+          RABBIT_ID: ${{ job.services.rabbitmq.id }}
+        run: bash scripts/ci-isolation.sh integration
+
+      - name: Run database and messaging contracts
+        working-directory: repair-server
+        run: mvn -B test -Dtest=AuthMySqlIntegrationTest,AdminBootstrapMySqlIntegrationTest,CategoryMySqlIntegrationTest,ReportMySqlIntegrationTest,UserAdminMySqlIntegrationTest,TaskMySqlContractTest,TaskMySqlCapacityTest,TaskV17MigrationTest,NoticeRabbitIntegrationTest
+
+      - name: Verify integration results
+        run: node scripts/check-test-results.mjs integration
 
       - name: Upload test reports
         if: always()
@@ -365,6 +339,9 @@ jobs:
       - name: ArchUnit
         working-directory: repair-server
         run: mvn -B test -Dtest=ArchitectureTest
+
+      - name: Verify architecture results
+        run: node scripts/check-test-results.mjs architecture
 
 # Python quality gates (same entrypoint as local development)
   python-static:

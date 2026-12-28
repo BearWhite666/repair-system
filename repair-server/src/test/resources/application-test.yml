@@ -22,6 +22,8 @@ mybatis-plus:
       id-type: auto
 
 app:
+  dev-seed:
+    enabled: false
   jwt:
     secret: test-secret-0123456789abcdef0123456789
     issuer: campus-repair
@@ -33,6 +35,10 @@ app:
 dispatch:
   scheduler:
     enabled: false
+
+notification:
+  delivery:
+    mode: DIRECT
 
 emergency:
   production:

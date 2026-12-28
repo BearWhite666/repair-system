@@ -33,7 +33,7 @@ description: sdlc:init — 初始化 .BearWhite/sdlc-workflow 状态与追踪链
    node <skill目录>/scripts/sdlc-check.mjs --root <项目根>
    ```
    读取 GAP；init 阶段不应有阶段产物缺口。
-7. 展示目录、profile、下一步命令；用户确认后完成初始化。
+7. 用自然语言说明已完成的初始化、待确认的档位与下一步命令；用户确认后完成初始化。内部状态编号仅写入需读取它的状态字段。
 
 ## 产物
 

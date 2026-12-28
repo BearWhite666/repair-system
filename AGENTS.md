@@ -39,13 +39,12 @@
 
 ## CI 与静态检查
 
-- 前端检查：`npm run lint`（ESLint）、`npm run format:check`（Prettier）、`npm run stylelint`（CSS 语法）、`npm run test:unit`（Vitest）、`npx playwright test`（E2E）。
-- 后端检查：`mvn -B test`、`mvn checkstyle:check`、`mvn -B test -Dtest=ArchitectureTest`、`IT_DB_URL=... mvn -B test -Dtest=AuthMySqlIntegrationTest`。
-- CI job：`branch-up-to-date`、`backend-tests`、`backend-static`、`backend-integration`、`frontend-build`、`frontend-lint`、`frontend-unit`、`frontend-e2e`。
-- `backend-tests` 跑 H2 全量（跳过 MySQL 集成）；`backend-integration` 只跑 `AuthMySqlIntegrationTest`（真实 MySQL + Redis）。
-- 新增 job 先在 main 跑绿并观察 2–3 个 PR，再加入 required checks；不要先设 required 再合并 workflow。
-- 新项目或检查一次通过时直接进入 required；只有遗留存量未清零时才需要临时报告模式。
-- ArchUnit 直接校验包依赖，不使用冻结文件；新违规直接失败。
+- 日常业务 CI 由主干 push、PR 与手动触发。保留 `branch-up-to-date`、`backend-tests`、`backend-static`、`backend-integration`、`frontend-build`、`frontend-lint`、`frontend-unit`、`frontend-e2e`、`python-static`、`python-tests` 检查名；不由功能分支 push 重复触发整轮。
+- 前端日常门禁：ESLint、Prettier、Stylelint、组件复用和设计 Token 脚本、Vitest、类型及构建。系统入口 `npm run test:system` 仅执行真实合成闭环，必须使用预检的独立环境。既有浏览器验收入口 `npm run test:ui:affected`、`npm run test:ui -- --feature <模块>`、`npm run test:ui:all`，不进入日常 CI；手动验收单独执行。
+- 后端日常门禁：`mvn -B test`（Java 单元/H2 常规接口）、`mvn -B checkstyle:check`、`mvn -B test -Dtest=ArchitectureTest`（架构规则不重复执行）、独立真实 MySQL/Redis/RabbitMQ 组。后端预期结果及安全前置以 `.github/workflows/ci.yml`、`scripts/ci-isolation.sh`、`scripts/check-test-results.mjs` 为准。性能、离线回放、Python 回环与专项浏览器走独立入口。
+- 小改动默认不强制本地全量自动测试，上传前按范围执行必要验证。测试、迁移和清理限于本轮一次性资源，未验证隔离不得退回开发或生产环境。新增 GitHub Job 先跑绿并观察，再经授权调整 required checks。
+- ArchUnit 校验实际包依赖，不使用冻结文件；新增违规直接失败。
+
 ## 工作流执行入口
 
 - 项目唯一流程使用 .agents/skills/sdlc-workflow/SKILL.md，运行状态只读 .BearWhite/sdlc-workflow/state.md。
@@ -68,3 +67,8 @@
 - Python 修改默认运行 `python -B scripts/check.py all`（repair-ai 目录），含 Ruff 格式/导入排序/命名 N/现代语法 UP、strict Mypy（全部 repair_ai 源码）、Import Linter（services 不反向依赖 controller；config/filter/util 不依赖 controller/service/app；controller 不直接调用 llm provider）、pytest 单元/集成/契约和覆盖率门禁（核心语句 ≥85%、分支 ≥75%）。
 - Python 公开类、方法（含显式构造方法）、函数和嵌套公开类必须使用中文编写描述职责的非空 docstring（Ruff D101/D102/D103/D106/D107/D419），必要时说明输入、结果、异常或副作用。说明性代码注释也使用中文，技术名称及工具指令保留原样。适用于生产模块及公开维护脚本；仅 tests 目录可豁免缺失文档的五项规则，D419 不豁免。中文规范由代码审查落实；既有 python-static CI 的 Ruff 强制检查缺失或空 docstring，不判断注释语言。
 - 默认测试禁止真实 API、真实业务库与真实通知：使用临时配置、合成凭证、fake/mock provider 和最小 loopback 许可；H2 单独隔离联调。CI 增量 `python-static`、`python-tests` 使用同一入口并保存测试/覆盖率证据。真实 API 评测须独立授权，不属于此门禁。
+
+
+- UI 按影响范围验收：功能分支默认与目标主分支的 merge-base 比较；主分支使用上次有效验收的祖先提交（`UI_BASE_REF` / 手动 Workflow 的 base），缺失或不可靠时全量。全局初始化及路由壳传递依赖（含 theme、icons）覆盖全部功能和主题。293 条旧实例为迁移子集，新增 UI 实例先增量登记再运行，禁止未登记/静默漏项；Java 强制实例用完整身份契约校验，不能只对数量。
+
+- **面向用户的表达规范**：项目内部编号（例如 B1–B6、U/P/I/S、TC 等）是状态机、诊断、追踪及内部证据的键，必须保留，不能用作用户可见的阶段名称、标题、选项、进度提问、确认问句或交付汇报。除非用户明确要求查看内部编号，始终把它们转换成实际任务和自然中文：方案设计、前端编写、后端编写、工程实现、界面验收、业务测试、用户验收、归档。应明确正在做的是哪个功能、已完成什么、下一步是什么。不要直接粘贴内部状态或门禁编号，不要用内部术语代替业务解释。示例：“维修工工单详情的前端编写已完成，正在验证消息入口；接下来检查权限。”、“测试体系重构的验证已通过，请确认验收并归档。”。本规则不改变阶段门禁、用户确认要求、技术证据或状态文件机器字段。

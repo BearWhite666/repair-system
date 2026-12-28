@@ -1,6 +1,7 @@
 package edu.campus.repair.transport.notification;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import edu.campus.repair.support.PipelineTestEnvironment;
 import edu.campus.repair.common.dto.ChatModels.ChatChanged;
 import edu.campus.repair.common.dto.NotificationDeliveryModels.Envelope;
 import edu.campus.repair.common.dto.NotificationFeedModels.FeedChanged;
@@ -20,7 +21,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.Exchange;
 import org.springframework.amqp.core.Message;
@@ -48,9 +48,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /** 仅在专用测试 vhost 运行真实 RabbitMQ 队列，数据库代理用于制造可控故障。 */
-@EnabledIfEnvironmentVariable(named = "NOTICE_TRANSPORT_IT_ENABLED", matches = "true")
+@org.junit.jupiter.api.Tag("rabbit")
 class NoticeRabbitIntegrationTest {
-    private static final String NAME_PATTERN = "repair-notice-it-transport-[a-f0-9]{12}";
+    private static final String NAME_PREFIX = "repair-notice-it-transport-";
     private static final ObjectMapper JSON = new ObjectMapper();
     private static CachingConnectionFactory connection;
     private static RabbitTemplate rabbit;
@@ -59,11 +59,17 @@ class NoticeRabbitIntegrationTest {
 
     @BeforeAll
     static void connect() {
+        if (!"true".equals(PipelineTestEnvironment.required("NOTICE_TRANSPORT_IT_ENABLED"))) {
+            throw new IllegalStateException("未启用隔离 RabbitMQ 测试");
+        }
         String isolated = required("NOTICE_TRANSPORT_IT_VHOST");
-        if (!isolated.matches(NAME_PATTERN) || !isolated.equals(required("NOTICE_TRANSPORT_IT_USERNAME"))) {
+        String runName = PipelineTestEnvironment.storage().getFileName().toString();
+        String expectedVhost = NAME_PREFIX + runName.substring("test-pipeline-".length());
+        if (!isolated.equals(expectedVhost) || !isolated.equals(required("NOTICE_TRANSPORT_IT_USERNAME"))) {
             throw new IllegalStateException("必须指定本任务的隔离 RabbitMQ vhost 与限权账号");
         }
-        connection = new CachingConnectionFactory("127.0.0.1", 5672);
+        connection = new CachingConnectionFactory("127.0.0.1",
+                PipelineTestEnvironment.port("NOTICE_TRANSPORT_IT_PORT", 5672));
         connection.setConnectionTimeout(2000);
         connection.setPublisherConfirmType(CachingConnectionFactory.ConfirmType.CORRELATED);
         connection.setPublisherReturns(true);
@@ -242,7 +248,8 @@ class NoticeRabbitIntegrationTest {
 
     @Test
     void personalChatAndLegacyFeedHintsFanoutAcrossIndependentActualBrokerConnections() throws Exception {
-        var second = new CachingConnectionFactory("127.0.0.1", 5672);
+        var second = new CachingConnectionFactory("127.0.0.1",
+                PipelineTestEnvironment.port("NOTICE_TRANSPORT_IT_PORT", 5672));
         second.setConnectionTimeout(2000);
         second.setVirtualHost(required("NOTICE_TRANSPORT_IT_VHOST"));
         second.setUsername(required("NOTICE_TRANSPORT_IT_USERNAME"));

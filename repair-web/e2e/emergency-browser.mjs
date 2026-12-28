@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 
 const target = 'http://127.0.0.1:18763'
-const dir = resolve('../.BearWhite/sdlc-workflow/build/dispatch/证据/视觉截图')
+const dir = resolve('test-results/emergency')
 const pass = process.env.EMERGENCY_BROWSER_PASSWORD
 assert(pass)
 const vite = await createServer({
