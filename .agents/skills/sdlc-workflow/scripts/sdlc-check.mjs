@@ -13,6 +13,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkUi } from './ui-check.mjs';
+import { readDesignIndex, under } from './design-index.mjs';
+import { taskTypes, designGaps, deliveryGaps } from './delivery-check.mjs';
 
 const STAGE_ORDER = ['init', 'research', 'requirements', 'architecture', 'ui', 'build'];
 const STAGE_FILES = {
@@ -38,6 +40,7 @@ function parseArgs(argv) {
     else if (arg === '--strict-ui') args.strictUi = true;
     else if (arg === '--help' || arg === '-h') args.help = true;
     else if (arg === '--json') args.json = true;
+    else if (arg === '--summary') args.summary = true;
     else if (arg === '--root') {
       if (!argv[i + 1] || argv[i + 1].startsWith('--')) throw new Error('--root 缺少路径');
       args.root = argv[i + 1];
@@ -57,6 +60,7 @@ function printHelp() {
 用法:
   node sdlc-check.mjs --root <项目根>
   node sdlc-check.mjs --root <项目根> --json
+  node sdlc-check.mjs --root <项目根> --summary   # 运行全部检查，输出每条 GAP/WARN 与计数
   node sdlc-check.mjs --ui-only --strict-ui --root <项目根>
   node sdlc-check.mjs --help
 
@@ -65,9 +69,8 @@ function printHelp() {
   - 当前阶段及之前阶段的必备产物
   - REQ -> AC、AC -> TC、NFR -> 验证方法 + TC
   - REQ -> 设计元素
-  - UI 设计体系、全局布局规则与 Pro Max 决策记录
-  - 功能设计 §3.1 前端 UI 增量与UI 验收证据
-  - 功能设计、实施基线归档、功能归档、功能实现索引
+  - UI 设计体系、全局规范与人工验收（旧版证据只读）
+  - 每功能唯一详细设计、历史可追溯、功能索引无遗漏
 `);
 }
 
@@ -311,20 +314,53 @@ function run(root) {
   if (!traceText) gap('缺少 traceability.md');
   else ok('traceability.md 存在');
 
-  const profile = stateText ? getField(stateText, 'profile') : null;
-  const currentStage = stateText ? getField(stateText, '当前阶段') : null;
-  const currentFeature = stateText ? getField(stateText, '当前功能') : null;
+  const registry = readDesignIndex(base);
+  const modern = registry.present || registry.requiresIndex;
+  for (const msg of registry.issues) gap('设计索引：'+msg);
+  if (registry.present && !registry.issues.length) ok('设计索引：'+registry.features.length+' 个功能，权威位置与引用通过');
+  const liveDesigns = registry.features.filter(f => f.status === 'design' && under(base,f.path));
+  const card = stateText.split(/^##\s+/m,1)[0];
+  const task = modern ? getField(card,'任务类型') : null;
+  const full = task === '完整软件工程';
+  const uiNone = modern && registry.uiProject?.mode === 'none' && typeof registry.uiProject.reason === 'string' && registry.uiProject.reason.trim().length >= 5 && registry.features.every(f=>!f.ui);
+  const profile = !modern && stateText ? getField(stateText, 'profile') : null;
+  const currentStage = stateText ? getField(modern ? card : stateText, modern ? '阶段键' : '当前阶段') : null;
+  const currentFeature = stateText ? getField(modern ? card : stateText, '当前功能') : null;
   const buildStep = stateText ? getField(stateText, '当前子阶段') : null;
-  const skipRaw = stateText ? getField(stateText, '跳过阶段') : null;
-  const nextCommand = stateText ? getField(stateText, '下一步命令') : null;
+  const skipRaw = stateText ? getField(modern ? card : stateText, '跳过阶段') : null;
+  const nextCommand = stateText ? getField(modern ? card : stateText, modern ? '下一步动作' : '下一步命令') : null;
 
-  if (currentStage === 'build' && !/^B[1-6]$/.test(buildStep || '')) gap('build 阶段必须记录当前子阶段 B1–B6');
+  if (!modern && currentStage === 'build' && !/^B[1-6]$/.test(buildStep || '')) gap('build 阶段必须记录当前子阶段 B1–B6');
   if (stateText) {
-    if (profile !== 'full' && profile !== 'lean') gap(`profile 必须是 full 或 lean，当前: ${profile || '缺失'}`);
+    if (modern) {
+      if (getField(card,'工作流版本') !== '2') gap('新版 state.md 缺少 工作流版本: 2');
+      if (!getField(card,'当前阶段') || !getField(card,'任务类型')) gap('状态卡缺少自然中文的当前阶段或任务类型');
+      const delivery=getField(card,'交付状态');
+      if (!['进行中','待用户验收','已交付'].includes(delivery)) gap('状态卡交付状态须明确为进行中、待用户验收或已交付');
+      if(!taskTypes.includes(task)) gap('任务类型必须为五类之一：'+taskTypes.join('、'));
+      if (registry.uiProject?.mode === 'none' && !uiNone) gap('UI 不适用声明缺少实际系统边界依据或与已登记界面范围冲突');
+      if (delivery === '已交付') {
+        const current=registry.features.find(f=>f.id===currentFeature);
+        if (!['查询','小修'].includes(task)) {
+          if(currentStage!=='build') gap('正式交付必须在实现与验证完成后，不能提前结束完整流程');
+          if(!current || current.status!=='design') gap('新版功能交付必须指向登记的当前详细设计，不能把规划或历史归档冒充本轮验收');
+          const scope=full ? registry.features : current ? [current] : [];
+          if(full&&scope.some(f=>f.status==='planned')) gap('完整工程声明已交付，但仍有计划项；须完成本期已纳入的功能，不能用 planned 代替完整交付');
+          for(const f of scope.filter(f=>f.status==='design')) {
+            if(f.ui && (f.ui.stage!=='accepted' || !under(base,'design/'+f.id+'/验收记录.json'))) gap(f.id+' 声明已交付，但用户体验尚未确认；必须有 accepted 状态和对应人工验收记录');
+            for(const msg of deliveryGaps(base,f,task)) gap(f.id+' 交付：'+msg);
+          }
+        } else if(current?.ui && current.ui.stage!=='accepted') {
+          gap(current.id+' 已明确登记本次 UI 影响，不能把用户尚未确认的体验标为已交付');
+        }
+      }
+      if (getField(card,'profile')) gap('当前任务不应再设置 profile；按任务类型选择范围');
+    }
+    else if (profile !== 'full' && profile !== 'lean') gap(`profile 必须是 full 或 lean，当前: ${profile || '缺失'}`);
     else ok(`profile: ${profile}`);
     if (!currentStage) gap('state.md 缺少「当前阶段」');
     if (!currentFeature) warn('state.md 缺少「当前功能」');
-    if (!nextCommand) warn('state.md 缺少「下一步命令」');
+    if (!nextCommand) warn(modern ? 'state.md 缺少「下一步动作」' : 'state.md 缺少「下一步命令」');
     if (profile === 'full' && skipRaw && skipRaw !== '无') warn(`full 档不应有跳过阶段: ${skipRaw}`);
   }
 
@@ -335,15 +371,17 @@ function run(root) {
       .filter((item) => item && item !== '无'),
   );
   for (const stage of skipped) {
-    if (!STAGE_ORDER.includes(stage)) warn(`跳过阶段无法识别: ${stage}`);
+    if (modern) gap('新版不能用「跳过阶段」绕过工程产物：'+stage+'；仅完整工程已证明 UI 不适用时自动省去该阶段');
+    else if (!STAGE_ORDER.includes(stage)) warn(`跳过阶段无法识别: ${stage}`);
   }
 
   // 阶段必备产物
-  if (currentStage && STAGE_ORDER.includes(currentStage)) {
+  if (currentStage && STAGE_ORDER.includes(currentStage) && (!modern || full || registry.legacyUiBaseline)) {
     const index = STAGE_ORDER.indexOf(currentStage);
     for (let i = 1; i <= index; i += 1) {
       const stage = STAGE_ORDER[i];
-      if (skipped.has(stage)) {
+      if (modern && stage==='ui' && uiNone) { ok('UI 不适用：已登记纯非界面系统边界，源码检查仍执行');continue; }
+      if (!modern && skipped.has(stage)) {
         ok(`阶段已跳过: ${stage}`);
         continue;
       }
@@ -351,7 +389,7 @@ function run(root) {
         const buildRoot = path.join(base, 'build');
         const active = listDirs(buildRoot).filter((name) => name !== 'archive');
         const archived = listDirs(path.join(buildRoot, 'archive'));
-        if (active.length === 0 && archived.length === 0) gap('build 阶段缺少功能设计或归档');
+        if ((full && liveDesigns.length===0) || (liveDesigns.length === 0 && active.length === 0 && archived.length === 0 && !(modern && ['查询','小修'].includes(task)))) gap('build 阶段缺少功能设计或归档');
         if (!exists(path.join(base, 'tests', '测试计划.md'))) gap('build 阶段缺少 tests/测试计划.md');
         continue;
       }
@@ -363,22 +401,24 @@ function run(root) {
           else ok(`存在: ${found}`);
           continue;
         }
-        if (relPath.endsWith('.svg')) checkSvg(base, relPath, add);
+        if (relPath.endsWith('.svg')) checkSvg(base, relPath, '', add);
         else if (!exists(path.join(base, relPath))) gap(`缺少阶段产物: ${relPath}`);
         else ok(`存在: ${relPath}`);
       }
     }
-  } else if (stateText) {
+  } else if (stateText && !STAGE_ORDER.includes(currentStage)) {
     gap(`当前阶段无法识别: ${currentStage || '缺失'}`);
   }
 
+  if(modern && !full && currentStage==='build' && !['查询','小修'].includes(task) && !liveDesigns.some(f=>f.id===currentFeature)) gap('当前正式实施需先建立或迁移该功能的详细设计');
   // 收集产物
   const researchText = readIfExists(path.join(base, 'research', '调研报告.md'));
   const requirementsText = readIfExists(path.join(base, 'requirements', '需求规格.md'));
+  const livingText = liveDesigns.map(f => readIfExists(path.join(base,f.path))).join('\n');
   const featureDesignText = walk(path.join(base, 'build'))
     .filter((file) => file.endsWith('功能设计.md'))
     .map((file) => readIfExists(file))
-    .join('\n');
+    .join('\n') + '\n' + livingText;
   const architectureText = [
     'architecture/架构设计.md',
     'architecture/接口文档.md',
@@ -387,7 +427,9 @@ function run(root) {
   ].map((relPath) => readIfExists(path.join(base, relPath))).join('\n') + '\n' + featureDesignText;
   const detailText = featureDesignText;
   const uiText = readIfExists(path.join(base, 'ui', 'design.md'));
-  const testPlanText = readIfExists(path.join(base, 'tests', '测试计划.md'));
+  const sharedTestPlan = readIfExists(path.join(base, 'tests', '测试计划.md'));
+  const localTestPlans = liveDesigns.map(f => readIfExists(path.join(base,f.path)).split(/(?=^## )/m).filter(section=>/^## [^\n]*(?:测试|验证)/.test(section)).join('\n'));
+  const testPlanText = [sharedTestPlan,...localTestPlans].filter(Boolean).join('\n');
   const flowSvgText = walk(path.join(base, 'requirements', 'flows'))
     .filter((file) => file.toLowerCase().endsWith('.svg'))
     .map((file) => readIfExists(file))
@@ -508,20 +550,26 @@ function run(root) {
   const activePlans = activeFeatures.filter((name) => featureDesignPath(path.join(buildRoot, name)) !== null);
   const archiveFeatures = listDirs(path.join(buildRoot, 'archive'));
 
-  if (activePlans.length > 1) {
+  if (!modern && activePlans.length > 1) {
     gap(`同时存在多个功能设计，一次只允许一个功能: ${activePlans.join(', ')}`);
   }
-  if (currentStage === 'build' && activePlans.length === 0 && archiveFeatures.length === 0) {
+  if (!modern && currentStage === 'build' && activePlans.length === 0 && archiveFeatures.length === 0) {
     gap('build 阶段没有功能设计；先执行 sdlc:build 选择功能并生成功能设计');
   }
-  if (currentFeature && currentFeature !== '无' && !activePlans.includes(currentFeature)) {
+  if (!modern && currentFeature && currentFeature !== '无' && !activePlans.includes(currentFeature)) {
     warn(`当前功能 ${currentFeature} 没有对应的功能设计`);
   }
-  if (currentFeature && currentFeature !== '无' && activePlans.length > 0 && !activePlans.includes(currentFeature)) {
+  if (!modern && currentFeature && currentFeature !== '无' && activePlans.length > 0 && !activePlans.includes(currentFeature)) {
     gap(`当前功能 ${currentFeature} 与功能设计不一致: ${activePlans.join(', ')}`);
   }
 
-  for (const slug of activePlans) {
+  if (modern && currentFeature && currentFeature !== '无' && !registry.features.some(f=>f.id===currentFeature)) gap('状态卡当前功能不在索引：'+currentFeature);
+  for (const f of liveDesigns) {
+    const doc = readText(path.join(base,f.path));
+    const detailed=full || (f.id===currentFeature && task==='新功能或重大重构');
+    for(const msg of designGaps(doc,{detailed})) gap(f.id+' 详细设计：'+msg);
+  }
+  for (const slug of modern ? [] : activePlans) {
     const designPath = featureDesignPath(path.join(buildRoot, slug));
     const designText = readText(designPath);
     const designName = path.basename(designPath);
@@ -571,7 +619,8 @@ function run(root) {
 
   const indexText = readIfExists(path.join(base, 'architecture', '功能实现索引.md'));
   const indexedFeatures = [...activePlans, ...archiveFeatures];
-  if (indexedFeatures.length > 0) {
+  if (modern && (indexText || full && STAGE_ORDER.indexOf(currentStage) >= STAGE_ORDER.indexOf('architecture')) && !indexText.includes('design/index.json')) gap('architecture/功能实现索引.md 未链接 design/index.json');
+  if (!modern && indexedFeatures.length > 0) {
     if (!indexText) {
       gap('缺少 architecture/功能实现索引.md');
     } else {
@@ -587,16 +636,16 @@ function run(root) {
     if (!/全局布局|布局模式|断点/i.test(uiText)) warn('ui/design.md 可能缺少全局布局规则');
     if (/页面布局档案/.test(uiText)) gap('ui/design.md 含页面布局档案；页面级布局应迁到功能设计 §3.1');
   }
-  if (currentStage && STAGE_ORDER.indexOf(currentStage) >= STAGE_ORDER.indexOf('ui') && !skipped.has('ui')) {
+  if (!modern && currentStage && STAGE_ORDER.indexOf(currentStage) >= STAGE_ORDER.indexOf('ui') && !skipped.has('ui')) {
     if (!exists(path.join(base, 'ui', 'UI-UX-Pro-Max决策记录.md'))) {
       gap('缺少 ui/UI-UX-Pro-Max决策记录.md；UI 相关阶段必须使用 ui-ux-pro-max 并按方面记录决策');
     }
   }
 
-  return { base, results, meta: { profile, currentStage, currentFeature, buildStep, nextCommand } };
+  return { base, results, meta: modern ? {workflowVersion:2, currentStage, phase:getField(card,'当前阶段'), currentFeature, nextAction:nextCommand} : { profile, currentStage, currentFeature, buildStep, nextCommand } };
 }
 
-function printResults(runResult, json) {
+function printResults(runResult, json, summary) {
   const gaps = runResult.results.filter((item) => item.level === 'GAP');
   const warnings = runResult.results.filter((item) => item.level === 'WARN');
   const oks = runResult.results.filter((item) => item.level === 'OK');
@@ -619,6 +668,7 @@ function printResults(runResult, json) {
   } else {
     console.log(`sdlc-check: ${runResult.base}`);
     for (const item of runResult.results) {
+      if (summary && item.level === 'OK') continue;
       console.log(`[${item.level}] ${item.msg}`);
     }
     console.log(`\n结果: OK ${oks.length}, GAP ${gaps.length}, WARN ${warnings.length}`);
@@ -646,7 +696,7 @@ function main() {
       ? { base: root, results: checkUi(root, { strict: true }) }
       : run(root);
     if (!args.uiOnly) result.results.push(...checkUi(root, { strict: true }));
-    printResults(result, args.json);
+    printResults(result, args.json, args.summary);
   } catch (error) {
     console.error(`sdlc-check: ${error.message}`);
     process.exitCode = 2;

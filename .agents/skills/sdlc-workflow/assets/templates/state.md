@@ -1,30 +1,14 @@
-# sdlc-workflow 状态
+# 项目状态
 
+- 工作流版本: 2
 - 项目: <项目名>
-- profile: full
-- 当前阶段: init
+- 任务类型: <本次任务类别>
+- 当前阶段: 初始化项目
 - 当前功能: 无
-- 跳过阶段: 无
-- 图表渲染器: 未选择（宿主 skill 名 / internal-svg）
-- 下一步命令: sdlc:research
-- UI 证据协议: 2
+- 阶段键: init
+- 交付状态: 进行中
+- 阻塞: 无
+- 下一步动作: 确认本次目标和需要的工程资料
+- 更新日期: <实际日期>
 
-## 阶段状态
-
-| 阶段 | 状态 | 基线产物 | 审批 | 备注 |
-|---|---|---|---|---|
-| init | in_progress | state.md / traceability.md | 待确认 | |
-| research | not_started | research/调研报告.md | | |
-| requirements | not_started | requirements/需求规格.md | | |
-| architecture | not_started | architecture/架构设计.md / 接口文档.md / 数据库表.md / 功能实现索引.md | | |
-| ui | not_started | ui/design.md / ui/UI-UX-Pro-Max决策记录.md | | |
-| build | not_started | build/<feature-id>/功能设计.md | | |
-
-## 待定项
-
-- 无
-
-## 断点
-
-- 最后完成: 无
-- 下一步动作: 选择 profile，完成初始化
+当前设计入口：[功能索引](design/index.json)。机器阶段键只用于定位阶段产物；对用户直接说明实际工作和下一步。

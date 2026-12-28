@@ -4,6 +4,8 @@
 
 需求、架构与功能设计中的图统一用纵向/标准 UML 表达：需求三视图按业务、边界、异常分层；架构与功能图只画当前主题需要的关系。图是验收标准（AC）的来源，AC 是图的验收摘要。
 
+现行功能专用图随 `design/<feature>/详细设计.md` 放在同一功能的 `diagrams/`。架构目录只放系统级图；需求图维持 `requirements/flows/<feature>/`。没改行为或结构不重画，不搬移旧归档图。
+
 ## 渲染器与产物
 
 - 先按 `references/diagram-renderers.md` 选择渲染器：**宿主 UML/图表 skill 优先**；没有可用 skill 时降级到内部 SVG 实现。
