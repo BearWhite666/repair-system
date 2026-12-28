@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import fs from 'node:fs'
-import { checkNpmScripts, checkUiCi, checkManualUi, parseWorkflow, verifyProject } from './check-ui-ci.mjs'
+import { checkNpmScripts, checkUiCi, checkNoVisualGate, checkProjectUiScope, parseWorkflow, verifyProject } from './check-ui-ci.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const fresh = () => parseWorkflow(root)
@@ -122,12 +122,20 @@ test('reject ignored backend/Python failures and skipped prerequisites',()=>{
   fails(w=>{step(w,'python-static','Ruff, Mypy, and import contracts')['continue-on-error']=true},/mandatory command/)
 })
 
-test('manual workflow uses an explicit prior-acceptance base or conservative default, never comparing main to itself',()=>{
-  const workflow=parseWorkflow(root,'.github/workflows/ui-acceptance.yml')
-  assert.deepEqual(checkManualUi(workflow),[])
-  workflow.on.workflow_dispatch.inputs.base.default='origin/main'
-  assert.match(checkManualUi(workflow).join('\n'),/must not default/)
-  const freshManual=parseWorkflow(root,'.github/workflows/ui-acceptance.yml')
-  step(freshManual,'ui-acceptance','Checkout').with['fetch-depth']=1
-  assert.match(checkManualUi(freshManual).join('\n'),/full history/)
+test('UI is accepted by the user, not by screenshot jobs; the system journeys stay required',()=>{
+  assert.deepEqual(checkNoVisualGate(fresh()),[])
+  for (const run of ['npm run test:ui:all','node scripts/run-ui-e2e.mjs --all','npx playwright test --update-snapshots']) {
+    const w=fresh(); w.jobs['frontend-lint'].steps.push({run})
+    assert.match(checkNoVisualGate(w).join(' '),/visual automation/)
+  }
+  const w=fresh(); delete w.jobs['frontend-e2e']
+  assert.match(checkUiCi(w).join(' '),/missing job/)
+})
+
+test('project frontend roots cannot be disabled or selectively hidden',()=>{
+  const index=JSON.parse(fs.readFileSync(path.join(root,'.BearWhite/sdlc-workflow/design/index.json'),'utf8'))
+  assert.deepEqual(checkProjectUiScope(index),[])
+  for(const uiProject of [null,{mode:'none',reason:'not UI'},{mode:'present',sourceRoots:['repair-web/public']},{mode:'present',sourceRoots:['repair-web/src']}]) {
+    assert.match(checkProjectUiScope({...index,uiProject}).join(' '),/real frontend source roots/)
+  }
 })

@@ -2,13 +2,13 @@
 
 ## 目标
 
-`sdlc-workflow` 不绑定单一绘图工具。每次画图前先解析宿主可用能力：**优先使用宿主已有的 UML/图表 skill**；没有可用 skill 时，**降级到内部 SVG 实现**。不要把 PlantUML、Mermaid 或任何具体工具写死进阶段命令。
+`sdlc-workflow` 不绑定单一绘图工具。画新图时先复用已验证且适用的项目渲染器；只有缺失、换宿主或需求不匹配时才重新发现：**优先使用宿主已有的 UML/图表 skill**；没有可用 skill 时，**降级到内部 SVG 实现**。不要把 PlantUML、Mermaid 或任何具体工具写死进阶段命令。
 
 ## 解析顺序
 
 ### 1. 宿主 skill（优先）
 
-- 运行 `node scripts/find-diagram-skill.mjs` 扫描项目级与用户级 skill 目录；也可以直接读取当前会话的 available skills 列表。
+- 在确需发现工具时运行 `node <skill>/scripts/find-diagram-skill.mjs` 扫描项目级与用户级 skill 目录；也可以直接读取当前会话的 available skills 列表。
 - 关键词：`uml`、`diagram`、`plantuml`、`mermaid`、`graphviz`、`drawio`、`excalidraw`、`class diagram`、`activity diagram`、`package diagram`、`component diagram`、`er diagram`、`流程图`、`类图`、`架构图`、`包图`。
 - 选择满足以下条件的 skill：
   - 支持目标图类型（类图/活动图/组件图/包图/ER 图）；

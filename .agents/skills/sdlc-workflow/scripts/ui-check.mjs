@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { manualUiContext, originalReport, acceptedSuccessor, historicalUiText } from './ui-manual.mjs';
 import { historicToolSourceValidator } from './ui-source-scope.mjs';
 
 export const hash = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -90,7 +91,8 @@ function checkComponents({ report, markdown, assets, libraries, sources, evidenc
 
 /** Validate records without executing project code or interpreting visual quality. */
 export function checkUi(root, { strict = true } = {}) {
-  const results = [];
+  const manual = manualUiContext(root);
+  const results = [...manual.results];
   const emit = (level, msg) => results.push({ level, msg });
   const gap = (msg) => emit('GAP', msg);
   const text = (file) => fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
@@ -108,7 +110,13 @@ export function checkUi(root, { strict = true } = {}) {
   const assets = new Map();
   const libraries = new Map();
   let inLibraries = false;
-  const manifest = text(path.join(root, 'docs/ui-assets.md'));
+  const manifestFile='docs/ui-assets.md';
+  let manifest='';
+  try {
+    manifest=manual.modern && manual.baseline && manual.changes.has(manifestFile)
+      ? historicalUiText(root,manual,manifestFile) : text(path.join(root,manifestFile));
+  } catch(error) {gap('UI assets: '+error.message);}
+
   for (const line of manifest.split(/\r?\n/)) {
     const cells = line.split('|').slice(1, -1).map(s => s.trim().replaceAll('`', ''));
     if (cells.join('|') === '库|组件|实际用处') { inLibraries = true; continue; }
@@ -127,16 +135,24 @@ export function checkUi(root, { strict = true } = {}) {
     if (assets.has(name)) gap(`组件资产名称重复 ${name}`);
     assets.set(name, { location, status, review, usage: declarations.split(';').map(item => item.trim()) });
     if (status !== '已废弃') {
-      try { file(location); } catch (error) { gap(`组件资产 ${name} 路径无效 ${location} (${error.message})`); }
+      try { if (manual.modern && manual.baseline && manual.changes.has(location)) historicalUiText(root,manual,location); else file(location); } catch (error) { gap(`组件资产 ${name} 路径无效 ${location} (${error.message})`); }
     }
   }
   const build = path.join(root, '.BearWhite/sdlc-workflow/build');
   if (!fs.existsSync(build)) return results;
   const dirs = (folder) => fs.existsSync(folder) ? fs.readdirSync(folder, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name) : [];
   const active = dirs(build).filter(s => s !== 'archive');
-  const locations = [...active.map(slug => [slug, path.join(build, slug), false]), ...dirs(path.join(build, 'archive')).filter(s => !active.includes(s)).map(slug => [slug, path.join(build, 'archive', slug), true])];
+  const locations = [...active.map(slug => [slug, path.join(build, slug), false]), ...dirs(path.join(build, 'archive')).filter(s => manual.modern || !active.includes(s)).map(slug => [slug, path.join(build, 'archive', slug), true])];
   let migrateSource;
   for (const [slug, folder, archived] of locations) {
+    if (manual.modern && !archived) {
+      if (fs.existsSync(path.join(folder,'证据/UI验收.json'))) gap(slug + ' 新功能不能使用旧版 UI 验收');
+      continue;
+    }
+    const relativeV2=path.relative(root,path.join(folder,'证据/UI验收.json')).split(path.sep).join('/');
+    if (manual.modern && archived && fs.existsSync(path.join(root,relativeV2)) && !manual.historicalReports.has(relativeV2)) {
+      gap(slug + ' 新归档不能通过旧版协议验收'); continue;
+    }
     const design = text(path.join(folder, '功能设计.md'));
     if (!/\.(vue|tsx|jsx|svelte|astro)\b|###\s*3\.1\s*前端 UI 增量/.test(design)) continue;
     const report = path.join(folder, '证据/UI验收.json');
@@ -147,6 +163,8 @@ export function checkUi(root, { strict = true } = {}) {
       continue;
     }
     try {
+      const relativeReport=path.relative(root,report).split(path.sep).join('/');
+      if (manual.modern && !originalReport(root,manual,relativeReport,fs.readFileSync(report))) throw Error('v2 仅接受迁移前的原始归档，不得新增或改写');
       const r = JSON.parse(text(report));
       if (r.version !== 2 || r.feature !== slug || !['PASS', 'FAIL', 'ACCEPTED'].includes(r.status)) throw Error('当前 UI 证据必须为 v2，且功能及结论有效');
       if (!/组件复用表/.test(design) || !/参考页面/.test(design)) throw Error('功能设计缺少组件复用表或参考页面');
@@ -158,6 +176,9 @@ export function checkUi(root, { strict = true } = {}) {
         const normalized = typeof s.path === 'string' ? path.posix.normalize(s.path.replaceAll('\\', '/')) : '';
         if (/^\.github\/workflows(?:\/|$)/i.test(normalized)) throw Error('CI 工作流不得纳入 UI 源码快照，按独立 CI 完整性检查核验 ' + s.path);
         if (normalized.toLowerCase() === '.agents/skills/sdlc-workflow/scripts/ui-check.mjs') throw Error('UI 验收检查器实现不得纳入页面源码快照，按独立检查器回归测试核验 ' + s.path);
+        if (manual.modern && manual.accepted.has(s.path) && acceptedSuccessor(root,manual,s)) {
+          sources.add(s.path); continue;
+        }
         const current = file(s.path);
         if (hash(current) !== s.sha256) {
           migrateSource ??= historicToolSourceValidator(root);
@@ -170,7 +191,7 @@ export function checkUi(root, { strict = true } = {}) {
       }
       const designRelative = path.relative(root, path.join(folder, '功能设计.md')).replaceAll('\\', '/');
       if (!sources.has(designRelative)) throw Error('源码快照必须包含当前功能设计');
-      checkComponents({ report: r, markdown, assets, libraries, sources, evidence, read: relative => text(file(relative)) });
+      checkComponents({ report: r, markdown, assets, libraries, sources, evidence, read: relative => manual.modern ? historicalUiText(root,manual,relative) : text(file(relative)) });
       // A FAIL report records incomplete work. It must remain blocking without misrepresenting its result.
       const awaitingAcceptance = r.status === 'FAIL' && r.pendingAcceptance?.technicalReady === true;
       if (r.status === 'FAIL' && !awaitingAcceptance) {

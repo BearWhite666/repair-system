@@ -111,7 +111,7 @@ jobs:
         run: node scripts/check-ui-reuse.mjs
 
       - name: Fetch historical UI evidence baseline
-        run: git fetch --no-tags --depth=1 origin ec18a540e2160213d4316e65d6d3ab051f1478f6
+        run: git fetch --no-tags --depth=1 origin ec18a540e2160213d4316e65d6d3ab051f1478f6 30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed
 
       - name: Strict SDLC and UI evidence gate # 验收检查器，检查组件复用和 UI 证据
         run: node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui

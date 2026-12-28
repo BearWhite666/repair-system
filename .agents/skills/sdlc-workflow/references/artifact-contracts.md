@@ -1,186 +1,34 @@
-# 产物契约
+# 产物归属与渐进迁移
 
-## 目的
+以下路径除特别注明外相对项目的 `.BearWhite/sdlc-workflow/`。**一个事实只在一个位置定义**；其他文档引用 ID、路径和章节，不要求两份正文时刻相同。
 
-定义 `sdlc-workflow` 各阶段产物的目录、必备章节、ID 前缀、权威归属与交叉引用规则。模板是骨架，本文件是约束；两者冲突时以本文件为准。
-
-## 运行时根目录
-
-目标项目根下 `.BearWhite/sdlc-workflow/`。所有产物、状态与证据都放在这里；不写目标项目的其他目录，除非是代码实施本身。
-
-```text
-.BearWhite/sdlc-workflow/
-├── state.md
-├── traceability.md
-├── research/调研报告.md
-├── requirements/需求规格.md
-├── requirements/flows/<feature>/业务流程图.<源格式>
-├── requirements/flows/<feature>/业务流程图.svg
-├── requirements/flows/<feature>/边界流程图.<源格式>
-├── requirements/flows/<feature>/边界流程图.svg
-├── requirements/flows/<feature>/异常流程图.<源格式>
-├── requirements/flows/<feature>/异常流程图.svg
-├── requirements/flows/<feature>/异常子流程-<nn>.<源格式>
-├── requirements/flows/<feature>/异常子流程-<nn>.svg
-├── architecture/架构设计.md
-├── architecture/接口文档.md
-├── architecture/数据库表.md
-├── architecture/功能实现索引.md
-├── architecture/diagrams/*.<源格式>
-├── architecture/diagrams/*.svg
-├── ui/design.md
-├── ui/UI-UX-Pro-Max决策记录.md
-├── tests/测试计划.md
-├── build/<feature-id>/功能设计.md
-├── build/<feature-id>/测试报告.md
-├── build/<feature-id>/diagrams/*.<源格式>
-├── build/<feature-id>/diagrams/*.svg
-├── build/<feature-id>/证据/UI验收.md
-├── build/<feature-id>/证据/视觉截图/*.png
-├── build/<feature-id>/证据/（测试证据）
-└── build/archive/<feature-id>/
-    ├── 功能设计.md
-    ├── 测试报告.md
-    ├── diagrams/
-    ├── 功能归档.md
-    └── 证据/
-```
-
-- 一个功能只有一份当前设计 `功能设计.md`，保留流程、文件、类/算法增量、§3.1 前端 UI 增量，以及接口/表/测试的设计视图（§5/§6/§7）；接口/表维护视图在 `architecture/接口文档.md`、`architecture/数据库表.md`，测试维护视图在 `tests/测试计划.md`，内容与功能设计对应小节一致。没有单独的详细设计文档。
-- `ui/design.md` 只写项目级设计标准：Token、组件规范（含已批准新增组件）、§9.1 全局布局规则、动效；不写具体页面布局。
-- 页面级布局决策写在 `build/<feature>/功能设计.md` §3.1。
-- Pro Max 的所有查询与决策追加到 `ui/UI-UX-Pro-Max决策记录.md`；其他文档只引用。
-- 有实际 UI 影响时，视觉门的当前结论、问题状态与证据索引由 `build/<feature>/证据/UI验收.json` 定义，字段见 `references/ui-engineering/ui-evidence.md`。`UI验收.md` 保存组件验收、当前差异说明和用户反馈，并引用当前 JSON；适用截图保存渲染证据。
-- 测试计划在 `tests/测试计划.md` 中按模块/功能往下写，慢慢补全；每个功能的执行结果写 `build/<feature>/测试报告.md`，不写全局测试报告、不建缺陷台账。
-- `architecture/功能实现索引.md` 是跨功能定位表：每个功能一行，指向类/算法、接口、数据库、测试增量的所在文档。
-- 架构目录只放跨功能图（上下文、包图、部署）；功能专属图放 `build/<feature-id>/diagrams/`，PNG 预览与功能设计 `.md` 同级，随功能归档一起移动。
-- 项目级 UI 资产清单与候选组件规范按需放 `docs/ui-assets.md`、`docs/pending-specs/`；归属见 `references/ui-engineering/asset-sop.md`。 `docs/ui-assets.md` 是已抽离资产的必需用处权威来源，§3.1 及视觉证据只引用和核对，不维护第二份强制清单。
-
-> `<源格式>` 由渲染器决定：`.puml`、`.mmd`、`.drawio`、`.excalidraw` 等；没有独立源格式时，SVG 即源文件。图名与 SVG/PNG 产物名固定。
-
-## ID 前缀
-
-| 前缀 | 含义 | 权威产物 | 示例 |
-|---|---|---|---|
-| `INS-` | 用户调研洞察 | `research/调研报告.md` | `INS-001` |
-| `CMP-` | 竞品 | `research/调研报告.md` | `CMP-001` |
-| `OSS-` | 开源项目 | `research/调研报告.md` | `OSS-001` |
-| `ARC-` | 架构调研 | `research/调研报告.md` | `ARC-001` |
-| `REQ-` | 功能需求 | `requirements/需求规格.md` | `REQ-auth-01` |
-| `AC-` | 验收标准 | `requirements/需求规格.md` | `AC-auth-01` |
-| `NFR-` | 非功能需求 | `requirements/需求规格.md` | `NFR-auth-01` |
-| `FLW-` | 流程节点 | 三张纵向流程图源文件与需求规格 | `FLW-auth-business-01` |
-| `PKG-` | 包 | `architecture/架构设计.md` | `PKG-auth-01` |
-| `CLS-` | 类 | `build/<feature>/功能设计.md` | `CLS-auth-01` |
-| `API-` | 接口 | `build/<feature>/功能设计.md` §5（设计视图）/ `architecture/接口文档.md`（维护视图） | `API-auth-01` |
-| `MOD-` | 模块间接口 | `architecture/接口文档.md` / `architecture/架构设计.md` | `MOD-auth-01` |
-| `TBL-` | 数据表 | `build/<feature>/功能设计.md` §6（设计视图）/ `architecture/数据库表.md`（维护视图） | `TBL-auth-01` |
-| `TC-` | 测试用例 | `tests/测试计划.md` | `TC-auth-U-01` |
-
-## 命名规则
-
-- **feature slug**：`REQ-`、`AC-`、`NFR-`、`PKG-`、`CLS-`、`API-`、`MOD-`、`TBL-`、`TC-` 尽量共用同一个 feature slug，便于按 slug 做覆盖检查。
-- `REQ-<feature>-<nn>`、`AC-<feature>-<nn>`、`NFR-<feature>-<nn>` 的 `<nn>` 两位数字。
-- `TC-<feature>-<level>-<nn>`，`level` 取 `U`（单元）、`P`（包间）、`I`（接口）、`S`（系统，含 E2E）、`A`（验收）。历史 `TC-*-E-*` 保留原 ID，层级按 `S` 计；新增 E2E 用例用 `TC-*-S-*`。
-- 跨功能或全局项可用 `NFR-global-<nn>`、`TC-global-<level>-<nn>`；必须在文本中写明覆盖的 `REQ-` 或 `NFR-`。
-- ID 一旦分配不复用；删除的 ID 在 `traceability.md` 标为 retired，不重新分配给别的对象。
-- 历史 `ALG-`（2026-12 前算法调研）保留原 ID，不参与新覆盖检查；新调研用 `ARC-`，不再新增 `ALG-`。
-- 架构图、包图与功能级实现图都保留可编辑源文件；源格式随渲染器（`.puml`/`.mmd`/`.drawio` 等；没有独立源格式时 SVG 即源），SVG/PNG 是渲染产物；改图先改源文件，不手改 SVG/PNG。
-
-## 单一权威
-
-| 事实 | 唯一权威 |
+| 回答的问题 | 当前权威 |
 |---|---|
-| 用户痛点、竞品、开源项目、架构调研 | `research/调研报告.md` |
-| 功能行为、验收标准、非功能指标 | `requirements/需求规格.md` |
-| 流程节点与三视图 | `requirements/flows/<feature>/` 的纵向流程图源文件（规范见 `references/diagram-standards.md`） |
-| 架构、包、部署 | `architecture/架构设计.md` |
-| 接口契约与增量（设计视图） | `build/<feature-id>/功能设计.md` §5 |
-| 接口契约与增量（维护视图） | `architecture/接口文档.md`；与设计视图内容一致 |
-| 表结构与增量（设计视图） | `build/<feature-id>/功能设计.md` §6 |
-| 表结构与增量（维护视图） | `architecture/数据库表.md`；与设计视图内容一致 |
-| 功能增量的定位（类/算法/接口/数据库/测试） | `architecture/功能实现索引.md` |
-| 功能级实现图（认证链路、类协作等） | `build/<feature>/diagrams/` 的源文件；架构目录只放跨功能图 |
-| UI Token、组件规范、全局布局规则、交互状态 | `ui/design.md` |
-| Pro Max 查询与采纳/不采纳决策 | `ui/UI-UX-Pro-Max决策记录.md`（追加式） |
-| 页面级布局与页面合同 | `build/<feature>/功能设计.md` §3.1 |
-| 视觉门当前结论与证据索引 | `build/<feature>/证据/UI验收.json` |
-| 视觉分析与审查历史 | `build/<feature>/证据/UI验收.md` 与截图 |
-| 类字段/方法、算法增量 | `build/<feature-id>/功能设计.md` |
-| 测试增量、覆盖准则与用例挑选方法（设计视图） | `build/<feature-id>/功能设计.md` §7 |
-| 测试增量、用例与执行计划（维护视图） | `tests/测试计划.md`；与设计视图内容一致 |
-| 测试结果 | `build/<feature-id>/测试报告.md` |
-| 当前阶段、审批、断点 | `state.md` |
-| ID 关系与覆盖 | `traceability.md` |
-| 单个功能的设计、实施与归档 | `build/<feature-id>/功能设计.md`、`build/archive/<feature-id>/` |
+| 做什么、满足哪些用户条件？ | `requirements/需求规格.md`：角色、REQ/AC/NFR、业务/边界/异常；正式流程图保留在 `requirements/flows/<feature>/`。调研结论及来源在 `research/调研报告.md`。 |
+| 系统如何分层、依赖与部署？ | `architecture/架构设计.md` 当前快照及 `architecture/diagrams/`；仅修改真正变化的跨功能边界。 |
+| 哪份材料代表这个功能现状？ | `design/index.json` 是机器入口；`architecture/功能实现索引.md` 是人读定位视图。两个入口都应指向同一来源，不另写两份事实。 |
+| 具体怎样实现？ | `design/<feature>/详细设计.md`；每功能独立、持续维护。页面合同与类协作、内部流程专属于该功能。 |
+| 公共 API 与共享数据如何约定？ | `architecture/接口文档.md`、`architecture/数据库表.md` 中已确立的公共契约、通用约定和跨功能锚点；功能详细设计引用契约并解释实现，不复制整张表。旧功能的现有定义继续生效，直至明确迁移。 |
+| 如何设计及执行验证？ | `tests/测试计划.md` 维护 TC 和验收映射；详细设计记录关键测试义务、场景和 TC 引用，结果在 `design/<feature>/测试报告.md`。没有全局测试报告。 |
+| UI 工程与用户是否接受？ | `ui/design.md` 维护全局 Token/组件规范，项目资产记录遵循[资产规范](ui-engineering/asset-sop.md)；手动体验记录在 `design/<feature>/验收记录.json`，适用协议见[UI 记录](ui-engineering/ui-evidence.md)。 |
+| 做到哪里、如何定位证据？ | `state.md` 顶部短卡；`traceability.md` 关联来源、设计与用例，不复制正文。 |
 
-其他产物只能引用，不得复制定义。发现同一事实出现两处定义时，先确定权威，另一处改为引用。
+## 每个功能的详细设计
 
-## 必备章节
+新增功能/重大重构在编码前先把当前版设计写到可供另一名实现者独立开工的深度。维护只改发生变化的章节；不因文档长而拆成多份互相冲突的现行设计。范围特别大可按业务边界拆成功能，并在索引声明依赖。
 
-- `research/调研报告.md`：用户调研、竞品调研、开源项目调研、架构调研、来源台账、证据等级。
-- `requirements/需求规格.md`：背景与核心亮点、功能清单、逐功能输入输出与纵向流程图三视图、验收标准、非功能需求。
-- `architecture/架构设计.md`：系统上下文、包图与依赖规则、部署形态、功能实现索引入口。
-- `architecture/接口文档.md`：通用约定、按功能的 API 增量（方法/路径、鉴权、请求/响应、错误码、来源 AC）。
-- `architecture/数据库表.md`：按功能的表增量（列、类型、约束、索引、迁移文件）。
-- `architecture/功能实现索引.md`：功能、类/算法增量、接口增量、数据库增量、测试增量、状态。
-- `ui/design.md`：Token、组件规范（含已批准新增组件）、§9.1 全局布局规则、交互状态、动效；不写页面布局档案。
-- `ui/UI-UX-Pro-Max决策记录.md`：按日期/阶段/方面的查询、候选、决策、理由、落点；只追加。
-- `build/<feature-id>/功能设计.md`：功能简述与 AC、实现流程、文件增量（含 §3.1 前端 UI 增量）、类/算法增量；§5 接口设计视图、§6 数据库设计视图、§7 测试增量设计视图。
-- `build/<feature-id>/证据/UI验收.md` 按[验收模板](../assets/templates/UI验收.md)记录组件使用、复用、待收录规范、回归结果、基准对照、AI 调整、用户反馈及自动验证和遗留链接。组件明细与 `UI验收.json` 的 `reuse` 一致，FAIL 也必填。
-- `tests/测试计划.md`：范围与层级、测试准则与辅助方法、层级选择、取值与测试预言、按模块/功能推进、环境与数据、进入退出条件、用例表（含设计依据）、覆盖目标、失败处理。
-- `build/<feature-id>/测试报告.md`：执行摘要、结果表、覆盖情况、遗留与风险、结论、证据索引。
-- `build/archive/<feature-id>/功能归档.md`：设计基线、改动摘要、测试证据、适用的 UI 验收、复查结论、完成状态。仅工程变更的影响和门禁证据写 §3.1 与测试报告。
+1. **入口与边界**：角色、触发条件、结果、不做什么、验收标准及上游/下游。
+2. **结构与调用**：文件、类/组件/函数职责；关键方法签名、参数/返回、敏感字段、调用关系、失败契约。没有类的代码用实际函数、模块与数据结构，不硬造类。
+3. **业务规则与时序**：示例或伪代码讲清关键算法、顺序、条件分支、边界；并发/异步流程给时序；状态列「旧状态＋触发＋前置 → 新状态＋副作用」，包括重复、撤销和非法转换。
+4. **数据与安全**：事务边界、读写集合、唯一性、锁顺序/版本校验、幂等、补偿；哪个角色可看/可改哪条数据、拒绝时如何反馈。有迁移时写兼容顺序、失败恢复和验证；接口/表指向权威条目。
+5. **页面和测试**：如有页面，写关键操作、角色权限、反馈、错误与复用来源；按每项风险给出可执行的验证输入、期望、不应产生的副作用、测试层与 TC。明确受影响的另一端和原来依赖的行为。
 
-## 交叉引用
+例如「查看消息即已读」不能只写「前后端联调」：应明确目标加载成功才调用、服务端如何校验归属、重复请求的结果、同一工单后续新通知是否保持未读，以及失败时怎样验证未清除。缺失会改变实现选择的内容不能用模板标题充数；不适用的事务或页面不硬填。
 
-- `INS-`/`CMP-`/`OSS-`/`ARC-` → `REQ-` 或 `architecture/架构设计.md`：需求规格在功能清单中写明来源；架构调研结论在架构设计中引用。
-- `REQ-` → `AC-`：每个 REQ 至少一个 AC；AC 文本必须可观察、可复核。
-- `AC-` → `TC-`：每个 AC 至少一个 TC；TC 写明覆盖的 AC ID，并写设计依据（覆盖准则/辅助方法→具体准则）。
-- `NFR-` → 验证方法 → `TC-`：每个 NFR 有指标、目标、测量方法，并至少一个 TC 或验证步骤。
-- `REQ-` → `PKG-`/`CLS-`/`API-`/`MOD-`/`TBL-`：每条 REQ 至少映射到一个设计元素。
-- `REQ-` → 功能设计/接口文档/数据库表/测试计划：接口设计视图在功能设计 §5、维护视图在接口文档；数据库设计视图在 §6、维护视图在数据库表；类/算法在 §4；测试增量设计视图在 §7、维护视图在测试计划。
-- `REQ-`/`AC-` → UI：功能设计 §3.1 的页面合同写明覆盖的 REQ/AC；`design.md` 不写页面映射。
-- `REQ-` → 功能实现索引：每个功能的增量能被定位到上述文档的具体小节。
-- `REQ-`/`NFR-` → `TC-` → 证据：`build/<feature>/测试报告.md` 逐条给出结果与证据路径。
-- UI 决策 → `ui/UI-UX-Pro-Max决策记录.md`：`design.md`、功能设计 §3.1、UI 验收只引用，不复制。
+## 既有项目不大搬家
 
-## 功能级构建契约
-
-- 一次只允许一个功能处于实施中；`state.md` 的 `当前功能` 只写一个 feature slug。
-- 写代码前必须有 `build/<feature-id>/功能设计.md`，有 UI 时含 §3.1，且用户明确确认。
-- 用户确认后，功能设计复制到 `build/archive/<feature-id>/功能设计.md` 作为实施基线。
-- 把功能设计 §5/§6 同步到 `architecture/接口文档.md`、`architecture/数据库表.md`（维护视图，内容必须一致）；把 §7 同步到 `tests/测试计划.md`；在 `architecture/功能实现索引.md` 登记该功能一行。
-- 前端实施只消费 `design.md` 的 Token 与 §8 组件；新增组件先进 `docs/pending-specs/`，视觉门通过后才收录。
-- 有 UI 的功能必须过视觉门：按基准图和技术证据验证，关键设计有人确认；新记录用 JSON v2。
-- 实施并复查通过后，`build/archive/<feature-id>/` 必须包含 `功能设计.md`、`测试报告.md`、`功能归档.md`、适用的 UI 验收、diff、测试证据与复查结论；索引状态改为「已归档」。
-- 未完成归档的功能不计完成，不得进入下一功能。
-- 功能设计过大时按类/接口拆分；仍过大时拆成子功能或增量，不直接开工。
-
-## 检查器约定
-
-`scripts/sdlc-check.mjs` 按以下顺序检查：
-
-1. `state.md` 与 `traceability.md` 存在且可解析。
-2. 当前阶段及之前阶段的必备产物存在；lean 跳过的阶段有记录。
-   - 阶段顺序：`init` → `research` → `requirements` → `architecture` → `ui` → `build`。
-   - 需求阶段按 REQ 的 feature slug 检查 `requirements/flows/<feature>/` 下的业务、边界、异常三张图。
-   - 源格式识别顺序：`.puml` → `.mmd` → 其他/无独立源。
-   - `.puml`：业务图有 `start`/`stop`；边界图另有 `if (`、`then ([是])`、`else ([否])`；异常图另有 `(*)`、`-[dashed]->`。
-   - `.mmd`：有 `flowchart`/`graph`；异常图有 `-.->`；边界图有判断节点与 `[是]`/`[否]`。
-   - 其他/无独立源：校验 SVG 根、`viewBox` 与 `FLW-` ID；若 SVG 带 `flow-*` 标记，按内部 SVG 契约严格校验。
-   - 三张图都必须包含至少一个业务 `FLW-<feature>-business-` 节点 ID；边界图另有边界 ID，异常图另有异常 ID。
-   - 架构阶段检查 `architecture/架构设计.md`、`architecture/接口文档.md`、`architecture/数据库表.md`、`architecture/功能实现索引.md` 存在。
-   - UI 阶段检查 `ui/design.md` 与 `ui/UI-UX-Pro-Max决策记录.md` 存在；`design.md` 出现「页面布局档案」时给 GAP（应迁到功能设计 §3.1）。
-3. ID 格式合法；引用的 ID 能在产物中找到。
-4. REQ 有 AC；AC 有 TC；NFR 有验证方法与 TC；REQ 有设计元素映射。
-5. `build/` 下每个功能有 `功能设计.md`、`测试报告.md`、归档基线与 `功能归档.md`；功能设计 §3.1 记录本次 UI 影响判断，有产品 UI 影响时检查对应证据；`architecture/功能实现索引.md` 有对应功能行；`tests/测试计划.md` 存在。
-6. UI 资产路径、当前功能 JSON 结论、截图尺寸与哈希、源码快照、组件登记、参考对比、用户确认和问题处理按 `ui-evidence.md` 校验。所有已实施功能缺 JSON 均为 GAP，`--ui-only` 供 CI 严格独立检查。
-7. 输出 `[OK]`、`[GAP]`、`[WARN]` 与汇总；有 GAP 时退出码非 0。
-
-检查器校验结构、覆盖、流程标记及 UI 审查证据，不自行判断页面视觉语义、业务语义与测试准则选择是否正确；语义由阶段门禁、`references/test-criteria.md`、`references/ui-engineering/ui-validation.md` 与用户确认负责。
-
-- 按功能推进测试计划时，未展开功能的 AC/NFR 可能暂时显示 GAP；归档前必须清零。
-- 迁移矩阵放 `tests/测试迁移矩阵.json`，逐例保存原标题、参数、TC、断言定位、风险、保留或迁移去向和可核验的证据状态。本项目运行 `node scripts/check-test-inventory.mjs` 核验。
-- 检查器不校验「覆盖准则/辅助方法」的分层；该口径由 `references/test-criteria.md` 与 `sdlc:build` 出口检查负责。
-- 检查器只核对证据和门禁，AI 和人负责设计取舍。
+- 首次登记来源，保留所有历史位置和原编号。索引根 `schemaVersion: 1`、`features`；每项列 `id/title/status/path/history/dependsOn`。路径相对工作流根，源码的相对基准按 UI 协议。新项目无冻结证据不虚构历史基线；已有旧 UI 证据按其原提交登记 `legacyUiBaseline`。
+- `legacy` 指向原有功能设计；`planned` 的 path 为 null，表示尚无此功能独立设计，不推断系统里一行实现都没有。`design` 指向 `design/<id>/详细设计.md`；`ui: null` 表示核实本次无界面影响，否则按 UI 协议登记影响源码与状态。
+- 只有实际修改旧功能时才核对其旧设计、之后的增量合同、现行代码/迁移与验收记录。把**本次已核实的当前行为**写进相应功能设计，保留历史索引。文档、代码和用户决定不一致时标明各自版本、差异及待决点，不能把旧假设冒充现状。
+- 新版不新建 `build/` 或 `archive/`，不搬移或改写 `build/archive/**`。详细设计、测试报告、适用的验收记录直接放在功能目录；同名设计随修改演进，版本由 Git 保存。未触及的旧功能就近引用。纯样式小修无需抄写不相关设计、重建历史证据或改写系统架构。
+- 索引与文件在同一项改动中更新，保留旧锚点与历史证据。规划项不造设计、不假装实现；已开始实施的必需产物不能借「规划中」逃避门禁。不要把生成器或双向同步脚本当成执行这些规则的前提。

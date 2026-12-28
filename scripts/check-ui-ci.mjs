@@ -26,7 +26,7 @@ const commands = {
     rule('SDLC checker regression tests', nodeTest),
     rule('Verify test inventory', 'node scripts/check-test-inventory.mjs'),
     rule('Verify shared UI rendering relationships', 'node scripts/check-ui-reuse.mjs'),
-    rule('Fetch historical UI evidence baseline', 'git fetch --no-tags --depth=1 origin ec18a540e2160213d4316e65d6d3ab051f1478f6'),
+    rule('Fetch historical UI evidence baseline', 'git fetch --no-tags --depth=1 origin ec18a540e2160213d4316e65d6d3ab051f1478f6 30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed'),
     rule('Strict SDLC and UI evidence gate', 'node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui'),
   ],
   'frontend-unit': [
@@ -220,29 +220,37 @@ export function checkNpmScripts(manifest) {
   return failures
 }
 
-export function checkManualUi(workflow) {
-  const failures=[]
-  const require=(ok,message)=>{if(!ok) failures.push('ui-acceptance: '+message)}
-  const inputs=workflow?.on?.workflow_dispatch?.inputs
-  const job=workflow?.jobs?.['ui-acceptance']
-  require(inputs?.scope?.default==='affected' && inputs?.base?.default==='' && inputs?.base?.type==='string',
-    'must not default the acceptance baseline to origin/main or HEAD')
-  const checkout=job?.steps?.find(step=>step.name==='Checkout')
-  require(checkout?.uses==='actions/checkout@v4' && equal(checkout.with,{'fetch-depth':0}),
-    'requires full history for merge-base selection')
-  const run=job?.steps?.find(step=>step.name==='Run E2E')
-  require(run?.['working-directory']==='repair-web' && equal(run.env,{
-    E2E_BASE_URL:'http://127.0.0.1:5174',E2E_EVIDENCE_DIR:'test-results/evidence',
-    SCOPE:'${{ inputs.scope }}',UI_BASE_REF:'${{ inputs.base }}',
-  }) && run.run?.trimEnd()==="case \"$SCOPE\" in\n  all) npm run test:ui:all ;;\n  affected) npm run test:ui:affected ;;\n  *) npm run test:ui -- --feature \"$SCOPE\" ;;\nesac",'requires actual UI acceptance entrypoint')
-  for (const step of [checkout,run])
-    for (const key of ['if','continue-on-error','shell','timeout-minutes']) require(!own(step,key),'unexpected execution override '+key)
-  return failures
+// The local UI harness is available for debugging. It is not a protected visual gate.
+export function checkNoVisualGate(workflow) {
+  const gaps=[]
+  for(const [id,job] of Object.entries(workflow?.jobs??{})){
+    const contents=[id,job.uses??'',...(job.steps??[]).map(step=>(step.run??'')+' '+(step.uses??''))].join('\n')
+    if(/ui-acceptance|test:ui(?:[:\s]|$)|(?:collect-ui-evidence|run-ui-e2e)\.mjs|--update-snapshots|playwright\.visual/i.test(contents))gaps.push(id+': visual automation is not a protected CI requirement')
+  }
+  return gaps
+}
+
+// Application-specific UI roots are fixed here, not hardcoded in the reusable SDLC checker.
+export function checkProjectUiScope(index) {
+  const gaps=[]
+  const ui=index?.uiProject
+  const roots=ui?.sourceRoots
+  if(ui?.mode!=='present' || !Array.isArray(roots) ||
+    !['repair-web/src','repair-web/public'].every(root=>roots.includes(root)))
+    gaps.push('repair-system requires its real frontend source roots repair-web/src and repair-web/public')
+  return gaps
 }
 
 export function verifyProject(root = process.cwd()) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'repair-web/package.json'), 'utf8'))
-  const failures = [...checkUiCi(parseWorkflow(root)), ...checkNpmScripts(manifest), ...checkManualUi(parseWorkflow(root,'.github/workflows/ui-acceptance.yml'))]
+  const failures = [...checkUiCi(parseWorkflow(root)), ...checkNpmScripts(manifest)]
+  const index = JSON.parse(fs.readFileSync(path.join(root,'.BearWhite/sdlc-workflow/design/index.json'),'utf8'))
+  failures.push(...checkProjectUiScope(index))
+  if(index.legacyUiBaseline!=='30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed') failures.push('migration baseline must match the pinned original checkout')
+  for(const f of fs.readdirSync(path.join(root,'.github/workflows')).filter(f=>/\.ya?ml$/.test(f))){
+    const w=parseWorkflow(root,'.github/workflows/'+f)
+    if (Object.hasOwn(w.on ?? {},'pull_request') || Object.hasOwn(w.on ?? {},'push')) failures.push(...checkNoVisualGate(w))
+  }
   if (!fs.existsSync(path.join(root, 'scripts/check-ui-ci.test.mjs'))) failures.push('missing CI contract regression tests')
   return failures
 }
