@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-28T16:53:44.177427+08:00",
+  "cause": "TicketQueryMapper.managementRow declares f but SQL parameter q.now required; fixed annotation to q",
+  "hotfixJarSha256": "af39bbe776f0b6b08d3297b84734b78701a300c42d69a338bbf4a28c0c10936c",
+  "migrationBytesAll17Equal": true,
+  "flywayCount": 17,
+  "flywayBeforeAfterSha256": "8917fd243f8d4c4d4a5f1be32aac32c5ba7a6d923e9dd9ce31f793841b8b40e1",
+  "tableCount": 39,
+  "allEightMapperParameterRootsMatch": true,
+  "affectedTicketReadOnly": {
+    "summaryRows": 1,
+    "rework": true,
+    "overdue": false,
+    "photoCount": 0,
+    "timelineCount": 6
+  },
+  "hotfixStartupErrors": 0,
+  "bindingErrorOccurrences": 0,
+  "scope": "Compiled and restarted Java only; anonymous health/proxy verified; no authentic user login or full tests; user retest required"
+}

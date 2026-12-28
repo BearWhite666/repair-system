@@ -15,6 +15,7 @@ export interface Order {
   status: string
   createdAt: string
   version?: number
+  collaborator?: boolean
   emergencyPhase?: 'ROUTING' | 'REVIEW' | 'ALERT'
   emergencyCaseId?: string
   emergencyCaseVersion?: number

@@ -1,0 +1,229 @@
+{
+  "capturedAt": "2026-12-28T16:45:01.008898+08:00",
+  "version": 16,
+  "tableCount": 38,
+  "oldJavaStopped": 16152,
+  "backup": {
+    "basename": "repair-v16-before-v17-20261228-164458.sql",
+    "bytes": 1003748,
+    "sha256": "5f970421e1799ffe1164d2974e7f91b8bf47e68ab238ed89f89312b2c829fead",
+    "createTableCount": 38,
+    "dumpComplete": true
+  },
+  "flywayHistory": [
+    "1\tV1__auth_users_category.sql\t-550895230\t1",
+    "2\tV2__users.sql\t-1852641242\t1",
+    "3\tV3__user_profile_catalogs.sql\t1518207728\t1",
+    "4\tV4__category_icon.sql\t1337178387\t1",
+    "5\tV5__report.sql\t-46442758\t1",
+    "6\tV6__ticket_progress.sql\t-1714793854\t1",
+    "7\tV7__dispatch.sql\t-1187403458\t1",
+    "8\tV8__emergency.sql\t1720063442\t1",
+    "9\tV9__emergency_duty.sql\t537891361\t1",
+    "10\tV10__ticket_acceptance.sql\t66722153\t1",
+    "11\tV11__notification_delivery.sql\t614085393\t1",
+    "12\tV12__notification_read_dismissal.sql\t-958925516\t1",
+    "13\tV13__ticket_chat.sql\t689851845\t1",
+    "14\tV14__repair_completion_evidence.sql\t-704805949\t1",
+    "15\tV15__self_profile.sql\t1822646015\t1",
+    "16\tV16__emergency_report_photos.sql\t-854980328\t1"
+  ],
+  "rowSummaries": {
+    "audit_log": {
+      "rows": 53,
+      "sha256": "2d7bb549faff2081c5dc61ca5e43fe1ae47d48b5e67f8142a976c3cdc968e627"
+    },
+    "category": {
+      "rows": 4,
+      "sha256": "fcab66e0dacf6da238dc5efd83fb132396b4da301672ec2546eb7becfa58db50"
+    },
+    "college_number_sequence": {
+      "rows": 5,
+      "sha256": "5de21370ab6fb30a5a74a3728831f2d40119c48ad9a55697028b23b4be56392e"
+    },
+    "dev_seed_registry": {
+      "rows": 118,
+      "sha256": "985b93161aa80fd4c119867220f335b0cd68dca45b7d4a18d784362b1c8c69b9"
+    },
+    "dispatch_event": {
+      "rows": 108,
+      "sha256": "bbac777a69d986c854e26a37f3c7bdb849f22e931d861525ed636f2cc586fc3d"
+    },
+    "dispatch_job": {
+      "rows": 13,
+      "sha256": "a9887d34132e3df55f257e3f4bbf3981f9a71f92813b0e18bfa3242d4e1c773a"
+    },
+    "dispatch_record": {
+      "rows": 13,
+      "sha256": "1bd848df058a30c988cc551c63f2af664458f2b18287695fe91c8f7dc7a09127"
+    },
+    "dispatch_worker_building": {
+      "rows": 10,
+      "sha256": "39458b5be7cbd14043157c5a7c3aceda273ac7d576fb15bfe78a0eb00e9e8844"
+    },
+    "dispatch_worker_profile": {
+      "rows": 10,
+      "sha256": "8da6a0be9c1022ddf3e0fc51945972ad9aeb02b61a7c595806fbbf7692c55af1"
+    },
+    "dispatch_worker_skill": {
+      "rows": 40,
+      "sha256": "5676afd2f3ac3b3949530bfe05b9c466fc610885898986ba6fb3a573f4e9436b"
+    },
+    "emergency_case": {
+      "rows": 8,
+      "sha256": "f19cd311249989b41e4ca71ac2e59e2f1295323b7ed53c848b60752b61ef0d6d"
+    },
+    "emergency_duty_guard": {
+      "rows": 1,
+      "sha256": "2bb950caab420d5aa15a25176cd1df677c04427f52a8881208be6108ea5eb7d1"
+    },
+    "emergency_duty_shift": {
+      "rows": 2,
+      "sha256": "3f28e5420672079eca56a4da3f12ee99fac10f3090e3b16eb745d8487668f7b6"
+    },
+    "emergency_log": {
+      "rows": 103,
+      "sha256": "82900ea47cfb4a62ae7cf62622e82cd453f69768c678ac519972ab6d63754d40"
+    },
+    "emergency_report": {
+      "rows": 8,
+      "sha256": "970bb4e0d4b189bea44e9ce37d3123681862349fc5a8d52a55a22d725fad4be6"
+    },
+    "emergency_report_attachment": {
+      "rows": 1,
+      "sha256": "555fff5251ebd422a3daf1f802c6b4f91a3889643983ca7aa725fefa6d8492b7"
+    },
+    "emergency_sim_inbox": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "file_attachment": {
+      "rows": 1,
+      "sha256": "0bb1eea838218559fc25ea3951a4fcb4429cff52607569b6ab438b7d0327d28b"
+    },
+    "flyway_schema_history": {
+      "rows": 16,
+      "sha256": "7f8d760236528fc9335601d516dba5355421685a7351ba414f807c6cdc3f1271"
+    },
+    "notification": {
+      "rows": 107,
+      "sha256": "49db3626a42e7f79e8658914f76a49809b0952013cc89bc21f40e68b02ad3a88"
+    },
+    "notification_change": {
+      "rows": 72,
+      "sha256": "8b5343f0d9a17ba70c823e0557fa700b941f8e2ca5176b9620815018345c3b4f"
+    },
+    "notification_feed_state": {
+      "rows": 9,
+      "sha256": "4d5ad3acae38cdcabbb5ed1a60f83b7fe1c0b8f26a4122a9ed19e68388915af8"
+    },
+    "permission": {
+      "rows": 25,
+      "sha256": "490b6be2092f75620b4c792c38406f5795a1e3ae6623c48c53715147b6b02719"
+    },
+    "profile_avatar": {
+      "rows": 1,
+      "sha256": "2115fb8c2a2643996433af401c04d4938b35b0205e2fff6852055e5e83d55aca"
+    },
+    "role": {
+      "rows": 3,
+      "sha256": "89b96662fb4005a477c89d5bcbf348069b5cfc6d36dcd626cf8b99d8f455ed48"
+    },
+    "role_permission": {
+      "rows": 28,
+      "sha256": "1349c16277821912a2570b1bdfe1b9fd2d500fdb3c280c96bef65d4f5cac139a"
+    },
+    "ticket": {
+      "rows": 13,
+      "sha256": "3776d8581892655a9a65835b8b4e2ca78a3b4efbe954a71b8e90ece92e6136f7"
+    },
+    "ticket_chat_message": {
+      "rows": 2,
+      "sha256": "af8e0dc22d8445202024e692ac8dad5f4b8f7d94971476ec087fc9e4f0c41103"
+    },
+    "ticket_chat_read": {
+      "rows": 1,
+      "sha256": "61b1e67bef964efcb4ba733e5d8143c1031fe7b066d1e040ea81e589f214b5e4"
+    },
+    "ticket_collaborator": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ticket_log": {
+      "rows": 46,
+      "sha256": "dc5d1cd3a209f9a9700f3a5027eb50ab0195baccbffeb480dc1dab7055afc9e0"
+    },
+    "user_account": {
+      "rows": 101,
+      "sha256": "f3fef5cba100edc2109d5e1eae68feabd153390c1df7798b94a0c168e3dce42f"
+    },
+    "user_building_option": {
+      "rows": 4,
+      "sha256": "5b9669d5523ef0028284c480813ae2b67ed29f1c2409842e3296fbba48b3c61f"
+    },
+    "user_import_job": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_import_row": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_numbering_org": {
+      "rows": 5,
+      "sha256": "f32b54e2b25658cf06d306b1ec589de1d6e66f6f253824927f18849c83c3056e"
+    },
+    "user_profile": {
+      "rows": 101,
+      "sha256": "05cab1c88f0dd8c9804c1553f5401cd19290d20d32160281bfa782f1eece09c0"
+    },
+    "user_role": {
+      "rows": 101,
+      "sha256": "aaca0b82387598c220d5d890c72a41f2f7e7b64918c53dd32621defddcd02875"
+    }
+  },
+  "schemaHashes": {
+    "audit_log": "a4b9f8a37c887111d0da90d0d8c3adbba6ebe229c6d8f314400acc4824d35173",
+    "category": "a0ce05a551a236329c9c41597570a6812a5dd397d5912aca43a41b6f07198343",
+    "college_number_sequence": "53985100b93d923df2d85e66b9e9158d8254e25803b04e62822a14b093c2647c",
+    "dev_seed_registry": "f21a461d29fec6f0424dd2ee7637d59f132cdac312f7126ca4461c6ac355f4b7",
+    "dispatch_event": "72a1b7186da93f6fecf97f80f25f399b04a2d2d443dff2c41fe368561bcf2172",
+    "dispatch_job": "f70aa5b2ccfdfb8d9f1e6975fd5193d3fa667fc83bcfaf970ff41f5f06c1451c",
+    "dispatch_record": "bb9e4e67d37d3b83309ea670091816b1f11f611da9256c19940ad7f5597c5a5d",
+    "dispatch_worker_building": "6ab93133c986c947db1e4b71be471fce8d0e06c32d2bb3ec428ea77dfe089ff7",
+    "dispatch_worker_profile": "1f0819a027af74b760708644d5f6bbf593e1ab7b2c9da73b28bdf12cad8bbc00",
+    "dispatch_worker_skill": "6101bacd5d62ebc554646b0fe49a9eb0f002f2b2e9b36e46196a3c3ae1c2eb07",
+    "emergency_case": "6ee780a39849a45b16558111c4c10ad7675b8b8ab4feeff42bf3df62fdb0b7f8",
+    "emergency_duty_guard": "8bc8de92d8799394a126d239b559529e9625f4f3a6d583e7af489314541035d6",
+    "emergency_duty_shift": "035f4eb7760f7f213b9cd6d63f4eafac02a63d829f8e38ec348ef1b8d63ea9e6",
+    "emergency_log": "d8a3eaca7dde45e2bfdaad31eddda2584cf31f6a8d699f2db150ee37f29a23b6",
+    "emergency_report": "37f939c23c86164adb2c3c1b60aa45340e95db15ed6ffdd6ca3ae348d0ff3d17",
+    "emergency_report_attachment": "e4eed69c42cff38a8aec1f89c4a0fc0bb5593de4ec4a46f64beadfc2cd21810c",
+    "emergency_sim_inbox": "9e0e4318091b0bc87bdb3db066f43507a3bf397e293885e8f5f1088f5030f2b9",
+    "file_attachment": "1858f6c986ea72582bb0a2da58837e68b00c033acc2a59816cf6b8af890ac638",
+    "flyway_schema_history": "a4e41f7ffd87ff7a7b9992c0f05c27ee129777ffb9610f8979c7ac34e52970b8",
+    "notification": "3de94b4b80ddddd8fe01334f3b851592b85f5d0e1b9ad5800282754fa384bd20",
+    "notification_change": "109bd4d25abc1f4b47899f002a4f4186ed8a5d2fe3df4f733d677b4933b821df",
+    "notification_feed_state": "3004ae9b811534556b0c8b662750e43a512cf46a7f074ac9cb38785e6f0934ec",
+    "permission": "81cafa74009c4c96c96beda70fa88483db84cfc63c9d6e7525105257c35afca1",
+    "profile_avatar": "7496a55e98b7a897a0430d17621e6507283dd9fcc6697beb3c0cbbf6ce79057a",
+    "role": "665e2d7713a160484cf71fcb58843ad6d4be7bd61d36f7ff12d79dcac20ae30d",
+    "role_permission": "4d1f84f123dd4736cba259322b7a0cc40bbe77c8d041bb9ef726ad6abcabad41",
+    "ticket": "4ca6244d93d25aaef1d5fffd584faf6e3322940e19586bdae32373aec9e07b6c",
+    "ticket_chat_message": "8789b08ccea7263edafa172edf5d54ea465eeff82c0597ffff8256d1f606fc2e",
+    "ticket_chat_read": "45681b4a6cdc75e85c29078638aa48e2ecba743629fad4010054a5745421bf40",
+    "ticket_collaborator": "67737897249775b7b5f3cb0a8049f758d96530c254f5d4dac42ca65bd24e209a",
+    "ticket_log": "3380a4ab016c4f9c0fdc402f96dc3ba17158c82573c041b37f3ee7fd20e479b8",
+    "user_account": "f53e144301d40a1bcda82b90842261d8b76bca8251d3d4acedea74bd7abd72c5",
+    "user_building_option": "07fd323cb5c20cc200e4a251eeeac5ff8804339662fa7620fd1b8a5429ac6cf0",
+    "user_import_job": "7d2822836df29114eaa6c346c0f5d9723317ecc2f241268df4c84b57da4d4ff7",
+    "user_import_row": "8615775003748106b1219d5ecac28f246733278186ee3757a6b4608b90d634b9",
+    "user_numbering_org": "0a85b86b1d30df43c4c4c6b76d6e5b0459f66363a309697e5c1daeeedd3a2cdd",
+    "user_profile": "0cb643a005f3c96fe6c1ccb732d35abda81b8b005f3ba2c6549d9491cc599323",
+    "user_role": "3d404aee56586ce082212cc139978f591d2ab0b742d8a37d5c78d0c24955cd01"
+  },
+  "outboxStates": [
+    "CANCELLED\t1",
+    "DELIVERED\t107"
+  ]
+}

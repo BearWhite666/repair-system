@@ -73,6 +73,62 @@
 
 候选规范继续待收录；使用 AST 查验真实模板/父路由引用，交互和原始画面回归另外列证。
 
+### V17 工单增量共享复用回归（技术复拍）
+
+- 复拍原状态/视口 152 张；实际全量 Playwright、前端门及静态复用证据见 [复拍索引](../../dispatch/证据/V17-B3-历史专项复拍/复拍索引.json)。历史用户确认保留，不冒充新签收。
+- 待收录/回归：原页面真实共享组件与候选规范逐项核对，新增操作组件按能力控制，不新增伪入口。
+- `OrderRow`：扩展复用；规范 `docs/pending-specs/OrderRow.md`。
+- `UserLayout`：直接复用；规范 `docs/pending-specs/UserLayout.md`。
+- `TicketInformation`：抽离复用；规范 `docs/pending-specs/TicketInformation.md`。
+- `TicketTimeline`：抽离复用；规范 `docs/pending-specs/TicketTimeline.md`。
+- `TicketRepairProgress`：抽离复用；规范 `docs/pending-specs/TicketRepairProgress.md`。
+- `TicketChatEntry`：新增组件；规范 `docs/pending-specs/TicketChatEntry.md`。
+- `TicketChatPanel`：新增组件；规范 `docs/pending-specs/TicketChatPanel.md`。
+- `AdminPage`：直接复用；规范 `docs/pending-specs/AdminPage.md`。
+- `AdminEmptyState`：直接复用；规范 `docs/pending-specs/AdminEmptyState.md`。
+- `AdminLayout`：扩展复用；规范 `docs/pending-specs/AdminLayout.md`。
+- `WorkerTaskOperations`：新增组件；规范 `docs/pending-specs/WorkerTaskOperations.md`。
+- `UserAvatar`：直接复用；规范 `design.md §8.14`。
+- `DirectorySelect`：直接复用；规范 `design.md §8.2`。
+- `DispatchTaskOperations`：新增组件；规范 `docs/pending-specs/DispatchTaskOperations.md`。
+- `EmergencyView`：直接复用；规范 `design.md §8.8`。
+- `ProductionEmergencyView`：直接复用；规范 `design.md §8.8`。
+- `AccountProfilePanel`：抽离复用；规范 `docs/pending-specs/AccountProfilePanel.md`。
+- `PasswordForm`：抽离复用；规范 `docs/pending-specs/PasswordForm.md`。
+- `ThemeToggle`：直接复用；规范 `design.md §8.10`。
+- `NotificationCenter`：抽离复用；规范 `docs/pending-specs/NotificationCenter.md`。
+- `MobileWorkspaceTabs`：抽离复用；规范 `docs/pending-specs/MobileWorkspaceTabs.md`。
+- `PrivateTicketImage`：新增组件；规范 `docs/pending-specs/PrivateTicketImage.md`。
+- `AdminDialogHeading`：直接复用；规范 `design.md §8.8`。
+- `AdminHeader`：扩展复用；规范 `docs/pending-specs/AdminHeader.md`。
+- `NoticeList`：扩展复用；规范 `docs/pending-specs/NoticeList.md`。
+- `UserOrdersView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElInput, element-plus:ElSkeleton, element-plus:ElTag, element-plus:ElOption, element-plus:ElSelect, element-plus:ElDatePicker, element-plus:ElConfigProvider。
+- `WorkerTasksView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElInput, element-plus:ElRadio, element-plus:ElRadioGroup, element-plus:ElTag。
+- `AdminDispatchView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElTag。
+- `PersonalCenterView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElTag。
+- `OrderRow.vue`：@iconify/vue:Icon, element-plus:ElTag。
+- `UserLayout.vue`：@iconify/vue:Icon, element-plus:ElDropdown, element-plus:ElDropdownItem, element-plus:ElDropdownMenu。
+- `TicketRepairProgress.vue`：@iconify/vue:Icon。
+- `TicketChatEntry.vue`：@iconify/vue:Icon。
+- `TicketChatPanel.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElInput。
+- `AdminEmptyState.vue`：@iconify/vue:Icon。
+- `AdminLayout.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElDrawer, element-plus:ElDropdown, element-plus:ElDropdownItem, element-plus:ElDropdownMenu, element-plus:ElTooltip。
+- `WorkerTaskOperations.vue`：element-plus:ElButton, element-plus:ElDialog, element-plus:ElInput。
+- `DirectorySelect.vue`：@iconify/vue:Icon, element-plus:ElPopover。
+- `DispatchTaskOperations.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElInput。
+- `EmergencyView.vue`：element-plus:ElButton, element-plus:ElDialog, element-plus:ElInput, element-plus:ElTag, element-plus:ElOption, element-plus:ElSelect。
+- `ProductionEmergencyView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElDropdown, element-plus:ElDropdownItem, element-plus:ElDropdownMenu, element-plus:ElImage, element-plus:ElImageViewer, element-plus:ElInput。
+- `AccountProfilePanel.vue`：element-plus:ElButton, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput。
+- `PasswordForm.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput。
+- `ThemeToggle.vue`：@iconify/vue:Icon。
+- `NotificationCenter.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog。
+- `MobileWorkspaceTabs.vue`：@iconify/vue:Icon。
+- `PrivateTicketImage.vue`：element-plus:ElDialog。
+- `AdminDialogHeading.vue`：@iconify/vue:Icon。
+- `AdminHeader.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog。
+- `NoticeList.vue`：@iconify/vue:Icon, element-plus:ElButton。
+
+
 ## 自动化与范围
 
 前端 Lint、格式、Stylelint、Token 与 production build 均通过；Vitest 57/57。标准响应式、暗色、320 长号、准确跳转、旧接口兼容、多标签换号、快照全读、重连、失败重试及空态、同目标强制重查、手机返回保留筛选、权限重投影，Playwright 49/49，原始执行见本目录 JSON。

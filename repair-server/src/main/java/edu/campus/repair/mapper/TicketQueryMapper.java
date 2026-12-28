@@ -3,6 +3,8 @@ package edu.campus.repair.mapper;
 import edu.campus.repair.common.dto.TicketQueryModels.EventData;
 import edu.campus.repair.common.dto.ChatModels.Photograph;
 import edu.campus.repair.common.dto.TicketQueryModels.Filter;
+import edu.campus.repair.common.dto.TicketQueryModels.ManagementFilter;
+import edu.campus.repair.common.dto.TicketQueryModels.ManagementRow;
 import edu.campus.repair.common.dto.TicketQueryModels.Option;
 import edu.campus.repair.common.dto.TicketQueryModels.Row;
 import edu.campus.repair.common.dto.TicketQueryModels.Scope;
@@ -16,6 +18,17 @@ public interface TicketQueryMapper {
 
     /** 分页摘要。 */
     List<Row> rows(@Param("s") Scope scope, @Param("f") Filter filter);
+
+    /** 管理目录在 SQL 分页前筛选。 */
+    List<ManagementRow> managementRows(@Param("s") Scope scope, @Param("q") ManagementFilter filter,
+            @Param("f") Filter paging);
+
+    /** 与数据行共用同一个筛选条件。 */
+    long managementCount(@Param("s") Scope scope, @Param("q") ManagementFilter filter,
+            @Param("f") Filter paging);
+
+    /** 精确读取指定工单的真实异常标记。 */
+    ManagementRow managementRow(@Param("s") Scope scope, @Param("q") ManagementFilter filter, @Param("id") long id);
 
     /** 历史分类。 */
     List<Option> options(@Param("s") Scope scope, @Param("f") Filter filter);

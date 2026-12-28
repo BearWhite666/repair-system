@@ -53,9 +53,9 @@ if (同一工单已有待审批申请) then ([是])
   stop
 else ([否])
 endif
-:FLW-task-business-06\n管理员在员工工单页审批通过;
+:FLW-task-business-06\n管理员在调度安排中审批通过;
 if (审批时工单已被完成或改派) then ([是])
-  :FLW-task-boundary-06\n审批页提示刷新；返回 40901;
+  :FLW-task-boundary-06\n调度审批页提示刷新；返回 40901;
   stop
 else ([否])
 endif

@@ -32,6 +32,8 @@ import { labels, titleOf, formatTime, type Order, type Detail, type Event } from
 import { useNotificationStore, type NoticeOpenTarget } from '@/stores/notifications'
 import { useProfileStore } from '@/stores/profile'
 import { finishedTicket, workerTaskRoute } from '@/router/profileRoutes'
+import { taskOperationsAvailable } from '@/api/taskOperations'
+import WorkerTaskOperations from './WorkerTaskOperations.vue'
 
 const props = defineProps<{ history?: boolean }>()
 const auth = useAuthStore()
@@ -54,6 +56,7 @@ const timelineError = ref('')
 const timelineReady = ref(false)
 const chatNotice = ref<NoticeOpenTarget>()
 const upgraded = computed(() => detail.value?.photographs !== undefined)
+const taskOps = ref(false)
 const chatOpen = computed(
   () => route.query.chat === '1' && !!selectedTask.value && chat.enabled && detail.value?.chatAvailable === true,
 )
@@ -275,6 +278,7 @@ function canComplete(row: Order) {
     !props.history &&
     !simulation &&
     !auth.user?.roles.includes('ADMIN') &&
+    !row.collaborator &&
     row.version !== undefined &&
     ['ASSIGNED', 'PROCESSING', 'IN_PROGRESS'].includes(row.status)
   )
@@ -515,7 +519,10 @@ function paginate(next: number) {
 }
 onMounted(() => {
   desktop.addEventListener('change', syncViewport)
-  if (!props.history) void readDuty()
+  if (!props.history) {
+    void readDuty()
+    if (!simulation) void taskOperationsAvailable('worker').then((enabled) => (taskOps.value = enabled))
+  }
   void refresh()
   timer = window.setInterval(() => {
     if (!document.hidden) {
@@ -678,6 +685,7 @@ onUnmounted(() => {
             </div>
             <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
               <el-tag v-if="detail" round type="info">{{ labels[detail.status] || detail.status }}</el-tag>
+              <el-tag v-if="detail?.collaborator" round type="info">协办</el-tag>
               <el-button v-if="selectedTask && !wide" text @click="returnToTasks">{{
                 history ? '返回历史工单' : '返回任务列表'
               }}</el-button>
@@ -713,8 +721,22 @@ onUnmounted(() => {
                 >
                   完成于 {{ formatTime(detail.repairCompletedAt) }}
                 </p>
-                <div v-if="canComplete(detail)" class="mt-3 flex justify-end">
-                  <el-button type="primary" round @click="openCompletion(detail)">完成维修</el-button>
+                <div class="mt-3 flex flex-wrap justify-end gap-2">
+                  <WorkerTaskOperations
+                    v-if="
+                      taskOps &&
+                      !history &&
+                      detail.version !== undefined &&
+                      ['ASSIGNED', 'PROCESSING'].includes(detail.status)
+                    "
+                    :key="detail.id"
+                    :ticket="detail"
+                    @changed="refresh(true)"
+                    @returned="selectedTask ? returnToTasks() : refresh(true)"
+                  />
+                  <el-button v-if="canComplete(detail)" type="primary" round @click="openCompletion(detail)"
+                    >完成维修</el-button
+                  >
                 </div>
               </section>
               <TicketChatEntry

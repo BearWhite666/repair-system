@@ -54,6 +54,7 @@ const event = {
   deadline: null,
   version: 1,
   notificationFailed: false,
+  claimableCount: 0,
   actions: ['review', 'handover'],
 }
 function review(incident: object) {
@@ -556,6 +557,7 @@ for (const width of [1440, 768, 390, 320]) {
 
 test('跨页管理员通知按真实 caseId 打开险情且保留导入通知', async ({ page }) => {
   const me = await authenticate(page, 'ADMIN')
+  const unselected = { ...event, id: '98', ticket: '41', building: '教学楼', room: '102' }
   let requested = ''
   await page.route(
     (url) => url.pathname.startsWith('/api/'),
@@ -573,7 +575,7 @@ test('跨页管理员通知按真实 caseId 打开险情且保留导入通知', 
         return ok({ items: [notice, { ...notice, id: '502', caseId: '88' }], unread: 2 })
       if (path === '/api/notifications')
         return ok({ items: [notice, { ...notice, id: '502', caseId: '88' }], unread: 2 })
-      if (path === '/api/admin/emergencies') return ok([event])
+      if (path === '/api/admin/emergencies') return ok([event, unselected])
       if (path === '/api/admin/emergencies/99') {
         requested = '99'
         return ok(review(event))
@@ -593,7 +595,15 @@ test('跨页管理员通知按真实 caseId 打开险情且保留导入通知', 
     .click()
   await expect(page).toHaveURL(/event=99/)
   await expect(page.getByText('测试现场原文')).toBeVisible()
-  await expect(page.getByText(/本页 1 起险情无人接管/)).toBeVisible()
+  // 全局红色条幅已删除，未选中的无人接管事件只保留紧凑行状态。
+  await expect(page.getByText(/本页 .*起险情无人接管/)).toHaveCount(0)
+  await expect(
+    page
+      .getByRole('region', { name: '险情列表' })
+      .getByRole('button', { name: /事件 #98/ })
+      .getByText('无人接管', { exact: true }),
+  ).toBeVisible()
+  await expect(page.getByText(/暂无可接管值班人员/)).toBeVisible()
   expect(requested).toBe('99')
   await expect(page.getByText('推进 90 秒')).toHaveCount(0)
   await expect(page.getByText('模拟释放容量')).toHaveCount(0)
@@ -645,15 +655,20 @@ test('移动端工作台本人接管及错误可见', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const me = await authenticate(page, 'WORKER')
   let claimed = false,
-    fail = false
+    fail = false,
+    unclaimed = false
   const own = {
     ...event,
-    owner: '201',
-    ownerName: '测试主岗',
-    dutyState: 'PRIMARY',
+    primaryId: '201',
+    backup: '202',
+    owner: '202',
+    ownerName: '测试备岗',
+    dutyState: 'BACKUP',
+    claimableCount: 2,
     actions: ['claim'],
     deadline: new Date(Date.now() + 120000).toISOString(),
   }
+  const unclaimedOwn = { ...own, dutyState: 'UNCLAIMED', owner: null, ownerName: null, deadline: null, level: 2 }
   await page.route(
     (url) => url.pathname.startsWith('/api/'),
     async (route) => {
@@ -669,21 +684,43 @@ test('移动端工作台本人接管及错误可见', async ({ page }) => {
           ? route.fulfill({ status: 500, json: { code: 50001, message: '读取失败' } })
           : ok([
               claimed
-                ? { ...own, dutyState: 'CLAIMED', claimant: '201', deadline: null, actions: ['review', 'handover'] }
-                : own,
+                ? {
+                    ...own,
+                    dutyState: 'CLAIMED',
+                    owner: '201',
+                    ownerName: '测试主岗',
+                    claimant: '201',
+                    deadline: null,
+                    claimableCount: 0,
+                    actions: ['review', 'handover'],
+                  }
+                : unclaimed
+                  ? unclaimedOwn
+                  : own,
             ])
       if (path === '/api/admin/emergencies/99')
         return ok(
           review(
             claimed
-              ? { ...own, dutyState: 'CLAIMED', claimant: '201', deadline: null, actions: ['review', 'handover'] }
-              : own,
+              ? {
+                  ...own,
+                  dutyState: 'CLAIMED',
+                  owner: '201',
+                  ownerName: '测试主岗',
+                  claimant: '201',
+                  deadline: null,
+                  claimableCount: 0,
+                  actions: ['review', 'handover'],
+                }
+              : unclaimed
+                ? unclaimedOwn
+                : own,
           ),
         )
       if (path === '/api/admin/emergencies/99/claim') {
         claimed = true
         expect(route.request().postDataJSON().version).toBe(1)
-        return ok({ ...own, dutyState: 'CLAIMED' })
+        return ok({ ...own, dutyState: 'CLAIMED', owner: '201', claimant: '201', claimableCount: 0 })
       }
       return route.abort()
     },
@@ -691,7 +728,7 @@ test('移动端工作台本人接管及错误可见', async ({ page }) => {
   await page.goto('/duty/emergencies')
   await expect(page).toHaveURL(/\/duty\/emergencies$/)
   const list = page.getByRole('region', { name: '险情列表' })
-  await expect(list.getByText('主岗待接管', { exact: true })).toBeVisible()
+  await expect(list.getByText('备岗待接管', { exact: true })).toBeVisible()
   await captureReviewWidths(page, 'duty-default', list)
   await page.goto('/worker/tasks')
   // 用户已确认移除重复的任务页值班横幅；保留实际菜单入口及原事件接管链路。
@@ -699,11 +736,23 @@ test('移动端工作台本人接管及错误可见', async ({ page }) => {
   await page.getByRole('button', { name: '打开导航' }).click()
   await page.getByRole('navigation', { name: '移动端维修导航' }).getByRole('link', { name: '险情值班' }).click()
   await expect(page).toHaveURL(/\/duty\/emergencies$/)
-  await expect(list.getByText('主岗待接管', { exact: true })).toBeVisible()
+  await expect(list.getByText('备岗待接管', { exact: true })).toBeVisible()
   await list.getByRole('button', { name: /事件 #99/ }).click()
   await expect(page).toHaveURL(/\/duty\/emergencies\?event=99/)
+  await expect(page.getByText('当班主岗和备岗均可接管')).toBeVisible()
   await captureReviewWidths(page, 'duty-detail', page.getByRole('button', { name: '接管事件' }))
-  await page.getByRole('button', { name: '接管事件' }).click()
+  unclaimed = true
+  await page.getByRole('button', { name: '刷新', exact: true }).click()
+  const detail = page.getByRole('region', { name: '险情详情' })
+  const claimInHeading = detail
+    .getByRole('heading', { level: 2 })
+    .locator('..')
+    .getByRole('button', { name: '接管事件' })
+  await expect(claimInHeading).toBeVisible()
+  await expect(detail.getByRole('button', { name: '接管事件' })).toHaveCount(1)
+  await expect(detail.getByText(/当前提醒对象：/)).toHaveCount(0)
+  await expect(detail.getByText(/持续提醒管理员/)).toHaveCount(0)
+  await claimInHeading.click()
   await expect(page.getByText('已接管险情，此操作不代表维修接单。')).toBeVisible()
   await expect(page.getByRole('button', { name: '排除险情' })).toBeVisible()
   await shot(page, 'worker-claimed', 390)

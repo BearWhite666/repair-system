@@ -177,16 +177,24 @@ class EmergencyDutyControllerTest {
                         .content(form)).andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         long ticket = json.readTree(response).at("/data/id").asLong();
         db.update("UPDATE dispatch_job SET state='HOLD' WHERE ticket_id=?",ticket);
+        // 真实当前班次快照和未过期截止，不能从孤立旧 owner 字段伪造正式接管权限。
+        duty.save(user(101,"ADMIN"),null,new Command(List.of(1,2,3,4,5,6,7),"00:00","12:00","201","202",true,null));
+        duty.save(user(101,"ADMIN"),null,new Command(List.of(1,2,3,4,5,6,7),"12:00","00:00","201","202",true,null));
+        Instant now = Instant.now();
+        var roster = duty.current(now);
         db.update("""
                 INSERT INTO emergency_case(ticket_id,reporter,active_ticket,phase,summary,workflow_mode,duty_state,
-                    primary_id,backup_id,owner_id,created_at)
-                VALUES (?,301,?,'REVIEW','','PRODUCTION','PRIMARY',201,202,201,CURRENT_TIMESTAMP)
-                """,ticket,ticket);
+                    primary_id,backup_id,owner_id,created_at,deadline,shift_id,shift_version,shift_start)
+                VALUES (?,301,?,'REVIEW','','PRODUCTION','PRIMARY',201,202,201,CURRENT_TIMESTAMP,?,?,?,?)
+                """,ticket,ticket,java.sql.Timestamp.from(now.plusSeconds(120)),roster.shiftId(),roster.shiftVersion(),
+                java.sql.Timestamp.from(roster.startsAt()));
         long incident = db.queryForObject("SELECT id FROM emergency_case WHERE active_ticket=?",Long.class,ticket);
         transactions.executeWithoutResult(tx -> {
             notices.enqueue(incident,0,0,201,Kind.EMERGENCY_PRIMARY);
             notices.enqueue(incident,0,0,201,Kind.EMERGENCY_PRIMARY);
             notices.enqueue(incident,0,0,202,Kind.EMERGENCY_PRIMARY);
+            // 停用班次后无人有资格接管，旧主岗通知保留事实但失去事件深链。
+            db.update("UPDATE emergency_duty_shift SET enabled=FALSE");
             db.update("UPDATE emergency_case SET duty_state='UNCLAIMED',owner_id=NULL,version=1 WHERE id=?", incident);
             notices.remindAdmins(incident,1,1);
             notices.remindAdmins(incident,1,1);

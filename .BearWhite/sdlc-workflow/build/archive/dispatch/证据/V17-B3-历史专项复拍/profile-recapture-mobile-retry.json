@@ -1,0 +1,28 @@
+{
+  "origin": "http://127.0.0.1:5187",
+  "method": "actual isolated synthetic Vite/Edge, all unknown APIs blocked, no real user information",
+  "shots": [
+    {
+      "route": "/user/me",
+      "state": "default",
+      "width": 768,
+      "filename": "user-me-768.png",
+      "sha256": "36566fb7808cb8cbfc867f67e52d0afbb7f1e7bc184a6bcfeed73f3b6f227757"
+    },
+    {
+      "route": "/user/me",
+      "state": "default",
+      "width": 390,
+      "filename": "user-me-390.png",
+      "sha256": "279e8fd2913cb14d1d51f3c93ef25674995e7849c6161b0fde0ab8ba361fb058"
+    },
+    {
+      "route": "/worker/me",
+      "state": "default",
+      "width": 390,
+      "filename": "worker-me-390.png",
+      "sha256": "b8f1b9276826c82c9f8af442047451f9ff2750e10ff30c6a1f6983b959d85e69"
+    }
+  ],
+  "errors": []
+}

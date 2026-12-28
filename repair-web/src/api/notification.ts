@@ -14,6 +14,7 @@ export interface FeedNotice {
   ticketId: string
   caseId: string | null
   title?: string | null
+  decisionReason?: string
   ticketNo?: string | null
   targetKind: NoticeTarget
   createdSeq: string

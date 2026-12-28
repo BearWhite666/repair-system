@@ -1,0 +1,681 @@
+{
+  "version": 1,
+  "feature": "task",
+  "scope": "B3 independent task browser and actual screenshots; historical evidence and B4/B5/B6 separate",
+  "status": "PASS",
+  "startTime": "2026-12-28T10:36:29.040Z",
+  "stats": {
+    "startTime": "2026-12-28T10:36:29.040Z",
+    "duration": 71422.917,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "environment": {
+    "origin": "http://127.0.0.1:5187",
+    "api": "deterministic synthetic fixtures; unknown route blocked; proxy intentionally unavailable; no formal user data",
+    "browser": "Microsoft Edge",
+    "widths": [
+      1440,
+      768,
+      390,
+      320
+    ]
+  },
+  "command": "playwright test e2e/task-management.spec.ts --workers=1 --reporter=list,json",
+  "source": {
+    "path": "repair-web/e2e/task-management.spec.ts",
+    "sha256": "e4c61ff9564f3f83e79a69b098a950d2665fa9975ccaab5b472a67dbc91d9338"
+  },
+  "tests": [
+    {
+      "title": "管理目录、异常及精确调度 light 1440",
+      "status": "expected",
+      "durationMs": 4684
+    },
+    {
+      "title": "管理目录、异常及精确调度 dark 1440",
+      "status": "expected",
+      "durationMs": 4063
+    },
+    {
+      "title": "精确调度改派、审批资格及旧版入口 1440",
+      "status": "expected",
+      "durationMs": 3533
+    },
+    {
+      "title": "维修工发起转派与协办候选边界 1440",
+      "status": "expected",
+      "durationMs": 2145
+    },
+    {
+      "title": "维修工在办及独立协办材料 1440",
+      "status": "expected",
+      "durationMs": 2437
+    },
+    {
+      "title": "管理目录、异常及精确调度 light 768",
+      "status": "expected",
+      "durationMs": 3771
+    },
+    {
+      "title": "管理目录、异常及精确调度 dark 768",
+      "status": "expected",
+      "durationMs": 3694
+    },
+    {
+      "title": "精确调度改派、审批资格及旧版入口 768",
+      "status": "expected",
+      "durationMs": 3270
+    },
+    {
+      "title": "维修工发起转派与协办候选边界 768",
+      "status": "expected",
+      "durationMs": 2021
+    },
+    {
+      "title": "维修工在办及独立协办材料 768",
+      "status": "expected",
+      "durationMs": 2376
+    },
+    {
+      "title": "管理目录、异常及精确调度 light 390",
+      "status": "expected",
+      "durationMs": 3633
+    },
+    {
+      "title": "管理目录、异常及精确调度 dark 390",
+      "status": "expected",
+      "durationMs": 3726
+    },
+    {
+      "title": "精确调度改派、审批资格及旧版入口 390",
+      "status": "expected",
+      "durationMs": 3349
+    },
+    {
+      "title": "维修工发起转派与协办候选边界 390",
+      "status": "expected",
+      "durationMs": 1961
+    },
+    {
+      "title": "维修工在办及独立协办材料 390",
+      "status": "expected",
+      "durationMs": 2303
+    },
+    {
+      "title": "管理目录、异常及精确调度 light 320",
+      "status": "expected",
+      "durationMs": 3764
+    },
+    {
+      "title": "管理目录、异常及精确调度 dark 320",
+      "status": "expected",
+      "durationMs": 3713
+    },
+    {
+      "title": "精确调度改派、审批资格及旧版入口 320",
+      "status": "expected",
+      "durationMs": 3412
+    },
+    {
+      "title": "维修工发起转派与协办候选边界 320",
+      "status": "expected",
+      "durationMs": 1981
+    },
+    {
+      "title": "维修工在办及独立协办材料 320",
+      "status": "expected",
+      "durationMs": 2370
+    },
+    {
+      "title": "精确待派深链、本轮已退回人员不可自动推荐",
+      "status": "expected",
+      "durationMs": 1695
+    },
+    {
+      "title": "目录第二页筛选、精确无待审改派并返回原焦点",
+      "status": "expected",
+      "durationMs": 1443
+    },
+    {
+      "title": "两申请并发读取和旧确认不会作用到新目标",
+      "status": "expected",
+      "durationMs": 3099
+    },
+    {
+      "title": "任务申请通知精确打开申请并在成功读取后标记代际已读",
+      "status": "expected",
+      "durationMs": 1329
+    }
+  ],
+  "shots": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-dark-1440.png",
+      "sha256": "4d9666e67008eccdcf77558adec0c0b94e542724d56d17ac0c2b182c52a28553"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-dark-390.png",
+      "sha256": "818896679e5b63b4a26a9db7d316602757fe590d1961527b80b25deff52485aa"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-light-320.png",
+      "sha256": "bf2bbfe82e25d421173ce3c99dfeceac3b1224b7406d0ac2fe49f2a98017cafd"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-light-768.png",
+      "sha256": "e8518c67730f38912780a77291a2c9a23178bbfd60a78c18b0bd80abce786cff"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-dark-1440.png",
+      "sha256": "b9c6852ccc69966e13ed11d76605010021c7a2dac8a84ffa1f921d0e0aff044a"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-dark-320.png",
+      "sha256": "870c4722b72e7e5a5e2b4efcdd06cfccb81c722b070923bbb155bd2b91139bce"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-dark-390.png",
+      "sha256": "ae65a127b4201b673b394ea4b33abda4cb6e0dd1c5c032350472817c26a58deb"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-dark-768.png",
+      "sha256": "b6ed77f03a88634ebf3b3a81d39cd764425610a1bc4806912d7e199a08abbbfb"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-1440.png",
+      "sha256": "132f97d27d27a9d23fb4fc41e7a211703f495cf735a6246b99589ce7f6c1a2e4"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-320.png",
+      "sha256": "f2bc2c8de16fd114a05ef8395e047bccb906ddecd9881ee5b1d87c45e7c1c626"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-390.png",
+      "sha256": "4ab43b71ded4055e5fe982e809eceb868672dabdc7803c81ee3f966ea11cfe7a"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-768.png",
+      "sha256": "63cff7055e84085f4e56f381141e7f4ce43b869649b4004f954e9339b14df199"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-dark-1440.png",
+      "sha256": "b894b0434dec245ded74ae97c58998b459abe293c1c87a70ea9833b16af93396"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-dark-320.png",
+      "sha256": "68d4ae47a7a6fe81277b5efe875314e4480df25d0b163a97d0615af99a5e23cf"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-dark-390.png",
+      "sha256": "a41bce09c72e3a184bb5c54c9d41385bb9aed025090fe09b0ee7d2fdc71395ad"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-dark-768.png",
+      "sha256": "8c15d20df4a3a09092a28422cff97ad7e921a7a9e97210786c953b6ede0e00eb"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-1440.png",
+      "sha256": "62f4bd2041806fe1a0e262acf5f9ce97f0c0722737c1f5265c8e02d9a0b27d10"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-320.png",
+      "sha256": "fa4a45a03d07a7239315ce1a78f765e0da34e2af24647500f087dfb0c29dbd0f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-390.png",
+      "sha256": "afb8c8cfc716853710bc45d7561e58b613f8513c0f97c21fbb3c745a81f306be"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-768.png",
+      "sha256": "4df2e0709cee866582bd387aef0802c0cd9e87348e5dc3c01b99d8df1df75ce2"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-dark-1440.png",
+      "sha256": "4e13616e38cd7875e39197acd0afed6e09fcfb5a4a7f33961c82e7c92fa8105a"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-dark-320.png",
+      "sha256": "c9f39e58f104ad18500e510162332c046a78842772ee7b9e6e9adcd78e8d4f08"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-dark-390.png",
+      "sha256": "172708849971f923b7b8e65de756130de82d0804458e42b54ae5a42daa19975b"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-dark-768.png",
+      "sha256": "98ffc982390b540890dc13d17baa6be5a1bd2fec13bb5d00bbfba014be1d0d9f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-1440.png",
+      "sha256": "df6607f70a614d7fad750fa735cd613e79eecb6b001567275dbfd552cd9ffa2e"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-320.png",
+      "sha256": "036b72a457d6132c202949cff8ec6e81cbff8c83d485e32875cb1e8000313c04"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-390.png",
+      "sha256": "4baf7644d46fae71453a4d343d62633cca0677c02a5d1f40a0a403a9a9c20670"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-768.png",
+      "sha256": "217f31d0a8ebddeb737e89e7d0a96f2422be504ce04cab6b1a2b92e236affd24"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-dark-1440.png",
+      "sha256": "106bd8eaa952793e312ab54b03a8836e2781b1e270b8de53d4397b70adcdf269"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-dark-390.png",
+      "sha256": "123a6b4f8c1046c2e50e8a279a8f942b81c57871268ca151d793aff42e167a8a"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-light-320.png",
+      "sha256": "6aa6d8cf42e709a6f6ff333e8768e7efbd53442ad29585e681b587363a9ac955"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-light-768.png",
+      "sha256": "0e65daba11556976df984c8f109b97dbd246ace614d7a0bdf766d14e1ce50a22"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-1440.png",
+      "sha256": "ca9be7fe905594ac2d544967d97fae07a8f419f21df1a6e9baf2cd811ee0c71c"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-320.png",
+      "sha256": "f6486870421244e429dbf8ab8ba78c665def39fe42f85c6c370b61415850bd37"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-390.png",
+      "sha256": "7345ce4b39b6b656f30c0a4ebdbc7740d898e7c9048f7f702976c8203a7bbe20"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-768.png",
+      "sha256": "84eb2936db9d81653e40f10dd6491f074a2841511f928b0d25517edcdd282c22"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-1440.png",
+      "sha256": "9bf5fc370cdc08b6c233f53406fa56fcd9e6c3ce1863d61f43610347b64a8ca7"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-320.png",
+      "sha256": "9c57af5db44e8694720d9936e67ceed910e733ac6772499d2b2bdebba9f83684"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-390.png",
+      "sha256": "dd9415fe41213fcdacc6e1116621b1b7009d5e0e5619bb13ee221637cddda82a"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-768.png",
+      "sha256": "0559cc7cd5a7408c562169f3e167f090b6fe4f14cb09c7153c95ceb1654ebc36"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-dark-1440.png",
+      "sha256": "0b93b43af15c489ed9e12dfdf2111abd19a7e5741051394d9445896037c83ff3"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-dark-320.png",
+      "sha256": "6b505ad6ef6fcdf404927ec165e134484754ceea3baa910a04bcaaa28dd813be"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-dark-390.png",
+      "sha256": "d996ecd1908878229bb9ea26e8879ddc59ffd6e616dbae2fe912b83c53cbede5"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-dark-768.png",
+      "sha256": "bdb904bdd04a9a00e3fe41f1e692a38cfc70cd35d62943e51f2e3d93ecd09c42"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-1440.png",
+      "sha256": "a3c7f3f60b91dc3653ee2e6d4f466766739cf29478403a72e159bd1ef6d48a34"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-320.png",
+      "sha256": "000112d8dc530e92a52f79fdd031ce6c581e9928cf4c6470316c1337621c052c"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-390.png",
+      "sha256": "4efba912b2f37a276b14bef9900dd80d0c1b2a63c197ccdfd7d73852b6a1331d"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-768.png",
+      "sha256": "15d4f5f8961c3e00bfb62d3dfa38e20c6b34be9d514cbb56cc890b74eb2e3bc1"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-dark-1440.png",
+      "sha256": "0805b5dea0fa6b26903f84772e94e224cbff6d7de010eff2901cbd62bda7de3d"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-dark-320.png",
+      "sha256": "3b47c509d6f1611a8991280e7a7220627e7bac2f22cc0ded305a01b28fe43284"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-dark-390.png",
+      "sha256": "a9c25c7c761fcaaafac4dc733c06ac42bbef05ef44028d29bb7823e1e08c3961"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-dark-768.png",
+      "sha256": "87d7bc7df2118240e5ea53238f1ded17f9669491e7606e5172e0d5ea13cdcf25"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-1440.png",
+      "sha256": "f6110af89fb60b792eed682a62e92b66dded5cc56ef0a3c3339b2f8ca85a3660"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-320.png",
+      "sha256": "c33d19d50a4429bcd3093379713985ed929784331303faef9f659dbfb4a9b231"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-390.png",
+      "sha256": "225663710b9d4622c086c5ada54d34d884f9a4fff53b1f6bdd4c5a516f65bf2f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-768.png",
+      "sha256": "e41480969844b97d6e42cc9e5046ae5402d8114663a590e99ddf6ee6cecd1577"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-dark-1440.png",
+      "sha256": "fee53a0abf8d52fdb7c6a6b5f45594cfb8053bb0a3e27d1d37a30cbb907a231f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-dark-320.png",
+      "sha256": "9318d5e574fc42dd29f081ce1ef6471ecb73870955e74f9edf33ccfab4260734"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-dark-390.png",
+      "sha256": "e4046ff9255578510cbd5d2c68adc07eba7221f0731aeb32a541702fb76e921b"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-dark-768.png",
+      "sha256": "96bbc35c4f66dd85a3cecf2ca01dc3f579d8ddd18456d413ea4badab8bc11b84"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-1440.png",
+      "sha256": "5c147131fe9ff9133b4fc6f0dafc77f55a053a01f9b378825c241e0507b07926"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-320.png",
+      "sha256": "9c268423f354fa561f1fbda6aaf5829644eb8dfad3abf669186daac3261b6fc0"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-390.png",
+      "sha256": "228fd71de522c514436d345bdfcf7d60e1ebd7b2e8e0da19d5518822325686af"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-768.png",
+      "sha256": "bd71000639f6658aacd6fe809637a7083f71d69afcbb79e2364aad309a257402"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-1440.png",
+      "sha256": "d4fd08b6219b72fd21b95baff1af5e7a1550998a1b994b9cab5178befe59518f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-320.png",
+      "sha256": "6d5203bdda16f232e99ef88a43a936ca807242fba73e6cf81e7e1579da9f8f2b"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-390.png",
+      "sha256": "e5a48eb175497a0f85ba4bc56727a9d81cb4932f271156b820692ad965cb682f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-768.png",
+      "sha256": "cb2f20766e103612e3c09e499e38e60f7cc9c151f25584c6e153f5ce07e00503"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-1440.png",
+      "sha256": "db614628f76ed072816b8487b105037eba334c4508d92d433f2b1d34d545ef64"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-320.png",
+      "sha256": "8a64963c0399f86af308a2b4c5cfb6b568d4f0451e4eb53a4824749dd5f8c2cc"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-390.png",
+      "sha256": "fdb0f589489a1ad5897569e232d365fb844c3e3cb1d8f33c3a4b1d32a430ab95"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-768.png",
+      "sha256": "5d0c5d4f321cd2dadeccc5b9955e859956e876c03ea8f989b25446eeb8b53421"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-queue-manual-only-light-1440.png",
+      "sha256": "f3afeedc5354c17277babfa09371ca14f3387f2401a37e7437b441ed6325bd60"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-dark-1440.png",
+      "sha256": "69222df48850bf45d69c7dbab19c7d4a6de26eb59170bc0d0313aeab6eea14aa"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-dark-390.png",
+      "sha256": "8321d8d6410f441440095b11ae73a20f045dda6d01801a807436a007cfd91497"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-light-320.png",
+      "sha256": "1a4a7d64fcafc5d61a863954f1c5ac97ea9330aab2bf2a17762675df06513944"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-light-768.png",
+      "sha256": "1de22b6c73e24663ad2c9d67c18f77df8bc152ea9b0bc24e2b653fc318b22a09"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-dark-1440.png",
+      "sha256": "b1ccc90214b748a6d6c7d2fd2d8d6004a9633ecde7fc32f043e0cb96bdab8ad8"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-dark-390.png",
+      "sha256": "68cc5a31201ace55acbe327140d8c5124de8a2c4dafe0dda6b8b5b2d73f2f8a3"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-light-320.png",
+      "sha256": "ee57d3623802a41d1770bc094ab1bb5a16b297657bf8f8b5501b612eeb345217"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-light-768.png",
+      "sha256": "ab53039ed84bdf7458205365d1b0b6b3d69ce5504467b984d9a5d8d031136409"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-dark-1440.png",
+      "sha256": "1fd82994bca8b0468e5da2f9169abaa165a942ad316a1b248be81feb7234250b"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-dark-390.png",
+      "sha256": "8afa6f408cb0508885ddced6b89567a08ea87d40e9b34e7cf040003461f6f67a"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-light-320.png",
+      "sha256": "84c992b04ede5a04ed49ec4f60b77474c78bad8ab32ef7a2ffd7dd1dd4d426ac"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-light-768.png",
+      "sha256": "749851503ad5e8e08888cc463b2dc49a2ea1d4a77259428eae502b63edda711f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-dark-1440.png",
+      "sha256": "dcef827ea98123c7e33da90c783e611d8fb1ecf8b1910622840a593f6aeb890e"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-dark-390.png",
+      "sha256": "b498d99d96200f26e0132fed1b4e978afa5d61d5c21b8b74431505cdc29e6c34"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-light-320.png",
+      "sha256": "9814d29194c22942907252b0aa127f387a0a90640711f0d7e5102f537af252e4"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-light-768.png",
+      "sha256": "75912e4c59f62508b8f551689047935ef28ab25f66a56f2a3e4be8dbc50e388c"
+    }
+  ],
+  "visualReadback": {
+    "inspected": [
+      "task-directory-list-light-1440.png",
+      "task-directory-detail-dark-390.png",
+      "task-worker-collaboration-light-320.png",
+      "task-approval-reject-filled-dark-390.png"
+    ],
+    "notes": [
+      "Directory badges were initially captured while Element Plus entrance animation still hid them; exact status assertions and opacity settling were added; final screenshot visibly shows all 6 correct statuses/exception badges. No product defect.",
+      "Dark mobile drawer includes readable status, information, synthetic photo placeholder and timeline.",
+      "320px collaboration dialog and 390px dark approval dialog remain inside viewport; native file chooser is usable, and full-page screenshot outside visible viewport is not modal coverage evidence.",
+      "Screenshot material is synthetic only; this is not a claim that all historical or full system tests have passed."
+    ]
+  },
+  "supplementalDefaultLayout": {
+    "change": "Existing two cases per viewport instrumented for actual V17 four-segment default dispatch with seeded synthetic queue item and worker default work list. Product untouched; original 24 test run source SHA above is unchanged historical evidence. Only 8 changed cases rerun.",
+    "source": {
+      "path": "repair-web/e2e/task-management.spec.ts",
+      "sha256": "1ef5c6562ad42ba2850183cb9d904fb9267a6b85e6c02f00f0ef38b4c53aa6da"
+    },
+    "command": "playwright test e2e/task-management.spec.ts --grep 精确调度改派、审批资格及旧版入口|维修工发起转派与协办候选边界 --workers=1",
+    "stats": {
+      "startTime": "2026-12-28T10:56:21.940Z",
+      "duration": 26477.562,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "tests": [
+      {
+        "title": "精确调度改派、审批资格及旧版入口 1440",
+        "status": "expected",
+        "durationMs": 4023
+      },
+      {
+        "title": "维修工发起转派与协办候选边界 1440",
+        "status": "expected",
+        "durationMs": 2952
+      },
+      {
+        "title": "精确调度改派、审批资格及旧版入口 768",
+        "status": "expected",
+        "durationMs": 3519
+      },
+      {
+        "title": "维修工发起转派与协办候选边界 768",
+        "status": "expected",
+        "durationMs": 2685
+      },
+      {
+        "title": "精确调度改派、审批资格及旧版入口 390",
+        "status": "expected",
+        "durationMs": 3328
+      },
+      {
+        "title": "维修工发起转派与协办候选边界 390",
+        "status": "expected",
+        "durationMs": 2619
+      },
+      {
+        "title": "精确调度改派、审批资格及旧版入口 320",
+        "status": "expected",
+        "durationMs": 3368
+      },
+      {
+        "title": "维修工发起转派与协办候选边界 320",
+        "status": "expected",
+        "durationMs": 2536
+      }
+    ],
+    "shots": [
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-approval-approve-dark-1440.png",
+        "sha256": "4d9666e67008eccdcf77558adec0c0b94e542724d56d17ac0c2b182c52a28553"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-approval-approve-dark-390.png",
+        "sha256": "818896679e5b63b4a26a9db7d316602757fe590d1961527b80b25deff52485aa"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-approval-approve-light-320.png",
+        "sha256": "bf2bbfe82e25d421173ce3c99dfeceac3b1224b7406d0ac2fe49f2a98017cafd"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-approval-approve-light-768.png",
+        "sha256": "e8518c67730f38912780a77291a2c9a23178bbfd60a78c18b0bd80abce786cff"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-approval-target-unavailable-dark-1440.png",
+        "sha256": "106bd8eaa952793e312ab54b03a8836e2781b1e270b8de53d4397b70adcdf269"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-approval-target-unavailable-dark-390.png",
+        "sha256": "123a6b4f8c1046c2e50e8a279a8f942b81c57871268ca151d793aff42e167a8a"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-approval-target-unavailable-light-320.png",
+        "sha256": "6aa6d8cf42e709a6f6ff333e8768e7efbd53442ad29585e681b587363a9ac955"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-approval-target-unavailable-light-768.png",
+        "sha256": "0e65daba11556976df984c8f109b97dbd246ace614d7a0bdf766d14e1ce50a22"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-dark-1440.png",
+        "sha256": "19b664af168137182c4f4d00395e6833dd6bbd707bb5c79812a2cdd64f000c97"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-dark-390.png",
+        "sha256": "d4b2c8e027f3d10151091bfa694047725c8d6d7e2d3e3d287757ffd8fb1fd7a5"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-light-320.png",
+        "sha256": "20ad0af09456c7143662d3e0ba6c011b434f90b934a945eabaa16eeaf301629a"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-light-768.png",
+        "sha256": "9b405450b1abec3797f9a6dacdda099f073c6a522d97a654894eb1ff602019c5"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-reassign-confirm-dark-1440.png",
+        "sha256": "7f66d6d2bb0058c7918c3d2973fd0ec6941f250d9eed986617b1b0545a2d02ec"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-reassign-confirm-dark-390.png",
+        "sha256": "be876c7d4469d8484c6afa823da8e1562a1c925b8ff64703f89e54c8fc808223"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-reassign-confirm-light-320.png",
+        "sha256": "01799cbca104ea419007831ef28a9eedbe99bd51a72048c14e7e29f530fe2816"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-reassign-confirm-light-768.png",
+        "sha256": "9d154e7ee718d4dca3af7dc6c558baff99edf307aabb1d2af87151018a39e2e9"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-dark-1440.png",
+        "sha256": "931a66deb18c355489e3e603beb8705ff1366d5e8de52557bf4ccb32d08fc705"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-dark-390.png",
+        "sha256": "5b7eb7b559b80cc7c26e18ffe14ef34f3ae93c2f4be0e6aaa22fbb3b4ae8c3e8"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-light-320.png",
+        "sha256": "bf1d0d9575c42ca8f23dd8adf8f7f194662a5dce013fe9514664a122a0ed5b04"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-light-768.png",
+        "sha256": "1a62ae45075cc67d5bba2a6bec069dfcc7b43502207838fe0e7c75b1b4f7905b"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-transfer-request-dark-1440.png",
+        "sha256": "dcef827ea98123c7e33da90c783e611d8fb1ecf8b1910622840a593f6aeb890e"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-transfer-request-dark-390.png",
+        "sha256": "b498d99d96200f26e0132fed1b4e978afa5d61d5c21b8b74431505cdc29e6c34"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-transfer-request-light-320.png",
+        "sha256": "9814d29194c22942907252b0aa127f387a0a90640711f0d7e5102f537af252e4"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-transfer-request-light-768.png",
+        "sha256": "75912e4c59f62508b8f551689047935ef28ab25f66a56f2a3e4be8dbc50e388c"
+      }
+    ]
+  }
+}

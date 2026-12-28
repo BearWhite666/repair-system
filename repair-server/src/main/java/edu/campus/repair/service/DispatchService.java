@@ -46,9 +46,21 @@ public class DispatchService {
         if (repository.held(id)) {
             throw conflict();
         }
-        var list = ranked(ticket).stream().map(DispatchService::dto).toList();
+        Long returned = repository.returnedBy(ticket.id());
+        var ranks = ranked(ticket);
+        // 保持原打分排序。刚退回的人员只供人工明确选择，不进入自动推荐。
+        var list = new java.util.ArrayList<Map<String, Object>>();
+        ranks.stream().filter(rank -> !java.util.Objects.equals(rank.worker().id(), returned))
+                .map(DispatchService::dto).forEach(list::add);
+        boolean automaticAvailable = !list.isEmpty();
+        ranks.stream().filter(rank -> java.util.Objects.equals(rank.worker().id(), returned))
+                .forEach(rank -> {
+                    var manual = new java.util.LinkedHashMap<>(dto(rank));
+                    manual.put("manualOnly", true);
+                    list.add(manual);
+                });
         return Map.of("version", ticket.version(), "items", list,
-                "reason", list.isEmpty() ? NO_CANDIDATE : "CANDIDATES_AVAILABLE");
+                "reason", automaticAvailable ? "CANDIDATES_AVAILABLE" : NO_CANDIDATE);
     }
 
     /** Recent successful assignments, including the original decision explanation. */
@@ -107,8 +119,11 @@ public class DispatchService {
 
     private Map<String, Object> assign(DispatchRepository.Order ticket, Long selected, Long administrator) {
         // Lock candidate accounts in stable order across different tickets. Config and duty use the same lock.
-        var ids = selected == null ? ranked(ticket).stream().map(row -> row.worker().id()).sorted().toList()
-                : List.of(selected);
+        // 自动尝试（包括管理员请求自动推荐）不把刚退回的同一轮工单派回原负责人。
+        // 管理员明确选择该维修工仍走原资格校验；下一次真实派单/返工后历史退回不再影响。
+        Long returned = selected == null ? repository.returnedBy(ticket.id()) : null;
+        var ids = selected == null ? ranked(ticket).stream().map(row -> row.worker().id())
+                .filter(id -> !java.util.Objects.equals(id, returned)).sorted().toList() : List.of(selected);
         for (long id : ids) {
             repository.lockAccount(id);
         }

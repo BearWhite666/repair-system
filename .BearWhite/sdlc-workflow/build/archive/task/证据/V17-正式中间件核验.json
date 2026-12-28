@@ -1,0 +1,59 @@
+{
+  "capturedAt": "2026-12-28T16:48:29.6879538+08:00",
+  "redis": "PONG",
+  "queues": [
+    {
+      "name": "repair.notice.dead.v1",
+      "consumers": 0,
+      "ready": 0,
+      "unack": 0
+    },
+    {
+      "name": "repair.notice.signal.v1.dfc440a4-ab77-4409-8c9e-30417e948921",
+      "consumers": 1,
+      "ready": 0,
+      "unack": 0
+    },
+    {
+      "name": "repair.notice.retry.short.v1",
+      "consumers": 0,
+      "ready": 0,
+      "unack": 0
+    },
+    {
+      "name": "repair.notice.persist.v1",
+      "consumers": 1,
+      "ready": 0,
+      "unack": 0
+    },
+    {
+      "name": "repair.notice.retry.mid.v1",
+      "consumers": 0,
+      "ready": 0,
+      "unack": 0
+    },
+    {
+      "name": "repair.notice.retry.long.v1",
+      "consumers": 0,
+      "ready": 0,
+      "unack": 0
+    }
+  ],
+  "consumers": [
+    {
+      "queue": "repair.notice.signal.v1.dfc440a4-ab77-4409-8c9e-30417e948921",
+      "ackRequired": "true",
+      "prefetch": "8"
+    },
+    {
+      "queue": "repair.notice.persist.v1",
+      "ackRequired": "true",
+      "prefetch": "8"
+    }
+  ],
+  "javaPid": 34744,
+  "vitePid": 36812,
+  "mysqlPid": 6636,
+  "redisPid": 58900,
+  "rabbitPid": 15212
+}

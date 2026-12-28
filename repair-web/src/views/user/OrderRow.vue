@@ -42,6 +42,7 @@ function symbol(category: string) {
     <div class="min-w-0 flex-1">
       <p v-if="worker" class="flex flex-wrap items-center gap-1 break-words font-semibold">
         {{ titleOf(row) }}<span v-if="unread" class="whitespace-nowrap text-caption font-normal text-link">新任务</span>
+        <span v-if="row.collaborator" class="whitespace-nowrap text-caption font-normal text-link">协办</span>
       </p>
       <p v-else class="truncate font-semibold">{{ titleOf(row) }}</p>
       <p class="mt-1 flex gap-x-2 text-caption text-ink-caption" :class="{ 'flex-wrap': worker }">

@@ -418,3 +418,15 @@ AC-file-01、AC-file-02、AC-file-03、NFR-global-04、NFR-global-05 → [功能
 ### notification · B5 与 B6 归档（2026-12-28）
 
 REQ-notification-01 → [当前功能设计](build/archive/notification/功能设计.md) → [测试报告](build/archive/notification/测试报告.md)和[视觉证据](build/archive/notification/证据/UI验收.json) → [本人确认](build/archive/notification/证据/用户复查-20261228.md) → [功能归档](build/archive/notification/功能归档.md)。
+
+## task B1 工单管理（2026-12-28）
+
+INS-04、INS-06 → REQ-task-01 → AC-task-01 至 AC-task-10 → PKG-task-01 → [实现差距及分期](build/archive/task/功能设计.md) §1、§7 → [测试计划](tests/测试计划.md) §7。已有派单和通知证据仅覆盖原用例，审批与协办尚未验收。
+
+2026-12-28 用户确认 REQ-task-01 与 REQ-dispatch-01 的页面分工 → 需求 §3.9、§3.12 及 FLW-task-business-06 → task §3.1 → TC-task-E-05。审批、直接改派只在调度安排，工单管理只读并按工单跳转。
+
+[task 实施基线](build/archive/task/B1原始实施方案.md) §5/§6 → API-task-01 至 API-task-09、TBL-task-01 → 接口文档、数据库表；§7 → TC-task-E-05 与既有工单用例。两版布局已确认，B2 开发不等于 B3 技术检查或 B5 验收。
+
+### task V17 B6 实际验证
+
+[功能归档](build/archive/task/功能归档.md)、[测试报告](build/archive/task/测试报告.md)、[UI视觉与组件证据](build/archive/task/证据/UI验收.json)、[用户原始确认](build/archive/task/证据/用户验收-20261228.md)。AC-task-01–09 的任务权限、状态、资格、并发、通知及视觉覆盖按报告记录；AC-task-10 已验证应用日志 traceId/脱敏堆栈、事务回滚及真实 Rabbit 故障重试，未实测外部 Loki 聚合器查询，部署运维环节仍需验证，不标记为完整 Loki 端验证。直接改派异常日志统一脱敏是后续运维加固建议，不在本轮临时改变产品源。

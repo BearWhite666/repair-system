@@ -26,6 +26,9 @@ import {
   type QueueRow,
 } from '@/api/dispatch'
 import { formatTime } from '@/api/progress'
+import { approvals, taskOperationsAvailable } from '@/api/taskOperations'
+import DispatchTaskOperations from './DispatchTaskOperations.vue'
+import { isTicketId, ticketDirectoryQuery } from '@/router/adminTicketDirectory'
 import type { ApiError } from '@/api/http'
 import { useNotificationStore, type NoticeOpenTarget } from '@/stores/notifications'
 
@@ -34,7 +37,19 @@ const router = useRouter()
 const noticeStore = useNotificationStore()
 const desktop = window.matchMedia('(min-width: 1024px)')
 const wide = ref(desktop.matches)
-const tab = ref<'queue' | 'history'>('queue')
+type DispatchTab = 'queue' | 'approval' | 'reassign' | 'history'
+const tab = ref<DispatchTab>('queue')
+const taskOps = ref(false)
+const opsResolved = ref(false)
+const approvalCount = ref<number>()
+const opTarget = computed(() => route.query.view === 'handling' || route.query.view === 'approval')
+const exactRequest = computed(() => (isTicketId(route.query.request) ? route.query.request : undefined))
+const opsMode = computed(() => (tab.value === 'approval' ? 'approval' : 'reassign'))
+const operationSaving = ref(false)
+const operationNoticeKey = computed(() => {
+  const intent = noticeStore.openNoticeTarget
+  return intent?.name === 'admin-dispatch' && intent.id === queryTicket.value ? intent.key : undefined
+})
 const rows = ref<QueueRow[]>([])
 const total = ref(0)
 const size = ref(15)
@@ -64,10 +79,28 @@ const targetError = ref('')
 const heading = ref<HTMLElement>()
 const detailHeading = ref<HTMLElement>()
 const queuePanel = ref<HTMLElement>()
+const recommended = computed(() => ranked.value.find((item) => !item.manualOnly))
 const chosen = computed(() => ranked.value.find((item) => item.workerId === selected.value))
 const pageCount = computed(() => Math.max(1, Math.ceil(total.value / size.value)))
 const queryTicket = computed(() => (typeof route.query.ticket === 'string' ? route.query.ticket : ''))
 const mobileDetail = computed(() => !wide.value && Boolean(queryTicket.value))
+// 目录来源永久独立于当前正在办理的工单目标。
+const sourceTicket = computed(() =>
+  route.query.from === 'tickets'
+    ? isTicketId(route.query.directoryTicket)
+      ? route.query.directoryTicket
+      : queryTicket.value
+    : '',
+)
+const returnToDirectory = computed(() =>
+  isTicketId(sourceTicket.value)
+    ? {
+        name: 'admin-tickets',
+        params: { id: sourceTicket.value },
+        query: { ...ticketDirectoryQuery(route.query), focus: 'dispatch' },
+      }
+    : undefined,
+)
 let loadId = 0
 let candidateId = 0
 let returnScroll = 0
@@ -179,19 +212,54 @@ function historyReasons(row: DispatchDecision) {
     .filter(Boolean)
 }
 
-function selectTab(next: 'queue' | 'history') {
+function selectTab(next: DispatchTab) {
+  if (operationSaving.value) return
+  if (tab.value !== next && opTarget.value) clearOperationTarget()
   if (tab.value !== next) expandedHistory.value = undefined
   tab.value = next
   if (next === 'history') void loadHistory()
-  else if (wide.value && !current.value && rows.value[0]) void examine(rows.value[0])
+  else if (next === 'queue' && wide.value && !current.value && rows.value[0]) void examine(rows.value[0])
 }
 function tabKeys(event: KeyboardEvent) {
-  const other = tab.value === 'queue' ? 'history' : 'queue'
-  const next = event.key === 'Home' ? 'queue' : event.key === 'End' ? 'history' : other
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
   event.preventDefault()
+  const tabs: DispatchTab[] = taskOps.value ? ['queue', 'approval', 'reassign', 'history'] : ['queue', 'history']
+  const offset = event.key === 'ArrowLeft' ? -1 : 1
+  const next =
+    event.key === 'Home'
+      ? tabs[0]!
+      : event.key === 'End'
+        ? tabs[tabs.length - 1]!
+        : tabs[(tabs.indexOf(tab.value) + tabs.length + offset) % tabs.length]!
   selectTab(next)
   document.getElementById('dispatch-tab-' + next)?.focus()
+}
+function clearOperationTarget() {
+  const origin = sourceTicket.value
+  const query = isTicketId(origin)
+    ? { ...ticketDirectoryQuery(route.query), from: 'tickets', directoryTicket: origin }
+    : {}
+  void router.replace({ name: 'admin-dispatch', query })
+}
+async function refreshApprovalCount() {
+  if (!taskOps.value) return
+  try {
+    approvalCount.value = (await approvals(1)).total
+  } catch {
+    approvalCount.value = undefined
+  }
+}
+function operationOpened(ticket: string, request?: string) {
+  const intent = noticeStore.openNoticeTarget
+  if (
+    route.query.view === 'approval' &&
+    exactRequest.value &&
+    request === exactRequest.value &&
+    ticket === queryTicket.value &&
+    intent?.name === 'admin-dispatch'
+  ) {
+    void noticeStore.authorizedTargetRead(intent, ticket)
+  }
 }
 function filters() {
   page.value = 1
@@ -219,7 +287,7 @@ async function examine(row: QueueRow) {
     if (request !== candidateId) return
     version.value = result.version
     ranked.value = result.items
-    selected.value = result.items[0]?.workerId || ''
+    selected.value = result.items.find((item) => !item.manualOnly)?.workerId || ''
   } catch (e) {
     if (request !== candidateId) return
     conflict.value = (e as ApiError).code === 40901
@@ -269,7 +337,12 @@ watch(wide, (value) => {
   if (value && !queryTicket.value && !current.value && rows.value[0] && tab.value === 'queue')
     void examine(rows.value[0])
 })
-watch(queryTicket, (id) => {
+watch([queryTicket, () => route.query.view], ([id]) => {
+  if (opTarget.value) {
+    forgetCandidate()
+    tab.value = route.query.view === 'approval' ? 'approval' : 'reassign'
+    return
+  }
   if (id) {
     tab.value = 'queue'
     if (current.value?.id !== id) forgetCandidate()
@@ -279,7 +352,7 @@ watch(queryTicket, (id) => {
 watch(
   () => noticeStore.openNoticeTarget,
   (target) => {
-    if (target?.name !== 'admin-dispatch' || target.id !== queryTicket.value) return
+    if (opTarget.value || target?.name !== 'admin-dispatch' || target.id !== queryTicket.value) return
     tab.value = 'queue'
     forgetCandidate()
     void refresh(target)
@@ -325,7 +398,15 @@ onMounted(() => {
       formalDuty.value = !!capability?.canManage
     })
   desktop.addEventListener('change', syncViewport)
-  void refresh()
+  if (opTarget.value) tab.value = route.query.view === 'approval' ? 'approval' : 'reassign'
+  else void refresh()
+  if (!simulation) {
+    void taskOperationsAvailable('admin').then((enabled) => {
+      opsResolved.value = true
+      taskOps.value = enabled
+      if (enabled) void refreshApprovalCount()
+    })
+  } else opsResolved.value = true
   void workers(1)
     .then((result) => {
       categories.value.push(...result.categories.map((item) => ({ value: item.id, label: item.label })))
@@ -350,11 +431,24 @@ onUnmounted(() => {
       </el-button>
     </template>
     <div class="space-y-4" :class="{ 'p-4': mobileDetail }">
+      <RouterLink
+        v-if="returnToDirectory"
+        :to="returnToDirectory"
+        class="inline-flex min-h-touch items-center gap-2 rounded-control px-2 text-body-sm text-link focus-visible:shadow-focus"
+      >
+        <Icon icon="ph:arrow-left" aria-hidden="true" />返回原工单
+      </RouterLink>
       <div
         v-show="!mobileDetail"
         class="flex flex-wrap items-center justify-between gap-3 rounded-table border border-line bg-surface p-3"
       >
-        <div role="tablist" aria-label="调度视图" class="segments dispatch-segments" @keydown="tabKeys">
+        <div
+          role="tablist"
+          aria-label="调度视图"
+          class="segments dispatch-segments"
+          :class="{ 'dispatch-segments-expanded': taskOps }"
+          @keydown="tabKeys"
+        >
           <button
             id="dispatch-tab-queue"
             type="button"
@@ -362,11 +456,38 @@ onUnmounted(() => {
             aria-controls="dispatch-view-queue"
             :aria-selected="tab === 'queue'"
             :tabindex="tab === 'queue' ? 0 : -1"
+            :disabled="operationSaving"
             @click="selectTab('queue')"
           >
             待派单 <span class="tab-count" aria-hidden="true">{{ total }}</span><span class="sr-only"
               >，共 {{ total }} 单</span
             >
+          </button>
+          <button
+            v-if="taskOps"
+            id="dispatch-tab-approval"
+            type="button"
+            role="tab"
+            aria-controls="dispatch-view-approval"
+            :aria-selected="tab === 'approval'"
+            :tabindex="tab === 'approval' ? 0 : -1"
+            :disabled="operationSaving"
+            @click="selectTab('approval')"
+          >
+            调度审批 <span v-if="approvalCount !== undefined" class="tab-count">{{ approvalCount }}</span>
+          </button>
+          <button
+            v-if="taskOps"
+            id="dispatch-tab-reassign"
+            type="button"
+            role="tab"
+            aria-controls="dispatch-view-reassign"
+            :aria-selected="tab === 'reassign'"
+            :tabindex="tab === 'reassign' ? 0 : -1"
+            :disabled="operationSaving"
+            @click="selectTab('reassign')"
+          >
+            工单改派
           </button>
           <button
             id="dispatch-tab-history"
@@ -375,6 +496,7 @@ onUnmounted(() => {
             aria-controls="dispatch-view-history"
             :aria-selected="tab === 'history'"
             :tabindex="tab === 'history' ? 0 : -1"
+            :disabled="operationSaving"
             @click="selectTab('history')"
           >
             派单记录
@@ -389,7 +511,7 @@ onUnmounted(() => {
         </div>
       </div>
       <div
-        v-show="tab === 'queue' || mobileDetail"
+        v-show="tab === 'queue'"
         id="dispatch-view-queue"
         role="tabpanel"
         aria-labelledby="dispatch-tab-queue"
@@ -499,11 +621,12 @@ onUnmounted(() => {
                 <div>
                   <h3 class="text-title font-semibold">选择维修工</h3>
                   <p class="text-body-sm text-ink-caption">{{ ranked.length }} 位符合派单条件</p>
+                  <p v-if="!recommended" class="text-body-sm text-ink-caption">暂无自动推荐人选；可明确手动指定。</p>
                 </div>
                 <fieldset class="min-w-0 space-y-3" :disabled="writing">
                   <legend class="sr-only">合格候选，按推荐顺序</legend>
                   <label
-                    v-for="(item, index) in ranked"
+                    v-for="item in ranked"
                     :key="item.workerId"
                     class="dispatch-candidate"
                     :class="{ 'is-chosen': selected === item.workerId }"
@@ -512,8 +635,16 @@ onUnmounted(() => {
                     <span class="min-w-0 flex-1"
                       ><span class="flex flex-wrap items-center gap-2"
                         ><strong>{{ item.name }}</strong
-                        ><el-tag v-if="index === 0" round size="small" type="primary" disable-transitions
+                        ><el-tag
+                          v-if="recommended?.workerId === item.workerId && !item.manualOnly"
+                          round
+                          size="small"
+                          type="primary"
+                          disable-transitions
                           >推荐</el-tag
+                        >
+                        <el-tag v-else-if="item.manualOnly" round size="small" type="info" disable-transitions
+                          >本轮已退回，仅可手动指定</el-tag
                         ></span
                       >
                       <span class="block break-words text-body-sm text-ink-secondary"
@@ -586,6 +717,30 @@ onUnmounted(() => {
           />
         </section>
       </div>
+      <section
+        v-if="tab === 'approval' || tab === 'reassign'"
+        :id="'dispatch-view-' + opsMode"
+        role="tabpanel"
+        :aria-labelledby="'dispatch-tab-' + opsMode"
+      >
+        <DispatchTaskOperations
+          v-if="taskOps"
+          :mode="opsMode"
+          :wide="wide"
+          :ticket="opTarget && isTicketId(queryTicket) ? queryTicket : undefined"
+          :exact-request="exactRequest"
+          :resolve-pending="route.query.view === 'handling'"
+          :notice-key="operationNoticeKey"
+          @approval="tab = 'approval'"
+          @clear-target="clearOperationTarget"
+          @opened="operationOpened"
+          @changed="refreshApprovalCount"
+          @saving="operationSaving = $event"
+        />
+        <p v-else class="p-4 text-ink-caption" :role="opsResolved ? 'alert' : 'status'">
+          {{ opsResolved ? '当前服务不支持调度审批或改派。' : '正在检查调度能力…' }}
+        </p>
+      </section>
       <section
         v-show="tab === 'history' && !mobileDetail"
         id="dispatch-view-history"
@@ -904,6 +1059,14 @@ onUnmounted(() => {
 .segments.dispatch-segments {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.segments.dispatch-segments-expanded {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (width < 480px) {
+  .segments.dispatch-segments-expanded {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .dispatch-segments button {
   white-space: nowrap;

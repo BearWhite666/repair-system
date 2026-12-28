@@ -99,6 +99,48 @@
 - NoticeList.vue：Icon、ElButton。
 - AdminEmptyState.vue：Icon。
 
+### V17 工单增量共享复用回归（技术复拍）
+
+- 复拍原状态/视口 64 张；实际全量 Playwright、前端门及静态复用证据见 [复拍索引](../../dispatch/证据/V17-B3-历史专项复拍/复拍索引.json)。历史用户确认保留，不冒充新签收。
+- 待收录/回归：原页面真实共享组件与候选规范逐项核对，新增操作组件按能力控制，不新增伪入口。
+- `UserLayout`：新增组件；规范 `docs/pending-specs/UserLayout.md`。
+- `OrderRow`：抽离复用；规范 `docs/pending-specs/OrderRow.md`。
+- `UserAvatar`：直接复用；规范 `design.md §8.14`。
+- `AdminPage`：直接复用；规范 `docs/pending-specs/AdminPage.md`。
+- `AccountProfilePanel`：直接复用；规范 `docs/pending-specs/AccountProfilePanel.md`。
+- `PasswordForm`：直接复用；规范 `docs/pending-specs/PasswordForm.md`。
+- `TicketInformation`：抽离复用；规范 `docs/pending-specs/TicketInformation.md`。
+- `TicketTimeline`：抽离复用；规范 `docs/pending-specs/TicketTimeline.md`。
+- `TicketRepairProgress`：抽离复用；规范 `docs/pending-specs/TicketRepairProgress.md`。
+- `TicketChatEntry`：抽离复用；规范 `docs/pending-specs/TicketChatEntry.md`。
+- `TicketChatPanel`：抽离复用；规范 `docs/pending-specs/TicketChatPanel.md`。
+- `ThemeToggle`：直接复用；规范 `design.md §8.10`。
+- `NotificationCenter`：直接复用；规范 `docs/pending-specs/NotificationCenter.md`。
+- `MobileWorkspaceTabs`：直接复用；规范 `docs/pending-specs/MobileWorkspaceTabs.md`。
+- `PrivateTicketImage`：抽离复用；规范 `docs/pending-specs/PrivateTicketImage.md`。
+- `AdminDialogHeading`：直接复用；规范 `design.md §8.8`。
+- `NoticeList`：直接复用；规范 `docs/pending-specs/NoticeList.md`。
+- `AdminEmptyState`：直接复用；规范 `docs/pending-specs/AdminEmptyState.md`。
+- `ReportView.vue`：@iconify/vue:Icon, element-plus:ElAlert, element-plus:ElButton, element-plus:ElDialog, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput, element-plus:ElRadioGroup, element-plus:ElTag, element-plus:ElOption, element-plus:ElRadioButton, element-plus:ElSelect, element-plus:ElUpload。
+- `UserHomeView.vue`：element-plus:ElCollapse, element-plus:ElCollapseItem, @iconify/vue:Icon, element-plus:ElSkeleton。
+- `PersonalCenterView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElTag。
+- `UserOrdersView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElInput, element-plus:ElSkeleton, element-plus:ElTag, element-plus:ElOption, element-plus:ElSelect, element-plus:ElDatePicker, element-plus:ElConfigProvider。
+- `UserLayout.vue`：@iconify/vue:Icon, element-plus:ElDropdown, element-plus:ElDropdownItem, element-plus:ElDropdownMenu。
+- `OrderRow.vue`：@iconify/vue:Icon, element-plus:ElTag。
+- `AccountProfilePanel.vue`：element-plus:ElButton, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput。
+- `PasswordForm.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput。
+- `TicketRepairProgress.vue`：@iconify/vue:Icon。
+- `TicketChatEntry.vue`：@iconify/vue:Icon。
+- `TicketChatPanel.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElInput。
+- `ThemeToggle.vue`：@iconify/vue:Icon。
+- `NotificationCenter.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog。
+- `MobileWorkspaceTabs.vue`：@iconify/vue:Icon。
+- `PrivateTicketImage.vue`：element-plus:ElDialog。
+- `AdminDialogHeading.vue`：@iconify/vue:Icon。
+- `NoticeList.vue`：@iconify/vue:Icon, element-plus:ElButton。
+- `AdminEmptyState.vue`：@iconify/vue:Icon。
+
+
 ## 自动化记录
 ESLint、Prettier、Stylelint、Vue Token 检查通过。构建通过，有大包警告。Vitest 47 项通过，Edge report.spec.ts 四种宽度均通过（24.7 秒）。使用模拟 API，未验证真实数据库和设备软键盘。
 

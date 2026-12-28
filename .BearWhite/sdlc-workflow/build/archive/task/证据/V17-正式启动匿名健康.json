@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-12-28T16:46:09.3512996+08:00",
+  "pid": 34744,
+  "jar": "repair-server-v17-task-formal.jar",
+  "health": "UP",
+  "http": {
+    "http://127.0.0.1:12636/": 200,
+    "http://127.0.0.1:18080/api/tickets/management/capability": 401,
+    "http://127.0.0.1:12636/api/tickets/management/capability": 401,
+    "http://127.0.0.1:12636/api/admin/task-requests/capability": 401,
+    "http://127.0.0.1:12636/api/worker/tasks/assignment/capability": 401,
+    "http://127.0.0.1:12636/api/notifications/feed": 401
+  },
+  "log": "formal-v17-task-20261228-164602.log",
+  "stderr": "formal-v17-task-20261228-164602.err",
+  "amqp": true,
+  "seed": false,
+  "externalAi": false,
+  "externalData": false,
+  "redisPort": 16379,
+  "javaPort": 18080,
+  "vitePort": 12636
+}

@@ -1,0 +1,34 @@
+{
+  "scope": "local full CI-equivalent frontend lint, formatting, CSS lint, Vitest and production build; real app not restarted",
+  "first": {
+    "lint": 0,
+    "formatCheck": 1,
+    "formatFiles": [
+      "src/views/ProductionEmergencyView.vue",
+      "e2e/production-emergency.spec.ts"
+    ],
+    "stylelint": 0,
+    "unit": {
+      "files": 12,
+      "passed": 69,
+      "failed": 1,
+      "cause": "ph:caret-left not registered offline"
+    },
+    "build": 0
+  },
+  "fixes": [
+    "format only the changed files",
+    "reuse existing offline ph:arrow-left icon"
+  ],
+  "rerun": {
+    "lint": 0,
+    "formatCheck": 0,
+    "stylelint": 0,
+    "unitFilesPassed": 12,
+    "unitTestsPassed": 70,
+    "unitTestsFailed": 0,
+    "build": 0,
+    "buildWarning": "Vite chunk size >500KB warning retained"
+  },
+  "note": "task-management.spec.ts subsequent synthetic E2E source was formatted separately; browser run and strict UI evidence still pending"
+}

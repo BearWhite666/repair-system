@@ -1,0 +1,303 @@
+{
+  "scope": "isolated H2 with independent Redis 16397; production V17 untouched",
+  "firstFullAttempt": {
+    "tests": 277,
+    "failures": 8,
+    "errors": 2,
+    "skipped": 62
+  },
+  "targetedAttempt": {
+    "tests": 39,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final": {
+    "tests": 277,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 62,
+    "passed": 215,
+    "checkstyleViolations": 0
+  },
+  "fixes": [
+    "request INSERT requests only id generated key; H2 generated pending_ticket_id no longer causes multiple-key failure",
+    "pagination fixture establishes target before unrelated synthetic cases to preserve admission rate limits",
+    "isolated dev-seed copied",
+    "attachment access queries invalidate MyBatis cached authorization after JDBC changes; DB asserts collaborator removal"
+  ],
+  "suites": [
+    {
+      "tests": 8,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.ArchitectureTest",
+      "seconds": 2.192
+    },
+    {
+      "tests": 1,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1,
+      "suite": "edu.campus.repair.config.AdminBootstrapMySqlIntegrationTest",
+      "seconds": 0.001
+    },
+    {
+      "tests": 14,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.AuthControllerTest",
+      "seconds": 23.253
+    },
+    {
+      "tests": 7,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 7,
+      "suite": "edu.campus.repair.controller.AuthMySqlIntegrationTest",
+      "seconds": 0.001
+    },
+    {
+      "tests": 12,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.CategoryControllerTest",
+      "seconds": 2.075
+    },
+    {
+      "tests": 10,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 10,
+      "suite": "edu.campus.repair.controller.CategoryMySqlIntegrationTest",
+      "seconds": 0.001
+    },
+    {
+      "tests": 1,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1,
+      "suite": "edu.campus.repair.controller.EmergencyBrowserTest",
+      "seconds": 0.0
+    },
+    {
+      "tests": 4,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.EmergencyDutyControllerTest",
+      "seconds": 1.345
+    },
+    {
+      "tests": 22,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.NotificationFeedTest",
+      "seconds": 1.791
+    },
+    {
+      "tests": 24,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.ProductionEmergencyControllerTest",
+      "seconds": 2.751
+    },
+    {
+      "tests": 4,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.ProfileControllerTest",
+      "seconds": 1.143
+    },
+    {
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.RepairEvidenceTest",
+      "seconds": 1.066
+    },
+    {
+      "tests": 31,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 3,
+      "suite": "edu.campus.repair.controller.ReportControllerTest",
+      "seconds": 2.295
+    },
+    {
+      "tests": 27,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 27,
+      "suite": "edu.campus.repair.controller.ReportMySqlIntegrationTest",
+      "seconds": 0.001
+    },
+    {
+      "tests": 1,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.TaskCapacityConcurrencyTest",
+      "seconds": 0.698
+    },
+    {
+      "tests": 10,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.TaskOperationsTest",
+      "seconds": 0.818
+    },
+    {
+      "tests": 11,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.TicketAcceptanceTest",
+      "seconds": 0.803
+    },
+    {
+      "tests": 7,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.TicketChatTest",
+      "seconds": 1.292
+    },
+    {
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1,
+      "suite": "edu.campus.repair.controller.TicketQueryTest",
+      "seconds": 0.688
+    },
+    {
+      "tests": 6,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.controller.UserAdminControllerTest",
+      "seconds": 5.315
+    },
+    {
+      "tests": 6,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 6,
+      "suite": "edu.campus.repair.controller.UserAdminMySqlIntegrationTest",
+      "seconds": 0.0
+    },
+    {
+      "tests": 4,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.dev.LocalDemoSeedRunnerTest",
+      "seconds": 0.036
+    },
+    {
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.entity.UserAccountTest",
+      "seconds": 0.003
+    },
+    {
+      "tests": 19,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.service.AuthServiceTest",
+      "seconds": 0.615
+    },
+    {
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.service.CategoryServiceTest",
+      "seconds": 0.074
+    },
+    {
+      "tests": 4,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.service.DataScopeGuardTest",
+      "seconds": 0.008
+    },
+    {
+      "tests": 1,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.service.ProductionEmergencyClassifierTest",
+      "seconds": 0.0
+    },
+    {
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.service.RedisTokenStoreTest",
+      "seconds": 0.199
+    },
+    {
+      "tests": 2,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.service.ReportServiceTest",
+      "seconds": 0.002
+    },
+    {
+      "tests": 1,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.service.TaskRequestFailureTest",
+      "seconds": 0.003
+    },
+    {
+      "tests": 6,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 6,
+      "suite": "edu.campus.repair.transport.notification.NoticeRabbitIntegrationTest",
+      "seconds": 0.0
+    },
+    {
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.transport.notification.NoticeSocketGatewayTest",
+      "seconds": 0.414
+    },
+    {
+      "tests": 2,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.util.ChatCursorTokensTest",
+      "seconds": 0.007
+    },
+    {
+      "tests": 6,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "suite": "edu.campus.repair.util.JwtUtilTest",
+      "seconds": 0.01
+    }
+  ]
+}

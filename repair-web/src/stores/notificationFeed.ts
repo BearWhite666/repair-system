@@ -8,6 +8,7 @@ export type NotificationRow = Omit<Notice, 'type'> & {
   eventKey?: string
   createdSeq?: string
   title?: string | null
+  decisionReason?: string
   targetKind?: NoticeTarget
 }
 

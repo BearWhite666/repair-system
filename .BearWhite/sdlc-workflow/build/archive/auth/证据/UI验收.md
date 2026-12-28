@@ -50,6 +50,17 @@
 - LoginView.vue：Icon、ElButton、ElForm、ElFormItem、ElInput。
 - ChangePasswordView.vue：Icon、ElButton、ElForm、ElFormItem、ElInput。
 
+### V17 工单增量共享复用回归（技术复拍）
+
+- 复拍原状态/视口 36 张；实际全量 Playwright、前端门及静态复用证据见 [复拍索引](../../dispatch/证据/V17-B3-历史专项复拍/复拍索引.json)。历史用户确认保留，不冒充新签收。
+- 待收录/回归：原页面真实共享组件与候选规范逐项核对，新增操作组件按能力控制，不新增伪入口。
+- `AuthShell`：扩展复用；规范 `docs/pending-specs/AuthShell.md`。
+- `PasswordForm`：直接复用；规范 `docs/pending-specs/PasswordForm.md`。
+- `LoginView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput。
+- `ChangePasswordView.vue`：@iconify/vue:Icon。
+- `PasswordForm.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput。
+
+
 ## 独立导入页改动影响复验
 
 - 共享布局、组件登记和采集脚本同步后重跑本功能浏览器场景；见[本轮证据](import-history-redesign-final-20261219-browser.json)。

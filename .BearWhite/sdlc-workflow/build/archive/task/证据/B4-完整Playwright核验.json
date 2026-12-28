@@ -1,0 +1,1823 @@
+{
+  "version": 1,
+  "feature": "task",
+  "scope": "B4 whole-project end-to-end on isolated real stack plus one separate failed-case rerun",
+  "resolvedAllCases": true,
+  "sameRunAllGreen": false,
+  "isolation": {
+    "mysql": "127.0.0.1:13318/repair_e2e (new synthetic 4 accounts and zero tickets before tests)",
+    "java": "127.0.0.1:18081, health UP and 17 Flyway migrations",
+    "vite": "127.0.0.1:5174",
+    "redis": "127.0.0.1:16397",
+    "rabbit": "DIRECT test mode, broker unavailable target 19999; real Rabbit dedicated tests separate",
+    "attachments": "isolated temporary directory only",
+    "ai": "disabled; no user account or real external service touched",
+    "workers": 1,
+    "browser": "Microsoft Edge"
+  },
+  "initial": {
+    "command": "playwright test --workers=1 --reporter=list,json",
+    "stats": {
+      "startTime": "2026-12-28T10:40:07.114Z",
+      "duration": 739831.687,
+      "expected": 292,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "tests": [
+      {
+        "file": "auth.spec.ts",
+        "title": "学工号只接受13位数字并保留前导零",
+        "status": "expected",
+        "durationMs": 1250
+      },
+      {
+        "file": "auth.spec.ts",
+        "title": "维修工直接进入自己的任务入口",
+        "status": "expected",
+        "durationMs": 2424
+      },
+      {
+        "file": "auth.spec.ts",
+        "title": "报修人进入服务首页",
+        "status": "expected",
+        "durationMs": 1342
+      },
+      {
+        "file": "auth.spec.ts",
+        "title": "管理员登录、刷新、访问根路径及登录页都进入现有后台",
+        "status": "expected",
+        "durationMs": 2846
+      },
+      {
+        "file": "auth.spec.ts",
+        "title": "未登录的后台深链在登录后直接恢复",
+        "status": "expected",
+        "durationMs": 969
+      },
+      {
+        "file": "auth.spec.ts",
+        "title": "首登先改密，再直接进入对应工作区，旧密码失效",
+        "status": "expected",
+        "durationMs": 4486
+      },
+      {
+        "file": "category.spec.ts",
+        "title": "TC-category-S-01 真实分类管理与三档布局",
+        "status": "expected",
+        "durationMs": 18393
+      },
+      {
+        "file": "category.spec.ts",
+        "title": "TC-category-I-08 非管理员不能直达管理页",
+        "status": "expected",
+        "durationMs": 1621
+      },
+      {
+        "file": "category.spec.ts",
+        "title": "TC-category-S-02 失败恢复、空态及加载态",
+        "status": "expected",
+        "durationMs": 3978
+      },
+      {
+        "file": "category.spec.ts",
+        "title": "TC-category-S-02 并发冲突后明确放弃草稿再加载",
+        "status": "expected",
+        "durationMs": 2457
+      },
+      {
+        "file": "category.spec.ts",
+        "title": "TC-category-S-02 删除被引用时重新确认停用，写入中禁用",
+        "status": "expected",
+        "durationMs": 5936
+      },
+      {
+        "file": "category.spec.ts",
+        "title": "NFR-global-05 Edge 1366x768 兼容性",
+        "status": "expected",
+        "durationMs": 1613
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "管理员调度队列与配置 1440",
+        "status": "expected",
+        "durationMs": 11315
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "维修工签到、本人任务及已读 1440",
+        "status": "expected",
+        "durationMs": 1762
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "管理员调度队列与配置 768",
+        "status": "expected",
+        "durationMs": 8656
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "维修工签到、本人任务及已读 768",
+        "status": "expected",
+        "durationMs": 1608
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "管理员调度队列与配置 390",
+        "status": "expected",
+        "durationMs": 8495
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "维修工签到、本人任务及已读 390",
+        "status": "expected",
+        "durationMs": 1535
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "管理员调度队列与配置 320",
+        "status": "expected",
+        "durationMs": 8654
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "维修工签到、本人任务及已读 320",
+        "status": "expected",
+        "durationMs": 1533
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "批量覆盖只写入已确认且未冲突的维修工 1440",
+        "status": "expected",
+        "durationMs": 2082
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "批量覆盖只写入已确认且未冲突的维修工 390",
+        "status": "expected",
+        "durationMs": 1928
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "调度双卡共享空状态 1440",
+        "status": "expected",
+        "durationMs": 1205
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "调度双卡共享空状态 390",
+        "status": "expected",
+        "durationMs": 1809
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "调度双卡共享空状态 320",
+        "status": "expected",
+        "durationMs": 1731
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "紧凑派单历史与单条展开 1440",
+        "status": "expected",
+        "durationMs": 1318
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "紧凑派单历史与单条展开 1100",
+        "status": "expected",
+        "durationMs": 1276
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "紧凑派单历史与单条展开 390",
+        "status": "expected",
+        "durationMs": 1318
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "紧凑派单历史与单条展开 320",
+        "status": "expected",
+        "durationMs": 1296
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "管理员统一通知模态框 1440",
+        "status": "expected",
+        "durationMs": 10553
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "管理员统一通知模态框 390",
+        "status": "expected",
+        "durationMs": 9687
+      },
+      {
+        "file": "dispatch.spec.ts",
+        "title": "管理员统一通知模态框 320",
+        "status": "expected",
+        "durationMs": 10052
+      },
+      {
+        "file": "emergency-photos.spec.ts",
+        "title": "桌面首次登记：选择、粘贴、预览并移除，重试保留上传与请求键",
+        "status": "expected",
+        "durationMs": 3076
+      },
+      {
+        "file": "emergency-photos.spec.ts",
+        "title": "窄屏补充：校验格式与上限，上传部分失败后重试",
+        "status": "expected",
+        "durationMs": 1415
+      },
+      {
+        "file": "emergency-photos.spec.ts",
+        "title": "新版本不带图仍维持原请求",
+        "status": "expected",
+        "durationMs": 2062
+      },
+      {
+        "file": "emergency-photos.spec.ts",
+        "title": "旧V15不带图仍维持原请求",
+        "status": "expected",
+        "durationMs": 1995
+      },
+      {
+        "file": "emergency-photos.spec.ts",
+        "title": "管理员按轮次查看现场图，图片只从鉴权端点读取",
+        "status": "expected",
+        "durationMs": 793
+      },
+      {
+        "file": "hazard-auto-confirm.spec.ts",
+        "title": "待确认 ROUTING 同一 360 小时截止",
+        "status": "expected",
+        "durationMs": 906
+      },
+      {
+        "file": "hazard-auto-confirm.spec.ts",
+        "title": "待确认 REVIEW 同一 360 小时截止",
+        "status": "expected",
+        "durationMs": 889
+      },
+      {
+        "file": "hazard-auto-confirm.spec.ts",
+        "title": "待确认 ALERT 同一 360 小时截止",
+        "status": "expected",
+        "durationMs": 898
+      },
+      {
+        "file": "hazard-auto-confirm.spec.ts",
+        "title": "待确认 普通 同一 360 小时截止",
+        "status": "expected",
+        "durationMs": 938
+      },
+      {
+        "file": "hazard-auto-confirm.spec.ts",
+        "title": "V16 原服务器仍标暂停时不假显示倒计时",
+        "status": "expected",
+        "durationMs": 818
+      },
+      {
+        "file": "hazard-auto-confirm.spec.ts",
+        "title": "超时完成进入历史仍显示险情并可打开现场补充",
+        "status": "expected",
+        "durationMs": 957
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "REPORTER 统一通知 1440 light",
+        "status": "expected",
+        "durationMs": 2213
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "REPORTER 统一通知 1440 dark",
+        "status": "expected",
+        "durationMs": 2201
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "REPORTER 统一通知 768 light",
+        "status": "expected",
+        "durationMs": 1649
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "REPORTER 统一通知 768 dark",
+        "status": "expected",
+        "durationMs": 1676
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "REPORTER 统一通知 390 light",
+        "status": "expected",
+        "durationMs": 1603
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "REPORTER 统一通知 390 dark",
+        "status": "expected",
+        "durationMs": 1611
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "REPORTER 统一通知 320 light",
+        "status": "expected",
+        "durationMs": 1627
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "REPORTER 统一通知 320 dark",
+        "status": "expected",
+        "durationMs": 2130
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 统一通知 1440 light",
+        "status": "expected",
+        "durationMs": 1671
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 统一通知 1440 dark",
+        "status": "expected",
+        "durationMs": 2142
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 统一通知 768 light",
+        "status": "expected",
+        "durationMs": 1607
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 统一通知 768 dark",
+        "status": "expected",
+        "durationMs": 1591
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 统一通知 390 light",
+        "status": "expected",
+        "durationMs": 1631
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 统一通知 390 dark",
+        "status": "expected",
+        "durationMs": 2155
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 统一通知 320 light",
+        "status": "expected",
+        "durationMs": 2147
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 统一通知 320 dark",
+        "status": "expected",
+        "durationMs": 1620
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 统一通知 1440 light",
+        "status": "expected",
+        "durationMs": 1761
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 统一通知 1440 dark",
+        "status": "expected",
+        "durationMs": 2157
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 统一通知 768 light",
+        "status": "expected",
+        "durationMs": 1656
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 统一通知 768 dark",
+        "status": "expected",
+        "durationMs": 1680
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 统一通知 390 light",
+        "status": "expected",
+        "durationMs": 1687
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 统一通知 390 dark",
+        "status": "expected",
+        "durationMs": 1668
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 统一通知 320 light",
+        "status": "expected",
+        "durationMs": 1627
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 统一通知 320 dark",
+        "status": "expected",
+        "durationMs": 1611
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "REPORTER 点击通知精确跳到非首页工单，查看成功标记指定代",
+        "status": "expected",
+        "durationMs": 1979
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 点击通知精确跳到非首页工单，查看成功标记指定代",
+        "status": "expected",
+        "durationMs": 1987
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 点击通知精确跳到非首页工单，查看成功标记指定代",
+        "status": "expected",
+        "durationMs": 1950
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "以点击快照全部已读，未加载旧通知一起读，点击之后到达的保持未读",
+        "status": "expected",
+        "durationMs": 1302
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "一次连接留在同会话，断线 HTTP 补偿并恢复连接",
+        "status": "expected",
+        "durationMs": 1965
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "报修人目标拒绝后留在准确 ID、不回退到其他工单、不自动标读",
+        "status": "expected",
+        "durationMs": 1318
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "旧 /user/messages 正常打开通知，V10 不发 WS 或全部已读",
+        "status": "expected",
+        "durationMs": 1210
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "非 404 的获取失败不回落旧端，重试后正常",
+        "status": "expected",
+        "durationMs": 1301
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "值班页只保留共享通知 1440 light",
+        "status": "expected",
+        "durationMs": 1385
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "值班页只保留共享通知 1440 dark",
+        "status": "expected",
+        "durationMs": 1310
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "值班页只保留共享通知 768 light",
+        "status": "expected",
+        "durationMs": 1329
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "值班页只保留共享通知 768 dark",
+        "status": "expected",
+        "durationMs": 1322
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "值班页只保留共享通知 390 light",
+        "status": "expected",
+        "durationMs": 1299
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "值班页只保留共享通知 390 dark",
+        "status": "expected",
+        "durationMs": 1240
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "值班页只保留共享通知 320 light",
+        "status": "expected",
+        "durationMs": 1291
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "值班页只保留共享通知 320 dark",
+        "status": "expected",
+        "durationMs": 1275
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "其他标签切换会话后立即清空旧通知并关闭其连接",
+        "status": "expected",
+        "durationMs": 1040
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "真正无通知才展示共享空态",
+        "status": "expected",
+        "durationMs": 814
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "已在同一显式工单详情时点击通知，强制刷新真实状态后标读",
+        "status": "expected",
+        "durationMs": 1319
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 已在同一工单时通知导航立即重查，不保留失权旧详情、不标读",
+        "status": "expected",
+        "durationMs": 1370
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 已在同一工单时通知导航立即重查，不保留失权旧详情、不标读",
+        "status": "expected",
+        "durationMs": 1298
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 已在同一险情时通知导航立即重新校验资格，失权不标读",
+        "status": "expected",
+        "durationMs": 1383
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 已在同一险情时通知导航立即重新校验资格，失权不标读",
+        "status": "expected",
+        "durationMs": 1357
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "手机从过滤工单进入通知再返回保留原选择，丢弃其他页面标记",
+        "status": "expected",
+        "durationMs": 1480
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "重新打开通知重查投影：失权时移除标题和链接，即使 feed 版本没变",
+        "status": "expected",
+        "durationMs": 1181
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 reporter 1440 light",
+        "status": "expected",
+        "durationMs": 2368
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 reporter 1440 dark",
+        "status": "expected",
+        "durationMs": 1874
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 reporter 768 light",
+        "status": "expected",
+        "durationMs": 2190
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 reporter 768 dark",
+        "status": "expected",
+        "durationMs": 2281
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 reporter 390 light",
+        "status": "expected",
+        "durationMs": 2288
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 reporter 390 dark",
+        "status": "expected",
+        "durationMs": 1743
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 reporter 320 light",
+        "status": "expected",
+        "durationMs": 1718
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 reporter 320 dark",
+        "status": "expected",
+        "durationMs": 1691
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 worker 1440 light",
+        "status": "expected",
+        "durationMs": 2329
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 worker 1440 dark",
+        "status": "expected",
+        "durationMs": 1784
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 worker 768 light",
+        "status": "expected",
+        "durationMs": 1773
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 worker 768 dark",
+        "status": "expected",
+        "durationMs": 2260
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 worker 390 light",
+        "status": "expected",
+        "durationMs": 1694
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 worker 390 dark",
+        "status": "expected",
+        "durationMs": 1688
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 worker 320 light",
+        "status": "expected",
+        "durationMs": 2207
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 worker 320 dark",
+        "status": "expected",
+        "durationMs": 1695
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 admin 1440 light",
+        "status": "expected",
+        "durationMs": 2344
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 admin 1440 dark",
+        "status": "expected",
+        "durationMs": 2332
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 admin 768 light",
+        "status": "expected",
+        "durationMs": 1825
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 admin 768 dark",
+        "status": "expected",
+        "durationMs": 2297
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 admin 390 light",
+        "status": "expected",
+        "durationMs": 2255
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 admin 390 dark",
+        "status": "expected",
+        "durationMs": 1771
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 admin 320 light",
+        "status": "expected",
+        "durationMs": 2265
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 admin 320 dark",
+        "status": "expected",
+        "durationMs": 1747
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 duty 1440 light",
+        "status": "expected",
+        "durationMs": 2270
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 duty 1440 dark",
+        "status": "expected",
+        "durationMs": 2308
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 duty 768 light",
+        "status": "expected",
+        "durationMs": 1710
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 duty 768 dark",
+        "status": "expected",
+        "durationMs": 2208
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 duty 390 light",
+        "status": "expected",
+        "durationMs": 1697
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 duty 390 dark",
+        "status": "expected",
+        "durationMs": 1670
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 duty 320 light",
+        "status": "expected",
+        "durationMs": 2183
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 删除入口与确认 duty 320 dark",
+        "status": "expected",
+        "durationMs": 1659
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 兼容 V11：无明确能力不展示、不发删除协议",
+        "status": "expected",
+        "durationMs": 825
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 单条删除失败保留原行，成功后未读不变，合法补报可复活",
+        "status": "expected",
+        "durationMs": 1359
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 确认冻结服务端快照，隐藏全部页且保留确认期间新读与未读",
+        "status": "expected",
+        "durationMs": 2517
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 跨端HIDDEN即使发生在断线期间，补偿后也阻止旧分页复活",
+        "status": "expected",
+        "durationMs": 1205
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 批量接口失败不假删除，当前已读通知仍可见重试",
+        "status": "expected",
+        "durationMs": 2536
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 兼容V10：旧接口即使有已读通知也没有删除入口",
+        "status": "expected",
+        "durationMs": 822
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 补充：清空全部后是真实空态，取消与确认焦点可达",
+        "status": "expected",
+        "durationMs": 3267
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V12 补充：确认期间跨标签切换会话不得执行原本人删除",
+        "status": "expected",
+        "durationMs": 1335
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "ADMIN 自动标读：查看险情成功且只读相应代次",
+        "status": "expected",
+        "durationMs": 1374
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "WORKER 自动标读：查看险情成功且只读相应代次",
+        "status": "expected",
+        "durationMs": 1316
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "自动标读：无服务器代次能力则保留旧导航和手动标读",
+        "status": "expected",
+        "durationMs": 1963
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "自动标读：导入记录点击仅导航、没有已读API",
+        "status": "expected",
+        "durationMs": 1301
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "自动标读：接口失败仍保持未读并提示可重试",
+        "status": "expected",
+        "durationMs": 1593
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "自动标读：代次冲突只刷新，新补报保持未读不重发",
+        "status": "expected",
+        "durationMs": 1579
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "自动标读：取消未完成的精确目标读取，不发送已读",
+        "status": "expected",
+        "durationMs": 1641
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 tasks 1440 light",
+        "status": "expected",
+        "durationMs": 1142
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 duty 1440 light",
+        "status": "expected",
+        "durationMs": 1112
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 tasks 1440 dark",
+        "status": "expected",
+        "durationMs": 1118
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 duty 1440 dark",
+        "status": "expected",
+        "durationMs": 1071
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 tasks 768 light",
+        "status": "expected",
+        "durationMs": 1186
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 duty 768 light",
+        "status": "expected",
+        "durationMs": 1005
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 tasks 768 dark",
+        "status": "expected",
+        "durationMs": 1207
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 duty 768 dark",
+        "status": "expected",
+        "durationMs": 928
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 tasks 390 light",
+        "status": "expected",
+        "durationMs": 1253
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 duty 390 light",
+        "status": "expected",
+        "durationMs": 1053
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 tasks 390 dark",
+        "status": "expected",
+        "durationMs": 1240
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 duty 390 dark",
+        "status": "expected",
+        "durationMs": 1061
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 tasks 320 light",
+        "status": "expected",
+        "durationMs": 1284
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 duty 320 light",
+        "status": "expected",
+        "durationMs": 1114
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 tasks 320 dark",
+        "status": "expected",
+        "durationMs": 1243
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 实拍 duty 320 dark",
+        "status": "expected",
+        "durationMs": 1036
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 角色与双上下文：管理员不冒充维修工，兼任按当前工作区过滤",
+        "status": "expected",
+        "durationMs": 1842
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 值班资格拒绝不伪造入口及深链",
+        "status": "expected",
+        "durationMs": 1230
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 值班资格读取失败不伪造入口及深链",
+        "status": "expected",
+        "durationMs": 1176
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 非首页精确通知、保留列表分页与在岗切换",
+        "status": "expected",
+        "durationMs": 1767
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 空任务与任务读取失败明确区分",
+        "status": "expected",
+        "durationMs": 1366
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 普通及险情完成保持原接口语义、失败可重试",
+        "status": "expected",
+        "durationMs": 3120
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 同页精确详情覆盖旧状态、失权清除过时行但不自动标读",
+        "status": "expected",
+        "durationMs": 1316
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 值班窄屏详情 390 light",
+        "status": "expected",
+        "durationMs": 978
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 值班窄屏详情 390 dark",
+        "status": "expected",
+        "durationMs": 926
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 值班窄屏详情 320 light",
+        "status": "expected",
+        "durationMs": 944
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "共享维修控制台 值班窄屏详情 320 dark",
+        "status": "expected",
+        "durationMs": 985
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 1440",
+        "status": "expected",
+        "durationMs": 1077
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 390",
+        "status": "expected",
+        "durationMs": 918
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "我的任务移除值班横幅但保留值班和关联险情 1440",
+        "status": "expected",
+        "durationMs": 1147
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "我的任务移除值班横幅但保留值班和关联险情 390",
+        "status": "expected",
+        "durationMs": 1484
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 REPORTER 1440 light",
+        "status": "expected",
+        "durationMs": 1672
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 REPORTER 1440 dark",
+        "status": "expected",
+        "durationMs": 1542
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 REPORTER 768 light",
+        "status": "expected",
+        "durationMs": 1548
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 REPORTER 768 dark",
+        "status": "expected",
+        "durationMs": 1547
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 REPORTER 390 light",
+        "status": "expected",
+        "durationMs": 1560
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 REPORTER 390 dark",
+        "status": "expected",
+        "durationMs": 1609
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 REPORTER 320 light",
+        "status": "expected",
+        "durationMs": 1580
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 REPORTER 320 dark",
+        "status": "expected",
+        "durationMs": 1617
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 WORKER 1440 light",
+        "status": "expected",
+        "durationMs": 1709
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 WORKER 1440 dark",
+        "status": "expected",
+        "durationMs": 1669
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 WORKER 768 light",
+        "status": "expected",
+        "durationMs": 1621
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 WORKER 768 dark",
+        "status": "expected",
+        "durationMs": 1596
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 WORKER 390 light",
+        "status": "expected",
+        "durationMs": 1599
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 WORKER 390 dark",
+        "status": "expected",
+        "durationMs": 1607
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 WORKER 320 light",
+        "status": "expected",
+        "durationMs": 1621
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 真实组件合成合同 详情与聊天 WORKER 320 dark",
+        "status": "expected",
+        "durationMs": 1622
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 发送失败保留原幂等键和草稿，实时补偿且撤权清消息",
+        "status": "expected",
+        "durationMs": 1254
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 旧V12能力缺失不发聊天请求不造入口",
+        "status": "expected",
+        "durationMs": 820
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 聊天读取失败或失权不自动标已读通知",
+        "status": "expected",
+        "durationMs": 1272
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 读取失败保留红标，明确重试后才消除；普通铃铛全部已读不清聊天",
+        "status": "expected",
+        "durationMs": 1822
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "P2 工单多页消息的首未读与真实签名水位",
+        "status": "expected",
+        "durationMs": 1119
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 维修完成可选资料布局 1440 light",
+        "status": "expected",
+        "durationMs": 1992
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 维修完成可选资料布局 1440 dark",
+        "status": "expected",
+        "durationMs": 1917
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 维修完成可选资料布局 768 light",
+        "status": "expected",
+        "durationMs": 2306
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 维修完成可选资料布局 768 dark",
+        "status": "expected",
+        "durationMs": 2304
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 维修完成可选资料布局 390 light",
+        "status": "expected",
+        "durationMs": 1804
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 维修完成可选资料布局 390 dark",
+        "status": "expected",
+        "durationMs": 2336
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 维修完成可选资料布局 320 light",
+        "status": "expected",
+        "durationMs": 2293
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 维修完成可选资料布局 320 dark",
+        "status": "expected",
+        "durationMs": 2259
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 普通无资料直接完成及旧V13无假入口",
+        "status": "expected",
+        "durationMs": 3054
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 上传失败草稿保留、重试及版本冲突必须重传本轮",
+        "status": "expected",
+        "durationMs": 2435
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 双端同工单两轮完工资料各自时间轴 REPORTER",
+        "status": "expected",
+        "durationMs": 971
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 双端同工单两轮完工资料各自时间轴 WORKER",
+        "status": "expected",
+        "durationMs": 1031
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "V14 完工照片已失效保留本地原图和说明并明确重传",
+        "status": "expected",
+        "durationMs": 1646
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 WORKER 1440 light",
+        "status": "expected",
+        "durationMs": 1176
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 REPORTER 1440 light",
+        "status": "expected",
+        "durationMs": 972
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 WORKER 1440 dark",
+        "status": "expected",
+        "durationMs": 1174
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 REPORTER 1440 dark",
+        "status": "expected",
+        "durationMs": 994
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 WORKER 768 light",
+        "status": "expected",
+        "durationMs": 1104
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 REPORTER 768 light",
+        "status": "expected",
+        "durationMs": 934
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 WORKER 768 dark",
+        "status": "expected",
+        "durationMs": 1167
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 REPORTER 768 dark",
+        "status": "expected",
+        "durationMs": 998
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 WORKER 390 light",
+        "status": "expected",
+        "durationMs": 1118
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 REPORTER 390 light",
+        "status": "expected",
+        "durationMs": 917
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 WORKER 390 dark",
+        "status": "expected",
+        "durationMs": 1135
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 REPORTER 390 dark",
+        "status": "expected",
+        "durationMs": 910
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 WORKER 320 light",
+        "status": "expected",
+        "durationMs": 1099
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 REPORTER 320 light",
+        "status": "expected",
+        "durationMs": 896
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 WORKER 320 dark",
+        "status": "expected",
+        "durationMs": 1113
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 REPORTER 320 dark",
+        "status": "expected",
+        "durationMs": 907
+      },
+      {
+        "file": "notification.spec.ts",
+        "title": "任务分组与双端进度 历史记录不计入待办",
+        "status": "expected",
+        "durationMs": 771
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "险情核查工作台按进度分组并连续处理 1672",
+        "status": "expected",
+        "durationMs": 7877
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "险情核查工作台按进度分组并连续处理 390",
+        "status": "expected",
+        "durationMs": 7063
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "正式值班表、跨午夜班次与可达编辑 1440",
+        "status": "expected",
+        "durationMs": 3379
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "正式值班表、跨午夜班次与可达编辑 768",
+        "status": "expected",
+        "durationMs": 3190
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "正式值班表、跨午夜班次与可达编辑 390",
+        "status": "expected",
+        "durationMs": 2567
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "正式值班表、跨午夜班次与可达编辑 320",
+        "status": "expected",
+        "durationMs": 3108
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "跨页管理员通知按真实 caseId 打开险情且保留导入通知",
+        "status": "expected",
+        "durationMs": 1828
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "移动端工作台本人接管及错误可见",
+        "status": "expected",
+        "durationMs": 4039
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "正式紧急登记限流、确认及未知结果原请求重试",
+        "status": "expected",
+        "durationMs": 3319
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "完成维修：已消除/未消除与普通任务 1440",
+        "status": "expected",
+        "durationMs": 2802
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "完成维修：已消除/未消除与普通任务 320",
+        "status": "expected",
+        "durationMs": 3378
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "报修人原工单待确认仍展示并允许补报未解除险情",
+        "status": "expected",
+        "durationMs": 3157
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "跨天及跨年时间行对齐 1672",
+        "status": "expected",
+        "durationMs": 1192
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "跨天及跨年时间行对齐 390",
+        "status": "expected",
+        "durationMs": 1014
+      },
+      {
+        "file": "production-emergency.spec.ts",
+        "title": "跨天及跨年时间行对齐 320",
+        "status": "expected",
+        "durationMs": 1038
+      },
+      {
+        "file": "profile-orders.spec.ts",
+        "title": "V15 REPORTER 在资料暂时不可用时保持历史分桶与跨页",
+        "status": "expected",
+        "durationMs": 1988
+      },
+      {
+        "file": "profile-orders.spec.ts",
+        "title": "V15 WORKER 在资料暂时不可用时保持历史分桶与跨页",
+        "status": "expected",
+        "durationMs": 2030
+      },
+      {
+        "file": "profile-orders.spec.ts",
+        "title": "V14 无 capability 不请求新接口且原列表不藏数据",
+        "status": "expected",
+        "durationMs": 1279
+      },
+      {
+        "file": "progress.spec.ts",
+        "title": "我的工单 1440",
+        "status": "expected",
+        "durationMs": 4578
+      },
+      {
+        "file": "progress.spec.ts",
+        "title": "我的工单 768",
+        "status": "expected",
+        "durationMs": 4275
+      },
+      {
+        "file": "progress.spec.ts",
+        "title": "我的工单 390",
+        "status": "expected",
+        "durationMs": 4206
+      },
+      {
+        "file": "progress.spec.ts",
+        "title": "我的工单 320",
+        "status": "expected",
+        "durationMs": 4105
+      },
+      {
+        "file": "progress.spec.ts",
+        "title": "报修人验收 1440",
+        "status": "expected",
+        "durationMs": 11092
+      },
+      {
+        "file": "progress.spec.ts",
+        "title": "报修人验收 390",
+        "status": "expected",
+        "durationMs": 11475
+      },
+      {
+        "file": "progress.spec.ts",
+        "title": "报修人验收 320",
+        "status": "expected",
+        "durationMs": 11195
+      },
+      {
+        "file": "report.spec.ts",
+        "title": "报修预填、附件和回执 1440",
+        "status": "expected",
+        "durationMs": 5377
+      },
+      {
+        "file": "report.spec.ts",
+        "title": "报修预填、附件和回执 768",
+        "status": "expected",
+        "durationMs": 5088
+      },
+      {
+        "file": "report.spec.ts",
+        "title": "报修预填、附件和回执 390",
+        "status": "expected",
+        "durationMs": 4550
+      },
+      {
+        "file": "report.spec.ts",
+        "title": "报修预填、附件和回执 320",
+        "status": "expected",
+        "durationMs": 5047
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "管理目录、异常及精确调度 light 1440",
+        "status": "expected",
+        "durationMs": 3548
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "管理目录、异常及精确调度 dark 1440",
+        "status": "expected",
+        "durationMs": 3592
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "精确调度改派、审批资格及旧版入口 1440",
+        "status": "expected",
+        "durationMs": 3763
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "维修工发起转派与协办候选边界 1440",
+        "status": "expected",
+        "durationMs": 1996
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "维修工在办及独立协办材料 1440",
+        "status": "expected",
+        "durationMs": 2610
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "管理目录、异常及精确调度 light 768",
+        "status": "expected",
+        "durationMs": 3660
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "管理目录、异常及精确调度 dark 768",
+        "status": "expected",
+        "durationMs": 3675
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "精确调度改派、审批资格及旧版入口 768",
+        "status": "expected",
+        "durationMs": 3750
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "维修工发起转派与协办候选边界 768",
+        "status": "expected",
+        "durationMs": 1952
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "维修工在办及独立协办材料 768",
+        "status": "expected",
+        "durationMs": 2594
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "管理目录、异常及精确调度 light 390",
+        "status": "expected",
+        "durationMs": 3688
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "管理目录、异常及精确调度 dark 390",
+        "status": "expected",
+        "durationMs": 3784
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "精确调度改派、审批资格及旧版入口 390",
+        "status": "expected",
+        "durationMs": 3610
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "维修工发起转派与协办候选边界 390",
+        "status": "expected",
+        "durationMs": 1954
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "维修工在办及独立协办材料 390",
+        "status": "expected",
+        "durationMs": 2591
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "管理目录、异常及精确调度 light 320",
+        "status": "expected",
+        "durationMs": 3566
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "管理目录、异常及精确调度 dark 320",
+        "status": "expected",
+        "durationMs": 3581
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "精确调度改派、审批资格及旧版入口 320",
+        "status": "expected",
+        "durationMs": 3714
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "维修工发起转派与协办候选边界 320",
+        "status": "expected",
+        "durationMs": 1890
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "维修工在办及独立协办材料 320",
+        "status": "expected",
+        "durationMs": 2595
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "精确待派深链、本轮已退回人员不可自动推荐",
+        "status": "expected",
+        "durationMs": 1609
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "目录第二页筛选、精确无待审改派并返回原焦点",
+        "status": "expected",
+        "durationMs": 1543
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "两申请并发读取和旧确认不会作用到新目标",
+        "status": "expected",
+        "durationMs": 3216
+      },
+      {
+        "file": "task-management.spec.ts",
+        "title": "任务申请通知精确打开申请并在成功读取后标记代际已读",
+        "status": "expected",
+        "durationMs": 1395
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "user management and import layout at 1920",
+        "status": "expected",
+        "durationMs": 17323
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "user management and import layout at 1440",
+        "status": "expected",
+        "durationMs": 23464
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "user management and import layout at 768",
+        "status": "expected",
+        "durationMs": 17145
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "user management and import layout at 390",
+        "status": "expected",
+        "durationMs": 17087
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "目录筛选、批量操作与部分失败反馈",
+        "status": "unexpected",
+        "durationMs": 5906
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "selects typed affiliations and a building leaf at 1440",
+        "status": "expected",
+        "durationMs": 3471
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "selects typed affiliations and a building leaf at 390",
+        "status": "expected",
+        "durationMs": 2980
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "selects typed affiliations and a building leaf at 1024",
+        "status": "expected",
+        "durationMs": 3517
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "standalone import retries history, preserves pagination, and stops closed task polling",
+        "status": "expected",
+        "durationMs": 2385
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "create user dialog shows 3 columns at 1440x900",
+        "status": "expected",
+        "durationMs": 1134
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "create user dialog shows 3 columns at 1366x768",
+        "status": "expected",
+        "durationMs": 1060
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "create user dialog shows 3 columns at 1024x520",
+        "status": "expected",
+        "durationMs": 1172
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "create user dialog shows 2 columns at 768x844",
+        "status": "expected",
+        "durationMs": 926
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "create user dialog shows 1 columns at 390x844",
+        "status": "expected",
+        "durationMs": 1153
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "create user dialog shows 1 columns at 320x640",
+        "status": "expected",
+        "durationMs": 1214
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "用户目录与工单开发预览共用真实布局 1440",
+        "status": "expected",
+        "durationMs": 1504
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "用户目录与工单开发预览共用真实布局 390",
+        "status": "expected",
+        "durationMs": 1385
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "用户目录与工单开发预览共用真实布局 320",
+        "status": "expected",
+        "durationMs": 1395
+      },
+      {
+        "file": "users.spec.ts",
+        "title": "keeps the directory width when column settings opens and closes",
+        "status": "expected",
+        "durationMs": 2911
+      }
+    ],
+    "failed": [
+      {
+        "file": "users.spec.ts",
+        "title": "目录筛选、批量操作与部分失败反馈",
+        "status": "unexpected",
+        "durationMs": 5906
+      }
+    ],
+    "cause": "Old user directory fixture assumed unimplemented 工单管理 placeholder in 尚未开放的工作空间模块; V17 implements a real capability-gated entry. This was not a production logic failure."
+  },
+  "retry": {
+    "command": "playwright test e2e/users.spec.ts --grep 目录筛选、批量操作与部分失败反馈 --workers=1 --reporter=list,json",
+    "stats": {
+      "startTime": "2026-12-28T10:53:10.808Z",
+      "duration": 15298.669,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "tests": [
+      {
+        "file": "users.spec.ts",
+        "title": "目录筛选、批量操作与部分失败反馈",
+        "status": "expected",
+        "durationMs": 13851
+      }
+    ],
+    "change": "Explicit legacy /api/tickets/management/capability 404, unimplemented list remains precisely 工作台, and no hidden old-version 工单管理 link. Existing geometry, appearance, keyboard, filtering, bulk, partial failure and notification/help assertions preserved. No product source changes after initial run.",
+    "source": {
+      "path": "repair-web/e2e/users.spec.ts",
+      "sha256": "75218eedd0b52dc953760c3b1cc9a970c02484b0d5925ccdc1f46a735e4280e1"
+    }
+  },
+  "conclusion": "Initial run 292 passed + 1 failure; same failed case separately passed 1/1 after accurately updating obsolete capability assertion. Do not present this as one 293/293 uninterrupted run."
+}

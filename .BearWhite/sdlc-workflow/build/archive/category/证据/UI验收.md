@@ -103,6 +103,52 @@
 - NotificationCenter.vue：Icon、ElButton、ElDialog。
 - NoticeList.vue：Icon、ElButton。
 
+### V17 工单增量共享复用回归（技术复拍）
+
+- 复拍原状态/视口 81 张；实际全量 Playwright、前端门及静态复用证据见 [复拍索引](../../dispatch/证据/V17-B3-历史专项复拍/复拍索引.json)。历史用户确认保留，不冒充新签收。
+- 待收录/回归：原页面真实共享组件与候选规范逐项核对，新增操作组件按能力控制，不新增伪入口。
+- `DirectorySelect`：直接复用；规范 `design.md §8.2`。
+- `AdminDialogHeading`：直接复用；规范 `design.md §8.8`。
+- `AdminPage`：抽离复用；规范 `docs/pending-specs/AdminPage.md`。
+- `AdminLayout`：直接复用；规范 `docs/pending-specs/AdminLayout.md`。
+- `OrderRow`：扩展复用；规范 `docs/pending-specs/OrderRow.md`。
+- `AdminEmptyState`：抽离复用；规范 `docs/pending-specs/AdminEmptyState.md`。
+- `TicketInformation`：抽离复用；规范 `docs/pending-specs/TicketInformation.md`。
+- `TicketTimeline`：抽离复用；规范 `docs/pending-specs/TicketTimeline.md`。
+- `TicketRepairProgress`：抽离复用；规范 `docs/pending-specs/TicketRepairProgress.md`。
+- `TicketChatEntry`：抽离复用；规范 `docs/pending-specs/TicketChatEntry.md`。
+- `TicketChatPanel`：抽离复用；规范 `docs/pending-specs/TicketChatPanel.md`。
+- `WorkerTaskOperations`：新增组件；规范 `docs/pending-specs/WorkerTaskOperations.md`。
+- `UserLayout`：直接复用；规范 `docs/pending-specs/UserLayout.md`。
+- `UserAvatar`：直接复用；规范 `design.md §8.14`。
+- `AdminHeader`：抽离复用；规范 `docs/pending-specs/AdminHeader.md`。
+- `MobileWorkspaceTabs`：直接复用；规范 `docs/pending-specs/MobileWorkspaceTabs.md`。
+- `PrivateTicketImage`：抽离复用；规范 `docs/pending-specs/PrivateTicketImage.md`。
+- `ThemeToggle`：直接复用；规范 `design.md §8.10`。
+- `NotificationCenter`：直接复用；规范 `docs/pending-specs/NotificationCenter.md`。
+- `NoticeList`：抽离复用；规范 `docs/pending-specs/NoticeList.md`。
+- `CategoryView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput, element-plus:ElPagination, element-plus:ElRadio, element-plus:ElRadioGroup, element-plus:ElSkeleton, element-plus:ElSkeletonItem, element-plus:ElTag。
+- `WorkerTasksView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElInput, element-plus:ElRadio, element-plus:ElRadioGroup, element-plus:ElTag。
+- `ReportView.vue`：@iconify/vue:Icon, element-plus:ElAlert, element-plus:ElButton, element-plus:ElDialog, element-plus:ElForm, element-plus:ElFormItem, element-plus:ElInput, element-plus:ElRadioGroup, element-plus:ElTag, element-plus:ElOption, element-plus:ElRadioButton, element-plus:ElSelect, element-plus:ElUpload。
+- `UnavailableWorkspaceView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElEmpty。
+- `DirectorySelect.vue`：@iconify/vue:Icon, element-plus:ElPopover。
+- `AdminDialogHeading.vue`：@iconify/vue:Icon。
+- `AdminLayout.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElDrawer, element-plus:ElDropdown, element-plus:ElDropdownItem, element-plus:ElDropdownMenu, element-plus:ElTooltip。
+- `OrderRow.vue`：@iconify/vue:Icon, element-plus:ElTag。
+- `AdminEmptyState.vue`：@iconify/vue:Icon。
+- `TicketRepairProgress.vue`：@iconify/vue:Icon。
+- `TicketChatEntry.vue`：@iconify/vue:Icon。
+- `TicketChatPanel.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElInput。
+- `WorkerTaskOperations.vue`：element-plus:ElButton, element-plus:ElDialog, element-plus:ElInput。
+- `UserLayout.vue`：@iconify/vue:Icon, element-plus:ElDropdown, element-plus:ElDropdownItem, element-plus:ElDropdownMenu。
+- `AdminHeader.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog。
+- `MobileWorkspaceTabs.vue`：@iconify/vue:Icon。
+- `PrivateTicketImage.vue`：element-plus:ElDialog。
+- `ThemeToggle.vue`：@iconify/vue:Icon。
+- `NotificationCenter.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog。
+- `NoticeList.vue`：@iconify/vue:Icon, element-plus:ElButton。
+
+
 ## 独立导入页改动影响复验
 
 - 共享布局、组件登记和采集脚本同步后重跑本功能浏览器场景；见[本轮证据](import-history-redesign-final-20261219-browser.json)。

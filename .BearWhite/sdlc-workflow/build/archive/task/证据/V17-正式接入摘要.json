@@ -1,0 +1,33 @@
+{
+  "capturedAt": "2026-12-28T16:50:35.713949+08:00",
+  "approvedScope": "用户确认原地升级 V17 并启动；非功能验收、非上传",
+  "candidate": {
+    "basename": "repair-server-v17-task-formal.jar",
+    "bytes": 51357417,
+    "sha256": "7d74a524ded055435e2d73409381d056509b9ac572a2ff1e6ea10fbbd9ec14dd",
+    "build": "Maven offline package -Dmaven.test.skip=true; temporary build copy; four historical SQL had only LF/CRLF differences, original deployed bytes restored in build-only copy; V1–V16 byte-equal; checkout unchanged; only V17 added"
+  },
+  "evidence": {
+    "V17-停写备份预检.json": {
+      "sha256": "ef5c48166d878896e74cc5abb222e4648eed7888eec4b55411cc295a1bd4ce25",
+      "bytes": 10082
+    },
+    "V17-正式数据库升级核验.json": {
+      "sha256": "b9d97bf8b500143edc38faf2e1bb70332f763a0fc370ca81192de34c579b23ca",
+      "bytes": 7782
+    },
+    "V17-正式启动匿名健康.json": {
+      "sha256": "de40a014eeaa15da6db6d0f7403fb057d6d35388fe2f446361a503cff258d4f7",
+      "bytes": 795
+    },
+    "V17-正式中间件核验.json": {
+      "sha256": "503cdc2a74823fed15ff813f886e85b85a953649de6a66d048bf2615cb0071a5",
+      "bytes": 1240
+    },
+    "V17-匿名WS与提醒核验.json": {
+      "sha256": "5d9d1a6fb703c6f5d3aa07721a6274d995f70544e23a22082edc61f25e86db89",
+      "bytes": 397
+    }
+  },
+  "outcome": "V17 UP, original 38 table structure and data preserved except existing reminder scheduler metadata and additive events; no actual authenticated business action, no test seed, no business test"
+}

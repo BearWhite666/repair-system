@@ -17,6 +17,18 @@ public final class TicketQueryModels {
     /** 已验证的分页条件。 */
     public record Filter(int page, int size, long offset, String status, Long categoryId, Instant from, Instant to, String bucket) { }
 
+    /** 管理员目录使用独立筛选，不改变报修人或维修工的查询约定。 */
+    public record ManagementFilter(Filter paging, String keyword, String exception, Instant now) { }
+
+    /** 管理员目录仅返回摘要与有记录依据的异常标识。 */
+    public record ManagementRow(String id, String ticketNo, String title, String building, String room,
+            String categoryId, String categoryName, String priority, String status, Instant createdAt,
+            String assigneeName, boolean rework, boolean overdue) { }
+
+    /** 管理员详情包括真实处理记录，始终不提供聊天能力。 */
+    public record ManagementDetail(Detail ticket, List<Event> timeline,
+            boolean rework, boolean overdue, boolean dispatchable, boolean reassignable) { }
+
     /** 本人历史分类。 */
     public record Option(String id, String name) { }
 
@@ -27,7 +39,7 @@ public final class TicketQueryModels {
             Instant slaDeadline, String assigneeName, Integer version, String emergencyPhase,
             String emergencyCaseId, Integer emergencyCaseVersion, Instant repairCompletedAt,
             Instant confirmationDueAt, Instant confirmedAt, String confirmationMethod,
-            Boolean canConfirm, Boolean confirmationPaused) { }
+            Boolean canConfirm, Boolean confirmationPaused, Boolean collaborator) { }
 
     /** 详情扩展仅序列化授权原报修图和聊天可用能力，摘要列表保持原形状。 */
     public record Detail(@JsonUnwrapped Row row, String reporterName, List<Photograph> photographs, boolean chatAvailable,

@@ -1,5 +1,6 @@
 package edu.campus.repair.mapper;
 
+import edu.campus.repair.common.dto.EmergencyDutyModels.Roster;
 import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.response.BizCode;
 import java.sql.ResultSet;
@@ -270,7 +271,7 @@ public class ProductionEmergencyMapper {
     }
 
     /** 管理员或当前责任人专属在办队列；详情仍单独校验动态权限。 */
-    public List<Long> list(Long worker, int offset) {
+    public List<Long> list(Long worker, Roster roster, Timestamp now, int offset) {
         String sql = "SELECT e.id FROM emergency_case e WHERE " + MODE + " AND active_ticket IS NOT NULL ";
         String byPhase = """
                 CASE WHEN phase='ROUTING' THEN 2 WHEN phase='ALERT' AND
@@ -283,9 +284,46 @@ public class ProductionEmergencyMapper {
                             + "CASE WHEN duty_state='UNCLAIMED' THEN 0 ELSE 1 END,deadline,id LIMIT 50 OFFSET ?",
                     Long.class,offset);
         }
-        return db.queryForList(sql + "AND (owner_id=? OR claimed_by=?) ORDER BY " + byPhase
-                        + "deadline,id LIMIT 50 OFFSET ?",
-                Long.class,worker,worker,offset);
+        // 必须先按实时资格过滤再分页。这里与 EmergencyNoticeAccess.claimableWorkers 的分支一致，
+        // 已接管、独占交接及当班双岗是互斥范围；服务层再检查并发换班或接管失权。
+        String handoverEligible = """
+                EXISTS (SELECT 1 FROM user_account a JOIN user_profile p ON p.user_id=a.id
+                    WHERE a.id=e.owner_id AND a.status='ACTIVE'
+                    AND EXISTS (SELECT 1 FROM user_role ur JOIN `role` r ON r.id=ur.role_id
+                                WHERE ur.user_id=a.id AND r.code='WORKER')
+                    AND NOT EXISTS (SELECT 1 FROM user_role ur JOIN `role` r ON r.id=ur.role_id
+                                    WHERE ur.user_id=a.id AND r.code='ADMIN'))
+                """;
+        StringBuilder scope = new StringBuilder("""
+                AND e.phase IN ('REVIEW','ALERT') AND (
+                    (e.duty_state='CLAIMED' AND e.claimed_by=?)
+                    OR (e.claimed_by IS NULL AND e.duty_state='HANDOVER' AND e.owner_id=? AND e.deadline>?)
+                """);
+        List<Object> args = new ArrayList<>();
+        args.add(worker);
+        args.add(worker);
+        args.add(now);
+        if (roster != null && (java.util.Objects.equals(worker, roster.primaryId())
+                || java.util.Objects.equals(worker, roster.backupId()))) {
+            scope.append("""
+                    OR (e.claimed_by IS NULL AND e.shift_id=? AND e.shift_version=? AND e.shift_start=? AND (
+                        e.duty_state IN ('BACKUP','UNCLAIMED') OR (e.duty_state='PRIMARY'
+                    """);
+            args.add(roster.shiftId());
+            args.add(roster.shiftVersion());
+            args.add(Timestamp.from(roster.startsAt()));
+            if (roster.primaryId() != null && !java.util.Objects.equals(worker, roster.primaryId())) {
+                scope.append(" AND (e.owner_id IS NULL OR e.owner_id<>? OR e.deadline IS NULL OR e.deadline<=?)");
+                args.add(roster.primaryId());
+                args.add(now);
+            }
+            scope.append(" ) OR (e.duty_state='HANDOVER' AND (e.deadline IS NULL OR e.deadline<=? OR NOT ")
+                    .append(handoverEligible).append("))))");
+            args.add(now);
+        }
+        scope.append(") ORDER BY ").append(byPhase).append("deadline,id LIMIT 50 OFFSET ?");
+        args.add(offset);
+        return db.queryForList(sql + scope, Long.class, args.toArray());
     }
 
     /** 提供现场和既有派单状态，不返回联系方式。 */

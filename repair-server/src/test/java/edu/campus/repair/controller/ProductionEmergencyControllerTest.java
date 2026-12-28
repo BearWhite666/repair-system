@@ -242,12 +242,15 @@ class ProductionEmergencyControllerTest {
         mvc.perform(get("/api/files/" + first).with(as(203,"WORKER"))).andExpect(status().isForbidden());
         time.advance(121);
         poller.runDuty();
-        mvc.perform(get(ADMIN + "/" + incident).with(as(201,"WORKER"))).andExpect(status().isForbidden());
-        mvc.perform(get("/api/files/" + first).with(as(201,"WORKER"))).andExpect(status().isForbidden());
+        mvc.perform(get(ADMIN + "/" + incident).with(as(201,"WORKER"))).andExpect(status().isOk());
+        mvc.perform(get("/api/files/" + first).with(as(201,"WORKER"))).andExpect(status().isOk());
         mvc.perform(get(ADMIN + "/" + incident).with(as(202,"WORKER"))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.reports[1].photos[0].id").value(third));
         mvc.perform(get("/api/files/" + first).with(as(202,"WORKER")))
                 .andExpect(status().isOk()).andExpect(content().bytes(PNG));
+        service.decide(user(202,"WORKER"),incident,"claim",new Decision(version(incident),null,null,null));
+        mvc.perform(get(ADMIN + "/" + incident).with(as(201,"WORKER"))).andExpect(status().isForbidden());
+        mvc.perform(get("/api/files/" + first).with(as(201,"WORKER"))).andExpect(status().isForbidden());
         db.update("UPDATE user_account SET status='DISABLED' WHERE id=101");
         mvc.perform(get("/api/files/" + first).with(as(101,"ADMIN"))).andExpect(status().isForbidden());
     }
@@ -358,6 +361,9 @@ class ProductionEmergencyControllerTest {
         poller.runRoutes();
         assertThat(phase(id)).isEqualTo("REVIEW");
         assertThat(state(id)).isEqualTo("UNCLAIMED");
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(101,"ADMIN"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.incident.claimableCount").value(0));
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isForbidden());
         assertThat(db.queryForObject("SELECT summary FROM emergency_case WHERE id=?",String.class,id))
                 .isEqualTo("无法判断，待核查");
         assertThat(db.queryForObject("SELECT supervisor FROM emergency_case WHERE id=?",Long.class,id)).isNull();
@@ -431,7 +437,8 @@ class ProductionEmergencyControllerTest {
         delivery.runBatch();
         time.advance(121); poller.runDuty();
         assertThat(state(id)).isEqualTo("BACKUP");
-        mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isForbidden());
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.incident.actions[0]").value("claim"));
         mvc.perform(post(ADMIN + "/{id}/claim",id).with(as(202,"WORKER")).contentType(MediaType.APPLICATION_JSON)
                 .content(json.writeValueAsBytes(new Decision(version(id),null,null,null)))).andExpect(status().isOk());
         assertThat(state(id)).isEqualTo("CLAIMED");
@@ -475,7 +482,136 @@ class ProductionEmergencyControllerTest {
         time.advance(181);poller.runDuty();
         assertThat(state(id)).isEqualTo("UNCLAIMED");
         assertThat(db.queryForObject("SELECT COUNT(*) FROM dispatch_event WHERE emergency_case_id=? AND event_type='EMERGENCY_UNCLAIMED'",
-                Integer.class,id)).isEqualTo(1);
+                Integer.class,id)).isEqualTo(2);
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isForbidden());
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(202,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.incident.claimableCount").value(1));
+    }
+
+    /** 主备超时后仍共同可接；首次无人接管提示双岗，周期提醒只发管理员，同时抢占仅一人成功。 */
+    @Test
+    void bothDutyWorkersCanClaimAfterBothTimeouts() throws Exception {
+        roster("07:00","09:00",201,202);
+        long id = submit("A","E1","待核查");
+        poller.runRoutes();
+        String list = "/api/worker/me/emergencies";
+        mvc.perform(get(list).with(as(201,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].id").value(Long.toString(id)))
+                .andExpect(jsonPath("$.data[0].claimableCount").value(1));
+        mvc.perform(get(list).with(as(202,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(0));
+        time.advance(120);
+        // 尚未轮询时过期资格也对称开放；轮询后从 PRIMARY 升 BACKUP 不撤主岗。
+        mvc.perform(get(list).with(as(202,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].actions[0]").value("claim"));
+        poller.runDuty();
+        assertThat(state(id)).isEqualTo("BACKUP");
+        time.advance(180);
+        poller.runDuty();
+        assertThat(state(id)).isEqualTo("UNCLAIMED");
+        for (long worker : List.of(201L,202L)) {
+            mvc.perform(get(list).with(as(worker,"WORKER"))).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data[0].id").value(Long.toString(id)))
+                    .andExpect(jsonPath("$.data[0].actions[0]").value("claim"))
+                    .andExpect(jsonPath("$.data[0].claimableCount").value(2));
+            mvc.perform(get(ADMIN + "/{id}",id).with(as(worker,"WORKER"))).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.incident.claimableCount").value(2));
+        }
+        mvc.perform(get(list).with(as(203,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(0));
+        assertThat(db.queryForList("SELECT receiver_user_id FROM dispatch_event WHERE emergency_case_id=? "
+                + "AND event_type='EMERGENCY_UNCLAIMED'",Long.class,id)).containsExactlyInAnyOrder(101L,201L,202L);
+        delivery.runBatch();
+        // 非维修负责人的值班工只能得到真实事件深链，不因此获得普通工单范围。
+        for (long worker : List.of(201L,202L)) {
+            mvc.perform(get("/api/notifications/feed").with(as(worker,"WORKER"))).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.items[0].caseId").value(Long.toString(id)))
+                    .andExpect(jsonPath("$.data.items[0].targetKind").value("EMERGENCY_CASE"))
+                    .andExpect(jsonPath("$.data.items[0].ticketNo").doesNotExist());
+        }
+        time.advance(301);
+        poller.runDuty();
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM dispatch_event WHERE emergency_case_id=? "
+                + "AND event_type='EMERGENCY_UNCLAIMED' AND receiver_user_id IN (201,202)",Integer.class,id)).isEqualTo(2);
+        int expected = version(id);
+        var pool = Executors.newFixedThreadPool(2);
+        var start = new CountDownLatch(1);
+        try {
+            var first = pool.submit(() -> raceClaim(start,201,id,expected));
+            var second = pool.submit(() -> raceClaim(start,202,id,expected));
+            start.countDown();
+            assertThat(List.of(first.get(),second.get())).containsExactlyInAnyOrder(true,false);
+        } finally {
+            pool.shutdownNow();
+        }
+        long winner = db.queryForObject("SELECT claimed_by FROM emergency_case WHERE id=?",Long.class,id);
+        long loser = winner == 201 ? 202 : 201;
+        assertThat(db.queryForObject("SELECT owner_id FROM emergency_case WHERE id=?",Long.class,id)).isEqualTo(winner);
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_log WHERE case_id=? AND action='CLAIM'",Integer.class,id))
+                .isEqualTo(1);
+        mvc.perform(get(list).with(as(loser,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(0));
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(loser,"WORKER"))).andExpect(status().isForbidden());
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(winner,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.incident.claimableCount").value(0));
+        mvc.perform(get("/api/notifications/feed").with(as(loser,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.items[0].targetKind").value("NONE"))
+                .andExpect(jsonPath("$.data.items[0].caseId").doesNotExist());
+    }
+
+    private boolean raceClaim(CountDownLatch start,long worker,long id,int expected) throws InterruptedException {
+        start.await();
+        try {
+            service.decide(user(worker,"WORKER"),id,"claim",new Decision(expected,null,null,null));
+            return true;
+        } catch (BizException ex) {
+            return false;
+        }
+    }
+
+    /** 旧班未接管立即失权，新班扫描后重新开放；交接未超期独占，超期回当前双岗。 */
+    @Test
+    void shiftAndHandoverBoundariesKeepOnlyAuthorizedDutyWorkers() throws Exception {
+        roster("07:00","08:10",201,202);
+        roster("08:10","09:00",202,203);
+        long id = submit("A","E1","待核查");
+        poller.runRoutes();
+        time.advance(600);
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isForbidden());
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(202,"WORKER"))).andExpect(status().isForbidden());
+        poller.runDuty();
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(202,"WORKER"))).andExpect(status().isOk());
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(203,"WORKER"))).andExpect(status().isForbidden());
+        service.decide(user(101,"ADMIN"),id,"handover",new Decision(version(id),null,"临时交接","201"));
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isOk());
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(202,"WORKER"))).andExpect(status().isForbidden());
+        time.advance(120);
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isForbidden());
+        poller.runDuty();
+        assertThat(state(id)).isEqualTo("UNCLAIMED");
+        for (long worker : List.of(202L,203L)) {
+            mvc.perform(get(ADMIN + "/{id}",id).with(as(worker,"WORKER"))).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.incident.actions[0]").value("claim"));
+        }
+    }
+
+    /** 大量不属于本人的险情不能占用本人的50条分页配额。 */
+    @Test
+    void dutyScopeFiltersBeforePaging() throws Exception {
+        roster("07:00","09:00",201,202);
+        long id = submit("A","E1","本人当前值班任务");
+        poller.runRoutes();
+        // 先经实际登记限流建立被测事件，再补互不相关的历史合成数据，不能绕过生产限流。
+        for (int index = 0; index < 51; index++) {
+            long unrelated = ordinary("其他事件 " + index);
+            db.update("""
+                    INSERT INTO emergency_case(ticket_id,reporter,active_ticket,phase,summary,workflow_mode,duty_state,
+                        owner_id,claimed_by,created_at) VALUES (?,301,?,'REVIEW','','PRODUCTION','CLAIMED',203,203,?)
+                    """,unrelated,unrelated,Timestamp.from(time.instant()));
+        }
+        mvc.perform(get("/api/worker/me/emergencies").with(as(201,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(1))
+                .andExpect(jsonPath("$.data[0].id").value(Long.toString(id)));
     }
 
     /** 优先派单保持容量与技能校验，接管不要求维修技能、签到或派单档案。 */
@@ -589,7 +725,9 @@ class ProductionEmergencyControllerTest {
         assertThat(priority(ticket(id))).isEqualTo(1);
         assertThat(job(ticket(id))).isEqualTo("READY");
         assertThat(db.queryForObject("SELECT COUNT(*) FROM dispatch_event WHERE emergency_case_id=? AND event_type='EMERGENCY_PRIMARY'",
-                Integer.class,id)).isEqualTo(2);
+                Integer.class,id)).isEqualTo(1);
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM dispatch_event WHERE emergency_case_id=? AND event_type='EMERGENCY_SUPPLEMENT'",
+                Integer.class,id)).isEqualTo(1);
         service.decide(user(101,"ADMIN"),id,"review",new Decision(version(id),"RESOLVED","确认已处理",null));
         assertThat(state(id)).isEqualTo("CLOSED");
         assertThat(db.queryForObject("SELECT COUNT(*) FROM dispatch_event WHERE emergency_case_id=? AND state='READY'",

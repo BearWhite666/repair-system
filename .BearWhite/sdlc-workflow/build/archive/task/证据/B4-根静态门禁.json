@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "status": "PASS",
+  "scope": "root independent static gate and final frontend E2E source formatting; Python quality separately recorded",
+  "gates": [
+    {
+      "command": "node scripts/check-ui-ci.mjs",
+      "passed": true,
+      "result": "UI CI contract PASS: frontend-build, frontend-lint, frontend-unit, frontend-e2e"
+    },
+    {
+      "command": "node scripts/check-ui-token-styles.mjs",
+      "passed": true,
+      "result": "Vue style token check passed (51 files)"
+    },
+    {
+      "command": "node --test .agents/skills/sdlc-workflow/scripts/*.test.mjs scripts/*.test.mjs (expanded Windows paths)",
+      "passed": true,
+      "tests": 106,
+      "failures": 0,
+      "result": "1..106\n# tests 106\n# suites 0\n# pass 106\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 12911.4736"
+    },
+    {
+      "command": "cd repair-web; npm run format:check",
+      "passed": true,
+      "result": "All matched files use Prettier code style!"
+    }
+  ]
+}

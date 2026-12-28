@@ -14,10 +14,13 @@
     </choose>
   </sql>
   <!-- 分组与角色数据范围一并进入 SQL，分页前完成过滤。 -->
+  <sql id="activeBucketPredicate">
+    t.status NOT IN ('COMPLETED','CANCELLED','REJECTED')
+  </sql>
   <sql id="bucketFilter">
     <choose>
       <when test="f.bucket == 'history'">AND t.status IN ('COMPLETED','CANCELLED','REJECTED')</when>
-      <when test="f.bucket == 'active'">AND t.status NOT IN ('COMPLETED','CANCELLED','REJECTED')</when>
+      <when test="f.bucket == 'active'">AND <include refid="activeBucketPredicate"/></when>
     </choose>
   </sql>
   <sql id="filters">
@@ -34,11 +37,17 @@
     t.id,t.ticket_no,t.title,t.building,t.room,t.category_id,c.name AS category_name,t.priority,t.status,t.created_at
   </sql>
   <sql id="emergencyFields">
-    CASE WHEN #{s.production} AND ((#{s.worker} AND t.assignee_id=#{s.uid})
+    CASE WHEN #{s.production} AND ((#{s.worker} AND (t.assignee_id=#{s.uid} OR EXISTS (
+            SELECT 1 FROM ticket_collaborator tc WHERE tc.ticket_id=t.id AND tc.worker_id=#{s.uid})))
         OR (#{s.reporter} AND t.reporter_id=#{s.uid})) THEN t.version END AS version,
     e.phase AS emergency_phase,
     CASE WHEN #{s.worker} AND t.assignee_id=#{s.uid} THEN e.id END AS emergency_case_id,
     CASE WHEN #{s.worker} AND t.assignee_id=#{s.uid} THEN e.version END AS emergency_case_version
+  </sql>
+  <sql id="collaboratorFlag">
+    CASE WHEN #{s.worker} AND #{s.admin}=FALSE AND EXISTS (
+      SELECT 1 FROM ticket_collaborator tc WHERE tc.ticket_id=t.id AND tc.worker_id=#{s.uid}
+    ) THEN TRUE END AS collaborator
   </sql>
   <sql id="emergencyJoin">
     LEFT JOIN emergency_case e ON e.active_ticket=t.id AND e.workflow_mode='PRODUCTION' AND #{s.production}=TRUE
@@ -49,7 +58,8 @@
   <select id="rows" resultType="edu.campus.repair.common.dto.TicketQueryModels$Row">
     SELECT <include refid="summary"/>, NULL AS description,NULL AS sla_deadline,NULL AS assignee_name,
       <include refid="emergencyFields"/>,NULL AS repair_completed_at,NULL AS confirmation_due_at,
-      NULL AS confirmed_at,NULL AS confirmation_method,NULL AS can_confirm,NULL AS confirmation_paused
+      NULL AS confirmed_at,NULL AS confirmation_method,NULL AS can_confirm,NULL AS confirmation_paused,
+      <include refid="collaboratorFlag"/>
     FROM (SELECT t.id
           FROM ticket t <include refid="filters"/>
           ORDER BY t.created_at DESC,t.id DESC LIMIT #{f.size} OFFSET #{f.offset}) selected
@@ -68,7 +78,7 @@
       t.confirmation_method,
       CASE WHEN #{s.production} AND #{s.reporter} AND t.reporter_id=#{s.uid} AND t.status='PENDING_CONFIRM'
         THEN TRUE ELSE FALSE END AS can_confirm,
-      FALSE AS confirmation_paused
+      FALSE AS confirmation_paused,<include refid="collaboratorFlag"/>
     FROM ticket t JOIN category c ON c.id=t.category_id LEFT JOIN user_profile p ON p.user_id=t.assignee_id <include refid="emergencyJoin"/>
     WHERE t.id=#{id} AND <include refid="visible"/>
   </select>
@@ -93,6 +103,53 @@
     SELECT f.id,f.original_name AS name,f.mime FROM ticket t JOIN ticket_log l ON l.ticket_id=t.id
     JOIN file_attachment f ON f.ticket_id=t.id AND f.repair_log_id=l.id
     WHERE t.id=#{id} AND l.id=#{log} AND ((l.action='REPAIR_COMPLETED' AND f.stage='REPAIR')
-      OR (l.action='TICKET_REWORK_REQUESTED' AND f.stage='REWORK')) AND f.state='BOUND' AND <include refid="visible"/> ORDER BY f.id
+      OR (l.action='TICKET_REWORK_REQUESTED' AND f.stage='REWORK')
+      OR (l.action='TASK_COLLABORATION_PHOTO' AND f.stage='COLLABORATION')) AND f.state='BOUND'
+      AND <include refid="visible"/> ORDER BY f.id
+  </select>
+  <!-- 只承认已记账的返工和仍在维修流程中的实际超期，不把待验收当作维修超时。 -->
+  <sql id="managementRework">
+    EXISTS (SELECT 1 FROM ticket_log l WHERE l.ticket_id=t.id AND l.action IN ('REWORK','TICKET_REWORK_REQUESTED'))
+  </sql>
+  <sql id="managementOverdue">
+    (t.status IN ('PENDING','NEEDS_DISPATCH','ASSIGNED','PROCESSING','IN_PROGRESS') AND
+      (t.overdue=TRUE OR t.sla_deadline &lt; #{q.now}))
+  </sql>
+  <sql id="managementFilter">
+    <include refid="filters"/> AND #{s.admin}=TRUE
+    <if test="q.keyword != null">
+      AND (LOWER(t.ticket_no) LIKE #{q.keyword} ESCAPE '!'
+        OR LOWER(t.title) LIKE #{q.keyword} ESCAPE '!'
+        OR LOWER(t.building) LIKE #{q.keyword} ESCAPE '!'
+        OR LOWER(t.room) LIKE #{q.keyword} ESCAPE '!'
+        OR LOWER(p.display_name) LIKE #{q.keyword} ESCAPE '!')
+    </if>
+    <if test="q.exception != null">AND <include refid="activeBucketPredicate"/></if>
+    <choose>
+      <when test="q.exception == 'rework'">AND <include refid="managementRework"/></when>
+      <when test="q.exception == 'overdue'">AND <include refid="managementOverdue"/></when>
+      <when test="q.exception == 'all'">AND (<include refid="managementRework"/> OR <include refid="managementOverdue"/>)</when>
+    </choose>
+  </sql>
+  <sql id="managementSummary">
+    <include refid="summary"/>,
+    COALESCE(p.display_name, CASE WHEN t.assignee_id IS NOT NULL THEN '维修工' END) AS assignee_name,
+    CASE WHEN <include refid="managementRework"/> THEN TRUE ELSE FALSE END AS rework,
+    CASE WHEN <include refid="managementOverdue"/> THEN TRUE ELSE FALSE END AS overdue
+  </sql>
+  <select id="managementRows" resultType="edu.campus.repair.common.dto.TicketQueryModels$ManagementRow">
+    SELECT <include refid="managementSummary"/>
+    FROM ticket t JOIN category c ON c.id=t.category_id LEFT JOIN user_profile p ON p.user_id=t.assignee_id
+    <include refid="managementFilter"/>
+    ORDER BY t.created_at DESC,t.id DESC LIMIT #{f.size} OFFSET #{f.offset}
+  </select>
+  <select id="managementCount" resultType="long">
+    SELECT COUNT(*) FROM ticket t LEFT JOIN user_profile p ON p.user_id=t.assignee_id
+    <include refid="managementFilter"/>
+  </select>
+  <select id="managementRow" resultType="edu.campus.repair.common.dto.TicketQueryModels$ManagementRow">
+    SELECT <include refid="managementSummary"/>
+    FROM ticket t JOIN category c ON c.id=t.category_id LEFT JOIN user_profile p ON p.user_id=t.assignee_id
+    WHERE t.id=#{id} AND #{s.admin}=TRUE
   </select>
 </mapper>

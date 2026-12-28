@@ -7,6 +7,7 @@ import edu.campus.repair.mapper.ProductionEmergencyMapper;
 import edu.campus.repair.mapper.ProductionEmergencyMapper.Incident;
 import edu.campus.repair.mapper.WorkerTaskCompletionMapper;
 import edu.campus.repair.mapper.FileAttachmentMapper;
+import edu.campus.repair.mapper.TaskRequestMapper;
 import edu.campus.repair.mapper.WorkerTaskCompletionMapper.Task;
 import java.sql.Timestamp;
 import java.io.IOException;
@@ -29,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class WorkerTaskCompletionService {
     private static final Set<String> WORKING = Set.of("ASSIGNED","PROCESSING","IN_PROGRESS");
     private final WorkerTaskCompletionMapper tasks;
+    private final TaskRequestMapper requests;
     private final FileAttachmentMapper files;
     private final FileStorageService storage;
     private final ProductionEmergencyMapper incidents;
@@ -119,6 +121,9 @@ public class WorkerTaskCompletionService {
         if (!tasks.complete(task,actor,now,TicketAcceptanceService.deadline(now))) {
             throw DispatchService.conflict();
         }
+        if (requests.expire(ticket, "负责人已完成维修", now)) {
+            dispatch.audit(actor, "TASK_REQUEST_EXPIRED", "TICKET", ticket, "{\"reason\":\"REPAIR_COMPLETED\"}");
+        }
         String remark = "维修已完成，等待报修人确认";
         if (clear) {
             var closed = current.state().toBuilder().phase("RESOLVED").dutyState("CLOSED")
@@ -131,12 +136,7 @@ public class WorkerTaskCompletionService {
             // 同事件状态、负责人、超时和持续提醒原样保留；新增审计与非合并状态提醒。
             current = incidents.update(current,current.state(),actor,"REPAIR_FOLLOWUP",
                     "维修完成但未确认现场危险已消除，继续跟踪原工单",now);
-            if ("UNCLAIMED".equals(current.state().dutyState())) {
-                notices.remindAdmins(current.id(),current.version(),current.state().reminderNumber());
-            } else if (current.state().owner() != null) {
-                notices.enqueue(current.id(),current.version(),current.state().reminderNumber(),
-                        current.state().owner(),EmergencyNoticeChannel.Kind.EMERGENCY_SUPPLEMENT);
-            }
+            notices.notifyAudience(current, false);
             remark += "；险情仍未解除，继续关联原工单跟踪";
         } else if (current != null) {
             remark += "；紧急情况仍待核查";

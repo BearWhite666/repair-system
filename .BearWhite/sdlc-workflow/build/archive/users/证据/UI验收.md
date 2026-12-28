@@ -92,6 +92,44 @@
 - NoticeList.vue：Icon、ElButton。
 - AdminEmptyState.vue：Icon。
 
+### V17 工单增量共享复用回归（技术复拍）
+
+- 复拍原状态/视口 101 张；实际全量 Playwright、前端门及静态复用证据见 [复拍索引](../../dispatch/证据/V17-B3-历史专项复拍/复拍索引.json)。历史用户确认保留，不冒充新签收。
+- 待收录/回归：原页面真实共享组件与候选规范逐项核对，新增操作组件按能力控制，不新增伪入口。
+- `UserImportDialog`：抽离复用；规范 `docs/pending-specs/UserImportDialog.md`。
+- `UserAvatar`：直接复用；规范 `design.md §8.14`。
+- `DirectorySelect`：直接复用；规范 `design.md §8.2`。
+- `BuildingTreeSelect`：抽离复用；规范 `docs/pending-specs/BuildingTreeSelect.md`。
+- `AdminDialogHeading`：直接复用；规范 `design.md §8.8`。
+- `AdminDirectoryLayout`：抽离复用；规范 `docs/pending-specs/AdminDirectoryLayout.md`。
+- `AdminLayout`：直接复用；规范 `docs/pending-specs/AdminLayout.md`。
+- `UserImportTaskResult`：抽离复用；规范 `docs/pending-specs/UserImportTaskResult.md`。
+- `AdminPage`：抽离复用；规范 `docs/pending-specs/AdminPage.md`。
+- `UserImportForm`：抽离复用；规范 `docs/pending-specs/UserImportForm.md`。
+- `AdminHeader`：抽离复用；规范 `docs/pending-specs/AdminHeader.md`。
+- `MobileWorkspaceTabs`：直接复用；规范 `docs/pending-specs/MobileWorkspaceTabs.md`。
+- `ThemeToggle`：直接复用；规范 `design.md §8.10`。
+- `NotificationCenter`：直接复用；规范 `docs/pending-specs/NotificationCenter.md`。
+- `NoticeList`：直接复用；规范 `docs/pending-specs/NoticeList.md`。
+- `AdminEmptyState`：直接复用；规范 `docs/pending-specs/AdminEmptyState.md`。
+- `UserAdminView.vue`：@iconify/vue:Icon, element-plus:ElAlert, element-plus:ElButton, element-plus:ElCheckbox, element-plus:ElDialog, element-plus:ElInput。
+- `UserImportView.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDrawer, element-plus:ElPagination。
+- `UserImportDialog.vue`：element-plus:ElDialog。
+- `DirectorySelect.vue`：@iconify/vue:Icon, element-plus:ElPopover。
+- `BuildingTreeSelect.vue`：@iconify/vue:Icon, element-plus:ElPopover。
+- `AdminDialogHeading.vue`：@iconify/vue:Icon。
+- `AdminDirectoryLayout.vue`：@iconify/vue:Icon, element-plus:ElPagination。
+- `AdminLayout.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog, element-plus:ElDrawer, element-plus:ElDropdown, element-plus:ElDropdownItem, element-plus:ElDropdownMenu, element-plus:ElTooltip。
+- `UserImportTaskResult.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElCheckbox, element-plus:ElPagination, element-plus:ElProgress。
+- `UserImportForm.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElCard。
+- `AdminHeader.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog。
+- `MobileWorkspaceTabs.vue`：@iconify/vue:Icon。
+- `ThemeToggle.vue`：@iconify/vue:Icon。
+- `NotificationCenter.vue`：@iconify/vue:Icon, element-plus:ElButton, element-plus:ElDialog。
+- `NoticeList.vue`：@iconify/vue:Icon, element-plus:ElButton。
+- `AdminEmptyState.vue`：@iconify/vue:Icon。
+
+
 ## 独立导入页改版
 
 - 记录优先，右侧抽屉显示任务进度与结果；关闭回到原位置。移动端用记录卡片，上传弹窗不重做。

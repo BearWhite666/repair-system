@@ -32,6 +32,11 @@ const router = createRouter({
           beforeEnter: async () =>
             simulation || (await getEmergencyCapability())?.canManage === true || { name: 'admin-dispatch' },
         },
+        {
+          path: 'tickets/:id([0-9]+)?',
+          name: 'admin-tickets',
+          component: () => import('@/views/admin/AdminTicketsView.vue'),
+        },
         { path: 'dispatch', name: 'admin-dispatch', component: () => import('@/views/admin/AdminDispatchView.vue') },
         {
           path: 'dispatch/workers',

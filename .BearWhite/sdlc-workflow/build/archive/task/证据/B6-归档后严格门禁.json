@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "command": "node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui",
+  "ok": 76,
+  "gap": 0,
+  "warn": 4,
+  "note": "Compared with pre-archive 77 OK, retired active task B3 implementation-baseline check no longer applies. Eight UI reports PASS/ACCEPTED; task ACCEPTED references actual prior user confirmation; old B1 file preserved byte-for-byte.",
+  "frozenB1Sha256": "b571afb64a595742f51b2474bc7238c10d85da178bd52d0999be5a106fd015d4",
+  "uiReuse": {
+    "status": "PASS",
+    "renderingRelationships": 285,
+    "componentReviews": 8
+  },
+  "fullE2E": "initial 292/293 + separate 1/1 rerun, not same-run 293/293",
+  "lokiBoundary": "external Loki query not verified",
+  "frozenB1CanonicalGitSha256": "85219f09cb77c89895ee8d5cfd01b990e138f52e4d9baf649aceb5156ef40a87",
+  "frozenB1StorageNote": "original frozen working-copy bytes retained; repository .gitattributes eol=lf canonicalizes line endings in the Git object, with exact original text and canonical digest recorded separately",
+  "uiSourceEolNormalization": {
+    "docs/ui-assets.md": {
+      "oldSha256": "6de73060bc66460d4a07ca2dca828835f1e93afc794bd42e30879d5064a151a0",
+      "newSha256": "529c32a3fb2c5535771d897738bdb35b4d003942491446757bb03538e0f73699",
+      "scope": "only Git .gitattributes eol=lf canonicalization; identical text and no product rendered changes"
+    },
+    "docs/pending-specs/DispatchTaskOperations.md": {
+      "oldSha256": "e296815095f8cb5edb1569ba5ca12282e1b8a1c7b95a3be7cf7c4443efd764a1",
+      "newSha256": "834657f7c9935cdc26b25edf71da30ffb12b35934af0deafe75514ed05af80b9",
+      "scope": "only Git .gitattributes eol=lf canonicalization; identical text and no product rendered changes"
+    },
+    "docs/pending-specs/WorkerTaskOperations.md": {
+      "oldSha256": "dbf4c33c23b8f689381787687df0537447dfef9da36656e40faff90bee4b3961",
+      "newSha256": "ea17d2a7dd622bbab652ef249fc3b1fe3962feb8df05b4c713c8a81c45c80e1f",
+      "scope": "only Git .gitattributes eol=lf canonicalization; identical text and no product rendered changes"
+    },
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/功能设计.md": {
+      "oldSha256": "6dbee8dc3eac894e55dde230c87e032fb9ec322596a578c33e2e40e326ff3fe7",
+      "newSha256": "a85a6053bbc1b0feb0ca3f00388fdefaaed83830723dafedac73a914fae8ca40",
+      "scope": "only Git .gitattributes eol=lf canonicalization; identical text and no product rendered changes"
+    },
+    ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md": {
+      "oldSha256": "960652e57ff1014c2abf55b570e6f7edc4e6f6670b841799355d7731ba26d154",
+      "newSha256": "6edfda8a3b265f894002bb05104ca9e39a14b524171c1a129aa81d2807887129",
+      "scope": "only Git .gitattributes eol=lf canonicalization; identical text and no product rendered changes"
+    }
+  }
+}

@@ -605,6 +605,8 @@ test('目录筛选、批量操作与部分失败反馈', async ({ page }, testIn
       const reply = (data: unknown) => route.fulfill({ json: envelope(data) })
       if (path === '/api/auth/me') return reply(actor)
       if (path === '/api/admin/users/imports') return reply(paged([]))
+      if (path === '/api/tickets/management/capability')
+        return route.fulfill({ status: 404, json: { code: 40401, message: 'task directory not installed' } })
       // V10 合成夹具明确模拟新 feed 尚不可用，旧通知合同仍返回真实空列表。
       if (path === '/api/notifications/feed')
         return route.fulfill({ status: 404, json: { code: 40401, message: 'feed not installed' } })
@@ -719,7 +721,9 @@ test('目录筛选、批量操作与部分失败反馈', async ({ page }, testIn
     }
   }
   await expect(page.getByRole('row')).toHaveCount(8)
-  await expect(page.getByRole('list', { name: '尚未开放的工作空间模块' })).toContainText('工单管理')
+  // V17 工单管理已成为真实能力入口；旧后端必须完全隐藏，而不是复用废弃占位。
+  await expect(page.getByRole('list', { name: '尚未开放的工作空间模块' })).toHaveText('工作台')
+  await expect(page.getByRole('link', { name: '工单管理', exact: true })).toHaveCount(0)
   const managementNav = page.getByRole('navigation', { name: '管理导航' })
   await expect(managementNav.getByRole('link')).toHaveText(['调度安排', '用户管理', '故障分类'])
   await expect(managementNav.getByRole('button', { name: /组织管理|用户管理子菜单|系统管理/ })).toHaveCount(0)

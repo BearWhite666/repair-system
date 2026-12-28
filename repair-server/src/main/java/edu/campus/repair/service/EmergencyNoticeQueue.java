@@ -1,6 +1,8 @@
 package edu.campus.repair.service;
 
-import edu.campus.repair.mapper.EmergencyDutyMapper;
+import edu.campus.repair.mapper.ProductionEmergencyMapper;
+import edu.campus.repair.mapper.ProductionEmergencyMapper.Incident;
+import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.sql.Timestamp;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,7 +19,8 @@ public class EmergencyNoticeQueue implements EmergencyNoticeChannel {
     private final JdbcClient db;
     private final DispatchService dispatch;
     private final DispatchRepository accounts;
-    private final EmergencyDutyMapper duty;
+    private final ProductionEmergencyMapper incidents;
+    private final EmergencyNoticeAccess access;
     private final NotificationFeedService feed;
     @Value("${emergency.production.supplement-notice-seconds:30}")
     private int supplementSeconds;
@@ -46,27 +49,23 @@ public class EmergencyNoticeQueue implements EmergencyNoticeChannel {
     private void insert(long caseId,int version,int reminder,long receiver,Kind kind,boolean coalesce) {
         DispatchService.require(caseId > 0 && version >= 0 && reminder >= 0 && receiver > 0 && kind != null,
                 "EMERGENCY_NOTICE_INVALID", "险情通知参数无效");
-        var incident = db.sql("""
-                SELECT ticket_id,version,duty_state,owner_id,primary_id,backup_id FROM emergency_case
-                WHERE id=:id AND workflow_mode='PRODUCTION' FOR UPDATE
-                """).param("id", caseId).query((r, i) -> new NoticeCase(r.getLong(1), r.getInt(2), r.getString(3),
-                        r.getObject(4, Long.class), r.getObject(5, Long.class), r.getObject(6, Long.class)))
-                .optional().orElseThrow(DispatchService::conflict);
-        if (incident.version() != version) {
+        Incident incident = incidents.get(caseId, true);
+        if (incident == null || incident.version() != version) {
             throw DispatchService.conflict();
         }
-        // 管理员仅收无人接管提醒；工人仅收本人当前事件责任通知。
+        var state = incident.state();
+        boolean worker = access.workerAudience(incident).contains(receiver);
+        boolean admin = "UNCLAIMED".equals(state.dutyState()) && accounts.admins().contains(receiver);
+        // 初次无人接管可通知当班双岗和管理员，周期提醒由 remindAdmins 独立限制。
         boolean eligible = switch (kind) {
-            case EMERGENCY_UNCLAIMED -> "UNCLAIMED".equals(incident.state()) && accounts.admins().contains(receiver);
-            case EMERGENCY_PRIMARY -> "PRIMARY".equals(incident.state())
-                    && Objects.equals(incident.owner(), receiver) && Objects.equals(incident.primary(), receiver)
-                    && duty.eligible(receiver);
-            case EMERGENCY_BACKUP -> "BACKUP".equals(incident.state())
-                    && Objects.equals(incident.owner(), receiver) && Objects.equals(incident.backup(), receiver)
-                    && duty.eligible(receiver);
-            case EMERGENCY_HANDOVER -> Objects.equals(incident.owner(), receiver) && duty.eligible(receiver);
-            case EMERGENCY_SUPPLEMENT -> ("UNCLAIMED".equals(incident.state()) && accounts.admins().contains(receiver))
-                    || (Objects.equals(incident.owner(), receiver) && duty.eligible(receiver));
+            case EMERGENCY_UNCLAIMED -> "UNCLAIMED".equals(state.dutyState()) && (admin || worker);
+            case EMERGENCY_PRIMARY -> "PRIMARY".equals(state.dutyState())
+                    && Objects.equals(state.owner(), receiver) && Objects.equals(state.primary(), receiver) && worker;
+            case EMERGENCY_BACKUP -> "BACKUP".equals(state.dutyState())
+                    && Objects.equals(state.owner(), receiver) && Objects.equals(state.backup(), receiver) && worker;
+            case EMERGENCY_HANDOVER -> "HANDOVER".equals(state.dutyState())
+                    && Objects.equals(state.owner(), receiver) && worker;
+            case EMERGENCY_SUPPLEMENT -> admin || worker;
         };
         if (!eligible) {
             return;
@@ -114,7 +113,28 @@ public class EmergencyNoticeQueue implements EmergencyNoticeChannel {
 
     private record Supplement(String key,String state,Timestamp createdAt) { }
 
-    private record NoticeCase(long ticket, int version, String state, Long owner, Long primary, Long backup) { }
+    /** 首次无人接管通知当班有效双岗以及管理员；不回填历史事件。 */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void notifyFirstUnclaimed(Incident incident) {
+        var recipients = new LinkedHashSet<>(access.workerAudience(incident));
+        recipients.addAll(accounts.admins());
+        for (long receiver : recipients) {
+            enqueue(incident.id(),incident.version(),incident.state().reminderNumber(),receiver,Kind.EMERGENCY_UNCLAIMED);
+        }
+    }
+
+    /** 新现场信息、人工核查状态修订或维修跟进均发送给当前授权受众，支持补报合并。 */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void notifyAudience(Incident incident, boolean coalesce) {
+        var recipients = new LinkedHashSet<>(access.workerAudience(incident));
+        if ("UNCLAIMED".equals(incident.state().dutyState())) {
+            recipients.addAll(accounts.admins());
+        }
+        for (long receiver : recipients) {
+            insert(incident.id(),incident.version(),incident.state().reminderNumber(),receiver,
+                    Kind.EMERGENCY_SUPPLEMENT,coalesce);
+        }
+    }
 
     /** 两岗均不可用时通知启用管理员，但不为其赋予第三责任岗。 */
     @Transactional(propagation = Propagation.MANDATORY)

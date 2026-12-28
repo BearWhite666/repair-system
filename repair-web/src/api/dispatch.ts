@@ -27,6 +27,8 @@ export type Candidate = {
   historicalRating: string
   capacityPoints: number
   ratingPoints: number
+  /** 本轮退回原负责人只能被管理员明确选择，不能作为自动推荐。 */
+  manualOnly?: boolean
 }
 export type Notice = {
   id: string

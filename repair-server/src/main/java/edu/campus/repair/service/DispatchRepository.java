@@ -47,7 +47,24 @@ public class DispatchRepository {
                         rs.getString(3), rs.getLong(4), rs.getString(5))).optional().orElse(null);
     }
 
+    /** 当前待派轮次由最近一次生命周期流转决定，只排除刚退回的原负责人。 */
+    Long returnedBy(long ticket) {
+        return jdbc.sql("""
+                SELECT actor_id FROM (
+                  SELECT actor_id,action FROM ticket_log WHERE ticket_id=:id AND action IN
+                    ('TASK_RETURNED','DISPATCH','TASK_REASSIGNED','TICKET_REWORK_REQUESTED','REPAIR_COMPLETED')
+                  ORDER BY id DESC LIMIT 1
+                ) recent WHERE action='TASK_RETURNED' AND actor_id IS NOT NULL
+                """).param("id", ticket).query(Long.class).optional().orElse(null);
+    }
+
+    /** 原自动与首次人工分配按原容量规则，不改变已有行为。 */
     List<Input> candidates(Order order) {
+        return candidates(order, true, false);
+    }
+
+    /** 新申请可单独校验协办资格；协办不占负责人接单额度。 */
+    List<Input> candidates(Order order, boolean capacity, boolean pureWorker) {
         return jdbc.sql("""
                 SELECT w.worker_id, p.display_name, w.max_load, w.historical_rating,
                     EXISTS (SELECT 1 FROM dispatch_worker_building b
@@ -60,7 +77,9 @@ public class DispatchRepository {
                 JOIN dispatch_worker_skill s ON s.worker_id=w.worker_id AND s.category_id=:category
                 JOIN category c ON c.id=s.category_id AND c.status='ENABLED'
                 WHERE a.status='ACTIVE' AND w.on_duty=TRUE AND
-                """ + ROLE + " AND " + LOAD + " < w.max_load")
+                """ + ROLE + (capacity ? " AND " + LOAD + " < w.max_load" : "")
+                    + (pureWorker ? " AND NOT EXISTS (SELECT 1 FROM user_role ar JOIN `role` rr "
+                        + "ON rr.id=ar.role_id WHERE ar.user_id=a.id AND rr.code='ADMIN')" : ""))
                 .param("building", order.building()).param("category", order.category()).param("role", "WORKER")
                 .query((rs, row) -> new Input(rs.getLong("worker_id"), rs.getString("display_name"),
                         rs.getBoolean("building_match"), rs.getInt("active_load"), rs.getInt("max_load"),
@@ -74,6 +93,12 @@ public class DispatchRepository {
 
     boolean hasRole(long id, String role) {
         return jdbc.sql("SELECT COUNT(*) FROM user_account a WHERE a.id=:id AND " + ROLE)
+                .param("id", id).param("role", role).query(Integer.class).single() == 1;
+    }
+
+    /** 当前启用和持久角色对写入决策同时生效。 */
+    boolean hasActiveRole(long id, String role) {
+        return jdbc.sql("SELECT COUNT(*) FROM user_account a WHERE a.id=:id AND a.status='ACTIVE' AND " + ROLE)
                 .param("id", id).param("role", role).query(Integer.class).single() == 1;
     }
 
