@@ -1237,7 +1237,7 @@ test('V12 补充：确认期间跨标签切换会话不得执行原本人删除'
   await expect(confirmation(page)).toBeVisible()
   const second = await context.newPage()
   await second.route('**/*', (route) => route.fulfill({ body: 'isolated second tab' }))
-  await second.goto('http://127.0.0.1:12639/isolated-tab')
+  await second.goto(new URL('/isolated-tab', page.url()).href)
   await second.evaluate(() => localStorage.setItem('bx_token', 'switched-session'))
   await expect(confirmation(page)).toBeHidden()
   expect(service.dismissCalls()).toEqual({ single: 0, batch: 0 })

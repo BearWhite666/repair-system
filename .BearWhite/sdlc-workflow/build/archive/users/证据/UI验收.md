@@ -165,3 +165,7 @@
 ### 2026-12-28 复用检查器回归
 
 本次仅更新 scripts/check-ui-reuse.test.mjs 的 RouterView 插槽反例。反例先验证出口已移除，再验证检查器拒绝该样本。17 项测试全部通过。页面、截图与原用户验收范围保持不变。
+
+### PR #12 测试维护
+
+Playwright 全套 CI 时间预算调整为 20 分钟，单用例仍为 30 秒，保持单 worker。仅调整测试，页面与本人验收范围不变。执行结果见 [PR 检查](https://github.com/BearWhite666/repair-system/pull/12/checks)。

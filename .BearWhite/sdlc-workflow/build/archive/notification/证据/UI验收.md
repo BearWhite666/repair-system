@@ -160,3 +160,7 @@ UserOrdersView 在工单号同行直接复用 ElButton link（design.md §8.1）
 工单详情直接复用 TicketInformation、TicketRepairProgress 与 TicketTimeline，附件仍经原嵌套 PrivateTicketImage 处理。工单动作和图片预览沿用 Element Plus ElButton、ElDialog（design.md §8.1、§8.8）；险情工作台沿用已登记的控件与图标。组件继续使用 docs/pending-specs 中现有候选规范，本轮无新增候选。
 
 复用检查和相关页面回归结果见[视觉对照](../../progress/证据/工单与险情前端技术复验/视觉对照.md)及[运行结果](../../progress/证据/工单与险情前端技术复验/运行结果.json)。
+
+### PR #12 测试维护
+
+跨标签会话切换测试使用当前页面的源，保留禁止误删断言。仅调整测试，页面与本人验收范围不变。执行结果见 [PR 检查](https://github.com/BearWhite666/repair-system/pull/12/checks)。
