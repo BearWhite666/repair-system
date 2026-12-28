@@ -430,3 +430,9 @@ INS-04、INS-06 → REQ-task-01 → AC-task-01 至 AC-task-10 → PKG-task-01 �
 ### task V17 B6 实际验证
 
 [功能归档](build/archive/task/功能归档.md)、[测试报告](build/archive/task/测试报告.md)、[UI视觉与组件证据](build/archive/task/证据/UI验收.json)、[用户原始确认](build/archive/task/证据/用户验收-20261228.md)。AC-task-01–09 的任务权限、状态、资格、并发、通知及视觉覆盖按报告记录；AC-task-10 已验证应用日志 traceId/脱敏堆栈、事务回滚及真实 Rabbit 故障重试，未实测外部 Loki 聚合器查询，部署运维环节仍需验证，不标记为完整 Loki 端验证。直接改派异常日志统一脱敏是后续运维加固建议，不在本轮临时改变产品源。
+
+### 测试体系重构
+
+REQ-task-01、REQ-dispatch-01 等原业务需求及 NFR-global-01 至 NFR-global-05 → [分层设计](build/archive/test-pipeline/B2实施设计及审阅补充.md) §7 → [执行用例](tests/测试计划.md) TC-test-pipeline-U-01 至 TC-test-pipeline-A-02。原确认范围保持不变。 B4 本地实际结果见 [分层测试报告](build/archive/test-pipeline/测试报告.md)。
+
+- 2026-12-28 20:47:54 +08：test-pipeline B5 用户明确通过，B6 正式归档；Astra 二轮 PASS。见[功能归档](build/archive/test-pipeline/功能归档.md)，不含 Git 提交或远端 CI 执行。

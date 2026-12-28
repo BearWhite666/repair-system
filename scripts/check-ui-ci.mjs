@@ -15,6 +15,7 @@ const commands = {
     install,
     rule('Verify UI CI contract', guard),
     rule('Type check and build', 'npm run build', 'repair-web'),
+    rule('Type check system tests', 'npm run typecheck:system', 'repair-web'),
   ],
   'frontend-lint': [
     install,
@@ -23,7 +24,9 @@ const commands = {
     rule('Enforce design tokens in CSS with Stylelint', 'npm run stylelint -- --ignore-disables', 'repair-web'),
     rule('Enforce design tokens in Vue with Stylelint', 'node scripts/check-ui-token-styles.mjs'),
     rule('SDLC checker regression tests', nodeTest),
+    rule('Verify test inventory', 'node scripts/check-test-inventory.mjs'),
     rule('Verify shared UI rendering relationships', 'node scripts/check-ui-reuse.mjs'),
+    rule('Fetch historical UI evidence baseline', 'git fetch --no-tags --depth=1 origin ec18a540e2160213d4316e65d6d3ab051f1478f6'),
     rule('Strict SDLC and UI evidence gate', 'node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui'),
   ],
   'frontend-unit': [
@@ -31,37 +34,13 @@ const commands = {
     rule('Unit tests', 'npm run test:unit', 'repair-web'),
   ],
   'frontend-e2e': [
-    rule('Build backend', 'mvn -B -DskipTests package', 'repair-server'),
-    rule('Start backend', [
-      'nohup java -jar target/repair-server-0.1.0-SNAPSHOT.jar --server.port=18080 > backend.log 2>&1 &',
-      'for i in $(seq 1 90); do',
-      '  if curl -fsS http://127.0.0.1:18080/actuator/health > /dev/null; then',
-      '    exit 0',
-      '  fi',
-      '  sleep 2',
-      'done',
-      'cat backend.log',
-      'exit 1',
-    ].join('\n'), 'repair-server'),
-    rule('Seed E2E accounts', [
-      'docker run --rm --network host -i mysql:8.0 \\',
-      '  mysql --default-character-set=utf8mb4 -h127.0.0.1 -P3306 -uroot -proot repair_e2e \\',
-      '  < src/test/resources/db/seed/e2e-seed.sql',
-    ].join('\n'), 'repair-server'),
     install,
+    rule('Build backend', 'mvn -B -DskipTests package', 'repair-server'),
     rule('Install Playwright browser', 'npx playwright install --with-deps chromium', 'repair-web'),
-    rule('Start frontend', [
-      'nohup npm run dev -- --port 5174 --host 127.0.0.1 > frontend.log 2>&1 &',
-      'for i in $(seq 1 60); do',
-      '  if curl -fsS http://127.0.0.1:5174 > /dev/null; then',
-      '    exit 0',
-      '  fi',
-      '  sleep 1',
-      'done',
-      'cat frontend.log',
-      'exit 1',
-    ].join('\n'), 'repair-web'),
-    rule('Run E2E', 'npx playwright test', 'repair-web'),
+    rule('Prepare isolated services', 'bash scripts/ci-isolation.sh system'),
+    rule('Start isolated application and seed', 'bash scripts/ci-browser.sh system'),
+    rule('Run E2E', 'npm run test:system', 'repair-web'),
+    rule('Verify system journeys', 'node scripts/check-test-results.mjs system'),
   ],
 }
 
@@ -77,22 +56,25 @@ function equal(a, b) {
   return keys.length === Object.keys(b).length && keys.every(key => own(b, key) && equal(a[key], b[key]))
 }
 
-export function parseWorkflow(root = process.cwd()) {
+export function parseWorkflow(root = process.cwd(), file=workflowPath) {
   // js-yaml and its dependencies are already fixed by repair-web/package-lock.json.
   // The actual CI invokes this only after npm ci, not via an external tool or network.
   const require = createRequire(path.join(path.resolve(root), 'repair-web/package.json'))
   const yaml = require('js-yaml')
-  return yaml.load(fs.readFileSync(path.join(root, workflowPath), 'utf8'))
+  return yaml.load(fs.readFileSync(path.join(root, file), 'utf8'))
 }
+
+const serviceIds = { MYSQL_ID: '${{ job.services.mysql.id }}', REDIS_ID: '${{ job.services.redis.id }}', RABBIT_ID: '${{ job.services.rabbitmq.id }}' }
+const integration = 'AuthMySqlIntegrationTest,AdminBootstrapMySqlIntegrationTest,CategoryMySqlIntegrationTest,ReportMySqlIntegrationTest,UserAdminMySqlIntegrationTest,TaskMySqlContractTest,TaskMySqlCapacityTest,TaskV17MigrationTest,NoticeRabbitIntegrationTest'
 
 export function checkUiCi(workflow) {
   const failures = []
   const require = (ok, label) => { if (!ok) failures.push(label) }
   require(equal(workflow?.on, {
-    push: { branches: ['**'] },
+    push: { branches: ['main', 'master'] },
     pull_request: { branches: ['main', 'master'] },
     workflow_dispatch: null,
-  }), 'workflow triggers must preserve push, pull_request and workflow_dispatch without path/branch skipping')
+  }), 'workflow triggers must preserve push, pull_request and workflow_dispatch without path skipping or duplicate feature pushes')
   for (const key of ['defaults', 'env']) require(!own(workflow, key), 'workflow must not override execution via ' + key)
 
   for (const [name, expected] of Object.entries(commands)) {
@@ -103,9 +85,7 @@ export function checkUiCi(workflow) {
     }
     require(job.name === name, name + ': required job name changed')
     require(job['runs-on'] === 'ubuntu-latest', name + ': required runner changed')
-    require(name === 'frontend-e2e'
-      ? job.if === "github.event_name == 'pull_request'"
-      : !own(job, 'if'), name + ': job condition changed')
+    require(!own(job, 'if'), name + ': job condition changed')
     for (const key of ['continue-on-error', 'defaults', 'env', 'needs', 'strategy', 'timeout-minutes', 'container']) {
       require(!own(job, key), name + ': unexpected job execution override ' + key)
     }
@@ -131,14 +111,8 @@ export function checkUiCi(workflow) {
         require(!own(step, key), label + ': unexpected step execution override ' + key)
       }
       const expectedEnvs = {
-        'Start backend': {
-          SPRING_PROFILES_ACTIVE: 'test',
-          SPRING_FLYWAY_ENABLED: 'true',
-          SPRING_SQL_INIT_MODE: 'never',
-          DB_URL: 'jdbc:mysql://127.0.0.1:3306/repair_e2e?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false',
-          DB_USERNAME: 'root', DB_PASSWORD: 'root', REDIS_HOST: '127.0.0.1', REDIS_PORT: '6379',
-        },
-        'Start frontend': { VITE_API_TARGET: 'http://127.0.0.1:18080' },
+        'Prepare isolated services': serviceIds,
+        'Start isolated application and seed': { MYSQL_ID: serviceIds.MYSQL_ID },
         'Run E2E': { E2E_BASE_URL: 'http://127.0.0.1:5174', E2E_EVIDENCE_DIR: 'test-results/evidence' },
       }
       require(own(expectedEnvs, entry.name) ? equal(step.env, expectedEnvs[entry.name]) : !own(step, 'env'),
@@ -160,11 +134,67 @@ export function checkUiCi(workflow) {
       }
     }
   }
+  for (const name of ['backend-tests','backend-integration','backend-static','python-static','python-tests','branch-up-to-date']) {
+    const job = workflow?.jobs?.[name]
+    require(job?.name === name && job['runs-on']==='ubuntu-latest' &&
+      (name === 'branch-up-to-date' ? job.if === "github.event_name == 'pull_request'" : !own(job,'if')), name + ': mandatory job missing or skipped')
+    for (const key of ['continue-on-error','defaults','env','needs','strategy','timeout-minutes','container'])
+      require(!own(job,key),name+': unexpected mandatory job execution override '+key)
+  }
+  const branch=workflow?.jobs?.['branch-up-to-date']
+  const branchRun="git fetch --no-tags origin \"+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}\"\nif git merge-base --is-ancestor \"origin/${BASE_REF}\" HEAD; then\n  echo \"\u5206\u652f\u5df2\u5305\u542b\u6700\u65b0\u7684 ${BASE_REF}\"\nelse\n  echo \"\u5206\u652f\u672a\u5305\u542b\u6700\u65b0\u7684 ${BASE_REF}\uff0c\u8bf7\u5148\u540c\u6b65\u4e3b\u5206\u652f\u518d\u63a8\u9001 PR\" >&2\n  exit 1\nfi"
+  const branchCheckout=branch?.steps?.[0], branchGate=branch?.steps?.[1]
+  require(branchCheckout?.uses==='actions/checkout@v4' &&
+    equal(branchCheckout.with,{ref:'${{ github.event.pull_request.head.sha }}','fetch-depth':0}) &&
+    branchGate?.run?.trimEnd()===branchRun &&
+    equal(branchGate.env,{BASE_REF:'${{ github.event.pull_request.base.ref }}'}) &&
+    branch?.steps?.length===2, 'branch-up-to-date: actual base fetch and ancestor check required')
+  for (const step of [branchCheckout,branchGate])
+    for (const key of ['if','continue-on-error','shell','timeout-minutes','working-directory'])
+      require(!own(step,key),'branch-up-to-date: unexpected execution override '+key)
+  require(!own(branchCheckout,'run')&&!own(branchCheckout,'env')&&!own(branchGate,'uses')&&!own(branchGate,'with'),
+    'branch-up-to-date: unexpected prerequisite or command override')
+
+  for (const name of ['frontend-e2e','backend-integration']) {
+    const job = workflow?.jobs?.[name]
+    for (const [kind, image, port] of [['mysql','mysql:8.0','13328:3306'],['redis','redis:7','16407:6379'],['rabbitmq','rabbitmq:4.2','15682:5672']]) {
+      const service = job?.services?.[kind]
+      require(service?.image === image && equal(service.ports,[port]), name + ': missing isolated ' + kind)
+    }
+  }
+  const checks = {
+    'backend-integration': [['bash scripts/ci-isolation.sh integration',undefined,serviceIds],
+      ['mvn -B test -Dtest=' + integration,'repair-server'],['node scripts/check-test-results.mjs integration']],
+    'backend-tests': [['mvn -B test','repair-server'],['node scripts/check-test-results.mjs backend']],
+    'backend-static': [['mvn -B checkstyle:check','repair-server'],['mvn -B test -Dtest=ArchitectureTest','repair-server'],['node scripts/check-test-results.mjs architecture']],
+    'python-static': [['python -m pip install -r requirements-linux-py312.lock\npython -m pip check','repair-ai'],['python -B scripts/check.py static','repair-ai']],
+    'python-tests': [['python -m pip install -r requirements-linux-py312.lock\npython -m pip check','repair-ai'],['python -B scripts/check.py tests','repair-ai']],
+  }
+  for (const [name, rules] of Object.entries(checks)) {
+    const job = workflow?.jobs?.[name]
+    const checkout=job?.steps?.[0], setup=job?.steps?.[1]
+    const python=name.startsWith('python-')
+    require(checkout?.uses==='actions/checkout@v4' && !own(checkout,'with') &&
+      setup?.uses===(python?'actions/setup-python@v5':'actions/setup-java@v4') &&
+      equal(setup?.with,python?{'python-version':'3.12',cache:'pip','cache-dependency-path':'repair-ai/requirements-linux-py312.lock'}
+        :{distribution:'temurin','java-version':'17',cache:'maven'}),name+': mandatory checkout/runtime prerequisite changed')
+    for (const step of [checkout,setup])
+      for (const key of ['if','continue-on-error','shell','timeout-minutes','working-directory','env','run'])
+        require(!own(step,key),name+': unexpected prerequisite override '+key)
+    let last = 1
+    for (const [command, dir, env] of rules) {
+      const hits=job?.steps?.map((s,i)=>({s,i})).filter(({s})=>s.run?.trimEnd()===command)??[]
+      const {s,i:index}=hits[0]??{}
+      require(hits.length===1 && index > last && s?.['working-directory'] === dir && equal(s?.env,env) &&
+        !['if','shell','continue-on-error','timeout-minutes','uses','with'].some(k=>own(s,k)), name + ': mandatory command changed or skipped: ' + command)
+      last = index
+    }
+  }
   return failures
 }
 
 // npm run delegates to package.json. Check the commands actually used by the protected
-// jobs (Playwright is invoked directly with npx, so test:e2e is not part of this contract).
+// jobs.
 const npmScripts = {
   dev: 'vite',
   build: 'vue-tsc -b && vite build',
@@ -172,6 +202,12 @@ const npmScripts = {
   'format:check': 'prettier --check .',
   stylelint: 'stylelint "src/**/*.css"',
   'test:unit': 'vitest run',
+  'test:system': 'playwright test -c playwright.system.config.ts',
+  'test:e2e': 'npm run test:system',
+  'typecheck:system': 'tsc -p tsconfig.system.json',
+  'test:ui': 'node ../scripts/run-ui-e2e.mjs',
+  'test:ui:all': 'npm run test:ui -- --all',
+  'test:ui:affected': 'npm run test:ui -- --affected',
 }
 
 export function checkNpmScripts(manifest) {
@@ -184,9 +220,29 @@ export function checkNpmScripts(manifest) {
   return failures
 }
 
+export function checkManualUi(workflow) {
+  const failures=[]
+  const require=(ok,message)=>{if(!ok) failures.push('ui-acceptance: '+message)}
+  const inputs=workflow?.on?.workflow_dispatch?.inputs
+  const job=workflow?.jobs?.['ui-acceptance']
+  require(inputs?.scope?.default==='affected' && inputs?.base?.default==='' && inputs?.base?.type==='string',
+    'must not default the acceptance baseline to origin/main or HEAD')
+  const checkout=job?.steps?.find(step=>step.name==='Checkout')
+  require(checkout?.uses==='actions/checkout@v4' && equal(checkout.with,{'fetch-depth':0}),
+    'requires full history for merge-base selection')
+  const run=job?.steps?.find(step=>step.name==='Run E2E')
+  require(run?.['working-directory']==='repair-web' && equal(run.env,{
+    E2E_BASE_URL:'http://127.0.0.1:5174',E2E_EVIDENCE_DIR:'test-results/evidence',
+    SCOPE:'${{ inputs.scope }}',UI_BASE_REF:'${{ inputs.base }}',
+  }) && run.run?.trimEnd()==="case \"$SCOPE\" in\n  all) npm run test:ui:all ;;\n  affected) npm run test:ui:affected ;;\n  *) npm run test:ui -- --feature \"$SCOPE\" ;;\nesac",'requires actual UI acceptance entrypoint')
+  for (const step of [checkout,run])
+    for (const key of ['if','continue-on-error','shell','timeout-minutes']) require(!own(step,key),'unexpected execution override '+key)
+  return failures
+}
+
 export function verifyProject(root = process.cwd()) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'repair-web/package.json'), 'utf8'))
-  const failures = [...checkUiCi(parseWorkflow(root)), ...checkNpmScripts(manifest)]
+  const failures = [...checkUiCi(parseWorkflow(root)), ...checkNpmScripts(manifest), ...checkManualUi(parseWorkflow(root,'.github/workflows/ui-acceptance.yml'))]
   if (!fs.existsSync(path.join(root, 'scripts/check-ui-ci.test.mjs'))) failures.push('missing CI contract regression tests')
   return failures
 }

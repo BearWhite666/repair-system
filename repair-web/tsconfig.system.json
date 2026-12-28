@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["e2e/system/**/*.ts", "e2e/check-isolation.ts", "playwright*.config.ts", "vite.pipeline.config.ts"]
+}

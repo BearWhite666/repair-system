@@ -89,7 +89,7 @@ class TaskCapacityConcurrencyTest {
                     role, role, role);
             db.update("INSERT INTO user_role(user_id,role_id) SELECT ?,id FROM role WHERE code=?", id, role);
         }
-        db.update("INSERT INTO category(id,name) VALUES(10,'照明')");
+        db.update("INSERT INTO category(id,name) VALUES(10,'工单测试照明')");
         db.update("INSERT INTO user_building_option(building_code,campus_name,building_name) VALUES('A','东','教学楼')");
         db.update("INSERT INTO dispatch_worker_profile(worker_id,max_load,on_duty) VALUES(201,5,TRUE),(202,5,TRUE),(203,1,TRUE)");
         db.update("INSERT INTO dispatch_worker_skill(worker_id,category_id) VALUES(201,10),(202,10),(203,10)");

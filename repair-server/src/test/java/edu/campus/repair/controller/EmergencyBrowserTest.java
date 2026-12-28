@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -30,14 +29,15 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** Explicit, loopback-only browser fixture. Never packaged in the deployable application. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT, properties = {
-        "server.address=127.0.0.1", "server.port=18763", "report.ai.url=", "report.storage=target/emergency-browser",
+        "server.address=127.0.0.1", "server.port=18763", "report.ai.url=",
+        "report.storage=${test.pipeline.attachments:target/emergency-browser}",
         "spring.datasource.url=jdbc:h2:mem:browser;MODE=MySQL;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=ROLE",
         "spring.sql.init.mode=always", "spring.flyway.enabled=false", "emergency.initial-ms=500",
         "emergency.claim-seconds=90", "emergency.review-seconds=180", "dispatch.scheduler.enabled=true",
         "emergency.poll-ms=500", "dispatch.scheduler.delay-ms=1000"})
 @ActiveProfiles({"test", "emergency-simulation", "browser-fixture"})
 @Import({IsolatedTokenStoreConfig.class, EmergencyBrowserTest.Fixtures.class, EmergencyBrowserTest.Controls.class})
-@EnabledIfSystemProperty(named = "emergency.browser", matches = "true")
+@org.junit.jupiter.api.Tag("special")
 class EmergencyBrowserTest {
     @Autowired
     private JdbcTemplate db;
@@ -47,6 +47,9 @@ class EmergencyBrowserTest {
     private ReportService reports;
     @Autowired
     private DispatchDelivery delivery;
+
+    @org.springframework.beans.factory.annotation.Value("${emergency.browser.stop-file:target/emergency-browser.stop}")
+    private String stopFile;
 
     /** Deterministic examples are selected by the fixture category, never a client verdict. */
     static class BrowserClock implements Simulator {
@@ -110,6 +113,7 @@ class EmergencyBrowserTest {
     /** Create synthetic accounts and hold the context until the test driver finishes. */
     @Test
     void serve() throws Exception {
+        org.assertj.core.api.Assertions.assertThat(Boolean.getBoolean("emergency.browser")).isTrue();
         try (var connection = db.getDataSource().getConnection()) {
             if (!connection.getMetaData().getURL().equals("jdbc:h2:mem:browser")) {
                 throw new IllegalStateException("Expected isolated H2");
@@ -145,8 +149,13 @@ class EmergencyBrowserTest {
                 null, List.of(), null, false), null);
         delivery.runBatch();
         System.out.println("EMERGENCY_BROWSER_READY");
-        for (int i = 0; i < 1800 && !Files.exists(Path.of("target/emergency-browser.stop")); i++) {
-            Thread.sleep(1000);
+        Path stop = Path.of(stopFile);
+        for (int i = 0; i < 1800; i++) {
+            if (Files.exists(stop)) {
+                return;
+            }
+            Thread.sleep(1000L);
         }
+        throw new IllegalStateException("浏览器驱动未在限定时间内发出停止信号");
     }
 }

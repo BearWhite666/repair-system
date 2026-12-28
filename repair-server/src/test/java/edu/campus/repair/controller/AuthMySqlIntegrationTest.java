@@ -16,7 +16,6 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -35,6 +34,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
+import edu.campus.repair.support.PipelineTestEnvironment;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.web.client.DefaultResponseErrorHandler;
@@ -64,12 +64,11 @@ import static org.springframework.http.HttpMethod.POST;
 /**
  * 认证接口与安全集成测试（真实 MySQL）：TC-auth-I-01..05 与 TC-global-S-04。
  *
- * <p>仅当环境变量 {@code IT_DB_URL} 指向可丢弃的测试库时执行；每个用例前会重置该库中的测试账号。
- * 可选环境变量 {@code IT_DB_USERNAME}、{@code IT_DB_PASSWORD}；系统属性 {@code evidence.dir} 指定证据输出目录（默认 {@code target/evidence}）。</p>
+ * <p>每个用例前仅重置专用测试实例中的合成账号与令牌。</p>
  */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = "server.address=127.0.0.1")
 @ActiveProfiles("test")
-@EnabledIfEnvironmentVariable(named = "IT_DB_URL", matches = ".+")
+@org.junit.jupiter.api.Tag("mysql")
 class AuthMySqlIntegrationTest {
     private static final String PASSWORD = "Init#12345";
     private static final String NEW_PASSWORD = "NewPass1!";
@@ -151,14 +150,26 @@ class AuthMySqlIntegrationTest {
      */
     @DynamicPropertySource
     static void testDatabase(DynamicPropertyRegistry registry) {
-        // The auth fixtures own administrator setup; still use real MySQL, Flyway and Redis.
-        registry.add("spring.datasource.url", () -> System.getenv("IT_DB_URL"));
-        registry.add("spring.datasource.driver-class-name", () -> "com.mysql.cj.jdbc.Driver");
-        registry.add("spring.sql.init.mode", () -> "never");
-        registry.add("spring.flyway.enabled", () -> true);
-        registry.add("spring.datasource.username", () -> System.getenv().getOrDefault("IT_DB_USERNAME", "root"));
-        registry.add("spring.datasource.password", () -> System.getenv().getOrDefault("IT_DB_PASSWORD", ""));
+        PipelineTestEnvironment.mysql(registry, "tp_auth");
+        int redisPort = PipelineTestEnvironment.port("TEST_PIPELINE_REDIS_PORT", 6379);
+        String expectedRunId = PipelineTestEnvironment.required("TEST_PIPELINE_REDIS_RUN_ID");
+        if (!expectedRunId.matches("[a-f0-9]{40}")) {
+            throw new IllegalArgumentException("Redis run_id 格式无效");
+        }
+        var redisConfig = new org.springframework.data.redis.connection.RedisStandaloneConfiguration(
+                "127.0.0.1", redisPort);
+        var connectionFactory = new org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory(redisConfig);
+        connectionFactory.afterPropertiesSet();
+        try (var connection = connectionFactory.getConnection()) {
+            requireRedisRunId(connection.serverCommands().info("server"));
+        } finally {
+            connectionFactory.destroy();
+        }
+        registry.add("spring.data.redis.url", () -> "redis://127.0.0.1:" + redisPort + "/15");
+        registry.add("spring.data.redis.host", () -> "127.0.0.1");
+        registry.add("spring.data.redis.port", () -> redisPort);
         registry.add("spring.data.redis.database", () -> "15");
+        registry.add("spring.data.redis.password", () -> "");
     }
 
     /**
@@ -203,9 +214,18 @@ class AuthMySqlIntegrationTest {
      */
     private void flushRedis() {
         redis.execute((RedisCallback<Void>) connection -> {
+            requireRedisRunId(connection.serverCommands().info("server"));
             connection.serverCommands().flushDb();
             return null;
         });
+    }
+
+    /** 在同一条 Redis 连接执行任何清库操作前确认实例归属。 */
+    private static void requireRedisRunId(java.util.Properties server) {
+        if (server == null || !PipelineTestEnvironment.required("TEST_PIPELINE_REDIS_RUN_ID")
+                .equals(server.getProperty("run_id"))) {
+            throw new IllegalStateException("Redis 实例校验失败，拒绝清理数据");
+        }
     }
 
     /**

@@ -5,9 +5,9 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 
 # sdlc-workflow
 
-**独立改动的文档核对**：即使只修一个组件、后端文件或已归档功能，也先找到对应功能和已确认约定，按实际影响同步文档。只恢复既有行为的小修不必重走 B1–B6。交付时列出更新的文档，或简述不需要更新的原因。判断规则见 [独立改动的文档核对](references/state-and-gates.md#独立改动的文档核对)。
+**独立改动的文档核对**：即使只修一个组件、后端文件或已归档功能，也先找到对应功能和已确认约定，按实际影响同步文档。只恢复既有行为的小修不必重走完整功能流程。交付时列出更新的文档，或简述不需要更新的原因。判断规则见 [独立改动的文档核对](references/state-and-gates.md#独立改动的文档核对)。
 
-**设计 Token 门禁**：以 `design.md` 决定受管的设计属性和例外；实际视觉值只定义在集中式 Token 文件。组件和页面引用对应语义变量，工具类和组件库通过统一映射消费，不重新定义同名变量。B2 修改样式时同步规则；B3 将 Stylelint 或项目等效检查接入 CI 和样式证据，覆盖该项目用到的样式入口，确认违规会失败。格式化或仅检查色值不等于覆盖其他 Token。 本项目的项目级口径见 `.BearWhite/sdlc-workflow/ui/token-gate.md`，使用 `npm run stylelint -- --ignore-disables`（repair-web）和 `node scripts/check-ui-token-styles.mjs`（仓库根目录）。
+**设计 Token 门禁**：以 `design.md` 决定受管的设计属性和例外；实际视觉值只定义在集中式 Token 文件。组件和页面引用对应语义变量，工具类和组件库通过统一映射消费，不重新定义同名变量。实施中修改样式时同步规则；视觉核验将 Stylelint 或项目等效检查接入 CI 和样式证据，覆盖该项目用到的样式入口，确认违规会失败。格式化或仅检查色值不等于覆盖其他 Token。 本项目的项目级口径见 `.BearWhite/sdlc-workflow/ui/token-gate.md`，使用 `npm run stylelint -- --ignore-disables`（repair-web）和 `node scripts/check-ui-token-styles.mjs`（仓库根目录）。
 
 ## Overview
 
@@ -50,8 +50,10 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 7. **证据**：完成结论必须附文件内容、diff、命令输出、截图或对话确认；不接受「已实现」「应该可以」。
 8. **依赖与降级**：Node.js ≥ 18、宿主文件读写与命令执行是硬依赖；`ui-ux-pro-max` 在 UI 相关环节必用，缺失时推荐安装，用户拒绝则按 `references/ui-engineering/pro-max.md` 记录降级；截图执行器不可用时按 `references/ui-engineering/ui-validation.md` 处理；不得静默跳过或伪造结论。
 9. **宿主无关**：阶段协议、模板、检查器不写宿主专有语法；宿主差异集中在 `references/host-compatibility.md`。
-10. **前端 UI 与组件验收**。§3.1 先查复用、声明用处与参考页，实施时同步实现登记和候选规范。每次前端 UI 验收（含独立维护、复验和 FAIL）都按[组件资产协议](references/ui-engineering/asset-sop.md)核对实际使用、复用和新增，按[证据协议](references/ui-engineering/ui-evidence.md)填写 `UI验收.md` 的「组件验收」及 `UI验收.json` 的 `reuse`。组件、自动化、设计对照和用户确认分别核验，`--ui-only` 通过后才进入正式测试与归档。 UI 源码快照不得将 .github/workflows/** 或 .agents/skills/sdlc-workflow/scripts/ui-check.mjs 纳入 sources；CI 命令完整性走独立项目检查，页面检查器走自身回归测试，不能用 UI 截图指纹替代验证门禁。真实 UI 源变更仍须复测。
-11. **默认不提交**：不自动提交、推送或创建 PR；用户明确要求时才走 `git-commit`。
+10. **前端 UI 与组件验收**。§3.1 先查复用、声明用处与参考页，实施时同步实现登记和候选规范。每次前端 UI 验收（含独立维护、复验和 FAIL）都按[组件资产协议](references/ui-engineering/asset-sop.md)核对实际使用、复用和新增，按[证据协议](references/ui-engineering/ui-evidence.md)填写 `UI验收.md` 的「组件验收」及 `UI验收.json` 的 `reuse`。组件、自动化、设计对照和用户确认分别核验；凡有产品 UI 影响，`--ui-only` 通过后才进入正式测试与归档。 UI 源码快照不得将 .github/workflows/** 或 .agents/skills/sdlc-workflow/scripts/ui-check.mjs 纳入 sources；CI 命令完整性走独立项目检查，页面检查器走自身回归测试，不能用 UI 截图指纹替代验证门禁。真实 UI 影响按路由与组件关系验证，工程变更按影响证据和检查器回归验证。
+11. **自然语言进度**：状态更新、转阶段、等待确认、缺口和最终交付均向用户描述实际工作和待完成事项。内部子阶段编号仅供状态文件和检查器读取，不照抄到用户可见的汇报。
+    **面向用户的表达规范**：项目内部编号（例如 B1–B6、U/P/I/S、TC 等）是状态机、诊断、追踪及内部证据的键，必须保留，不能用作用户可见的阶段名称、标题、选项、进度提问、确认问句或交付汇报。除非用户明确要求查看内部编号，始终把它们转换成实际任务和自然中文：方案设计、前端编写、后端编写、工程实现、界面验收、业务测试、用户验收、归档。应明确正在做的是哪个功能、已完成什么、下一步是什么。不要直接粘贴内部状态或门禁编号，不要用内部术语代替业务解释。示例：“维修工工单详情的前端编写已完成，正在验证消息入口；接下来检查权限。”、“测试体系重构的验证已通过，请确认验收并归档。”。本规则不改变阶段门禁、用户确认要求、技术证据或状态文件机器字段。
+12. **默认不提交**：不自动提交、推送或创建 PR；用户明确要求时才走 `git-commit`。
 
 ## 运行时目录
 
@@ -157,4 +159,4 @@ description: 软件工程阶段命令工具。用户说 sdlc:init / sdlc:status 
 
 ## 本项目执行配置
 
-项目使用本目录完整协议，不依赖用户全局安装。build 在 state.md 记录当前子阶段 B1–B6。B1 允许草稿，B2 起必须有确认后的实施基线，B3 起要求结构化 UI 证据，B5 起要求测试报告，B6 要求功能归档。在途 archive/<feature>/功能设计.md 不表示已交付。所有已实施历史归档严格检查，无旧版豁免。项目 Vue 引用核验入口为 node scripts/check-ui-reuse.mjs。 项目独立 CI 完整性入口为 node scripts/check-ui-ci.mjs（npm ci 后执行，依赖锁中的 YAML 解析器），在 frontend-build 中运行；现有 frontend-lint Node 回归覆盖其规则。该检查不替代分支保护，也不能防止所有检查机制被同时删除。
+项目使用本目录完整协议，不依赖用户全局安装。内部阶段标记和判定见[状态门](references/state-and-gates.md#build-子阶段)。有产品 UI 影响时遵循[视觉核验](references/ui-engineering/ui-validation.md)，仅工程变更在功能设计 §3.1 和测试报告留影响判断、输入和门禁验证，沿用历史验收的原范围。测试按[分层准则](references/test-criteria.md#执行分层与触发)分别验证并记录。项目 Vue 引用核验入口为 `node scripts/check-ui-reuse.mjs`；CI 完整性入口为 `node scripts/check-ui-ci.mjs`，检查器反例须纳入 Node 回归。

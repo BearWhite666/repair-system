@@ -1,0 +1,73 @@
+name: Specialized tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-special:
+    name: Offline specialized tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      redis:
+        image: redis:7
+        ports: ['16407:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: repair-web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: repair-ai/requirements-linux-py312.lock
+      - name: Prepare JVM dependencies
+        working-directory: repair-server
+        run: mvn -B test checkstyle:check '-Dtest=ReportServiceTest'
+      - name: Install locked Python dependencies
+        working-directory: repair-ai
+        run: |
+          python -m pip install -r requirements-linux-py312.lock
+          python -m pip check
+      - name: Install browser dependencies
+        working-directory: repair-web
+        run: |
+          npm ci --prefer-offline --no-audit
+          npx playwright install --with-deps chromium
+      - name: Run offline specialized tests
+        env:
+          SPECIAL_REDIS_ID: ${{ job.services.redis.id }}
+          TEST_PIPELINE_REDIS_PORT: '16407'
+        run: |
+          [[ "$SPECIAL_REDIS_ID" =~ ^[a-f0-9]{12,64}$ ]]
+          TEST_PIPELINE_REDIS_RUN_ID=$(docker exec "$SPECIAL_REDIS_ID" redis-cli info server | tr -d '\r' | sed -n 's/^run_id://p')
+          export TEST_PIPELINE_REDIS_RUN_ID
+          bash scripts/ci-special.sh all
+      - name: Upload specialized test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-special-evidence
+          path: |
+            repair-server/target/special-*/**/*.log
+            repair-server/target/special-*/**/*.xml
+            repair-server/target/special-*/**/*.csv
+            repair-server/target/special-*/**/*.json
+            repair-server/target/special-*/results.txt
+            repair-server/target/surefire-reports/TEST-*-special-*.xml
+            repair-web/test-results/emergency/
+          if-no-files-found: warn

@@ -139,4 +139,32 @@
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>default-java-tests</id>
+            <activation>
+                <property>
+                    <name>!test</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <excludes>
+                                <exclude>**/ArchitectureTest.java</exclude>
+                                <exclude>**/*MySql*Test.java</exclude>
+                                <exclude>**/TaskV17MigrationTest.java</exclude>
+                                <exclude>**/NoticeRabbitIntegrationTest.java</exclude>
+                                <exclude>**/EmergencyBrowserTest.java</exclude>
+                            </excludes>
+                            <excludedGroups>special</excludedGroups>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

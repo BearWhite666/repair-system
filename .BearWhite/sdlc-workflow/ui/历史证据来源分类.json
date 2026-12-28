@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "baseline": "ec18a540e2160213d4316e65d6d3ab051f1478f6",
+  "reports": {
+    ".BearWhite/sdlc-workflow/build/archive/auth/证据/UI验收.json": "acf1a707f41350073547d6867a04708f6cf3deab0a65a5b9f397d7088da5c1c1",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/UI验收.json": "5819c78eefd6fb85338be99f9daad9d2d76656580d54fe5ca2c2920408ac558e",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/UI验收.json": "834c220002301b0fd169153d9d6709c1ff9aa5f0ec0f4798f34a616dae312fa9",
+    ".BearWhite/sdlc-workflow/build/archive/task/证据/UI验收.json": "11262c8ba22ce89111f5819df1161d5b04d1a062e9666813bf5badb6c0855ee6",
+    ".BearWhite/sdlc-workflow/build/archive/users/证据/UI验收.json": "a3c89bada241609134247da2022e02fea077921ab25a5ac45754a7c5c9177193"
+  },
+  "sources": {
+    "repair-web/package.json": {
+      "kind": "npm-test-entry",
+      "sha256": "4dd7d9872655b884458476e8620b8b5c1f5bab82fe9c0f0597477722a32ff648",
+      "reports": [
+        ".BearWhite/sdlc-workflow/build/archive/auth/证据/UI验收.json",
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/UI验收.json",
+        ".BearWhite/sdlc-workflow/build/archive/task/证据/UI验收.json",
+        ".BearWhite/sdlc-workflow/build/archive/users/证据/UI验收.json"
+      ]
+    },
+    "repair-web/playwright.config.ts": {
+      "kind": "test-harness",
+      "sha256": "0beae43a424ef1947f3c6a2790681e74eda6423cc79c9a829be7461c41f3c0e8",
+      "reports": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/UI验收.json",
+        ".BearWhite/sdlc-workflow/build/archive/users/证据/UI验收.json"
+      ]
+    },
+    "repair-web/e2e/emergency-browser.mjs": {
+      "kind": "test-harness",
+      "sha256": "2d52a2c2013fba4054c2e18c9b25dfa9e2918a17669c105e2ad566590121d41c",
+      "reports": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/UI验收.json"
+      ]
+    }
+  }
+}

@@ -1,0 +1,534 @@
+{
+  "status": "PASS_LOCAL",
+  "baselineCommit": "ec18a540e2160213d4316e65d6d3ab051f1478f6",
+  "baselineCi": {
+    "number": 54,
+    "runId": 52283372506,
+    "jobsPassed": 10,
+    "runnerSeconds": 790,
+    "playwrightCases": 293,
+    "playwrightSeconds": 690,
+    "note": "历史 GitHub 数据，不是本轮 GitHub 运行。"
+  },
+  "environment": {
+    "host": "Windows",
+    "browserWorkers": 1,
+    "syntheticOnly": true,
+    "serverMigrationChanges": 0,
+    "businessSourceChanges": 0,
+    "externalAiCalls": 0,
+    "database": "本轮专用 MySQL 实例和分库",
+    "messageBroker": "本轮专用 RabbitMQ 实例、受限虚拟主机",
+    "cache": "本轮专用 Redis 实例"
+  },
+  "java": {
+    "application": {
+      "passed": 208,
+      "maven": "53.746 s",
+      "skipped": 0,
+      "failures": 0,
+      "classes": {
+        "AuthControllerTest": {
+          "passed": 14,
+          "seconds": 24.42
+        },
+        "CategoryControllerTest": {
+          "passed": 12,
+          "seconds": 2.139
+        },
+        "EmergencyDutyControllerTest": {
+          "passed": 4,
+          "seconds": 1.389
+        },
+        "NotificationFeedTest": {
+          "passed": 22,
+          "seconds": 1.77
+        },
+        "ProductionEmergencyControllerTest": {
+          "passed": 24,
+          "seconds": 2.903
+        },
+        "ProfileControllerTest": {
+          "passed": 4,
+          "seconds": 1.266
+        },
+        "RepairEvidenceTest": {
+          "passed": 5,
+          "seconds": 1.015
+        },
+        "ReportControllerTest": {
+          "passed": 29,
+          "seconds": 4.966
+        },
+        "TaskCapacityConcurrencyTest": {
+          "passed": 1,
+          "seconds": 0.631
+        },
+        "TaskOperationsTest": {
+          "passed": 10,
+          "seconds": 0.817
+        },
+        "TicketAcceptanceTest": {
+          "passed": 11,
+          "seconds": 0.781
+        },
+        "TicketChatTest": {
+          "passed": 7,
+          "seconds": 1.23
+        },
+        "TicketQueryTest": {
+          "passed": 4,
+          "seconds": 0.613
+        },
+        "UserAdminControllerTest": {
+          "passed": 6,
+          "seconds": 5.459
+        },
+        "LocalDemoSeedRunnerTest": {
+          "passed": 4,
+          "seconds": 0.039
+        },
+        "UserAccountTest": {
+          "passed": 3,
+          "seconds": 0.002
+        },
+        "AuthServiceTest": {
+          "passed": 19,
+          "seconds": 0.625
+        },
+        "CategoryServiceTest": {
+          "passed": 5,
+          "seconds": 0.08
+        },
+        "DataScopeGuardTest": {
+          "passed": 4,
+          "seconds": 0.008
+        },
+        "ProductionEmergencyClassifierTest": {
+          "passed": 1,
+          "seconds": 0.001
+        },
+        "RedisTokenStoreTest": {
+          "passed": 3,
+          "seconds": 0.212
+        },
+        "ReportServiceTest": {
+          "passed": 2,
+          "seconds": 0.002
+        },
+        "TaskRequestFailureTest": {
+          "passed": 1,
+          "seconds": 0.003
+        },
+        "NoticeSocketGatewayTest": {
+          "passed": 5,
+          "seconds": 0.424
+        },
+        "ChatCursorTokensTest": {
+          "passed": 2,
+          "seconds": 0.008
+        },
+        "JwtUtilTest": {
+          "passed": 6,
+          "seconds": 0.008
+        }
+      },
+      "runLogSha256": "b13e93221b6d35b077249003f593ba5dac25a4228c2906aff3bf627298521a6d"
+    },
+    "architecture": {
+      "passed": 8,
+      "maven": "4.644 s",
+      "skipped": 0,
+      "failures": 0,
+      "classes": {
+        "ArchitectureTest": {
+          "passed": 8,
+          "seconds": 1.879
+        }
+      },
+      "runLogSha256": "6c89996ef3d2e3f86ee57f637450ab6f45d6aaab88bf7d2d30488589a735e9b1"
+    },
+    "checkstyleViolations": 0,
+    "isolatedIntegration": {
+      "passed": 76,
+      "maven": "01:00 min",
+      "skipped": 0,
+      "failures": 0,
+      "classes": {
+        "AdminBootstrapMySqlIntegrationTest": {
+          "passed": 1,
+          "seconds": 8.165
+        },
+        "AuthMySqlIntegrationTest": {
+          "passed": 7,
+          "seconds": 10.54
+        },
+        "CategoryMySqlIntegrationTest": {
+          "passed": 14,
+          "seconds": 3.838
+        },
+        "ReportMySqlIntegrationTest": {
+          "passed": 30,
+          "seconds": 5.641
+        },
+        "TaskMySqlCapacityTest": {
+          "passed": 1,
+          "seconds": 2.028
+        },
+        "TaskMySqlContractTest": {
+          "passed": 10,
+          "seconds": 2.294
+        },
+        "TaskV17MigrationTest": {
+          "passed": 1,
+          "seconds": 1.433
+        },
+        "UserAdminMySqlIntegrationTest": {
+          "passed": 6,
+          "seconds": 14.66
+        },
+        "NoticeRabbitIntegrationTest": {
+          "passed": 6,
+          "seconds": 8.814
+        }
+      },
+      "runLogSha256": "3a14c1de4e75f4ac89f957fa2df08669d2674b05ab2b0326231bd51a5f797ce0"
+    },
+    "isolatedMySql": 70,
+    "isolatedRabbitMq": 6
+  },
+  "node": {
+    "passed": 136,
+    "seconds": 13.396,
+    "prior": {
+      "passed": 127,
+      "seconds": 13.169
+    }
+  },
+  "vitest": {
+    "passed": 82,
+    "reportedSeconds": 7.01
+  },
+  "python": {
+    "status": "PASS",
+    "passed": 86,
+    "shellSeconds": 34.517,
+    "coverageSummarySha256": "a50aa0e2c96913585158861922d5c67ab85cecffcd55df4b44211e93aeebd302"
+  },
+  "system": {
+    "passed": 15,
+    "durationMs": 114380.004,
+    "startTime": "2026-12-28T12:19:23.504Z",
+    "skipped": 0,
+    "failures": 0,
+    "retries": 0,
+    "browser": "Microsoft Edge (Windows)",
+    "workers": 1,
+    "reportSha256": "d0882ade0bb0e1f4c1fdbe1cb1c955aca07748273409a7a4210b944e2fa56cf4",
+    "cases": [
+      {
+        "case": "SYS-01 报修人登录，后台和非本人任务接口拒绝访问",
+        "milliseconds": 3400
+      },
+      {
+        "case": "SYS-02 维修工进入本人任务，无法读取其他角色和他人任务",
+        "milliseconds": 2911
+      },
+      {
+        "case": "SYS-03 管理员登录恢复未登录时打开的工单管理深链",
+        "milliseconds": 1870
+      },
+      {
+        "case": "SYS-04 首登强制改密，旧密码失效且新密码可用",
+        "milliseconds": 3680
+      },
+      {
+        "case": "SYS-05 普通报修自动派单，维修工完工后报修人确认",
+        "milliseconds": 8763
+      },
+      {
+        "case": "SYS-06 报修人提交返工，原维修工再次完工后确认",
+        "milliseconds": 11379
+      },
+      {
+        "case": "SYS-07 同轮无自动候选，管理员明确选择退回人员完成手动派单",
+        "milliseconds": 4476
+      },
+      {
+        "case": "SYS-13 维修工退回待派，原负责人失去任务读取权限",
+        "milliseconds": 3279
+      },
+      {
+        "case": "SYS-14 维修工申请转派，管理员通过后新负责人可办理",
+        "milliseconds": 5805
+      },
+      {
+        "case": "SYS-15 维修工申请协办，管理员通过后保留原负责人且协办职责隔离",
+        "milliseconds": 5771
+      },
+      {
+        "case": "SYS-08 紧急登记进入主岗人工核查，排除后进入普通派单",
+        "milliseconds": 6757
+      },
+      {
+        "case": "SYS-09 主岗超时转备岗，备岗接管并确认，维修工解除现场险情",
+        "milliseconds": 17470
+      },
+      {
+        "case": "SYS-10 双岗超时无人接管，迟到接管；完工但未解除则继续跟踪",
+        "milliseconds": 28499
+      },
+      {
+        "case": "SYS-11 同一工单双端实时对话并从服务端读回双方消息",
+        "milliseconds": 3808
+      },
+      {
+        "case": "SYS-12 维修完成经 RabbitMQ 推送 WebSocket，查看通知后持久标读",
+        "milliseconds": 4682
+      }
+    ]
+  },
+  "manualUiSmoke": {
+    "passed": 6,
+    "durationMs": 13349.378,
+    "startTime": "2026-12-28T12:28:42.300Z",
+    "skipped": 0,
+    "failures": 0,
+    "retries": 0,
+    "browser": "Microsoft Edge (Windows)",
+    "workers": 1,
+    "reportSha256": "6e0a0fe63f41d6887cb1f2d067f0fd635caf560c4daaa962d1fe4ddca208c2d6",
+    "cases": [
+      {
+        "case": "学工号只接受13位数字并保留前导零",
+        "milliseconds": 1245
+      },
+      {
+        "case": "维修工直接进入自己的任务入口",
+        "milliseconds": 1590
+      },
+      {
+        "case": "报修人进入服务首页",
+        "milliseconds": 1373
+      },
+      {
+        "case": "管理员登录、刷新、访问根路径及登录页都进入现有后台",
+        "milliseconds": 2365
+      },
+      {
+        "case": "未登录的后台深链在登录后直接恢复",
+        "milliseconds": 980
+      },
+      {
+        "case": "首登先改密，再直接进入对应工作区，旧密码失效",
+        "milliseconds": 4546
+      }
+    ]
+  },
+  "legacyPlaywrightInventory": {
+    "cases": 293,
+    "files": 12,
+    "mockOrMixed": 284,
+    "real": 9,
+    "allLegacyCasesRetained": true,
+    "progress": {
+      "retained": 204,
+      "related-coverage": 67,
+      "partially-migrated": 22
+    }
+  },
+  "special": {
+    "passed": 5,
+    "skipped": 0,
+    "reportPerformance": {
+      "AI": {
+        "samples": 20,
+        "p95Ms": 3
+      },
+      "AI_INVALID": {
+        "samples": 20,
+        "p95Ms": 2
+      },
+      "AI_TIMEOUT": {
+        "samples": 20,
+        "p95Ms": 2514
+      },
+      "AI_UNAVAILABLE": {
+        "samples": 20,
+        "p95Ms": 0
+      }
+    },
+    "progressPerformanceP95Ms": {
+      "/api/tickets": 23,
+      "/api/tickets/1": 14,
+      "/api/tickets/1/timeline": 10
+    },
+    "offlineH2Replay": 37,
+    "pythonH2Loopback": 6,
+    "browser": "隔离 H2 完成回落、配额、普通提交、访问权限和旧模拟流程"
+  },
+  "visualImpact": {
+    "productUiChanged": false,
+    "historyReports": 8,
+    "historyShotsVerified": 547,
+    "historyShotsRecaptured": 0
+  },
+  "engineeringGates": [
+    {
+      "name": "node",
+      "exit": 0,
+      "seconds": 13.396
+    },
+    {
+      "name": "inventory",
+      "exit": 0,
+      "seconds": 1.132
+    },
+    {
+      "name": "ci-contract",
+      "exit": 0,
+      "seconds": 0.083
+    },
+    {
+      "name": "reuse",
+      "exit": 0,
+      "seconds": 1.386
+    },
+    {
+      "name": "vue-token",
+      "exit": 0,
+      "seconds": 1.081
+    },
+    {
+      "name": "strict",
+      "exit": 0,
+      "seconds": 3.948
+    },
+    {
+      "name": "system-result",
+      "exit": 0,
+      "seconds": 0.048
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "seconds": 4.419
+    },
+    {
+      "name": "format",
+      "exit": 0,
+      "seconds": 4.758
+    },
+    {
+      "name": "style",
+      "exit": 0,
+      "seconds": 1.797
+    },
+    {
+      "name": "vue-unit",
+      "exit": 0,
+      "seconds": 7.953
+    },
+    {
+      "name": "type-system",
+      "exit": 0,
+      "seconds": 1.67
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "seconds": 23.649
+    },
+    {
+      "seconds": 34.517,
+      "exit": 0,
+      "name": "python-all"
+    },
+    {
+      "name": "ui-auth",
+      "exit": 0,
+      "seconds": 14.527
+    }
+  ],
+  "open": [
+    "远端 CI 尚未触发，3～5 分钟仅为目标",
+    "完整手动 UI 入口保留，当前仅验收认证定向冒烟；未重新执行 293 条"
+  ],
+  "cleanup": {
+    "rawEvidenceRetained": true,
+    "formalPortsUnchanged": true,
+    "normalRabbitStop": true,
+    "frontendHttp": 200,
+    "serviceHealth": "UP",
+    "temporaryPortsClosed": [
+      5174,
+      13328,
+      15682,
+      16407,
+      18180,
+      18763,
+      18764,
+      35682
+    ]
+  },
+  "finalStrictSdlc": {
+    "ok": 77,
+    "gap": 0,
+    "warn": 4
+  },
+  "reviewCorrections": {
+    "status": "PASS_LOCAL_SECOND_ASTRA_PASS",
+    "javaIdentityContract": {
+      "backend": 208,
+      "architecture": 8,
+      "integration": 76,
+      "source": "preserved original Surefire XML; revalidated, not rerun"
+    },
+    "systemResult": {
+      "passed": 15,
+      "source": "preserved original Playwright JSON; revalidated, not rerun"
+    },
+    "scope": {
+      "theme": "all",
+      "icons": "all",
+      "AdminHeader": "all",
+      "LoginView": [
+        "auth"
+      ],
+      "engineeringOnly": 0,
+      "baseline": "feature target merge-base; main requires explicit accepted ancestor; uncertain => all"
+    },
+    "nodeFinal": {
+      "passed": 136,
+      "seconds": 13.396
+    },
+    "uiScopeFinalTargeted": {
+      "passed": 7,
+      "seconds": 5.774
+    },
+    "inventory": {
+      "historical": 293,
+      "incremental": 0,
+      "files": 12,
+      "newCasesRequireRegistration": true
+    },
+    "strict": {
+      "ok": 77,
+      "gap": 0,
+      "warn": 4
+    },
+    "gitDiffCheck": "PASS",
+    "heavySuitesRerun": false,
+    "runtimeRestarted": false
+  },
+  "acceptance": {
+    "status": "ACCEPTED_B5_ARCHIVED_B6",
+    "confirmedAt": "2026-12-28T20:47:54+08:00",
+    "messageId": "Sentinel_0777c8241a488191a537245785d63d94",
+    "questionId": "Sentinel_141b932260a08191b4c03426ed956415",
+    "verbatim": "确认验收并归档",
+    "technicalReview": "6.2 Astra second review PASS",
+    "gitAuthorization": false,
+    "remoteCI": "NOT_RUN"
+  }
+}

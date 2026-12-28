@@ -13,6 +13,7 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
  * <p>规则直接校验，不使用冻结基线；任何新增违规都会使测试失败。</p>
  */
 @AnalyzeClasses(packages = "edu.campus.repair", importOptions = ImportOption.DoNotIncludeTests.class)
+@org.junit.jupiter.api.Tag("architecture")
 class ArchitectureTest {
 
     /**

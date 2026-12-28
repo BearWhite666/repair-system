@@ -54,10 +54,10 @@ class UserAdminControllerTest {
     @BeforeEach
     void init() {
         for (String table : List.of("user_import_job", "audit_log", "user_role", "user_profile", "user_account",
-                "college_number_sequence", "user_building_option", "user_numbering_org", "role_permission", "role")) {
+                "college_number_sequence", "user_building_option", "user_numbering_org", "role_permission", "`role`")) {
             jdbc.update("DELETE FROM " + table);
         }
-        jdbc.update("INSERT INTO role(id,code,name) VALUES(1,'ADMIN','Admin'),(2,'REPORTER','Reporter'),(3,'WORKER','Worker')");
+        jdbc.update("INSERT INTO `role`(id,code,name) VALUES(1,'ADMIN','Admin'),(2,'REPORTER','Reporter'),(3,'WORKER','Worker')");
         jdbc.update("""
                 INSERT INTO user_numbering_org(org_code,college_id,college_name,department_name,person_type)
                 VALUES ('0317','c1','College 1','Dept 1','STAFF'),('0842','c1','College 1','Dept 2','STAFF'),

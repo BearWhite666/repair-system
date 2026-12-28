@@ -1,0 +1,372 @@
+{
+  "architecture": {
+    "edu.campus.repair.ArchitectureTest": [
+      "commonLayer",
+      "configLayer",
+      "controllerLayer",
+      "entityLayer",
+      "filterLayer",
+      "mapperLayer",
+      "serviceLayer",
+      "utilLayer"
+    ]
+  },
+  "integration": {
+    "edu.campus.repair.config.AdminBootstrapMySqlIntegrationTest": [
+      "firstAdministratorUsesStaffFormatAndKeepsNumberOnRestart"
+    ],
+    "edu.campus.repair.controller.AuthMySqlIntegrationTest": [
+      "i01ValidReporterLogsIn",
+      "i02InvalidLoginsReturnSame40101",
+      "i03ReporterCannotCallAdminApi",
+      "i04FirstLoginTokenOnlyReachesPasswordChange",
+      "i05FirstLoginPasswordChangeInvalidatesInitialPassword",
+      "i06TokenAllowlistControlsAccess",
+      "s04PrivilegeMatrixAndSecurityControls"
+    ],
+    "edu.campus.repair.controller.CategoryMySqlIntegrationTest": [
+      "adminHasAllCategoryAccess",
+      "auditFailureRollsBackAndTraceMatches",
+      "concurrentWrites",
+      "deleteReferences(int)[1]",
+      "deleteReferences(int)[2]",
+      "deleteReferences(int)[3]",
+      "deleteReferences(int)[4]",
+      "enabledGuardRequiresTransaction",
+      "filterDirectory",
+      "pagingAndConflicts",
+      "referenceRaces",
+      "rolesCannotManage(String)[1]",
+      "rolesCannotManage(String)[2]",
+      "validationAndUnicode"
+    ],
+    "edu.campus.repair.controller.ReportMySqlIntegrationTest": [
+      "concurrentReplay",
+      "create",
+      "dispatchAfterCommitOnly",
+      "dispatchAutomaticallyAndNotifyOnlyAssignedWorker",
+      "dispatchDifferentTicketsCannotOverbookLastSlot",
+      "dispatchExcludesIneligibleJobs",
+      "dispatchExcludesSecondSession",
+      "dispatchNoCandidateAndTenConcurrentRequests",
+      "dispatchRacesManualClaim",
+      "dispatchRetriesWithoutOverbooking",
+      "dispatchSkipsUnmatchedPage(int)[1]",
+      "dispatchSkipsUnmatchedPage(int)[2]",
+      "dispatchSkipsUnmatchedPage(int)[3]",
+      "emergencyDoesNotEnrollOldTickets",
+      "emergencyDutyAndAccountScope",
+      "emergencyLateResultAndReviewEscalation",
+      "emergencyMergeCorrectAndLimit",
+      "emergencyPriorityAndEscalation",
+      "emergencyRestartAndConcurrentClaims",
+      "emergencyReview(String)[1]",
+      "emergencyReview(String)[2]",
+      "emergencyReview(String)[3]",
+      "emergencyReview(String)[4]",
+      "emergencyReview(String)[5]",
+      "emergencyRollbackAndOwnership",
+      "invalidInputs",
+      "localDispatchFixturesOnlyConfigureRegisteredSyntheticWorkers",
+      "options",
+      "progressAfterCreate",
+      "workerDirectoryUsesRealCountAndPageSize"
+    ],
+    "edu.campus.repair.controller.TaskMySqlCapacityTest": [
+      "twoApprovalsCompeteForLastCapacity"
+    ],
+    "edu.campus.repair.controller.TaskMySqlContractTest": [
+      "collaborationCannotCompleteOrSubmit",
+      "collaborationPhotoRevoked",
+      "collaborationScopeAndRevalidation",
+      "completionExpiresPending",
+      "managementDirectory",
+      "returnedTaskDispatchesToAnotherWorker",
+      "returnedTaskWaitsAndManualCanChooseOriginal",
+      "revokedWorkerNotificationIsOpaque",
+      "transferAndRevoke",
+      "transferRechecksCapacityAfterSubmission"
+    ],
+    "edu.campus.repair.controller.TaskV17MigrationTest": [
+      "upgradesV16ExactlyOnceAndPreservesExistingRows"
+    ],
+    "edu.campus.repair.controller.UserAdminMySqlIntegrationTest": [
+      "createSignInResetAndDisable",
+      "csvParserAllowsMoreThanOneThousandRowsAndKeepsPhysicalLines",
+      "csvReportsInvalidRowsWithoutUndoingValidRows",
+      "profileCatalogsPreserveIssuedNumberAndLegacyValues",
+      "sequenceExhaustionDoesNotSpillIntoAnotherCollege",
+      "wholeFileWith2500RowsCompletesWithOneReport"
+    ],
+    "edu.campus.repair.transport.notification.NoticeRabbitIntegrationTest": [
+      "confirmsRoutedMessagesButRejectsUnroutableMandatoryReturns",
+      "exhaustingThreeRetriesTransfersDeadBeforeConfirmingOriginalAndRejectsInvalidEnvelope",
+      "personalChatAndLegacyFeedHintsFanoutAcrossIndependentActualBrokerConnections",
+      "redeliveryAfterCommittedTerminalIntentCannotReconsumeOrDuplicate",
+      "terminalWriteFailureKeepsOriginalUntilDurableIntentAndOnlyOneDeadLetter",
+      "transientPersistenceFailureReturnsThroughRealTtlQueue"
+    ]
+  },
+  "backend": {
+    "edu.campus.repair.controller.AuthControllerTest": [
+      "adminIsNotForbiddenFromAdminArea",
+      "changePasswordInvalidatesOldPassword",
+      "firstLoginIsRestrictedToPasswordChange",
+      "loginAndMe",
+      "loginStoresTokenInAllowlist",
+      "logoutRemovesTokenFromAllowlist",
+      "logoutReturnsUnifiedResponse",
+      "nonAdminCannotAccessAdminApi(String)[1]",
+      "nonAdminCannotAccessAdminApi(String)[2]",
+      "roleGetsOwnPermissionsAndDataScope(String, DataScope, List)[1]",
+      "roleGetsOwnPermissionsAndDataScope(String, DataScope, List)[2]",
+      "roleGetsOwnPermissionsAndDataScope(String, DataScope, List)[3]",
+      "tokenMissingFromAllowlistIsRejected",
+      "wrongPasswordReturns40101"
+    ],
+    "edu.campus.repair.controller.CategoryControllerTest": [
+      "adminHasAllCategoryAccess",
+      "auditFailureRollsBackAndTraceMatches",
+      "deleteReferences(int)[1]",
+      "deleteReferences(int)[2]",
+      "deleteReferences(int)[3]",
+      "deleteReferences(int)[4]",
+      "enabledGuardRequiresTransaction",
+      "filterDirectory",
+      "pagingAndConflicts",
+      "rolesCannotManage(String)[1]",
+      "rolesCannotManage(String)[2]",
+      "validationAndUnicode"
+    ],
+    "edu.campus.repair.controller.EmergencyDutyControllerTest": [
+      "concurrentScheduleWrites",
+      "notificationOutboxIsScopedAndIdempotent",
+      "overnightOverlapVersionAndCurrentRoster",
+      "permissionsAndGapReporting"
+    ],
+    "edu.campus.repair.controller.NotificationFeedTest": [
+      "clearReadRollbackKeepsNotificationsAndAuditUnchanged",
+      "clearReadUsesReadRevisionAcrossAllPages",
+      "closedCaseCannotReplayFailedNotification",
+      "concurrentDeliveriesMaintainOneOrderedRevisionStream",
+      "concurrentReadAndClearDoNotHideNewlyRead",
+      "concurrentSupplementWaitsForConsumerBeforeCoalescing",
+      "dismissOwnedReadIsSoftAndIdempotent",
+      "emergencyHistoryUsesLiveDutyAndAdminPermission",
+      "emergencyLegacyAndFeedExcludeHiddenButKeepAudit",
+      "expiredCursorsForceFullSnapshot",
+      "feedDefaultsToTwenty",
+      "forgedAndCancelledSourceNeverCreateNotice",
+      "generationAwareReadRejectsStaleAutomaticReadAndKeepsLegacyCompatibility",
+      "hiddenSupplementOnlyReappearsOnNewBusinessEvent",
+      "leaseRecoveryLateAcknowledgementAndDuplicateAreSafe",
+      "legacyMarkReadChangesOnlyTheOwnerOnce",
+      "notificationTargetsUseTheirOwnCurrentPermissionScope",
+      "readAllSnapshotDoesNotSwallowNewerNotice",
+      "rollbackAndBoundedRetryDoNotCreateGhosts",
+      "supplementalReopenPreservesIdentityAndVersion",
+      "transferredHistoricalNoticeRedactsTicketAndOriginalKey",
+      "unreadSupplementMergeAdvancesSequenceAndPreservesNewReminder"
+    ],
+    "edu.campus.repair.controller.ProductionEmergencyControllerTest": [
+      "bothDutyWorkersCanClaimAfterBothTimeouts",
+      "concurrentCompletionAndHistoricalIsolation",
+      "concurrentRegistrationAndCompletionDoNotDeadlock",
+      "confirmationManualFallbackAndQuota",
+      "confirmedHazardClosesOnlyForActualAssigneeAndCurrentVersion",
+      "dutyEscalationHandoverAndUnclaimed",
+      "dutyScopeFiltersBeforePaging",
+      "emergencyPhotosBindPerReportAndUseLiveScope",
+      "generationAndLeaseRejectStaleResults",
+      "hardDeadlineIndependentOfBusyModelExecutor",
+      "hazardPriorityAndClaimConcurrency",
+      "humanConfirmationRaisesAlertAndStopsNoticesOnClose",
+      "legacyIsolation",
+      "manualReleasePreservesOriginalQueueAndLocation",
+      "noEmergencyPhotosReplayLegacyFingerprint",
+      "ordinaryCompletionReleasesCapacityAndIsIdempotent",
+      "photosRequireExistingAttachmentPermission",
+      "rejectsInvalidEmergencyPhotosWithoutPartialBinding",
+      "routingReviewAndLegacyOptionsNeverCloseIncidents",
+      "shiftAndHandoverBoundariesKeepOnlyAuthorizedDutyWorkers",
+      "supplementFloodCoalescesNoticesButKeepsAllEvidence",
+      "suspectedAlertsCanBeVerifiedAndShowActualDispatch",
+      "unavailablePrimaryAndBackupTimeout",
+      "unclearedHazardRemainsLinkedAfterRepair"
+    ],
+    "edu.campus.repair.controller.ProfileControllerTest": [
+      "avatarIsNormalizedReplacedAndPrivate",
+      "contactChangesOnlyAllowListedFields",
+      "invalidImageDoesNotReplaceAvatar",
+      "privateIdentityForThreeRoles"
+    ],
+    "edu.campus.repair.controller.RepairEvidenceTest": [
+      "noteAndPhotoPersistOnceWithCurrentRoleAccess",
+      "omittedOptionalEvidenceKeepsLegacyCompletion",
+      "reworkDoesNotMixOldAndNewCompletionEvidence",
+      "reworkPhotosFollowTheirOwnLog",
+      "wrongPurposeAndInvalidSecondPhotoRollbackWholeCompletion"
+    ],
+    "edu.campus.repair.controller.ReportControllerTest": [
+      "concurrentReplay",
+      "create",
+      "dispatchAfterCommitOnly",
+      "dispatchAutomaticallyAndNotifyOnlyAssignedWorker",
+      "dispatchDifferentTicketsCannotOverbookLastSlot",
+      "dispatchExcludesIneligibleJobs",
+      "dispatchNoCandidateAndTenConcurrentRequests",
+      "dispatchRacesManualClaim",
+      "dispatchRetriesWithoutOverbooking",
+      "dispatchSkipsUnmatchedPage(int)[1]",
+      "dispatchSkipsUnmatchedPage(int)[2]",
+      "dispatchSkipsUnmatchedPage(int)[3]",
+      "emergencyDoesNotEnrollOldTickets",
+      "emergencyDutyAndAccountScope",
+      "emergencyLateResultAndReviewEscalation",
+      "emergencyMergeCorrectAndLimit",
+      "emergencyPriorityAndEscalation",
+      "emergencyRestartAndConcurrentClaims",
+      "emergencyReview(String)[1]",
+      "emergencyReview(String)[2]",
+      "emergencyReview(String)[3]",
+      "emergencyReview(String)[4]",
+      "emergencyReview(String)[5]",
+      "emergencyRollbackAndOwnership",
+      "invalidInputs",
+      "options",
+      "prefillFallbackPersistsEditableTicket",
+      "progressAfterCreate",
+      "workerDirectoryUsesRealCountAndPageSize"
+    ],
+    "edu.campus.repair.controller.TaskCapacityConcurrencyTest": [
+      "twoApprovalsCompeteForLastCapacity"
+    ],
+    "edu.campus.repair.controller.TaskOperationsTest": [
+      "collaborationCannotCompleteOrSubmit",
+      "collaborationPhotoRevoked",
+      "collaborationScopeAndRevalidation",
+      "completionExpiresPending",
+      "managementDirectory",
+      "returnedTaskDispatchesToAnotherWorker",
+      "returnedTaskWaitsAndManualCanChooseOriginal",
+      "revokedWorkerNotificationIsOpaque",
+      "transferAndRevoke",
+      "transferRechecksCapacityAfterSubmission"
+    ],
+    "edu.campus.repair.controller.TicketAcceptanceTest": [
+      "activeProductionHazardContinuesAfterAutomaticAcceptance(String)[1]",
+      "activeProductionHazardContinuesAfterAutomaticAcceptance(String)[2]",
+      "activeProductionHazardContinuesAfterAutomaticAcceptance(String)[3]",
+      "batchHonorsExactDeadlineAndIsIdempotent",
+      "conflictingConcurrentCommandsHaveOneWinner",
+      "manualAndAutomaticConfirmationHaveOneWinner",
+      "outsidersCannotMutateAcceptance",
+      "parallelAutomaticScansHaveOneWinner",
+      "reporterConfirmsOnce",
+      "reworkAndAutomaticConfirmationHaveOneWinner",
+      "reworkReturnsToOriginalWorkerAndRestartsClock"
+    ],
+    "edu.campus.repair.controller.TicketChatTest": [
+      "acceptsValidImageAboveTwoMibButRejectsOverFiveMib",
+      "currentParticipationAndTerminalStateAreEnforced",
+      "detailAndTimelineRespectWorkerAndReporterScope",
+      "imagesBindOnceAndLoseAccessOnReassignment",
+      "messagesPersistAndOwnReadIsIndependentOfBell",
+      "pagedReadPreservesNewArrivalAndRollback",
+      "roleChangesAndHistoricalConversationUseTheSameParticipantDefinition"
+    ],
+    "edu.campus.repair.controller.TicketQueryTest": [
+      "activeAndHistoryPartitionBeforePaging",
+      "detail",
+      "history",
+      "list"
+    ],
+    "edu.campus.repair.controller.UserAdminControllerTest": [
+      "createSignInResetAndDisable",
+      "csvParserAllowsMoreThanOneThousandRowsAndKeepsPhysicalLines",
+      "csvReportsInvalidRowsWithoutUndoingValidRows",
+      "profileCatalogsPreserveIssuedNumberAndLegacyValues",
+      "sequenceExhaustionDoesNotSpillIntoAnotherCollege",
+      "wholeFileWith2500RowsCompletesWithOneReport"
+    ],
+    "edu.campus.repair.dev.LocalDemoSeedRunnerTest": [
+      "acceptsOnlyLocalRepairMysql",
+      "noMarkerNoRulesAcrossSupportedWorkingDirectories",
+      "repositoryRulesCoverMigrations",
+      "requiresAnExplicitRuleForEachSuccessfulMigration"
+    ],
+    "edu.campus.repair.entity.UserAccountTest": [
+      "fifthFailureLocksAndLockExpiresAtBoundary",
+      "passwordAndStatusTransitions",
+      "successClearsFailuresBeforeLock"
+    ],
+    "edu.campus.repair.service.AuthServiceTest": [
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[10]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[11]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[1]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[2]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[3]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[4]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[5]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[6]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[7]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[8]",
+      "changePasswordAppliesPolicy(long, String, String, boolean, BizCode, String)[9]",
+      "changePasswordRejectsConcurrentUpdate",
+      "currentUserIncludesProfileDisplayName",
+      "loginRejectsUnknownOrUnavailableAccount(String, boolean, AccountStatus, Instant)[1]",
+      "loginRejectsUnknownOrUnavailableAccount(String, boolean, AccountStatus, Instant)[2]",
+      "loginRejectsUnknownOrUnavailableAccount(String, boolean, AccountStatus, Instant)[3]",
+      "loginSuccessIssuesTokenAndResetsFailures",
+      "wrongPasswordCountsFailure(int, int, boolean)[1]",
+      "wrongPasswordCountsFailure(int, int, boolean)[2]"
+    ],
+    "edu.campus.repair.service.CategoryServiceTest": [
+      "adminIsSuperuser",
+      "unrelatedDatabaseErrorPropagates",
+      "validation",
+      "versionLimit",
+      "zeroRowsIsConflict"
+    ],
+    "edu.campus.repair.service.DataScopeGuardTest": [
+      "adminSeesAllTickets",
+      "reporterSeesOnlyOwnTickets",
+      "userWithoutRoleIsForbidden",
+      "workerSeesAssignedAndCoAssigned"
+    ],
+    "edu.campus.repair.service.ProductionEmergencyClassifierTest": [
+      "manualFallbackDoesNotNeedExternalConfiguration"
+    ],
+    "edu.campus.repair.service.RedisTokenStoreTest": [
+      "activeOnlyWhenUserMatches",
+      "deletesByJti",
+      "savesTokenWithJtiKeyAndTtl"
+    ],
+    "edu.campus.repair.service.ReportServiceTest": [
+      "boundaries",
+      "signature"
+    ],
+    "edu.campus.repair.service.TaskRequestFailureTest": [
+      "sanitizesDatabaseFailureButKeepsStack"
+    ],
+    "edu.campus.repair.transport.notification.NoticeSocketGatewayTest": [
+      "appliesOnlyAuthenticatedReceiversAndRejectsCallerSelectedSubscription",
+      "chatHintHasNoBusinessIdentifiersAndReachesOnlyValidOwnSessionDevices",
+      "closesRevokedSessionBeforeItCanObserveAnotherHint",
+      "malformedOrUnknownFanoutPayloadCannotBecomeAValidChatOrLegacyNoticeHint",
+      "requiresAuthenticationBeforeOtherFramesAndClosesExpiredHandshake"
+    ],
+    "edu.campus.repair.util.ChatCursorTokensTest": [
+      "expiredTokenCannotAdvanceCursor",
+      "tokenBindsExactUserTicketAndMessage"
+    ],
+    "edu.campus.repair.util.JwtUtilTest": [
+      "acceptsTokenAtExpiryInstant",
+      "acceptsTokenUntilLastSecond",
+      "carriesTokenVersionAndFirstLoginFlag",
+      "parsesIssuedClaims",
+      "rejectsTamperedToken",
+      "rejectsTokenAfterExpiry"
+    ]
+  }
+}

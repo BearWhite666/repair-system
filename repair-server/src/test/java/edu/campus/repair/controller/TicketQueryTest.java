@@ -136,9 +136,11 @@ class TicketQueryTest {
 
     /** 在独立的 H2 数据源中以十个客户端并发读取，不触碰开发库。 */
     @Test
-    @org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "progress.performance", matches = "true")
+    @org.junit.jupiter.api.Tag("special")
     @org.springframework.transaction.annotation.Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
     void performance() throws Exception {
+        org.junit.jupiter.api.Assertions.assertTrue(Boolean.getBoolean("progress.performance"),
+                "须指定 -Dprogress.performance=true");
         var pool = java.util.concurrent.Executors.newFixedThreadPool(10);
         try {
             db.update("INSERT INTO ticket(ticket_no,reporter_id,category_id,building_code,building,room,description,priority,status,"

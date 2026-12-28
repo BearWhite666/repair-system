@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import fs from 'node:fs'
-import { checkNpmScripts, checkUiCi, parseWorkflow, verifyProject } from './check-ui-ci.mjs'
+import { checkNpmScripts, checkUiCi, checkManualUi, parseWorkflow, verifyProject } from './check-ui-ci.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const fresh = () => parseWorkflow(root)
@@ -98,8 +98,36 @@ test('CI development server npm script is also protected', () => {
   assert.match(checkNpmScripts(pkg).join('\n'), /scripts\.dev/)
 })
 
-test('unused npm test:e2e script is not part of the direct npx Playwright contract', () => {
+test('system aliases may not restore the mixed suite', () => {
   const pkg = manifest()
-  delete pkg.scripts['test:e2e']
-  assert.deepEqual(checkNpmScripts(pkg), [])
+  pkg.scripts['test:e2e'] = 'playwright test'
+  assert.match(checkNpmScripts(pkg).join('\n'), /test:e2e/)
+})
+test('reject duplicate feature branch pushes', () => fails(w=>{w.on.push.branches=['**']}, /workflow triggers/))
+test('reject old mixed command', () => fails(w=>{step(w,'frontend-e2e','Run E2E').run='npx playwright test'}, /required run changed/))
+test('reject missing RabbitMQ', () => fails(w=>{delete w.jobs['frontend-e2e'].services.rabbitmq}, /missing isolated rabbitmq/))
+test('reject reduced integration selection', () => fails(w=>{step(w,'backend-integration','Run database and messaging contracts').run='mvn test -Dtest=AuthMySqlIntegrationTest'}, /mandatory command/))
+test('reject ignored result verification', () => fails(w=>{step(w,'backend-tests','Verify backend results').if=false}, /mandatory command/))
+
+test('reject ignored base synchronization failure or shallow PR checkout',()=>{
+  fails(w=>{step(w,'branch-up-to-date','Verify branch contains latest base branch').run='true'},/actual base fetch and ancestor check/)
+  fails(w=>{step(w,'branch-up-to-date','Verify branch contains latest base branch')['continue-on-error']=true},/unexpected execution override/)
+  fails(w=>{step(w,'branch-up-to-date','Checkout PR head').with['fetch-depth']=1},/actual base fetch and ancestor check/)
+})
+test('reject ignored backend/Python failures and skipped prerequisites',()=>{
+  fails(w=>{step(w,'backend-static','ArchUnit').run+=' || true'},/mandatory command/)
+  fails(w=>{step(w,'backend-tests','Set up JDK 17').if=false},/unexpected prerequisite override/)
+  fails(w=>{w.jobs['python-tests'].defaults={run:{shell:'bash {0} || true'}}},/unexpected mandatory job execution override/)
+  fails(w=>{step(w,'python-tests','Install locked Python dependencies').run='echo pass'},/mandatory command/)
+  fails(w=>{step(w,'python-static','Ruff, Mypy, and import contracts')['continue-on-error']=true},/mandatory command/)
+})
+
+test('manual workflow uses an explicit prior-acceptance base or conservative default, never comparing main to itself',()=>{
+  const workflow=parseWorkflow(root,'.github/workflows/ui-acceptance.yml')
+  assert.deepEqual(checkManualUi(workflow),[])
+  workflow.on.workflow_dispatch.inputs.base.default='origin/main'
+  assert.match(checkManualUi(workflow).join('\n'),/must not default/)
+  const freshManual=parseWorkflow(root,'.github/workflows/ui-acceptance.yml')
+  step(freshManual,'ui-acceptance','Checkout').with['fetch-depth']=1
+  assert.match(checkManualUi(freshManual).join('\n'),/full history/)
 })
