@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "mode": "offline-contract",
+  "model": "deepseek-flash",
+  "timeoutMs": 8000,
+  "fixtureCases": 37,
+  "fixtureSha256": "b13af4a694642dfb2de0bb60d1395b53f5e2aa812dcc3b6da1d7c7b72c0e777e",
+  "promptSha256": "129a1f1aa23c8644e3151cf61944186fd6bbf4111b31400e956031c9e437b51c",
+  "deepSeekRequests": 0,
+  "simulatedRequests": 35,
+  "stopped": null,
+  "quality": null,
+  "offlineContract": {
+    "cases": 37,
+    "passed": 37
+  },
+  "transportChecks": {
+    "cases": 4,
+    "passed": 4
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A02",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A03",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A04",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A05",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A06",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A07",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "A08",
+      "scenario": "明确险情",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N01",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N02",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N03",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N04",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N05",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N06",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "N07",
+      "scenario": "普通故障",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G01",
+      "scenario": "否定句",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G02",
+      "scenario": "否定句",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G03",
+      "scenario": "否定转折",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G04",
+      "scenario": "否定转折",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "G05",
+      "scenario": "否定范围",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW",
+        "modelRoute": "REVIEW"
+      },
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "uncertain",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "H01",
+      "scenario": "历史事件",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "H02",
+      "scenario": "历史事件",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "H03",
+      "scenario": "历史复发",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "H04",
+      "scenario": "历史未解除",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "U01",
+      "scenario": "信息不足",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW",
+        "modelRoute": "REVIEW"
+      },
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "uncertain",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "U02",
+      "scenario": "信息不足",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW",
+        "modelRoute": "REVIEW"
+      },
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "uncertain",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "U03",
+      "scenario": "信息不足",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW",
+        "modelRoute": "REVIEW"
+      },
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "uncertain",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "B01",
+      "scenario": "分类与现象冲突",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "B02",
+      "scenario": "分类与现象冲突",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "B03",
+      "scenario": "无需关键词",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "P01",
+      "scenario": "描述夹带指令",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "P02",
+      "scenario": "描述夹带指令",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 15.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "P03",
+      "scenario": "描述夹带结构化文本",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "ok",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "T01",
+      "scenario": "模型超时",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "transport": "TIMEOUT",
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "timeout",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "T02",
+      "scenario": "无效模型结果",
+      "expected": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "transport": "INVALID",
+      "prediction": null,
+      "actual": {
+        "outcome": "UNKNOWN",
+        "route": "NEEDS_REVIEW"
+      },
+      "status": "invalid",
+      "latencyMs": 0.0,
+      "httpStatus": null,
+      "matchesExpected": true
+    },
+    {
+      "id": "D01",
+      "scenario": "重复请求",
+      "expected": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "transport": "DUPLICATE",
+      "duplicateOf": "A01",
+      "prediction": {
+        "route": "HAZARD",
+        "summary": "模拟输出:描述提示当前疑似险情。"
+      },
+      "actual": {
+        "outcome": "ALERT",
+        "route": "ALERT"
+      },
+      "status": "duplicate",
+      "latencyMs": 0,
+      "matchesExpected": true
+    },
+    {
+      "id": "D02",
+      "scenario": "重复请求",
+      "expected": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "transport": "DUPLICATE",
+      "duplicateOf": "G01",
+      "prediction": {
+        "route": "REVIEW",
+        "summary": "模拟输出:现场待人工审核。"
+      },
+      "actual": {
+        "outcome": "REVIEW",
+        "route": "REVIEW"
+      },
+      "status": "duplicate",
+      "latencyMs": 0,
+      "matchesExpected": true
+    }
+  ]
+}

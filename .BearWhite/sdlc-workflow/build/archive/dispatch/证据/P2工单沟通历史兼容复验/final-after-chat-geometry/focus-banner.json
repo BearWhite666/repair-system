@@ -1,0 +1,261 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Development\\Lang\\node\\nvm\\nodejs\\node.exe",
+      "C:\\Development\\Projects\\repair-system\\repair-web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/notification.spec.ts",
+      "--grep",
+      "维修工详情标题程序聚焦|我的任务移除值班横幅",
+      "--workers=1",
+      "--output",
+      "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P2工单沟通历史兼容复验\\final-after-chat-geometry\\focus-banner-run",
+      "--reporter=json"
+    ],
+    "configFile": "C:\\Development\\Projects\\repair-system\\repair-web\\playwright.config.ts",
+    "rootDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Development/Projects/repair-system/.BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/focus-banner-run",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P2工单沟通历史兼容复验\\final-after-chat-geometry\\focus-banner-run",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "snapshotDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5206",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "notification.spec.ts",
+      "file": "notification.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T13:34:50.788Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-bc8eccb48ffba73c7908",
+          "file": "notification.spec.ts",
+          "line": 1450,
+          "column": 3
+        },
+        {
+          "title": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T13:34:55.622Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-fbd9763a8c9e55a45dd0",
+          "file": "notification.spec.ts",
+          "line": 1450,
+          "column": 3
+        },
+        {
+          "title": "我的任务移除值班横幅但保留值班和关联险情 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2270,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T13:34:57.649Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-0aab20a5407fecffda69",
+          "file": "notification.spec.ts",
+          "line": 1473,
+          "column": 3
+        },
+        {
+          "title": "我的任务移除值班横幅但保留值班和关联险情 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2975,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T13:34:59.933Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-14d905a411e6a9fa611e",
+          "file": "notification.spec.ts",
+          "line": 1473,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T13:34:48.556Z",
+    "duration": 14849.175999999998,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -563,6 +563,7 @@ onMounted(load)
 </template>
 
 <style scoped src="./directory.css"></style>
+<style scoped src="./admin-segments.css"></style>
 
 <style scoped>
 .tools :deep(.el-input__wrapper) {

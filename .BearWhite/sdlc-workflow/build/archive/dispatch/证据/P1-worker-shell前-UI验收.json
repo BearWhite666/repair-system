@@ -1,0 +1,2620 @@
+{
+  "version": 2,
+  "feature": "dispatch",
+  "status": "PASS",
+  "recordedAt": "2026-12-27T10:32:50.982055+00:00",
+  "sources": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/功能设计.md",
+      "sha256": "65aeca6ca97126cae7c5fbbd61474c8711981e019bd40bb8afbb40521de2661e"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/界面改版-实施基线.md",
+      "sha256": "17d0799180cf86609275e63d65a2bac5ebbb0736c09214ce63135c22a4e3522f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/界面统一-实施记录.md",
+      "sha256": "6b9d0a76936660aa9ad51f6c4abaa3c8b71e3b6826bc9c98e7fd5a0b19f8990b"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/维修工配置改版草稿/共用目录布局.md",
+      "sha256": "e7e77f53c039601d4a192efe4f3736a570dacad35d6293f3cb06bb8887fd6811"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/维修工配置改版草稿/实施确认.md",
+      "sha256": "e3742c46b05b0bf6d2381cb205cdf4388d6050449b8d6b634cd7e94bdc6a7755"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/维修工配置改版草稿/批量栏-原位切换.md",
+      "sha256": "13d304dccff5d7867a14e7ca7419d4747ed18e4b563360daacf62d27b4aaf36f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/维修工配置改版草稿/批量编辑方案.md",
+      "sha256": "c70d0dd7b19c05c35f5cf8192c5ed9ee9ef7b53ab0bf499f0976591964fdf097"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/维修工配置改版草稿/技能多选-实施确认.md",
+      "sha256": "b3cf3c26cfb1d3806cc16957b0044038cb8498d6425898eefc302d824b46ec98"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/维修工配置改版草稿/设计方案.md",
+      "sha256": "ffc0b153d096b24df8542098ca631fd7fba864b89a305f1ff7c443113c6fb5fc"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/共用目录布局复测.json",
+      "sha256": "ccb4b6a06a0effe4076937b6eea97d72ce69d50f06752672b2723e7a73a56e59"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/名单分页复测.json",
+      "sha256": "44c621432677996087b906ab8ef4891cf885c70b11929afed5183d587b1f8091"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/批量栏原位切换复测.json",
+      "sha256": "2e59ab3b5bccdab69f70a4bfd3833d00ecaa37ca551b39e6ba7a6732509915ed"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/批量覆盖复测.json",
+      "sha256": "7f30e6a458ba91898b03d63b83f5ab05873512a2ef49e9018d6c6e40e94b17f3"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/技能下拉边界复测.json",
+      "sha256": "c7084c12a4ff9916ea3b031e28c4e8ae21407a2fe9794587f5f0a7dedda076b0"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/技能多选复测.json",
+      "sha256": "b8d4e84ba0ce56b52d1cae8af331612894aca5120a219a2e18bf54de8e3e64da"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/技能面板搜索复测.json",
+      "sha256": "c6d86fc5405b2f08c3453d730cdfa41f50894d91d4266d6f1ad2bd3c0b9df26d"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/滑块统一复测.json",
+      "sha256": "c6fd7102ee0a98316640ce254cf3bfbd20fcbf1cf9a6ae1017c014c8df11d969"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/组件统一复测.json",
+      "sha256": "36c40e9e77d07e0c8e00e9c3ef27eb3ef6388deb075ba454286752be0b2897ea"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/维修工配置复测.json",
+      "sha256": "aa4957536f102c961d745dcd8326109320eb8867fd2fc63eb7fb53f5b403cfe7"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/险情浏览器联调.json",
+      "sha256": "68f3a3b0efcb48047cb2f99b4f6530fa44200a9fe9671cec6ee6e1d4bb803dbe"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/险情处理-交互对照稿.html",
+      "sha256": "368a2f3c3380dabbcc7cd2de0551e9fb581b5d7337d2c5c096655ce0dd702221"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/ui/design.md",
+      "sha256": "97635dfbb81b1a03d1302535db3b57348f5aa5f21be9317a95ed711f9ab9e7f0"
+    },
+    {
+      "path": "docs/pending-specs/AdminDirectoryLayout.md",
+      "sha256": "00d90cc671b46db4a902805ecbde308d19e3de3715c5422133fedd0289965200"
+    },
+    {
+      "path": "docs/pending-specs/AdminEmptyState.md",
+      "sha256": "b7beb2e763c6107568aaaf0b95548c3ba9237aa5af66e77b3054bd957ab57ad5"
+    },
+    {
+      "path": "docs/pending-specs/AdminHeader.md",
+      "sha256": "30a02c05376d9e60feabc20f6224ed772334d637dd32dfcb31e332179d504c8e"
+    },
+    {
+      "path": "docs/pending-specs/AdminLayout.md",
+      "sha256": "5d6547f6e73e963736c5948c7dc5e9a43bfd2fb46c5e69d3eab96157c15c1298"
+    },
+    {
+      "path": "docs/pending-specs/AdminPage.md",
+      "sha256": "ba8cccf35a5abc64b4c85e2e8f2f6df777bab7ba8851561fafed5e1712aa23ab"
+    },
+    {
+      "path": "docs/pending-specs/BuildingTreeSelect.md",
+      "sha256": "7a14ef38ea7c3393c270af6b1adb42e414d4cfb5f1e0360c32b5fd70097523b4"
+    },
+    {
+      "path": "docs/pending-specs/NoticeList.md",
+      "sha256": "d9b5e6bcd5fe70358f871ade5a7a01f0e31fc1116a44947ce9fa35bdba27b21e"
+    },
+    {
+      "path": "docs/pending-specs/OrderRow.md",
+      "sha256": "b16825f371e20cdf2cb2d6e8485c688d6410353ad448867ef7fa673c87af6c71"
+    },
+    {
+      "path": "docs/pending-specs/UserLayout.md",
+      "sha256": "ac6bb807e97dd59fbd33161807f7519fb81d52a51ff6d5f049823fd1beac165f"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "1a85b657f4de77e96e55932c54d656b2e994301aa8303a21739d219accfd9ea6"
+    },
+    {
+      "path": "repair-web/e2e/dispatch.spec.ts",
+      "sha256": "f12d7f977ef52a34d701f84239eadd8eecb1ec59ab27ae12d4abe8273da96fbb"
+    },
+    {
+      "path": "repair-web/e2e/emergency-browser.mjs",
+      "sha256": "a5c2d7b904518cb29ee3bc049ccf064722a33d75dcfb72e5aa7fdf4fd0f15700"
+    },
+    {
+      "path": "repair-web/e2e/production-emergency.spec.ts",
+      "sha256": "9bf0ef7493be7d33eaab3f1348c5196b22aa5e1a541ebfc60478472777b2981a"
+    },
+    {
+      "path": "repair-web/e2e/progress.spec.ts",
+      "sha256": "322f6e43d07a76b45d9c85d0350f299f607494ee3461c00f825a92074fe2cbc8"
+    },
+    {
+      "path": "repair-web/e2e/report.spec.ts",
+      "sha256": "27d7995ab34d528e01205096c80c2dfd0a969bfc90e1f0e465c9a6f77e6bf32e"
+    },
+    {
+      "path": "repair-web/playwright.config.ts",
+      "sha256": "ce4fc9a924363905e451e3b1357b67823e313812b8d9d07e63a0171c832aa50c"
+    },
+    {
+      "path": "repair-web/src/api/dispatch.ts",
+      "sha256": "e33911ad2627837ab3f66c17e1f907f103a51f273852da244f1383d84802a1bb"
+    },
+    {
+      "path": "repair-web/src/api/emergencies.ts",
+      "sha256": "bbc1b00032000bf49d146b46aaf84039b0198e59596b022e17a1e0417ff1850f"
+    },
+    {
+      "path": "repair-web/src/api/productionEmergencies.ts",
+      "sha256": "13243c5eed80afcaec63f1116f59430999d60eb58c997d60478ce9d0944b4b77"
+    },
+    {
+      "path": "repair-web/src/components/AdminDialogHeading.vue",
+      "sha256": "856498cada98978626ae82e339d5c9b5c53141a1590247d7d61a7f58cfddbea3"
+    },
+    {
+      "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "sha256": "6a91d09f92e01b021d92f5d53a1f495c87cb2cfedfe934e70089b0a5b5af4ca8"
+    },
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "repair-web/src/components/AdminHeader.vue",
+      "sha256": "422cb644c1c62876cd2828f90d5d824af6f8c629c41e52c2c37c470ff0bbc89d"
+    },
+    {
+      "path": "repair-web/src/components/AdminPage.vue",
+      "sha256": "210b5398463f2340e181fa9aa1486a12c81b015e3c90d9355c8a95e0ad2af8fc"
+    },
+    {
+      "path": "repair-web/src/components/BuildingTreeSelect.vue",
+      "sha256": "58507c00178f89eb1ab2e7d190cf89d38d60f9e13e748a4bb64c6baaae8eb649"
+    },
+    {
+      "path": "repair-web/src/components/DirectorySelect.vue",
+      "sha256": "cd31774e4a324469d3e471c5c1271256fef633ee6ebb75ffbca07b2a33db0287"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "sha256": "37e781f09956555eb96cbbb84ec5f66b9494c543abc819e773c341806ad59998"
+    },
+    {
+      "path": "repair-web/src/components/ThemeToggle.vue",
+      "sha256": "64850b62f38c59113ec72c3acf4a8a7fc79f6c1fad06ec677f34e20742213ecb"
+    },
+    {
+      "path": "repair-web/src/components/UserAvatar.vue",
+      "sha256": "a0044e1237981c44f275dcc9254596edef525b81470067c4b6484a46b3020cf0"
+    },
+    {
+      "path": "repair-web/src/router/guard.ts",
+      "sha256": "fd12ad1b505c83fd7ca347a52d79cbae54b0664677f8daccdaf3287dd000e5d0"
+    },
+    {
+      "path": "repair-web/src/router/index.ts",
+      "sha256": "07471f273b33763604e8b9e9b9eefbd3611e25a6ab74c17c4a3c39d85e2b738f"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "4895df840240ebde00acaf4fcfb25a14509f8112738942f2478d68b25ff85815"
+    },
+    {
+      "path": "repair-web/src/views/EmergencyEntryView.vue",
+      "sha256": "cab122ea92e02ef6468dc7d2803c74e447326ffefe7a52802e7217f2c512fa1a"
+    },
+    {
+      "path": "repair-web/src/views/EmergencyView.vue",
+      "sha256": "d6e2127a3f8c93de1e551355fa5770fe5473c3ade52593e4418acce14b02a15d"
+    },
+    {
+      "path": "repair-web/src/views/ProductionEmergencyView.vue",
+      "sha256": "1a2abc4d1f5484e15d3ff40796ecbdd5c3ca001af0e6ae0ff563f87080f28f34"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "8f7f262fab94eb301a06625dc2d2c916d2d2a4a771dda8ffbd82987b3eb576c5"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "sha256": "0de08f6657e23da2aea3b896b242be68a13e941b472ddb24c0a6557a5b916d1f"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "sha256": "010d876f6eb2fdad0a962ba9a54fb9b083ef02a3a9b460e1a28cb2e06a90ae2f"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminLayout.vue",
+      "sha256": "8944d1a95ece100b820911ffacf423cd1d2c8c1eaf86e4877d206abcea46ccc0"
+    },
+    {
+      "path": "repair-web/src/views/admin/admin-segments.css",
+      "sha256": "f1a518259718057354462c5723ff0bebdb5ee3f01af177710aba3fbc9d7962a0"
+    },
+    {
+      "path": "repair-web/src/views/admin/directory.css",
+      "sha256": "f0abc496c5f1329e6b8a528e80401944c196b4feca4dacfb37c75a49baa91c5b"
+    },
+    {
+      "path": "repair-web/src/views/user/OrderRow.vue",
+      "sha256": "b6e1e05c2d18bfc79665cd51645d910091c4b63bfd0441730d9dfa7fb24eeaea"
+    },
+    {
+      "path": "repair-web/src/views/user/ReportView.vue",
+      "sha256": "9640c4d1463af9ba5153d148049510ea0e5c3ee5e4c4f042d706e54f7572d8e4"
+    },
+    {
+      "path": "repair-web/src/views/user/UserLayout.vue",
+      "sha256": "250b50f686fe4bbbf1f26733a2831e528e6ca9c6a6353ebdfb23a1e4dda2f644"
+    },
+    {
+      "path": "repair-web/src/views/user/UserOrdersView.vue",
+      "sha256": "fb50e2a4390d87abb6a5b41ef3f0f85174170b61e8b863fad49acdef3f46077f"
+    },
+    {
+      "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "sha256": "227cde5d1ffd1cbf43a5eeb8c70366a2e755f78317f2de561d72c9f6a2e600fd"
+    },
+    {
+      "path": "repair-web/vite.config.ts",
+      "sha256": "48d501cbf0ee45ab265e3dfae9c4bc747cbb39fc9a6afd0886f6c61c1811d25b"
+    },
+    {
+      "path": "repair-web/src/components/NotificationCenter.vue",
+      "sha256": "d901f938823574d1c1e1c5813403d24ba718256048f7041ac336390b2df2064c"
+    },
+    {
+      "path": "docs/pending-specs/NotificationCenter.md",
+      "sha256": "a4c03d948c39e58256210d0e2cccaec72e6e842d48ffd2b0dbcf3e2a6b5180a0"
+    },
+    {
+      "path": "repair-web/src/api/http.ts",
+      "sha256": "13fab1e9be5f84ea7902f18a21915faace23b84080baee7e439325e5ca14f487"
+    },
+    {
+      "path": "repair-web/src/api/notification.ts",
+      "sha256": "9c110a214c2e4019b3ff78741521e446423b10bc1196cd5805edb146470358d9"
+    },
+    {
+      "path": "repair-web/src/stores/notificationFeed.ts",
+      "sha256": "bdbb2ae3147782551bfe56dd2dbf41c8cab63e47827c06cf1344f160e778a62f"
+    },
+    {
+      "path": "repair-web/src/stores/notifications.ts",
+      "sha256": "90d7613e051f9060f3a42bad08f6f8fde98a8345039137bd7d675a82cedb56fe"
+    },
+    {
+      "path": "repair-web/src/components/notificationTargets.ts",
+      "sha256": "368d77429b13bd2d4e0565388f6b3c38bb865c2a7071f057ac8ca8a285db683c"
+    }
+  ],
+  "design": {
+    "mode": "design-change",
+    "baseline": [
+      ".BearWhite/sdlc-workflow/ui/baseline/account.html",
+      ".BearWhite/sdlc-workflow/ui/design.md"
+    ],
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/界面改版-实施基线.md",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/新版复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/界面统一-实施记录.md",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/组件统一复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/维修工配置改版草稿/实施确认.md",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/维修工配置复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/维修工配置改版草稿/技能多选-实施确认.md",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/技能多选复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/技能面板搜索复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/技能下拉边界复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/名单分页复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/维修工配置改版草稿/批量编辑方案.md",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/批量覆盖复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/功能设计.md",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/正式险情浏览器验证.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/维修完成险情联动验证.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/险情处理记录时间轴复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/调度共享空状态复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/派单记录紧凑布局复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/派单匹配依据原型复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/派单通知紧凑浮层复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/管理员统一通知模态复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/全部通知合并精简复测.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0窄屏修复复验/playwright-results.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+    ],
+    "approval": [
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/B1原始实施基线.md",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/界面改版-实施基线.md"
+    ]
+  },
+  "automation": [
+    {
+      "kind": "style",
+      "passed": true,
+      "command": "node scripts/check-ui-token-styles.mjs; npm run stylelint -- --ignore-disables; npm run lint",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/token.log",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/stylelint.log",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/lint.log",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/static-result.json"
+      ]
+    },
+    {
+      "kind": "unit",
+      "passed": true,
+      "command": "npm run test:unit",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/vitest.log",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/static-result.json"
+      ]
+    },
+    {
+      "kind": "browser",
+      "passed": true,
+      "command": "UI_EVIDENCE_ORIGIN/E2E_BASE_URL=5198 中间轮与 5199 最终精准回归; VITE_API_TARGET=http://127.0.0.1:1 node scripts/collect-ui-evidence.mjs / node scripts/collect-role-workspace-evidence.mjs / Playwright e2e (see per-suite results)",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.mjs",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/execution-summary.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-before.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-after.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/ui-reuse-evidence.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/old-dispatch.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/old-emergency.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/old-report-progress.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史兼容复验.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat-initial.mjs",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat.mjs",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/rerun/view-mark-compat.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/execution-summary.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/source-before.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/source-after.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/ui-reuse-evidence.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/old-dispatch.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/old-emergency.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/old-report-progress.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看标读历史复验.json"
+      ]
+    }
+  ],
+  "reuse": {
+    "passed": true,
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史兼容复验.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/ui-reuse-evidence.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看标读历史复验.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/ui-reuse-evidence.json"
+    ],
+    "components": [
+      {
+        "name": "UserAvatar",
+        "path": "repair-web/src/components/UserAvatar.vue",
+        "action": "直接复用",
+        "reason": "调度候选人、用户列表及最近派单记录真实复用统一头像；历史使用小尺寸。",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+          "repair-web/src/views/admin/AdminLayout.vue"
+        ],
+        "spec": "design.md §8.14",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "DirectorySelect",
+        "path": "repair-web/src/components/DirectorySelect.vue",
+        "action": "直接复用",
+        "reason": "保持已验收的交互和主题。",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue"
+        ],
+        "spec": "design.md §8.2",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "AdminPage",
+        "path": "repair-web/src/components/AdminPage.vue",
+        "action": "直接复用",
+        "reason": "保持已验收的交互和主题。",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "repair-web/src/views/EmergencyView.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue"
+        ],
+        "spec": "docs/pending-specs/AdminPage.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "AdminEmptyState",
+        "path": "repair-web/src/components/AdminEmptyState.vue",
+        "action": "抽离复用",
+        "reason": "正式险情、调度空卡及统一通知列表复用同一空状态。",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue",
+          "repair-web/src/components/NoticeList.vue"
+        ],
+        "spec": "docs/pending-specs/AdminEmptyState.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "AdminLayout",
+        "path": "repair-web/src/views/admin/AdminLayout.vue",
+        "action": "直接复用",
+        "reason": "保持已验收的交互和主题。",
+        "consumers": [
+          "/admin/dispatch",
+          "/admin/dispatch/workers",
+          "/admin/emergencies",
+          "/admin/dispatch/duty"
+        ],
+        "spec": "docs/pending-specs/AdminLayout.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "BuildingTreeSelect",
+        "path": "repair-web/src/components/BuildingTreeSelect.vue",
+        "action": "直接复用",
+        "reason": "保持已验收的交互和主题。",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchWorkersView.vue"
+        ],
+        "spec": "docs/pending-specs/BuildingTreeSelect.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "AdminDialogHeading",
+        "path": "repair-web/src/components/AdminDialogHeading.vue",
+        "action": "直接复用",
+        "reason": "保持已验收的交互和主题。",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+          "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+          "repair-web/src/views/admin/AdminLayout.vue",
+          "repair-web/src/components/NotificationCenter.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue",
+          "repair-web/src/components/AdminHeader.vue"
+        ],
+        "spec": "design.md §8.8",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "AdminDirectoryLayout",
+        "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+        "action": "直接复用",
+        "reason": "与用户管理共用标题、选中栏、表格外框和分页。",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchWorkersView.vue"
+        ],
+        "spec": "docs/pending-specs/AdminDirectoryLayout.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "NotificationCenter",
+        "path": "repair-web/src/components/NotificationCenter.vue",
+        "action": "直接复用",
+        "reason": "现有角色工作区真实复用统一铃铛、模态和通知反馈。",
+        "consumers": [
+          "repair-web/src/views/worker/WorkerTasksView.vue",
+          "repair-web/src/views/user/UserLayout.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue",
+          "repair-web/src/components/AdminHeader.vue"
+        ],
+        "spec": "docs/pending-specs/NotificationCenter.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "OrderRow",
+        "path": "repair-web/src/views/user/OrderRow.vue",
+        "action": "直接复用",
+        "reason": "保持已验收的交互和主题。",
+        "consumers": [
+          "repair-web/src/views/user/UserOrdersView.vue"
+        ],
+        "spec": "docs/pending-specs/OrderRow.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "UserLayout",
+        "path": "repair-web/src/views/user/UserLayout.vue",
+        "action": "直接复用",
+        "reason": "保持已验收的交互和主题。",
+        "consumers": [
+          "/user/orders/:id?",
+          "/user/report"
+        ],
+        "spec": "docs/pending-specs/UserLayout.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "EmergencyView",
+        "path": "repair-web/src/views/EmergencyView.vue",
+        "action": "直接复用",
+        "reason": "保留独立演练视图，只在演练构建挂载。",
+        "consumers": [
+          "repair-web/src/views/EmergencyEntryView.vue"
+        ],
+        "spec": "design.md §8.8",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "ProductionEmergencyView",
+        "path": "repair-web/src/views/ProductionEmergencyView.vue",
+        "action": "直接复用",
+        "reason": "管理端与值班岗复用正式险情处理页面。",
+        "consumers": [
+          "repair-web/src/views/EmergencyEntryView.vue"
+        ],
+        "spec": "design.md §8.8",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "AdminHeader",
+        "path": "repair-web/src/components/AdminHeader.vue",
+        "action": "直接复用",
+        "reason": "原管理顶栏现承载唯一通知模态，仍保留导入功能。",
+        "consumers": [
+          "repair-web/src/views/admin/AdminLayout.vue"
+        ],
+        "spec": "docs/pending-specs/AdminHeader.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "NoticeList",
+        "path": "repair-web/src/components/NoticeList.vue",
+        "action": "抽离复用",
+        "reason": "三端 NotificationCenter 统一承载紧凑通知列表，保留同一阅读与角色跳转语义。",
+        "consumers": [
+          "repair-web/src/components/NotificationCenter.vue"
+        ],
+        "spec": "docs/pending-specs/NoticeList.md",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      },
+      {
+        "name": "ThemeToggle",
+        "path": "repair-web/src/components/ThemeToggle.vue",
+        "action": "直接复用",
+        "reason": "保持已验收的交互和主题。",
+        "consumers": [
+          "repair-web/src/views/user/UserLayout.vue",
+          "repair-web/src/components/AdminHeader.vue"
+        ],
+        "spec": "design.md §8.10",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json"
+        ]
+      }
+    ],
+    "libraryUsage": {
+      "repair-web/src/views/admin/AdminDispatchView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/views/admin/AdminDispatchWorkersView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElPopover",
+        "element-plus:ElButton",
+        "element-plus:ElCheckbox",
+        "element-plus:ElDialog",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/views/worker/WorkerTasksView.vue": [
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElRadio",
+        "element-plus:ElRadioGroup",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/views/user/UserOrdersView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElInput",
+        "element-plus:ElSkeleton",
+        "element-plus:ElTag",
+        "element-plus:ElOption",
+        "element-plus:ElSelect",
+        "element-plus:ElDatePicker",
+        "element-plus:ElConfigProvider"
+      ],
+      "repair-web/src/views/user/ReportView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElAlert",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElForm",
+        "element-plus:ElFormItem",
+        "element-plus:ElInput",
+        "element-plus:ElRadioGroup",
+        "element-plus:ElTag",
+        "element-plus:ElOption",
+        "element-plus:ElRadioButton",
+        "element-plus:ElSelect",
+        "element-plus:ElUpload"
+      ],
+      "repair-web/src/views/admin/AdminEmergencyDutyView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElCheckbox",
+        "element-plus:ElCheckboxGroup",
+        "element-plus:ElDialog",
+        "element-plus:ElInput"
+      ],
+      "repair-web/src/components/DirectorySelect.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElPopover"
+      ],
+      "repair-web/src/components/AdminEmptyState.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/views/admin/AdminLayout.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElDrawer",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownItem",
+        "element-plus:ElDropdownMenu",
+        "element-plus:ElTooltip"
+      ],
+      "repair-web/src/components/BuildingTreeSelect.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElPopover"
+      ],
+      "repair-web/src/components/AdminDialogHeading.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/AdminDirectoryLayout.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElPagination"
+      ],
+      "repair-web/src/components/NotificationCenter.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog"
+      ],
+      "repair-web/src/views/user/OrderRow.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/views/user/UserLayout.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownItem",
+        "element-plus:ElDropdownMenu"
+      ],
+      "repair-web/src/views/EmergencyView.vue": [
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElInput",
+        "element-plus:ElTag",
+        "element-plus:ElOption",
+        "element-plus:ElSelect"
+      ],
+      "repair-web/src/views/ProductionEmergencyView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownItem",
+        "element-plus:ElDropdownMenu",
+        "element-plus:ElImage",
+        "element-plus:ElImageViewer",
+        "element-plus:ElInput"
+      ],
+      "repair-web/src/components/AdminHeader.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog"
+      ],
+      "repair-web/src/components/NoticeList.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton"
+      ],
+      "repair-web/src/components/ThemeToggle.vue": [
+        "@iconify/vue:Icon"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "route": "/admin/dispatch",
+      "source": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "reference": {
+        "reason": "沿用管理端基准的固定导航、标题、表格和弹窗。 分段控件复用用户管理样式。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/界面改版-实施基线.md",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/新版复测.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/组件统一复测.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/滑块统一复测.json"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "按原页面合同重拍及回归现有结构和共享交互；用户视觉接受单独记录，未复用旧图冒充当前实拍。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "states": [
+        "default",
+        "no-candidate",
+        "candidates",
+        "history",
+        "dark",
+        "empty",
+        "history-expanded",
+        "notifications",
+        "notifications-read"
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/queue-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/queue-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/queue-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/queue-320.png"
+        ],
+        "no-candidate": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/no-candidate-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/no-candidate-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/no-candidate-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "candidates": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/candidates-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/candidates-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/candidates-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "history": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/history-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/history-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/history-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "dark": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/candidates-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "empty": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/empty/empty-dispatch-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/empty/empty-dispatch-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "history-expanded": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/history/history-expanded-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/history/history-expanded-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "notifications": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-open-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-open-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat.json"
+        ],
+        "notifications-read": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-read-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-read-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/queue-1440.png",
+          "sha256": "b57ec0d5e459b742b9f1b1cdbca1407fd607c6a4504866d5586bc4b95f492eab"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/queue-768.png",
+          "sha256": "8fa5c8792b6acdb2e2394c25002a4512e684ca5093eed8dc30f638f7406841ad"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/queue-390.png",
+          "sha256": "9905b0114e77981583c73c3b839e33d031536e4e089d280d7a9d55a4ed7d9f00"
+        },
+        {
+          "state": "no-candidate",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/no-candidate-1440.png",
+          "sha256": "703b0f4d42657ad84ea34b3be9fd7a31486df0481adfc284facf810820a12153"
+        },
+        {
+          "state": "no-candidate",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/no-candidate-768.png",
+          "sha256": "e21a507e7998ea11948e558e0116ae9d497bc7a0c8f65514f6f3071b5a667ecd"
+        },
+        {
+          "state": "no-candidate",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/no-candidate-390.png",
+          "sha256": "19704af2c13494835eb27814bd97578bbf751965018212264f8e2f2e3ea07739"
+        },
+        {
+          "state": "candidates",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/candidates-1440.png",
+          "sha256": "8ed38b43ccc104d83f044f2cef9eb9dbeeb0a331ef24b5d44b3eaa1fffbe9010"
+        },
+        {
+          "state": "candidates",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/candidates-768.png",
+          "sha256": "e4973f1183520159b367344f55705403cde4f22202f54b664c3da38829a54620"
+        },
+        {
+          "state": "candidates",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/candidates-390.png",
+          "sha256": "2d8bd7f673b3198c1152aefa8f6a568485a8101e665c7a3a9fecdb7b62ab1e6d"
+        },
+        {
+          "state": "history",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/history-1440.png",
+          "sha256": "a54da21f8b7bbaff66c2299db43d3b952a40162adc4a65e3832b75c47687f24b"
+        },
+        {
+          "state": "history",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/history-768.png",
+          "sha256": "df7300d64f0410fa39893ef65302adb8216d8487bc063436aee944d17619b272"
+        },
+        {
+          "state": "history",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/history-390.png",
+          "sha256": "ce20ab235264f0a46f81913007c9b4fc061cd8ccc18995cd3adfa871eeb38257"
+        },
+        {
+          "state": "dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/candidates-dark-1440.png",
+          "sha256": "2a7899cbaa74d25e318e975906141ee8100fcca91712d8f41a15236a0e182cb1"
+        },
+        {
+          "state": "empty",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/empty/empty-dispatch-1440.png",
+          "sha256": "551aa5f495c5f4e1c52e2bb1b9a0a4b5abf1c43de3dd585bea12c7155838bd75"
+        },
+        {
+          "state": "empty",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/empty/empty-dispatch-390.png",
+          "sha256": "4c4672caa17a6b2ffdfb6e43bb88f06d9a3312e86c2a01bbb9cf0df6c0c0a9a9"
+        },
+        {
+          "state": "history-expanded",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/history/history-expanded-1440.png",
+          "sha256": "1dc3cee6dba13f7d8fb79610eda68f13d7e0eee163ce5d69dd7ee5dae5a2c2d3"
+        },
+        {
+          "state": "history-expanded",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/history/history-expanded-390.png",
+          "sha256": "db39d1ea750888bbb95fd50ed8be79377c8f79a57974160be9253513c32b173e"
+        },
+        {
+          "state": "notifications",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-open-1440.png",
+          "sha256": "20477d5e017aa2d599a0af8876d4465d4f2f13c39b20e834f00b14f6ecba9eac"
+        },
+        {
+          "state": "notifications",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-open-390.png",
+          "sha256": "7b1b66b7c8c4e0ac2ce18105353693162042d3fe8a62d7b7c0c1492811e7df2b"
+        },
+        {
+          "state": "notifications-read",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-read-1440.png",
+          "sha256": "f93d8df0cce2187abbb0a91d6148182c7b275534b7652c86ee582996b5e1c9f2"
+        },
+        {
+          "state": "notifications-read",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-read-390.png",
+          "sha256": "c37d4007ba2d7e1c8107d72388169c83145a8b273c1297625b2a6b29dff26cd4"
+        }
+      ],
+      "responsiveExtra": [
+        {
+          "state": "default",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/queue-320.png",
+          "sha256": "c346bf6c54e53a70bb7a300092460487225a00d166b2f1ec3e8fda6292df2986"
+        },
+        {
+          "state": "no-candidate",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/no-candidate-320.png",
+          "sha256": "e7e9526a2e1dad31202e26f5e9f3854963c7e8a5af3a9ce13645b9d965528ca4"
+        },
+        {
+          "state": "candidates",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/candidates-320.png",
+          "sha256": "ff647a8f4d9ca448d4aab1c0188a7a0f56abd6bc59a024fad26068ade6e432d3"
+        },
+        {
+          "state": "history",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/history-320.png",
+          "sha256": "3cfaf729316110294c0c065b11dac3516b9d5f2b61589474c77830041f457f19"
+        },
+        {
+          "state": "empty",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/空态/empty-dispatch-320.png",
+          "sha256": "f7ac890c9cae9172270dcddb656a9656c2368f2ef609da71d9ee60edbbee8d6b"
+        },
+        {
+          "state": "history-expanded",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/历史/history-expanded-320.png",
+          "sha256": "4d6539418eb6a8a8540ce37b233ab8e366b4b8636f1f0af45864fdc1f6f80b39"
+        },
+        {
+          "state": "notifications",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-open-320.png",
+          "sha256": "c1d6e31824a7d824174ae95cf2d271e259d63cfc7b1a5a9a31cf6c43dfd82a59"
+        },
+        {
+          "state": "notifications-read",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/notice/notice-read-320.png",
+          "sha256": "4044f67066e3ab0b5dd24f5801b552abb70b4b4f6a7f5a4f91644b6f0595367a"
+        }
+      ]
+    },
+    {
+      "route": "/admin/dispatch/workers",
+      "source": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "reference": {
+        "reason": "现有用户管理目录布局 AdminDirectoryLayout；仅表格列和操作由维修工页面提供。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/共用目录布局复测.json",
+          ".BearWhite/sdlc-workflow/ui/baseline/account.html",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/批量栏原位切换复测.json"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "按原页面合同重拍及回归现有结构和共享交互；用户视觉接受单独记录，未复用旧图冒充当前实拍。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "states": [
+        "default",
+        "selected",
+        "edit",
+        "skills-open",
+        "batch-review",
+        "batch-result"
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-directory-unselected-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-directory-unselected-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-directory-unselected-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-directory-unselected-320.png"
+        ],
+        "selected": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-directory-shared-selected-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-directory-shared-selected-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-directory-shared-selected-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "edit": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-setup-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-setup-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-setup-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "skills-open": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-skills-open-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-skills-open-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-skills-open-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "batch-review": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-batch-review-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-batch-review-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "batch-result": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-batch-result-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-batch-result-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-directory-unselected-1440.png",
+          "sha256": "26f8483a6a35732ef4f947fb590bbee605f181a65b775714b0046365f00fd4ca"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-directory-unselected-768.png",
+          "sha256": "94bca1cd89f5e800f9040ccd736ab669f80e2060c2eed4ff24989f4dfd0b3b78"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-directory-unselected-390.png",
+          "sha256": "947ad7eba9f2a463e34b819143c01a08005d9c4914b7ca000df50121aa1f9b9a"
+        },
+        {
+          "state": "selected",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-directory-shared-selected-1440.png",
+          "sha256": "e2c9b268b8f4c429dfb2b48df35d83cdc0a24256d50d995390b1d1af5a560640"
+        },
+        {
+          "state": "selected",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-directory-shared-selected-768.png",
+          "sha256": "187fe30a2f3acd871d0ebf9d0d39f1a24f695ec9fb8af5777b0f9c92ec7eb276"
+        },
+        {
+          "state": "selected",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-directory-shared-selected-390.png",
+          "sha256": "34fc33c06e1b7ddcb89252dd78c57022979f14a7daaf0cc7f21234a804398585"
+        },
+        {
+          "state": "edit",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-setup-1440.png",
+          "sha256": "4ee204d84e14aa2a8cfc8a45fec3e6653346379d669e77fd3833323cbc5218e2"
+        },
+        {
+          "state": "edit",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-setup-768.png",
+          "sha256": "08a6052543cc3bb4eebd3f40e9050bc84fbff369e331cff435426eb9d64a7629"
+        },
+        {
+          "state": "edit",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-setup-390.png",
+          "sha256": "b3afecf340298ab6488b0b6d4a11e45c57ca44892787948f6219d8b2e27e2555"
+        },
+        {
+          "state": "skills-open",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-skills-open-1440.png",
+          "sha256": "7c8544971dfc6a4ec4e9708a3a8417989921c5c431c9841678ba18c288cd41f4"
+        },
+        {
+          "state": "skills-open",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-skills-open-768.png",
+          "sha256": "7db6c5ee771ea354e7d2aa54035fbc8539bfd83223d9841e1fdc0d29583dd175"
+        },
+        {
+          "state": "skills-open",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-skills-open-390.png",
+          "sha256": "162c8f9afb0fb6bfede8bfe37960c9c4a87f9579ef438681c504f1f05b24fc68"
+        },
+        {
+          "state": "batch-review",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-batch-review-1440.png",
+          "sha256": "988a9fcacaec6bf12c7274bd9f4441353f8410c45ba17265f33eafc02ba6ff0b"
+        },
+        {
+          "state": "batch-review",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-batch-review-390.png",
+          "sha256": "43f71520bc4e5d145f3c5b1671724ab9ebf25d2b763881edb2812e55f33cf613"
+        },
+        {
+          "state": "batch-result",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-batch-result-1440.png",
+          "sha256": "966c9dc67cc636d95bb9845d0f9770d46c1a0ccda50cea7c2afc3bca9735574e"
+        },
+        {
+          "state": "batch-result",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-batch-result-390.png",
+          "sha256": "2a62bb62706278e9298cf0516936aa09a77a868ec18f67f90085d8c3f08b8cf7"
+        }
+      ],
+      "responsiveExtra": [
+        {
+          "state": "default",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-directory-unselected-320.png",
+          "sha256": "3dc02d84301e26fb171b1fbb937c4455cee4c34b48257f95fd6ef720adcf0bc0"
+        },
+        {
+          "state": "selected",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-directory-shared-selected-320.png",
+          "sha256": "261afed8418d567b19be32c86f36918423df782d6e05ccef5bd8adee00be2e25"
+        },
+        {
+          "state": "edit",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-setup-320.png",
+          "sha256": "4ab34bc93cf05adb1c441ddae8c94cf68789aefe612b632df739cd85fa77e213"
+        },
+        {
+          "state": "skills-open",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-skills-open-320.png",
+          "sha256": "39c6343651bda88f3e861c8508ac84325d32b4efce5dcd6d4996961756e04ae4"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "source": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "reference": {
+        "reason": "遵循 design.md §9.1 移动优先，首屏在岗状态及我的任务。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/界面改版-实施基线.md",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/新版复测.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/组件统一复测.json"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "按原页面合同重拍及回归现有结构和共享交互；用户视觉接受单独记录，未复用旧图冒充当前实拍。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "states": [
+        "default",
+        "notices",
+        "forbidden",
+        "repair-complete-selection",
+        "repair-complete-linked"
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-tasks-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-tasks-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-tasks-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-tasks-320.png"
+        ],
+        "notices": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/dispatch/worker-notices-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/dispatch/worker-notices-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/dispatch/worker-notices-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/view-mark-compat.json"
+        ],
+        "forbidden": [
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/p1-notification-final-roles-20261227/worker-tasks-forbidden-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/p1-notification-final-roles-20261227/worker-tasks-forbidden-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/p1-notification-final-roles-20261227/worker-tasks-forbidden-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "repair-complete-selection": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/repair-complete-selection-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "repair-complete-linked": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/repair-complete-linked-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-tasks-1440.png",
+          "sha256": "a98eba4c12dab497a79f8d5f0b8ae2084d06a40b52697af1237d85c162ddbbe4"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-tasks-768.png",
+          "sha256": "8367dd82d7bb3ea7e47d8302f57ce34d173d718850899682520edb8693758230"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/dispatch/worker-tasks-390.png",
+          "sha256": "82d8f270cd43bdef4bf572507826ea9a06d9545e89d4276d3677fe60a2cbfef0"
+        },
+        {
+          "state": "notices",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/dispatch/worker-notices-1440.png",
+          "sha256": "80291b9d576ffb4cdc9371cd1fdc10cd20d65e96066c9c86630876d9ce4ed6ac"
+        },
+        {
+          "state": "notices",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/dispatch/worker-notices-768.png",
+          "sha256": "5ce75ffac2f975da6e98a47df0bfd2a9b81af26d9bf38cdbd5dc8a0d85b8028e"
+        },
+        {
+          "state": "notices",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/dispatch/worker-notices-390.png",
+          "sha256": "7ec5e9d8a61260fb08f0b094d2e88502c295198396fca389773eaf5efc24c59a"
+        },
+        {
+          "state": "forbidden",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/p1-notification-final-roles-20261227/worker-tasks-forbidden-1440.png",
+          "sha256": "57df8a931bad72dd5f4c963816621e7441044171dc14b3d4a8c0823767a52a75"
+        },
+        {
+          "state": "forbidden",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/p1-notification-final-roles-20261227/worker-tasks-forbidden-768.png",
+          "sha256": "47130a342837fa2e8104cc0b4510771820e30d70ad2ff8482cf943f7507bb42c"
+        },
+        {
+          "state": "forbidden",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/p1-notification-final-roles-20261227/worker-tasks-forbidden-390.png",
+          "sha256": "0d137a778243b0b4df360cf3b3d3b603a5cff577fabe9a85ade10a7039024c0f"
+        },
+        {
+          "state": "repair-complete-selection",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/repair-complete-selection-1440.png",
+          "sha256": "dec8d485f549e7dc24cda80d821a8f13cd032cc9f2cc538791912812e674cf79"
+        },
+        {
+          "state": "repair-complete-linked",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/repair-complete-linked-1440.png",
+          "sha256": "fa7f6b441d5ba1bc0af1016a318eb74ade5183006b984e2256e31f21ba643a4b"
+        }
+      ],
+      "responsiveExtra": [
+        {
+          "state": "default",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-tasks-320.png",
+          "sha256": "61a5914982bf71a80dad631ef9e6778f4bb2c54ddcf9cf67da9030cc17a8842e"
+        },
+        {
+          "state": "notices",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看已读历史复验/dispatch/worker-notices-320.png",
+          "sha256": "60907889b4c70d7b63d9c7580f79d1d72f015f1c02291de1a0896ed6059e89b5"
+        },
+        {
+          "state": "forbidden",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/调度/worker-tasks-forbidden-320.png",
+          "sha256": "03290bbd11d4ca350fc232ba3d69e26854edf409fb77caa16b84e8efb1684fb4"
+        },
+        {
+          "state": "repair-complete-selection",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/正式险情/repair-complete-selection-320.png",
+          "sha256": "2d08fc378f19a1a0bb50fc76e0192367c6367a417a8eac1179bf2b8158f50d1b"
+        },
+        {
+          "state": "repair-complete-linked",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/正式险情/repair-complete-linked-320.png",
+          "sha256": "cf57c96ea0965781b3db5d959e9ae6a8db34012bcdca986194ebe0f50a933150"
+        }
+      ]
+    },
+    {
+      "route": "/user/orders/:id?",
+      "source": "repair-web/src/views/user/UserOrdersView.vue",
+      "reference": {
+        "reason": "沿用已验收的我的工单版式；接通派单结果及系统日志，不增加新视觉层级。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/ui/baseline/account.html",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/派单-界面草稿.html"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "按原页面合同重拍及回归现有结构和共享交互；用户视觉接受单独记录，未复用旧图冒充当前实拍。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "states": [
+        "default",
+        "supplement",
+        "detail",
+        "empty",
+        "error",
+        "confirmation",
+        "rework",
+        "hazard-active"
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/进度/default-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/进度/default-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/进度/default-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/进度/default-320.png"
+        ],
+        "supplement": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/supplement-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/supplement-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/supplement-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "detail": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "empty": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "error": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "confirmation": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/待确认-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/待确认-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "rework": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/填写返工原因-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/填写返工原因-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "hazard-active": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/暂停自动确认-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/暂停自动确认-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/default-1440.png",
+          "sha256": "63f2fcbc93779bd02d1fbfae84986c45dbefb6081a51532ff3ef47c4e0f66cba"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/default-768.png",
+          "sha256": "28dcfaf285eca3ea172c92101c411563ebf7f08ff1011e3ca62a7a0fe4dd12b4"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/default-390.png",
+          "sha256": "6186dc1e477127cd631d34c23c805e67b2a56ee866dfef485c5264f5262cb4fb"
+        },
+        {
+          "state": "supplement",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/supplement-1440.png",
+          "sha256": "a8cd19907f1681aa09755b48d620c1234de335dfe0688658e0d06ed4ad1f46a8"
+        },
+        {
+          "state": "supplement",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/supplement-768.png",
+          "sha256": "6a990d8cc92ce2f486f311f83ac2d634dbb3694567199f00cda6f5a2d70333c0"
+        },
+        {
+          "state": "supplement",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/supplement-390.png",
+          "sha256": "fee7c58603452d5a58bf8f34998e197144a8974b7d0eeba3613b82e8a2ac60dd"
+        },
+        {
+          "state": "detail",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-1440.png",
+          "sha256": "1150c550c06ef89ac1ad8aa43eda4fc289991e2d16f531de16ec39b60a4234bb"
+        },
+        {
+          "state": "detail",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-768.png",
+          "sha256": "3cf6a53516a4052a719be93ad1f5bc7d2db2373cb062439e9da4c0cb5d5b7c4b"
+        },
+        {
+          "state": "detail",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/detail-390.png",
+          "sha256": "4d0997dd8c1b445904a50fa65049e2a650873facd0765f81370485fa469a8c87"
+        },
+        {
+          "state": "empty",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-1440.png",
+          "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+        },
+        {
+          "state": "empty",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-768.png",
+          "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+        },
+        {
+          "state": "empty",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/empty-390.png",
+          "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+        },
+        {
+          "state": "error",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-1440.png",
+          "sha256": "7c8468a54fb51c7cf06889d685889bc805dde987dd6413b9fb3f4bae57980d8e"
+        },
+        {
+          "state": "error",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-768.png",
+          "sha256": "991c9bab5448511b4c7e7a9ea46cd6a8b65068351b11df383ae2eb59442e6460"
+        },
+        {
+          "state": "error",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/progress/error-390.png",
+          "sha256": "226e02983e78c88110eec1f919de640a6827769922264667ea2ebcaa52e2a2e8"
+        },
+        {
+          "state": "confirmation",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/待确认-1440.png",
+          "sha256": "f86515af5b967cdef9c2f448abcba069c9c47ac7366688305fe19358a789e90d"
+        },
+        {
+          "state": "confirmation",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/待确认-390.png",
+          "sha256": "1169af27812780fdb8d7c342a559de0af56b0c3f7d5b847a28bc9741d7d0747a"
+        },
+        {
+          "state": "rework",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/填写返工原因-1440.png",
+          "sha256": "483f01e81a20592313077a06e4f188778654414f633279a41ac3c4b85541528b"
+        },
+        {
+          "state": "rework",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/填写返工原因-390.png",
+          "sha256": "00203c4f0cf25dbb77edc87f853379f2a28118b7478612cb96d44e8cd65f583a"
+        },
+        {
+          "state": "hazard-active",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/暂停自动确认-1440.png",
+          "sha256": "7e5bf8c2d3ecafc0c547ec0e6a6fc8a3b74694e1e312142a61e32f62f36c1e4b"
+        },
+        {
+          "state": "hazard-active",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/acceptance/暂停自动确认-390.png",
+          "sha256": "288d5a1067bb790f3e119c4c3665937834a34794866e311f7d2cee524fa0da21"
+        }
+      ],
+      "responsiveExtra": [
+        {
+          "state": "default",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/进度/default-320.png",
+          "sha256": "4cad5ba6077d26b4d2ef95bd21a2619e414ef912310fe51949e637986d46a3d3"
+        },
+        {
+          "state": "supplement",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/supplement-320.png",
+          "sha256": "61595181f5d3b0b88a1eea859f2d384fb4e4478b084fbab435ea995ae82190fb"
+        },
+        {
+          "state": "detail",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/进度/detail-320.png",
+          "sha256": "64ab0be9aa46b5fa8055ae148a99ca1139d5ec3bced4bea897d0c183953bf905"
+        },
+        {
+          "state": "empty",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/进度/empty-320.png",
+          "sha256": "82c2358faf1612edfd6f87ca03fa8065c898d25559f7f4c97df9edcbdd9b304d"
+        },
+        {
+          "state": "error",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/进度/error-320.png",
+          "sha256": "0df1159f7877b7415ee2aacf30553804bc6167b65eba5227e8155cfd23575039"
+        },
+        {
+          "state": "confirmation",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/验收/待确认-320.png",
+          "sha256": "fd3d7047aea4061aa828019b87d8d3bc4edc3efebbbed45bb2902d9b2f258d7f"
+        },
+        {
+          "state": "rework",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/验收/填写返工原因-320.png",
+          "sha256": "4fe787803d0e9f36514ee566b3fc08ea26622101bf5223ec3102349540df443d"
+        },
+        {
+          "state": "hazard-active",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/验收/暂停自动确认-320.png",
+          "sha256": "b459165f2dc3775960b81338cd0974621252f87abf2492279a2ce22f8c6a7b2a"
+        }
+      ]
+    },
+    {
+      "route": "/admin/emergencies",
+      "source": "repair-web/src/views/EmergencyEntryView.vue",
+      "reference": {
+        "reason": "复用 AdminPage、目录选择、正式责任状态和动态能力。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/正式险情浏览器验证.json"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "按原页面合同重拍及回归现有结构和共享交互；用户视觉接受单独记录，未复用旧图冒充当前实拍。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "states": [
+        "default",
+        "unclaimed",
+        "empty",
+        "pending-review",
+        "confirm-review",
+        "exclude-review"
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/admin-default-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/admin-default-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/admin-default-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/admin-default-320.png"
+        ],
+        "unclaimed": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/unclaimed-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/unclaimed-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/unclaimed-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "empty": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/review/empty-review-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "pending-review": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/review/workbench-pending-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "confirm-review": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/review/workbench-confirm-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "exclude-review": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/review/workbench-exclude-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/admin-default-1440.png",
+          "sha256": "28d7faa8a1fe7eecdf7f9fa126b5d90a715227c73096bdb0b9643c1b80dd229b"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/admin-default-768.png",
+          "sha256": "347ef4433fce1e0fd26d67b542c4aca32887b5c4c6bc6573399077247776fae3"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/admin-default-390.png",
+          "sha256": "501b091c29de0ea2e9e66e6177ea5bc804a9fdcac1fe19945036c8119a96d519"
+        },
+        {
+          "state": "unclaimed",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/unclaimed-1440.png",
+          "sha256": "288cb4e9638fa2a9bf2d6f09fdf50f63b11bb9010af297929c450bb4a00463a7"
+        },
+        {
+          "state": "unclaimed",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/unclaimed-768.png",
+          "sha256": "a490374e3f7bb0a6cdf90998c4f299d193a82166fba26f6f8b652d339e3e430e"
+        },
+        {
+          "state": "unclaimed",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/unclaimed-390.png",
+          "sha256": "ad59761aedd2dd83156d873e7e5d9c20125b60f8710eaf0bd6279fba903472be"
+        },
+        {
+          "state": "empty",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/review/empty-review-390.png",
+          "sha256": "4d914e3567ef391b17cf82d902480b3aa38437751b380c1e9856cc2f94ff5b3b"
+        },
+        {
+          "state": "pending-review",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/review/workbench-pending-390.png",
+          "sha256": "c072228e1a6b63d2fbe9e5bd93fc5f9f50bcb13c8ba9493290cedcbf834be45b"
+        },
+        {
+          "state": "confirm-review",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/review/workbench-confirm-390.png",
+          "sha256": "ceacf588d9fad14e0fcd6f632f5549d7d9abc8374f8e356d9da152ebb25aa11c"
+        },
+        {
+          "state": "exclude-review",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/review/workbench-exclude-390.png",
+          "sha256": "3634f811a7255832fb410e733af3f6dfc97d0e623e973413229ecddc876f1278"
+        }
+      ],
+      "responsiveExtra": [
+        {
+          "state": "default",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/admin-default-320.png",
+          "sha256": "9b0d394a014106494ed22d136dc6ea60a17ad52ad5bedf26050802f5e4d5cfac"
+        },
+        {
+          "state": "unclaimed",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/unclaimed-320.png",
+          "sha256": "d56814900c571939c2dc3d0adfe5b4fbd802131b3c4486f7118647fec0c74742"
+        }
+      ]
+    },
+    {
+      "route": "/duty/emergencies",
+      "source": "repair-web/src/views/EmergencyEntryView.vue",
+      "reference": {
+        "reason": "复用 AdminPage、目录选择、正式责任状态和动态能力。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/正式险情浏览器验证.json"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "按原页面合同重拍及回归现有结构和共享交互；用户视觉接受单独记录，未复用旧图冒充当前实拍。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "states": [
+        "default",
+        "detail",
+        "claimed",
+        "error"
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/duty-default-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/duty-default-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/duty-default-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/duty-default-320.png"
+        ],
+        "detail": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/duty-detail-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/duty-detail-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/duty-detail-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "claimed": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/claimed-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/claimed-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/claimed-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "error": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/duty-default-1440.png",
+          "sha256": "d4c4d61a3cac62f2f85bfc7696ae030d905ee160e4ff0e302e5f12dbb172486a"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/duty-default-768.png",
+          "sha256": "7de0f1e8c880a2f62550d90a3bd83d6acea1514cfe29f0b471137863853e7330"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/duty-default-390.png",
+          "sha256": "e27b998cffe6fd18d90cd1a0b0ff684d43d39e40cd7698ef3843ec11c081e80c"
+        },
+        {
+          "state": "detail",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/duty-detail-1440.png",
+          "sha256": "499ebb914e5d77a1e15f48ceb9561d054f9c8ec0cfab43ddff4d098c7e0baa14"
+        },
+        {
+          "state": "detail",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/duty-detail-768.png",
+          "sha256": "dcfb77c2b680061a4f394bc2efbd277e5d6432d7b2d2d890577a4ee953c6aa0b"
+        },
+        {
+          "state": "detail",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/duty-detail-390.png",
+          "sha256": "f1dc741c0588147c034e9d5ace8c87d57367fea55fc6b0cf3c98123312d34c2d"
+        },
+        {
+          "state": "claimed",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/claimed-1440.png",
+          "sha256": "d22cdcf6907894eda5f08964943ec355cc4911c909a39b1c6579f7259f386af1"
+        },
+        {
+          "state": "claimed",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/claimed-768.png",
+          "sha256": "bfd99d1da9cf0eaa7b46e36e71c1e75f5d7c376d42d9eca6f264203a4f5cb37d"
+        },
+        {
+          "state": "claimed",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/claimed-390.png",
+          "sha256": "105beacfe68ebe8a86c2a6da20acdec6cd7dddb38f8d3ec47cd732bf5134769e"
+        }
+      ],
+      "responsiveExtra": [
+        {
+          "state": "default",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/duty-default-320.png",
+          "sha256": "169c69d10c4661afb21c00d6d3acd9411b4e6835931cc4b9eafcb80584955570"
+        },
+        {
+          "state": "detail",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/duty-detail-320.png",
+          "sha256": "38984a453c25e1c8c8db2cc2e307e2be5d67d3cca183f993a3f08042c5f5836b"
+        },
+        {
+          "state": "claimed",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/claimed-320.png",
+          "sha256": "2faab6388d08785f68b8ec1ce9bc716781df45826312a43b1f453863c06c6c70"
+        }
+      ]
+    },
+    {
+      "route": "/user/report",
+      "source": "repair-web/src/views/user/ReportView.vue",
+      "reference": {
+        "reason": "按已确认险情交互稿和现有角色布局实施。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/险情处理-交互对照稿.html"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "按原页面合同重拍及回归现有结构和共享交互；用户视觉接受单独记录，未复用旧图冒充当前实拍。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "states": [
+        "default",
+        "urgent",
+        "limit",
+        "error",
+        "receipt"
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/报修/default-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/报修/default-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/报修/default-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/报修/default-320.png"
+        ],
+        "urgent": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/urgent-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/urgent-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/urgent-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "limit": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/limit-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/limit-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/limit-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "error": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ],
+        "receipt": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/default-1440.png",
+          "sha256": "8f468eebbbbc844c5aabcfbd867a3b3c021f6eee8caf5a41a099d58b7c313c2c"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/default-768.png",
+          "sha256": "110f321a8305a7664f46bc175a0c3b8b1e091cee000259bf5f8d8a0a8abb5f5c"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/default-390.png",
+          "sha256": "def629d88b61c534c756f69cefabac523eee2b1c64de009bb890f3e4b3006da9"
+        },
+        {
+          "state": "urgent",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/urgent-1440.png",
+          "sha256": "9324ce24ca5d59b5ce45b13417bb3596e63b7d3471d658f5de84cc002a2f1f86"
+        },
+        {
+          "state": "urgent",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/urgent-768.png",
+          "sha256": "91aad8460d8066dbebdb173015acd3f8339c98b14efe01360087808125ac7087"
+        },
+        {
+          "state": "urgent",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/urgent-390.png",
+          "sha256": "9e7087a5b41384d410c2524c6f80077dc60c984e4af1ce70b1ca351a36b9300d"
+        },
+        {
+          "state": "limit",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/limit-1440.png",
+          "sha256": "b03196201cf1fd47b4db575b5b7d78f357ad014ae3fa9568af974360678d38d5"
+        },
+        {
+          "state": "limit",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/limit-768.png",
+          "sha256": "bd2a6d2b7cdfdb4849e925823885a8505d082808eed2638d6d8624afc68814cf"
+        },
+        {
+          "state": "limit",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/matrix/limit-390.png",
+          "sha256": "d28722fc85d427a588826b8e221efa23f0c9cbb9046b1ff432d42463d43a0c92"
+        },
+        {
+          "state": "error",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-1440.png",
+          "sha256": "0ec24430de93a5ed2b334bd59ef5b4276c42eaf130f534df3b3c16041eb43c65"
+        },
+        {
+          "state": "error",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-768.png",
+          "sha256": "70f7170c7cb5e1c1ae28a7dba714635a1e78aeca8bd67eb5a8415ed5d9cb143a"
+        },
+        {
+          "state": "error",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/error-390.png",
+          "sha256": "b1707c634cd53ea322a480034111a11e6ae5bff5a7ab6dec1e99595d4c4382e1"
+        },
+        {
+          "state": "receipt",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-1440.png",
+          "sha256": "4836dbd9d2aefd4e1112e80cb05eb75b00c18cb8f0b09783852b25fbfb1cfee7"
+        },
+        {
+          "state": "receipt",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-768.png",
+          "sha256": "e3fac48b5cc8abb91b8a25558a7fe440ad885bbcfe5a5962854a83ebd8efd94f"
+        },
+        {
+          "state": "receipt",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/report/receipt-390.png",
+          "sha256": "03aec3fbb8d9886f696a2a71e6fba0bc4aab349625b7ed3ef4b1e6b74b76f83f"
+        }
+      ],
+      "responsiveExtra": [
+        {
+          "state": "default",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/报修/default-320.png",
+          "sha256": "fafd0c022df7b125624504a6807aae70c7b830221a1315b7d5f05031e81a314b"
+        },
+        {
+          "state": "urgent",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/urgent-320.png",
+          "sha256": "24aea95c563042e7175140cbc3128f764c139c8640b88a6a3dcbabd5fa652379"
+        },
+        {
+          "state": "limit",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/险情矩阵/limit-320.png",
+          "sha256": "d516fdda0d1cbacf633bba5584376853ec9d2ace29e8c03c185b88e4c5050660"
+        },
+        {
+          "state": "error",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/报修/error-320.png",
+          "sha256": "d837daae67d208fa3439a3190729a8168198ea6eb0bc18e9e7be907f9907c07b"
+        },
+        {
+          "state": "receipt",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/报修/receipt-320.png",
+          "sha256": "6e0f57f07f1070aa807946fc2a3f1d9f40899b9ab45d51264b855895c5ed75a9"
+        }
+      ]
+    },
+    {
+      "route": "/admin/dispatch/duty",
+      "source": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "reference": {
+        "reason": "直接使用 AdminPage、DirectorySelect、AdminDialogHeading 和周表。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/正式险情浏览器验证.json"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "scope": "按原页面合同重拍及回归现有结构和共享交互；用户视觉接受单独记录，未复用旧图冒充当前实拍。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "states": [
+        "default",
+        "edit"
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/正式险情/duty-table-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/正式险情/duty-table-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/正式险情/duty-table-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/正式险情/duty-table-320.png"
+        ],
+        "edit": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/duty-editor-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/duty-editor-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/duty-editor-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/dispatch/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/progress/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/report/results.json",
+          ".BearWhite/sdlc-workflow/build/archive/category/证据/P1通知最终复验-角色入口.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/duty-table-1440.png",
+          "sha256": "f312cc9a233ef9ac5bdb4aac8dbfaf30f009e35b1c5b2b74b131319924853e61"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/duty-table-768.png",
+          "sha256": "2b012fec02142ee0991fe7eb089ec74d602a48db53b23a19a729e8070d305570"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/duty-table-390.png",
+          "sha256": "a953f40d142c047424e2756343a810a7dc72fdc21d919f8567c8a551333fbefa"
+        },
+        {
+          "state": "edit",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/duty-editor-1440.png",
+          "sha256": "89b1a3d7113d8e15caa23f6f0f9e02ed01a7ad9ee6cd16aed93cce34d4a1e71c"
+        },
+        {
+          "state": "edit",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/duty-editor-768.png",
+          "sha256": "38d791f5910b65ab77aa1becd0f506efdc46cf0956f1222dc14fcfe21dd99290"
+        },
+        {
+          "state": "edit",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/production-emergency/emergency/duty-editor-390.png",
+          "sha256": "ddd6f09273ce4c5d28e4ac6b4ab436ee76145e12efc3b6296860d391d8377048"
+        }
+      ],
+      "responsiveExtra": [
+        {
+          "state": "default",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/正式险情/duty-table-320.png",
+          "sha256": "15a623ed2f400092fe12b7a9d341b6ee776e6651e74de55bc82cbfc0ec2bd982"
+        },
+        {
+          "state": "edit",
+          "width": 320,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/正式险情/duty-editor-320.png",
+          "sha256": "59f7c86da2e0ce12ef9cf22108fb7a84502a17b299029e60f0af68c186d96763"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "DISPATCH-P4-REVALIDATION",
+      "level": "P2",
+      "status": "accepted",
+      "reason": "本轮完成相关页面的技术复验；该批正式增量的用户视觉接受仍待明确记录。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/正式险情浏览器验证.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json"
+      ],
+      "acceptance": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+      ],
+      "resolution": "现有功能独立技术复验后由用户接受；原问题描述为历史记录，保留边界。"
+    },
+    {
+      "id": "DISPATCH-REPAIR-COMPLETE-REVALIDATION",
+      "level": "P2",
+      "status": "accepted",
+      "reason": "本轮完成相关页面的技术复验；该批正式增量的用户视觉接受仍待明确记录。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/维修完成险情联动验证.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json"
+      ],
+      "acceptance": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+      ],
+      "resolution": "现有功能独立技术复验后由用户接受；原问题描述为历史记录，保留边界。"
+    },
+    {
+      "id": "DISPATCH-TIMELINE-ALIGNMENT-REVALIDATION",
+      "level": "P2",
+      "status": "accepted",
+      "reason": "本轮完成相关页面的技术复验；该批正式增量的用户视觉接受仍待明确记录。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/险情处理记录时间轴复测.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json"
+      ],
+      "acceptance": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+      ],
+      "resolution": "现有功能独立技术复验后由用户接受；原问题描述为历史记录，保留边界。"
+    },
+    {
+      "id": "DISPATCH-SHARED-EMPTY-REVALIDATION",
+      "level": "P2",
+      "status": "accepted",
+      "reason": "本轮完成相关页面的技术复验；该批正式增量的用户视觉接受仍待明确记录。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/调度共享空状态复测.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json"
+      ],
+      "acceptance": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+      ],
+      "resolution": "现有功能独立技术复验后由用户接受；原问题描述为历史记录，保留边界。"
+    },
+    {
+      "id": "DISPATCH-HISTORY-COMPACT-REVALIDATION",
+      "level": "P2",
+      "status": "accepted",
+      "reason": "本轮完成相关页面的技术复验；该批正式增量的用户视觉接受仍待明确记录。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/派单记录紧凑布局复测.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json"
+      ],
+      "acceptance": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+      ],
+      "resolution": "现有功能独立技术复验后由用户接受；原问题描述为历史记录，保留边界。"
+    },
+    {
+      "id": "DISPATCH-MATCH-PROTOTYPE-REVALIDATION",
+      "level": "P2",
+      "status": "accepted",
+      "reason": "本轮完成相关页面的技术复验；该批正式增量的用户视觉接受仍待明确记录。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/派单匹配依据原型复测.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json"
+      ],
+      "acceptance": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+      ],
+      "resolution": "现有功能独立技术复验后由用户接受；原问题描述为历史记录，保留边界。"
+    },
+    {
+      "id": "DISPATCH-NOTICE-REDESIGN-REVALIDATION",
+      "level": "P2",
+      "status": "accepted",
+      "reason": "本轮完成相关页面的技术复验；该批正式增量的用户视觉接受仍待明确记录。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/派单通知紧凑浮层复测.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json"
+      ],
+      "acceptance": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+      ],
+      "resolution": "现有功能独立技术复验后由用户接受；原问题描述为历史记录，保留边界。"
+    },
+    {
+      "id": "DISPATCH-UNIFIED-NOTICE-REVALIDATION",
+      "level": "P2",
+      "status": "accepted",
+      "reason": "本轮完成相关页面的技术复验；该批正式增量的用户视觉接受仍待明确记录。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/管理员统一通知模态复测.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json"
+      ],
+      "acceptance": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+      ],
+      "resolution": "现有功能独立技术复验后由用户接受；原问题描述为历史记录，保留边界。"
+    },
+    {
+      "id": "DISPATCH-ALL-NOTICE-REVALIDATION",
+      "level": "P2",
+      "status": "accepted",
+      "reason": "本轮完成相关页面的技术复验；该批正式增量的用户视觉接受仍待明确记录。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/全部通知合并精简复测.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0全页门禁复验/matrix.json"
+      ],
+      "acceptance": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+      ],
+      "resolution": "现有功能独立技术复验后由用户接受；原问题描述为历史记录，保留边界。"
+    },
+    {
+      "id": "P0-NARROW-HEADER",
+      "level": "P2",
+      "status": "fixed",
+      "reason": "系统管理标题至主题图标在 320px 的净距实测 12px，超过 8px。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0窄屏修复复验/playwright-results.json"
+      ],
+      "fixEvidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0窄屏修复复验/playwright-results.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0窄屏修复复验/空态/empty-dispatch-320.png"
+      ]
+    },
+    {
+      "id": "P0-NARROW-CASE-NO",
+      "level": "P2",
+      "status": "fixed",
+      "reason": "320px 浅色、深色均完整显示 30 位合成险情编号；标题文字全部位于标题栏内。",
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0窄屏修复复验/playwright-results.json"
+      ],
+      "fixEvidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0窄屏修复复验/playwright-results.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0窄屏修复复验/通知/notice-full-case-number-light-320.png"
+      ]
+    }
+  ],
+  "acceptance": [],
+  "pythonQualityRecheck": {
+    "recordedAt": "2026-12-26T10:16:51.569618+00:00",
+    "sourceChanged": ".BearWhite/sdlc-workflow/build/archive/dispatch/功能设计.md",
+    "previousSha256": "ebc5ea1e62c082f43be601338ca28d6a00bc834034ae363262cbf32e08cb5d6e",
+    "currentSha256": "07430b0f5b7961aeec783cadfefe1cf957133141873afabd4dc807b195a83a5f",
+    "scope": "仅更新非 UI 文件指纹，保留此前用户验收/历史截图；本轮独立 mock 浏览器和样式/单测/构建检查通过。",
+    "evidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/Python工程质量/ui-recheck.json",
+    "screenshots": 58,
+    "representativeComparison": {
+      "new": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/python-quality-20261226-recheck/candidates-1440.png",
+      "old": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量覆盖/candidates-1440.png",
+      "newSha256": "210446f72424e77f7482e4cd560253a3aa1af5f4311c9809890f6e332990f575",
+      "oldSha256": "210446f72424e77f7482e4cd560253a3aa1af5f4311c9809890f6e332990f575",
+      "pixelDeltaPercent": 0.0,
+      "differenceBox": null
+    }
+  },
+  "archiveRelocation": {
+    "from": ".BearWhite/sdlc-workflow/build/dispatch",
+    "to": ".BearWhite/sdlc-workflow/build/archive/dispatch",
+    "originalB1Baseline": ".BearWhite/sdlc-workflow/build/archive/dispatch/B1原始实施基线.md",
+    "originalBaselineSha256": "ebc5ea1e62c082f43be601338ca28d6a00bc834034ae363262cbf32e08cb5d6e",
+    "userAcceptanceAt": "2026-12-27 18:35:27 UTC+08:00"
+  },
+  "historicalAcceptance": {
+    "status": "ACCEPTED",
+    "originalReport": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1通知接入前-UI验收.json",
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/用户复查-20261227.md"
+    ],
+    "scope": "仅原已确认的现有功能；不代表P1通知增量或本次技术快照获用户接受。"
+  },
+  "p1HistoricalRegression": {
+    "beforeSnapshot": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1通知接入前-UI验收.json",
+    "beforeSnapshotSha256": "70e7d005c1ff9dede873744d5f6f089c0a43dc9ee57c03e83da9c30c615eaf87",
+    "beforeMarkdown": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1通知接入前-UI验收.md",
+    "beforeMarkdownSha256": "eb0573315cf66b7dd9b497e295656a611d39528df7998925e7c9d172c2f35f4b",
+    "currentEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史技术复验.json",
+    "newUserAcceptance": false
+  },
+  "p1V12HistoricalRegression": {
+    "record": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史兼容复验.json",
+    "previousSnapshot": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12前-UI验收.json",
+    "previousSnapshotSha256": "9ecf66495a729734c4c54aeb5bc057a18b000e19882a457319835c8fc6bbb518",
+    "newUserAcceptance": false,
+    "retestScope": "V11无删除能力及V10原通知兼容；新增功能专属证据见现行notification报告",
+    "status": "PASS"
+  },
+  "p1V12ViewReadHistoricalRegression": {
+    "record": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看标读历史复验.json",
+    "previousSnapshot": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12查看标读前-UI验收.json",
+    "previousSnapshotSha256": "f4d8f54a8d6aa9e2faafd2449e63dc3f95d3aca1f5d21705f17c8ca6fd625908",
+    "newUserAcceptance": false,
+    "retestScope": "新能力授权详情成功才标读；旧V11/V12与V10保留手动；用户最新语义仅替代当时对应交互。新增主证据见notification报告",
+    "status": "PASS"
+  }
+}

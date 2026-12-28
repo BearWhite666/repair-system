@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "database": "jdbc:h2:mem:report",
+  "profiles": ["test", "emergency-simulation"],
+  "classifierDefault": "disabled",
+  "fixtureSha256": "b13af4a694642dfb2de0bb60d1395b53f5e2aa812dcc3b6da1d7c7b72c0e777e",
+  "httpLoopback": {
+    "exitCode": 0,
+    "workingDirectory": "repository root",
+    "command": "python -B repair-agent/test_h2_loopback.py",
+    "endpoint": "127.0.0.1:<ephemeral port>/v1/triage",
+    "transport": "actual Java-to-Python HTTP with simulated provider",
+    "scenarioIds": ["A01", "G01", "U01", "T01", "T02", "H03"],
+    "passed": 6,
+    "simulatedProviderCalls": 6,
+    "liveProviderCalls": 0,
+    "assertions": [
+      "Java forwards only the category display name, site options and description",
+      "The H2 emergency record retains the original description before normalization",
+      "Hazard responses set the priority flag and publish one simulated inbox entry",
+      "Ordinary review, insufficient information, invalid output and timeouts hold dispatch for human review",
+      "An actual client-side HTTP timeout disregards a delayed hazard response",
+      "Idempotent retries reuse one event and do not repeat the provider call"
+    ],
+    "deadlineMs": {
+      "pythonUpstream": 2500,
+      "javaHttp": 3500,
+      "h2Routing": 5000
+    },
+    "checkstyleViolations": 0
+  },
+  "offlineReplay": {
+    "exitCode": 0,
+    "workingDirectory": "repair-server",
+    "command": "mvn -o -B test -Dtest=ReportControllerTest#emergencyModelReplay -Ddispatch.scheduler.enabled=false -Demergency.model.replay=../.BearWhite/sdlc-workflow/build/archive/dispatch/证据/DeepSeek分流离线验证.json",
+    "source": "DeepSeek分流离线验证.json",
+    "passed": 37,
+    "total": 37,
+    "assertions": [
+      "The source report fixture digest matches the corpus",
+      "No automatic assignment is added while the worker is at capacity",
+      "When a slot opens, a hazard is chosen ahead of the older ordinary order",
+      "Review and fallback preserve the dispatch hold",
+      "No existing assignment is preempted",
+      "Duplicate requests produce one incident, report and inbox entry"
+    ]
+  },
+  "backendRegression": {
+    "exitCode": 0,
+    "workingDirectory": "repair-server",
+    "command": "mvn -o -B test checkstyle:check -Dtest=ReportControllerTest,ArchitectureTest",
+    "passed": 36,
+    "skipped": 3,
+    "failures": 0,
+    "checkstyleViolations": 0
+  }
+}

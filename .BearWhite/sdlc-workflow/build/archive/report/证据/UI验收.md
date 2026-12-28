@@ -1,5 +1,7 @@
 # 用户端框架与提交报修 UI 验收
 
+**现行状态：P1 共享通知改动后的历史技术复验 PASS。** 本文旧日期、用户原确认和验收结论均仅为历史记录；不代表用户已接受本轮版本。
+
 ## 对照与调整
 按 [单色版](../首页提案/单色版/首页.html) 和 §3.1 实现。移动端底栏常驻，提交按钮随表单滚动。已修正常见问题的图文错行。工单历史、AI 和消息仅验入口，未接入业务服务。
 
@@ -17,15 +19,85 @@
 |success|[查看](视觉截图/portal/success-1440.png)|[查看](视觉截图/portal/success-768.png)|[查看](视觉截图/portal/success-390.png)|[查看](视觉截图/portal/success-320.png)|
 
 ## 组件验收
-- B 版直接复用 ReportView.vue 内的表单、附件和回执控件，未新增候选组件。摘要为页面专属的描述列表，沿用 design.md §8.3 卡片。UserLayout 和 ThemeToggle 不变，导航、草稿、主题回归通过。
+
+### V15 当前实际渲染关系
+
+下列为当前路由与控件 AST 频项，原历史验收意见保留。
+
+- UserLayout 新增组件 docs/pending-specs/UserLayout.md: /user/report, /user/home, /user/help, /user/ai, /user/me, /user/orders/:id?
+- OrderRow 抽离复用 docs/pending-specs/OrderRow.md: repair-web/src/views/user/UserHomeView.vue, repair-web/src/views/user/UserOrdersView.vue
+- UserAvatar 直接复用 design.md §8.14: repair-web/src/views/profile/PersonalCenterView.vue, repair-web/src/views/user/UserLayout.vue, repair-web/src/components/AccountProfilePanel.vue
+- AdminPage 直接复用 docs/pending-specs/AdminPage.md: repair-web/src/views/profile/PersonalCenterView.vue
+- AccountProfilePanel 直接复用 docs/pending-specs/AccountProfilePanel.md: repair-web/src/views/profile/PersonalCenterView.vue
+- PasswordForm 直接复用 docs/pending-specs/PasswordForm.md: repair-web/src/views/profile/PersonalCenterView.vue
+- TicketInformation 抽离复用 docs/pending-specs/TicketInformation.md: repair-web/src/views/user/UserOrdersView.vue
+- TicketTimeline 抽离复用 docs/pending-specs/TicketTimeline.md: repair-web/src/views/user/UserOrdersView.vue
+- TicketRepairProgress 抽离复用 docs/pending-specs/TicketRepairProgress.md: repair-web/src/views/user/UserOrdersView.vue
+- TicketChatEntry 抽离复用 docs/pending-specs/TicketChatEntry.md: repair-web/src/views/user/UserOrdersView.vue
+- TicketChatPanel 抽离复用 docs/pending-specs/TicketChatPanel.md: repair-web/src/views/user/UserOrdersView.vue
+- ThemeToggle 直接复用 design.md §8.10: repair-web/src/views/user/UserLayout.vue
+- NotificationCenter 直接复用 docs/pending-specs/NotificationCenter.md: repair-web/src/views/user/UserLayout.vue
+- MobileWorkspaceTabs 直接复用 docs/pending-specs/MobileWorkspaceTabs.md: repair-web/src/views/user/UserLayout.vue
+- PrivateTicketImage 抽离复用 docs/pending-specs/PrivateTicketImage.md: repair-web/src/components/TicketInformation.vue, repair-web/src/components/TicketTimeline.vue, repair-web/src/components/TicketChatPanel.vue
+- AdminDialogHeading 直接复用 design.md §8.8: repair-web/src/components/NotificationCenter.vue
+- NoticeList 直接复用 docs/pending-specs/NoticeList.md: repair-web/src/components/NotificationCenter.vue
+- AdminEmptyState 直接复用 docs/pending-specs/AdminEmptyState.md: repair-web/src/components/NoticeList.vue
+
+- ReportView.vue: Icon, ElAlert, ElButton, ElDialog, ElForm, ElFormItem, ElInput, ElRadioGroup, ElTag, ElOption, ElRadioButton, ElSelect, ElUpload
+- UserHomeView.vue: ElCollapse, ElCollapseItem, Icon, ElSkeleton
+- PersonalCenterView.vue: Icon, ElButton, ElTag
+- UserOrdersView.vue: Icon, ElButton, ElDialog, ElInput, ElSkeleton, ElTag, ElOption, ElSelect, ElDatePicker, ElConfigProvider
+- UserLayout.vue: Icon, ElDropdown, ElDropdownItem, ElDropdownMenu
+- OrderRow.vue: Icon, ElTag
+- AccountProfilePanel.vue: ElButton, ElForm, ElFormItem, ElInput
+- PasswordForm.vue: Icon, ElButton, ElForm, ElFormItem, ElInput
+- TicketRepairProgress.vue: Icon
+- TicketChatEntry.vue: Icon
+- TicketChatPanel.vue: Icon, ElButton, ElInput
+- ThemeToggle.vue: Icon
+- NotificationCenter.vue: Icon, ElButton, ElDialog
+- MobileWorkspaceTabs.vue: Icon
+- PrivateTicketImage.vue: ElDialog
+- AdminDialogHeading.vue: Icon
+- NoticeList.vue: Icon, ElButton
+- AdminEmptyState.vue: Icon
 
 
-- OrderRow.vue 在 UserHomeView.vue 与 UserOrdersView.vue 中抽离复用，统一分类图标、状态和选中反馈，使用 Icon、ElTag。候选待收录 docs/pending-specs/OrderRow.md。
-- UserOrdersView.vue 页面专属，使用 Icon、ElButton、ElDatePicker、ElConfigProvider、ElOption、ElSelect、ElSkeleton、ElTag。UserHomeView.vue 使用 Icon、ElSkeleton、ElButton、ElCollapse、ElCollapseItem。首页、工单与报修回执在四档宽度回归通过。
+当前真实230条AST引用核对，候选规范待收录；原用户验收不改，实际回归及旧报告见本次V14局部证据。
 
-- UserLayout.vue 为新增组件，七个用户路由通过父路由复用，适配独立导航与草稿保留。待收录规范 docs/pending-specs/UserLayout.md。直接使用 Icon、ElDropdown、ElDropdownMenu、ElDropdownItem。直接复用 ThemeToggle.vue（design.md §8.10），嵌套 Icon，共享主题偏好。
-- UserHomeView.vue 页面专属，使用 Icon、ElButton、ElCollapse、ElCollapseItem。ReportView.vue 页面专属，使用 Icon、ElForm、ElFormItem、ElInput、ElSelect、ElOption、ElRadioGroup、ElRadioButton、ElButton、ElUpload、ElAlert、ElDialog、ElTag，保留表单校验、上传反馈与回执。
-- 回归覆盖用户首页、四个入口、个人页、离开再返回时的报修描述保留、预填、非法附件、成功上传和回执。管理端未变，本轮未跑管理端全量浏览器测试。
+| 组件 | 实际使用 | 处理 | 规范 | 回归 |
+| --- | --- | --- | --- | --- |
+| UserLayout | /user/report；/user/home；/user/help；/user/ai；/user/me；/user/orders/:id? | 新增组件：报修人独立导航和草稿生命周期 | docs/pending-specs/UserLayout.md | 最新实际渲染及回归证据 |
+| OrderRow | repair-web/src/views/user/UserHomeView.vue；repair-web/src/views/user/UserOrdersView.vue | 抽离复用：实际报修/维修工作区复用工单行模板；维修任务的真实状态和长标题按角色上下文展示。 | docs/pending-specs/OrderRow.md | 最新实际渲染及回归证据 |
+| TicketInformation | repair-web/src/views/user/UserOrdersView.vue | 抽离复用：真实模板/路由引用的共享抽离组件；聊天入口按显式能力条件显示，不扩展旧用户验收。 | docs/pending-specs/TicketInformation.md | 最新实际渲染及回归证据 |
+| TicketTimeline | repair-web/src/views/user/UserOrdersView.vue | 抽离复用：真实模板/路由引用的共享抽离组件；聊天入口按显式能力条件显示，不扩展旧用户验收。 | docs/pending-specs/TicketTimeline.md | 最新实际渲染及回归证据 |
+| TicketChatEntry | repair-web/src/views/user/UserOrdersView.vue | 抽离复用：真实模板/路由引用的共享抽离组件；聊天入口按显式能力条件显示，不扩展旧用户验收。 | docs/pending-specs/TicketChatEntry.md | 最新实际渲染及回归证据 |
+| TicketChatPanel | repair-web/src/views/user/UserOrdersView.vue | 抽离复用：真实模板/路由引用的共享抽离组件；聊天入口按显式能力条件显示，不扩展旧用户验收。 | docs/pending-specs/TicketChatPanel.md | 最新实际渲染及回归证据 |
+| ThemeToggle | repair-web/src/views/user/UserLayout.vue | 直接复用：共用主题偏好与切换动画 | design.md §8.10 | 最新实际渲染及回归证据 |
+| NotificationCenter | repair-web/src/views/user/UserLayout.vue | 直接复用：从真实AdminHeader或UserLayout承载唯一通知模态，worker context不访问管理导入，保留代际标读和旧能力兼容。 | docs/pending-specs/NotificationCenter.md | 最新实际渲染及回归证据 |
+| PrivateTicketImage | repair-web/src/components/TicketInformation.vue；repair-web/src/components/TicketTimeline.vue；repair-web/src/components/TicketChatPanel.vue | 抽离复用：真实模板/路由引用的共享抽离组件；聊天入口按显式能力条件显示，不扩展旧用户验收。 | docs/pending-specs/PrivateTicketImage.md | 最新实际渲染及回归证据 |
+| AdminDialogHeading | repair-web/src/components/NotificationCenter.vue | 直接复用：使用项目登记的共享组件与统一通知入口，避免本页面重复实现。 | design.md §8.8 | 最新实际渲染及回归证据 |
+| NoticeList | repair-web/src/components/NotificationCenter.vue | 直接复用：三端 NotificationCenter 统一承载紧凑通知列表，保留同一阅读与角色跳转语义。 | docs/pending-specs/NoticeList.md | 最新实际渲染及回归证据 |
+| AdminEmptyState | repair-web/src/components/NoticeList.vue | 直接复用：使用项目登记的共享组件与统一通知入口，避免本页面重复实现。 | docs/pending-specs/AdminEmptyState.md | 最新实际渲染及回归证据 |
+| TicketRepairProgress | repair-web/src/views/user/UserOrdersView.vue | 抽离复用：通过实际状态展示点线进度。 | docs/pending-specs/TicketRepairProgress.md | 隔离浏览器同状态回归见本轮专项 |
+
+### 直接使用的库控件
+
+- TicketRepairProgress.vue：Icon。
+
+- ReportView.vue：Icon、ElAlert、ElButton、ElDialog、ElForm、ElFormItem、ElInput、ElRadioGroup、ElTag、ElOption、ElRadioButton、ElSelect、ElUpload。
+- UserHomeView.vue：ElCollapse、ElCollapseItem、Icon、ElButton、ElSkeleton。
+- UserOrdersView.vue：Icon、ElButton、ElDialog、ElInput、ElSkeleton、ElTag、ElOption、ElSelect、ElDatePicker、ElConfigProvider。
+- UserLayout.vue：Icon、ElDropdown、ElDropdownItem、ElDropdownMenu。
+- OrderRow.vue：Icon、ElTag。
+- TicketChatEntry.vue：Icon。
+- TicketChatPanel.vue：Icon、ElButton、ElInput。
+- ThemeToggle.vue：Icon。
+- NotificationCenter.vue：Icon、ElButton、ElDialog。
+- PrivateTicketImage.vue：ElDialog。
+- AdminDialogHeading.vue：Icon。
+- NoticeList.vue：Icon、ElButton。
+- AdminEmptyState.vue：Icon。
 
 ## 自动化记录
 ESLint、Prettier、Stylelint、Vue Token 检查通过。构建通过，有大包警告。Vitest 47 项通过，Edge report.spec.ts 四种宽度均通过（24.7 秒）。使用模拟 API，未验证真实数据库和设备软键盘。
@@ -65,3 +137,72 @@ ESLint、Prettier、Stylelint、Vue Token 检查通过。构建通过，有大�
 切换有结果、无结果再返回时，状态筛选条和选项宽度不跳变；保留双栏内宽与窄屏五等分。四档工单与四档报修回归通过。
 
 工单的日期面板以 ElConfigProvider 局部应用简体中文，年月、周标题和导航提示使用中文，不改日期筛选数据格式；320px 下面板也保持在视口内。
+
+
+## 自动派单路由影响复测
+
+保留原视觉验收；新增路由与共享侧栏变更后的 [三档入口复测](../../dispatch/证据/路由复测.json) 和 [自动化记录](../../dispatch/证据/验证记录.json)。未扩大原功能范围。
+
+## 2026-12-27 P0 历史门禁快照
+
+报修 B 版表单、退化预填、附件、校验和回执；同时复查报修人首页及关联入口。抽看 390px 回执，编号、工单信息、再报与查看入口完整。 当前机器复验状态为 **PASS**；既有设计确认范围不变，不代表用户已验收当前快照。 三档 1440/768/390，共 64 张纳入结构化快照。使用隔离模拟响应，未连接业务数据库。
+
+[本轮浏览器、静态检查与组件复用核对](P0历史快照-核对.json)。沿用原「组件验收」的组件、库控件和方案，不新增组件或规范；当前源码直接引用检查为 208 条渲染关系、6 份组件记录通过。
+
+
+## P1 通知共享入口历史技术回归
+
+现技术 PASS，源指纹与新实拍已重核；历史确认范围保留在 [逐字节变更前报告](P1通知接入前-UI验收.json)、[原文](P1通知接入前-UI验收.md)。本次不是用户对 P1 的新接受。详见 [技术核对](P1历史技术复验.json)。
+
+
+## P1 V12 删除已读增量：历史页面兼容复验
+
+旧版技术验收原文件已逐字保留为 [V12前JSON](P1-V12前-UI验收.json) 与 [原文](P1-V12前-UI验收.md)。现行技术 PASS 仅覆盖隔离V11无删除能力、V10原模态和关联历史回归。受影响视觉状态同夹具重拍，其余经源边界与实测验证复用原图，原用户确认不扩大、不代签。详见 [完整影响和复验核对](P1-V12历史兼容复验.json)。
+
+
+## P1 V12 查看成功后标读微增量：历史页面兼容复验
+
+旧版技术验收原文件已逐字保留为 [查看标读前JSON](P1-V12查看标读前-UI验收.json) 与 [原文](P1-V12查看标读前-UI验收.md)。现行技术 PASS 覆盖隔离新能力精确授权查看后标读、失败不标，V11/旧V12及V10无能力手动兼容与原模态和历史回归。原查看不标读是历史语义，不再用于判定新能力。受影响视觉状态同夹具重拍，其余经源边界与实测验证复用原图，原用户确认不扩大、不代签。详见 [完整影响和复验核对](P1-V12查看标读历史复验.json)。
+
+
+## P1 维修工统一控制台历史复验
+
+旧技术报告逐字保留：[原JSON](P1-worker-shell前-UI验收.json)、[原文](P1-worker-shell前-UI验收.md)。现行六模块独立真实隔离浏览器、共享角色菜单和新旧通知行为技术PASS，受影响状态真实重拍，历史用户确认不扩大。详见[复验核对](P1-worker-shell历史技术复验.json)。
+
+
+## P2 工单内沟通旧 V12 兼容复验
+
+旧版[结构化报告](P2工单沟通前-UI验收.json)、[原文](P2工单沟通前-UI验收.md)逐字保存；新实际共享组件结构、旧V12聊天能力缺失且伪造深链不显示/调用聊天，原通知与险情业务不变。实际浏览器、组件AST、截图与指纹复核见[兼容复验](P2工单沟通历史兼容复验.json)，既有用户验收范围保留，不替代P2个人验收。
+
+## V14 局部技术复验
+
+当前真实组件关系230。原本人确认与旧全部证据保留。实际被影响状态的定向18/18中对应场景通过；本报告实际同名替换截图25项。 证据：.BearWhite/sdlc-workflow/build/archive/notification/证据/V14维修完成证据与任务栏/前端对照结论.md；原报告快照：.BearWhite/sdlc-workflow/build/archive/notification/证据/V14维修完成证据与任务栏/历史原报告/report。
+
+## 任务分组与双端进度历史技术复验
+
+本轮对本报告的 25 个受影响截图引用按既有路线、状态和视口重新采集。 原用户确认范围保留。见[隔离浏览器专项](../../../notification/证据/任务分组与双端进度/历史受影响浏览器专项.json)及[同状态实拍清单](../../../notification/证据/任务分组与双端进度/历史重拍清单.json)。
+
+### V15 个人中心公共布局定向复验（2026-12-28）
+
+- 使用实际 Chromium 浏览器驱动当前 Vite 静态页面，业务请求由测试夹具接管，禁止转发 API/WebSocket；未启动独立完整应用，也未访问真实业务数据。
+- 同路由、同状态、同宽度重拍 64 个截图引用；其余 0 个既有引用按原版本保留，未将旧图声明为本轮实拍。原用户确认及验收意见不变。
+- 当前源文件变化、截图哈希和本轮浏览器实测结果见 [V15 历史复验证据](V15历史同状态复验.json)。这是技术回归，不是用户验收签字。
+
+## V16 紧急照片定向复验
+
+在禁止访问真实 API / WebSocket 的静态夹具中重拍 49 个同路由、同状态、同宽度的相关证据。其余 15 个截图引用保留原版本，不声明为本次重拍；既有用户验收未修改。
+
+技术证据：[复验范围.json](../../../notification/证据/V16紧急现场照片-前端复验/复验范围.json)。
+
+
+## 工单与险情前端技术复验（2026-12-28）
+
+串行 Edge 回归覆盖提交报修后进入我的工单、紧急现场补报和自动确认展示。自动确认展示使用服务端截止时间，原版本仍标记暂停时保留对应提示；超时后进入历史仍可查看和补报未解除险情。险情详情中现场照片按轮次显示。
+
+本轮同状态重拍并更新 25 个截图引用。专项目录另附九张场景图，原截图及原用户验收保留。
+
+### 组件验收补充
+
+工单详情直接复用 TicketInformation、TicketRepairProgress 与 TicketTimeline，附件仍经原嵌套 PrivateTicketImage 处理。工单动作和图片预览沿用 Element Plus ElButton、ElDialog（design.md §8.1、§8.8）；险情工作台沿用已登记的控件与图标。组件继续使用 docs/pending-specs 中现有候选规范，本轮无新增候选。
+
+复用检查和相关页面回归结果见[视觉对照](../../progress/证据/工单与险情前端技术复验/视觉对照.md)及[运行结果](../../progress/证据/工单与险情前端技术复验/运行结果.json)。

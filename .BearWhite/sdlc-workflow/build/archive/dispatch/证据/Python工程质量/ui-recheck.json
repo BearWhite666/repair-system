@@ -1,0 +1,76 @@
+{
+  "recordedAt": "2026-12-26T10:16:51.569618+00:00",
+  "scope": "Non-UI Python CI/documentation fingerprint recheck; no frontend source changes and no real API.",
+  "staticChecks": {
+    "commands": [
+      "npm run lint",
+      "npm run format:check",
+      "npm run stylelint",
+      "npm run test:unit",
+      "npm run build"
+    ],
+    "tokenFiles": 31,
+    "reuseRelationships": 172
+  },
+  "screenshots": {
+    "auth": 36,
+    "category": 24,
+    "users": 93,
+    "dispatch": 58
+  },
+  "representativeComparisons": {
+    "auth": {
+      "new": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/python-quality-20261226-recheck/login-default-1440.png",
+      "old": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/import-history-redesign-final-20261219/login-default-1440.png",
+      "newSha256": "2502245b83f402f1a4f715856e91571f4578a15f4466b77588808064ea427233",
+      "oldSha256": "2502245b83f402f1a4f715856e91571f4578a15f4466b77588808064ea427233",
+      "pixelDeltaPercent": 0.0,
+      "differenceBox": null
+    },
+    "users": {
+      "new": ".BearWhite/sdlc-workflow/build/archive/users/证据/视觉截图/python-quality-20261226-recheck/admin-users-empty-1440.png",
+      "old": ".BearWhite/sdlc-workflow/build/archive/users/证据/视觉截图/import-history-redesign-final-20261219/admin-users-empty-1440.png",
+      "newSha256": "243033068a7507415acae50e43cfe77496e371c43302480029fae19857fe30f7",
+      "oldSha256": "d77d0590b87c572aedbb4ccf91936057fd1ba98aad2e5c8ca0c7d33eb9c52b26",
+      "pixelDeltaPercent": 0.05714699074074181,
+      "differenceBox": [
+        30,
+        267,
+        121,
+        284
+      ]
+    },
+    "dispatch": {
+      "new": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/python-quality-20261226-recheck/candidates-1440.png",
+      "old": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/批量覆盖/candidates-1440.png",
+      "newSha256": "210446f72424e77f7482e4cd560253a3aa1af5f4311c9809890f6e332990f575",
+      "oldSha256": "210446f72424e77f7482e4cd560253a3aa1af5f4311c9809890f6e332990f575",
+      "pixelDeltaPercent": 0.0,
+      "differenceBox": null
+    }
+  },
+  "usersE2E": 19,
+  "dispatchE2E": 10,
+  "categoryFailures": [
+    {
+      "route": "/admin/categories",
+      "width": 1440,
+      "name": "dialogs",
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('cell', { name: '照明', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('cell', { name: '照明', exact: true }) with timeout 5000ms\n  - waiting for getByRole('cell', { name: '照明', exact: true })\n"
+    },
+    {
+      "route": "/admin/categories",
+      "width": 768,
+      "name": "dialogs",
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('cell', { name: '照明', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('cell', { name: '照明', exact: true }) with timeout 5000ms\n  - waiting for getByRole('cell', { name: '照明', exact: true })\n"
+    },
+    {
+      "route": "/admin/categories",
+      "width": 390,
+      "name": "dialogs",
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('cell', { name: '照明', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('cell', { name: '照明', exact: true }) with timeout 5000ms\n  - waiting for getByRole('cell', { name: '照明', exact: true })\n"
+    }
+  ],
+  "categoryRoleFailure": "Unexpected mock API path /api/tickets; existing role-workspace collector stopped before completion.",
+  "categoryFingerprintRefreshed": false
+}

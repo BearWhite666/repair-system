@@ -1,25 +1,32 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useProfileStore } from '@/stores/profile'
 import OrderRow from './OrderRow.vue'
 import { orders, type Order } from '@/api/progress'
 const auth = useAuthStore()
 const route = useRoute()
-const router = useRouter()
+const profile = useProfileStore()
 const home = computed(() => route.name === 'user-home')
 const recent = ref<Order[]>()
 const failed = ref(false)
 async function loadRecent() {
   failed.value = false
   try {
-    recent.value = (await orders({ size: 3 })).result.items
+    recent.value = (await orders({ size: 3, bucket: profile.supported ? 'active' : undefined })).result.items
   } catch {
     failed.value = true
   }
 }
-if (home.value) void loadRecent()
+watch(
+  home,
+  (value) => {
+    if (value) void loadRecent()
+  },
+  { immediate: true },
+)
 const shortcuts = [
   ['orders', '我的工单', '查看维修进度', 'ph:clipboard-text'],
   ['ai', 'AI 故障诊断', '智能分析故障', 'ph:pulse'],
@@ -35,13 +42,6 @@ const questions = [
 const hour = new Date().getHours()
 const greeting = hour < 6 || hour >= 18 ? '晚上好' : hour < 12 ? '上午好' : '下午好'
 const service = computed(() => shortcuts.find(([path]) => route.name === 'user-' + path))
-async function logout() {
-  try {
-    await auth.logout()
-  } finally {
-    await router.replace('/login')
-  }
-}
 </script>
 <template>
   <main class="mx-auto w-[92%] max-w-[1080px] py-4 min-[821px]:py-6">
@@ -94,7 +94,7 @@ async function logout() {
         <el-skeleton v-else-if="!recent" class="mt-4" :rows="2" animated />
         <div v-else class="grid justify-items-center gap-3 py-9 text-body text-ink-secondary">
           <Icon icon="ph:clipboard-text" class="h-10 w-10 text-ink-caption" />
-          <p>还没有报修记录</p>
+          <p>{{ profile.supported ? '暂无当前工单' : '还没有报修记录' }}</p>
           <RouterLink class="text-primary" to="/user/report">去报修</RouterLink>
         </div>
       </section>
@@ -119,12 +119,7 @@ async function logout() {
         >
       </section>
       <section v-else-if="!home" class="rounded-xl border border-line bg-surface p-6">
-        <template v-if="route.name === 'user-me'"
-          ><h1 class="text-display font-semibold">{{ auth.user?.displayName }}</h1>
-          <RouterLink class="my-6 block text-primary" to="/user/help">帮助中心</RouterLink
-          ><el-button @click="logout">退出登录</el-button></template
-        >
-        <template v-else
+        <template
           ><h1 class="text-display font-semibold">{{ service?.[1] }}</h1>
           <p class="my-5">
             此服务暂未开放。{{ route.name === 'user-ai' ? '可在报修页填写故障描述，使用智能预填。' : '' }}

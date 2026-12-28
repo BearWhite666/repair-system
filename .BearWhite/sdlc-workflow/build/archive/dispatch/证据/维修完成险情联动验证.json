@@ -1,0 +1,90 @@
+{
+  "recordedAt": "2026-12-26T13:47:03.708926+00:00",
+  "scope": "隔离 H2/前端合成 mock，无用户数据库/API/外站通知。独立 Astra 四张新增截图视觉通过，用户验收待完成。",
+  "backend": {
+    "command": "mvn -o -B checkstyle:check test -Dtest=ProductionEmergencyControllerTest,ReportControllerTest,ArchitectureTest -Ddispatch.scheduler.enabled=false",
+    "collected": 55,
+    "passed": 52,
+    "skipped": 3,
+    "errors": 0,
+    "checkstyle": 0,
+    "formal": 16,
+    "added": 6
+  },
+  "browser": {
+    "originalPassed": 7,
+    "addedPassed": 3,
+    "addedElapsedSeconds": 8.2,
+    "command": "npx --no-install playwright test e2e/production-emergency.spec.ts -g 完成维修|报修人原工单（隔离 18792，全部 API mock）"
+  },
+  "shots": [
+    {
+      "state": "repair-complete-linked",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/维修完成-20261226/repair-complete-linked-1440.png",
+      "sha256": "4c509a1757ed8ceb8709df61c299baad8eb59f875b966b530a42d87f67d182a3"
+    },
+    {
+      "state": "repair-complete-linked",
+      "width": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/维修完成-20261226/repair-complete-linked-320.png",
+      "sha256": "cf57c96ea0965781b3db5d959e9ae6a8db34012bcdca986194ebe0f50a933150"
+    },
+    {
+      "state": "repair-complete-selection",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/维修完成-20261226/repair-complete-selection-1440.png",
+      "sha256": "0c7703fb7cc8637a742b447ec7b382e8f5dfe0a02c0cfdb768960e23524ede72"
+    },
+    {
+      "state": "repair-complete-selection",
+      "width": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/维修完成-20261226/repair-complete-selection-320.png",
+      "sha256": "2d08fc378f19a1a0bb50fc76e0192367c6367a417a8eac1179bf2b8158f50d1b"
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/api/progress.ts",
+      "sha256": "39bd9d8b1eace43efc223308d1e4a5dd3eff05f978580b726a8168124895a8f2"
+    },
+    {
+      "path": "repair-web/src/api/dispatch.ts",
+      "sha256": "395c3c7fa3341dc839a0d176cb77ca44c114a3dc6357dea6b427877a45cc5d07"
+    },
+    {
+      "path": "repair-web/src/api/productionEmergencies.ts",
+      "sha256": "fb08587bd159cb1b51923a93edf2f822082b7cf386355bae97d9dadddad0fc49"
+    },
+    {
+      "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "sha256": "a0f304bbb3e04e2daa8172651df9a49ccd9096886fb3acb0798b1a23323ce011"
+    },
+    {
+      "path": "repair-web/src/views/user/UserOrdersView.vue",
+      "sha256": "45f6910990ce3952b9f40957ac23cb3d265dcd9339c539a0451166f4beee6b39"
+    },
+    {
+      "path": "repair-web/src/views/ProductionEmergencyView.vue",
+      "sha256": "363865688991a6417acfd0f51fafc504fbfb18219e70729c7ebe7949c7ae01cf"
+    },
+    {
+      "path": "repair-web/e2e/production-emergency.spec.ts",
+      "sha256": "15f9bf95260638969938f210ced681585eed80138f047cd4914070c65144d44b"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "d70d695a9678c56ab2bdbee1ba01ce15603d620dc99ec3322cdbe587bdcf0292"
+    }
+  ],
+  "frontendGates": {
+    "prettier": "PASS",
+    "eslint": "PASS",
+    "stylelint": "PASS",
+    "vitest": "52/52",
+    "build": "PASS（既有 chunk-size 提示）",
+    "tokens": "34 文件 PASS",
+    "reuse": "当前 dispatch 组件登记一致；全仓历史 archive/category WorkerTasksView 控件清单仍未复验",
+    "strictUi": "OK69/GAP6/WARN0，历史及当前验收仍待确认"
+  }
+}

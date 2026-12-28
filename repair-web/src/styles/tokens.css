@@ -87,6 +87,7 @@
   --bx-color-bg: #fbfbfded;
   color-scheme: light;
   --bx-color-field: #fff;
+  --bx-shadow-input-autofill: inset 0 0 0 100px var(--bx-color-field);
   --bx-color-soft: #e9ebf0;
   --bx-color-directory-count: #ebebef;
   --bx-color-directory-secondary: #ececf0;
@@ -194,6 +195,7 @@ html.dark {
   --bx-color-bg: #11141c;
   color-scheme: dark;
   --bx-color-field: #2d323e;
+  --bx-shadow-input-autofill: inset 0 0 0 100px var(--bx-color-field);
   --bx-color-soft: #3c4250;
   --bx-color-directory-count: #3c4250;
   --bx-color-directory-secondary: #3c4250;

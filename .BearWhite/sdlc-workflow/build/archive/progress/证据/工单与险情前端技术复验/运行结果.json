@@ -1,0 +1,2130 @@
+{
+  "environment": {
+    "origin": "http://127.0.0.1:12651",
+    "browser": "Microsoft Edge",
+    "workers": 1,
+    "api": "Playwright 合成夹具"
+  },
+  "checks": [
+    {
+      "command": "npm run lint",
+      "passed": true
+    },
+    {
+      "command": "npm run format:check",
+      "passed": true
+    },
+    {
+      "command": "npm run stylelint -- --ignore-disables",
+      "passed": true
+    },
+    {
+      "command": "node scripts/check-ui-token-styles.mjs",
+      "passed": true,
+      "files": 48
+    },
+    {
+      "command": "node scripts/check-ui-ci.mjs",
+      "passed": true
+    },
+    {
+      "command": "node scripts/check-ui-reuse.mjs",
+      "passed": true,
+      "relationships": 262,
+      "reviews": 7
+    },
+    {
+      "command": "node --test scripts/check-ui-reuse.test.mjs",
+      "passed": true,
+      "tests": 17,
+      "note": "RouterView 插槽反例回归"
+    },
+    {
+      "command": "node e2e/personal-acceptance.mjs",
+      "passed": true,
+      "tests": [
+        {
+          "key": "desktop-user",
+          "passed": true
+        },
+        {
+          "key": "desktop-worker",
+          "passed": true
+        },
+        {
+          "key": "desktop-admin",
+          "passed": true
+        },
+        {
+          "key": "mobile-user-390",
+          "passed": true
+        },
+        {
+          "key": "mobile-user-320",
+          "passed": true
+        },
+        {
+          "key": "mobile-worker-390",
+          "passed": true
+        },
+        {
+          "key": "mobile-worker-320",
+          "passed": true
+        },
+        {
+          "key": "desktop-avatar-entry",
+          "passed": true
+        },
+        {
+          "key": "deep-link-user",
+          "passed": true
+        },
+        {
+          "key": "deep-link-worker",
+          "passed": true
+        },
+        {
+          "key": "transient-profile-user",
+          "passed": true
+        },
+        {
+          "key": "transient-profile-worker",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "command": "npm run build",
+      "passed": true,
+      "note": "Vite 保留体积超过 500 kB 的警告"
+    },
+    {
+      "command": "npm run test:unit",
+      "passed": true,
+      "files": 12,
+      "tests": 70
+    },
+    {
+      "command": "playwright test progress.spec.ts report.spec.ts production-emergency.spec.ts profile-orders.spec.ts emergency-photos.spec.ts hazard-auto-confirm.spec.ts notification.spec.ts --workers=1 --timeout=90000，按报告列出的用例标题筛选",
+      "passed": true,
+      "tests": [
+        {
+          "file": "emergency-photos.spec.ts",
+          "title": "桌面首次登记：选择、粘贴、预览并移除，重试保留上传与请求键",
+          "status": "expected",
+          "durationMs": 6137
+        },
+        {
+          "file": "emergency-photos.spec.ts",
+          "title": "窄屏补充：校验格式与上限，上传部分失败后重试",
+          "status": "expected",
+          "durationMs": 2460
+        },
+        {
+          "file": "emergency-photos.spec.ts",
+          "title": "新版本不带图仍维持原请求",
+          "status": "expected",
+          "durationMs": 2418
+        },
+        {
+          "file": "emergency-photos.spec.ts",
+          "title": "旧V15不带图仍维持原请求",
+          "status": "expected",
+          "durationMs": 2313
+        },
+        {
+          "file": "emergency-photos.spec.ts",
+          "title": "管理员按轮次查看现场图，图片只从鉴权端点读取",
+          "status": "expected",
+          "durationMs": 1514
+        },
+        {
+          "file": "hazard-auto-confirm.spec.ts",
+          "title": "待确认 ROUTING 同一 360 小时截止",
+          "status": "expected",
+          "durationMs": 1897
+        },
+        {
+          "file": "hazard-auto-confirm.spec.ts",
+          "title": "待确认 REVIEW 同一 360 小时截止",
+          "status": "expected",
+          "durationMs": 1879
+        },
+        {
+          "file": "hazard-auto-confirm.spec.ts",
+          "title": "待确认 ALERT 同一 360 小时截止",
+          "status": "expected",
+          "durationMs": 1822
+        },
+        {
+          "file": "hazard-auto-confirm.spec.ts",
+          "title": "待确认 普通 同一 360 小时截止",
+          "status": "expected",
+          "durationMs": 1737
+        },
+        {
+          "file": "hazard-auto-confirm.spec.ts",
+          "title": "V16 原服务器仍标暂停时不假显示倒计时",
+          "status": "expected",
+          "durationMs": 1644
+        },
+        {
+          "file": "hazard-auto-confirm.spec.ts",
+          "title": "超时完成进入历史仍显示险情并可打开现场补充",
+          "status": "expected",
+          "durationMs": 2030
+        },
+        {
+          "file": "notification.spec.ts",
+          "title": "值班页只保留共享通知 1440 light",
+          "status": "expected",
+          "durationMs": 2017
+        },
+        {
+          "file": "notification.spec.ts",
+          "title": "值班页只保留共享通知 768 light",
+          "status": "expected",
+          "durationMs": 2061
+        },
+        {
+          "file": "notification.spec.ts",
+          "title": "值班页只保留共享通知 390 light",
+          "status": "expected",
+          "durationMs": 1915
+        },
+        {
+          "file": "production-emergency.spec.ts",
+          "title": "险情核查工作台按进度分组并连续处理 1672",
+          "status": "expected",
+          "durationMs": 11228
+        },
+        {
+          "file": "production-emergency.spec.ts",
+          "title": "险情核查工作台按进度分组并连续处理 390",
+          "status": "expected",
+          "durationMs": 9317
+        },
+        {
+          "file": "production-emergency.spec.ts",
+          "title": "跨页管理员通知按真实 caseId 打开险情且保留导入通知",
+          "status": "expected",
+          "durationMs": 3120
+        },
+        {
+          "file": "production-emergency.spec.ts",
+          "title": "移动端工作台本人接管及错误可见",
+          "status": "expected",
+          "durationMs": 6655
+        },
+        {
+          "file": "production-emergency.spec.ts",
+          "title": "报修人原工单待确认仍展示并允许补报未解除险情",
+          "status": "expected",
+          "durationMs": 4683
+        },
+        {
+          "file": "progress.spec.ts",
+          "title": "我的工单 1440",
+          "status": "expected",
+          "durationMs": 7216
+        },
+        {
+          "file": "progress.spec.ts",
+          "title": "我的工单 768",
+          "status": "expected",
+          "durationMs": 6685
+        },
+        {
+          "file": "progress.spec.ts",
+          "title": "我的工单 390",
+          "status": "expected",
+          "durationMs": 6509
+        },
+        {
+          "file": "progress.spec.ts",
+          "title": "我的工单 320",
+          "status": "expected",
+          "durationMs": 6611
+        },
+        {
+          "file": "progress.spec.ts",
+          "title": "报修人验收 1440",
+          "status": "expected",
+          "durationMs": 13538
+        },
+        {
+          "file": "progress.spec.ts",
+          "title": "报修人验收 390",
+          "status": "expected",
+          "durationMs": 13060
+        },
+        {
+          "file": "progress.spec.ts",
+          "title": "报修人验收 320",
+          "status": "expected",
+          "durationMs": 12872
+        },
+        {
+          "file": "report.spec.ts",
+          "title": "报修预填、附件和回执 1440",
+          "status": "expected",
+          "durationMs": 6871
+        },
+        {
+          "file": "report.spec.ts",
+          "title": "报修预填、附件和回执 768",
+          "status": "expected",
+          "durationMs": 8639
+        },
+        {
+          "file": "report.spec.ts",
+          "title": "报修预填、附件和回执 390",
+          "status": "expected",
+          "durationMs": 8001
+        },
+        {
+          "file": "report.spec.ts",
+          "title": "报修预填、附件和回执 320",
+          "status": "expected",
+          "durationMs": 7718
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module": "notification",
+      "sourceDiff": [
+        {
+          "path": "repair-web/src/views/ProductionEmergencyView.vue",
+          "sha256": "3fcfa9dceee422b375980ca9b38b22c84ff14652cdc1c40a61fab816c5e4cd39",
+          "currentSha256": "0e2c9cf12ae9b9b8cfaea1302b58e4256fcd321bca8c7a35e9b9d612a59cc5dc"
+        },
+        {
+          "path": "repair-web/src/views/user/UserOrdersView.vue",
+          "sha256": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5",
+          "currentSha256": "793e11dfbc199315570717d54022bcf2a75082d51c7121a607abb4cd36211485"
+        },
+        {
+          "path": ".BearWhite/sdlc-workflow/build/notification/功能设计.md",
+          "sha256": "a78f04032a9cac2fdbcddbc888e784a70ecaeab2bffe72c6ebb24b9f076dce6b",
+          "currentSha256": "45249c17ef0ab9756347a68d55667a6d8bffe5f7b9208d9c0a338f07d9819d40"
+        },
+        {
+          "path": "repair-web/e2e/personal-acceptance.mjs",
+          "sha256": "d7c480997d1f3c67d0c828cef618bac9615f0c5445f63ecd7d9403898e63028c",
+          "currentSha256": "03e34f9dd0f4b277dfe6a93e683bed2568df7372b3c340e8b56b77ba4626bb28"
+        }
+      ],
+      "replacements": []
+    },
+    {
+      "module": "archive/dispatch",
+      "sourceDiff": [
+        {
+          "path": "repair-web/src/views/ProductionEmergencyView.vue",
+          "sha256": "3fcfa9dceee422b375980ca9b38b22c84ff14652cdc1c40a61fab816c5e4cd39",
+          "currentSha256": "0e2c9cf12ae9b9b8cfaea1302b58e4256fcd321bca8c7a35e9b9d612a59cc5dc"
+        },
+        {
+          "path": "repair-web/src/views/user/UserOrdersView.vue",
+          "sha256": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5",
+          "currentSha256": "793e11dfbc199315570717d54022bcf2a75082d51c7121a607abb4cd36211485"
+        }
+      ],
+      "replacements": [
+        {
+          "route": "/user/orders/:id?",
+          "state": "default",
+          "width": 1440,
+          "before": {
+            "state": "default",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/default-1440.png",
+            "sha256": "9d34c6f87b6abd88650257c3f83ccae15c6013a6c0b50a2d10e1ddbb46cf71bc"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-1440.png",
+            "width": 1440,
+            "sha256": "2519cfc08fa18944d909150693720be36902f4cb9b34c231cdb2b4ceb43035b2"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "default",
+          "width": 768,
+          "before": {
+            "state": "default",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/default-768.png",
+            "sha256": "8e7a6ed56e0112a5b636d84350691590a93a75dfd884ccf449a49c0924b4e620"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-768.png",
+            "width": 768,
+            "sha256": "2b1e3750bc8159c8dbae64885479bfc699c982d685c26074f7312565a5ba4afc"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "default",
+          "width": 390,
+          "before": {
+            "state": "default",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/default-390.png",
+            "sha256": "d95c4b64ca330ca1900c42829b6d64176077a37d80252590bf14121a42126953"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-390.png",
+            "width": 390,
+            "sha256": "8791e1dd193bf3c6761c73c6dbba2c51627ff40c89a5d70cec5acd68599df027"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "supplement",
+          "width": 1440,
+          "before": {
+            "state": "supplement",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/supplement-1440.png",
+            "sha256": "c1aafdb7382f30787729a6e9de3ac4a044cc2226c9f46fa2aba6aab595def1fd"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-supplement-1440.png",
+            "width": 1440,
+            "sha256": "c1aafdb7382f30787729a6e9de3ac4a044cc2226c9f46fa2aba6aab595def1fd"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "supplement",
+          "width": 768,
+          "before": {
+            "state": "supplement",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/supplement-768.png",
+            "sha256": "8d728ec40cc8e90875ebb58b8b7e94533d23592366cbb2b7a4e2077f083791ab"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-supplement-768.png",
+            "width": 768,
+            "sha256": "8d728ec40cc8e90875ebb58b8b7e94533d23592366cbb2b7a4e2077f083791ab"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "supplement",
+          "width": 390,
+          "before": {
+            "state": "supplement",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/supplement-390.png",
+            "sha256": "16524401741bb9c1e156888a67f47f18fe9c014bb2ea55dec301a3f0aaa3efb5"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-supplement-390.png",
+            "width": 390,
+            "sha256": "16524401741bb9c1e156888a67f47f18fe9c014bb2ea55dec301a3f0aaa3efb5"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "detail",
+          "width": 1440,
+          "before": {
+            "state": "detail",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/detail-1440.png",
+            "sha256": "8919c4a1270f56a10c36cee18da3d8a9f0710c1d3b02fbb68d1d592147de203b"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-1440.png",
+            "width": 1440,
+            "sha256": "c0abb8fac59a2eb35145e33fab7ae69bbccb459a0ffd06974b7e7dc8094f8cec"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "detail",
+          "width": 768,
+          "before": {
+            "state": "detail",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/detail-768.png",
+            "sha256": "917347574a2e5aebf431c1a3968c4cb2a427cc83f49e3bd02d105770716f0f06"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-768.png",
+            "width": 768,
+            "sha256": "bb5f5de74ad32257d53580053e679a6df79fdf9b62d2acc6d62aaa4e5b0ad8a1"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "detail",
+          "width": 390,
+          "before": {
+            "state": "detail",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/detail-390.png",
+            "sha256": "82947ff88e07b408d8b5bbc2a4dad1e5b852a23ad70feca7005357fca96b2265"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-390.png",
+            "width": 390,
+            "sha256": "261cf7202ee2cebc4d36c53b49ab1089701af6f6e110f9bbb1d8b9d48328c586"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "empty",
+          "width": 1440,
+          "before": {
+            "state": "empty",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/empty-1440.png",
+            "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-1440.png",
+            "width": 1440,
+            "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "empty",
+          "width": 768,
+          "before": {
+            "state": "empty",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/empty-768.png",
+            "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-768.png",
+            "width": 768,
+            "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "empty",
+          "width": 390,
+          "before": {
+            "state": "empty",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/empty-390.png",
+            "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-390.png",
+            "width": 390,
+            "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "error",
+          "width": 1440,
+          "before": {
+            "state": "error",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/error-1440.png",
+            "sha256": "da4ac40407c07bea70ed4b7b7f1ed16fd61ba5a0aafff8f4da0e651e811dd988"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-1440.png",
+            "width": 1440,
+            "sha256": "317ff127ca02a2a7bd7d2a57c37643c0dea774f48babea2424b21d07d23583fa"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "error",
+          "width": 768,
+          "before": {
+            "state": "error",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/error-768.png",
+            "sha256": "991c9bab5448511b4c7e7a9ea46cd6a8b65068351b11df383ae2eb59442e6460"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-768.png",
+            "width": 768,
+            "sha256": "080661b126e2486c93e44e45aac0223624883b697ad0df945f603f2544fc5e14"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "error",
+          "width": 390,
+          "before": {
+            "state": "error",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/error-390.png",
+            "sha256": "f82683f26be485815c2be7e65a2d843a573fcedc427aba619085627cdc1f54a1"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-390.png",
+            "width": 390,
+            "sha256": "226e02983e78c88110eec1f919de640a6827769922264667ea2ebcaa52e2a2e8"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "confirmation",
+          "width": 1440,
+          "before": {
+            "state": "confirmation",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/acceptance/待确认-1440.png",
+            "sha256": "3d9945019806030523ec34cc13b7b7a77535ff7e01a009632544cd7b2724d010"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-待确认-1440.png",
+            "width": 1440,
+            "sha256": "3d9945019806030523ec34cc13b7b7a77535ff7e01a009632544cd7b2724d010"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "confirmation",
+          "width": 390,
+          "before": {
+            "state": "confirmation",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/acceptance/待确认-390.png",
+            "sha256": "bd7184f3fd6f66852779a8e9425889879a05d4b9b89aea3c6169be4e0f842bc9"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-待确认-390.png",
+            "width": 390,
+            "sha256": "bd7184f3fd6f66852779a8e9425889879a05d4b9b89aea3c6169be4e0f842bc9"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "rework",
+          "width": 1440,
+          "before": {
+            "state": "rework",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/acceptance/填写返工原因-1440.png",
+            "sha256": "34915350a52deff85f6763fa891feec57b4149213bce18de33464e23a50abdc9"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-填写返工原因-1440.png",
+            "width": 1440,
+            "sha256": "34915350a52deff85f6763fa891feec57b4149213bce18de33464e23a50abdc9"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "rework",
+          "width": 390,
+          "before": {
+            "state": "rework",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/acceptance/填写返工原因-390.png",
+            "sha256": "62c8987e713cc04b73fc4fb0a94b572ea324c081031e35e6a0ab91ee9001f5a3"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-填写返工原因-390.png",
+            "width": 390,
+            "sha256": "62c8987e713cc04b73fc4fb0a94b572ea324c081031e35e6a0ab91ee9001f5a3"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "hazard-active",
+          "width": 1440,
+          "before": {
+            "state": "hazard-active",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/acceptance/暂停自动确认-1440.png",
+            "sha256": "b8befc818172ff960a78970b4075cfd31e00622e1661199818ca3c2512de3c2f"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-暂停自动确认-1440.png",
+            "width": 1440,
+            "sha256": "b8befc818172ff960a78970b4075cfd31e00622e1661199818ca3c2512de3c2f"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "hazard-active",
+          "width": 390,
+          "before": {
+            "state": "hazard-active",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/acceptance/暂停自动确认-390.png",
+            "sha256": "00986ba8543bef198111fb77776c7cb381912922447d267cdd053436e5535f4d"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-暂停自动确认-390.png",
+            "width": 390,
+            "sha256": "00986ba8543bef198111fb77776c7cb381912922447d267cdd053436e5535f4d"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "default",
+          "width": 1440,
+          "before": {
+            "state": "default",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/admin-default-1440.png",
+            "sha256": "9597dcb6bf10fdda3ce8be3832a974740ad480e659d377202005964db3f6140c"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-admin-default-1440.png",
+            "width": 1440,
+            "sha256": "9597dcb6bf10fdda3ce8be3832a974740ad480e659d377202005964db3f6140c"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "default",
+          "width": 768,
+          "before": {
+            "state": "default",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/admin-default-768.png",
+            "sha256": "b2bbf17c055a2f99db92855b82d4e22e4356c8b60dba0df6f6e88dc4d72aba2b"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-admin-default-768.png",
+            "width": 768,
+            "sha256": "256bf4ba02037b9b95e1b723f58a9dcc8278d7ac88a3e84e173f2123a10736a4"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "default",
+          "width": 390,
+          "before": {
+            "state": "default",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/admin-default-390.png",
+            "sha256": "675d08c8111b007a19108fcddd1a5047047ddf955815d0070fb571e76aed02b5"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-admin-default-390.png",
+            "width": 390,
+            "sha256": "675d08c8111b007a19108fcddd1a5047047ddf955815d0070fb571e76aed02b5"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "unclaimed",
+          "width": 1440,
+          "before": {
+            "state": "unclaimed",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/unclaimed-1440.png",
+            "sha256": "0817ddbefa32bda7eec875955456e8730821941019f64e5bc752a3d58af40810"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-unclaimed-1440.png",
+            "width": 1440,
+            "sha256": "0817ddbefa32bda7eec875955456e8730821941019f64e5bc752a3d58af40810"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "unclaimed",
+          "width": 768,
+          "before": {
+            "state": "unclaimed",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/unclaimed-768.png",
+            "sha256": "7864d6fcc4e2ee8d21571b64cf9f9f74b78bf50ed04d8bcd6015b3e5dd4edd06"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-unclaimed-768.png",
+            "width": 768,
+            "sha256": "7864d6fcc4e2ee8d21571b64cf9f9f74b78bf50ed04d8bcd6015b3e5dd4edd06"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "unclaimed",
+          "width": 390,
+          "before": {
+            "state": "unclaimed",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/unclaimed-390.png",
+            "sha256": "2815480f190bff81b2f9fb4f2d2efd87dabc38b169127621935c8575bf581cd7"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-unclaimed-390.png",
+            "width": 390,
+            "sha256": "2815480f190bff81b2f9fb4f2d2efd87dabc38b169127621935c8575bf581cd7"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "empty",
+          "width": 390,
+          "before": {
+            "state": "empty",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V15历史模块同状态复验/emergency-review/empty-review-390.png",
+            "sha256": "34e39247e5ea147a710804d871c2f4e2689d3ff73d995ab7d423729a770fc1d1"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-empty-review-390.png",
+            "width": 390,
+            "sha256": "31c4f49fb73b90958ec3cb36c886af83190a48d9ba14a2b917285322c4f091cb"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "pending-review",
+          "width": 390,
+          "before": {
+            "state": "pending-review",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V15历史模块同状态复验/emergency-review/workbench-pending-390.png",
+            "sha256": "a2369868d32ee0fd481b77d801172f25bac2f94275c0783374bb781c9d005ce1"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-workbench-pending-390.png",
+            "width": 390,
+            "sha256": "0581e419c42d19d0f6ea7920d866f3c9604564c096b5aa4af5ffc5b2e80a84e5"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "confirm-review",
+          "width": 390,
+          "before": {
+            "state": "confirm-review",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V15历史模块同状态复验/emergency-review/workbench-confirm-390.png",
+            "sha256": "ceacf588d9fad14e0fcd6f632f5549d7d9abc8374f8e356d9da152ebb25aa11c"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-workbench-confirm-390.png",
+            "width": 390,
+            "sha256": "ceacf588d9fad14e0fcd6f632f5549d7d9abc8374f8e356d9da152ebb25aa11c"
+          }
+        },
+        {
+          "route": "/admin/emergencies",
+          "state": "exclude-review",
+          "width": 390,
+          "before": {
+            "state": "exclude-review",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V15历史模块同状态复验/emergency-review/workbench-exclude-390.png",
+            "sha256": "3634f811a7255832fb410e733af3f6dfc97d0e623e973413229ecddc876f1278"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-workbench-exclude-390.png",
+            "width": 390,
+            "sha256": "3634f811a7255832fb410e733af3f6dfc97d0e623e973413229ecddc876f1278"
+          }
+        },
+        {
+          "route": "/duty/emergencies",
+          "state": "default",
+          "width": 1440,
+          "before": {
+            "state": "default",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/duty-default-1440.png",
+            "sha256": "437d49a613858d831d117dccb451ac7aef69ca091acb53e177b9a40234dddc3c"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-default-1440.png",
+            "width": 1440,
+            "sha256": "b7661c75752125be3ad9831353c26a283947b8ed1f7b8683141361fe2b56d6ac"
+          }
+        },
+        {
+          "route": "/duty/emergencies",
+          "state": "default",
+          "width": 768,
+          "before": {
+            "state": "default",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/duty-default-768.png",
+            "sha256": "4a6e2bb44d6782476428d851cd8dde20abcd33c7611c35e0f1be1e70e3105630"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-default-768.png",
+            "width": 768,
+            "sha256": "4a6e2bb44d6782476428d851cd8dde20abcd33c7611c35e0f1be1e70e3105630"
+          }
+        },
+        {
+          "route": "/duty/emergencies",
+          "state": "default",
+          "width": 390,
+          "before": {
+            "state": "default",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/duty-default-390.png",
+            "sha256": "8de94e724b159553a6c536bd38047d8c4de67b4b63b12761f423421dc911eb20"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-default-390.png",
+            "width": 390,
+            "sha256": "8de94e724b159553a6c536bd38047d8c4de67b4b63b12761f423421dc911eb20"
+          }
+        },
+        {
+          "route": "/duty/emergencies",
+          "state": "detail",
+          "width": 1440,
+          "before": {
+            "state": "detail",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/duty-detail-1440.png",
+            "sha256": "6994f82014e2023f11efbaefdfd1e22ab265d2f7b0fb4afcaa273a0f85a5743a"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-detail-1440.png",
+            "width": 1440,
+            "sha256": "0d6d6ccd846b9851b0f14247281edcf6e5f2617b67e265d89dfc679e45c418fc"
+          }
+        },
+        {
+          "route": "/duty/emergencies",
+          "state": "detail",
+          "width": 768,
+          "before": {
+            "state": "detail",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/duty-detail-768.png",
+            "sha256": "1f0fb82350cd6cdd72b5c0cfcea543e182987b7097965ed501fe511e29b77354"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-detail-768.png",
+            "width": 768,
+            "sha256": "ec2991c63ddb33d14adc44c1921d9c9f6397541497e59118ff81f5e83bbcb3b0"
+          }
+        },
+        {
+          "route": "/duty/emergencies",
+          "state": "detail",
+          "width": 390,
+          "before": {
+            "state": "detail",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/duty-detail-390.png",
+            "sha256": "b1f833a7c12c063a8a0dcfc63d0f8e9594b3de3c5c442faefab3a90914b1c889"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-detail-390.png",
+            "width": 390,
+            "sha256": "8a7ba2837320ff49e27601bc7905861b0c29164d0b14781c6ce02de915b4a7d9"
+          }
+        },
+        {
+          "route": "/duty/emergencies",
+          "state": "claimed",
+          "width": 1440,
+          "before": {
+            "state": "claimed",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/claimed-1440.png",
+            "sha256": "7a79ff0093771f4aa1981c568f27ed3005dcc03a6b1ad3a52879e0a537bdb3f8"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-claimed-1440.png",
+            "width": 1440,
+            "sha256": "7a79ff0093771f4aa1981c568f27ed3005dcc03a6b1ad3a52879e0a537bdb3f8"
+          }
+        },
+        {
+          "route": "/duty/emergencies",
+          "state": "claimed",
+          "width": 768,
+          "before": {
+            "state": "claimed",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/claimed-768.png",
+            "sha256": "660f8a7b69df3504797881e4e493b98ffe11036b89b5882a31bb3a42291fc668"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-claimed-768.png",
+            "width": 768,
+            "sha256": "660f8a7b69df3504797881e4e493b98ffe11036b89b5882a31bb3a42291fc668"
+          }
+        },
+        {
+          "route": "/duty/emergencies",
+          "state": "claimed",
+          "width": 390,
+          "before": {
+            "state": "claimed",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/emergency-matrix/claimed-390.png",
+            "sha256": "35e9056b2071d4fd5252e5b4f9c8c557e0539d20c17ff472e9007a0e9f2e4968"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-claimed-390.png",
+            "width": 390,
+            "sha256": "35e9056b2071d4fd5252e5b4f9c8c557e0539d20c17ff472e9007a0e9f2e4968"
+          }
+        }
+      ]
+    },
+    {
+      "module": "archive/progress",
+      "sourceDiff": [
+        {
+          "path": "repair-web/src/views/user/UserOrdersView.vue",
+          "sha256": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5",
+          "currentSha256": "793e11dfbc199315570717d54022bcf2a75082d51c7121a607abb4cd36211485"
+        }
+      ],
+      "replacements": [
+        {
+          "route": "/user/orders/:id?",
+          "state": "default",
+          "width": 1440,
+          "before": {
+            "state": "default",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/default-1440.png",
+            "sha256": "9d34c6f87b6abd88650257c3f83ccae15c6013a6c0b50a2d10e1ddbb46cf71bc"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-1440.png",
+            "width": 1440,
+            "sha256": "2519cfc08fa18944d909150693720be36902f4cb9b34c231cdb2b4ceb43035b2"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "default",
+          "width": 768,
+          "before": {
+            "state": "default",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/default-768.png",
+            "sha256": "8e7a6ed56e0112a5b636d84350691590a93a75dfd884ccf449a49c0924b4e620"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-768.png",
+            "width": 768,
+            "sha256": "2b1e3750bc8159c8dbae64885479bfc699c982d685c26074f7312565a5ba4afc"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "default",
+          "width": 390,
+          "before": {
+            "state": "default",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/default-390.png",
+            "sha256": "d95c4b64ca330ca1900c42829b6d64176077a37d80252590bf14121a42126953"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-390.png",
+            "width": 390,
+            "sha256": "8791e1dd193bf3c6761c73c6dbba2c51627ff40c89a5d70cec5acd68599df027"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "detail",
+          "width": 1440,
+          "before": {
+            "state": "detail",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/detail-1440.png",
+            "sha256": "8919c4a1270f56a10c36cee18da3d8a9f0710c1d3b02fbb68d1d592147de203b"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-1440.png",
+            "width": 1440,
+            "sha256": "c0abb8fac59a2eb35145e33fab7ae69bbccb459a0ffd06974b7e7dc8094f8cec"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "detail",
+          "width": 768,
+          "before": {
+            "state": "detail",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/detail-768.png",
+            "sha256": "917347574a2e5aebf431c1a3968c4cb2a427cc83f49e3bd02d105770716f0f06"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-768.png",
+            "width": 768,
+            "sha256": "bb5f5de74ad32257d53580053e679a6df79fdf9b62d2acc6d62aaa4e5b0ad8a1"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "detail",
+          "width": 390,
+          "before": {
+            "state": "detail",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/detail-390.png",
+            "sha256": "82947ff88e07b408d8b5bbc2a4dad1e5b852a23ad70feca7005357fca96b2265"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-390.png",
+            "width": 390,
+            "sha256": "261cf7202ee2cebc4d36c53b49ab1089701af6f6e110f9bbb1d8b9d48328c586"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "dark",
+          "width": 1440,
+          "before": {
+            "state": "dark",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/dark-1440.png",
+            "sha256": "7c426acda77bcb90dd1a49d512ecea4a02ce51761247cff7243d87fe957068e5"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-dark-1440.png",
+            "width": 1440,
+            "sha256": "0d0036448d9911699f4a84a8c121112b25d0c2db923d42349fa120184b16da64"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "dark",
+          "width": 768,
+          "before": {
+            "state": "dark",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/dark-768.png",
+            "sha256": "db9a23efbdc32c96d79ac15a0d2ac785c50ebb9b298005a6cfa5600a1646f025"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-dark-768.png",
+            "width": 768,
+            "sha256": "18215a26757fa52e7d77fdfaaf02cc740b1b2eb32ff0eff51428f42e0fa90415"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "dark",
+          "width": 390,
+          "before": {
+            "state": "dark",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/dark-390.png",
+            "sha256": "f7330d012ae6ea24fd03756d133e47c2fc0a3b468f970f9b56676177448246bf"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-dark-390.png",
+            "width": 390,
+            "sha256": "2550aff0b2156543a68eaca639ba430095c022210e5a0897c1a7b4c4e56e64c8"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "pending",
+          "width": 1440,
+          "before": {
+            "state": "pending",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/pending-1440.png",
+            "sha256": "abeea136c6342563928b70a512f046723cef3f4bf8e69f7dd8e0f25c0b6a4732"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-pending-1440.png",
+            "width": 1440,
+            "sha256": "19e3ddee3994f9e965acc871e03663f211eab632c31c52c93cfba7be2611f2b5"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "pending",
+          "width": 768,
+          "before": {
+            "state": "pending",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/pending-768.png",
+            "sha256": "43894179d81068f8798d50db65562e20261ebe6b9b550121dc391f083601757f"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-pending-768.png",
+            "width": 768,
+            "sha256": "0194104f5b1c00b9bf12f886cc4e49df09d8aa7cb811d92941fc842ceaf16fed"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "pending",
+          "width": 390,
+          "before": {
+            "state": "pending",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/pending-390.png",
+            "sha256": "142d72de6ce6d8f9c56bd1c55d7be9a9a5a54f3631346e78f5ec12ad1c575c7f"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-pending-390.png",
+            "width": 390,
+            "sha256": "4bd40c8051f887b5ad20d8b62620fbe962d4f20b3df2af3fe6a4d60f9ac1cd16"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "empty",
+          "width": 1440,
+          "before": {
+            "state": "empty",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/empty-1440.png",
+            "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-1440.png",
+            "width": 1440,
+            "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "empty",
+          "width": 768,
+          "before": {
+            "state": "empty",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/empty-768.png",
+            "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-768.png",
+            "width": 768,
+            "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "empty",
+          "width": 390,
+          "before": {
+            "state": "empty",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/empty-390.png",
+            "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-390.png",
+            "width": 390,
+            "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "error",
+          "width": 1440,
+          "before": {
+            "state": "error",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/error-1440.png",
+            "sha256": "da4ac40407c07bea70ed4b7b7f1ed16fd61ba5a0aafff8f4da0e651e811dd988"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-1440.png",
+            "width": 1440,
+            "sha256": "317ff127ca02a2a7bd7d2a57c37643c0dea774f48babea2424b21d07d23583fa"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "error",
+          "width": 768,
+          "before": {
+            "state": "error",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/error-768.png",
+            "sha256": "991c9bab5448511b4c7e7a9ea46cd6a8b65068351b11df383ae2eb59442e6460"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-768.png",
+            "width": 768,
+            "sha256": "080661b126e2486c93e44e45aac0223624883b697ad0df945f603f2544fc5e14"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "error",
+          "width": 390,
+          "before": {
+            "state": "error",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/error-390.png",
+            "sha256": "f82683f26be485815c2be7e65a2d843a573fcedc427aba619085627cdc1f54a1"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-390.png",
+            "width": 390,
+            "sha256": "226e02983e78c88110eec1f919de640a6827769922264667ea2ebcaa52e2a2e8"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "history-empty",
+          "width": 1440,
+          "before": {
+            "state": "history-empty",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/history-empty-1440.png",
+            "sha256": "aa9a7d81f87620db6c2f20ca048440a17e1e789826c40a8f9c8fd11031b56eff"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-history-empty-1440.png",
+            "width": 1440,
+            "sha256": "5515e5457d27236e1b0ac868702138901df4d836018b59650c46039cc26bd4d1"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "history-empty",
+          "width": 768,
+          "before": {
+            "state": "history-empty",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/history-empty-768.png",
+            "sha256": "ed0e2fa8252378a0ecac54724c71377e4aabafb0ce89e4f840058cf301f9b305"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-history-empty-768.png",
+            "width": 768,
+            "sha256": "9f31432c04a9612b7e45da79382110696e6aaee29087ede85bd9f0c187bbd5e3"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "history-empty",
+          "width": 390,
+          "before": {
+            "state": "history-empty",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/history-empty-390.png",
+            "sha256": "91b9ffbef0886a801de6943cbc20befe2d79fc2f2c3c598c064164be2ea9e914"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-history-empty-390.png",
+            "width": 390,
+            "sha256": "91b9ffbef0886a801de6943cbc20befe2d79fc2f2c3c598c064164be2ea9e914"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "status-empty-stable",
+          "width": 1440,
+          "before": {
+            "state": "status-empty-stable",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/status-empty-stable-1440.png",
+            "sha256": "5880cc7ce4f0bc711f3cc66382c819dc339aba9cdf83416acdea1d31656cd33e"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-status-empty-stable-1440.png",
+            "width": 1440,
+            "sha256": "5880cc7ce4f0bc711f3cc66382c819dc339aba9cdf83416acdea1d31656cd33e"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "calendar-zh-cn",
+          "width": 1440,
+          "before": {
+            "state": "calendar-zh-cn",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/calendar-zh-cn-1440.png",
+            "sha256": "7b705dd120bda35fc1fc6b3c4c77ce7076059718a41c70a65d2ce17434d0fbc9"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-calendar-zh-cn-1440.png",
+            "width": 1440,
+            "sha256": "0b6fd8570ec73aba4378e6fc84bd5751235faf8f9056d1a4a2a50b61448df650"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "calendar-zh-cn",
+          "width": 768,
+          "before": {
+            "state": "calendar-zh-cn",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/calendar-zh-cn-768.png",
+            "sha256": "8694e6313600703a6f9b82e8fae041d7d8f25dfaeb61e7c4fb0802b5f682f341"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-calendar-zh-cn-768.png",
+            "width": 768,
+            "sha256": "55b53d80f27d06570d463b406ddeeab67d66f0f94fd27671db56d33f35366209"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "calendar-zh-cn",
+          "width": 390,
+          "before": {
+            "state": "calendar-zh-cn",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/calendar-zh-cn-390.png",
+            "sha256": "091f951cec67538f281bc13a3e844359aabcb3e0a2f235ced609fde90fe1145b"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-calendar-zh-cn-390.png",
+            "width": 390,
+            "sha256": "51d4d8306b4e1cfb653d395951b0ced8f2de6abc3bb0c029784dd62f3761df1b"
+          }
+        }
+      ]
+    },
+    {
+      "module": "archive/report",
+      "sourceDiff": [
+        {
+          "path": "repair-web/src/views/user/UserOrdersView.vue",
+          "sha256": "cf6f4838b31007cfaf67243e3e961f6cdbc88dc6fcf83d208463d89d8d783cf5",
+          "currentSha256": "793e11dfbc199315570717d54022bcf2a75082d51c7121a607abb4cd36211485"
+        }
+      ],
+      "replacements": [
+        {
+          "route": "/user/orders/:id?",
+          "state": "default",
+          "width": 1440,
+          "before": {
+            "state": "default",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/default-1440.png",
+            "sha256": "9d34c6f87b6abd88650257c3f83ccae15c6013a6c0b50a2d10e1ddbb46cf71bc"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-1440.png",
+            "width": 1440,
+            "sha256": "2519cfc08fa18944d909150693720be36902f4cb9b34c231cdb2b4ceb43035b2"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "default",
+          "width": 768,
+          "before": {
+            "state": "default",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/default-768.png",
+            "sha256": "8e7a6ed56e0112a5b636d84350691590a93a75dfd884ccf449a49c0924b4e620"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-768.png",
+            "width": 768,
+            "sha256": "2b1e3750bc8159c8dbae64885479bfc699c982d685c26074f7312565a5ba4afc"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "default",
+          "width": 390,
+          "before": {
+            "state": "default",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/default-390.png",
+            "sha256": "d95c4b64ca330ca1900c42829b6d64176077a37d80252590bf14121a42126953"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-390.png",
+            "width": 390,
+            "sha256": "8791e1dd193bf3c6761c73c6dbba2c51627ff40c89a5d70cec5acd68599df027"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "detail",
+          "width": 1440,
+          "before": {
+            "state": "detail",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/detail-1440.png",
+            "sha256": "8919c4a1270f56a10c36cee18da3d8a9f0710c1d3b02fbb68d1d592147de203b"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-1440.png",
+            "width": 1440,
+            "sha256": "c0abb8fac59a2eb35145e33fab7ae69bbccb459a0ffd06974b7e7dc8094f8cec"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "detail",
+          "width": 768,
+          "before": {
+            "state": "detail",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/detail-768.png",
+            "sha256": "917347574a2e5aebf431c1a3968c4cb2a427cc83f49e3bd02d105770716f0f06"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-768.png",
+            "width": 768,
+            "sha256": "bb5f5de74ad32257d53580053e679a6df79fdf9b62d2acc6d62aaa4e5b0ad8a1"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "detail",
+          "width": 390,
+          "before": {
+            "state": "detail",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/detail-390.png",
+            "sha256": "82947ff88e07b408d8b5bbc2a4dad1e5b852a23ad70feca7005357fca96b2265"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-390.png",
+            "width": 390,
+            "sha256": "261cf7202ee2cebc4d36c53b49ab1089701af6f6e110f9bbb1d8b9d48328c586"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "dark",
+          "width": 1440,
+          "before": {
+            "state": "dark",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/dark-1440.png",
+            "sha256": "7c426acda77bcb90dd1a49d512ecea4a02ce51761247cff7243d87fe957068e5"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-dark-1440.png",
+            "width": 1440,
+            "sha256": "0d0036448d9911699f4a84a8c121112b25d0c2db923d42349fa120184b16da64"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "dark",
+          "width": 768,
+          "before": {
+            "state": "dark",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/dark-768.png",
+            "sha256": "db9a23efbdc32c96d79ac15a0d2ac785c50ebb9b298005a6cfa5600a1646f025"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-dark-768.png",
+            "width": 768,
+            "sha256": "18215a26757fa52e7d77fdfaaf02cc740b1b2eb32ff0eff51428f42e0fa90415"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "dark",
+          "width": 390,
+          "before": {
+            "state": "dark",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/dark-390.png",
+            "sha256": "f7330d012ae6ea24fd03756d133e47c2fc0a3b468f970f9b56676177448246bf"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-dark-390.png",
+            "width": 390,
+            "sha256": "2550aff0b2156543a68eaca639ba430095c022210e5a0897c1a7b4c4e56e64c8"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "pending",
+          "width": 1440,
+          "before": {
+            "state": "pending",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/pending-1440.png",
+            "sha256": "abeea136c6342563928b70a512f046723cef3f4bf8e69f7dd8e0f25c0b6a4732"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-pending-1440.png",
+            "width": 1440,
+            "sha256": "19e3ddee3994f9e965acc871e03663f211eab632c31c52c93cfba7be2611f2b5"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "pending",
+          "width": 768,
+          "before": {
+            "state": "pending",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/pending-768.png",
+            "sha256": "43894179d81068f8798d50db65562e20261ebe6b9b550121dc391f083601757f"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-pending-768.png",
+            "width": 768,
+            "sha256": "0194104f5b1c00b9bf12f886cc4e49df09d8aa7cb811d92941fc842ceaf16fed"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "pending",
+          "width": 390,
+          "before": {
+            "state": "pending",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/pending-390.png",
+            "sha256": "142d72de6ce6d8f9c56bd1c55d7be9a9a5a54f3631346e78f5ec12ad1c575c7f"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-pending-390.png",
+            "width": 390,
+            "sha256": "4bd40c8051f887b5ad20d8b62620fbe962d4f20b3df2af3fe6a4d60f9ac1cd16"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "empty",
+          "width": 1440,
+          "before": {
+            "state": "empty",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/empty-1440.png",
+            "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-1440.png",
+            "width": 1440,
+            "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "empty",
+          "width": 768,
+          "before": {
+            "state": "empty",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/empty-768.png",
+            "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-768.png",
+            "width": 768,
+            "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "empty",
+          "width": 390,
+          "before": {
+            "state": "empty",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/empty-390.png",
+            "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-390.png",
+            "width": 390,
+            "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "error",
+          "width": 1440,
+          "before": {
+            "state": "error",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/error-1440.png",
+            "sha256": "da4ac40407c07bea70ed4b7b7f1ed16fd61ba5a0aafff8f4da0e651e811dd988"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-1440.png",
+            "width": 1440,
+            "sha256": "317ff127ca02a2a7bd7d2a57c37643c0dea774f48babea2424b21d07d23583fa"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "error",
+          "width": 768,
+          "before": {
+            "state": "error",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/error-768.png",
+            "sha256": "991c9bab5448511b4c7e7a9ea46cd6a8b65068351b11df383ae2eb59442e6460"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-768.png",
+            "width": 768,
+            "sha256": "080661b126e2486c93e44e45aac0223624883b697ad0df945f603f2544fc5e14"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "error",
+          "width": 390,
+          "before": {
+            "state": "error",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/error-390.png",
+            "sha256": "f82683f26be485815c2be7e65a2d843a573fcedc427aba619085627cdc1f54a1"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-390.png",
+            "width": 390,
+            "sha256": "226e02983e78c88110eec1f919de640a6827769922264667ea2ebcaa52e2a2e8"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "history-empty",
+          "width": 1440,
+          "before": {
+            "state": "history-empty",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/history-empty-1440.png",
+            "sha256": "aa9a7d81f87620db6c2f20ca048440a17e1e789826c40a8f9c8fd11031b56eff"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-history-empty-1440.png",
+            "width": 1440,
+            "sha256": "5515e5457d27236e1b0ac868702138901df4d836018b59650c46039cc26bd4d1"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "history-empty",
+          "width": 768,
+          "before": {
+            "state": "history-empty",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/history-empty-768.png",
+            "sha256": "ed0e2fa8252378a0ecac54724c71377e4aabafb0ce89e4f840058cf301f9b305"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-history-empty-768.png",
+            "width": 768,
+            "sha256": "9f31432c04a9612b7e45da79382110696e6aaee29087ede85bd9f0c187bbd5e3"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "history-empty",
+          "width": 390,
+          "before": {
+            "state": "history-empty",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/history-empty-390.png",
+            "sha256": "91b9ffbef0886a801de6943cbc20befe2d79fc2f2c3c598c064164be2ea9e914"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-history-empty-390.png",
+            "width": 390,
+            "sha256": "91b9ffbef0886a801de6943cbc20befe2d79fc2f2c3c598c064164be2ea9e914"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "status-empty-stable",
+          "width": 1440,
+          "before": {
+            "state": "status-empty-stable",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/status-empty-stable-1440.png",
+            "sha256": "5880cc7ce4f0bc711f3cc66382c819dc339aba9cdf83416acdea1d31656cd33e"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-status-empty-stable-1440.png",
+            "width": 1440,
+            "sha256": "5880cc7ce4f0bc711f3cc66382c819dc339aba9cdf83416acdea1d31656cd33e"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "calendar-zh-cn",
+          "width": 1440,
+          "before": {
+            "state": "calendar-zh-cn",
+            "width": 1440,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/calendar-zh-cn-1440.png",
+            "sha256": "7b705dd120bda35fc1fc6b3c4c77ce7076059718a41c70a65d2ce17434d0fbc9"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-calendar-zh-cn-1440.png",
+            "width": 1440,
+            "sha256": "0b6fd8570ec73aba4378e6fc84bd5751235faf8f9056d1a4a2a50b61448df650"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "calendar-zh-cn",
+          "width": 768,
+          "before": {
+            "state": "calendar-zh-cn",
+            "width": 768,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/calendar-zh-cn-768.png",
+            "sha256": "8694e6313600703a6f9b82e8fae041d7d8f25dfaeb61e7c4fb0802b5f682f341"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-calendar-zh-cn-768.png",
+            "width": 768,
+            "sha256": "55b53d80f27d06570d463b406ddeeab67d66f0f94fd27671db56d33f35366209"
+          }
+        },
+        {
+          "route": "/user/orders/:id?",
+          "state": "calendar-zh-cn",
+          "width": 390,
+          "before": {
+            "state": "calendar-zh-cn",
+            "width": 390,
+            "path": ".BearWhite/sdlc-workflow/build/notification/证据/V16紧急现场照片-前端复验/同状态实拍/progress/calendar-zh-cn-390.png",
+            "sha256": "091f951cec67538f281bc13a3e844359aabcb3e0a2f235ced609fde90fe1145b"
+          },
+          "after": {
+            "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-calendar-zh-cn-390.png",
+            "width": 390,
+            "sha256": "51d4d8306b4e1cfb653d395951b0ced8f2de6abc3bb0c029784dd62f3761df1b"
+          }
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/首次紧急登记-桌面.png",
+      "width": 1280,
+      "sha256": "8376679b7e2e8643aebaa727a0563f03f8da0cf83ca353055f4e3484c30c18e6"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/紧急补报-移动端.png",
+      "width": 390,
+      "sha256": "e78650434e2688492c279022a558fc5e72aa823572a8799d913b41acc8e5e25c"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/险情分轮照片-管理员.png",
+      "width": 1280,
+      "sha256": "6292842309ec8d578d8b529acb3f1eb680f7b053cffc813f37b3b2671e222d70"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/待确认-ROUTING.png",
+      "width": 1440,
+      "sha256": "01da95103281b5d3602ca1ce12fd39845645df80ef5fc0fc5874ed989feb84ff"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/原服务器暂停-报修人.png",
+      "width": 1280,
+      "sha256": "275249dcc96554f7cd61074fc57b91ef258c36276e308ecf933128119939cc37"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/待确认-ALERT.png",
+      "width": 390,
+      "sha256": "f3a047524ac432f1a8d93fcbe71d99225b4f22e261181bf98e703a80e9fcaf44"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/待确认-REVIEW.png",
+      "width": 1440,
+      "sha256": "01da95103281b5d3602ca1ce12fd39845645df80ef5fc0fc5874ed989feb84ff"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/待确认-普通.png",
+      "width": 1440,
+      "sha256": "0c24582abdd988f58c14b32fca0486ccb01e28db4177bd92e03c338373bf4109"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/超时完成仍可跟踪-320.png",
+      "width": 320,
+      "sha256": "92da4d1db05f2d903b2b44763e3bd67f951d6d30a35e9233e20959e010f572dc"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/值班共享通知-1440.png",
+      "width": 1440,
+      "sha256": "cab5f61c0090d68a4523c6561d9b0c0cd7db815d9dfc4aa92c4fc06a35de655d"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/值班共享通知-768.png",
+      "width": 768,
+      "sha256": "cf7b02c8f6f019b475e6e743f19a220fc26efdc628ddaef793a0656f7e7fa75f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/值班共享通知-390.png",
+      "width": 390,
+      "sha256": "085eccb88af5c9645e818b0d5f1eec69c9d6355b1bb83f8ddc24eeb11c69ce31"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-1440.png",
+      "width": 1440,
+      "sha256": "2519cfc08fa18944d909150693720be36902f4cb9b34c231cdb2b4ceb43035b2"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-768.png",
+      "width": 768,
+      "sha256": "2b1e3750bc8159c8dbae64885479bfc699c982d685c26074f7312565a5ba4afc"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-default-390.png",
+      "width": 390,
+      "sha256": "8791e1dd193bf3c6761c73c6dbba2c51627ff40c89a5d70cec5acd68599df027"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-supplement-1440.png",
+      "width": 1440,
+      "sha256": "c1aafdb7382f30787729a6e9de3ac4a044cc2226c9f46fa2aba6aab595def1fd"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-supplement-768.png",
+      "width": 768,
+      "sha256": "8d728ec40cc8e90875ebb58b8b7e94533d23592366cbb2b7a4e2077f083791ab"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-supplement-390.png",
+      "width": 390,
+      "sha256": "16524401741bb9c1e156888a67f47f18fe9c014bb2ea55dec301a3f0aaa3efb5"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-1440.png",
+      "width": 1440,
+      "sha256": "c0abb8fac59a2eb35145e33fab7ae69bbccb459a0ffd06974b7e7dc8094f8cec"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-768.png",
+      "width": 768,
+      "sha256": "bb5f5de74ad32257d53580053e679a6df79fdf9b62d2acc6d62aaa4e5b0ad8a1"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-detail-390.png",
+      "width": 390,
+      "sha256": "261cf7202ee2cebc4d36c53b49ab1089701af6f6e110f9bbb1d8b9d48328c586"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-1440.png",
+      "width": 1440,
+      "sha256": "01681c6e5c6d8a98e8af50f8f67d28e09fc72d563e6a1fef15c0809517962dc0"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-768.png",
+      "width": 768,
+      "sha256": "3b52525b2825cb9664ae2ef567477a4878bfa230e62723e583bc81677d6cb949"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-empty-390.png",
+      "width": 390,
+      "sha256": "ee30c73f488ccf60b4c00a4d9964eb206b00a35d0b0343d6ea05af20cb1fdce5"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-1440.png",
+      "width": 1440,
+      "sha256": "317ff127ca02a2a7bd7d2a57c37643c0dea774f48babea2424b21d07d23583fa"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-768.png",
+      "width": 768,
+      "sha256": "080661b126e2486c93e44e45aac0223624883b697ad0df945f603f2544fc5e14"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-error-390.png",
+      "width": 390,
+      "sha256": "226e02983e78c88110eec1f919de640a6827769922264667ea2ebcaa52e2a2e8"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-待确认-1440.png",
+      "width": 1440,
+      "sha256": "3d9945019806030523ec34cc13b7b7a77535ff7e01a009632544cd7b2724d010"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-待确认-390.png",
+      "width": 390,
+      "sha256": "bd7184f3fd6f66852779a8e9425889879a05d4b9b89aea3c6169be4e0f842bc9"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-填写返工原因-1440.png",
+      "width": 1440,
+      "sha256": "34915350a52deff85f6763fa891feec57b4149213bce18de33464e23a50abdc9"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-填写返工原因-390.png",
+      "width": 390,
+      "sha256": "62c8987e713cc04b73fc4fb0a94b572ea324c081031e35e6a0ab91ee9001f5a3"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-暂停自动确认-1440.png",
+      "width": 1440,
+      "sha256": "b8befc818172ff960a78970b4075cfd31e00622e1661199818ca3c2512de3c2f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/acceptance-暂停自动确认-390.png",
+      "width": 390,
+      "sha256": "00986ba8543bef198111fb77776c7cb381912922447d267cdd053436e5535f4d"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-admin-default-1440.png",
+      "width": 1440,
+      "sha256": "9597dcb6bf10fdda3ce8be3832a974740ad480e659d377202005964db3f6140c"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-admin-default-768.png",
+      "width": 768,
+      "sha256": "256bf4ba02037b9b95e1b723f58a9dcc8278d7ac88a3e84e173f2123a10736a4"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-admin-default-390.png",
+      "width": 390,
+      "sha256": "675d08c8111b007a19108fcddd1a5047047ddf955815d0070fb571e76aed02b5"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-unclaimed-1440.png",
+      "width": 1440,
+      "sha256": "0817ddbefa32bda7eec875955456e8730821941019f64e5bc752a3d58af40810"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-unclaimed-768.png",
+      "width": 768,
+      "sha256": "7864d6fcc4e2ee8d21571b64cf9f9f74b78bf50ed04d8bcd6015b3e5dd4edd06"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-unclaimed-390.png",
+      "width": 390,
+      "sha256": "2815480f190bff81b2f9fb4f2d2efd87dabc38b169127621935c8575bf581cd7"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-empty-review-390.png",
+      "width": 390,
+      "sha256": "31c4f49fb73b90958ec3cb36c886af83190a48d9ba14a2b917285322c4f091cb"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-workbench-pending-390.png",
+      "width": 390,
+      "sha256": "0581e419c42d19d0f6ea7920d866f3c9604564c096b5aa4af5ffc5b2e80a84e5"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-workbench-confirm-390.png",
+      "width": 390,
+      "sha256": "ceacf588d9fad14e0fcd6f632f5549d7d9abc8374f8e356d9da152ebb25aa11c"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-workbench-exclude-390.png",
+      "width": 390,
+      "sha256": "3634f811a7255832fb410e733af3f6dfc97d0e623e973413229ecddc876f1278"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-default-1440.png",
+      "width": 1440,
+      "sha256": "b7661c75752125be3ad9831353c26a283947b8ed1f7b8683141361fe2b56d6ac"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-default-768.png",
+      "width": 768,
+      "sha256": "4a6e2bb44d6782476428d851cd8dde20abcd33c7611c35e0f1be1e70e3105630"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-default-390.png",
+      "width": 390,
+      "sha256": "8de94e724b159553a6c536bd38047d8c4de67b4b63b12761f423421dc911eb20"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-detail-1440.png",
+      "width": 1440,
+      "sha256": "0d6d6ccd846b9851b0f14247281edcf6e5f2617b67e265d89dfc679e45c418fc"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-detail-768.png",
+      "width": 768,
+      "sha256": "ec2991c63ddb33d14adc44c1921d9c9f6397541497e59118ff81f5e83bbcb3b0"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-duty-detail-390.png",
+      "width": 390,
+      "sha256": "8a7ba2837320ff49e27601bc7905861b0c29164d0b14781c6ce02de915b4a7d9"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-claimed-1440.png",
+      "width": 1440,
+      "sha256": "7a79ff0093771f4aa1981c568f27ed3005dcc03a6b1ad3a52879e0a537bdb3f8"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-claimed-768.png",
+      "width": 768,
+      "sha256": "660f8a7b69df3504797881e4e493b98ffe11036b89b5882a31bb3a42291fc668"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/emergency-matrix-claimed-390.png",
+      "width": 390,
+      "sha256": "35e9056b2071d4fd5252e5b4f9c8c557e0539d20c17ff472e9007a0e9f2e4968"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-dark-1440.png",
+      "width": 1440,
+      "sha256": "0d0036448d9911699f4a84a8c121112b25d0c2db923d42349fa120184b16da64"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-dark-768.png",
+      "width": 768,
+      "sha256": "18215a26757fa52e7d77fdfaaf02cc740b1b2eb32ff0eff51428f42e0fa90415"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-dark-390.png",
+      "width": 390,
+      "sha256": "2550aff0b2156543a68eaca639ba430095c022210e5a0897c1a7b4c4e56e64c8"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-pending-1440.png",
+      "width": 1440,
+      "sha256": "19e3ddee3994f9e965acc871e03663f211eab632c31c52c93cfba7be2611f2b5"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-pending-768.png",
+      "width": 768,
+      "sha256": "0194104f5b1c00b9bf12f886cc4e49df09d8aa7cb811d92941fc842ceaf16fed"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-pending-390.png",
+      "width": 390,
+      "sha256": "4bd40c8051f887b5ad20d8b62620fbe962d4f20b3df2af3fe6a4d60f9ac1cd16"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-history-empty-1440.png",
+      "width": 1440,
+      "sha256": "5515e5457d27236e1b0ac868702138901df4d836018b59650c46039cc26bd4d1"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-history-empty-768.png",
+      "width": 768,
+      "sha256": "9f31432c04a9612b7e45da79382110696e6aaee29087ede85bd9f0c187bbd5e3"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-history-empty-390.png",
+      "width": 390,
+      "sha256": "91b9ffbef0886a801de6943cbc20befe2d79fc2f2c3c598c064164be2ea9e914"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-status-empty-stable-1440.png",
+      "width": 1440,
+      "sha256": "5880cc7ce4f0bc711f3cc66382c819dc339aba9cdf83416acdea1d31656cd33e"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-calendar-zh-cn-1440.png",
+      "width": 1440,
+      "sha256": "0b6fd8570ec73aba4378e6fc84bd5751235faf8f9056d1a4a2a50b61448df650"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-calendar-zh-cn-768.png",
+      "width": 768,
+      "sha256": "55b53d80f27d06570d463b406ddeeab67d66f0f94fd27671db56d33f35366209"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/证据/工单与险情前端技术复验/视觉截图/progress-calendar-zh-cn-390.png",
+      "width": 390,
+      "sha256": "51d4d8306b4e1cfb653d395951b0ced8f2de6abc3bb0c029784dd62f3761df1b"
+    }
+  ]
+}

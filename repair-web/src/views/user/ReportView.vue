@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { simulation, registerEmergency, type Registration } from '@/api/emergencies'
+import { getEmergencyCapability } from '@/api/productionEmergencies'
+
 import { computed, nextTick, onBeforeUnmount, onDeactivated, reactive, ref, watch } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import cameraPlus from '@iconify-icons/ph/camera-plus'
@@ -18,6 +21,7 @@ const initial = (): api.Fields => ({
   title: '',
   priority: 'NORMAL',
 })
+const registered = ref<Registration>()
 const fields = reactive(initial())
 const levels = Object.keys(api.priorities) as api.Priority[]
 let gesture: { id: number; x: number } | undefined
@@ -124,7 +128,7 @@ async function applySuggestion() {
     buildingCode: buildings?.length === 1 ? buildings[0].code : undefined,
     room: s.room,
     title: s.title,
-    priority: s.priority,
+    priority: s.priority === 'HIGH' ? undefined : s.priority,
   }
   if (
     Object.entries(changes).some(([k, v]) => v && fields[k as keyof api.Fields] && fields[k as keyof api.Fields] !== v)
@@ -213,11 +217,39 @@ async function submit() {
   }
   sending.value = true
   try {
+    if (payload.priority === 'HIGH') {
+      if (!simulation && !(await getEmergencyCapability())?.canReport) {
+        error.value = '紧急登记服务暂不可用，请立即联系校园安全值班渠道；本次未提交。'
+        return
+      }
+      const ok = await ElMessageBox.confirm(
+        simulation
+          ? '仅作模拟演练。登记后会先核查现场情况，不保证优先派单，也不会通知真实值班人员。'
+          : '登记后由人工核查，确认险情才进入优先队列。站内通知不能保证离线送达，请同时通过校园安全值班渠道求助。',
+        '确认提交紧急报修？',
+        { confirmButtonText: '确认登记', cancelButtonText: '取消' },
+      ).then(
+        () => true,
+        () => false,
+      )
+      if (!ok) return
+      registered.value = await registerEmergency(key, { form: payload })
+      release()
+      previous = ''
+      Object.assign(fields, initial())
+      suggestion.value = undefined
+      accepted.value = false
+      form.value?.clearValidate()
+      return
+    }
     receipt.value = await api.submit(payload, key)
     dialog.value = true
   } catch (e) {
     const failure = e as ApiError
-    error.value = failure.message
+    error.value =
+      payload.priority === 'HIGH' && !simulation && failure.code === undefined
+        ? '暂无法确认紧急登记结果。已保留原请求，请原内容重试并立即联系校园安全值班渠道。'
+        : failure.message
     if (['CATEGORY_DISABLED', 'CATEGORY_NOT_FOUND', 'BUILDING_INVALID'].includes(failure.reason ?? '')) {
       if (failure.reason === 'BUILDING_INVALID') fields.buildingCode = ''
       else fields.categoryId = ''
@@ -258,6 +290,30 @@ function finishReceipt() {
         }}
       </p>
       <h1 class="mb-5 text-display font-semibold">提交报修</h1>
+      <div v-if="simulation" class="mb-4 rounded-control bg-primary-subtle p-3 text-body-sm">
+        模拟演练 · 不会发出真实求助。电路故障模拟告警，照明故障进入审核，漏水和门窗故障模拟无法判断。
+      </div>
+      <el-dialog
+        v-if="registered"
+        :model-value="true"
+        title="紧急情况已登记"
+        width="min(430px,92vw)"
+        @close="registered = undefined"
+      >
+        <p>
+          {{ simulation ? '模拟事件' : '险情事件' }} #{{ registered.id }} 已登记，尚未确认接管。{{
+            simulation
+              ? '请勿将此页面用于真实求助。'
+              : '目前进入人工核查；站内提醒不保证离线送达，请同时通过校园安全值班渠道求助。'
+          }}
+        </p>
+        <template #footer
+          ><el-button @click="registered = undefined">继续报修</el-button>
+          <RouterLink class="ml-3 text-link" :to="'/user/orders/' + registered.ticketId" @click="registered = undefined"
+            >查看工单</RouterLink
+          ></template
+        >
+      </el-dialog>
       <el-form
         ref="form"
         :model="fields"
@@ -425,7 +481,7 @@ function finishReceipt() {
                 class="submit w-full"
                 :loading="sending"
                 :disabled="loading || !!optionError || files.some((f) => f.busy || !f.id)"
-                >提交报修</el-button
+                >{{ fields.priority === 'HIGH' ? '提交紧急报修' : '提交报修' }}</el-button
               >
             </div>
           </section>
@@ -442,8 +498,8 @@ function finishReceipt() {
         <template #header><span class="sr-only">报修已提交</span></template>
         <section v-if="receipt" class="text-ink">
           <div class="text-center">
-            <Icon icon="ph:check-circle" class="mx-auto h-14 w-14 text-primary" aria-hidden="true" />
-            <h2 class="mt-3 text-display font-semibold">报修已提交</h2>
+            <Icon icon="ph:check-circle" class="mx-auto h-14 w-14 text-success-fg" aria-hidden="true" />
+            <h2 class="mt-3 text-display font-semibold text-success-fg">报修已提交</h2>
             <p class="mt-2 text-body-sm text-ink-caption">你可以在「我的工单」中跟踪维修进度</p>
           </div>
           <div class="mt-5 max-h-[45dvh] overflow-y-auto rounded-xl bg-row-hover p-3 sm:p-5">

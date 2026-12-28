@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic V11 fixture; isolated native MySQL, no production data or backups read",
+  "port": 11428,
+  "mysqlVersion": "8.0.40",
+  "baselineV11Sha256": "fb25e6c912eba3438b43d2ecb6bf5d72c263d3738ede954b1bbe0d2e5eeab840",
+  "migrationV12Name": "V12__notification_read_dismissal.sql",
+  "migrationV12Sha256": "4a664e15ee1e18a3ec75da40e7fafeb6b7346d4b85ab2fdaac55f6a89eec3211",
+  "migrationSourceHashes": {
+    "V10__ticket_acceptance.sql": "70e364f3cfb63ab788c225b35c448d0c648c37d3b113756fae140c6c259369e6",
+    "V11__notification_delivery.sql": "3f473c1d3c1d29d999d6f545a5fcb92f8bef463928514a69ba5e3ea76f6e63f9",
+    "V12__notification_read_dismissal.sql": "4a664e15ee1e18a3ec75da40e7fafeb6b7346d4b85ab2fdaac55f6a89eec3211",
+    "V1__auth_users_category.sql": "2ca71823330a75e25a08a6c8e99515a4d9ec639ea49dd42df911d8cf2b993370",
+    "V2__users.sql": "357f147c37e6619b0b36278142025637956d7440ec3eeebf6f818965a51c6ef5",
+    "V3__user_profile_catalogs.sql": "a2f23ecf69c1dbb8a7645bb841c2897e86656fa655ce88913cd0a3618c9f3696",
+    "V4__category_icon.sql": "23cd79cd0f0f1893fa0ca9987f659d939ce16271956c64f3bade2c8e64b4f016",
+    "V5__report.sql": "dfb71299d7390985c492ef0a6e6d055d1e1d489c2434a6dbc37c8aebbdc9658c",
+    "V6__ticket_progress.sql": "9663d020ee3ca026de4d120739f300f82206255b195b54077cb5bce880bb2a59",
+    "V7__dispatch.sql": "2d3c9d7111f6058d01a618004f3cab8a547fc03f25107bfd03ba696fc9806094",
+    "V8__emergency.sql": "f73583c6b10ccc5d71ab7148e68a0a5bb6f531f5f867a506408e6f68dfa73fd0",
+    "V9__emergency_duty.sql": "cbff88ad2978ac00bbfa83ffadaa1ec03276f851545810df7e07fe7894355ea5"
+  },
+  "flywayExecutions": [
+    1,
+    0
+  ],
+  "history": [
+    "1\t1",
+    "2\t1",
+    "3\t1",
+    "4\t1",
+    "5\t1",
+    "6\t1",
+    "7\t1",
+    "8\t1",
+    "9\t1",
+    "10\t1",
+    "11\t1",
+    "12\t1"
+  ],
+  "tableCount": 33,
+  "legacyCountsDelta": {
+    "flyway_schema_history": [
+      11,
+      12
+    ]
+  },
+  "legacyProjectionsUnchanged": [
+    "noticeLegacy",
+    "outboxLegacy",
+    "feedLegacy",
+    "changeLegacy",
+    "caseLegacy",
+    "ticketLegacy",
+    "accountIds"
+  ],
+  "originalNoticeAndEventKeysPreserved": true,
+  "noticeBackfill": [
+    "93001\t82002\t7\tNULL\tNULL",
+    "93002\t82002\tNULL\tNULL\tNULL",
+    "93003\t82002\t7\tNULL\tNULL",
+    "93004\t82002\t7\tNULL\tNULL",
+    "93005\t82003\t2\tNULL\tNULL",
+    "93006\t82001\t2\tNULL\tNULL"
+  ],
+  "allHistoricalNoticesStillVisible": true,
+  "newHiddenChanges": 0,
+  "newHideAuditRows": 0,
+  "legacyNotificationUniqueIndexesAndNewCleanupIndex": [
+    "idx_dispatch_notification_receipt\t1\treceiver_user_id,read_at,id",
+    "idx_notification_receiver_cleanup\t1\treceiver_user_id,read_seq,created_seq",
+    "PRIMARY\t0\tid",
+    "receiver_user_id\t0\treceiver_user_id,event_key",
+    "ticket_id\t1\tticket_id",
+    "uq_notification_receiver_seq\t0\treceiver_user_id,created_seq"
+  ],
+  "tablesCheckOk": 33,
+  "seedSkipRecipe": {
+    "exists": true,
+    "sha256": "5312cb872c5d8aedf827d4828736e2cbeed698ed43ccfb94b8007d6d86e40518",
+    "action": "skip"
+  },
+  "migrationLogHashes": {
+    "flyway-v12-1.log": "a4bc243bc0e75306cf52eb8254264361471ca0e86b615656a358c860d80f900e",
+    "flyway-v12-2.log": "636218af1275427fa8d95a739ce4ee629f01b3d85c13dccc0fb0fd594ce3d130"
+  }
+}

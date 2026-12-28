@@ -1,0 +1,454 @@
+{
+  "recordedAt": "2026-12-27T18:29:36+08:00",
+  "feature": "category",
+  "result": "PASS",
+  "scope": "真实 Microsoft Edge + 隔离 Vite 及合成 HTTP 响应，不访问业务数据库。只替代当前技术快照，不重签既有用户验收，不验证实际服务。",
+  "changedOrNewSources": [
+    "repair-web/src/views/admin/directory.css",
+    ".BearWhite/sdlc-workflow/ui/design.md",
+    "repair-web/src/icons.ts",
+    "repair-web/src/router/index.ts",
+    "repair-web/src/styles/element-overrides.css",
+    "repair-web/src/styles/tokens.css",
+    "repair-web/src/views/admin/AdminLayout.vue",
+    "repair-web/src/views/admin/CategoryView.vue",
+    "scripts/collect-ui-evidence.mjs",
+    "scripts/collect-role-workspace-evidence.mjs",
+    "docs/ui-assets.md",
+    "scripts/check-ui-reuse.test.mjs",
+    "repair-web/src/api/users.ts",
+    "repair-web/src/views/admin/UserImportView.vue",
+    "repair-web/src/components/AdminHeader.vue",
+    "docs/pending-specs/AdminHeader.md",
+    "repair-web/src/components/AdminPage.vue",
+    "docs/pending-specs/AdminPage.md",
+    "repair-web/src/views/admin/UserImportTaskResult.vue",
+    "repair-web/src/views/admin/UserAdminView.vue",
+    "repair-web/src/views/user/ReportView.vue",
+    "repair-web/src/views/worker/WorkerTasksView.vue",
+    "repair-web/src/components/DispatchNotices.vue",
+    "docs/pending-specs/DispatchNotices.md",
+    "repair-web/src/api/emergencies.ts",
+    "repair-web/src/api/productionEmergencies.ts",
+    "docs/pending-specs/UserLayout.md",
+    "repair-web/src/components/NoticeList.vue",
+    "docs/pending-specs/NoticeList.md",
+    "repair-web/src/components/AdminEmptyState.vue",
+    "docs/pending-specs/AdminEmptyState.md"
+  ],
+  "sourceFingerprints": [
+    {
+      "path": "repair-web/src/views/admin/directory.css",
+      "sha256": "f0abc496c5f1329e6b8a528e80401944c196b4feca4dacfb37c75a49baa91c5b"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/category/功能设计.md",
+      "sha256": "1f92239814ba0e596f13609411f3a36aeeea3142342ff5332ac79f07bd783245"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/ui/design.md",
+      "sha256": "97635dfbb81b1a03d1302535db3b57348f5aa5f21be9317a95ed711f9ab9e7f0"
+    },
+    {
+      "path": "repair-web/package-lock.json",
+      "sha256": "c77ec377f3a428243394e4c5681d032461bb57a1a1cc816694f938065e7638df"
+    },
+    {
+      "path": "repair-web/package.json",
+      "sha256": "4dd7d9872655b884458476e8620b8b5c1f5bab82fe9c0f0597477722a32ff648"
+    },
+    {
+      "path": "repair-web/src/App.vue",
+      "sha256": "e999b9844884549d3e267e3c5e5e4be03be257d93a5445881994a5933d6762a3"
+    },
+    {
+      "path": "repair-web/src/api/auth.ts",
+      "sha256": "0d2d9fdfff75280fc225c560d732bbd006fef39d721825e30f5e730cdba7a86c"
+    },
+    {
+      "path": "repair-web/src/api/category.ts",
+      "sha256": "d7dfda2f264bf92af59ad40d9145717ee9765ff84e5e09d3e4631a1287adfe3b"
+    },
+    {
+      "path": "repair-web/src/api/http.ts",
+      "sha256": "878f66cdf9a6f8c7cafae104cb1279df0d326bd05db810d39df645e8ada495fe"
+    },
+    {
+      "path": "repair-web/src/icons.ts",
+      "sha256": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2"
+    },
+    {
+      "path": "repair-web/src/main.ts",
+      "sha256": "60a44ace835c753bcdd6b93fbe029fc25922f49229e6f5b299b0019cffbcc4ee"
+    },
+    {
+      "path": "repair-web/src/router/guard.ts",
+      "sha256": "fd12ad1b505c83fd7ca347a52d79cbae54b0664677f8daccdaf3287dd000e5d0"
+    },
+    {
+      "path": "repair-web/src/router/index.ts",
+      "sha256": "f6be86033074eb4cff9df849b2bf5892fe814751f4d5e2dce703d6f75bbbfa2d"
+    },
+    {
+      "path": "repair-web/src/router/landing.ts",
+      "sha256": "c68ee58289435363213ad14218147ccc8a6ede94fb73b15b36d3ce32c9abe21e"
+    },
+    {
+      "path": "repair-web/src/stores/auth.ts",
+      "sha256": "4e24c780efbdb4de2bc392902c3ae902363e7dfe0aa7d323a8b20a131fdf4918"
+    },
+    {
+      "path": "repair-web/src/styles/element-overrides.css",
+      "sha256": "9590db6b8d6ec0be255b88c59d1cd6c6c59a9d5c7d9c3e740d990a4c18e09eac"
+    },
+    {
+      "path": "repair-web/src/styles/tailwind.css",
+      "sha256": "7185933031e9e973965d9735f7d8c0d536dd8d33380eba4900bb5a5b66b7c7d5"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "4895df840240ebde00acaf4fcfb25a14509f8112738942f2478d68b25ff85815"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminLayout.vue",
+      "sha256": "8944d1a95ece100b820911ffacf423cd1d2c8c1eaf86e4877d206abcea46ccc0"
+    },
+    {
+      "path": "repair-web/src/views/admin/CategoryView.vue",
+      "sha256": "7d048e3fad42d174082b5cb5425f5ebfb9f8c2e2a6c915ac63ffc4ac17a2d689"
+    },
+    {
+      "path": "repair-web/tailwind.config.ts",
+      "sha256": "291af161cd312a88d5d4f87658471fc5c754c1ce1267673b3f66dea65df5b0f5"
+    },
+    {
+      "path": "scripts/check-ui-reuse.mjs",
+      "sha256": "43f39941d041347e17fb2be0b71fb9288fa9be12da86082db83f85cec5b5ae3b"
+    },
+    {
+      "path": "scripts/collect-ui-evidence.mjs",
+      "sha256": "758d2819352ce162d04bb42bb9e28bab81bedbf62d92127a3ddd9b5ca4d85947"
+    },
+    {
+      "path": "scripts/measure-ui-controls.mjs",
+      "sha256": "f8b7ed746d732f939f0bd11c5144fcfd815dd06919b2a33fe994e4cd2fdc26a9"
+    },
+    {
+      "path": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "sha256": "b91c8b9841734f0b2f7945b4573962357b1dcc9f8f942a7e0689fbdaccc951d5"
+    },
+    {
+      "path": "scripts/collect-role-workspace-evidence.mjs",
+      "sha256": "aaac0c4cd531479fc75c80ad608760157522a755b4bbc045b7c14d066d27aecf"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "c0ee8edc824adb6c74b1d1a96c32d4f51356900dfc2ad953ee4bafc6bebf8547"
+    },
+    {
+      "path": "repair-web/.stylelintrc.json",
+      "sha256": "93a3a91e87ae2bb0208144839aaa3216f3a78e8761e3d8162c0c699312ecbde7"
+    },
+    {
+      "path": "scripts/check-ui-token-styles.mjs",
+      "sha256": "16c3eb604bfd1b6e4191ca6fadbabb0f3e13569ba1a90a9be532e2bd2ba8f566"
+    },
+    {
+      "path": "scripts/check-ui-token-styles.test.mjs",
+      "sha256": "db45f07fed25e1642c20952a6a6cfde4c72050d8b814994773a51bd9e4727e5d"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/ui/token-gate.md",
+      "sha256": "465978cb87e0b7c3c2696967b4bfa4de74c75acef4aeddc85a46aa0b69d0864e"
+    },
+    {
+      "path": "repair-web/src/theme.ts",
+      "sha256": "82ebc14da01800e186bf5100ee1262c1786f5f8498b4570777f2f002f1f6e008"
+    },
+    {
+      "path": "repair-web/src/assets/logo.png",
+      "sha256": "92ca6d1268acb474b79c1c101675f513e3e909d5560444912966a488a1fde456"
+    },
+    {
+      "path": "repair-web/src/components/ThemeToggle.vue",
+      "sha256": "64850b62f38c59113ec72c3acf4a8a7fc79f6c1fad06ec677f34e20742213ecb"
+    },
+    {
+      "path": "scripts/verify-ui-checks.mjs",
+      "sha256": "229b27bbb18e0b5af1687ab2832d0ff71fd8ccba748fb75ead5e1852725e3cfa"
+    },
+    {
+      "path": "scripts/check-ui-reuse.test.mjs",
+      "sha256": "814fc53db7076382c8c9e3b33143bf32428727e497830e2db3c97b4f3cb0431e"
+    },
+    {
+      "path": "repair-web/src/components/AdminDialogHeading.vue",
+      "sha256": "856498cada98978626ae82e339d5c9b5c53141a1590247d7d61a7f58cfddbea3"
+    },
+    {
+      "path": "repair-web/src/components/UserAvatar.vue",
+      "sha256": "a0044e1237981c44f275dcc9254596edef525b81470067c4b6484a46b3020cf0"
+    },
+    {
+      "path": "repair-web/src/api/users.ts",
+      "sha256": "bb6c9bef86767a19fdf3981c9a9e731be7f20fcafec51e35c9a87123bdd448ee"
+    },
+    {
+      "path": "repair-web/src/views/admin/UserImportView.vue",
+      "sha256": "5c772680ed2a2fa14a44fae0a0c8e0fec3cd535ebbe7aa5eda52d77cba659876"
+    },
+    {
+      "path": "repair-web/src/components/DirectorySelect.vue",
+      "sha256": "cd31774e4a324469d3e471c5c1271256fef633ee6ebb75ffbca07b2a33db0287"
+    },
+    {
+      "path": "docs/pending-specs/AdminLayout.md",
+      "sha256": "5d6547f6e73e963736c5948c7dc5e9a43bfd2fb46c5e69d3eab96157c15c1298"
+    },
+    {
+      "path": "repair-web/src/components/AdminHeader.vue",
+      "sha256": "fe22d69a396b9bfee15fed49355892dad9fd9ac0006223effa0c1f6386e82165"
+    },
+    {
+      "path": "docs/pending-specs/AdminHeader.md",
+      "sha256": "30a02c05376d9e60feabc20f6224ed772334d637dd32dfcb31e332179d504c8e"
+    },
+    {
+      "path": "repair-web/src/components/AdminPage.vue",
+      "sha256": "210b5398463f2340e181fa9aa1486a12c81b015e3c90d9355c8a95e0ad2af8fc"
+    },
+    {
+      "path": "docs/pending-specs/AdminPage.md",
+      "sha256": "ba8cccf35a5abc64b4c85e2e8f2f6df777bab7ba8851561fafed5e1712aa23ab"
+    },
+    {
+      "path": "repair-web/e2e/category.spec.ts",
+      "sha256": "926941a8e3366b36b269c7c1f0e416ac20a9ddf302e4ad80acc068eb2b74713d"
+    },
+    {
+      "path": "repair-web/src/views/admin/UserImportDialog.vue",
+      "sha256": "2b137a7780b24e1b1fb437562227e30b12e2d344eb8e4d481b281ef92d7dcee7"
+    },
+    {
+      "path": "repair-web/src/views/admin/UserImportForm.vue",
+      "sha256": "0991d0d0039d57d1d2d4ea193431b354211a252c1f062bc9228e6ed4f9c288c6"
+    },
+    {
+      "path": "repair-web/src/views/admin/UserImportTaskResult.vue",
+      "sha256": "1c0c03ad477ccb618bc217bc77d27c6b6f72a44aadcd790df84e57e557ce9bc9"
+    },
+    {
+      "path": "repair-web/src/views/admin/userImportStatus.ts",
+      "sha256": "35e5f5cf408874d5ffb31c8a30cc5ea67f2aadbd51584d84f456059e2ae26269"
+    },
+    {
+      "path": "repair-web/src/views/admin/UserAdminView.vue",
+      "sha256": "17ab5de5dc9c56c27b7e8bc5f05689a6cd938f688a658f47f1d8b32629cc1596"
+    },
+    {
+      "path": "repair-web/src/views/user/UserLayout.vue",
+      "sha256": "ad91a7cacca36f24a05bc5f0194f34d1eb089d59bb0122a84ca048aa6e73f694"
+    },
+    {
+      "path": "repair-web/src/views/user/ReportView.vue",
+      "sha256": "9640c4d1463af9ba5153d148049510ea0e5c3ee5e4c4f042d706e54f7572d8e4"
+    },
+    {
+      "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "sha256": "43deb587c1618762e6fd92c58e1070947823f0186121640692edb2adb97dceaf"
+    },
+    {
+      "path": "repair-web/src/components/DispatchNotices.vue",
+      "sha256": "5fff0ed5dd658a7a90ebdf371a0a6a262b3e5f9eeb6ae807a5cdce025ec6ec68"
+    },
+    {
+      "path": "docs/pending-specs/DispatchNotices.md",
+      "sha256": "0af847553cccf8090aa04bfb649f6a1d9f8dd713e9bacd8af275963078545d32"
+    },
+    {
+      "path": "repair-web/src/views/admin/admin-segments.css",
+      "sha256": "f1a518259718057354462c5723ff0bebdb5ee3f01af177710aba3fbc9d7962a0"
+    },
+    {
+      "path": "repair-web/src/api/emergencies.ts",
+      "sha256": "bbc1b00032000bf49d146b46aaf84039b0198e59596b022e17a1e0417ff1850f"
+    },
+    {
+      "path": "repair-web/src/api/productionEmergencies.ts",
+      "sha256": "b1ab6d159b5e7b26854fbf197adc959b28a6624d51176021b56db6067b8f22ca"
+    },
+    {
+      "path": "docs/pending-specs/UserLayout.md",
+      "sha256": "ac6bb807e97dd59fbd33161807f7519fb81d52a51ff6d5f049823fd1beac165f"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "sha256": "cf7d1175ec1da1fb1de45f44a4e6ad2a41f5bfdbf00b44300214bd580bdb8b51"
+    },
+    {
+      "path": "docs/pending-specs/NoticeList.md",
+      "sha256": "560d26ab3f3f7541eed035e4a80ad1986583a2c4e4af3390b7e61203268c7860"
+    },
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "docs/pending-specs/AdminEmptyState.md",
+      "sha256": "b7beb2e763c6107568aaaf0b95548c3ba9237aa5af66e77b3054bd957ab57ad5"
+    }
+  ],
+  "pages": {
+    "/admin/categories": {
+      "shots": 45,
+      "states": [
+        "default",
+        "conflict",
+        "create",
+        "delete-confirm",
+        "disable-confirm",
+        "disabled",
+        "duplicate",
+        "edit",
+        "empty",
+        "error",
+        "forbidden",
+        "keyboard",
+        "loading",
+        "referenced",
+        "validation"
+      ],
+      "workflowEvidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/门禁复验-浏览器.json"
+      ]
+    },
+    "/worker/tasks": {
+      "shots": 9,
+      "states": [
+        "default",
+        "notices",
+        "forbidden"
+      ],
+      "workflowEvidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/门禁复验-角色入口.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/B4窄屏复验-派单浏览器.json"
+      ]
+    },
+    "/user/report": {
+      "shots": 15,
+      "states": [
+        "default",
+        "dark",
+        "error",
+        "success",
+        "degraded",
+        "validation",
+        "upload"
+      ],
+      "workflowEvidence": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/results.json"
+      ]
+    },
+    "/access-denied": {
+      "shots": 6,
+      "states": [
+        "default",
+        "forbidden"
+      ],
+      "workflowEvidence": [
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/门禁复验-角色入口.json"
+      ]
+    }
+  },
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/门禁复验-浏览器.json",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/门禁复验-角色入口.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/B4窄屏复验-派单浏览器.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/results.json"
+  ],
+  "staticAndUnitEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/auth/证据/门禁复验-Stylelint.txt",
+    ".BearWhite/sdlc-workflow/build/archive/auth/证据/门禁复验-Token.txt",
+    ".BearWhite/sdlc-workflow/build/archive/auth/证据/门禁复验-Vitest.txt"
+  ],
+  "reuseEvidence": ".BearWhite/sdlc-workflow/build/archive/auth/证据/P0历史快照-复用检查.txt",
+  "captureFileSha256": {
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-default-1440.png": "c6e865c3dc8be00ba558d80dd52acc17f2ea438b1b4ed0652382463b7000ebfa",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-default-768.png": "88be85e420f2f59b8b9da82104d138ab33f303d59c99bca708aebf39b9868b27",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-default-390.png": "fd7c6c71608cdf9caffb2497a260ee39e2795b1b098d9931d63f1b0aa3a77317",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-conflict-1440.png": "568780bf071a6482dfee4062e5ae99fcef0efdedcdeb06db0b958d6f3f23c811",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-conflict-768.png": "66d05b77075f4eef717a5ff40bd536e1edc610a11153f2a8c273ddd1ffb6b6b7",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-conflict-390.png": "10c9b2c305fb57414bbda8d8021276440e3b84a40df4fc2c589ef078f202494e",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-create-1440.png": "2051796dfce0c06e475bc0ca9d7de44d5e152ac5757bb53b676deee6ca4784f6",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-create-768.png": "2e6fb81cc7128d6872a9327425b1283d76f069981af8dc835a6e3d7ddf4b758d",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-create-390.png": "981ab62448d4187eae1761da60806c526d8ccd083d399e1a5605fd0cad216b65",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-delete-confirm-1440.png": "364713a943d540fed151532c9afa7936673ec30faac989e032625d0a916441b5",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-delete-confirm-768.png": "24fcad72163e31c596f5a74b59612efbea00dd6e00b04760318e98937ff48bf6",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-delete-confirm-390.png": "b2d8dda67f2c588e065c9b86f284aa99c3cb47f252422fb8d775b9bb32e27bc2",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-disable-confirm-1440.png": "ccb2a08af8d2d4ee7e80e6e2397f61c3d13aea3c1a92238f81854391be170233",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-disable-confirm-768.png": "0a577891012b6ed653c797163b0d5e04929e1931c7a4cd10882b12b80ddced50",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-disable-confirm-390.png": "280db83c9b854bb010b0168bd5173d253f40173dc51899dde1b1058d481c535c",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-disabled-1440.png": "34b42e3fb54628219214abb9eb35cf5a5526408492d9a31a1df7031bf64afb54",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-disabled-768.png": "8f794777ade42cfc979044c60a11acc92eb380bbcadf42732b0388f19fe8341c",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-disabled-390.png": "aee89656a53b733d529762f4be8664d7021aab6f0892bdd2687e5d555107d32c",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-duplicate-1440.png": "312bc653d7dac87c0caf44fa1dff291e6764f6c04facfa1c97b5193f3dd31041",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-duplicate-768.png": "112af90e9b37ad0f9db38a701081148b9a5beb1be9973c62b7c7814007807fc2",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-duplicate-390.png": "7d66f412359d46caede463247cdf4513b224c101321b0d151a4aa7b6ae2d4cfa",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-edit-1440.png": "7b2293eb30807b83af4bebd45bd90c52fc80ae1bdef5db18e0d07240e46eed0d",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-edit-768.png": "fbcc878e8e41208a13202e57ab5b7dfbbb3ce8551c6ed05dd7f99a5df132febc",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-edit-390.png": "6cef1f563736659572bb85b1c7267c2d97efa3c187eae532e6c05139d725d6b7",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-empty-1440.png": "3386f5c80fdd8c0021d6459024fab478e42d75206e37267d4db494bce14c48bf",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-empty-768.png": "8efdb418de46b5cf01e8047ee828e5c39f8852188b6a650d44c86ed46d06659e",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-empty-390.png": "295a009979ead48a3cb1dacd46458a70e06292aa82cf14099cbd39080cd6a6ce",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-error-1440.png": "78170ed70bd7ffa742bcc4de3e0b3d0ee13a082e3dfc7963d7e16d43c9ee991f",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-error-768.png": "6c47e7e60d7f59b69d5dc890ab01b40461d7cb6c35baad6ab1bf3df287f79a06",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-error-390.png": "21ab4dd67606b662c24d0b649ec04f20f92118b5d863b530312dcdb5b53cf1dd",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-forbidden-1440.png": "e045bcee6fdc5f3e3e08ccbfb74a96d05d3ca6c6e3ec6f05626e7d07fa49468f",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-forbidden-768.png": "464a30db9c20ce7e285070c1999b37920790ce7acd8e9b28e31e2a97c0fb4df6",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-forbidden-390.png": "cc084917863e13528d7285b31de86f30d8b6ab2dc2a164bc947b3f914b32f5b6",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-keyboard-1440.png": "206ff0340401762279021b51b0468321451c113abf23c6758618583897ccb924",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-keyboard-768.png": "95bd5d363f644ff979a24d3864ef3c19ffe04b392d943f5980d4aa3629082d76",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-keyboard-390.png": "e27ff09b8d6561250dec8d539aa1463e292feb10c01b8fceed494b3849e6951b",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-loading-1440.png": "5bff7ca9b98c5631e907035d2f084616a013c2db53388c7059b40ba83385991d",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-loading-768.png": "84cea05f48d9e920f2521f69d6dcce55b99736024063284ac1cf2d6b6de41d69",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-loading-390.png": "5cdcc8744982b8ef02fb6ff7e06fb82e5e89b881453a7d168e3b1f212c2271f6",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-referenced-1440.png": "c75e3bb4abf3bbc768e0d3b753d1a970b59c4b89a2688fce7636297963b2a8c7",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-referenced-768.png": "8de849dc63ec365e7da9316c94d8c78880863efe291027c6039267ea25e47892",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-referenced-390.png": "e6c4251d718e0e3fef8b71f893e9c7faa90418db529209ef3c9133cc98500588",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-validation-1440.png": "8809665395ce9789aae77e4a4148bfa9df72265407881a19260926e9ba58e9b0",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-validation-768.png": "9ed1eacab1b18b962cf7fa4b202690c7387193b38aed008533184cf58efd83c5",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-20261227/admin-categories-validation-390.png": "65a6d0c244a57ef82a55a16dee4c2d36ae73e4429f5a9b0e1c1f61904bafb5fe",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/worker-tasks-default-1440.png": "47cd3912f826d0f8f445e7dec72b729ddfbda14978fa59e2d2a140ce2bd2615d",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/worker-tasks-default-768.png": "69ee0d9bd62283a8cc4996dad4ec8e6a432dc9dd08d97831c5f392fa36eed766",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/worker-tasks-default-390.png": "c799f653c12047b9a781aee774c40241c67f72cfe5bead3d42d7c12ce4d72371",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/B4窄屏复验/dispatch/worker-notices-1440.png": "05ab1017101302f7dba4eb88ce12f9269aef3a736befff83e83ad1681477ef7c",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/B4窄屏复验/dispatch/worker-notices-768.png": "21e14fdbb1eeb4b1f1e2d55df120c303d9d0790ba47b256b2528e383882f132a",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/B4窄屏复验/dispatch/worker-notices-390.png": "4e4f001dff1d2c549972b546cc6beeea78bbe2c235eee6bae0f9affe5c12f54f",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/worker-tasks-forbidden-1440.png": "dd87f0d8fabca535ce23f893fed4623aab0bc4c9258fc94b342a6d6927a2b096",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/worker-tasks-forbidden-768.png": "9eda39010f310c082532fc29d3fd524134f89c92cc45b9f83835e0ac9aa55f78",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/worker-tasks-forbidden-390.png": "43e349482e0c8bfdee859ad79b0d97466e175e7773ca13e24d0fdc1e6f1d84f7",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/default-1440.png": "1760a7c4d17b22d0343f711b941d76d0d56c2695b89f7ebb641ac1ed6bd3691f",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/default-768.png": "26bd887568c349ca84ec8b130b1de97914433a1400cf3706cdfa206e23818d2f",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/default-390.png": "fce916e953207e33d972d75e5c8bbe93160132c409a8b9859cae5b4300a129f5",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/dark-1440.png": "f7b432e80c89af17d39917bdb01d173990b6b413b7e985a42b98f118b15ad486",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/dark-768.png": "ce8cea1ce27234f8ce8d4baa096952293fc614aea0a8195d78f7eb27146faa11",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/dark-390.png": "3ed90e3c023aec2a65c5717e3a9200a736182b93a211d1443f09f3984828370f",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/error-1440.png": "90d772ba9411c6985fef709e0d652837487c6b7bfa7417792e213ccb7510f6ad",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/error-768.png": "7f0b43d6d4c33d526c44c26c267a47ef69264b05a596010e39fa4cf1ccac0ecb",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/error-390.png": "59727a28bfd79090646c80e5a035b61b1208c4b87e845a5b643976a72573b961",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/success-1440.png": "f89fe6915fa630ed2ad8cca7be8c847bd9091662b85019ed8034a3799426b0ba",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/success-768.png": "78105245fbde68bd2bc38978ea345c99725f7bfa19fde43e5b0efb1db0a147e2",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/success-390.png": "cad494c1f44e27753091e5ee51b203f62e076f480ad22e5b0b1eb65086be2f8d",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/validation-1440.png": "1d664affce7fb03ebdd05eaf4d12982fcd04ca687a2655ec86465ba153ac4adf",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/validation-768.png": "c5426828f9e37dff436858b535fa43d73ce8db52c125092934632adcd8a06ceb",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P0浏览器复验/report/report/validation-390.png": "9ab8384d6aba7a2d7cfa5113718b0ff01287d481f2756f1050e8b0c071fa2b12",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/access-denied-default-1440.png": "29ab4f8895dc252de337e65014a7c157932db158fd20bf5889e9b3f87fe0dcef",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/access-denied-default-768.png": "92fa89f42c4e80e130b4bf52b8da915f6d90e4140facdaf7e1ee5aace06b1a01",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/access-denied-default-390.png": "cc699a4229e6ab18af75933ee42ddbbd6cdcf365897d51003081738fbd73c54c",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/access-denied-forbidden-1440.png": "b1ac494ff32a6881872944c2fc8a1ecadd547dabbe96cabe006920019144b1f7",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/access-denied-forbidden-768.png": "834a904af890319c1c3d7daa395b053dfcf4a155c1bb385c79bbbdc5a547abb2",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/history-gate-roles-20261227/access-denied-forbidden-390.png": "12d8dbfef1ba0386e06c50064008857e3990c0d11e3c79e9e26507079f95d0cc"
+  },
+  "review": "分类三档含新建/编辑/确认/错误，390px 三个行操作可依序聚焦且无横向溢出。另复测维修工工作区、入口权限与报修，工作区拒绝只表示未授权访问管理端。",
+  "previousUserAcceptanceOnly": false
+}

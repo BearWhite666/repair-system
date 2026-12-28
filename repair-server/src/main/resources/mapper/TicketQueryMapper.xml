@@ -13,8 +13,15 @@
     )</otherwise>
     </choose>
   </sql>
+  <!-- 分组与角色数据范围一并进入 SQL，分页前完成过滤。 -->
+  <sql id="bucketFilter">
+    <choose>
+      <when test="f.bucket == 'history'">AND t.status IN ('COMPLETED','CANCELLED','REJECTED')</when>
+      <when test="f.bucket == 'active'">AND t.status NOT IN ('COMPLETED','CANCELLED','REJECTED')</when>
+    </choose>
+  </sql>
   <sql id="filters">
-    WHERE <include refid="visible"/>
+    WHERE <include refid="visible"/> <include refid="bucketFilter"/>
     <choose>
       <when test="f.status == 'PROCESSING'">AND t.status IN ('PROCESSING','ASSIGNED','IN_PROGRESS')</when>
       <when test="f.status != null">AND t.status=#{f.status}</when>
@@ -26,33 +33,66 @@
   <sql id="summary">
     t.id,t.ticket_no,t.title,t.building,t.room,t.category_id,c.name AS category_name,t.priority,t.status,t.created_at
   </sql>
+  <sql id="emergencyFields">
+    CASE WHEN #{s.production} AND ((#{s.worker} AND t.assignee_id=#{s.uid})
+        OR (#{s.reporter} AND t.reporter_id=#{s.uid})) THEN t.version END AS version,
+    e.phase AS emergency_phase,
+    CASE WHEN #{s.worker} AND t.assignee_id=#{s.uid} THEN e.id END AS emergency_case_id,
+    CASE WHEN #{s.worker} AND t.assignee_id=#{s.uid} THEN e.version END AS emergency_case_version
+  </sql>
+  <sql id="emergencyJoin">
+    LEFT JOIN emergency_case e ON e.active_ticket=t.id AND e.workflow_mode='PRODUCTION' AND #{s.production}=TRUE
+  </sql>
   <select id="count" resultType="long">
     SELECT COUNT(*) FROM ticket t <include refid="filters"/>
   </select>
   <select id="rows" resultType="edu.campus.repair.common.dto.TicketQueryModels$Row">
-    SELECT <include refid="summary"/>, NULL AS description,NULL AS sla_deadline,NULL AS assignee_name
+    SELECT <include refid="summary"/>, NULL AS description,NULL AS sla_deadline,NULL AS assignee_name,
+      <include refid="emergencyFields"/>,NULL AS repair_completed_at,NULL AS confirmation_due_at,
+      NULL AS confirmed_at,NULL AS confirmation_method,NULL AS can_confirm,NULL AS confirmation_paused
     FROM (SELECT t.id
           FROM ticket t <include refid="filters"/>
           ORDER BY t.created_at DESC,t.id DESC LIMIT #{f.size} OFFSET #{f.offset}) selected
     JOIN ticket t ON t.id=selected.id
-    JOIN category c ON c.id=t.category_id ORDER BY t.created_at DESC,t.id DESC
+    JOIN category c ON c.id=t.category_id <include refid="emergencyJoin"/> ORDER BY t.created_at DESC,t.id DESC
   </select>
   <select id="options" resultType="edu.campus.repair.common.dto.TicketQueryModels$Option">
     SELECT c.id,c.name FROM category c WHERE EXISTS (
-      SELECT 1 FROM ticket t WHERE t.category_id=c.id AND <include refid="visible"/>
+      SELECT 1 FROM ticket t WHERE t.category_id=c.id AND <include refid="visible"/> <include refid="bucketFilter"/>
     ) ORDER BY c.name,c.id
   </select>
   <select id="detail" resultType="edu.campus.repair.common.dto.TicketQueryModels$Row">
     SELECT <include refid="summary"/>,t.description,t.sla_deadline,
-      COALESCE(p.display_name, CASE WHEN t.assignee_id IS NOT NULL THEN '维修工' END) AS assignee_name
-    FROM ticket t JOIN category c ON c.id=t.category_id LEFT JOIN user_profile p ON p.user_id=t.assignee_id
+      COALESCE(p.display_name, CASE WHEN t.assignee_id IS NOT NULL THEN '维修工' END) AS assignee_name,
+      <include refid="emergencyFields"/>,t.repair_completed_at,t.confirmation_due_at,t.completed_at AS confirmed_at,
+      t.confirmation_method,
+      CASE WHEN #{s.production} AND #{s.reporter} AND t.reporter_id=#{s.uid} AND t.status='PENDING_CONFIRM'
+        THEN TRUE ELSE FALSE END AS can_confirm,
+      FALSE AS confirmation_paused
+    FROM ticket t JOIN category c ON c.id=t.category_id LEFT JOIN user_profile p ON p.user_id=t.assignee_id <include refid="emergencyJoin"/>
     WHERE t.id=#{id} AND <include refid="visible"/>
   </select>
+  <select id="reporterName" resultType="string">
+    SELECT p.display_name FROM ticket t LEFT JOIN user_profile p ON p.user_id=t.reporter_id
+    WHERE t.id=#{id} AND <include refid="visible"/>
+  </select>
+  <select id="photographs" resultType="edu.campus.repair.common.dto.ChatModels$Photograph">
+    SELECT f.id,f.original_name AS name,f.mime FROM ticket t JOIN file_attachment f ON f.ticket_id=t.id
+    WHERE t.id=#{id} AND <include refid="visible"/> AND f.state='BOUND' AND f.stage='CREATE'
+    ORDER BY f.id
+  </select>
   <select id="exists" resultType="boolean">SELECT COUNT(*) FROM ticket WHERE id=#{id}</select>
-  <select id="timeline" resultType="edu.campus.repair.common.dto.TicketQueryModels$Event">
-    SELECT l.action,l.from_status,l.to_status,l.created_at,COALESCE(p.display_name,
-      CASE l.actor_role WHEN 'REPORTER' THEN '报修人' WHEN 'WORKER' THEN '维修工' ELSE '管理员' END),l.remark
+  <select id="timeline" resultType="edu.campus.repair.common.dto.TicketQueryModels$EventData">
+    SELECT l.id,l.action,l.from_status,l.to_status,l.created_at,COALESCE(p.display_name,
+      CASE l.actor_role WHEN 'SYSTEM' THEN '系统' WHEN 'REPORTER' THEN '报修人' WHEN 'WORKER' THEN '维修工' ELSE '管理员' END),l.remark,
+      l.repair_note
     FROM ticket t JOIN ticket_log l ON l.ticket_id=t.id LEFT JOIN user_profile p ON p.user_id=l.actor_id
     WHERE t.id=#{id} AND <include refid="visible"/> ORDER BY l.created_at,l.id
+  </select>
+  <select id="repairPhotographs" resultType="edu.campus.repair.common.dto.ChatModels$Photograph">
+    SELECT f.id,f.original_name AS name,f.mime FROM ticket t JOIN ticket_log l ON l.ticket_id=t.id
+    JOIN file_attachment f ON f.ticket_id=t.id AND f.repair_log_id=l.id
+    WHERE t.id=#{id} AND l.id=#{log} AND ((l.action='REPAIR_COMPLETED' AND f.stage='REPAIR')
+      OR (l.action='TICKET_REWORK_REQUESTED' AND f.stage='REWORK')) AND f.state='BOUND' AND <include refid="visible"/> ORDER BY f.id
   </select>
 </mapper>

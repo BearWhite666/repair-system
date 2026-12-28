@@ -190,6 +190,10 @@ public final class LocalDemoSeedRunner implements ApplicationRunner, Ordered {
                     && rule.reason() != null && !rule.reason().isBlank()) {
                 continue;
             }
+            if (rule.version() == 7 && "dispatch".equals(rule.action())) {
+                seedDispatch();
+                continue;
+            }
             if (rule.version() != 3 || !"profile-catalogs".equals(rule.action())) {
                 throw new IllegalStateException("Unknown local demo recipe for Flyway V" + rule.version());
             }
@@ -264,6 +268,47 @@ public final class LocalDemoSeedRunner implements ApplicationRunner, Ordered {
             register(key, "account", account.id());
             summary[2]++;
         }
+    }
+
+
+    private void seedDispatch() {
+        // Only existing, ledger-owned fixtures with the original source key can receive local demo configuration.
+        var workers = jdbc.sql("""
+                SELECT a.id FROM dev_seed_registry d JOIN user_account a ON CAST(a.id AS CHAR)=d.target_key
+                JOIN user_profile p ON p.user_id=a.id AND p.source_person_key=d.seed_key
+                JOIN user_role ur ON ur.user_id=a.id JOIN `role` r ON r.id=ur.role_id
+                WHERE d.seed_key LIKE 'local-dev-v3:account:%' AND d.target_type='account'
+                    AND a.status='ACTIVE' AND r.code='WORKER' ORDER BY a.id LIMIT 100
+                """).query(Long.class).list();
+        var categories = jdbc.sql("SELECT id FROM category WHERE status='ENABLED' ORDER BY sort_order,id LIMIT 12")
+                .query(Long.class).list();
+        var buildings = jdbc.sql("""
+                SELECT b.building_code FROM user_building_option b JOIN dev_seed_registry d ON d.target_key=b.building_code
+                WHERE d.seed_key LIKE 'local-dev-v3:building:%' AND b.active=TRUE ORDER BY b.building_code LIMIT 12
+                """).query(String.class).list();
+        int index = 0;
+        for (long id : workers) {
+            String key = "local-dev-v7:dispatch-worker:" + id;
+            if (registered(key)) {
+                continue;
+            }
+            if (jdbc.sql("SELECT COUNT(*) FROM dispatch_worker_profile WHERE worker_id=:id")
+                    .param("id", id).query(Integer.class).single() == 0) {
+                jdbc.sql("INSERT INTO dispatch_worker_profile(worker_id,max_load) VALUES (:id,:load)")
+                        .param("id", id).param("load", 3 + index % 4).update();
+                for (long category : categories) {
+                    jdbc.sql("INSERT INTO dispatch_worker_skill(worker_id,category_id) VALUES (:id,:category)")
+                            .param("id", id).param("category", category).update();
+                }
+                if (!buildings.isEmpty()) {
+                    jdbc.sql("INSERT INTO dispatch_worker_building(worker_id,building_code) VALUES (:id,:building)")
+                            .param("id", id).param("building", buildings.get(index % buildings.size())).update();
+                }
+                index++;
+            }
+            register(key, "dispatch-worker", Long.toString(id));
+        }
+        LOG.info("Local dispatch fixture: {} new worker configurations; existing configurations preserved", index);
     }
 
     private boolean registered(String key) {

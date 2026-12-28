@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "pid": 49944,
+  "unchangedExistingVite": true,
+  "proxyTarget": "http://127.0.0.1:8080",
+  "checks": [
+    {
+      "route": "/",
+      "status": 200,
+      "sha256": "9c8f51f9036c43bff97780af8e43469b47a49a416114829d24341da61846ae2e"
+    },
+    {
+      "route": "/src/views/worker/WorkerTasksView.vue",
+      "status": 200,
+      "sha256": "4504f7a45c2ee44d51d5f7d92817106e062944db6eca80e8606a221ee60b9d3a"
+    },
+    {
+      "route": "/src/components/TicketTimeline.vue",
+      "status": 200,
+      "sha256": "7a594ebab77cd3a18f21f6af220cd7b237052b897a7450bfcae3f29c5c64fecd"
+    },
+    {
+      "route": "/src/api/chat.ts",
+      "status": 200,
+      "sha256": "ba6aed08c486dc0c0d4d2c16656cb837ffa305aca82bbac22c5dba5e3b00a3d0"
+    },
+    {
+      "route": "/api/worker/tasks/1/complete",
+      "status": 401
+    },
+    {
+      "route": "/api/worker/tasks/1/repair/uploads?version=1",
+      "status": 401
+    },
+    {
+      "route": "/api/worker/tasks/1/timeline",
+      "status": 401
+    },
+    {
+      "route": "/ws",
+      "origin": "http://127.0.0.1:12636",
+      "status": 101
+    },
+    {
+      "route": "/ws",
+      "origin": "http://localhost:12636",
+      "status": 101
+    }
+  ]
+}

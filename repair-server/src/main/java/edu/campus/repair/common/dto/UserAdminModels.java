@@ -43,9 +43,9 @@ public final class UserAdminModels {
     /** Bounded request audit metadata; it contains no credentials. */
     public record Actor(long userId, String ip, String userAgent, String traceId) { }
 
-    /** One durable import task projection, without file contents. */
+    /** 导入任务的只读投影，包含真实创建时间，不包含文件内容。 */
     public record Job(String id, String status, int total, int processed, int success, int failed,
-                      int unprocessed, String traceId) { }
+                      int unprocessed, String traceId, java.time.Instant createdAt) { }
 
     /** A non-sensitive CSV row result. */
     public record Row(int line, String status, String code, String employeeNo) { }

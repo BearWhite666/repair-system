@@ -1,0 +1,109 @@
+{
+  "capturedAt": "2026-12-28T11:26:02.740139+08:00",
+  "version": "15",
+  "migration": "15:15:1:1822646015",
+  "tableCount": 37,
+  "all35LegacyTableProjectionsPreserved": true,
+  "changedTables": [],
+  "oldUniqueIndexesPreserved": true,
+  "attachmentFilesPreserved": true,
+  "profileEmailNonNull": 0,
+  "profileAvatarRows": 0,
+  "preBackup": {
+    "basename": "repair-v14-before-v15-final-20261228-112519.sql",
+    "bytes": 150664,
+    "sha256": "cb574708a66a814640ad679b0d21a4b1c9179a7c7e433c711bddb6bfba18ae1c",
+    "structuralCheck": "36 CREATE TABLE, includes Flyway records and completion trailer; no restore rehearsal"
+  },
+  "tableCounts": {
+    "audit_log": 50,
+    "category": 4,
+    "college_number_sequence": 5,
+    "dev_seed_registry": 118,
+    "dispatch_event": 57,
+    "dispatch_job": 13,
+    "dispatch_record": 13,
+    "dispatch_worker_building": 10,
+    "dispatch_worker_profile": 10,
+    "dispatch_worker_skill": 40,
+    "emergency_case": 7,
+    "emergency_duty_guard": 1,
+    "emergency_duty_shift": 2,
+    "emergency_log": 53,
+    "emergency_report": 7,
+    "emergency_sim_inbox": 0,
+    "file_attachment": 0,
+    "notification": 56,
+    "notification_change": 21,
+    "notification_feed_state": 8,
+    "permission": 25,
+    "role": 3,
+    "role_permission": 28,
+    "ticket": 13,
+    "ticket_chat_message": 2,
+    "ticket_chat_read": 1,
+    "ticket_collaborator": 0,
+    "ticket_log": 43,
+    "user_account": 101,
+    "user_building_option": 4,
+    "user_import_job": 0,
+    "user_import_row": 0,
+    "user_numbering_org": 5,
+    "user_profile": 101,
+    "user_role": 101
+  },
+  "pending": {
+    "dispatch_outbox": [
+      "CANCELLED\t1",
+      "DELIVERED\t56"
+    ],
+    "dispatch_job": [
+      "DONE\t13"
+    ],
+    "confirmation_due": 0,
+    "emergency_due_by_phase": []
+  },
+  "java": {
+    "pid": 16200,
+    "port": 8080,
+    "jar": "repair-server/target/repair-server-v15-profile.jar",
+    "sha256": "ec3d06dd0112639c891b28e488168b648e72dc60caa3615860949491871242b6",
+    "health": "UP",
+    "oldV14JarSHA256": "bc1a5cfb9dd7e5b503cfec1e1e2e9f892e2d9b835a6c3930451b30ff74a0533f",
+    "offlineBuild": "mvn -o -B -DskipTests package BUILD SUCCESS",
+    "sourceManifest158SHA256": "94a6020328fc61cf9db31fd5319ca3e1d22950871372ff670ebcb913d04ae314",
+    "oldMigrationSqlByteIdentical": true,
+    "flags": {
+      "APP_DEV_SEED_ENABLED": false,
+      "EMERGENCY_PRODUCTION_MODEL_ENABLED": false,
+      "EMERGENCY_PRODUCTION_EXTERNAL_DATA_AUTHORIZED": false,
+      "TICKET_ACCEPTANCE_SCHEDULER_ENABLED": true,
+      "NOTIFICATION_RABBIT_HEALTH_ENABLED": true
+    }
+  },
+  "rabbit": {
+    "node": "existing native Windows rabbit@DESKTOP-5J6R16O",
+    "port": 5672,
+    "vhost": "repair-system",
+    "queues": 6,
+    "allReady": 0,
+    "allUnacknowledged": 0,
+    "persistentConsumer": 1,
+    "signalConsumer": 1,
+    "active": true,
+    "manualAck": true,
+    "prefetch": 8,
+    "testMessagesPublished": false
+  },
+  "redis": {
+    "port": 16379,
+    "originalDataRootPreserved": true,
+    "ping": "PONG"
+  },
+  "frontend": {
+    "port": 12636,
+    "pid": 47944,
+    "samePortProxy": true,
+    "evidence": "V15-正式前端与接口启动.json"
+  }
+}

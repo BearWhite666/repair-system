@@ -1,0 +1,86 @@
+{
+  "recordedAt": "2026-12-26T16:06:08.247664+00:00",
+  "scope": "正式管理端真实页面，网络由Playwright mock；空数据/筛选/错误与恢复均不访问真实业务系统。",
+  "command": "playwright test e2e/dispatch.spec.ts e2e/production-emergency.spec.ts -g 调度双卡共享空状态|管理员调度队列与配置|险情核查工作台",
+  "result": "9/9 PASS (45.1s)",
+  "newTests": 3,
+  "existingDispatch": 4,
+  "existingEmergency": 2,
+  "assertions": [
+    "1440 左右两空卡高度偏差≤1px，图标与文案水平居中偏差≤1px；圆形图标宽高偏差≤1px，标题在图标下方",
+    "390/320 单列保留，未选择详情不渲染；失效深链仍能返回列表",
+    "筛选无结果仍可清空，错误时不伪装空状态，重试恢复；所有视口无横向溢出",
+    "原调度候选派单及险情连续核查工作台回归"
+  ],
+  "shots": [
+    {
+      "viewport": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/调度共享空状态-20261227/empty-dispatch-1440.png",
+      "sha256": "e200efd7fda52fd3163666dabbbdd95a5435369d8e3eac389126d6188e2f9123"
+    },
+    {
+      "viewport": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/调度共享空状态-20261227/empty-dispatch-390.png",
+      "sha256": "9feff3abdd4045e67c642c22be7ea8384cef3db8d61e9d6f11dbd71e3a6967b9"
+    },
+    {
+      "viewport": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/调度共享空状态-20261227/empty-dispatch-320.png",
+      "sha256": "0b8e5a501097c99921dcf75b973a1cb37ee9c79a393963ff231a25e6d3b66eac"
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "32385b8ab58824ef1206c564c9c84857413e89b02fc9f12d8a5eb4b7b3efb877"
+    },
+    {
+      "path": "repair-web/src/views/ProductionEmergencyView.vue",
+      "sha256": "f25f0481f06849144945809eec3179fae3d5f762e5fc52e2b976270d67b126a1"
+    },
+    {
+      "path": "repair-web/e2e/dispatch.spec.ts",
+      "sha256": "ed510672950a916aa7497adbf50de309ded91fbdb3b3d8012e0b99bb529eb2b7"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "1ca9ab645abd1eb25214ed7b3791f49fcef17b6d91362b69e0ffed11e1f4b1a1"
+    },
+    {
+      "path": "docs/pending-specs/AdminEmptyState.md",
+      "sha256": "975d580c192fd5ee09a3dd149c72e897f0cd21cc951f843697cdc5adc7dd4a39"
+    }
+  ],
+  "logs": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/调度共享空状态-20261227/browser.log",
+      "sha256": "5b3ade3f0cb805716572f720f9ff3ed06ed2bdf8dcc4e637091af6021b35ae3c"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/调度共享空状态-20261227/formal-empty.log",
+      "sha256": "bf9162afd1c8cb2c3c74abe2e43bc619c3f469b74b8032103cb723d322eda15a"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/调度共享空状态-20261227/static.log",
+      "sha256": "5726f38c553eb1d9ef8b8ccb98e40240dffbf43714abc714a9ed29ea1e04d5ac"
+    }
+  ],
+  "formalCapabilityRetest": {
+    "result": "3/3 PASS (7.9s)",
+    "scope": "正式模式 capability mock 含 PRODUCTION；三档截图终版，包含值班安排及险情处理导航。"
+  },
+  "gates": {
+    "format": "PASS",
+    "lint": "PASS",
+    "stylelint": "PASS",
+    "unit": "52/52 PASS",
+    "build": "PASS",
+    "tokens": "35 files PASS",
+    "reuse": "仅既有 archive/category WorkerTasksView 控件清单不一致（候选规范补齐后复测）",
+    "strictUi": "69 OK / 6 既有 GAP / 0 WARN"
+  }
+}

@@ -1,0 +1,26 @@
+
+Running 19 tests using 1 worker
+
+(node:38520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [desktop] › e2e\users.spec.ts:41:3 › user management and import layout at 1920 (20.5s)
+  ok  2 [desktop] › e2e\users.spec.ts:41:3 › user management and import layout at 1440 (24.9s)
+  ok  3 [desktop] › e2e\users.spec.ts:41:3 › user management and import layout at 768 (18.8s)
+  ok  4 [desktop] › e2e\users.spec.ts:41:3 › user management and import layout at 390 (18.1s)
+  ok  5 [desktop] › e2e\users.spec.ts:577:1 › 目录筛选、批量操作与部分失败反馈 (13.0s)
+  ok  6 [desktop] › e2e\users.spec.ts:853:3 › classic scrollbar › keeps the directory width when column settings opens and closes (2.5s)
+  ok  7 [desktop] › e2e\users.spec.ts:903:3 › selects typed affiliations and a building leaf at 1440 (3.2s)
+  ok  8 [desktop] › e2e\users.spec.ts:903:3 › selects typed affiliations and a building leaf at 390 (3.2s)
+  ok  9 [desktop] › e2e\users.spec.ts:903:3 › selects typed affiliations and a building leaf at 1024 (3.1s)
+  ok 10 [desktop] › e2e\users.spec.ts:1037:1 › standalone import retries history, preserves pagination, and stops closed task polling (2.6s)
+  ok 11 [desktop] › e2e\users.spec.ts:1095:3 › create user dialog shows 3 columns at 1440x900 (1.1s)
+  ok 12 [desktop] › e2e\users.spec.ts:1095:3 › create user dialog shows 3 columns at 1366x768 (1.1s)
+  ok 13 [desktop] › e2e\users.spec.ts:1095:3 › create user dialog shows 3 columns at 1024x520 (1.2s)
+  ok 14 [desktop] › e2e\users.spec.ts:1095:3 › create user dialog shows 2 columns at 768x844 (913ms)
+  ok 15 [desktop] › e2e\users.spec.ts:1095:3 › create user dialog shows 1 columns at 390x844 (1.2s)
+  ok 16 [desktop] › e2e\users.spec.ts:1095:3 › create user dialog shows 1 columns at 320x640 (1.2s)
+  ok 17 [desktop] › e2e\users.spec.ts:1183:3 › 用户目录与工单开发预览共用真实布局 1440 (1.6s)
+  ok 18 [desktop] › e2e\users.spec.ts:1183:3 › 用户目录与工单开发预览共用真实布局 390 (1.4s)
+  ok 19 [desktop] › e2e\users.spec.ts:1183:3 › 用户目录与工单开发预览共用真实布局 320 (1.4s)
+
+  19 passed (2.1m)

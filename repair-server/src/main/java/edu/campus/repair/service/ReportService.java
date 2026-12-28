@@ -35,6 +35,7 @@ public class ReportService {
     private final TicketMapper tickets;
     private final FileAttachmentMapper files;
     private final TicketLogMapper logs;
+    private final DispatchService dispatch;
     private final Clock clock;
     private final TransactionTemplate transactions;
     private final ObjectMapper json;
@@ -111,9 +112,9 @@ public class ReportService {
         Instant now = clock.instant().truncatedTo(ChronoUnit.MILLIS);
         for (int attempt = 0; attempt < 3; attempt++) {
             try {
-                Ticket t = transactions.execute(tx -> save(uid, f, key, hash, now));
+                Ticket t = transactions.execute(tx -> save(uid, f, key, hash, now, false));
                 return Map.of("id", t.getId().toString(), "ticketNo", t.getTicketNo(), "priority", t.getPriority(),
-                        "status", t.getStatus(), "createdAt", t.getCreatedAt(), "slaDeadline", t.getSlaDeadline(),
+                        "status", "PENDING", "createdAt", t.getCreatedAt(), "slaDeadline", t.getSlaDeadline(),
                         "source", t.getSource(), "fileIds", f.fileIds().stream().map(Object::toString).toList());
             } catch (DuplicateKeyException ex) {
                 if (attempt == 2) {
@@ -124,8 +125,17 @@ public class ReportService {
         throw new IllegalStateException();
     }
 
+    /** 险情登记事务内保存新单并初始冻结；整个事件事务失败时一并回滚。 */
+    @org.springframework.transaction.annotation.Transactional(
+            propagation = org.springframework.transaction.annotation.Propagation.MANDATORY)
+    public long createEmergency(long uid, Form input) {
+        Form form = validate(input);
+        require("HIGH".equals(form.priority()), "EMERGENCY_CONFIRM_REQUIRED", "请确认紧急报修");
+        return save(uid, form, null, null, clock.instant().truncatedTo(ChronoUnit.MILLIS), true).getId();
+    }
+
     /** 在同一事务里保存订单、附件、流转和审计。 */
-    private Ticket save(long uid, Form f, String key, String hash, Instant now) {
+    private Ticket save(long uid, Form f, String key, String hash, Instant now, boolean held) {
         Ticket existing = key == null ? null : tickets.find(uid, key);
         if (existing != null) {
             require(hash.equals(existing.getRequestHash()), "KEY_REUSED", "请求内容已变化，请重新提交");
@@ -158,6 +168,7 @@ public class ReportService {
         TicketLog event = new TicketLog(t.getId(), uid, now, TraceIdUtil.current());
         logs.create(event);
         logs.audit(event);
+        dispatch.enqueue(t.getId(), now, held);
         return t;
     }
 }

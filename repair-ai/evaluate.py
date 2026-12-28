@@ -12,7 +12,7 @@ from repair_ai.service.agent.triage import ENDPOINT, MODEL, PROMPT, UNKNOWN, Eme
 
 FIXTURE = (
     Path(__file__).resolve().parents[1]
-    / ".BearWhite/sdlc-workflow/build/dispatch/fixtures/emergency-classification.json"
+    / ".BearWhite/sdlc-workflow/build/archive/dispatch/fixtures/emergency-classification.json"
 )
 LABELS = ("ALERT", "REVIEW", "UNKNOWN")
 

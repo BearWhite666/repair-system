@@ -1,0 +1,373 @@
+{
+  "scope": "Authorized V14 official migration/start only, no real repair, photo upload, chat, or business test. No Git or middleware configuration change.",
+  "preflight": {
+    "oldPid": 20280,
+    "health": "UP",
+    "actualBaselineCounts": {
+      "audit_log": 42,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 13,
+      "notification": 46,
+      "notification_change": 10,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_chat_message": 0,
+      "ticket_chat_read": 0,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "notifications": [
+      46,
+      "28",
+      "6"
+    ],
+    "pending": {
+      "outboxActive": 0,
+      "dispatchActive": 0,
+      "emergencyDue": 0,
+      "confirmationDue": 0
+    },
+    "attachmentDisk": {
+      "boundFileCount": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "storageDefaultPathConfirmed": true
+    },
+    "sourceMatchesApproved": true
+  },
+  "backupBefore": {
+    "basename": "repair-v13-before-v14-20261227-223334.sql",
+    "sha256": "78b66528e4afac035d29e223bb1f095274b1b96582a1c224173b706c22377956",
+    "canonicalSha256": "32559fdeb76589fc1608e3fafce08695933b42b816740bed7abc71bd2b6194e2",
+    "size": 142687,
+    "tableCount": 36
+  },
+  "backupFinal": {
+    "basename": "repair-v13-before-v14-final-20261227-223605.sql",
+    "sha256": "2ab9bfbbcca40d7d5bed6828236c92c51a4e23be7faae487c75eb2c68526b224",
+    "canonicalSha256": "32559fdeb76589fc1608e3fafce08695933b42b816740bed7abc71bd2b6194e2",
+    "size": 142687,
+    "tableCount": 36
+  },
+  "finalCanonicalMatchesRestore": true,
+  "restoration": {
+    "status": "PASS",
+    "privateRestoreACL": true,
+    "restorePort": 11469,
+    "backupSHA": "78b66528e4afac035d29e223bb1f095274b1b96582a1c224173b706c22377956",
+    "oldProjectionMatchesActualBefore": true,
+    "oldProjectionPreservedAfter": true,
+    "oldUniqueKeysPreserved": true,
+    "oldIdsPreserved": true,
+    "flywayExecutions": [
+      1,
+      0
+    ],
+    "beforeCounts": {
+      "audit_log": 42,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 13,
+      "notification": 46,
+      "notification_change": 10,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_chat_message": 0,
+      "ticket_chat_read": 0,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "afterCounts": {
+      "audit_log": 42,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 14,
+      "notification": 46,
+      "notification_change": 10,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_chat_message": 0,
+      "ticket_chat_read": 0,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "newColumns": {
+      "repairNoteNotNull": 0,
+      "repairLogIdNotNull": 0,
+      "repairVersionNotNull": 0
+    },
+    "allTableCheckOK": 36,
+    "notificationProjection": [
+      46,
+      "28",
+      "6"
+    ],
+    "migrationSHA": "43f7bd87ff3a9f5bcfa73eb3d0058148d3181742b99d972bd484742a7a1ef11d",
+    "isolatedStoppedAndPrivateRestoreRemoved": true
+  },
+  "formalJar": {
+    "path": "C:\\Development\\Projects\\repair-system\\repair-server\\target\\repair-server-v14-completion.jar",
+    "sha256": "bc1a5cfb9dd7e5b503cfec1e1e2e9f892e2d9b835a6c3930451b30ff74a0533f",
+    "sourceManifestSHA": "771407128fdfdd192bee7f3ded0a71be2aba5c03e962737156ea1b80457cf00c",
+    "oldJarRetained": true
+  },
+  "productionPost": {
+    "status": "PASS",
+    "javaPid": 61728,
+    "health": "UP",
+    "actualConnections": [
+      3306,
+      16379,
+      5672
+    ],
+    "flags": {
+      "NOTIFICATION_DELIVERY_MODE": "AMQP",
+      "RABBITMQ_VIRTUAL_HOST": "repair-system",
+      "NOTIFICATION_RABBIT_HEALTH_ENABLED": "true",
+      "APP_DEV_SEED_ENABLED": "false",
+      "TICKET_ACCEPTANCE_SCHEDULER_ENABLED": "true",
+      "EMERGENCY_PRODUCTION_MODEL_ENABLED": "false",
+      "EMERGENCY_PRODUCTION_EXTERNAL_DATA_AUTHORIZED": "false",
+      "NOTIFICATION_WS_ORIGINS": "http://127.0.0.1:12636,http://localhost:12636",
+      "REDIS_HOST": "127.0.0.1",
+      "REDIS_PORT": "16379"
+    },
+    "allLegacyFullProjectionsPreserved": true,
+    "oldIdsPreserved": true,
+    "oldUniqueKeysPreserved": true,
+    "attachmentDiskPreserved": true,
+    "newColumns": {
+      "repairNoteNotNull": 0,
+      "repairLogIdNotNull": 0,
+      "repairVersionNotNull": 0
+    },
+    "flywayAppliedExactlyOnce": true,
+    "migrationLogLines": [
+      "2026-12-27T22:37:02.265+08:00  INFO 61728 --- [repair-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `repair` to version \"14 - repair completion evidence\"",
+      "2026-12-27T22:37:02.474+08:00  INFO 61728 --- [repair-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `repair`, now at version v14 (execution time 00:00.188s)"
+    ],
+    "beforeNoticeProjection": [
+      46,
+      "28",
+      "6"
+    ],
+    "afterNoticeProjection": [
+      46,
+      "28",
+      "6"
+    ],
+    "outboxStates": [
+      [
+        "CANCELLED",
+        1
+      ],
+      [
+        "DELIVERED",
+        46
+      ]
+    ],
+    "tableCounts": {
+      "audit_log": 42,
+      "category": 4,
+      "college_number_sequence": 5,
+      "dev_seed_registry": 118,
+      "dispatch_event": 47,
+      "dispatch_job": 12,
+      "dispatch_record": 12,
+      "dispatch_worker_building": 10,
+      "dispatch_worker_profile": 10,
+      "dispatch_worker_skill": 40,
+      "emergency_case": 7,
+      "emergency_duty_guard": 1,
+      "emergency_duty_shift": 2,
+      "emergency_log": 53,
+      "emergency_report": 7,
+      "emergency_sim_inbox": 0,
+      "file_attachment": 0,
+      "flyway_schema_history": 14,
+      "notification": 46,
+      "notification_change": 10,
+      "notification_feed_state": 8,
+      "permission": 25,
+      "role": 3,
+      "role_permission": 28,
+      "ticket": 12,
+      "ticket_chat_message": 0,
+      "ticket_chat_read": 0,
+      "ticket_collaborator": 0,
+      "ticket_log": 34,
+      "user_account": 101,
+      "user_building_option": 4,
+      "user_import_job": 0,
+      "user_import_row": 0,
+      "user_numbering_org": 5,
+      "user_profile": 101,
+      "user_role": 101
+    },
+    "anonymousProtectedEndpoints": {
+      "/api/worker/tasks/1/timeline": {
+        "status": 401,
+        "code": 40101
+      },
+      "/api/worker/tasks/1/repair/uploads?version=1": {
+        "status": 401,
+        "code": 40101
+      },
+      "/api/worker/tasks/1/complete": {
+        "status": 401,
+        "code": 40101
+      },
+      "/api/chat/unread": {
+        "status": 401,
+        "code": 40101
+      },
+      "/api/notifications/feed": {
+        "status": 401,
+        "code": 40101
+      },
+      "/api/notifications/ws-ticket": {
+        "status": 401,
+        "code": 40101
+      }
+    },
+    "postAt": "2026-12-27 22:37:40.883000"
+  },
+  "frontend": {
+    "status": "PASS",
+    "pid": 49944,
+    "unchangedExistingVite": true,
+    "proxyTarget": "http://127.0.0.1:8080",
+    "checks": [
+      {
+        "route": "/",
+        "status": 200,
+        "sha256": "9c8f51f9036c43bff97780af8e43469b47a49a416114829d24341da61846ae2e"
+      },
+      {
+        "route": "/src/views/worker/WorkerTasksView.vue",
+        "status": 200,
+        "sha256": "4504f7a45c2ee44d51d5f7d92817106e062944db6eca80e8606a221ee60b9d3a"
+      },
+      {
+        "route": "/src/components/TicketTimeline.vue",
+        "status": 200,
+        "sha256": "7a594ebab77cd3a18f21f6af220cd7b237052b897a7450bfcae3f29c5c64fecd"
+      },
+      {
+        "route": "/src/api/chat.ts",
+        "status": 200,
+        "sha256": "ba6aed08c486dc0c0d4d2c16656cb837ffa305aca82bbac22c5dba5e3b00a3d0"
+      },
+      {
+        "route": "/api/worker/tasks/1/complete",
+        "status": 401
+      },
+      {
+        "route": "/api/worker/tasks/1/repair/uploads?version=1",
+        "status": 401
+      },
+      {
+        "route": "/api/worker/tasks/1/timeline",
+        "status": 401
+      },
+      {
+        "route": "/ws",
+        "origin": "http://127.0.0.1:12636",
+        "status": 101
+      },
+      {
+        "route": "/ws",
+        "origin": "http://localhost:12636",
+        "status": 101
+      }
+    ]
+  },
+  "rollback": "Never blindly start old V13 Jar on V14; preserve verified backup and Flyway history, obtain approval for restore or forward fix.",
+  "proofFileSHA": {
+    "preflight.json": "32aea8e46fa36b6c640666bf956df4e71968fde06a1967f9a11ade48b835164f",
+    "candidate-artifact.json": "63bfdb45e1330d05c3d9ff16cdb1b1707cb0c035881834811d2eb15f503542fb",
+    "source-manifest.json": "771407128fdfdd192bee7f3ded0a71be2aba5c03e962737156ea1b80457cf00c",
+    "restore-proof.json": "8998da5c89b46c85e37a280cd74a52bf929b2182bd6c4657e5219c59b85970af",
+    "last-before-stop.json": "bada259576251149a8c22749b896afaf122fbe50f4ca7531135ac4545c6771cc",
+    "final-backup.json": "0628545cf85111f2d73df229c16c28dd83d3df8c67b31dbff7d44f5867d2eb61",
+    "formal-artifact.json": "4d0507ebc6fe42a4d86cf120513649633b4ab8fb0fceb92edd5a42935b6e9358",
+    "production-post-v14.json": "70d1b5954326654b67984e1eec9cdeb865028ce7f98f33ffbc24a938b4dfbe3d",
+    "frontend-v14-proof.json": "3095b58b37d3eede46ed5b476e13bfc0b1903a17b98fb3c0910458df0943757f",
+    "production-v14.stdout.log": "8a6e085f750c113fb7ad12a2851a4eb5e7f54478524e02a8f1ae559054e2a791",
+    "production-v14.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "restore-flyway-1.log": "4b76e8957d9fffb8101261844f90e7088a08125e1de3ab2e6e0ceefba29605ee",
+    "restore-flyway-2.log": "754f8f8e59f88be114d856dbf94b807f3bdaa07d8b90de73ed4d528f4309ca91"
+  }
+}

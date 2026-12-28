@@ -1,0 +1,292 @@
+{
+  "recordedAt": "2026-12-26T17:02:18.993293+00:00",
+  "scope": "用户认可紧凑派单通知图，允许修正图中错位。真实管理端/维修工端页面使用mock数据，不接真实DB或站外服务。",
+  "command": "playwright test e2e/dispatch.spec.ts e2e/production-emergency.spec.ts -g 派单通知紧凑浮层|管理员调度队列与配置|维修工签到、本人任务及已读|跨页管理员通知",
+  "result": "12/12 PASS (39.6s)",
+  "newNotice": 3,
+  "oldDispatch": 4,
+  "oldWorker": 4,
+  "crossPage": 1,
+  "assertions": [
+    "白色圆角面板 424×403px、36px圆形状态图标、14/12px标题与时间、行约99px、未读badge/圆点、真实类型",
+    "390/320面板实际可用375/305、宽351/281且两侧12px，时间移动另行、长编号换行不横溢、长标题省略且title保留原值；4px Chromium滚动条、内部滚动",
+    "险情精确caseId、普通待派ticket以及真实维修工任务入口；标记已读失败计数不变、成功降1且查看仍可用，Escape焦点复原；空态真实复用AdminEmptyState"
+  ],
+  "shots": [
+    {
+      "viewport": 1440,
+      "state": "open",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-open-1440.png",
+      "sha256": "d47c97c2b55aeb6bf3332dfd46b1287bd812e731f84247b7809112343bd29314"
+    },
+    {
+      "viewport": 1440,
+      "state": "read",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-read-1440.png",
+      "sha256": "e8f054c643b13607ba943fa57ab78caa65ea444e0f5922e7c746f1a42474d356"
+    },
+    {
+      "viewport": 1440,
+      "state": "scroll",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-scroll-1440.png",
+      "sha256": "7789b59246464e42806d8c289a496d46b768c0081f13f5ae37a711cc1cdb263a"
+    },
+    {
+      "viewport": 1440,
+      "state": "empty",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-empty-1440.png",
+      "sha256": "684d373ef7962c9c4c162426c6c24872a3ceb31d1391b2c2680e7ff29b813e8d"
+    },
+    {
+      "viewport": 390,
+      "state": "open",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-open-390.png",
+      "sha256": "5ba3378ab7bccc79f40e8a6dffa2e5ee3f598d57278317786d0510afec3631e0"
+    },
+    {
+      "viewport": 390,
+      "state": "read",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-read-390.png",
+      "sha256": "a2bf02508bf7ca145f8e092a9e08abafa1f96f48c7af1bfcfd1ced49e17abdf4"
+    },
+    {
+      "viewport": 390,
+      "state": "scroll",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-scroll-390.png",
+      "sha256": "44632fe9de26dd94712bdba4cd42b31d00d266ff77774b9b3b34538199d54b6a"
+    },
+    {
+      "viewport": 390,
+      "state": "empty",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-empty-390.png",
+      "sha256": "328d44963e0c37accc93b3367eb050de1270693b8af32ec6ca49739e6664c6e5"
+    },
+    {
+      "viewport": 320,
+      "state": "open",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-open-320.png",
+      "sha256": "d5382492cbfe511b405a79496be760352a9ac92bf259536fab221e9ca836ff82"
+    },
+    {
+      "viewport": 320,
+      "state": "read",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-read-320.png",
+      "sha256": "1321f8b25ec94d3aafb1f4d313946830bce62bb1338aa40fe51e241d3f091b5e"
+    },
+    {
+      "viewport": 320,
+      "state": "scroll",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-scroll-320.png",
+      "sha256": "647880b18c3b043278d244f00a9c64164abcc17a11b1a4812cc7265cd592f0b9"
+    },
+    {
+      "viewport": 320,
+      "state": "empty",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-empty-320.png",
+      "sha256": "5cc8f4785f6b174140fcbc6128a28dba1936cdf57102e84efdf949c2562d2017"
+    }
+  ],
+  "geometry": [
+    {
+      "viewport": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-geometry-1440.json",
+      "sha256": "77541760a51c8312b08399ef87f7ede09db8f0a70fea7242bf23d6f7b3bc6345",
+      "panel": {
+        "x": 701,
+        "y": 159,
+        "width": 424,
+        "height": 403,
+        "right": 1125,
+        "bottom": 562,
+        "background": "rgb(255, 255, 255)",
+        "radius": "16px",
+        "font": "14px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "list": {
+        "x": 702,
+        "y": 211,
+        "width": 422,
+        "height": 350,
+        "right": 1124,
+        "bottom": 561,
+        "scrollHeight": 922,
+        "clientHeight": 350,
+        "scrollWidth": 418,
+        "clientWidth": 418,
+        "scrollbar": "auto",
+        "scrollbarWidth": "4px"
+      },
+      "firstRowHeight": 98.796875,
+      "icon": {
+        "x": 718,
+        "y": 223,
+        "width": 36,
+        "height": 36,
+        "right": 754,
+        "bottom": 259,
+        "background": "rgb(254, 226, 226)",
+        "radius": "50%",
+        "font": "18px",
+        "color": "rgb(185, 28, 28)"
+      },
+      "titleFont": "14px",
+      "timeFont": "12px",
+      "layoutWidth": 1425,
+      "leftMargin": 701,
+      "rightMargin": 300
+    },
+    {
+      "viewport": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-geometry-390.json",
+      "sha256": "13b8fe7c4c7067440632dfd8a8917254062f746fab9fe4c0f0ee5a685ef9d59d",
+      "panel": {
+        "x": 12,
+        "y": 201,
+        "width": 351,
+        "height": 403,
+        "right": 363,
+        "bottom": 604,
+        "background": "rgb(255, 255, 255)",
+        "radius": "16px",
+        "font": "14px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "list": {
+        "x": 13,
+        "y": 253,
+        "width": 349,
+        "height": 350,
+        "right": 362,
+        "bottom": 603,
+        "scrollHeight": 1084,
+        "clientHeight": 350,
+        "scrollWidth": 345,
+        "clientWidth": 345,
+        "scrollbar": "auto",
+        "scrollbarWidth": "4px"
+      },
+      "firstRowHeight": 116.796875,
+      "icon": {
+        "x": 25,
+        "y": 265,
+        "width": 36,
+        "height": 36,
+        "right": 61,
+        "bottom": 301,
+        "background": "rgb(254, 226, 226)",
+        "radius": "50%",
+        "font": "18px",
+        "color": "rgb(185, 28, 28)"
+      },
+      "titleFont": "14px",
+      "timeFont": "12px",
+      "layoutWidth": 375,
+      "leftMargin": 12,
+      "rightMargin": 12
+    },
+    {
+      "viewport": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/派单通知紧凑浮层-20261227-v2/notice-geometry-320.json",
+      "sha256": "d59014512456b3b8f09ee6f120435227dc2ed8f1138c01f69925fecd57356c5d",
+      "panel": {
+        "x": 12,
+        "y": 201,
+        "width": 281,
+        "height": 403,
+        "right": 293,
+        "bottom": 604,
+        "background": "rgb(255, 255, 255)",
+        "radius": "16px",
+        "font": "14px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "list": {
+        "x": 13,
+        "y": 253,
+        "width": 279,
+        "height": 350,
+        "right": 292,
+        "bottom": 603,
+        "scrollHeight": 1101,
+        "clientHeight": 350,
+        "scrollWidth": 275,
+        "clientWidth": 275,
+        "scrollbar": "auto",
+        "scrollbarWidth": "4px"
+      },
+      "firstRowHeight": 116.796875,
+      "icon": {
+        "x": 25,
+        "y": 265,
+        "width": 36,
+        "height": 36,
+        "right": 61,
+        "bottom": 301,
+        "background": "rgb(254, 226, 226)",
+        "radius": "50%",
+        "font": "18px",
+        "color": "rgb(185, 28, 28)"
+      },
+      "titleFont": "14px",
+      "timeFont": "12px",
+      "layoutWidth": 305,
+      "leftMargin": 12,
+      "rightMargin": 12
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/components/DispatchNotices.vue",
+      "sha256": "9302ac4dc18ffed1e8d34d1e8cc9b48f5d7afcbed65c350008c20c9d53c624b3"
+    },
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "d279328cf543229460ca168524754b145d940acf8f1702894a302b18339be48e"
+    },
+    {
+      "path": "repair-web/src/icons.ts",
+      "sha256": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2"
+    },
+    {
+      "path": "repair-web/e2e/dispatch.spec.ts",
+      "sha256": "28d019082746cea4c5dfecbde5bbd32a775d535ea3f51d55aa12463f7fe78a29"
+    },
+    {
+      "path": "repair-web/e2e/production-emergency.spec.ts",
+      "sha256": "caec9751833fae1e2648e78c000ce2dc6d94a755ca69a11d2f26acc14e548d79"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "26ea6dbad0c83c6eb60c61c048a0b9eff0e28546be172dbb91a7272a545c1b67"
+    }
+  ],
+  "gates": {
+    "format": "PASS",
+    "lint": "PASS",
+    "stylelint": "PASS",
+    "unit": "52/52",
+    "build": "PASS（既有chunk-size提示）",
+    "tokens": "35文件PASS",
+    "reuse": "既有archive/category WorkerTasksView控件清单差异",
+    "strictUi": {
+      "exitCode": 1,
+      "summary": "OK 69, GAP 6, WARN 0",
+      "gaps": [
+        "dispatch docs/ui-assets.md",
+        "auth repair-web/src/icons.ts",
+        "category repair-web/src/icons.ts",
+        "progress docs/ui-assets.md",
+        "report repair-web/src/views/user/ReportView.vue",
+        "users repair-web/src/icons.ts"
+      ]
+    }
+  },
+  "positioning": "CSS Anchor 使用真实触发器定位与视口限高；旧浏览器CSS fallback未独立实测。无内联样式，主题行高使用Token。最终三个视口真实4px滚动条宽和gutter。",
+  "priorEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/派单通知紧凑浮层复测-首轮.json",
+  "reviewRevision": "首轮独立复核发现稳定根滚动槽使390/320右边框裁切3px；修正固定浮层以可用布局百分比定位和宽度，而非100vw，测试同时核对根和body可用布局宽度。实测390可用375/宽351/x12/right363，320可用305/宽281/x12/right293，左右均12；1440保持424x403。"
+}

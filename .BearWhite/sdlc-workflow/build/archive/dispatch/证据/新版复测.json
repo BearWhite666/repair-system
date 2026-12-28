@@ -1,0 +1,37 @@
+{
+  "mode": "Edge rendered current local frontend using synthetic API, no database writes",
+  "dispatchE2E": 8,
+  "widths": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "other": {
+    "sharedAdminLayouts": 9,
+    "workerEntryAndLogout": 6,
+    "vitest": 52
+  },
+  "checks": {
+    "eslint": "passed",
+    "stylelint": "passed",
+    "productionBuild": "passed",
+    "uiTokens": "passed"
+  },
+  "asserted": [
+    "wide queue and candidate detail side by side",
+    "mobile candidate view without admin chrome; return restores focus and list geometry",
+    "stable toolbar when results become empty",
+    "folded candidate score, visible assignment reason and explicit action",
+    "notification read badge and Escape focus",
+    "admin and worker permissions and visible empty states"
+  ],
+  "evidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/共享导航改版复测.json",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/dispatch-worker-v2-browser.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/新版/candidates-dark-1440.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/新版/queue-320.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/新版/candidates-320.png",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/新版/worker-tasks-320.png"
+  ]
+}

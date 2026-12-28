@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-12-27T12:01:29.156059+00:00",
+  "oldVitePid": 40400,
+  "vitePid": 58768,
+  "javaPid": 57672,
+  "authorization": "explicit VITE_NOTIFICATION_ALLOW_ACTIVE=true",
+  "apiTarget": "127.0.0.1:8080",
+  "frontend": "http://127.0.0.1:12636",
+  "version": "V12",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html",
+      "passed": true
+    },
+    {
+      "path": "/user/orders",
+      "status": 200,
+      "contentType": "text/html",
+      "passed": true
+    },
+    {
+      "path": "/user/messages",
+      "status": 200,
+      "contentType": "text/html",
+      "passed": true
+    },
+    {
+      "path": "/worker/tasks",
+      "status": 200,
+      "contentType": "text/html",
+      "passed": true
+    },
+    {
+      "path": "/duty/emergencies",
+      "status": 200,
+      "contentType": "text/html",
+      "passed": true
+    },
+    {
+      "path": "/admin/dispatch",
+      "status": 200,
+      "contentType": "text/html",
+      "passed": true
+    },
+    {
+      "path": "/src/main.ts",
+      "status": 200,
+      "contentType": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/api/notifications/feed",
+      "status": 401,
+      "contentType": "application/json;charset=UTF-8",
+      "passed": true,
+      "businessCode": 40101
+    },
+    {
+      "path": "/api/notifications/changes?after=0&supportsHidden=true",
+      "status": 401,
+      "contentType": "application/json;charset=UTF-8",
+      "passed": true,
+      "businessCode": 40101
+    },
+    {
+      "wsPath": "/ws",
+      "origin": "http://127.0.0.1:12636",
+      "status": 101,
+      "upgradeVerified": true,
+      "passed": true
+    },
+    {
+      "wsPath": "/ws",
+      "origin": "http://localhost:12636",
+      "status": 101,
+      "upgradeVerified": true,
+      "passed": true
+    },
+    {
+      "wsPath": "/ws",
+      "origin": "https://invalid.example",
+      "status": 403,
+      "upgradeVerified": true,
+      "passed": true
+    },
+    {
+      "wsPath": "/ws?unexpected=1",
+      "origin": "http://127.0.0.1:12636",
+      "status": 403,
+      "upgradeVerified": true,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "notes": "Anonymous GET and WS handshake only; unauthenticated app socket is immediately closed, no auth ticket. No login, user browser access, read operations that change state, notification deletion, or business action. V12 capability and deletion controls require the user's authenticated manual test; real authenticated proof is separately isolated."
+}

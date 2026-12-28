@@ -1,0 +1,19 @@
+{
+  "scope": "真实浏览器+真实 HTTP/WebSocket；合成账号与隔离 MySQL/RabbitMQ",
+  "origin": "http://127.0.0.1:12640",
+  "backend": "http://127.0.0.1:18081",
+  "ticketId": "91011",
+  "stages": [
+    {
+      "step": "四个合成会话真实鉴权",
+      "pass": true
+    },
+    {
+      "step": "管理员实际派单，维修工实时提醒、准确任务，其他账号隔离",
+      "pass": true,
+      "noticeId": "92006"
+    }
+  ],
+  "passed": false,
+  "failure": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('button', { name: '确认完成', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('button', { name: '确认完成', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '确认完成', exact: true })\n"
+}

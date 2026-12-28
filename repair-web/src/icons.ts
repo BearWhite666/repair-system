@@ -10,6 +10,7 @@ import calendarBlank from '@iconify-icons/ph/calendar-blank'
 import clipboardText from '@iconify-icons/ph/clipboard-text'
 import check from '@iconify-icons/ph/check'
 import clock from '@iconify-icons/ph/clock'
+import arrowLeft from '@iconify-icons/ph/arrow-left'
 import arrowCounterClockwise from '@iconify-icons/ph/arrow-counter-clockwise'
 import bell from '@iconify-icons/ph/bell'
 import question from '@iconify-icons/ph/question'
@@ -34,12 +35,18 @@ import signOut from '@iconify-icons/ph/sign-out'
 import squaresFour from '@iconify-icons/ph/squares-four'
 import timer from '@iconify-icons/ph/timer'
 import tray from '@iconify-icons/ph/tray'
+import trash from '@iconify-icons/ph/trash'
 import uploadSimple from '@iconify-icons/ph/upload-simple'
 import userCircle from '@iconify-icons/ph/user-circle'
 import userPlus from '@iconify-icons/ph/user-plus'
 import users from '@iconify-icons/ph/users'
 import warningCircle from '@iconify-icons/ph/warning-circle'
 import wrench from '@iconify-icons/ph/wrench'
+import arrowRight from '@iconify-icons/ph/arrow-right'
+import caretUp from '@iconify-icons/ph/caret-up'
+import shield from '@iconify-icons/ph/shield'
+import sparkleFill from '@iconify-icons/ph/sparkle-fill'
+import warning from '@iconify-icons/ph/warning'
 
 /** Register the project's existing Phosphor icons before rendering, including offline sessions. */
 import house from '@iconify-icons/ph/house'
@@ -63,6 +70,7 @@ const icons = {
   'clipboard-text': clipboardText,
   check,
   clock,
+  'arrow-left': arrowLeft,
   'arrow-counter-clockwise': arrowCounterClockwise,
   bell: bell,
   question: question,
@@ -86,12 +94,18 @@ const icons = {
   'squares-four': squaresFour,
   timer,
   tray,
+  trash,
   'upload-simple': uploadSimple,
   'user-circle': userCircle,
   'user-plus': userPlus,
   users,
   'warning-circle': warningCircle,
   wrench,
+  'arrow-right': arrowRight,
+  'caret-up': caretUp,
+  shield,
+  'sparkle-fill': sparkleFill,
+  warning,
 }
 
 for (const [name, data] of Object.entries(icons)) addIcon('ph:' + name, data)

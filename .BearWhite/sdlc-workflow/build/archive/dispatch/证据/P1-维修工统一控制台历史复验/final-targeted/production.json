@@ -1,0 +1,661 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Development\\Lang\\node\\nvm\\nodejs\\node.exe",
+      "C:\\Development\\Projects\\repair-system\\repair-web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/production-emergency.spec.ts",
+      "--workers=1",
+      "--output",
+      "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1-维修工统一控制台历史复验\\final-targeted\\production-run",
+      "--reporter=json"
+    ],
+    "configFile": "C:\\Development\\Projects\\repair-system\\repair-web\\playwright.config.ts",
+    "rootDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Development/Projects/repair-system/.BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/final-targeted/production-run",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1-维修工统一控制台历史复验\\final-targeted\\production-run",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "snapshotDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5203",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "production-emergency.spec.ts",
+      "file": "production-emergency.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "险情核查工作台按进度分组并连续处理 1672",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10615,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:44:46.509Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-b30adefd6334addd7901",
+          "file": "production-emergency.spec.ts",
+          "line": 139,
+          "column": 3
+        },
+        {
+          "title": "险情核查工作台按进度分组并连续处理 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7980,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:44:57.724Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-dfbc7576cc4061138672",
+          "file": "production-emergency.spec.ts",
+          "line": 139,
+          "column": 3
+        },
+        {
+          "title": "正式值班表、跨午夜班次与可达编辑 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4319,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:05.717Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-65cbd2279b1947012f9a",
+          "file": "production-emergency.spec.ts",
+          "line": 411,
+          "column": 3
+        },
+        {
+          "title": "正式值班表、跨午夜班次与可达编辑 768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3676,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:10.047Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-e7bbcf10cee3b51e806f",
+          "file": "production-emergency.spec.ts",
+          "line": 411,
+          "column": 3
+        },
+        {
+          "title": "正式值班表、跨午夜班次与可达编辑 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3640,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:13.735Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-a026ed7cee73ea9a91eb",
+          "file": "production-emergency.spec.ts",
+          "line": 411,
+          "column": 3
+        },
+        {
+          "title": "正式值班表、跨午夜班次与可达编辑 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3161,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:17.387Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-1c9b1781725bd62e8b89",
+          "file": "production-emergency.spec.ts",
+          "line": 411,
+          "column": 3
+        },
+        {
+          "title": "跨页管理员通知按真实 caseId 打开险情且保留导入通知",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2311,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:20.557Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-18d247c14f3009fb9fc7",
+          "file": "production-emergency.spec.ts",
+          "line": 557,
+          "column": 1
+        },
+        {
+          "title": "移动端工作台本人接管及错误可见",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4996,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:22.879Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-93bf54d9c9e779a66b01",
+          "file": "production-emergency.spec.ts",
+          "line": 644,
+          "column": 1
+        },
+        {
+          "title": "正式紧急登记限流、确认及未知结果原请求重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5125,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:27.888Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-c202ba040c38c20a3470",
+          "file": "production-emergency.spec.ts",
+          "line": 711,
+          "column": 1
+        },
+        {
+          "title": "完成维修：已消除/未消除与普通任务 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4465,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:33.030Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-287a78a0f1a91c4c9d16",
+          "file": "production-emergency.spec.ts",
+          "line": 789,
+          "column": 3
+        },
+        {
+          "title": "完成维修：已消除/未消除与普通任务 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4368,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:37.512Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-a4a6e0b2b7e58d682baf",
+          "file": "production-emergency.spec.ts",
+          "line": 789,
+          "column": 3
+        },
+        {
+          "title": "报修人原工单待确认仍展示并允许补报未解除险情",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3082,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:45:41.893Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9d8fbb4fe55d7c3aa0c-d4945eaa1b2e366361d4",
+          "file": "production-emergency.spec.ts",
+          "line": 897,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "险情处理记录共同时间轴",
+          "file": "production-emergency.spec.ts",
+          "line": 941,
+          "column": 6,
+          "specs": [
+            {
+              "title": "跨天及跨年时间行对齐 1672",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2085,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T12:45:44.992Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "timeline-measurements",
+                          "contentType": "application/json",
+                          "body": "ewogICJ3aWR0aCI6IDE2NzIsCiAgImNvbGxhcHNlZCI6IHsKICAgICJ2aWV3cG9ydCI6IDE2NzIsCiAgICAiZG9jdW1lbnRTY3JvbGwiOiAxNjU3LAogICAgInRpbWVsaW5lIjogewogICAgICAieCI6IDc5OC43ODEyNSwKICAgICAgIndpZHRoIjogNzg3LjIxODc1LAogICAgICAic2Nyb2xsV2lkdGgiOiA3ODcsCiAgICAgICJjbGllbnRXaWR0aCI6IDc4NwogICAgfSwKICAgICJncmlkIjogIjEyNnB4IDEwcHggNjI3LjIxOXB4IiwKICAgICJyb3dzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAiMTLmnIgyN+aXpSAwNToyMSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDc5OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEyNiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEyNiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEyNgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogOTM2Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDcwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA2MjcuMjE4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA2MjcsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA2MjcKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDYyNy4yMTg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDYyNywKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDYyNwogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMTLmnIgyN+aXpSAwNToxNSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDc5OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEyNiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEyNiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEyNgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogOTM2Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDcwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA2MjcuMjE4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA2MjcsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA2MjcKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDYyNy4yMTg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDYyNywKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDYyNwogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMjE6MzEiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA3OTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiAxMjYsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMjYsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMjYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDkzNi43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA0MiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAwCiAgICAgICAgfSwKICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICJ4IjogOTU4Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogNjI3LjIxODc1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogNjI3LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNjI3CiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogbnVsbCwKICAgICAgICAibGluZSI6ICIwcHgiCiAgICAgIH0KICAgIF0KICB9LAogICJleHBhbmRlZCI6IHsKICAgICJ2aWV3cG9ydCI6IDE2NzIsCiAgICAiZG9jdW1lbnRTY3JvbGwiOiAxNjU3LAogICAgInRpbWVsaW5lIjogewogICAgICAieCI6IDc5OC43ODEyNSwKICAgICAgIndpZHRoIjogNzg3LjIxODc1LAogICAgICAic2Nyb2xsV2lkdGgiOiA3ODcsCiAgICAgICJjbGllbnRXaWR0aCI6IDc4NwogICAgfSwKICAgICJncmlkIjogIjEyNnB4IDEwcHggNjI3LjIxOXB4IiwKICAgICJyb3dzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAiMTLmnIgyN+aXpSAwNToyMSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDc5OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEyNiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEyNiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEyNgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogOTM2Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDcwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA2MjcuMjE4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA2MjcsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA2MjcKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDYyNy4yMTg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDYyNywKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDYyNwogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMTLmnIgyN+aXpSAwNToxNSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDc5OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEyNiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEyNiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEyNgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogOTM2Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDcwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA2MjcuMjE4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA2MjcsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA2MjcKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDYyNy4yMTg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDYyNywKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDYyNwogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMjE6MzEiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA3OTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiAxMjYsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMjYsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMjYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDkzNi43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA0MiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAwCiAgICAgICAgfSwKICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICJ4IjogOTU4Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogNjI3LjIxODc1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogNjI3LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNjI3CiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogbnVsbCwKICAgICAgICAibGluZSI6ICIxcHgiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICIyMTozMSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDc5OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEyNiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEyNiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEyNgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogOTM2Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDcwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA2MjcuMjE4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA2MjcsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA2MjcKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDYyNy4yMTg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDYyNywKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDYyNwogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMjE6MzAiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA3OTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiAxMjYsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMjYsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMjYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDkzNi43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA1NiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAwCiAgICAgICAgfSwKICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICJ4IjogOTU4Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogNjI3LjIxODc1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogNjI3LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNjI3CiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA2MjcuMjE4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA2MjcsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA2MjcKICAgICAgICB9LAogICAgICAgICJsaW5lIjogIjFweCIKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuaYqOWkqSAyMToyOSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDc5OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEyNiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEyNiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEyNgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogOTM2Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDU2LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA2MjcuMjE4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA2MjcsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA2MjcKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDk1OC43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDYyNy4yMTg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDYyNywKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDYyNwogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMjAyNeW5tDEy5pyIMzHml6UgMjM6NTkiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA3OTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiAxMjYsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMjYsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMjYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDkzNi43ODEyNSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA1NiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAwCiAgICAgICAgfSwKICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICJ4IjogOTU4Ljc4MTI1LAogICAgICAgICAgIndpZHRoIjogNjI3LjIxODc1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogNjI3LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNjI3CiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogewogICAgICAgICAgIngiOiA5NTguNzgxMjUsCiAgICAgICAgICAid2lkdGgiOiA2MjcuMjE4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA2MjcsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA2MjcKICAgICAgICB9LAogICAgICAgICJsaW5lIjogIjBweCIKICAgICAgfQogICAgXQogIH0KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a9d8fbb4fe55d7c3aa0c-09ef8244ab39b692e8bd",
+              "file": "production-emergency.spec.ts",
+              "line": 945,
+              "column": 5
+            },
+            {
+              "title": "跨天及跨年时间行对齐 390",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2252,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T12:45:47.091Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "timeline-measurements",
+                          "contentType": "application/json",
+                          "body": "ewogICJ3aWR0aCI6IDM5MCwKICAiY29sbGFwc2VkIjogewogICAgInZpZXdwb3J0IjogMzkwLAogICAgImRvY3VtZW50U2Nyb2xsIjogMzc1LAogICAgInRpbWVsaW5lIjogewogICAgICAieCI6IDgxLAogICAgICAid2lkdGgiOiAyNjEsCiAgICAgICJzY3JvbGxXaWR0aCI6IDI2MSwKICAgICAgImNsaWVudFdpZHRoIjogMjYxCiAgICB9LAogICAgImdyaWQiOiAiNzUuNjg3NXB4IDEwcHggMTUxLjMxMnB4IiwKICAgICJyb3dzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAiMTLmnIgyN+aXpSAwNToyMSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDgxLAogICAgICAgICAgIndpZHRoIjogNzUuNjg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDc2LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNzYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDE2OC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogNzAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMAogICAgICAgIH0sCiAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTUxLjMxMjUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxNTEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxNTEKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTUxLjMxMjUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxNTEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxNTEKICAgICAgICB9LAogICAgICAgICJsaW5lIjogIjFweCIKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIjEy5pyIMjfml6UgMDU6MTUiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA4MSwKICAgICAgICAgICJ3aWR0aCI6IDc1LjY4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA3NiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDc2CiAgICAgICAgfSwKICAgICAgICAiZG90IjogewogICAgICAgICAgIngiOiAxNjguNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDcwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDE1MS4zMTI1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTUxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTUxCiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDE1MS4zMTI1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTUxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTUxCiAgICAgICAgfSwKICAgICAgICAibGluZSI6ICIxcHgiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICIyMTozMSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDgxLAogICAgICAgICAgIndpZHRoIjogNzUuNjg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDc2LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNzYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDE2OC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogNDIsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMAogICAgICAgIH0sCiAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTUxLjMxMjUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxNTEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxNTEKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiBudWxsLAogICAgICAgICJsaW5lIjogIjBweCIKICAgICAgfQogICAgXQogIH0sCiAgImV4cGFuZGVkIjogewogICAgInZpZXdwb3J0IjogMzkwLAogICAgImRvY3VtZW50U2Nyb2xsIjogMzc1LAogICAgInRpbWVsaW5lIjogewogICAgICAieCI6IDgxLAogICAgICAid2lkdGgiOiAyNjEsCiAgICAgICJzY3JvbGxXaWR0aCI6IDI2MSwKICAgICAgImNsaWVudFdpZHRoIjogMjYxCiAgICB9LAogICAgImdyaWQiOiAiNzUuNjg3NXB4IDEwcHggMTUxLjMxMnB4IiwKICAgICJyb3dzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAiMTLmnIgyN+aXpSAwNToyMSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDgxLAogICAgICAgICAgIndpZHRoIjogNzUuNjg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDc2LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNzYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDE2OC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogNzAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMAogICAgICAgIH0sCiAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTUxLjMxMjUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxNTEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxNTEKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTUxLjMxMjUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxNTEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxNTEKICAgICAgICB9LAogICAgICAgICJsaW5lIjogIjFweCIKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIjEy5pyIMjfml6UgMDU6MTUiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA4MSwKICAgICAgICAgICJ3aWR0aCI6IDc1LjY4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA3NiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDc2CiAgICAgICAgfSwKICAgICAgICAiZG90IjogewogICAgICAgICAgIngiOiAxNjguNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDcwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDE1MS4zMTI1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTUxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTUxCiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDE1MS4zMTI1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTUxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTUxCiAgICAgICAgfSwKICAgICAgICAibGluZSI6ICIxcHgiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICIyMTozMSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDgxLAogICAgICAgICAgIndpZHRoIjogNzUuNjg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDc2LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNzYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDE2OC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogNDIsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMAogICAgICAgIH0sCiAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTUxLjMxMjUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxNTEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxNTEKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiBudWxsLAogICAgICAgICJsaW5lIjogIjFweCIKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIjIxOjMxIiwKICAgICAgICAidGltZSI6IHsKICAgICAgICAgICJ4IjogODEsCiAgICAgICAgICAid2lkdGgiOiA3NS42ODc1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogNzYsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA3NgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogMTY4LjY4NzUsCiAgICAgICAgICAid2lkdGgiOiAxMCwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAKICAgICAgICB9LAogICAgICAgICJ0aXRsZSI6IHsKICAgICAgICAgICJ4IjogMTkwLjY4NzUsCiAgICAgICAgICAid2lkdGgiOiA3MCwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAwCiAgICAgICAgfSwKICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICJ4IjogMTkwLjY4NzUsCiAgICAgICAgICAid2lkdGgiOiAxNTEuMzEyNSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDE1MSwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDE1MQogICAgICAgIH0sCiAgICAgICAgInJlbWFyayI6IHsKICAgICAgICAgICJ4IjogMTkwLjY4NzUsCiAgICAgICAgICAid2lkdGgiOiAxNTEuMzEyNSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDE1MSwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDE1MQogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMjE6MzAiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA4MSwKICAgICAgICAgICJ3aWR0aCI6IDc1LjY4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA3NiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDc2CiAgICAgICAgfSwKICAgICAgICAiZG90IjogewogICAgICAgICAgIngiOiAxNjguNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDU2LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDE1MS4zMTI1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTUxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTUxCiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDE1MS4zMTI1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTUxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTUxCiAgICAgICAgfSwKICAgICAgICAibGluZSI6ICIxcHgiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLmmKjlpKkgMjE6MjkiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA4MSwKICAgICAgICAgICJ3aWR0aCI6IDc1LjY4NzUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA3NiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDc2CiAgICAgICAgfSwKICAgICAgICAiZG90IjogewogICAgICAgICAgIngiOiAxNjguNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDU2LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDE1MS4zMTI1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTUxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTUxCiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogewogICAgICAgICAgIngiOiAxOTAuNjg3NSwKICAgICAgICAgICJ3aWR0aCI6IDE1MS4zMTI1LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTUxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTUxCiAgICAgICAgfSwKICAgICAgICAibGluZSI6ICIxcHgiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICIyMDI15bm0MTLmnIgzMeaXpSAyMzo1OSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDgxLAogICAgICAgICAgIndpZHRoIjogNzUuNjg3NSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDc2LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNzYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDE2OC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogNTYsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMAogICAgICAgIH0sCiAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTUxLjMxMjUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxNTEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxNTEKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDE5MC42ODc1LAogICAgICAgICAgIndpZHRoIjogMTUxLjMxMjUsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxNTEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxNTEKICAgICAgICB9LAogICAgICAgICJsaW5lIjogIjBweCIKICAgICAgfQogICAgXQogIH0KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a9d8fbb4fe55d7c3aa0c-472a9e21e314b7a01e7f",
+              "file": "production-emergency.spec.ts",
+              "line": 945,
+              "column": 5
+            },
+            {
+              "title": "跨天及跨年时间行对齐 320",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1820,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T12:45:49.358Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "timeline-measurements",
+                          "contentType": "application/json",
+                          "body": "ewogICJ3aWR0aCI6IDMyMCwKICAiY29sbGFwc2VkIjogewogICAgInZpZXdwb3J0IjogMzIwLAogICAgImRvY3VtZW50U2Nyb2xsIjogMzA1LAogICAgInRpbWVsaW5lIjogewogICAgICAieCI6IDgxLAogICAgICAid2lkdGgiOiAxOTEsCiAgICAgICJzY3JvbGxXaWR0aCI6IDE5MSwKICAgICAgImNsaWVudFdpZHRoIjogMTkxCiAgICB9LAogICAgImdyaWQiOiAiNTZweCAxMHB4IDEwMXB4IiwKICAgICJyb3dzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAiMTLmnIgyN+aXpSAwNToyMSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDgxLAogICAgICAgICAgIndpZHRoIjogNTYsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA1NiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDU2CiAgICAgICAgfSwKICAgICAgICAiZG90IjogewogICAgICAgICAgIngiOiAxNDksCiAgICAgICAgICAid2lkdGgiOiAxMCwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAKICAgICAgICB9LAogICAgICAgICJ0aXRsZSI6IHsKICAgICAgICAgICJ4IjogMTcxLAogICAgICAgICAgIndpZHRoIjogNzAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMAogICAgICAgIH0sCiAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAieCI6IDE3MSwKICAgICAgICAgICJ3aWR0aCI6IDEwMSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwMSwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwMQogICAgICAgIH0sCiAgICAgICAgInJlbWFyayI6IHsKICAgICAgICAgICJ4IjogMTcxLAogICAgICAgICAgIndpZHRoIjogMTAxLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAxCiAgICAgICAgfSwKICAgICAgICAibGluZSI6ICIxcHgiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICIxMuaciDI35pelIDA1OjE1IiwKICAgICAgICAidGltZSI6IHsKICAgICAgICAgICJ4IjogODEsCiAgICAgICAgICAid2lkdGgiOiA1NiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDU2LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNTYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDE0OSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiA3MCwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAwCiAgICAgICAgfSwKICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICJ4IjogMTcxLAogICAgICAgICAgIndpZHRoIjogMTAxLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAxCiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiAxMDEsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMDEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMDEKICAgICAgICB9LAogICAgICAgICJsaW5lIjogIjFweCIKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIjIxOjMxIiwKICAgICAgICAidGltZSI6IHsKICAgICAgICAgICJ4IjogODEsCiAgICAgICAgICAid2lkdGgiOiA1NiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDU2LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNTYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDE0OSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiA0MiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAwCiAgICAgICAgfSwKICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICJ4IjogMTcxLAogICAgICAgICAgIndpZHRoIjogMTAxLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAxCiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogbnVsbCwKICAgICAgICAibGluZSI6ICIwcHgiCiAgICAgIH0KICAgIF0KICB9LAogICJleHBhbmRlZCI6IHsKICAgICJ2aWV3cG9ydCI6IDMyMCwKICAgICJkb2N1bWVudFNjcm9sbCI6IDMwNSwKICAgICJ0aW1lbGluZSI6IHsKICAgICAgIngiOiA4MSwKICAgICAgIndpZHRoIjogMTkxLAogICAgICAic2Nyb2xsV2lkdGgiOiAxOTEsCiAgICAgICJjbGllbnRXaWR0aCI6IDE5MQogICAgfSwKICAgICJncmlkIjogIjU2cHggMTBweCAxMDFweCIsCiAgICAicm93cyI6IFsKICAgICAgewogICAgICAgICJ0ZXh0IjogIjEy5pyIMjfml6UgMDU6MjEiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA4MSwKICAgICAgICAgICJ3aWR0aCI6IDU2LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogNTYsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA1NgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogMTQ5LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDE3MSwKICAgICAgICAgICJ3aWR0aCI6IDcwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiAxMDEsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMDEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMDEKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDE3MSwKICAgICAgICAgICJ3aWR0aCI6IDEwMSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwMSwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwMQogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMTLmnIgyN+aXpSAwNToxNSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDgxLAogICAgICAgICAgIndpZHRoIjogNTYsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA1NiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDU2CiAgICAgICAgfSwKICAgICAgICAiZG90IjogewogICAgICAgICAgIngiOiAxNDksCiAgICAgICAgICAid2lkdGgiOiAxMCwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAKICAgICAgICB9LAogICAgICAgICJ0aXRsZSI6IHsKICAgICAgICAgICJ4IjogMTcxLAogICAgICAgICAgIndpZHRoIjogNzAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMAogICAgICAgIH0sCiAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAieCI6IDE3MSwKICAgICAgICAgICJ3aWR0aCI6IDEwMSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwMSwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwMQogICAgICAgIH0sCiAgICAgICAgInJlbWFyayI6IHsKICAgICAgICAgICJ4IjogMTcxLAogICAgICAgICAgIndpZHRoIjogMTAxLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAxCiAgICAgICAgfSwKICAgICAgICAibGluZSI6ICIxcHgiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICIyMTozMSIsCiAgICAgICAgInRpbWUiOiB7CiAgICAgICAgICAieCI6IDgxLAogICAgICAgICAgIndpZHRoIjogNTYsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiA1NiwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDU2CiAgICAgICAgfSwKICAgICAgICAiZG90IjogewogICAgICAgICAgIngiOiAxNDksCiAgICAgICAgICAid2lkdGgiOiAxMCwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAKICAgICAgICB9LAogICAgICAgICJ0aXRsZSI6IHsKICAgICAgICAgICJ4IjogMTcxLAogICAgICAgICAgIndpZHRoIjogNDIsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAwLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMAogICAgICAgIH0sCiAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAieCI6IDE3MSwKICAgICAgICAgICJ3aWR0aCI6IDEwMSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwMSwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwMQogICAgICAgIH0sCiAgICAgICAgInJlbWFyayI6IG51bGwsCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMjE6MzEiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA4MSwKICAgICAgICAgICJ3aWR0aCI6IDU2LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogNTYsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA1NgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogMTQ5LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDE3MSwKICAgICAgICAgICJ3aWR0aCI6IDcwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiAxMDEsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMDEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMDEKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDE3MSwKICAgICAgICAgICJ3aWR0aCI6IDEwMSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwMSwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwMQogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAiMjE6MzAiLAogICAgICAgICJ0aW1lIjogewogICAgICAgICAgIngiOiA4MSwKICAgICAgICAgICJ3aWR0aCI6IDU2LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogNTYsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiA1NgogICAgICAgIH0sCiAgICAgICAgImRvdCI6IHsKICAgICAgICAgICJ4IjogMTQ5LAogICAgICAgICAgIndpZHRoIjogMTAsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwCiAgICAgICAgfSwKICAgICAgICAidGl0bGUiOiB7CiAgICAgICAgICAieCI6IDE3MSwKICAgICAgICAgICJ3aWR0aCI6IDU2LAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMCwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDAKICAgICAgICB9LAogICAgICAgICJjb250ZW50IjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiAxMDEsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMDEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMDEKICAgICAgICB9LAogICAgICAgICJyZW1hcmsiOiB7CiAgICAgICAgICAieCI6IDE3MSwKICAgICAgICAgICJ3aWR0aCI6IDEwMSwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDEwMSwKICAgICAgICAgICJjbGllbnRXaWR0aCI6IDEwMQogICAgICAgIH0sCiAgICAgICAgImxpbmUiOiAiMXB4IgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAi5pio5aSpIDIxOjI5IiwKICAgICAgICAidGltZSI6IHsKICAgICAgICAgICJ4IjogODEsCiAgICAgICAgICAid2lkdGgiOiA1NiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDU2LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNTYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDE0OSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiA1NiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAwCiAgICAgICAgfSwKICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICJ4IjogMTcxLAogICAgICAgICAgIndpZHRoIjogMTAxLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAxCiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiAxMDEsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMDEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMDEKICAgICAgICB9LAogICAgICAgICJsaW5lIjogIjFweCIKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIjIwMjXlubQxMuaciDMx5pelIDIzOjU5IiwKICAgICAgICAidGltZSI6IHsKICAgICAgICAgICJ4IjogODEsCiAgICAgICAgICAid2lkdGgiOiA1NiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDU2LAogICAgICAgICAgImNsaWVudFdpZHRoIjogNTYKICAgICAgICB9LAogICAgICAgICJkb3QiOiB7CiAgICAgICAgICAieCI6IDE0OSwKICAgICAgICAgICJ3aWR0aCI6IDEwLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMAogICAgICAgIH0sCiAgICAgICAgInRpdGxlIjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiA1NiwKICAgICAgICAgICJzY3JvbGxXaWR0aCI6IDAsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAwCiAgICAgICAgfSwKICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICJ4IjogMTcxLAogICAgICAgICAgIndpZHRoIjogMTAxLAogICAgICAgICAgInNjcm9sbFdpZHRoIjogMTAxLAogICAgICAgICAgImNsaWVudFdpZHRoIjogMTAxCiAgICAgICAgfSwKICAgICAgICAicmVtYXJrIjogewogICAgICAgICAgIngiOiAxNzEsCiAgICAgICAgICAid2lkdGgiOiAxMDEsCiAgICAgICAgICAic2Nyb2xsV2lkdGgiOiAxMDEsCiAgICAgICAgICAiY2xpZW50V2lkdGgiOiAxMDEKICAgICAgICB9LAogICAgICAgICJsaW5lIjogIjBweCIKICAgICAgfQogICAgXQogIH0KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a9d8fbb4fe55d7c3aa0c-07a3bb84cdad5324f3a3",
+              "file": "production-emergency.spec.ts",
+              "line": 945,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T12:44:45.409Z",
+    "duration": 66366.918,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

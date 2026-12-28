@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ReportController {
     private final ReportService reports;
     private final RulePrefillService prefill;
+    private final org.springframework.core.env.Environment environment;
 
     /** 校验报修角色。 */
     static void requireReporter(CurrentUser user) {
@@ -52,6 +53,11 @@ public class ReportController {
     public ResponseEntity<ApiResponse<Map<String, Object>>> create(@RequestBody Form form, @AuthenticationPrincipal CurrentUser user,
             @RequestHeader(value = "Idempotency-Key", required = false) String key) {
         requireReporter(user);
+        // 仅保持既有双 profile 隔离演练的历史协议；正式普通入口不能绕过紧急确认。
+        if ("HIGH".equals(form.priority()) && !environment.acceptsProfiles(
+                org.springframework.core.env.Profiles.of("test & emergency-simulation"))) {
+            throw new BizException(BizCode.VALIDATION, "EMERGENCY_CONFIRM_REQUIRED", "请确认紧急报修");
+        }
         return ResponseEntity.status(201).body(ApiResponse.ok(reports.create(user.id(), form, key)));
     }
 }

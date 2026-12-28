@@ -1,0 +1,303 @@
+{
+  "feature": "dispatch",
+  "status": "PASS",
+  "recordedAt": "2026-12-27T11:50:58.884580+00:00",
+  "scope": "V12 source revision with V11 capability absent and existing V10 compatibility; synthetic browser tests only, not deployment or new user acceptance",
+  "oldTechnicalSnapshot": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12前-UI验收.json",
+  "oldTechnicalSnapshotSha256": "9ecf66495a729734c4c54aeb5bc057a18b000e19882a457319835c8fc6bbb518",
+  "oldTechnicalMarkdown": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12前-UI验收.md",
+  "oldTechnicalMarkdownSha256": "e33229b226288abaf672f1b70a050ad67d0cf0f19e9b11892b71cac72f1571ea",
+  "changedSources": [
+    {
+      "path": "docs/pending-specs/NoticeList.md",
+      "before": "5eb625b60829995e2b8afbc887bb4319b848b55762ba1d3e33948c82d09baaaf",
+      "after": "f9751780a6d7af19cf611142a3f54114bd6baa5f0e8f5d0aaf00a48f84a3ad24"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "before": "ed7bc15613f2586b42f78858cb2befeda9110887473891ccc92ec2dbc9d29b01",
+      "after": "e911400264b94420e699529af6c1f1ee16304cfd72dbfdecd85a0533ed782378"
+    },
+    {
+      "path": "repair-web/src/components/NotificationCenter.vue",
+      "before": "b3582e3111bb435b1461782977f85fa236cd17171aed451dd18e1dae052b8c7a",
+      "after": "8bbb50b8cd61e52bd87062eb23c07950b7168fd1662fec60b9a21974a47a1ee2"
+    },
+    {
+      "path": "docs/pending-specs/NotificationCenter.md",
+      "before": "2414c04e7baaac8b8273bfc1d3a047eecf196d9282386c42554546d6327b9368",
+      "after": "95da6ce859d6185542c01346c573b2e85bcd43c504af4b5d2edc4441305cb8d7"
+    },
+    {
+      "path": "repair-web/src/api/notification.ts",
+      "before": "235cfc3fd97a2f77ff9aaa772a85d8f5dc60b76096e8a3bf1c275f010085e127",
+      "after": "cb55f1a753f8a6ed6ea5f4c3412d76de32be280628873eb56f4cc01fe389caee"
+    },
+    {
+      "path": "repair-web/src/stores/notificationFeed.ts",
+      "before": "2f55a0efe0518ec22d75f7c33b48467eee2765f10f6bcbf4cda4082e694bc614",
+      "after": "bdbb2ae3147782551bfe56dd2dbf41c8cab63e47827c06cf1344f160e778a62f"
+    },
+    {
+      "path": "repair-web/src/stores/notifications.ts",
+      "before": "06fedd9eb96bd594f4bd970f7a567b6cb5ede37e97e7045a3ed8bf6539c8de84",
+      "after": "454e0dcce0d24342696800eb398410fe82ec643dc6a009abe4c2b1e7dac03c0d"
+    }
+  ],
+  "allCurrentSourceFingerprintsMatch": true,
+  "reuseAstEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/ui-reuse-evidence.json",
+  "runtimeSourceStableDuringExecution": true,
+  "documentationFinalizedDuringExecution": [
+    "docs/pending-specs/NoticeList.md",
+    "docs/pending-specs/NotificationCenter.md"
+  ],
+  "iconExactInverseVerified": {
+    "before": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2",
+    "reverseHash": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2",
+    "removedOnly": [
+      "import trash from '@iconify-icons/ph/trash'",
+      "  trash,"
+    ]
+  },
+  "standardScreens": 109,
+  "extra320Screens": 37,
+  "replacedVisibleModalScreens": 10,
+  "preservedScreens": 136,
+  "oldAndNewPngActualWidthAndShaChecked": true,
+  "retainedBoundary": "V12 only opt-in when feed advertises dismissalEnabled:true/readCount; without capability, current shared component retains mark/read/import and hides deletion. Unaffected historical state images retained because route, page, roles, token styles, layouts and old runtime source fingerprint (other than these six) unchanged; two candidate specification documents were finalized while tests ran, no runtime drift. Old user acceptance/history untouched.",
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/ui-reuse-evidence.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/old-dispatch.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/old-emergency.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/old-report-progress.json"
+  ],
+  "v11TargetCases": [
+    {
+      "route": "/admin/dispatch",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-1440-open.png",
+          "sha256": "9ac84ef52fcaa7f570dcc036326b638f727afdbadb0bdf9afc3d8f482fb7b56e"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-1440-read.png",
+          "sha256": "963e145ff004a768439ad1bafb525fc815f159ae5440691cfc99a1098be38177"
+        }
+      ]
+    },
+    {
+      "route": "/admin/dispatch",
+      "width": 768,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-768-open.png",
+          "sha256": "f20ca23b4defbc0c297053609bd4e7dd312b1347d5655fb2f742f6c950c9cad4"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-768-read.png",
+          "sha256": "c6434b01ed995445dfa7a6ce929ccb3ff75b7c8293e95b1c99628c8e89ceb0d4"
+        }
+      ]
+    },
+    {
+      "route": "/admin/dispatch",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-390-open.png",
+          "sha256": "c9cb1bc7451335c334768b9944c9e0d71dff57a26deb251ed958091c646864c3"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-390-read.png",
+          "sha256": "500a32ebe5945cea6bc2f07fd1c27070bf5f398e63e4389612d306cd3e447729"
+        }
+      ]
+    },
+    {
+      "route": "/admin/dispatch",
+      "width": 320,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-320-open.png",
+          "sha256": "cc88ddf3fad62c77ce5d781a2339dff13007066d169c85c383ec0740cf5d4e5e"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-dispatch-320-read.png",
+          "sha256": "62f740daf564266455cb96fe5920cb4fa5038306e84e9b5e7d9f7e8ea118f6d3"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-1440-open.png",
+          "sha256": "ec9ecab3bc0596941a53a1b9d5690352437b258a38bf933bce933218d2b00808"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-1440-read.png",
+          "sha256": "7fe4fd542e175fd0551e565f65b40a2ac2b2910230ec8e15dd4da7b850c33995"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "width": 768,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-768-open.png",
+          "sha256": "c265a2e19de29a0cb05c704026b16a0d3fd55ff87b8158d0b55086183f862d08"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-768-read.png",
+          "sha256": "1b21fffd64558ed684eaa9ccd889523fc3f5fef478bf70d95fe8939a3e73b410"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-390-open.png",
+          "sha256": "e4895296f0b8167fa3ca59ec4eb8f6543a3370a81f6fae1c66688daec4136858"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-390-read.png",
+          "sha256": "85cbb3aa63a84637d600f4e8ab95e5b275dc12c616c202cc93b962658d293df1"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "width": 320,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-320-open.png",
+          "sha256": "9f81e0e08983a2b6c9fe25ee38833bfab7a944c2babea8334f5d30c66e16e899"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/worker-tasks-320-read.png",
+          "sha256": "a1365842d7205e01a508888443b03dd42d4d62a5d91377fbfb9613a1a5d75507"
+        }
+      ]
+    },
+    {
+      "route": "/user/orders",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-orders-1440-open.png",
+          "sha256": "e76bafe5fad99572e39b7f92841fddf060161d222cfc6d6dbaaf555dbb3464c5"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-orders-1440-read.png",
+          "sha256": "5ce98b58086315b583638a840feb85b2e689e9afd8fa5b11f558687bef1c5f86"
+        }
+      ]
+    },
+    {
+      "route": "/user/orders",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-orders-390-open.png",
+          "sha256": "e2889496915231ae161835936d921c2fae3d724e3decd769c0a80f33b042bf64"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-orders-390-read.png",
+          "sha256": "26834ae9be9e5e2ad71310d1b04d2580c81384c7790281b6f09cdaf4ebfe11d4"
+        }
+      ]
+    },
+    {
+      "route": "/user/report",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-report-390-open.png",
+          "sha256": "ceb8d09aa54674025be3d4fd0d51ae51921433bffd1720fdfb7a7aaf273e8a07"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/user-report-390-read.png",
+          "sha256": "15deec2082ed6667306d02e26fe2572b520612d990b32b745ea62b259bb42e37"
+        }
+      ]
+    },
+    {
+      "route": "/admin/emergencies",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-emergencies-390-open.png",
+          "sha256": "15b6a200c7853eb14b5766d089eb76355446799bc04611b69cd0a5e501328424"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-emergencies-390-read.png",
+          "sha256": "e797c2a73bbfa8664c7be7b1e4d9a5bf8ee865e16a9a15a9f156899511f7e659"
+        }
+      ]
+    },
+    {
+      "route": "/duty/emergencies",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/duty-emergencies-390-open.png",
+          "sha256": "eeb141f3f4d286f12c46e2c781562b0100a9bf71dcf229504068c03e91ac95c3"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/duty-emergencies-390-read.png",
+          "sha256": "9110388d6ecb530772f5b36609134d3fe371a32bcf536c2c2db7f48cdbf385b8"
+        }
+      ]
+    }
+  ],
+  "newUserAcceptance": false
+}

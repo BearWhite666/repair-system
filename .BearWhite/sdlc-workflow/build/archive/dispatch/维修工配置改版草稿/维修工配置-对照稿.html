@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>维修工配置 · 对照稿</title>
+  <link rel="stylesheet" href="../../../../../repair-web/src/styles/tokens.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--bx-text-primary);background:var(--bx-color-bg);font: 14px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+    h1,h2,p{margin:0} button,input,select{font:inherit;color:inherit}
+    button{cursor:pointer} button:disabled{cursor:not-allowed;opacity:.48}
+    .rail{width:236px;position:fixed;inset:0 auto 0 0;background:linear-gradient(154deg,#e4edf9 19%,#f1eff9 86%);padding:22px 16px;border-right:1px solid var(--bx-border-default)}
+    .brand,.nav-item,.person,.account{display:flex;align-items:center;gap:12px}
+    .brand{margin:0 6px 44px;line-height:1.3}.brand small,.hint,.info{color:var(--bx-text-caption)}
+    .logo{width:42px;height:42px;display:grid;place-items:center;color:white;background:linear-gradient(150deg,#00adfa,#0500ce);border-radius:12px}
+    .nav-label{margin:20px 9px 6px;color:var(--bx-text-caption);font-size:12px;font-weight:600}
+    .nav-item{min-height:42px;padding:8px 10px;margin-bottom:4px;border-radius:10px}
+    .nav-item.active{background:var(--bx-color-primary-subtle);color:var(--bx-color-link);font-weight:700}
+    .nav-item svg{color:var(--bx-color-link)}.nav-item.inactive{color:var(--bx-text-caption)}
+    .account{position:absolute;inset:auto 16px 18px;padding:14px 2px 0;border-top:1px solid var(--bx-border-default)}
+    .bar{height:65px;margin-left:236px;display:flex;align-items:center;justify-content:space-between;padding:0 46px;color:var(--bx-text-secondary);gap:12px}
+    .trail,.icons{display:flex;align-items:center;gap:14px}
+    .trail strong{font-weight:600;color:var(--bx-text-primary)}
+    main{margin-left:236px;padding:42px 46px;width:auto}
+    .content{max-width:1100px}
+    .heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+    h1{font-size:32px;line-height:1.25;font-weight:750;letter-spacing:-.025em;margin-bottom:8px}
+    .return,.edit,.secondary,.primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:var(--bx-radius-pill);min-height:36px;padding:0 14px;white-space:nowrap}
+    .return,.edit,.secondary{background:var(--bx-color-soft)}.return:hover,.edit:hover:not(:disabled),.secondary:hover{background:var(--bx-color-primary-subtle);color:var(--bx-color-link)}
+    button:focus-visible{outline:2px solid var(--bx-border-focus);outline-offset:2px}
+    .card{border:1px solid var(--bx-border-default);border-radius:var(--bx-radius-table);background:var(--bx-color-surface);box-shadow:var(--bx-shadow-sm);overflow:hidden}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px}
+    .card-head h2{font-size:16px;font-weight:700}
+    .count{font-size:13px;color:var(--bx-text-caption)}
+    table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+    th{padding:9px 12px;font-weight:500;color:var(--bx-text-caption);font-size:12px;background:color-mix(in srgb,var(--bx-color-surface-sunken) 62%,var(--bx-color-surface));height:38px}
+    th:first-child,td:first-child{padding-left:20px}th:last-child,td:last-child{padding-right:20px;text-align:right}
+    td{height:58px;border-top:1px solid var(--bx-border-default);padding:6px 12px;vertical-align:middle}
+    tbody tr:hover{background:var(--bx-color-row-hover)}
+    .bx-avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bx-gradient-avatar);color:var(--bx-color-avatar);box-shadow:var(--bx-shadow-avatar);text-shadow:var(--bx-shadow-avatar-text);font-weight:700}
+    .person strong{font-weight:650}.person .bx-avatar{flex:none;width:34px;height:34px;font-size:14px}
+    .tag{display:inline-flex;align-items:center;gap:6px;background:var(--bx-color-soft);color:var(--bx-text-secondary);border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap}
+    .tag.on{color:var(--bx-color-success-fg);background:var(--bx-color-success-bg)}
+    .tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+    .tag.warn{color:var(--bx-color-warning-fg);background:var(--bx-color-warning-bg)}
+    .edit{font-size:13px;min-height:32px}
+    .limit{font-variant-numeric:tabular-nums;font-weight:600}.hint{font-weight:400;font-size:12px}
+    .mobile-meta{display:none}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--bx-border-default)}
+    dialog{border:1px solid var(--bx-border-default);border-radius:24px;padding:22px;width:min(520px,calc(100% - 32px));background:var(--bx-color-surface);color:inherit;box-shadow:var(--bx-shadow-sm)}
+    dialog::backdrop{background:#1a23324d;backdrop-filter:blur(3px)}
+    .dialog-head,.dialog-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.dialog-head{margin-bottom:18px}
+    .dialog-actions{justify-content:flex-end;margin-top:18px}.primary{background:var(--bx-color-primary);color:white}
+    .close{background:var(--bx-color-soft);width:36px;height:36px;border:0;border-radius:50%;font-size:20px}
+    .form-field{margin-block:14px;display:grid;gap:6px}fieldset{margin:0;padding:8px 12px 12px;border:1px solid var(--bx-border-default);border-radius:12px}
+    fieldset label{display:inline-flex;align-items:center;gap:4px;margin-right:12px}select,input[type=number]{min-height:38px;border:1px solid var(--bx-border-input);border-radius:8px;padding-inline:8px;background:var(--bx-color-field)}
+    @media(max-width:950px){.rail{display:none}.bar,main{margin-left:0}}
+    @media(max-width:640px){
+      .bar{padding:0 16px;height:56px}.icons{display:none}main{padding:20px 16px}.heading{flex-direction:column;gap:12px;margin-bottom:16px}h1{font-size:26px}.heading .info{font-size:13px}
+      .card-head,.foot{padding-inline:12px}thead,colgroup,.full-cell{display:none}
+      tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--bx-border-default)}
+      td,td:first-child,td:last-child{min-height:74px;height:auto;padding:10px 12px;border:0;display:flex;align-items:center}
+      td:last-child{justify-content:flex-end;padding-left:0}.person{gap:8px}.mobile-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}.mobile-meta .tag{padding:0 5px;font-size:11px}.edit{min-height:44px;padding-inline:12px}.edit svg{display:none}
+    }
+  </style>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand"><span class="logo" data-icon="house" aria-hidden="true"></span><span><strong>校园报修</strong><br><small>管理控制台</small></span></div>
+    <div class="nav-label">工作空间</div>
+    <div class="nav-item inactive"><span data-icon="grid"></span>工作台</div>
+    <div class="nav-item inactive"><span data-icon="clip"></span>工单管理</div>
+    <div class="nav-item active"><span data-icon="calendar"></span>调度安排</div>
+    <div class="nav-label">系统管理</div>
+    <div class="nav-item"><span data-icon="people"></span>用户管理</div>
+    <div class="nav-item"><span data-icon="grid"></span>故障分类</div>
+    <div class="account"><span class="bx-avatar" data-tone="0">管</span><span><strong>管理员</strong><br><small class="hint">系统管理员</small></span></div>
+  </aside>
+  <div class="bar"><div class="trail"><span>调度安排</span><span data-icon="chevron" aria-hidden="true"></span><strong>维修工配置</strong></div><div class="icons" aria-hidden="true"><span data-icon="sun"></span><span data-icon="bell"></span></div></div>
+  <main><div class="content">
+    <div class="heading">
+      <div><h1>维修工配置</h1><p class="info">设置维修技能、优先负责楼栋与接单上限，不改变账号权限。</p></div>
+      <button type="button" class="return" id="return"><span data-icon="back"></span>返回调度安排</button>
+    </div>
+    <section class="card" aria-labelledby="list-title">
+      <header class="card-head"><h2 id="list-title">维修工名单</h2><span class="count">本页 8 人</span></header>
+      <table aria-label="维修工名单"><colgroup><col style="width:30%"><col style="width:17%"><col style="width:20%"><col style="width:18%"><col style="width:15%"></colgroup><thead><tr><th>维修工</th><th>在岗状态</th><th>派单配置</th><th>接单上限</th><th>操作</th></tr></thead><tbody id="workers"></tbody></table>
+      <footer class="foot"><span class="hint">第 1 页</span><span class="hint">已显示本页全部维修工</span></footer>
+    </section>
+  </div></main>
+  <dialog id="editor">
+    <form method="dialog">
+      <div class="dialog-head"><div><h2>编辑派单配置</h2><p class="hint" id="edit-person"></p></div><button class="close" value="cancel" aria-label="关闭">×</button></div>
+      <fieldset><legend>维修技能</legend><label><input type="checkbox" checked>水电</label><label><input type="checkbox">照明</label><label><input type="checkbox">门窗</label></fieldset>
+      <label class="form-field">优先负责楼栋<select><option>教学楼 A 栋</option><option>宿舍 B 栋</option><option>不指定</option></select></label>
+      <label class="form-field">接单上限<input id="edit-limit" type="number" min="1" max="100"></label>
+      <div class="dialog-actions"><button class="secondary" value="cancel">取消</button><button class="primary" value="save">保存</button></div>
+    </form>
+  </dialog>
+  <script>
+    const symbols = {
+      house: '<path d="m3 11 9-7 9 7M6 10v10h12V10M10 20v-5h4v5"/>',
+      grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+      clip: '<rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3h6v2M9 10h6m-6 4h6"/>',
+      people: '<circle cx="9" cy="8" r="3"/><path d="M3 19c0-4 3-6 6-6s6 2 6 6m1-14a3 3 0 0 1 0 6m1 2c2 1 4 2 4 6"/>',
+      calendar: '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 3v5m6-5v5"/>',
+      chevron: '<path d="m9 5 7 7-7 7"/>',
+      back: '<path d="M20 12H4m7-7-7 7 7 7"/>',
+      pencil: '<path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm10-10 4 4"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3m10-10h-3M5 12H2m17-7-2 2M7 17l-2 2M5 5l2 2m10 10 2 2"/>',
+      bell: '<path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5l-2 3Zm5 3h4"/>',
+    };
+    const ico = name => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+symbols[name]+'</svg>';
+    for(const span of document.querySelectorAll('[data-icon]'))span.innerHTML=ico(span.dataset.icon);
+    const rows=[['周明远',true,4,true],['林知夏',false,3,true],['沈嘉宁',true,5,true],['陈予安',false,4,true],['许文清',false,null,true],['江闻博',false,6,true],['李思齐',false,4,true],['宋雨桐',false,null,false]];
+    let selected;
+    const editor=document.querySelector('#editor'), limit=document.querySelector('#edit-limit'), body=document.querySelector('#workers');
+    function render(){body.innerHTML=rows.map(([name,on,max,active],i)=>{
+      const tag='<span class="tag '+(active&&on?'on':'')+'">'+(!active?'已停用':on?'在岗':'离岗')+'</span>';
+      return '<tr><td><div class="person"><span class="bx-avatar" data-tone="'+(i%5)+'" aria-hidden="true">'+name[0]+'</span><div><strong>'+name+'</strong><div class="mobile-meta">'+tag+'<span class="hint">'+(max===null?'待配置':'上限 '+max+' 单')+'</span></div></div></div></td><td class="full-cell">'+tag+'</td><td class="full-cell">'+(max===null?'<span class="tag warn">待配置</span>':'<span class="info">已配置</span>')+'</td><td class="full-cell">'+(max===null?'<span class="hint">未配置</span>':'<span class="limit">'+max+'</span> <span class="hint">单</span>')+'</td><td><button type="button" class="edit" data-row="'+i+'" '+(!active?'disabled':'')+' aria-label="编辑 '+name+' 的派单配置">'+ico('pencil')+'编辑</button></td></tr>';
+    }).join('')}
+    body.addEventListener('click',event=>{const button=event.target.closest('button[data-row]');if(!button)return;selected=Number(button.dataset.row);document.querySelector('#edit-person').textContent=rows[selected][0];limit.value=rows[selected][2]??3;editor.showModal()});
+    editor.addEventListener('close',()=>{if(editor.returnValue==='save'){rows[selected][2]=+limit.value;render();body.querySelector('button[data-row="'+selected+'"]').focus()}editor.returnValue=''});
+    document.querySelector('#return').addEventListener('click',()=>{if(document.referrer)history.back()});
+    render();
+  </script>
+</body>
+</html>

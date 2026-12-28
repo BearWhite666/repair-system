@@ -1,0 +1,65 @@
+# P1 统一通知中心 UI 技术验收
+
+本文件记录 B3 技术对照，**不是用户 B5 签收或正式服务接入**。常规回归使用 Edge 12639 隔离 Vite，API 和 WebSocket 使用合成夹具。另有 Edge 12640 接真实隔离服务的证据，两类结果分别保存。
+
+## 设计对照
+
+三端沿用原管理模态框的尺寸令牌、背景、关闭位置、行高及焦点样式；用户确认原型中的铃铛、未读、全部已读和简短通知等已落地。原型的聊天、工单图文布局及返工表单是后续 P2/P3，不用假数据伪装。报修端既有 `/user/messages` 跳原页面占位已替换为打开共享模态的兼容跳转。列表点击精确工单不会标读；显式标读不执行业务。
+
+| 入口 | 角色 | 实拍 |
+| --- | --- | --- |
+| `/user/orders/:id?` | reporter | 1440/768/390/320：浅色与深色各实拍一张 |
+| `/worker/tasks` | worker | 1440/768/390/320：浅色与深色各实拍一张 |
+| `/admin/dispatch` | admin | 1440/768/390/320：浅色与深色各实拍一张 |
+| `/duty/emergencies` | duty | 1440/768/390/320：浅色与深色各实拍一张 |
+
+32 张实拍由浏览器实际截图并校验无横向溢出；标准视口 24 张进入图谱，320 附加图通过文件与执行证据关联。长合成险情号可换行，时间不会推挤标读按钮；未读徽标使用亮暗主题状态令牌和无障碍文字。管理员导入仍只在实际导入队列有内容时显示，也不计入真实未读。
+
+## 组件验收
+
+构建薄壳复用，不复制三套通知列表；实际使用位置与库控件由现有项目 AST 工具双向校验。下表中的待收录候选均配尺寸、状态与交互说明。
+
+| 组件 | 实际使用 | 处理 | 规范 | 回归 |
+| --- | --- | --- | --- | --- |
+| OrderRow | repair-web/src/views/user/UserOrdersView.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | docs/pending-specs/OrderRow.md | 前端隔离浏览器与引用证据 |
+| UserLayout | /user/orders/:id? | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | docs/pending-specs/UserLayout.md | 前端隔离浏览器与引用证据 |
+| NotificationCenter | repair-web/src/views/worker/WorkerTasksView.vue；repair-web/src/views/user/UserLayout.vue；repair-web/src/views/ProductionEmergencyView.vue；repair-web/src/components/AdminHeader.vue | 抽离复用：把管理端现用模态抽为三端共用，保留统一结构和键盘行为。 | docs/pending-specs/NotificationCenter.md | 前端隔离浏览器与引用证据 |
+| UserAvatar | repair-web/src/views/admin/AdminDispatchView.vue；repair-web/src/views/admin/AdminLayout.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | design.md §8.14 | 前端隔离浏览器与引用证据 |
+| DirectorySelect | repair-web/src/views/admin/AdminDispatchView.vue；repair-web/src/views/ProductionEmergencyView.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | design.md §8.2 | 前端隔离浏览器与引用证据 |
+| AdminPage | repair-web/src/views/admin/AdminDispatchView.vue；repair-web/src/views/EmergencyView.vue；repair-web/src/views/ProductionEmergencyView.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | docs/pending-specs/AdminPage.md | 前端隔离浏览器与引用证据 |
+| AdminEmptyState | repair-web/src/views/admin/AdminDispatchView.vue；repair-web/src/views/ProductionEmergencyView.vue；repair-web/src/components/NoticeList.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | docs/pending-specs/AdminEmptyState.md | 前端隔离浏览器与引用证据 |
+| AdminLayout | /admin/dispatch | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | docs/pending-specs/AdminLayout.md | 前端隔离浏览器与引用证据 |
+| EmergencyView | repair-web/src/views/EmergencyEntryView.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | design.md §8.8 | 前端隔离浏览器与引用证据 |
+| ProductionEmergencyView | repair-web/src/views/EmergencyEntryView.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | design.md §8.8 | 前端隔离浏览器与引用证据 |
+| ThemeToggle | repair-web/src/views/user/UserLayout.vue；repair-web/src/components/AdminHeader.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | design.md §8.10 | 前端隔离浏览器与引用证据 |
+| AdminDialogHeading | repair-web/src/components/NotificationCenter.vue；repair-web/src/views/admin/AdminLayout.vue；repair-web/src/views/ProductionEmergencyView.vue；repair-web/src/components/AdminHeader.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | design.md §8.8 | 前端隔离浏览器与引用证据 |
+| NoticeList | repair-web/src/components/NotificationCenter.vue | 扩展复用：原列表保留主题和已读反馈，增加本地授权目标及分页宿主。 | docs/pending-specs/NoticeList.md | 前端隔离浏览器与引用证据 |
+| AdminHeader | repair-web/src/views/admin/AdminLayout.vue | 直接复用：保持既有布局、样式和交互，未复制重复实现。 | docs/pending-specs/AdminHeader.md | 前端隔离浏览器与引用证据 |
+
+### 直接使用的库控件
+
+- UserOrdersView.vue：Icon、ElButton、ElDialog、ElInput、ElSkeleton、ElTag、ElOption、ElSelect、ElDatePicker、ElConfigProvider。
+- WorkerTasksView.vue：ElButton、ElDialog、ElRadio、ElRadioGroup、ElTag。
+- AdminDispatchView.vue：Icon、ElButton、ElTag。
+- OrderRow.vue：Icon、ElTag。
+- UserLayout.vue：Icon、ElDropdown、ElDropdownItem、ElDropdownMenu。
+- NotificationCenter.vue：Icon、ElButton、ElDialog。
+- DirectorySelect.vue：Icon、ElPopover。
+- AdminEmptyState.vue：Icon。
+- AdminLayout.vue：Icon、ElButton、ElDialog、ElDrawer、ElDropdown、ElDropdownItem、ElDropdownMenu、ElTooltip。
+- EmergencyView.vue：ElButton、ElDialog、ElInput、ElTag、ElOption、ElSelect。
+- ProductionEmergencyView.vue：Icon、ElButton、ElDialog、ElDropdown、ElDropdownItem、ElDropdownMenu、ElImage、ElImageViewer、ElInput。
+- ThemeToggle.vue：Icon。
+- AdminDialogHeading.vue：Icon。
+- NoticeList.vue：Icon、ElButton。
+- AdminHeader.vue：Icon、ElButton、ElDialog。
+
+## 自动化与范围
+
+前端 Lint、格式、Stylelint、Token 与 production build 均通过；Vitest 57/57。标准响应式、暗色、320 长号、准确跳转、旧接口兼容、多标签换号、快照全读、重连、失败重试及空态、同目标强制重查、手机返回保留筛选、权限重投影，Playwright 49/49，原始执行见本目录 JSON。
+
+## 真实隔离链路
+
+合成工单 91016 在 Edge 12640、Java 18081、MySQL 11317 与隔离 RabbitMQ vhost 实跑：管理员派单 → 被派维修工收到真实 WebSocket 通知 → 从通知准确打开任务并提交维修完成 → 报修人收到真实 WebSocket 通知 → 单条显式标读成功并从通知回到已在查看的同一单，详情出现“确认完成”。未点击业务确认；无关维修工没有该通知。另只读重入验证左列表、右详情及处理记录重新查询，状态一致为“待确认”。证据见[真实链路](前端真实隔离链路-91016/真实链路证据.json)与[只读重查](前端真实隔离链路-91016/同详情只读复查.json)。此前 91011 的同工单旧状态失败证据原样保留。
+
+后续同目标刷新扩展到管理、维修任务、值班和管理险情，并补手机筛选返回、重新开放弹窗时重取权限投影；这部分用最终 49 条中的专门用例验证，未将合成夹具误作真实中间件。权限变化无通知修订时，已打开模态仍可能暂时显示之前合法的摘要，重开或刷新会重新投影，业务目标打开时始终重新鉴权。没有改运行中的正常服务或数据库。本文件不代表 B5 签收。

@@ -55,4 +55,26 @@ describe('http 拦截器', () => {
 
     expect(localStorage.getItem(TOKEN_KEY)).toBeNull()
   })
+
+  it('仅改密接口旧密码错误不清除仍有效的 token', async () => {
+    localStorage.setItem(TOKEN_KEY, 'token-1')
+    window.history.replaceState({}, '', '/login')
+    const reject401 = (reason: string) => (config: InternalAxiosRequestConfig) =>
+      Promise.reject(
+        new AxiosError('Unauthorized', 'ERR_BAD_REQUEST', config, undefined, {
+          data: { code: 40101, message: reason },
+          status: 401,
+          statusText: 'Unauthorized',
+          headers: new AxiosHeaders(),
+          config,
+        }),
+      )
+    http.defaults.adapter = reject401('BAD_CREDENTIALS: 当前密码不正确')
+    await expect(http.post('/auth/change-password')).rejects.toMatchObject({ reason: 'BAD_CREDENTIALS' })
+    expect(localStorage.getItem(TOKEN_KEY)).toBe('token-1')
+
+    http.defaults.adapter = reject401('TOKEN_INVALID: 登录已过期')
+    await expect(http.post('/auth/change-password')).rejects.toMatchObject({ reason: 'TOKEN_INVALID' })
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull()
+  })
 })

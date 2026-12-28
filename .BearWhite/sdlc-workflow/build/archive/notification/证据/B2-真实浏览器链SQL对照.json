@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "at": "2026-12-27T19:13:14.356401+08:00",
+  "scope": "Synthetic browser SQL cross-check, isolated 11317; not a visual approval",
+  "schema": "repair_p1_it",
+  "ticketColumns": [
+    "ticketId",
+    "status",
+    "assigneeId",
+    "version",
+    "deadlineHours"
+  ],
+  "tickets": [
+    [
+      "91011",
+      "PENDING_CONFIRM",
+      "81012",
+      "2",
+      "360"
+    ],
+    [
+      "91016",
+      "PENDING_CONFIRM",
+      "81012",
+      "2",
+      "360"
+    ]
+  ],
+  "noticeColumns": [
+    "ticketId",
+    "recipientId",
+    "eventType",
+    "count",
+    "unreadCount"
+  ],
+  "notices": [
+    [
+      "91011",
+      "81011",
+      "REPAIR_COMPLETED",
+      "1",
+      "0"
+    ],
+    [
+      "91011",
+      "81012",
+      "DISPATCH_ASSIGNED",
+      "1",
+      "1"
+    ],
+    [
+      "91016",
+      "81011",
+      "REPAIR_COMPLETED",
+      "1",
+      "0"
+    ],
+    [
+      "91016",
+      "81012",
+      "DISPATCH_ASSIGNED",
+      "1",
+      "1"
+    ]
+  ],
+  "interpretation": "Each real browser-chain fixture has once assigned worker notification (still unread after clicking business link) and once completed reporter notification (explicitly marked read). No other recipients. Pending confirmation and 360h deadline unchanged.",
+  "latestBrowserFixture": "91016",
+  "notes": "This observation does not assert left-panel visual state; visual recheck is separate."
+}

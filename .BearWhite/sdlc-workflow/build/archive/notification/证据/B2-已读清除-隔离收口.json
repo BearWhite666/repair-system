@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "at": "2026-12-27T19:48:38.281132+08:00",
+  "scope": "Only V12 synthetic isolated process teardown; no production service/DB/backup access.",
+  "ownedPidsStopped": {
+    "java": 17172,
+    "mysql": 44672,
+    "redis": 60468
+  },
+  "isolatedPortsReleased": {
+    "11428": true,
+    "16428": true,
+    "18091": true
+  },
+  "removedOnlyOwnedSyntheticPaths": [
+    "mysql-data",
+    "redis-data",
+    "app-src",
+    "flyway-lib",
+    "migrations-v11",
+    "migrations-v12",
+    "synthetic-credentials.json",
+    "redis-test.conf",
+    "IsolatedFlyway.java",
+    "system_clear.py"
+  ],
+  "retainedProofAndLogs": true
+}

@@ -1,0 +1,39 @@
+{
+  "recordedAt": "2026-12-20T14:08:34.340Z",
+  "backend": "H2 mem:browser • 127.0.0.1:18763",
+  "ui": "Vite emergency-simulation • 127.0.0.1:18764",
+  "driver": "repair-web/e2e/emergency-browser.mjs",
+  "dimensions": [
+    1440,
+    768,
+    390
+  ],
+  "result": [
+    "review registration { ticketId: 2, id: 1 }",
+    "duty cleared",
+    "alert registration { ticketId: 3, id: 2 }",
+    "escalation correction and assignment passed",
+    "fallback, quota, ordinary submission and access guard passed"
+  ],
+  "screenshots": [
+    "emergency-alert-768.png",
+    "emergency-backup-768.png",
+    "emergency-correct-390.png",
+    "emergency-duty-1440.png",
+    "emergency-duty-390.png",
+    "emergency-duty-768.png",
+    "emergency-limit-390.png",
+    "emergency-queue-390.png",
+    "emergency-report-1440.png",
+    "emergency-report-390.png",
+    "emergency-report-768.png",
+    "emergency-review-1440.png",
+    "emergency-review-390.png",
+    "emergency-review-768.png",
+    "emergency-supplement-1440.png",
+    "emergency-supplement-390.png",
+    "emergency-supplement-768.png",
+    "emergency-unknown-1440.png"
+  ],
+  "scope": "真实 Vue 页面、JWT 接口及 H2。固定分类模拟，未接真实模型、外部通知或业务库。原 B3 用户验收待确认。"
+}

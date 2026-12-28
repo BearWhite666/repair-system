@@ -1,0 +1,271 @@
+{
+  "recordedAt": "2026-12-27T11:54:51.636102+00:00",
+  "scope": "V12 incremental isolated technical pass; B4 conditional; V11 continues deployed; B5 pending; no V12 production authorization",
+  "backend": {
+    "collected": 99,
+    "passed": 96,
+    "skipped": 3,
+    "failures": 0,
+    "checkstyleViolations": 0,
+    "suites": [
+      {
+        "suite": "ArchitectureTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "reportSha256": "e8718786f2cf9fedea85d7b5e0c5edbddcfbd69b017e8389882e4160b66c4abb",
+        "caseNames": [
+          "controllerLayer",
+          "serviceLayer",
+          "mapperLayer",
+          "entityLayer",
+          "filterLayer",
+          "configLayer",
+          "utilLayer",
+          "commonLayer"
+        ]
+      },
+      {
+        "suite": "EmergencyDutyControllerTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "reportSha256": "4559f8537d0a584d99640084997ec0cc69c87518db77be2e1d5ce217e3593dbf",
+        "caseNames": [
+          "concurrentScheduleWrites",
+          "overnightOverlapVersionAndCurrentRoster",
+          "permissionsAndGapReporting",
+          "notificationOutboxIsScopedAndIdempotent"
+        ]
+      },
+      {
+        "suite": "NotificationFeedTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "reportSha256": "ae048619e2996a9cf4b5490404824ddf0b32751447746742c9ffbd971269aba4",
+        "caseNames": [
+          "concurrentSupplementWaitsForConsumerBeforeCoalescing",
+          "dismissOwnedReadIsSoftAndIdempotent",
+          "notificationTargetsUseTheirOwnCurrentPermissionScope",
+          "forgedAndCancelledSourceNeverCreateNotice",
+          "closedCaseCannotReplayFailedNotification",
+          "supplementalReopenPreservesIdentityAndVersion",
+          "hiddenSupplementOnlyReappearsOnNewBusinessEvent",
+          "transferredHistoricalNoticeRedactsTicketAndOriginalKey",
+          "concurrentReadAndClearDoNotHideNewlyRead",
+          "leaseRecoveryLateAcknowledgementAndDuplicateAreSafe",
+          "emergencyLegacyAndFeedExcludeHiddenButKeepAudit",
+          "legacyMarkReadChangesOnlyTheOwnerOnce",
+          "emergencyHistoryUsesLiveDutyAndAdminPermission",
+          "readAllSnapshotDoesNotSwallowNewerNotice",
+          "unreadSupplementMergeAdvancesSequenceAndPreservesNewReminder",
+          "expiredCursorsForceFullSnapshot",
+          "rollbackAndBoundedRetryDoNotCreateGhosts",
+          "concurrentDeliveriesMaintainOneOrderedRevisionStream",
+          "clearReadRollbackKeepsNotificationsAndAuditUnchanged",
+          "feedDefaultsToTwenty",
+          "clearReadUsesReadRevisionAcrossAllPages"
+        ]
+      },
+      {
+        "suite": "ProductionEmergencyControllerTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "reportSha256": "f191b80d39a06087504fedc766656e3dff00645d2af0680329c5826ce42c52bc",
+        "caseNames": [
+          "suspectedAlertsCanBeVerifiedAndShowActualDispatch",
+          "humanConfirmationRaisesAlertAndStopsNoticesOnClose",
+          "unclearedHazardRemainsLinkedAfterRepair",
+          "legacyIsolation",
+          "hazardPriorityAndClaimConcurrency",
+          "unavailablePrimaryAndBackupTimeout",
+          "generationAndLeaseRejectStaleResults",
+          "confirmationManualFallbackAndQuota",
+          "routingReviewAndLegacyOptionsNeverCloseIncidents",
+          "concurrentCompletionAndHistoricalIsolation",
+          "dutyEscalationHandoverAndUnclaimed",
+          "manualReleasePreservesOriginalQueueAndLocation",
+          "photosRequireExistingAttachmentPermission",
+          "supplementFloodCoalescesNoticesButKeepsAllEvidence",
+          "ordinaryCompletionReleasesCapacityAndIsIdempotent",
+          "concurrentRegistrationAndCompletionDoNotDeadlock",
+          "hardDeadlineIndependentOfBusyModelExecutor",
+          "confirmedHazardClosesOnlyForActualAssigneeAndCurrentVersion"
+        ]
+      },
+      {
+        "suite": "ReportControllerTest",
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3,
+        "reportSha256": "bc5fa691b59729a71ba8d3007a609e72f21954757c9f422f847d303fdfcd5b60",
+        "caseNames": [
+          "workerDirectoryUsesRealCountAndPageSize",
+          "emergencyPythonAgent",
+          "invalidInputs",
+          "create",
+          "options",
+          "dispatchAutomaticallyAndNotifyOnlyAssignedWorker",
+          "concurrentReplay",
+          "emergencyDutyAndAccountScope",
+          "emergencyMergeCorrectAndLimit",
+          "emergencyPriorityAndEscalation",
+          "emergencyReview(String)[1]",
+          "emergencyReview(String)[2]",
+          "emergencyReview(String)[3]",
+          "emergencyReview(String)[4]",
+          "emergencyReview(String)[5]",
+          "dispatchAfterCommitOnly",
+          "dispatchRetriesWithoutOverbooking",
+          "dispatchDifferentTicketsCannotOverbookLastSlot",
+          "emergencyModelReplay",
+          "dispatchExcludesIneligibleJobs",
+          "dispatchRacesManualClaim",
+          "emergencyLateResultAndReviewEscalation",
+          "dispatchSkipsUnmatchedPage(int)[1]",
+          "dispatchSkipsUnmatchedPage(int)[2]",
+          "dispatchSkipsUnmatchedPage(int)[3]",
+          "progressAfterCreate",
+          "emergencyRestartAndConcurrentClaims",
+          "emergencyRollbackAndOwnership",
+          "degrade",
+          "dispatchNoCandidateAndTenConcurrentRequests",
+          "emergencyDoesNotEnrollOldTickets"
+        ]
+      },
+      {
+        "suite": "TicketAcceptanceTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "reportSha256": "5fed4c6ad8ed433ca29bec887e551e0b15d3f7cee44ce74149b810605ca03cf5",
+        "caseNames": [
+          "batchHonorsExactDeadlineAndIsIdempotent",
+          "parallelAutomaticScansHaveOneWinner",
+          "allActiveProductionPhasesPauseButSimulationDoesNot",
+          "reworkReturnsToOriginalWorkerAndRestartsClock",
+          "conflictingConcurrentCommandsHaveOneWinner",
+          "manualAndAutomaticConfirmationHaveOneWinner",
+          "outsidersCannotMutateAcceptance",
+          "reworkAndAutomaticConfirmationHaveOneWinner",
+          "unresolvedProductionHazardPausesAutomaticAcceptance",
+          "reporterConfirmsOnce"
+        ]
+      },
+      {
+        "suite": "LocalDemoSeedRunnerTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "reportSha256": "5074161bd144ebf15d517ac7bab3f9d22f01329c6b3dc530e166909abfd4b6d3",
+        "caseNames": [
+          "acceptsOnlyLocalRepairMysql",
+          "requiresAnExplicitRuleForEachSuccessfulMigration",
+          "noMarkerNoRulesAcrossSupportedWorkingDirectories",
+          "repositoryRulesCoverMigrations"
+        ]
+      },
+      {
+        "suite": "NoticeSocketGatewayTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "reportSha256": "25b09bb1d755807164a16c43e48daaf1436ffac434d607c04eaf12ab3476cdf1",
+        "caseNames": [
+          "requiresAuthenticationBeforeOtherFramesAndClosesExpiredHandshake",
+          "closesRevokedSessionBeforeItCanObserveAnotherHint",
+          "appliesOnlyAuthenticatedReceiversAndRejectsCallerSelectedSubscription"
+        ]
+      }
+    ],
+    "sourceCount": 147,
+    "sourceAllMatch": true,
+    "finalSpecificBoundaryAssertions": [
+      "expired clear-read snapshot token HTTP400 with unchanged data and durable audit",
+      "invalid noticeId/createdSeq/missing createdSeq HTTP400",
+      "NotificationFeedTest remains21/21; Checkstyle0/diff check0; no production sources changed"
+    ]
+  },
+  "frontend": {
+    "vitestPassed": 60,
+    "browserCompletePassed": 87,
+    "browserSupplementPassed": 2,
+    "screenshots": 96,
+    "uiSourceCount": 51,
+    "standardScreenshotCount": 48,
+    "sourcesAndStandardImagesMatch": true,
+    "representative320And390Verified": true
+  },
+  "realIsolated": {
+    "migrationApplied": [
+      1,
+      0
+    ],
+    "directHttpWsMySQLGroups": 5,
+    "browserStages": 4,
+    "persistentNoticeHideAudits": 61,
+    "mode": "DIRECT",
+    "rabbitConnected": false
+  },
+  "historyUI": {
+    "modules": 6,
+    "V11MockCases": 24,
+    "V11Screens": 48,
+    "oldTargetedCases": 24,
+    "standardScreensVerified": 413,
+    "additional320Verified": 37,
+    "replacedSameStateReferences": 16,
+    "retainedReferences": 434,
+    "preservedOldAcceptances": true,
+    "evidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/historical-seal.json"
+  },
+  "independentFinalReview": {
+    "model": "GPT-6.2 Astra",
+    "verdict": "PASS for verified technical scope",
+    "strictUI": {
+      "ok": 76,
+      "gap": 0,
+      "warn": 4
+    },
+    "uiOnly": {
+      "ok": 7,
+      "gap": 0,
+      "warn": 0
+    },
+    "frontendSources": 51,
+    "standardScreens": 48,
+    "actualVisualScreens": 96,
+    "backendSources": 147,
+    "noProductionCutover": true
+  },
+  "limits": [
+    "V12 no production DB or real notice deletion",
+    "Real V12 integration uses DIRECT, not RabbitMQ; no full RabbitMQ fault-path rerun",
+    "Existing NFR load/P95, actual production failure paths and release/rollback, Docker and user acceptance open"
+  ],
+  "evidenceHashes": {
+    "B2-已读清除-全源指纹.json": "94f5110664d8d66c56e9ab58735c8f909e49ca5953e1e3aa1bc9d279fd7229da",
+    "B2-已读清除-真实隔离链路.json": "95b11406b875d60e349c899f1163611862a31bf16a28e26cd28813b9c2a5c1ff",
+    "B2-已读清除-隔离MySQL迁移.json": "8bc43f751e1aba6e641483fe70a5fecf34bf13a9fbbdc3af8e087bbb4c57349f",
+    "B2-已读清除-隔离收口.json": "459e5116cfaa5b2b93a8966d493b933a4960a7029b4c0909c93ecff7149148e4",
+    "UI验收.json": "441ad04e400815e9cde589780a35caae19d167e7ad3ceafa9ba43d8f696fe036",
+    "V12已读清除/前端单测.json": "a24c0aab5484b977060f2ec2d5fbbd00a8675975eb3b042c478f9288566fb478",
+    "V12已读清除/前端完整浏览器.json": "ea752e262a837d9a84b184a2e35b607e1ea2eb9aa79023c6ccaee9a5171befa4",
+    "V12已读清除/前端补充浏览器.json": "f52460af095a119ad00cbf36d7b202604064c1268d2a8023cb4179e58476c969",
+    "V12已读清除/前端静态核验.log": "e990ee93bcd1a822571b9794b8f0ea976a1391086a50c528625c4fa59540f1ce",
+    "V12已读清除/前端对照结论.md": "086b0567236bc31318f2e16e163dac1f520012da8ac08a9678b98cd7adc5a70b",
+    "V12已读清除/真实隔离链路/真实清除链路.json": "37c9bd72e522e7cdc6e0d461f394aaa1525d8b90751e9042b36734680f459254",
+    "V12已读清除/V11原始技术快照/测试报告.md": "d9753d79e1e0aa3618d68992a0630d1f08a681602aa6b0180acdcc2113004e97",
+    "V12已读清除/V11原始技术快照/UI验收.json": "3906013033329b084abfbf402e3625cbc6519b5b48b01b64fbf69a975a2513f1"
+  }
+}

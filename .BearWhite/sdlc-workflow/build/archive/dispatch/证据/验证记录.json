@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-20T07:28:25.884Z",
+  "mode": "Edge rendered current UI using synthetic API; backend separately used disposable MySQL 8.0 and H2",
+  "browser": {
+    "dispatch": 6,
+    "reporterAssigned": 3,
+    "routeRegression": 15,
+    "existing": 24,
+    "existingScope": "8 report/progress and 16 users, two user cases passed on isolated retry",
+    "workerEntryAndKeyboardLogout": 6
+  },
+  "frontend": {
+    "unit": 52,
+    "lint": "passed",
+    "stylelint": "passed",
+    "build": "passed",
+    "designToken": "passed",
+    "reuseRelationships": 149
+  },
+  "backend": {
+    "mysqlPassed": 9,
+    "mysqlOptionalSkipped": 1,
+    "flyway": "V1–V7 clean schema",
+    "sameTicketConcurrent": "1 success; 9 conflicts",
+    "distinctTickets": "capacity of one retained",
+    "knownLimits": "No real production/existing local database migration performed. B3 human review pending.",
+    "fullMaven": "passed",
+    "mysqlDemoRule": "only the ledger-owned and source-key-matched worker was configured; second pass inserted zero"
+  }
+}

@@ -23,6 +23,8 @@ for (const width of [1440, 768, 390, 320]) {
             mustChangePassword: false,
           })
         if (path === '/api/tickets') return ok({ result: { items: [], total: 0 }, categories: [] })
+        if (path === '/api/notifications/feed') return route.fulfill({ status: 404, json: { code: 40401 } })
+        if (path === '/api/notifications') return ok({ items: [], unread: 0 })
         if (path === '/api/reports/form-options')
           return ok({
             categories: [{ id: '10', name: '照明' }],
@@ -91,6 +93,14 @@ for (const width of [1440, 768, 390, 320]) {
       ['自助排查', 'help'],
     ]) {
       await page.locator('main').getByText(label, { exact: true }).click()
+      if (path === 'messages') {
+        await expect(page).toHaveURL(/\/user\/home\?notifications=open$/)
+        await expect(page.getByRole('dialog', { name: '通知' })).toBeVisible()
+        await shot(path)
+        await page.keyboard.press('Escape')
+        await expect(page.getByRole('dialog', { name: '通知' })).toBeHidden()
+        continue
+      }
       await expect(page).toHaveURL(new RegExp('/user/' + path + '$'))
       if (path === 'help') await page.getByText('宿舍突然断电怎么办？').click()
       await shot(path)

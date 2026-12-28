@@ -1,0 +1,36 @@
+{
+  "recordedAt": "2026-12-26T13:09:42.509907+00:00",
+  "scope": "正式双岗生产 profile 隔离验证；真实模型请求、真实用户数据库和外部通知均未启用。",
+  "java": {
+    "command": "mvn -o -B checkstyle:check test -Dtest=ProductionEmergencyControllerTest,ProductionEmergencyClassifierTest,EmergencyDutyControllerTest,LocalDemoSeedRunnerTest,ArchitectureTest,ReportControllerTest",
+    "collected": 58,
+    "passed": 55,
+    "skipped": 3,
+    "failed": 0,
+    "errors": 0,
+    "checkstyleViolations": 0,
+    "scope": "H2 隔离历史回归、正式权限/超时/换班/续提醒/补报合并、容量和 FIFO、架构及种子规则，另有3项既有可选测试未运行。"
+  },
+  "mysql": {
+    "provider": "独立 Sol 验证；MySQL 8.0.40, Flyway 10.10.0, Connector/J 8.3.0",
+    "migration": {
+      "assertions": 23,
+      "passed": 23,
+      "target8Migrations": 8,
+      "target9Migrations": 1,
+      "reapplyMigrations": 0,
+      "scope": "历史 V7/V8 合成数据保留、责任字段 nullable、租约、跨午夜、未接管、caseId、外键去重、无虚构正式数据"
+    },
+    "springHttp": {
+      "assertions": 20,
+      "passed": 20,
+      "scope": "隔离 MySQL:12461、Redis，普通 profile；V8→V9 迁移，health UP，三个合成角色登录/JWT、管理员排班、报修202/HOLD、人工 REVIEW、维修工本人接管/不消耗维修容量、持久 outbox、ADMIN确认ALERT且无错派、重启9迁移和CLAIMED保留；无 seed marker 不造数；全部专用进程目录已清理。"
+    }
+  },
+  "limitations": [
+    "真实业务描述外发未获批准，默认类不读取真实配置、不发HTTP、统一人工安全兜底。",
+    "站内落箱不等于离线送达，外部电话、短信、IM未接入。",
+    "隔离真实HTTP非真实浏览器端到端；前端另用合成API模拟。",
+    "用户视觉确认及受影响历史UI证据仍待复验，B4不关闭。"
+  ]
+}

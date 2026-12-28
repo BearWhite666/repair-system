@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "sourceManifestSHA": "c8b23413026351932771e6c5ca18e396239f4c5a2aebdcbe95e6c35b78ba99f5",
+  "jarSHA": "b4738719dcf1fa861117264f537f35964f51eea4a1ee481ed248a505e855ce3c",
+  "duplicateAfterSameAsBefore": true,
+  "duplicateSQL": {
+    "chatMessageCount": 1,
+    "outbox": [
+      [
+        "DELIVERED",
+        1
+      ]
+    ],
+    "notice": [
+      [
+        98105,
+        3,
+        null,
+        null
+      ]
+    ],
+    "workerFeedRev": 5
+  },
+  "invalidPayloadDidNotCreateBusinessRecord": true,
+  "browserDedicatedTicket": 96111,
+  "browserSQL": {
+    "messageCounts": [
+      [
+        "REPORTER",
+        1,
+        "1"
+      ],
+      [
+        "WORKER",
+        1,
+        "1"
+      ]
+    ],
+    "readCursors": [
+      [
+        86101,
+        9
+      ],
+      [
+        86107,
+        8
+      ]
+    ],
+    "chatNoticeCounts": [
+      [
+        86101,
+        1
+      ],
+      [
+        86107,
+        1
+      ]
+    ],
+    "otherRecipient": 0,
+    "attachmentStates": [
+      [
+        "BOUND",
+        "CHAT",
+        2
+      ]
+    ]
+  },
+  "legacyOutboxPreserved": true
+}

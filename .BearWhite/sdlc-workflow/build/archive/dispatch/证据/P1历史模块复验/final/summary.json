@@ -1,0 +1,86 @@
+[
+  {
+    "suite": "progress",
+    "exitCode": 1,
+    "stats": {
+      "startTime": "2026-12-27T11:11:31.741Z",
+      "duration": 100164.534,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "screenshots": 58
+  },
+  {
+    "suite": "dispatch",
+    "exitCode": 1,
+    "stats": {
+      "startTime": "2026-12-27T11:11:31.445Z",
+      "duration": 144147.802,
+      "expected": 19,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "screenshots": 103
+  },
+  {
+    "suite": "collector",
+    "exitCode": 0
+  },
+  {
+    "suite": "production-emergency",
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-27T11:13:13.797Z",
+      "duration": 63876.637,
+      "expected": 15,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "screenshots": 67
+  },
+  {
+    "suite": "report",
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-27T11:13:56.889Z",
+      "duration": 31763.926,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "screenshots": 56
+  },
+  {
+    "suite": "roles",
+    "exitCode": 0
+  },
+  {
+    "suite": "static",
+    "exitCode": 0,
+    "checks": {
+      "token": 0,
+      "style": 0,
+      "unit": 0,
+      "lint": 0,
+      "format": 0
+    }
+  },
+  {
+    "suite": "users",
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-27T11:14:18.949Z",
+      "duration": 126573.613,
+      "expected": 19,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "screenshots": 104
+  }
+]

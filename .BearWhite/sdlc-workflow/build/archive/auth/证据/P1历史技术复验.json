@@ -1,0 +1,434 @@
+{
+  "recordedAt": "2026-12-27T19:18:20+08:00",
+  "feature": "auth",
+  "result": "PASS",
+  "scope": "历史页面共享壳变更后隔离技术回归；5198基础原页面实拍与5199末版定向共享通知/精确授权状态实拍分别保留。末版无视觉改动的既有认证、分类、用户及角色基础状态实拍沿用5198，非谎称重拍；不访问业务数据库、不等同新用户确认。",
+  "sourceFingerprints": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/功能设计.md",
+      "sha256": "84ba222cbada28b68f12ed32c680dab8ce47dc041159697f4e058db08c45c39b"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/ui/design.md",
+      "sha256": "97635dfbb81b1a03d1302535db3b57348f5aa5f21be9317a95ed711f9ab9e7f0"
+    },
+    {
+      "path": "repair-web/package-lock.json",
+      "sha256": "c77ec377f3a428243394e4c5681d032461bb57a1a1cc816694f938065e7638df"
+    },
+    {
+      "path": "repair-web/package.json",
+      "sha256": "4dd7d9872655b884458476e8620b8b5c1f5bab82fe9c0f0597477722a32ff648"
+    },
+    {
+      "path": "repair-web/src/App.vue",
+      "sha256": "e999b9844884549d3e267e3c5e5e4be03be257d93a5445881994a5933d6762a3"
+    },
+    {
+      "path": "repair-web/src/api/auth.ts",
+      "sha256": "0d2d9fdfff75280fc225c560d732bbd006fef39d721825e30f5e730cdba7a86c"
+    },
+    {
+      "path": "repair-web/src/api/http.ts",
+      "sha256": "13fab1e9be5f84ea7902f18a21915faace23b84080baee7e439325e5ca14f487"
+    },
+    {
+      "path": "repair-web/src/components/auth/AuthShell.vue",
+      "sha256": "8c6ca0a05bab926672f97c86e1aad55feef341148ef94d60ad8d2ee8ba0c2480"
+    },
+    {
+      "path": "repair-web/src/icons.ts",
+      "sha256": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2"
+    },
+    {
+      "path": "repair-web/src/main.ts",
+      "sha256": "60a44ace835c753bcdd6b93fbe029fc25922f49229e6f5b299b0019cffbcc4ee"
+    },
+    {
+      "path": "repair-web/src/router/guard.ts",
+      "sha256": "fd12ad1b505c83fd7ca347a52d79cbae54b0664677f8daccdaf3287dd000e5d0"
+    },
+    {
+      "path": "repair-web/src/router/index.ts",
+      "sha256": "07471f273b33763604e8b9e9b9eefbd3611e25a6ab74c17c4a3c39d85e2b738f"
+    },
+    {
+      "path": "repair-web/src/router/landing.ts",
+      "sha256": "c68ee58289435363213ad14218147ccc8a6ede94fb73b15b36d3ce32c9abe21e"
+    },
+    {
+      "path": "repair-web/src/stores/auth.ts",
+      "sha256": "4e24c780efbdb4de2bc392902c3ae902363e7dfe0aa7d323a8b20a131fdf4918"
+    },
+    {
+      "path": "repair-web/src/styles/element-overrides.css",
+      "sha256": "9590db6b8d6ec0be255b88c59d1cd6c6c59a9d5c7d9c3e740d990a4c18e09eac"
+    },
+    {
+      "path": "repair-web/src/styles/tailwind.css",
+      "sha256": "7185933031e9e973965d9735f7d8c0d536dd8d33380eba4900bb5a5b66b7c7d5"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "4895df840240ebde00acaf4fcfb25a14509f8112738942f2478d68b25ff85815"
+    },
+    {
+      "path": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "sha256": "07fdd2e5a0ece2cee7ca835a044ac00d72308ce10a961403ca3d35cd521f528e"
+    },
+    {
+      "path": "repair-web/src/views/auth/LoginView.vue",
+      "sha256": "90e8f33d0a5cabaaf7c0ee586d79344907344ac61e63215cb661a71bccad2d2c"
+    },
+    {
+      "path": "repair-web/tailwind.config.ts",
+      "sha256": "291af161cd312a88d5d4f87658471fc5c754c1ce1267673b3f66dea65df5b0f5"
+    },
+    {
+      "path": "scripts/check-ui-reuse.mjs",
+      "sha256": "43f39941d041347e17fb2be0b71fb9288fa9be12da86082db83f85cec5b5ae3b"
+    },
+    {
+      "path": "scripts/collect-ui-evidence.mjs",
+      "sha256": "758d2819352ce162d04bb42bb9e28bab81bedbf62d92127a3ddd9b5ca4d85947"
+    },
+    {
+      "path": "scripts/measure-ui-controls.mjs",
+      "sha256": "f8b7ed746d732f939f0bd11c5144fcfd815dd06919b2a33fe994e4cd2fdc26a9"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "1a85b657f4de77e96e55932c54d656b2e994301aa8303a21739d219accfd9ea6"
+    },
+    {
+      "path": "repair-web/.stylelintrc.json",
+      "sha256": "93a3a91e87ae2bb0208144839aaa3216f3a78e8761e3d8162c0c699312ecbde7"
+    },
+    {
+      "path": "scripts/check-ui-token-styles.mjs",
+      "sha256": "16c3eb604bfd1b6e4191ca6fadbabb0f3e13569ba1a90a9be532e2bd2ba8f566"
+    },
+    {
+      "path": "scripts/check-ui-token-styles.test.mjs",
+      "sha256": "db45f07fed25e1642c20952a6a6cfde4c72050d8b814994773a51bd9e4727e5d"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/ui/token-gate.md",
+      "sha256": "465978cb87e0b7c3c2696967b4bfa4de74c75acef4aeddc85a46aa0b69d0864e"
+    },
+    {
+      "path": "repair-web/src/theme.ts",
+      "sha256": "82ebc14da01800e186bf5100ee1262c1786f5f8498b4570777f2f002f1f6e008"
+    },
+    {
+      "path": "repair-web/src/assets/logo.png",
+      "sha256": "92ca6d1268acb474b79c1c101675f513e3e909d5560444912966a488a1fde456"
+    },
+    {
+      "path": "repair-web/src/components/ThemeToggle.vue",
+      "sha256": "64850b62f38c59113ec72c3acf4a8a7fc79f6c1fad06ec677f34e20742213ecb"
+    },
+    {
+      "path": "scripts/verify-ui-checks.mjs",
+      "sha256": "229b27bbb18e0b5af1687ab2832d0ff71fd8ccba748fb75ead5e1852725e3cfa"
+    },
+    {
+      "path": "scripts/check-ui-reuse.test.mjs",
+      "sha256": "814fc53db7076382c8c9e3b33143bf32428727e497830e2db3c97b4f3cb0431e"
+    },
+    {
+      "path": "repair-web/src/assets/campus-day.webp",
+      "sha256": "f8f2bdef3b08a99dee0f6f68ee1ecbdb14365ea1370cea900a3f90e6f20b55c1"
+    },
+    {
+      "path": "repair-web/src/assets/campus-night.webp",
+      "sha256": "6b8a1dff74c6376a04411b130519a27155a24d96f423f55f7b91127c6b304baf"
+    },
+    {
+      "path": "repair-web/src/components/auth/AuthShell.test.ts",
+      "sha256": "97d355728f00b2e2d5a606ce542829a3b6bc5c2d9e399d1319726a14dea1ba94"
+    },
+    {
+      "path": "docs/pending-specs/AuthShell.md",
+      "sha256": "16e365cb9e54324e70c5304728a3f83899651e00e232bc43bd319a5486dbb89c"
+    },
+    {
+      "path": "repair-web/e2e/auth.spec.ts",
+      "sha256": "683b102e7acf40c1f626dec5e3973843d8b8b280f59da18aa8f0f4da29c53132"
+    }
+  ],
+  "changedOrNewSources": [
+    "repair-web/src/api/http.ts",
+    "repair-web/src/router/index.ts",
+    "docs/ui-assets.md"
+  ],
+  "historicalSnapshot": ".BearWhite/sdlc-workflow/build/archive/auth/证据/P1通知接入前-UI验收.json",
+  "historicalSnapshotSha256": "989a800113efc9aafe2e1dbbd8301a3ac674a5fcfecf57cf8d1f89776ca5dbe9",
+  "historicalMarkdown": ".BearWhite/sdlc-workflow/build/archive/auth/证据/P1通知接入前-UI验收.md",
+  "historicalMarkdownSha256": "5fc58bd153b3b302c12b5549089c16537af9fc6e12b4d17863817e014ce04b71",
+  "pages": [
+    {
+      "route": "/login",
+      "states": [
+        "default",
+        "disabled",
+        "error",
+        "keyboard",
+        "loading",
+        "validation"
+      ],
+      "shotCount": 18,
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/auth/证据/P1通知最终复验-浏览器.json"
+      ]
+    },
+    {
+      "route": "/change-password",
+      "states": [
+        "default",
+        "disabled",
+        "error",
+        "keyboard",
+        "loading",
+        "validation"
+      ],
+      "shotCount": 18,
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/auth/证据/P1通知最终复验-浏览器.json"
+      ]
+    }
+  ],
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/auth/证据/P1通知最终复验-浏览器.json"
+  ],
+  "staticEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/static-result.json"
+  ],
+  "reuseEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/前端真实AST复用快照.json",
+  "screenshots": [
+    {
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-default-1440.png",
+      "sha256": "2502245b83f402f1a4f715856e91571f4578a15f4466b77588808064ea427233"
+    },
+    {
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-default-768.png",
+      "sha256": "bf44282f00df98ffc19cdfc2d5f57e23d7c9e9dbcafd925ceb8b15fe4b3d962d"
+    },
+    {
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-default-390.png",
+      "sha256": "dc80d9cc07905974207d38b4d7f68a458b58bebaf6413435e7f8140a8343e0b7"
+    },
+    {
+      "state": "disabled",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-disabled-1440.png",
+      "sha256": "a87674a18d48ec50043d913a80c560855092d1664ee07de964b75b5599ccacae"
+    },
+    {
+      "state": "disabled",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-disabled-768.png",
+      "sha256": "2900a686f2782264668817c448c409e1986a16612b2a5e6ceb03e1c1827e4244"
+    },
+    {
+      "state": "disabled",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-disabled-390.png",
+      "sha256": "81da9ed2e06085c25b26043d040d11b9868f06eb2cf1c0a28c1aeafd1046eba0"
+    },
+    {
+      "state": "error",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-error-1440.png",
+      "sha256": "447de47706a6feb6d8ef06bcb68a238b9481d9b3b1b61c00c7c6904e4d221352"
+    },
+    {
+      "state": "error",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-error-768.png",
+      "sha256": "8d18c73401443c6e363198f929ea60ed007ec15c2802631f181cd382eb4c4b93"
+    },
+    {
+      "state": "error",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-error-390.png",
+      "sha256": "55b9e8d6547d2091b7bfa13cebc874e18022d93aefd8b684643ad93f52b75b07"
+    },
+    {
+      "state": "keyboard",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-keyboard-1440.png",
+      "sha256": "75fb0c625cbebfd6dec5bf847e4e5f88275bfd90c6c5000f033818152f4bd466"
+    },
+    {
+      "state": "keyboard",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-keyboard-768.png",
+      "sha256": "a5c91c7c01cced6826b563f48ea6ec8440cc62d672434309556de0d8360e21fa"
+    },
+    {
+      "state": "keyboard",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-keyboard-390.png",
+      "sha256": "72ee2fafc03191fc30425fddce1d1e5de946b9f9eb89c76d34622c684f4e28b4"
+    },
+    {
+      "state": "loading",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-loading-1440.png",
+      "sha256": "a87674a18d48ec50043d913a80c560855092d1664ee07de964b75b5599ccacae"
+    },
+    {
+      "state": "loading",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-loading-768.png",
+      "sha256": "2900a686f2782264668817c448c409e1986a16612b2a5e6ceb03e1c1827e4244"
+    },
+    {
+      "state": "loading",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-loading-390.png",
+      "sha256": "81da9ed2e06085c25b26043d040d11b9868f06eb2cf1c0a28c1aeafd1046eba0"
+    },
+    {
+      "state": "validation",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-validation-1440.png",
+      "sha256": "2d52f33951a84ec7fe101dca68a3cb382a06d740fabaaa611301ab0a62d36782"
+    },
+    {
+      "state": "validation",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-validation-768.png",
+      "sha256": "9ed3cd65a2f66496b6644112f7beb43abe106651ab6e07b165577a66d6e9e616"
+    },
+    {
+      "state": "validation",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/login-validation-390.png",
+      "sha256": "31880e27548790f2a28c69e9a45c0c8d41a7a61623862d4ca784b93a1361c131"
+    },
+    {
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-default-1440.png",
+      "sha256": "9350ca7ad49b9f716783ae43017c9a324d8949bbff65d69a3d8004e6afe50f0a"
+    },
+    {
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-default-768.png",
+      "sha256": "f9e37f0f94139dc1727d170c092bdbb5e70faa9f953c0b24c3249b12b483ffc4"
+    },
+    {
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-default-390.png",
+      "sha256": "83664393bf2443ccca6bb0cd442d9185f1f760fe64ff1b68989de5404dccf9d1"
+    },
+    {
+      "state": "disabled",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-disabled-1440.png",
+      "sha256": "58631889837d17fd27ce1e4e443c79135dd8e997b6c63582bf111bea4f87020e"
+    },
+    {
+      "state": "disabled",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-disabled-768.png",
+      "sha256": "f45a65f13c52e348aba90f397ca6ee1fa16c3ea75c771a249565c9990fb0c51e"
+    },
+    {
+      "state": "disabled",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-disabled-390.png",
+      "sha256": "12cf85f110d19f8665ca4a618d501823c5736b72136c4d51d5a01baa0a82d46c"
+    },
+    {
+      "state": "error",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-error-1440.png",
+      "sha256": "59d75eef9e80ccc40d2071cbe81ebd1106108ef416f7cf1d652c6b00794940cc"
+    },
+    {
+      "state": "error",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-error-768.png",
+      "sha256": "ec2c6e4cac05bad5f3e7ce562397271c1a0c05663d868bcb8233584e7816fc70"
+    },
+    {
+      "state": "error",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-error-390.png",
+      "sha256": "87ab050dd760a6a30ca38b5c1f0469e471645411887308e564bbb84992ef3578"
+    },
+    {
+      "state": "keyboard",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-keyboard-1440.png",
+      "sha256": "a7da3c17b2d296edca210f9153ab6ee54735707cf2b4ea7a225a058aef579be2"
+    },
+    {
+      "state": "keyboard",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-keyboard-768.png",
+      "sha256": "a45e66c1018a5ab88a53afc97452b418e231f48ebfa57c4f480ec6c55034b618"
+    },
+    {
+      "state": "keyboard",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-keyboard-390.png",
+      "sha256": "75bb76d8ff4e36f5286d658043de62fc0ae78cd0e83f50a4f8e276abe9b1fea2"
+    },
+    {
+      "state": "loading",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-loading-1440.png",
+      "sha256": "58631889837d17fd27ce1e4e443c79135dd8e997b6c63582bf111bea4f87020e"
+    },
+    {
+      "state": "loading",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-loading-768.png",
+      "sha256": "f45a65f13c52e348aba90f397ca6ee1fa16c3ea75c771a249565c9990fb0c51e"
+    },
+    {
+      "state": "loading",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-loading-390.png",
+      "sha256": "12cf85f110d19f8665ca4a618d501823c5736b72136c4d51d5a01baa0a82d46c"
+    },
+    {
+      "state": "validation",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-validation-1440.png",
+      "sha256": "3cdf4363fec6a6a672e161ecf2830777aa7e7516c7b686f7351f66ee0633def1"
+    },
+    {
+      "state": "validation",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-validation-768.png",
+      "sha256": "a6ee0c8b17b7a4dd510d9105ef50b5778e4d52db52b84ee2c9191bbeac19493c"
+    },
+    {
+      "state": "validation",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/证据/视觉截图/p1-notification-final-20261227/change-password-validation-390.png",
+      "sha256": "1b8200e42c3e67cacc7fa85637a3fc3175ada2972dcf20be40eee69f3dce957c"
+    }
+  ],
+  "visualSampleReview": "抽查390登录：品牌、两个输入框及提交按钮完整，原布局保留。",
+  "omittedHistoricalShotReferences": [],
+  "previousFailedRun": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/summary.json",
+  "intermediateRun": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/final/summary.json",
+  "finalTargetRun": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/summary.json",
+  "targetSourceBefore": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/source-before.json",
+  "targetSourceAfter": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1历史模块复验/target/source-after.json",
+  "limitation": "如个别状态截图本次未重复拍摄，只有该状态仍有本轮真实截图与同项测试时才更新；不把孤立旧图认作本轮证据。旧截图及原报告原样保留。"
+}

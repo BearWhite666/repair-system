@@ -1,0 +1,171 @@
+{
+  "recordedAt": "2026-12-26T13:07:02.150422+00:00",
+  "scope": "正式 UI 独立 Playwright：合成 API 路由拦截；不读业务库，不访问真实模型或外部通知；本轮非真实 HTTP 浏览器端到端，也非用户视觉确认。",
+  "command": "E2E_BASE_URL=http://127.0.0.1:18791; EMERGENCY_SHOTS=<隔离截图目录>; npx --no-install playwright test e2e/production-emergency.spec.ts",
+  "results": {
+    "passed": 7,
+    "failed": 0,
+    "elapsedSeconds": 15.9
+  },
+  "checks": [
+    "1440/768/390/320 排班与编辑对话框",
+    "窄屏初屏编辑与无横滚",
+    "320 标题、关闭、保存可达和下拉边界",
+    "管理员跨页告警准确 caseId",
+    "值班移动端接管和错误重试",
+    "紧急确认与未知登记状态重试"
+  ],
+  "shots": [
+    {
+      "state": "default",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/duty-table-1440.png",
+      "sha256": "c282a83dbdd8d10d1c77222948c41c5303e595fb757558cf93c1f6dfd1ad373d"
+    },
+    {
+      "state": "default",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/duty-table-768.png",
+      "sha256": "c0ec7a76ae536181180c2f6bdf76c959ab68f6e0b8e00670f566981e0cd73e18"
+    },
+    {
+      "state": "default",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/duty-table-390.png",
+      "sha256": "4da7face125dacb784b13fd66f5ff0f1d0fa051a304e197cc1e73258cb5b69b8"
+    },
+    {
+      "state": "default",
+      "width": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/duty-table-320.png",
+      "sha256": "c8ca7431f63aab3fd06ccb995b6d194b2a234a7dc5534aed43518be9b604d289"
+    },
+    {
+      "state": "edit",
+      "width": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/duty-editor-1440.png",
+      "sha256": "516caf7f09815d7991e068c0d204555d9a3f905392890a898014203d90f2d81f"
+    },
+    {
+      "state": "edit",
+      "width": 768,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/duty-editor-768.png",
+      "sha256": "5bbc46411654be283e8d5f9c042e95f513aea33a4b75132adc50910ed4043237"
+    },
+    {
+      "state": "edit",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/duty-editor-390.png",
+      "sha256": "10a04d559140c4a36a34fa9eed42385090030e4bfcf74801424047a6e1ca987c"
+    },
+    {
+      "state": "edit",
+      "width": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/duty-editor-320.png",
+      "sha256": "e6b8594a80cbc77c04a68c9c6606efb1767a697e0e45d92b0fd9d10a593ef3e5"
+    },
+    {
+      "state": "unclaimed",
+      "width": 1280,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/unclaimed-1280.png",
+      "sha256": "134686a049801e65a39c88827bba4f157445ee12a3a4f65190e1688109baba67"
+    },
+    {
+      "state": "claimed",
+      "width": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/正式双岗-20261226/worker-claimed-390.png",
+      "sha256": "892897d58120c8b4e5142b85f3ba3e47bcb14d51710e924d36529a7ab96cb9f1"
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "sha256": "b980b7404e750927cc62e9c941b8109a01dc5a790f1373744e51d439f00c862a"
+    },
+    {
+      "path": "repair-web/src/views/ProductionEmergencyView.vue",
+      "sha256": "7c36b14e32763357181941a1d179cd5b1bf9034e213dc54c1eca6f1bfbf3438c"
+    },
+    {
+      "path": "repair-web/src/views/EmergencyEntryView.vue",
+      "sha256": "cab122ea92e02ef6468dc7d2803c74e447326ffefe7a52802e7217f2c512fa1a"
+    },
+    {
+      "path": "repair-web/src/api/productionEmergencies.ts",
+      "sha256": "c0d4406d74abfb1c69164d6f288cc6423e6ce1b93a8d08c0e63d5afcbb2b5349"
+    },
+    {
+      "path": "repair-web/e2e/production-emergency.spec.ts",
+      "sha256": "b25e6c0e6f73156a3ca11134c7212f38454881cca534d910768ba8dee3307561"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "8549e2a2ab0cd2fd9fdabca5e199d31a142b8b598e5398a81e6698b587acbdf2"
+    },
+    {
+      "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "sha256": "444d5f32e6bd2caae92c1def0d28103e2297155a168767b6a3bd6980404764b7"
+    },
+    {
+      "path": "repair-web/src/views/user/ReportView.vue",
+      "sha256": "4088a475ada354e170c47bcc8e296b36f2fe9c22d8542253da9d1b93a18f679f"
+    },
+    {
+      "path": "repair-web/src/views/user/UserOrdersView.vue",
+      "sha256": "c4ff457c3cdd3037c31a223a804aef2b026066725ce5246d6c9e93e9921023e0"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminLayout.vue",
+      "sha256": "8944d1a95ece100b820911ffacf423cd1d2c8c1eaf86e4877d206abcea46ccc0"
+    },
+    {
+      "path": "repair-web/src/components/AdminHeader.vue",
+      "sha256": "49540b1e3d248b92b70aaed694262c2add2dd5a97ef3211e6cdcd33cfdd4fae9"
+    },
+    {
+      "path": "repair-web/src/api/emergencies.ts",
+      "sha256": "bbc1b00032000bf49d146b46aaf84039b0198e59596b022e17a1e0417ff1850f"
+    },
+    {
+      "path": "repair-web/src/api/dispatch.ts",
+      "sha256": "cab492b2092a7212c7f4440f9f2f40ed7e482924037be93cafb8e0c9a10c67d8"
+    },
+    {
+      "path": "repair-web/src/router/index.ts",
+      "sha256": "f6be86033074eb4cff9df849b2bf5892fe814751f4d5e2dce703d6f75bbbfa2d"
+    },
+    {
+      "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "sha256": "6a91d09f92e01b021d92f5d53a1f495c87cb2cfedfe934e70089b0a5b5af4ca8"
+    },
+    {
+      "path": "repair-web/src/components/DispatchNotices.vue",
+      "sha256": "629269296fa4318ee632e4846024d920241dcec8bec91ccb045ea6725b60e335"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "fd0175254e9bd1b153ddc41f4898aea2de73032ba2bf42e976b34da02fc8493b"
+    },
+    {
+      "path": "repair-web/src/icons.ts",
+      "sha256": "918fb566e29bb5c034f3d0f83dccff6e477f5b423250b8165de26e18615f8078"
+    }
+  ],
+  "static": {
+    "lint": "PASS",
+    "format": "PASS",
+    "stylelint": "PASS",
+    "unit": "52/52",
+    "build": "PASS（既有 chunk-size 提示）",
+    "tokens": "34 文件 PASS",
+    "reuse": "当前 dispatch 登记一致；全仓 archive/category WorkerTasksView 组件控件旧清单不一致",
+    "strictUi": "OK69/GAP6/WARN0；旧指纹与新源码不一致，当前正式 UI 待用户确认。"
+  },
+  "historicalBehaviorRegression": {
+    "command": "npx --no-install playwright test e2e/dispatch.spec.ts e2e/report.spec.ts",
+    "passed": 14,
+    "failed": 0,
+    "elapsedSeconds": 50.7,
+    "scope": "dispatch 10，report 4（四档宽度）；仅 mock 行为回归，不等价于历史完整截图验收。"
+  }
+}

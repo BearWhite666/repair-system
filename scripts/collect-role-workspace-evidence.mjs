@@ -11,14 +11,14 @@ const reportName = process.env.UI_EVIDENCE_REPORT || 'browser-role-workspaces.js
 const folder = '.BearWhite/sdlc-workflow/build/archive/category/证据'
 const subjects = [
   ['/worker/tasks', 'WORKER', '我的任务'],
-  ['/user/report', 'REPORTER', '提交报修'],
+  ['/user/home', 'REPORTER', /，示例账号$/],
   ['/access-denied', null, '暂无访问权限'],
 ]
 const browser = await chromium.launch({ channel: 'msedge' })
 const shots = []
 const interactions = []
 try {
-  for (const [route, role, title] of subjects) {
+  for (const [route, role, title] of subjects.filter(([path]) => !process.env.UI_EVIDENCE_ROUTE || process.env.UI_EVIDENCE_ROUTE === path)) {
     for (const width of [1440, 768, 390]) {
       for (const state of ['default', 'forbidden']) {
         const context = await browser.newContext({
@@ -37,6 +37,15 @@ try {
                 permissions: [], mustChangePassword: false,
               } } })
             }
+            if (api === '/api/worker/me/duty') return request.fulfill({ json: { code: 0, data: { configured: false, onDuty: false, version: -1, maxLoad: 5 } } })
+            if (api === '/api/worker/tasks') return request.fulfill({ json: { code: 0, data: { result: { items: [], total: 0, page: 1, size: 10 } } } })
+            if (api === '/api/tickets') return request.fulfill({ json: { code: 0, data: { result: { items: [], total: 0, page: 1, size: 10 }, categories: [] } } })
+            if (api === '/api/emergencies/capability') return request.fulfill({ json: { code: 0, data: {
+              mode: 'PRODUCTION', available: false, canManage: false, canDuty: false, canReport: false, manualReview: false,
+            } } })
+            // 历史角色入口以 V10 合成 HTTP 合同复验；新 feed 暂不可用时应明确降级，不连接实际服务。
+            if (api === '/api/notifications/feed') return request.fulfill({ status: 404, json: { code: 40401, data: null } })
+            if (api === '/api/notifications') return request.fulfill({ json: { code: 0, data: { items: [], unread: 0 } } })
             if (api === '/api/auth/logout') return request.fulfill({ json: { code: 0, data: null } })
             throw Error('Unexpected real API path during role workspace evidence: ' + api)
           })
@@ -46,15 +55,21 @@ try {
           expect(url.pathname).toBe(route)
           expect(url.searchParams.get('denied')).toBe(state === 'forbidden' ? 'admin' : null)
           const alert = page.getByRole('alert')
-          if (state === 'forbidden') await expect(alert).toContainText('无权访问管理后台')
+          if (state === 'forbidden') await expect(alert).toContainText(
+            role === 'REPORTER' ? '无权访问该工作区' : '无权访问管理后台',
+          )
           else await expect(alert).toHaveCount(0)
           const content = page.getByRole('main')
-          await expect(content.locator('.el-empty')).toBeVisible()
-          await expect(content.getByRole('button')).toHaveCount(0)
-          const exit = page.getByRole('button', { name: '退出登录', exact: true })
-          await page.keyboard.press('Tab')
-          await expect(exit).toBeFocused()
-          await expect(exit).toBeInViewport({ ratio: 1 })
+          if (role === 'WORKER') {
+            await expect(content.getByText('暂无分配给你的工单')).toBeVisible()
+            await expect(content.getByRole('button', { name: '签到上岗' })).toBeDisabled()
+          } else if (role === 'REPORTER') {
+            await expect(content.getByRole('link', { name: '我要报修', exact: true })).toBeVisible()
+            await expect(content.getByText('还没有报修记录', { exact: true })).toBeVisible()
+          } else {
+            await expect(content.locator('.el-empty')).toBeVisible()
+            await expect(content.getByRole('button')).toHaveCount(0)
+          }
           const geometry = await page.evaluate(() => ({
             width: innerWidth, doc: document.documentElement.scrollWidth,
             icons: document.querySelectorAll('svg.iconify').length,
@@ -65,6 +80,53 @@ try {
           fs.mkdirSync(path.dirname(picture), { recursive: true })
           await page.screenshot({ path: picture, fullPage: true, animations: 'disabled' })
           shots.push({ route, state, width, path: picture, sha256: createHash('sha256').update(fs.readFileSync(picture)).digest('hex') })
+          const focusByTab = async target => {
+            for (let step = 0; step < 45 && !(await target.evaluate(el => document.activeElement === el)); step++) {
+              await page.keyboard.press('Tab')
+            }
+            await expect(target).toBeFocused()
+            await expect(target).toBeInViewport({ ratio: 1 })
+          }
+          const exitButton = page.getByRole('button', { name: '退出登录', exact: true })
+          if (role === 'REPORTER') {
+            const account = page.locator('button[aria-haspopup="menu"]').filter({ hasText: '示例账号' })
+            if (await account.isVisible()) {
+              await focusByTab(account)
+              await page.keyboard.press('Enter')
+              const exit = page.getByRole('menuitem', { name: '退出登录', exact: true })
+              await expect(exit).toBeVisible()
+              await page.keyboard.press('ArrowDown')
+              await expect(exit).toBeFocused()
+              await expect(exit).toBeInViewport({ ratio: 1 })
+            } else {
+              await focusByTab(page.getByRole('link', { name: '我的', exact: true }))
+              await page.keyboard.press('Enter')
+              await expect(page).toHaveURL(/\/user\/me$/)
+              await focusByTab(exitButton)
+            }
+          } else if (role === 'WORKER') {
+            const workerAccount = page.getByRole('button', { name: '维修工账号菜单', exact: true })
+            if (await workerAccount.isVisible()) {
+              await focusByTab(workerAccount)
+              await page.keyboard.press('Enter')
+              const exit = page.getByRole('menuitem', { name: '退出登录', exact: true })
+              await expect(exit).toBeVisible()
+              for (let step = 0; step < 4 && !(await exit.evaluate(el => document.activeElement === el)); step++) {
+                await page.keyboard.press('ArrowDown')
+              }
+              await expect(exit).toBeFocused()
+              await page.keyboard.press('Enter')
+            } else {
+              await focusByTab(exitButton)
+              await exitButton.press('Space')
+            }
+            const confirmation = page.getByRole('dialog', { name: '退出登录' })
+            await expect(confirmation).toBeVisible()
+            const confirm = confirmation.getByRole('button', { name: '确认退出' })
+            await focusByTab(confirm)
+          } else {
+            await focusByTab(exitButton)
+          }
           const call = page.waitForRequest(q => q.method() === 'POST' && q.url() === origin + '/api/auth/logout')
           await page.keyboard.press('Enter')
           await call

@@ -1,0 +1,855 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Development\\Lang\\node\\nvm\\nodejs\\node.exe",
+      "C:\\Development\\Projects\\repair-system\\repair-web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/users.spec.ts",
+      "--workers=1",
+      "--output",
+      "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1-维修工统一控制台历史复验\\users-run",
+      "--reporter=json"
+    ],
+    "configFile": "C:\\Development\\Projects\\repair-system\\repair-web\\playwright.config.ts",
+    "rootDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Development/Projects/repair-system/.BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/users-run",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1-维修工统一控制台历史复验\\users-run",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "snapshotDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5203",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "users.spec.ts",
+      "file": "users.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "user management and import layout at 1920",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20944,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:41:15.988Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-c3a066caf7219bdc16e3",
+          "file": "users.spec.ts",
+          "line": 41,
+          "column": 3
+        },
+        {
+          "title": "user management and import layout at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24166,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:41:37.424Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-7ef6bf39026cb22de7ec",
+          "file": "users.spec.ts",
+          "line": 41,
+          "column": 3
+        },
+        {
+          "title": "user management and import layout at 768",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15913,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '批量导入' }).getByRole('status')\nExpected substring: \u001b[32m\"导入中\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '批量导入' }).getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '批量导入' }).getByRole('status')\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:5203/admin/users/import#import-history\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '批量导入' }).getByRole('status')\nExpected substring: \u001b[32m\"导入中\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '批量导入' }).getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '批量导入' }).getByRole('status')\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:5203/admin/users/import#import-history\"\u001b[22m\n\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\users.spec.ts:485:52",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\users.spec.ts",
+                      "column": 52,
+                      "line": 485
+                    },
+                    "snippet": " \u001b[90m 483 |\u001b[39m     \u001b[36mawait\u001b[39m expect(uploadDialog\u001b[33m.\u001b[39mgetByText(\u001b[32m'检测到 1 条记录'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\n \u001b[90m 484 |\u001b[39m     \u001b[36mawait\u001b[39m shot(\u001b[32m'import-queued'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 485 |\u001b[39m     \u001b[36mawait\u001b[39m expect(uploadDialog\u001b[33m.\u001b[39mgetByRole(\u001b[32m'status'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'导入中'\u001b[39m)\n \u001b[90m     |\u001b[39m                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 486 |\u001b[39m     \u001b[36mawait\u001b[39m shot(\u001b[32m'import-running'\u001b[39m)\n \u001b[90m 487 |\u001b[39m     \u001b[36mawait\u001b[39m expect(uploadDialog\u001b[33m.\u001b[39mgetByRole(\u001b[32m'status'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'成功 1 · 失败 1'\u001b[39m)\n \u001b[90m 488 |\u001b[39m     \u001b[36mawait\u001b[39m expect(uploadDialog\u001b[33m.\u001b[39mgetByText(\u001b[32m'四位组织代码无效或未启用'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\users.spec.ts",
+                        "column": 52,
+                        "line": 485
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '批量导入' }).getByRole('status')\nExpected substring: \u001b[32m\"导入中\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '批量导入' }).getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '批量导入' }).getByRole('status')\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:5203/admin/users/import#import-history\"\u001b[22m\n\n\n  483 |     await expect(uploadDialog.getByText('检测到 1 条记录')).toHaveCount(0)\n  484 |     await shot('import-queued')\n> 485 |     await expect(uploadDialog.getByRole('status')).toContainText('导入中')\n      |                                                    ^\n  486 |     await shot('import-running')\n  487 |     await expect(uploadDialog.getByRole('status')).toContainText('成功 1 · 失败 1')\n  488 |     await expect(uploadDialog.getByText('四位组织代码无效或未启用')).toBeVisible()\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\users.spec.ts:485:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:42:01.602Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1-维修工统一控制台历史复验\\users-run\\users-user-management-and-import-layout-at-768-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1-维修工统一控制台历史复验\\users-run\\users-user-management-and-import-layout-at-768-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Development\\Projects\\repair-system\\.BearWhite\\sdlc-workflow\\build\\archive\\dispatch\\证据\\P1-维修工统一控制台历史复验\\users-run\\users-user-management-and-import-layout-at-768-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\users.spec.ts",
+                    "column": 52,
+                    "line": 485
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-1d5ffca2086d2e3bbef0",
+          "file": "users.spec.ts",
+          "line": 41,
+          "column": 3
+        },
+        {
+          "title": "user management and import layout at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19503,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:42:19.512Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-a612166ad75b70003cf6",
+          "file": "users.spec.ts",
+          "line": 41,
+          "column": 3
+        },
+        {
+          "title": "目录筛选、批量操作与部分失败反馈",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14444,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:42:39.298Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-94fcbfbf61840a3c9ab2",
+          "file": "users.spec.ts",
+          "line": 577,
+          "column": 1
+        },
+        {
+          "title": "selects typed affiliations and a building leaf at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4300,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:42:56.277Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-461a96812fef73297c0b",
+          "file": "users.spec.ts",
+          "line": 907,
+          "column": 3
+        },
+        {
+          "title": "selects typed affiliations and a building leaf at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3336,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:00.590Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-2c14ae2615d4c935790a",
+          "file": "users.spec.ts",
+          "line": 907,
+          "column": 3
+        },
+        {
+          "title": "selects typed affiliations and a building leaf at 1024",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:03.939Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-c9a08f159173365c13b5",
+          "file": "users.spec.ts",
+          "line": 907,
+          "column": 3
+        },
+        {
+          "title": "standalone import retries history, preserves pagination, and stops closed task polling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:06.984Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-c7e1f3bd3b27f9953ee5",
+          "file": "users.spec.ts",
+          "line": 1041,
+          "column": 1
+        },
+        {
+          "title": "create user dialog shows 3 columns at 1440x900",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1121,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:09.359Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTQ0MCwiaGVpZ2h0Ijo5MDAsIm1lYXN1cmVkIjp7IndpZHRoIjo2NDAsImxlZnQiOjM5Mi41LCJyaWdodCI6MTAzMi41LCJjb2x1bW5zIjozLCJpc1Njcm9sbGFibGUiOmZhbHNlLCJzY3JvbGxUb3AiOjAsImhvcml6b250YWxPdmVyZmxvdyI6ZmFsc2V9LCJzY3JlZW5zaG90IjoiQzpcXERldmVsb3BtZW50XFxQcm9qZWN0c1xccmVwYWlyLXN5c3RlbVxcLkJlYXJXaGl0ZVxcc2RsYy13b3JrZmxvd1xcYnVpbGRcXGFyY2hpdmVcXGRpc3BhdGNoXFzor4Hmja5cXFAxLee7tOS/ruW3pee7n+S4gOaOp+WItuWPsOWOhuWPsuWkjemqjFxcdXNlcnMtcnVuXFx1c2Vycy1jcmVhdGUtdXNlci1kaWFsb2ctc2hvd3MtMy1jb2x1bW5zLWF0LTE0NDB4OTAwLWRlc2t0b3BcXGNyZWF0ZS0xNDQwLTkwMC5wbmcifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-fd8f0ee5fd311431f66c",
+          "file": "users.spec.ts",
+          "line": 1099,
+          "column": 3
+        },
+        {
+          "title": "create user dialog shows 3 columns at 1366x768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1124,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:10.489Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTM2NiwiaGVpZ2h0Ijo3NjgsIm1lYXN1cmVkIjp7IndpZHRoIjo2NDAsImxlZnQiOjM1NS41LCJyaWdodCI6OTk1LjUsImNvbHVtbnMiOjMsImlzU2Nyb2xsYWJsZSI6ZmFsc2UsInNjcm9sbFRvcCI6MCwiaG9yaXpvbnRhbE92ZXJmbG93IjpmYWxzZX0sInNjcmVlbnNob3QiOiJDOlxcRGV2ZWxvcG1lbnRcXFByb2plY3RzXFxyZXBhaXItc3lzdGVtXFwuQmVhcldoaXRlXFxzZGxjLXdvcmtmbG93XFxidWlsZFxcYXJjaGl2ZVxcZGlzcGF0Y2hcXOivgeaNrlxcUDEt57u05L+u5bel57uf5LiA5o6n5Yi25Y+w5Y6G5Y+y5aSN6aqMXFx1c2Vycy1ydW5cXHVzZXJzLWNyZWF0ZS11c2VyLWRpYWxvZy1zaG93cy0zLWNvbHVtbnMtYXQtMTM2Nng3NjgtZGVza3RvcFxcY3JlYXRlLTEzNjYtNzY4LnBuZyJ9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-a3644ad13581a940b93d",
+          "file": "users.spec.ts",
+          "line": 1099,
+          "column": 3
+        },
+        {
+          "title": "create user dialog shows 3 columns at 1024x520",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1470,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:11.623Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTAyNCwiaGVpZ2h0Ijo1MjAsIm1lYXN1cmVkIjp7IndpZHRoIjo2NDAsImxlZnQiOjE4NC41LCJyaWdodCI6ODI0LjUsImNvbHVtbnMiOjMsImlzU2Nyb2xsYWJsZSI6dHJ1ZSwic2Nyb2xsVG9wIjowLCJob3Jpem9udGFsT3ZlcmZsb3ciOmZhbHNlfSwic2NyZWVuc2hvdCI6IkM6XFxEZXZlbG9wbWVudFxcUHJvamVjdHNcXHJlcGFpci1zeXN0ZW1cXC5CZWFyV2hpdGVcXHNkbGMtd29ya2Zsb3dcXGJ1aWxkXFxhcmNoaXZlXFxkaXNwYXRjaFxc6K+B5o2uXFxQMS3nu7Tkv67lt6Xnu5/kuIDmjqfliLblj7Dljoblj7LlpI3pqoxcXHVzZXJzLXJ1blxcdXNlcnMtY3JlYXRlLXVzZXItZGlhbG9nLXNob3dzLTMtY29sdW1ucy1hdC0xMDI0eDUyMC1kZXNrdG9wXFxjcmVhdGUtMTAyNC01MjAucG5nIn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-584f85c9cddd4c7251ea",
+          "file": "users.spec.ts",
+          "line": 1099,
+          "column": 3
+        },
+        {
+          "title": "create user dialog shows 2 columns at 768x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:13.102Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6NzY4LCJoZWlnaHQiOjg0NCwibWVhc3VyZWQiOnsid2lkdGgiOjYwMCwibGVmdCI6NzYuNSwicmlnaHQiOjY3Ni41LCJjb2x1bW5zIjoyLCJpc1Njcm9sbGFibGUiOmZhbHNlLCJzY3JvbGxUb3AiOjAsImhvcml6b250YWxPdmVyZmxvdyI6ZmFsc2V9LCJzY3JlZW5zaG90IjoiQzpcXERldmVsb3BtZW50XFxQcm9qZWN0c1xccmVwYWlyLXN5c3RlbVxcLkJlYXJXaGl0ZVxcc2RsYy13b3JrZmxvd1xcYnVpbGRcXGFyY2hpdmVcXGRpc3BhdGNoXFzor4Hmja5cXFAxLee7tOS/ruW3pee7n+S4gOaOp+WItuWPsOWOhuWPsuWkjemqjFxcdXNlcnMtcnVuXFx1c2Vycy1jcmVhdGUtdXNlci1kaWFsb2ctc2hvd3MtMi1jb2x1bW5zLWF0LTc2OHg4NDQtZGVza3RvcFxcY3JlYXRlLTc2OC04NDQucG5nIn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-b79c2d1385cc1a646ff2",
+          "file": "users.spec.ts",
+          "line": 1099,
+          "column": 3
+        },
+        {
+          "title": "create user dialog shows 1 columns at 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1198,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:14.120Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MzkwLCJoZWlnaHQiOjg0NCwibWVhc3VyZWQiOnsid2lkdGgiOjM0MywibGVmdCI6MTYsInJpZ2h0IjozNTksImNvbHVtbnMiOjEsImlzU2Nyb2xsYWJsZSI6dHJ1ZSwic2Nyb2xsVG9wIjowLCJob3Jpem9udGFsT3ZlcmZsb3ciOmZhbHNlfSwic2NyZWVuc2hvdCI6IkM6XFxEZXZlbG9wbWVudFxcUHJvamVjdHNcXHJlcGFpci1zeXN0ZW1cXC5CZWFyV2hpdGVcXHNkbGMtd29ya2Zsb3dcXGJ1aWxkXFxhcmNoaXZlXFxkaXNwYXRjaFxc6K+B5o2uXFxQMS3nu7Tkv67lt6Xnu5/kuIDmjqfliLblj7Dljoblj7LlpI3pqoxcXHVzZXJzLXJ1blxcdXNlcnMtY3JlYXRlLXVzZXItZGlhbG9nLXNob3dzLTEtY29sdW1ucy1hdC0zOTB4ODQ0LWRlc2t0b3BcXGNyZWF0ZS0zOTAtODQ0LnBuZyJ9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-25b91c34f6a602166b87",
+          "file": "users.spec.ts",
+          "line": 1099,
+          "column": 3
+        },
+        {
+          "title": "create user dialog shows 1 columns at 320x640",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1157,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:15.326Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MzIwLCJoZWlnaHQiOjY0MCwibWVhc3VyZWQiOnsid2lkdGgiOjI3MywibGVmdCI6MTYsInJpZ2h0IjoyODksImNvbHVtbnMiOjEsImlzU2Nyb2xsYWJsZSI6dHJ1ZSwic2Nyb2xsVG9wIjowLCJob3Jpem9udGFsT3ZlcmZsb3ciOmZhbHNlfSwic2NyZWVuc2hvdCI6IkM6XFxEZXZlbG9wbWVudFxcUHJvamVjdHNcXHJlcGFpci1zeXN0ZW1cXC5CZWFyV2hpdGVcXHNkbGMtd29ya2Zsb3dcXGJ1aWxkXFxhcmNoaXZlXFxkaXNwYXRjaFxc6K+B5o2uXFxQMS3nu7Tkv67lt6Xnu5/kuIDmjqfliLblj7Dljoblj7LlpI3pqoxcXHVzZXJzLXJ1blxcdXNlcnMtY3JlYXRlLXVzZXItZGlhbG9nLXNob3dzLTEtY29sdW1ucy1hdC0zMjB4NjQwLWRlc2t0b3BcXGNyZWF0ZS0zMjAtNjQwLnBuZyJ9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-522de2f2f6fbe59a04de",
+          "file": "users.spec.ts",
+          "line": 1099,
+          "column": 3
+        },
+        {
+          "title": "用户目录与工单开发预览共用真实布局 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1453,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:16.491Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-4aeed6ca9744a6c7adcb",
+          "file": "users.spec.ts",
+          "line": 1187,
+          "column": 3
+        },
+        {
+          "title": "用户目录与工单开发预览共用真实布局 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1453,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:17.953Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-5878775cfdc49ac755d2",
+          "file": "users.spec.ts",
+          "line": 1187,
+          "column": 3
+        },
+        {
+          "title": "用户目录与工单开发预览共用真实布局 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1447,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:43:19.414Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d08affc2ce055c80dfd-56344ea865223d315395",
+          "file": "users.spec.ts",
+          "line": 1187,
+          "column": 3
+        }
+      ],
+      "suites": [
+        {
+          "title": "classic scrollbar",
+          "file": "users.spec.ts",
+          "line": 855,
+          "column": 6,
+          "specs": [
+            {
+              "title": "keeps the directory width when column settings opens and closes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2510,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T12:42:53.756Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7d08affc2ce055c80dfd-dc5bb250f02468fc3dd0",
+              "file": "users.spec.ts",
+              "line": 857,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T12:41:13.979Z",
+    "duration": 127195.831,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

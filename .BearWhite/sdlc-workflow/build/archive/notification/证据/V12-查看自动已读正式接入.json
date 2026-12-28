@@ -1,0 +1,139 @@
+{
+  "scope": "V12 minor deployment only, schema unchanged; no real mark-read/test message performed.",
+  "candidate": {
+    "jar": "C:\\Development\\Projects\\repair-system\\repair-server\\target\\repair-server-v12-view-read-final.jar",
+    "sha256": "b35c94c478fa6421123576fe08691aabe1b97f10c25708f2583e765c4e3c51dc",
+    "bytes": 51237991,
+    "sourceCount": 147,
+    "sourceManifestSha256": "5fed75b086c5e10b55ddeaa1d3bc00d32a67f770c6237265216ceb7a1de11d7b",
+    "oldMigrationFilesUnchanged": true
+  },
+  "isolatedMySQL": {
+    "status": "PASS",
+    "sourceSha256": "5fed75b086c5e10b55ddeaa1d3bc00d32a67f770c6237265216ceb7a1de11d7b",
+    "jarSha256": "b35c94c478fa6421123576fe08691aabe1b97f10c25708f2583e765c4e3c51dc",
+    "MySQLPort": 11429,
+    "RedisPort": 16429,
+    "AppPort": 18092,
+    "schema": "repair_view_read_it",
+    "capability": true,
+    "strictReadStale409": true,
+    "correctReadRevision": "2",
+    "repeatIdempotent": true,
+    "hiddenRevision": "3",
+    "realMySQLReadonlyChanges200": true,
+    "oldCreatedReadNullWithHidden": true,
+    "legacyReset": true,
+    "unchangedPhysicalRowAndOneHideAudit": true,
+    "noProductionConnections": true,
+    "isolatedProcessesStopped": true
+  },
+  "oldProcess": 57672,
+  "oldStopFullProjectionsUnchanged": true,
+  "production": {
+    "status": "PASS",
+    "pid": 22272,
+    "health": "UP",
+    "zeroMigration": true,
+    "flags": {
+      "NOTIFICATION_DELIVERY_MODE": "AMQP",
+      "RABBITMQ_VIRTUAL_HOST": "repair-system",
+      "NOTIFICATION_RABBIT_HEALTH_ENABLED": "true",
+      "APP_DEV_SEED_ENABLED": "false",
+      "TICKET_ACCEPTANCE_SCHEDULER_ENABLED": "true",
+      "EMERGENCY_PRODUCTION_MODEL_ENABLED": "false",
+      "EMERGENCY_PRODUCTION_EXTERNAL_DATA_AUTHORIZED": "false",
+      "NOTIFICATION_WS_ORIGINS": "http://127.0.0.1:12636,http://localhost:12636"
+    },
+    "dbChangedTables": [],
+    "beforeNotifications": [
+      [
+        46,
+        "29",
+        "6"
+      ]
+    ],
+    "afterNotifications": [
+      [
+        46,
+        "29",
+        "6"
+      ]
+    ],
+    "outbox": [
+      [
+        "CANCELLED",
+        1
+      ],
+      [
+        "DELIVERED",
+        46
+      ]
+    ],
+    "anonymous": {
+      "/api/notifications/feed": 401,
+      "/api/notifications/ws-ticket": 401
+    }
+  },
+  "frontend": {
+    "status": "PASS",
+    "unchangedFrontendPid": 58768,
+    "checks": [
+      {
+        "route": "/",
+        "status": 200,
+        "sha256": "1511b32ca9320ebb41ed5c6388a84e63470ea480d4713b9020b1d1b53071c566",
+        "hasGuardedReadMarker": false
+      },
+      {
+        "route": "/src/components/NotificationCenter.vue",
+        "status": 200,
+        "sha256": "136dbe23427c994062d2728ff300f7484a38c31f714d22293fc4c23763f91d60",
+        "hasGuardedReadMarker": false
+      },
+      {
+        "route": "/src/stores/notificationFeed.ts",
+        "status": 200,
+        "sha256": "7556537ee9c2c9b1f4a461bc10ed2646d2a93b569137e5c724d8f7b7a9595d5a",
+        "hasGuardedReadMarker": true
+      },
+      {
+        "route": "/src/api/notification.ts",
+        "status": 200,
+        "sha256": "5df9628ae608306fc621824cf82964963e0085d46f29e08db8439338f495aa49",
+        "hasGuardedReadMarker": true
+      },
+      {
+        "route": "/src/components/notificationTargets.ts",
+        "status": 200,
+        "sha256": "8123e0d729e3c17d4719e7aa7d43cffb72756d320070f7e24d1347d0977701f6",
+        "hasGuardedReadMarker": false
+      },
+      {
+        "route": "/api/notifications/feed",
+        "status": 401
+      },
+      {
+        "route": "/api/notifications/ws-ticket",
+        "status": 401
+      },
+      {
+        "route": "/ws",
+        "status": 101,
+        "anonymousOnlyHandshake": true
+      }
+    ]
+  },
+  "retainedOldJar": "repair-server-v12-notification.jar",
+  "proofFileSha256": {
+    "final-candidate-artifact.json": "b18621343ee240e23408997cb69659d7caf0979889887094e848cb0cb70b846c",
+    "final-source-manifest.json": "5fed75b086c5e10b55ddeaa1d3bc00d32a67f770c6237265216ceb7a1de11d7b",
+    "isolated-real-mysql-proof.json": "0267e042a2ded52d0fe526dd4384fabf200ce1b8bdb677b8b818b723c1ca68d0",
+    "last-before-stop.json": "629fd3edc7be4a9793a2cb7458b53ed0b5d7faa714565f4bd1d87b8d88833468",
+    "stopped-before-restart.json": "2af1b6b3a9c47bb4a8bd2093dcb4a272d9bab80dd6cca5b8095565efb97f96a3",
+    "postcheck.json": "bd6b2859bbfc858258f41874f9eebe3e3cbf238f0526e7989e411d1817e105a7",
+    "frontend-proxy-postcheck.json": "de523c23628dbde6f65a3a9fd8a5bd6afad9845cf38f23dce2018c100e9196af",
+    "view-read.stdout.log": "70f6e9b3f0b0d79b1b8052ae5ebb3dbac05da1416c629073d4304a911a6e7a5c",
+    "view-read.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "capturedAt": "2026-12-28T12:20:40.713843+08:00",
+  "health": "UP",
+  "frontendRoutes": {
+    "/": 200,
+    "/login": 200,
+    "/user/orders": 200,
+    "/admin/emergencies": 200
+  },
+  "anonymousProtectedOperations": {
+    "8080:GET /api/emergencies/capability": 401,
+    "8080:POST /api/emergencies/tickets/1/photos": 401,
+    "8080:GET /api/admin/emergencies/1": 401,
+    "8080:GET /api/profile/me": 401,
+    "8080:GET /api/notifications/feed": 401,
+    "12636:GET /api/emergencies/capability": 401,
+    "12636:POST /api/emergencies/tickets/1/photos": 401,
+    "12636:GET /api/admin/emergencies/1": 401,
+    "12636:GET /api/profile/me": 401,
+    "12636:GET /api/notifications/feed": 401
+  },
+  "websocket": {
+    "upgrade": 101,
+    "unauthenticated": 40101
+  },
+  "scope": "Anonymous GET/API and rejected upload with empty body; no real account login, upload, or business write."
+}

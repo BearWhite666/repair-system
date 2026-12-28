@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "sourceManifestSHA": "c8b23413026351932771e6c5ca18e396239f4c5a2aebdcbe95e6c35b78ba99f5",
+  "jarSHA": "b4738719dcf1fa861117264f537f35964f51eea4a1ee481ed248a505e855ce3c",
+  "groups": [
+    {
+      "name": "authorized detail and legacy image, chat boundaries, capability",
+      "status": "PASS",
+      "details": {
+        "workerDetail": true,
+        "originalPhoto": true,
+        "outsiderDenied": true,
+        "adminNoChat": true
+      }
+    },
+    {
+      "name": "real two-node text -> Outbox, Rabbit durable notices, private hints, exact retry",
+      "status": "PASS",
+      "details": {
+        "messageId": "1",
+        "twoRecipients": true,
+        "noSelfOrStray": true,
+        "duplicateOneMessage": true
+      }
+    },
+    {
+      "name": "offline HTTP recovery, signed cursor, cross-device read, notice independence",
+      "status": "PASS",
+      "details": {
+        "replyId": "2",
+        "sameUserOtherNode": true,
+        "noReadThroughBeyondProof": true,
+        "bellReadIndependent": true
+      }
+    },
+    {
+      "name": "real image upload/atomic bind and authenticated download",
+      "status": "PASS",
+      "details": {
+        "imageId": "97102",
+        "ownerTempOnly": true,
+        "sameTicketOnly": true,
+        "oneBind": true,
+        "payloadSHA": "7ac634f45c9ad822b68c400edaa39638c72d54e81480cbc6f70d52590f2f0371"
+      }
+    },
+    {
+      "name": "actual 3-5MiB legal image boundary",
+      "status": "PASS",
+      "details": {
+        "bytes": 3624803,
+        "uploaded": true,
+        "oversizedRejected": true
+      }
+    },
+    {
+      "name": "pending/terminal/other scopes, reassignment revokes old history/photo and redacts notice",
+      "status": "PASS",
+      "details": {
+        "terminalReadOnly": true,
+        "newWorkerHistory": true,
+        "oldWorkerRestricted": true
+      }
+    },
+    {
+      "name": "legacy V12 read/dismiss and delivery history preserved",
+      "status": "PASS",
+      "details": {
+        "legacyNotice4": true,
+        "hiddenGenerationPreserved": true
+      }
+    }
+  ],
+  "isolatedPorts": [
+    11439,
+    16439,
+    18101,
+    18102
+  ],
+  "syntheticOnly": true
+}

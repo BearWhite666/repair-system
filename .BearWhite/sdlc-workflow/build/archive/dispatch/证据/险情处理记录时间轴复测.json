@@ -1,0 +1,86 @@
+{
+  "recordedAt": "2026-12-26T15:46:34.102416+00:00",
+  "scope": "正式管理端真实页面，合成mock API、固定Asia/Shanghai时区与2026-12-26 21:45时钟；截图为时间轴区域，非全页用户验收。",
+  "command": "npx --no-install playwright test e2e/production-emergency.spec.ts -g 共同时间轴",
+  "result": "3/3 PASS, Playwright last-run status=passed/failedTests=[]",
+  "measurements": [
+    {
+      "viewport": 1672,
+      "count": 7,
+      "columns": "126px 10px 655.594px",
+      "dotDeviation": 0.0,
+      "titleDeviation": 0.0,
+      "remarkDeviation": 0.0,
+      "expandShift": 0.0,
+      "documentScroll": 1657,
+      "timeNotClipped": true,
+      "screenshot": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/处理记录对齐-20261226/timeline-1672.png",
+      "sha256": "96d1409e3a80b8355bd8062e8dd562ff7353968ebe8fedb099295ca39fe2ca3d",
+      "measurements": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/处理记录对齐-20261226/timeline-1672.json",
+      "measurementsSha256": "376f32d9d4fe79cb255e8a4907627ee3bb43a63333a57874edd963b83376e1ac"
+    },
+    {
+      "viewport": 390,
+      "count": 7,
+      "columns": "75.6875px 10px 151.312px",
+      "dotDeviation": 0.0,
+      "titleDeviation": 0.0,
+      "remarkDeviation": 0.0,
+      "expandShift": 0.0,
+      "documentScroll": 375,
+      "timeNotClipped": true,
+      "screenshot": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/处理记录对齐-20261226/timeline-390.png",
+      "sha256": "7fe912bad03abbb44c477c1d3d97da67a7255623973e4d1b0b6deab7433e74e7",
+      "measurements": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/处理记录对齐-20261226/timeline-390.json",
+      "measurementsSha256": "4515d47985219db14a24771fd1faa30c369b5281ec2f9b96df8057d2aec5ba86"
+    },
+    {
+      "viewport": 320,
+      "count": 7,
+      "columns": "56px 10px 101px",
+      "dotDeviation": 0,
+      "titleDeviation": 0,
+      "remarkDeviation": 0,
+      "expandShift": 0,
+      "documentScroll": 305,
+      "timeNotClipped": true,
+      "screenshot": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/处理记录对齐-20261226/timeline-320.png",
+      "sha256": "23ced1e5fd4ac9b3fec8d4b4e9927ba4611ca58091a9647a0fb4527bad7b9f91",
+      "measurements": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/处理记录对齐-20261226/timeline-320.json",
+      "measurementsSha256": "b121febe8389629c2949c1086bd5737e5f6ef1bdb75955218ced10d57c4149a0"
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/views/ProductionEmergencyView.vue",
+      "sha256": "fb4da95d1b86313847a552003cea6f822381110796100bdc3c769fc9df89546d"
+    },
+    {
+      "path": "repair-web/e2e/production-emergency.spec.ts",
+      "sha256": "caec9751833fae1e2648e78c000ce2dc6d94a755ca69a11d2f26acc14e548d79"
+    }
+  ],
+  "dateConclusion": "原截图三条未来时间均为早期【测试】夹具，约8h偏差与本地墙钟被当作UTC DATETIME解释一致；未读取旧数据库原始值，精确旧夹具写法未独立证实。正常实际处理记录未见同偏差。后续重置脚本使用UTC_TIMESTAMP和UTC会话；不统一减8h、不改历史数据。",
+  "gates": {
+    "format": "PASS",
+    "lint": "PASS",
+    "stylelint": "PASS",
+    "unit": "52/52",
+    "build": "PASS（仅既有 chunk-size warning）",
+    "tokens": "34文件 PASS",
+    "workbenchRegression": "2/2（1672/390，18.8s）",
+    "reuse": "仅既有 archive/category WorkerTasksView 组件库清单不一致",
+    "strictUi": {
+      "exitCode": 1,
+      "summary": "结果: OK 69, GAP 6, WARN 0",
+      "gaps": [
+        "[GAP] dispatch UI 门禁 审查后源文件已变更 docs/ui-assets.md",
+        "[GAP] auth UI 门禁 审查后源文件已变更 repair-web/src/icons.ts",
+        "[GAP] category UI 门禁 审查后源文件已变更 repair-web/src/icons.ts",
+        "[GAP] progress UI 门禁 审查后源文件已变更 docs/ui-assets.md",
+        "[GAP] report UI 门禁 审查后源文件已变更 repair-web/src/views/user/ReportView.vue",
+        "[GAP] users UI 门禁 审查后源文件已变更 repair-web/src/icons.ts"
+      ]
+    }
+  }
+}

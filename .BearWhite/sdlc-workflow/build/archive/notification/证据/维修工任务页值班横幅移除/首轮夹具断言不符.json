@@ -1,0 +1,374 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Development\\Lang\\node\\nvm\\nodejs\\node.exe",
+      "C:\\Development\\Projects\\repair-system\\repair-web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/notification.spec.ts",
+      "--grep",
+      "我的任务移除值班横幅|维修工详情标题程序聚焦|共享维修控制台.*完成",
+      "--reporter=json",
+      "--output",
+      "C:\\temp\\repair-worker-banner-removal-20261227\\pw-results"
+    ],
+    "configFile": "C:\\Development\\Projects\\repair-system\\repair-web\\playwright.config.ts",
+    "rootDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/temp/repair-worker-banner-removal-20261227/pw-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\temp\\repair-worker-banner-removal-20261227\\pw-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "snapshotDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:12639",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "notification.spec.ts",
+      "file": "notification.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "共享维修控制台 普通及险情完成保持原接口语义、失败可重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3854,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T13:06:05.235Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-9bd6383b55663aa6787e",
+          "file": "notification.spec.ts",
+          "line": 1223,
+          "column": 1
+        },
+        {
+          "title": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1127,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T13:06:09.298Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-bc8eccb48ffba73c7908",
+          "file": "notification.spec.ts",
+          "line": 1307,
+          "column": 3
+        },
+        {
+          "title": "维修工详情标题程序聚焦无边框，交互控制仍有键盘焦点 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 983,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T13:06:10.433Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-fbd9763a8c9e55a45dd0",
+          "file": "notification.spec.ts",
+          "line": 1307,
+          "column": 3
+        },
+        {
+          "title": "我的任务移除值班横幅但保留值班和关联险情 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6397,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '险情列表' })\nExpected substring: \u001b[32m\"需核查\"\u001b[39m\nReceived string:    \u001b[31m\"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '险情列表' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '险情列表' })\u001b[22m\n\u001b[2m    14 × locator resolved to <section aria-label=\"险情列表\" data-v-ca4a3920=\"\" data-v-6c1a438c-s=\"\" class=\"min-w-0 flex-col rounded-table border border-line bg-surface p-2 md:p-3 flex\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '险情列表' })\nExpected substring: \u001b[32m\"需核查\"\u001b[39m\nReceived string:    \u001b[31m\"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '险情列表' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '险情列表' })\u001b[22m\n\u001b[2m    14 × locator resolved to <section aria-label=\"险情列表\" data-v-ca4a3920=\"\" data-v-6c1a438c-s=\"\" class=\"min-w-0 flex-col rounded-table border border-line bg-surface p-2 md:p-3 flex\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[22m\n\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1353:62",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                      "column": 62,
+                      "line": 1353
+                    },
+                    "snippet": " \u001b[90m 1351 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/duty\\/emergencies$/\u001b[39m)\n \u001b[90m 1352 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'险情处理'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1353 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'region'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'险情列表'\u001b[39m }))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'需核查'\u001b[39m)\n \u001b[90m      |\u001b[39m                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1354 |\u001b[39m     expect(incidentRequests\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\n \u001b[90m 1355 |\u001b[39m     \u001b[36mawait\u001b[39m workspaceShot(page\u001b[33m,\u001b[39m \u001b[32m'worker-duty-unchanged-'\u001b[39m \u001b[33m+\u001b[39m width\u001b[33m,\u001b[39m width)\n \u001b[90m 1356 |\u001b[39m     expect(service\u001b[33m.\u001b[39mmarkRequests())\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m0\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 62,
+                        "line": 1353
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '险情列表' })\nExpected substring: \u001b[32m\"需核查\"\u001b[39m\nReceived string:    \u001b[31m\"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '险情列表' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '险情列表' })\u001b[22m\n\u001b[2m    14 × locator resolved to <section aria-label=\"险情列表\" data-v-ca4a3920=\"\" data-v-6c1a438c-s=\"\" class=\"min-w-0 flex-col rounded-table border border-line bg-surface p-2 md:p-3 flex\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[22m\n\n\n  1351 |     await expect(page).toHaveURL(/\\/duty\\/emergencies$/)\n  1352 |     await expect(page.getByRole('heading', { name: '险情处理' })).toBeVisible()\n> 1353 |     await expect(page.getByRole('region', { name: '险情列表' })).toContainText('需核查')\n       |                                                              ^\n  1354 |     expect(incidentRequests.length).toBeGreaterThan(0)\n  1355 |     await workspaceShot(page, 'worker-duty-unchanged-' + width, width)\n  1356 |     expect(service.markRequests()).toHaveLength(0)\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1353:62"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T13:06:11.425Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-worker-banner-removal-20261227\\pw-results\\notification-我的任务移除值班横幅但保留值班和关联险情-1440-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-worker-banner-removal-20261227\\pw-results\\notification-我的任务移除值班横幅但保留值班和关联险情-1440-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-worker-banner-removal-20261227\\pw-results\\notification-我的任务移除值班横幅但保留值班和关联险情-1440-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                    "column": 62,
+                    "line": 1353
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-0aab20a5407fecffda69",
+          "file": "notification.spec.ts",
+          "line": 1330,
+          "column": 3
+        },
+        {
+          "title": "我的任务移除值班横幅但保留值班和关联险情 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7022,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '险情列表' })\nExpected substring: \u001b[32m\"需核查\"\u001b[39m\nReceived string:    \u001b[31m\"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '险情列表' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '险情列表' })\u001b[22m\n\u001b[2m    14 × locator resolved to <section aria-label=\"险情列表\" data-v-ca4a3920=\"\" data-v-6c1a438c-s=\"\" class=\"min-w-0 flex-col rounded-table border border-line bg-surface p-2 md:p-3 flex\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '险情列表' })\nExpected substring: \u001b[32m\"需核查\"\u001b[39m\nReceived string:    \u001b[31m\"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '险情列表' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '险情列表' })\u001b[22m\n\u001b[2m    14 × locator resolved to <section aria-label=\"险情列表\" data-v-ca4a3920=\"\" data-v-6c1a438c-s=\"\" class=\"min-w-0 flex-col rounded-table border border-line bg-surface p-2 md:p-3 flex\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[22m\n\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1353:62",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                      "column": 62,
+                      "line": 1353
+                    },
+                    "snippet": " \u001b[90m 1351 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/duty\\/emergencies$/\u001b[39m)\n \u001b[90m 1352 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'险情处理'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1353 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'region'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'险情列表'\u001b[39m }))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'需核查'\u001b[39m)\n \u001b[90m      |\u001b[39m                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1354 |\u001b[39m     expect(incidentRequests\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\n \u001b[90m 1355 |\u001b[39m     \u001b[36mawait\u001b[39m workspaceShot(page\u001b[33m,\u001b[39m \u001b[32m'worker-duty-unchanged-'\u001b[39m \u001b[33m+\u001b[39m width\u001b[33m,\u001b[39m width)\n \u001b[90m 1356 |\u001b[39m     expect(service\u001b[33m.\u001b[39mmarkRequests())\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m0\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 62,
+                        "line": 1353
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '险情列表' })\nExpected substring: \u001b[32m\"需核查\"\u001b[39m\nReceived string:    \u001b[31m\"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '险情列表' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '险情列表' })\u001b[22m\n\u001b[2m    14 × locator resolved to <section aria-label=\"险情列表\" data-v-ca4a3920=\"\" data-v-6c1a438c-s=\"\" class=\"min-w-0 flex-col rounded-table border border-line bg-surface p-2 md:p-3 flex\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"待我核查 0暂无待核查险情等待维修确认 1教学楼 A 栋 · 301已确认险情 · 已派单17:30\"\u001b[22m\n\n\n  1351 |     await expect(page).toHaveURL(/\\/duty\\/emergencies$/)\n  1352 |     await expect(page.getByRole('heading', { name: '险情处理' })).toBeVisible()\n> 1353 |     await expect(page.getByRole('region', { name: '险情列表' })).toContainText('需核查')\n       |                                                              ^\n  1354 |     expect(incidentRequests.length).toBeGreaterThan(0)\n  1355 |     await workspaceShot(page, 'worker-duty-unchanged-' + width, width)\n  1356 |     expect(service.markRequests()).toHaveLength(0)\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1353:62"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T13:06:18.811Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-worker-banner-removal-20261227\\pw-results\\notification-我的任务移除值班横幅但保留值班和关联险情-390-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-worker-banner-removal-20261227\\pw-results\\notification-我的任务移除值班横幅但保留值班和关联险情-390-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-worker-banner-removal-20261227\\pw-results\\notification-我的任务移除值班横幅但保留值班和关联险情-390-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                    "column": 62,
+                    "line": 1353
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-14d905a411e6a9fa611e",
+          "file": "notification.spec.ts",
+          "line": 1330,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T13:06:04.231Z",
+    "duration": 22154.721,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

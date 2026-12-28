@@ -1,0 +1,620 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>校园报修 · 险情处理演练</title>
+<style>/* ============================================================
+   校园报修平台 · 全局 Token
+   唯一来源：.BearWhite/sdlc-workflow/ui/design.md v2.0
+   消费方：Tailwind 映射、Element Plus 覆盖、Vue 组件
+   ============================================================ */
+
+/* ---------- 1. 基础 Token（原始色阶） ---------- */
+:root {
+  /* Blue */
+  --bx-blue-50: #eff6ff;
+  --bx-blue-100: #dbeafe;
+  --bx-blue-300: #93c5fd;
+  --bx-blue-400: #60a5fa;
+  --bx-blue-500: #3b82f6;
+  --bx-blue-600: #2563eb;
+  --bx-blue-700: #1d4ed8;
+  --bx-blue-800: #1e40af;
+  --bx-blue-900: #1e3a8a;
+
+  /* Slate */
+  --bx-slate-50: #f8fafc;
+  --bx-slate-100: #f1f5f9;
+  --bx-slate-150: #e9eff8;
+  --bx-slate-200: #e2e8f0;
+  --bx-slate-300: #cbd5e1;
+  --bx-slate-400: #94a3b8;
+  --bx-slate-500: #64748b;
+  --bx-slate-600: #475569;
+  --bx-slate-700: #334155;
+  --bx-slate-800: #1e293b;
+  --bx-slate-900: #0f172a;
+
+  /* Navy（深色主题表面） */
+  --bx-navy-950: #0b1220;
+  --bx-navy-900: #111827;
+  --bx-navy-800: #16213a;
+  --bx-navy-700: #172554;
+
+  /* Green */
+  --bx-green-100: #dcfce7;
+  --bx-green-400: #4ade80;
+  --bx-green-500: #22c55e;
+  --bx-green-600: #16a34a;
+  --bx-green-700: #15803d;
+
+  /* Amber */
+  --bx-amber-100: #fef3c7;
+  --bx-amber-400: #fbbf24;
+  --bx-amber-500: #f59e0b;
+  --bx-amber-600: #d97706;
+  --bx-amber-700: #b45309;
+
+  /* Red */
+  --bx-red-100: #fee2e2;
+  --bx-red-400: #f87171;
+  --bx-red-500: #ef4444;
+  --bx-red-600: #dc2626;
+  --bx-red-700: #b91c1c;
+
+  /* Sky */
+  --bx-sky-50: #f0f9ff;
+  --bx-sky-100: #e0f2fe;
+  --bx-text-campus: var(--bx-navy-950);
+  --bx-color-campus: var(--bx-sky-100);
+  --bx-sky-200: #bae6fd;
+  --bx-sky-300: #7dd3fc;
+  --bx-sky-400: #38bdf8;
+  --bx-sky-700: #0369a1;
+  --bx-sky-800: #075985;
+  --bx-sky-900: #0c4a6e;
+}
+
+/* ---------- 2. 语义 Token · Light（默认） ---------- */
+:root,
+[data-theme='light'] {
+  /* 品牌 */
+  --bx-color-primary: #0071e3;
+  --bx-color-primary-hover: color-mix(in srgb, var(--bx-color-primary), black 6%);
+  --bx-color-primary-active: color-mix(in srgb, var(--bx-color-primary), black 12%);
+  --bx-color-primary-subtle: #e2efff;
+  --bx-color-on-primary: #ffffff;
+  --bx-color-secondary: var(--bx-blue-500);
+  --bx-color-link: #0067cb;
+  --bx-color-ring: rgba(37, 99, 235, 0.28);
+
+  /* 表面 */
+  --bx-color-bg: #fbfbfded;
+  color-scheme: light;
+  --bx-color-field: #fff;
+  --bx-color-soft: #e9ebf0;
+  --bx-color-directory-count: #ebebef;
+  --bx-color-directory-secondary: #ececf0;
+  --bx-color-directory-row-tools: #f3f4f6;
+  --bx-color-upload-idle: #f5f9ff;
+  --bx-color-row-selected: #f2f7ff;
+  --bx-sidebar-gradient:
+    radial-gradient(ellipse at 0 15%, #cfdef8, transparent 39%),
+    radial-gradient(ellipse at 5% 95%, #e1daff, transparent 38%), #f5f5f7;
+  --bx-color-surface: #fff;
+  --bx-color-surface-header: #fbfbfdf5;
+  --bx-color-surface-sidebar: #ffffff6b;
+  --bx-color-surface-sunken: #eaeaf0;
+  --bx-color-input-bg: #ededef;
+  --bx-color-picker-trigger: #ededef;
+  --bx-color-picker-text: #242426;
+  --bx-color-picker-panel: #fffffffa;
+  --bx-border-picker: #11182718;
+  --bx-color-picker-search: #888da51a;
+  --bx-color-picker-hover: #848ca322;
+  --bx-color-picker-selected-bg: #007aff17;
+  --bx-color-picker-selected-text: #0065d6;
+  --bx-shadow-picker: 0 12px 34px #14224323, 0 2px 6px #1422430d;
+  --bx-shadow-picker-trigger: 0 0 0 2px #2385f5;
+  --bx-shadow-picker-search: 0 0 0 3px #2586ff38;
+  --bx-shadow-picker-option: inset 0 0 0 2px #2385f5;
+  --bx-color-th-bg: #f6f6f8;
+  --bx-color-row-hover: #f7f9fd;
+  --bx-color-nav-active-bg: #007aff1a;
+  --bx-color-nav-active-text: #0066cf;
+  --bx-color-nav-child-bg: #1681ff13;
+  --bx-color-nav-child-text: #1979da;
+  --bx-color-nav-icon: #0675ec;
+  --bx-color-popover: #f6f7fa;
+
+  /* 文字 */
+  --bx-text-primary: #1d1d1f;
+  --bx-text-secondary: #414958;
+  --bx-text-caption: #626977;
+  --bx-text-disabled: var(--bx-slate-400);
+  --bx-text-on-primary: #ffffff;
+  --bx-text-link: var(--bx-color-link);
+  --bx-text-inverse: #ffffff;
+
+  /* 边框 */
+  --bx-border-default: var(--bx-slate-200);
+  --bx-border-strong: var(--bx-slate-300);
+  --bx-border-divider: #0000000c;
+  --bx-border-input: var(--bx-slate-500);
+  --bx-border-input-hover: var(--bx-slate-600);
+  --bx-border-focus: var(--bx-color-link);
+  --bx-border-danger: var(--bx-red-600);
+
+  /* 功能色 */
+  --bx-color-success: var(--bx-green-600);
+  --bx-color-success-fg: var(--bx-green-700);
+  --bx-color-success-bg: var(--bx-green-100);
+  --bx-color-warning: var(--bx-amber-600);
+  --bx-color-warning-fg: var(--bx-amber-700);
+  --bx-color-warning-bg: var(--bx-amber-100);
+  --bx-color-danger: #db3837;
+  --bx-color-danger-hover: color-mix(in srgb, var(--bx-color-danger), black 6%);
+  --bx-color-danger-active: color-mix(in srgb, var(--bx-color-danger), black 12%);
+  --bx-gradient-admin-scene: var(--bx-sidebar-gradient);
+  --bx-gradient-panel:
+    linear-gradient(var(--bx-color-surface-sidebar), var(--bx-color-surface-sidebar)), var(--bx-sidebar-gradient);
+  --bx-color-danger-fg: var(--bx-red-700);
+  --bx-color-danger-bg: var(--bx-red-100);
+  --bx-color-info: var(--bx-sky-700);
+  --bx-color-info-fg: var(--bx-sky-700);
+  --bx-color-info-bg: var(--bx-sky-100);
+  --bx-color-neutral-fg: var(--bx-slate-600);
+  --bx-color-neutral-bg: var(--bx-slate-150);
+
+  /* 遮罩 */
+  --bx-mask-soft: #12203b35;
+  --bx-mask-strong: rgba(15, 23, 42, 0.65);
+
+  /* 阴影 */
+  --bx-shadow-sm: 0 3px 16px #00000005;
+  --bx-shadow-md: 0 8px 28px #0917301a;
+  --bx-shadow-lg: 0 24px 80px #0917303b, 0 4px 12px #0917300d;
+  --bx-shadow-focus: 0 0 0 2px var(--bx-color-surface), 0 0 0 4px var(--bx-border-focus);
+  --bx-shadow-input: 0 0 0 1px var(--bx-border-input) inset;
+  --bx-shadow-input-hover: 0 0 0 1px var(--bx-border-input-hover) inset;
+  --bx-shadow-input-focus: 0 0 0 1px var(--bx-border-focus) inset;
+  --bx-shadow-input-success: 0 0 0 1px var(--bx-color-success-fg) inset;
+  --bx-shadow-input-error: 0 0 0 1px var(--bx-color-danger) inset;
+  --bx-shadow-input-disabled: 0 0 0 1px var(--bx-border-default) inset;
+  --bx-shadow-input-danger: 0 0 0 1px var(--bx-border-danger) inset;
+}
+
+/* ---------- 3. 语义 Token · Dark ---------- */
+[data-theme='dark'],
+html.dark {
+  --bx-color-primary: #0071e3;
+  --bx-color-primary-hover: color-mix(in srgb, var(--bx-color-primary), black 6%);
+  --bx-color-primary-active: color-mix(in srgb, var(--bx-color-primary), black 12%);
+  --bx-color-primary-subtle: #223c5d;
+  --bx-color-on-primary: #ffffff;
+  --bx-color-secondary: var(--bx-blue-500);
+  --bx-color-link: #82baff;
+  --bx-color-ring: rgba(96, 165, 250, 0.38);
+
+  --bx-color-bg: #11141c;
+  color-scheme: dark;
+  --bx-color-field: #2d323e;
+  --bx-color-soft: #3c4250;
+  --bx-color-directory-count: #3c4250;
+  --bx-color-directory-secondary: #3c4250;
+  --bx-color-directory-row-tools: #ffffff0e;
+  --bx-color-upload-idle: #262f40;
+  --bx-color-row-selected: #223c5d;
+  --bx-sidebar-gradient: linear-gradient(140deg, #1c2b44, #161725);
+  --bx-color-surface: #202531;
+  --bx-color-surface-header: #11141cf5;
+  --bx-color-surface-sidebar: #ffffff04;
+  --bx-color-surface-sunken: #2b3140;
+  --bx-color-input-bg: #2b3140;
+  --bx-color-picker-trigger: #2b3140;
+  --bx-color-picker-text: #e2e7f3;
+  --bx-color-picker-panel: #282d39fa;
+  --bx-border-picker: #ffffff20;
+  --bx-color-picker-selected-bg: #25456c;
+  --bx-color-picker-selected-text: #b4daff;
+  --bx-shadow-picker: 0 12px 32px #0006;
+  --bx-color-th-bg: #2b3140;
+  --bx-color-row-hover: #282f3e;
+  --bx-color-nav-active-bg: #223d60;
+  --bx-color-nav-active-text: #a4d0ff;
+  --bx-color-nav-child-bg: #1681ff26;
+  --bx-color-nav-child-text: #a4d0ff;
+  --bx-color-nav-icon: #82baff;
+  --bx-color-popover: #222630;
+
+  --bx-text-primary: #f4f5fa;
+  --bx-text-secondary: #d0d7e4;
+  --bx-text-caption: #b0bbce;
+  --bx-text-disabled: var(--bx-slate-500);
+  --bx-text-on-primary: #ffffff;
+  --bx-text-link: var(--bx-color-link);
+  --bx-text-inverse: var(--bx-navy-950);
+
+  --bx-border-default: var(--bx-slate-700);
+  --bx-border-strong: var(--bx-slate-600);
+  --bx-border-divider: #ffffff14;
+  --bx-border-input: var(--bx-slate-400);
+  --bx-border-input-hover: var(--bx-slate-300);
+  --bx-border-focus: var(--bx-color-link);
+  --bx-border-danger: var(--bx-red-500);
+
+  --bx-color-success: var(--bx-green-500);
+  --bx-color-success-fg: var(--bx-green-400);
+  --bx-color-success-bg: rgba(34, 197, 94, 0.16);
+  --bx-color-warning: var(--bx-amber-500);
+  --bx-color-warning-fg: var(--bx-amber-400);
+  --bx-color-warning-bg: rgba(245, 158, 11, 0.16);
+  --bx-color-danger: #db3837;
+  --bx-color-danger-hover: color-mix(in srgb, var(--bx-color-danger), black 6%);
+  --bx-color-danger-active: color-mix(in srgb, var(--bx-color-danger), black 12%);
+  --bx-gradient-admin-scene: var(--bx-sidebar-gradient);
+  --bx-gradient-panel:
+    linear-gradient(var(--bx-color-surface-sidebar), var(--bx-color-surface-sidebar)), var(--bx-sidebar-gradient);
+  --bx-color-danger-fg: var(--bx-red-400);
+  --bx-color-danger-bg: rgba(239, 68, 68, 0.16);
+  --bx-color-info: var(--bx-sky-400);
+  --bx-color-info-fg: var(--bx-blue-400);
+  --bx-color-info-bg: rgba(59, 130, 246, 0.16);
+  --bx-color-neutral-fg: var(--bx-slate-300);
+  --bx-color-neutral-bg: rgba(148, 163, 184, 0.16);
+
+  --bx-mask-soft: #00000066;
+  --bx-mask-strong: rgba(0, 0, 0, 0.75);
+
+  --bx-shadow-sm: 0 1px 3px #00000024;
+  --bx-shadow-md: 0 8px 28px #00000040;
+  --bx-shadow-lg: 0 24px 80px #00000066, 0 4px 12px #00000026;
+  --bx-shadow-focus: 0 0 0 2px var(--bx-color-surface), 0 0 0 4px var(--bx-border-focus);
+  --bx-shadow-input: 0 0 0 1px var(--bx-border-input) inset;
+  --bx-shadow-input-hover: 0 0 0 1px var(--bx-border-input-hover) inset;
+  --bx-shadow-input-focus: 0 0 0 1px var(--bx-border-focus) inset;
+  --bx-shadow-input-success: 0 0 0 1px var(--bx-color-success-fg) inset;
+  --bx-shadow-input-error: 0 0 0 1px var(--bx-color-danger) inset;
+  --bx-shadow-input-disabled: 0 0 0 1px var(--bx-border-default) inset;
+  --bx-shadow-input-danger: 0 0 0 1px var(--bx-border-danger) inset;
+}
+
+/* ---------- 4. 字体 ---------- */
+:root {
+  --bx-font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --bx-font-mono: 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
+  --bx-font-number: var(--bx-font-mono);
+
+  --bx-text-12: 12px;
+  --bx-text-13: 13px;
+  --bx-text-14: 14px;
+  --bx-text-15: 15px;
+  --bx-text-16: 16px;
+  --bx-text-18: 18px;
+  --bx-text-19: 19px;
+  --bx-text-20: 20px;
+  --bx-text-24: 24px;
+  --bx-text-28: 28px;
+  --bx-text-32: 32px;
+
+  --bx-font-regular: 400;
+  --bx-font-medium: 500;
+  --bx-font-semibold: 600;
+  --bx-font-bold: 700;
+
+  --bx-leading-tight: 1.4;
+  --bx-leading-normal: 1.5;
+  --bx-leading-relaxed: 1.6;
+
+  --bx-tracking-tight: -0.02em;
+  --bx-tracking-snug: -0.01em;
+  --bx-tracking-normal: 0;
+  --bx-tracking-wide: 0.08em;
+}
+
+/* ---------- 5. 间距 ---------- */
+:root {
+  --bx-space-1: 4px;
+  --bx-space-half: 2px;
+  --bx-space-compact: 6px;
+  --bx-color-columns-symbol: #1884ff1c;
+  --bx-color-dialog-danger-symbol: #ff47471a;
+  --bx-color-columns-switch-off: #9299a766;
+  --bx-color-columns-switch-on: #007aff;
+  --bx-shadow-columns-knob: 0 1px 4px #0003;
+  --bx-columns-heading-height: 48px;
+  --bx-columns-row-height: 50px;
+  --bx-columns-track-width: 36px;
+  --bx-columns-track-height: 22px;
+  --bx-columns-knob-size: 16px;
+  --bx-columns-knob-travel: 14px;
+  --bx-columns-toggle-duration: 180ms;
+  --bx-radius-columns-symbol: 14px;
+  --bx-radius-columns-pane: 15px;
+  --bx-space-columns-track: 3px;
+  --bx-space-columns-actions: 9px;
+  --bx-space-columns-label-gap: 10px;
+  --bx-space-columns-header: 22px;
+  --bx-space-columns-footer: 23px;
+  --bx-picker-organization-width: 162px;
+  --bx-picker-width: 246px;
+  --bx-picker-height: 320px;
+  --bx-picker-blur: 20px;
+  --bx-picker-duration: 200ms;
+  --bx-picker-search-height: 34px;
+  --bx-picker-option-height: 35px;
+  --bx-radius-picker-option: 9px;
+  --bx-radius-upload: 17px;
+  --bx-space-picker-padding: 7px;
+  --bx-space-picker-trigger-padding: 15px;
+  --bx-space-picker-search-padding: 10px;
+  --bx-space-picker-option-padding: 11px;
+  --bx-border-checkbox: var(--bx-text-caption);
+  --bx-color-bulk-count-bg: var(--bx-border-divider);
+  --bx-color-status-off: var(--bx-text-disabled);
+  --bx-radius-checkbox: 4px;
+  --bx-radius-round: 50%;
+  --bx-space-segment-inset: 3px;
+  --bx-space-action-caption: 5px;
+  --bx-space-2: 8px;
+  --bx-space-3: 12px;
+  --bx-space-4: 16px;
+  --bx-space-5: 20px;
+  --bx-space-6: 24px;
+  --bx-space-8: 32px;
+  --bx-space-10: 40px;
+  --bx-space-12: 48px;
+  --bx-space-16: 64px;
+
+  --bx-sidebar-mini: 78px;
+  --bx-sidebar-wide: 236px;
+  --bx-space-admin-wide: 46px;
+  --bx-space-directory-primary: 19px;
+  --bx-space-nav-inline: 14px;
+  --bx-space-nav-group: 26px;
+  --bx-nav-item-height: 42px;
+  --bx-nav-child-height: 34px;
+  --bx-radius-nav: 9px;
+  --bx-size-option: 36px;
+  --bx-size-control: 37px;
+  --bx-size-field: 42px;
+  --bx-size-tool: 38px;
+  --bx-size-pager: 32px;
+  --bx-size-touch: 44px;
+  --bx-table-row: 70px;
+  --bx-radius-control: 10px;
+  --bx-radius-group: 11px;
+  --bx-radius-table: 18px;
+  --bx-radius-dialog: 23px;
+  --bx-text-page: 33px;
+  --bx-dialog-width: 454px;
+  --bx-blur-sidebar: 40px;
+  --bx-shadow-avatar-text: 0 1px 1px #ffffff85;
+  --bx-duration-orbit: 310ms;
+  --bx-page-padding: 26px;
+  --bx-card-padding: 16px;
+  --bx-card-gap: 16px;
+  --bx-kpi-gap: 14px;
+  --bx-table-cell-x: 14px;
+  --bx-table-cell-y: 10px;
+  --bx-form-gap: 16px;
+  --bx-inline-gap: 8px;
+  --bx-header-height: 65px;
+  --bx-sidebar-width: 216px;
+  --bx-content-max: 1440px;
+}
+
+/* ---------- 6. 圆角 ---------- */
+:root {
+  --bx-radius-none: 0;
+  --bx-radius-sm: 6px;
+  --bx-radius-md: 8px;
+  --bx-radius-lg: 12px;
+  --bx-radius-xl: 16px;
+  --bx-radius-pill: 999px;
+}
+
+/* ---------- 7. 层级与动效 ---------- */
+:root {
+  --bx-z-base: 0;
+  --bx-z-sticky: 10;
+  --bx-z-dropdown: 30;
+  --bx-z-overlay: 40;
+  --bx-z-modal: 50;
+  --bx-z-toast: 60;
+  --bx-z-tooltip: 70;
+
+  --bx-blur-none: 0;
+  --bx-blur-sm: 4px;
+  --bx-blur-md: 8px;
+  --bx-blur-lg: 12px;
+
+  --bx-duration-fast: 120ms;
+  --bx-duration-base: 150ms;
+  --bx-duration-medium: 200ms;
+  --bx-duration-slow: 250ms;
+  --bx-duration-toast: 300ms;
+
+  --bx-ease-out: ease-out;
+  --bx-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --bx-icon-sm: 16px;
+  --bx-icon-md: 18px;
+  --bx-icon-lg: 20px;
+  --bx-icon-xl: 24px;
+}
+
+/* ---------- 8. 基础重置与主题过渡 ---------- */
+html {
+  font-family: var(--bx-font-sans);
+  color: var(--bx-text-primary);
+  background: var(--bx-color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bx-color-bg);
+  color: var(--bx-text-primary);
+  font-size: var(--bx-text-14);
+  line-height: var(--bx-leading-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.bx-avatar[data-tone='0'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #d9f3eb 10%, #90dfca 68%, #54bfa6);
+  --bx-color-avatar: #206b59;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #54bfa6, 0 3px 5px -1px #54bfa673, 0 1px 2px #0001;
+}
+.bx-avatar[data-tone='1'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #e2eeff 10%, #a2caff 68%, #669fef);
+  --bx-color-avatar: #305d98;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #669fef, 0 3px 5px -1px #669fef73, 0 1px 2px #0001;
+}
+.bx-avatar[data-tone='2'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #eee7fc 10%, #ceb5fc 68%, #a489eb);
+  --bx-color-avatar: #69499a;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #a489eb, 0 3px 5px -1px #a489eb73, 0 1px 2px #0001;
+}
+.bx-avatar[data-tone='3'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #fbe4ec 10%, #ffbad1 68%, #ef88ab);
+  --bx-color-avatar: #994362;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #ef88ab, 0 3px 5px -1px #ef88ab73, 0 1px 2px #0001;
+}
+.bx-avatar[data-tone='4'] {
+  --bx-gradient-avatar:
+    radial-gradient(ellipse at 32% 15%, #ffffffbc, transparent 44%),
+    linear-gradient(155deg, #ffecd9 10%, #ffcc99 68%, #f3a360);
+  --bx-color-avatar: #94531f;
+  --bx-shadow-avatar: inset 0 1px 1px #ffffffdc, inset 0 -2px 4px #f3a360, 0 3px 5px -1px #f3a36073, 0 1px 2px #0001;
+}
+
+@media (min-width: 1321px) {
+  .admin-scene {
+    --bx-sidebar-width: var(--bx-sidebar-wide);
+    --bx-page-padding: var(--bx-space-admin-wide);
+  }
+}
+
+*{box-sizing:border-box}body{margin:0;color:var(--bx-text-primary);font:15px/1.6 var(--bx-font-sans);background:var(--bx-slate-50);--line:var(--bx-border-default);--blue:var(--bx-color-primary);--sub:var(--bx-text-caption);--paper:var(--bx-color-surface);--soft:var(--bx-color-row-selected)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-weight:550;min-height:40px;font-size:14px}button:hover{background:var(--soft);color:var(--blue)}button:disabled{opacity:.5;cursor:default}button:focus-visible,textarea:focus,input:focus,select:focus{outline:3px solid var(--bx-blue-300);outline-offset:2px}
+.primary,.primary:hover{color:var(--bx-text-on-primary);background:var(--blue);border-color:transparent}.primary:hover{background:var(--bx-color-primary-hover)}.red{color:var(--bx-color-danger-fg)}.plain{border:0;background:transparent;color:var(--blue);padding:6px 8px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.wrap{width:min(1180px,93%);margin:auto}.row,nav,.actions,.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between,.head{justify-content:space-between}.top{min-height:76px;padding:12px 0}.brand{font-size:19px;font-weight:700;letter-spacing:.04em}.mark{color:var(--blue);border-left:5px solid;padding-left:12px}
+nav{background:var(--bx-color-input-bg);padding:4px;border-radius:30px;gap:2px}nav button{background:transparent;border:0;min-height:34px;padding:5px 17px;color:var(--sub)}nav .chosen{background:var(--paper);color:var(--blue);box-shadow:0 1px 4px var(--line)}
+.head{margin:30px 0 20px}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-.03em}h2{font-size:21px}h3{font-size:16px}small,.muted,.hint,footer{color:var(--sub);font-size:13px}.hint{margin-top:6px}.tag{font-size:13px;display:inline-block;font-weight:550;border-radius:8px;padding:3px 9px;background:var(--bx-color-soft);color:var(--bx-text-secondary)}
+.blue{background:var(--bx-color-primary-subtle);color:var(--bx-blue-700)}.warn{background:var(--bx-color-warning-bg);color:var(--bx-color-warning-fg)}.alert{background:var(--bx-color-danger-bg);color:var(--bx-color-danger-fg)}.green{background:var(--bx-color-success-bg);color:var(--bx-color-success-fg)}
+.grid{display:grid;grid-template-columns:minmax(290px,34%) minmax(0,1fr);gap:20px;align-items:start}.formgrid{grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr)}.card,dialog{background:var(--paper);border:1px solid var(--line);border-radius:var(--bx-radius-table);padding:24px;min-width:0;overflow-wrap:anywhere}.stack{display:grid;gap:16px;min-width:0}.list{padding:0;overflow:hidden}.listhead{padding:18px 18px 14px}.listitem{display:block;width:100%;text-align:left;border:0;border-radius:0;border-top:1px solid var(--line);padding:17px 18px;font-weight:400}.listitem.selected{background:var(--soft);box-shadow:inset 4px 0 var(--blue)}.listitem b{display:block;font-size:16px;margin:9px 0 4px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.box{padding:16px;border-radius:12px;background:var(--bx-slate-50);overflow-wrap:anywhere}.box.blue{background:var(--soft)}.box.warn{background:var(--bx-color-warning-bg)}.box.alert{background:var(--bx-color-danger-bg)}.clock{font:600 23px var(--bx-font-number);font-variant-numeric:tabular-nums}.copy{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}.actions{justify-content:flex-end;border-top:1px solid var(--line);padding-top:18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:14px;font-weight:550}input,select,textarea{display:block;width:100%;margin-top:6px;background:var(--paper);border:1px solid var(--bx-border-strong);border-radius:var(--bx-radius-control);padding:10px 12px;font-weight:400;min-width:0}textarea{resize:vertical;min-height:100px}.choices{display:flex;gap:8px;margin-top:8px}.choices label{flex:1;cursor:pointer;text-align:center;border-radius:10px;padding:10px;background:var(--bx-slate-50);border:1px solid var(--line)}.choices input{display:inline-block;width:auto;margin:0 7px 0 0;accent-color:var(--blue)}.choices label:has(:checked){border-color:var(--blue);background:var(--soft);color:var(--blue)}.choices label:last-child:has(:checked){border-color:var(--bx-color-danger);color:var(--bx-color-danger-fg);background:var(--bx-color-danger-bg)}
+.log{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}.log:last-child{border:0}.log small{font-variant-numeric:tabular-nums}footer{padding:20px 0 32px}.empty{padding:35px;text-align:center;color:var(--sub)}dialog{width:min(460px,92vw);color:inherit}dialog::backdrop{background:rgb(15 23 42/.33)}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--bx-slate-800);color:white;border-radius:14px;padding:12px 20px;max-width:90%;width:max-content;z-index:5}#toast:empty,[hidden]{display:none!important}.mobile{display:none}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}.head{margin:20px 0 16px}.card{padding:17px}.list{padding:0}.top nav{order:3;width:100%}nav button{flex:1;padding:6px 8px}.mobile{display:block}.hideSmall{display:none}.brand{font-size:17px}h1{font-size:23px}.actions button{flex:auto}.pair{grid-template-columns:1fr}.clock{font-size:19px}.choices{gap:4px}.choices label{padding:10px 2px}}
+</style></head><body><header><div class="wrap top row between"><div class="row"><span class="brand mark">校园报修</span><span class="tag blue">模拟演练</span></div><nav id="roles" aria-label="切换演练视角"></nav><button onclick="tools()">演练设置</button></div></header>
+<main class="wrap" id="app"></main><footer class="wrap row between"><span>仅在本页演练 · 不连接模型、业务库或真实通知渠道</span><button class="plain" onclick="resetDemo()">重置演练</button></footer><dialog id="modal"></dialog><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id), app=$('app'), modal=$('modal')
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const roles=['报修人','主岗','备岗','管理员'], modes=['疑似险情','待人工审核','无法判断','分流超时']
+const tag=(t,c='')=>'<span class="tag '+c+'">'+esc(t)+'</span>'
+const btn=(t,fn,c='')=>'<button type="button" class="'+c+'" onclick="'+fn+'">'+esc(t)+'</button>'
+let role=3, items=[],selected=2,screen='queue',detail=false,mode=0,now=0,slot=null,seq=0,admit=[],timer,filter='全部',paused=false
+let draft={cat:'照明故障',place:'图书馆 201',text:'靠窗的灯突然熄灭，开关附近有焦味。',priority:'普通'}
+function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3200)}
+function stamp(t=now){return new Date((36000+t)*1000).toISOString().slice(11,19)}
+function log(x,s){x.history.unshift([stamp(),s]);x.ver++}
+function item(cat,place,text,age=0){let x={id:++seq,cat,place,text,created:now-age,phase:'普通',owner:1,claim:0,due:0,ver:0,history:[],reports:[],summary:'',assigned:false,done:false};items.push(x);x.history.push([stamp(x.created),'报修已登记']);return x}
+const current=()=>items.find(x=>x.id===selected)
+const active=x=>['分流中','待审核','告警'].includes(x.phase)
+const number=x=>'BX-'+String(2400+x.id)
+const status=x=>x.done?'维修完成':x.assigned?'已派单':x.phase==='告警'?'优先排队':active(x)?'暂停派单':'普通排队'
+function badge(x){return tag(x.phase==='告警'?'疑似险情':x.phase,x.phase==='告警'?'alert':x.phase==='待审核'?'warn':x.phase==='分流中'?'blue':'green')}
+function duty(x,phase,summary){x.phase=phase;x.summary=summary;x.owner=1;x.claim=0;x.due=now+90;log(x,(phase==='告警'?'模拟告警已发送，未派单时获得优先资格':'已进入人工审核，未派单时暂停派单')+' · 通知主岗')}
+function start(x){x.phase='分流中';x.mode=mode;x.due=now+(mode===3?5:2);x.owner=1;x.claim=0;log(x,'紧急情况已登记，等待模拟分流');admit.push(now)}
+function seed(){seq=0;items=[];admit=[];slot=null;now=0;mode=0;paused=false;filter='全部'
+item('门窗损坏','教学楼 A302','北侧窗户无法关紧。',560)
+let a=item('照明故障','图书馆 201','灯管反复闪烁，开关旁有焦味，暂时看不到烟。',420)
+duty(a,'待审核','照明异常，焦味来源尚未确认。请核实现场情况。')
+let b=item('电路故障','实验楼 B103','配电箱附近有烟，已撤离。',340);duty(b,'告警','现场出现烟雾，疑似电气险情。');b.due=now+60
+let c=item('管道漏水','宿舍 3 号楼 502','走廊地面积水，水源不明。',150);duty(c,'待审核','无法判断，待核查');c.due=now+120
+let d=item('空调故障','行政楼 305','空调停止运行。',900);d.assigned=true;slot=d.id;log(d,'已派给模拟维修工 · 容量 1/1')
+selected=a.id;role=3;screen='queue';detail=false;render()}
+function nextOrder(){return items.filter(x=>!x.assigned&&!x.done&&(!active(x)||x.phase==='告警')).sort((a,b)=>(b.phase==='告警')-(a.phase==='告警')||a.created-b.created||a.id-b.id)[0]}
+function dispatch(){if(slot)return;let x=nextOrder();if(x){slot=x.id;x.assigned=true;log(x,'已派给模拟维修工 · 容量 1/1')}}
+function tick(seconds){let changed=false;for(let i=0;i<seconds;i++){now++;for(let x of items){if(!active(x)||x.due>now)continue
+if(x.phase==='分流中'){duty(x,x.mode===0?'告警':'待审核',x.mode>=2?'无法判断，待核查':x.mode===0?'模拟结果为疑似险情，请立即核实现场。':'模拟结果倾向普通故障，仍需人工核实。');changed=true}
+else if(x.owner<3){x.owner++;x.claim=0;x.due=x.owner===3?now:now+90;log(x,'处理超时，已转交'+roles[x.owner]+'，等待接管');changed=true}}
+dispatch()}
+if(changed){if(screen!=='form')render();toast('分流或值班状态已更新')}clocks()}
+function clocks(){document.querySelectorAll('[data-clock]').forEach(el=>{let n=Number(el.dataset.clock)-now;el.textContent=(n<=0?'逾期 ':'')+String(Math.floor(Math.abs(n)/60)).padStart(2,'0')+':'+String(Math.abs(n)%60).padStart(2,'0')})}
+const clock=x=>'<span data-clock="'+x.due+'"></span>'
+function go(r){role=r;screen=r?'queue':'form';detail=!!r&&!!current()&&active(current());filter='全部';render()}
+function openItem(id){selected=id;detail=true;render()}
+function head(title,sub,tools=''){return '<div class="head"><div><h1>'+title+'</h1><small>'+sub+'</small></div><div class="row">'+tools+'</div></div>'}
+function render(){$('roles').innerHTML=roles.map((r,i)=>btn(r,'go('+i+')',i===role?'chosen':'')).join('');if(!role&&screen==='form'){form();return}
+let list=items.filter(x=>!role||x.phase!=='普通').sort((a,b)=>role?(Number(active(b))-Number(active(a))||a.due-b.due):b.id-a.id)
+if(role&&filter!=='全部')list=list.filter(x=>filter==='待我接管'?active(x)&&!x.claim&&x.phase!=='分流中'&&(role===3||role===x.owner):x.phase===filter)
+if(!list.some(x=>x.id===selected))selected=list[0]?.id
+let x=current()
+app.innerHTML=head(role?'险情处理':'我的工单',role?'当前身份 · '+roles[role]+'　 /　 '+items.filter(active).length+' 起在办事件':'可为尚未完成的工单补充紧急情况',role?btn('模拟收件箱','inbox()')+btn('推进 90 秒','tick(90)','primary'):btn('新建报修','go(0)','primary'))+
+'<div class="grid"><section class="card list '+(detail?'hideSmall':'')+'"><div class="listhead row between"><h3>'+(role?'事件队列':'报修记录')+' · '+list.length+'</h3>'+(role?'<select aria-label="筛选事件" style="width:auto;margin:0;padding:6px 10px" onchange="filter=this.value;render()">'+['全部','待我接管','待审核','告警','已恢复','已结案'].map(s=>'<option '+(filter===s?'selected':'')+'>'+s+'</option>').join('')+'</select>':'')+'</div>'+
+(list.map(y=>'<button class="listitem '+(x===y?'selected':'')+'" onclick="openItem('+y.id+')"><span class="row between">'+badge(y)+'<small>'+(active(y)?clock(y):stamp(y.created))+'</small></span><b>'+esc(y.place)+' · '+esc(y.cat)+'</b><small>'+(active(y)?roles[y.owner]+(y.claim?'已接管':'待接管')+'　·　':'')+status(y)+'</small></button>').join('')||'<p class="empty">没有符合条件的事件</p>')+'</section><div class="stack '+(!detail?'hideSmall':'')+'">'+btn('返回列表','detail=false;render()','mobile plain')+(x?panel(x):'<div class="card empty">请选择其他筛选条件</div>')+'</div></div>';clocks()}
+function panel(x){let buttons=''
+if(!role&&!x.done)buttons=btn(active(x)?'补充现场情况':'情况恶化，标记紧急','supplement()','primary')
+if(role&&active(x)&&x.phase!=='分流中'){
+if(!x.claim&&(role===3||role===x.owner))buttons+=btn('接管事件','claim()','primary')
+if(x.phase==='告警'&&(role===3||x.claim===role))buttons+=btn('纠正误判',"decide('纠正误判')",'red')
+if(x.claim&&(x.claim===role||role===3))buttons+=x.phase==='待审核'?btn('确认非险情',"decide('确认非险情')")+btn('核实为险情',"decide('核实为险情')",'primary'):btn('处理完毕，结案',"decide('确认结案')",'primary')
+if(!buttons)buttons='<small>当前由'+roles[x.owner]+'负责，请切换到对应身份处理。</small>'}
+return '<section class="card stack"><div class="row between"><div><small>'+number(x)+'　·　'+stamp(x.created)+' 提交</small><h2>'+esc(x.place)+' · '+esc(x.cat)+'</h2></div>'+badge(x)+'</div>'+
+(active(x)?'<div class="box row between '+(x.phase==='告警'?'alert':'blue')+'"><div><b>'+roles[x.owner]+(x.claim?'已接管':x.phase==='分流中'?'负责':'待接管')+'</b><div class="hint">'+(x.phase==='分流中'?'登记成功，正在模拟分流':x.owner===3?'已升级管理员，请跟进':(x.claim?'处理':'接管')+'超时后转交'+roles[x.owner+1])+'</div></div><span class="clock">'+clock(x)+'</span></div>':'')+
+(role&&x.summary?'<div><small>分流与核查依据</small><p class="copy">'+esc(x.summary)+'</p></div>':'')+
+'<div><small>报修原文</small><p class="copy">'+esc(x.text)+'</p></div>'+x.reports.map(r=>'<div><small>现场补充 · '+r[0]+'</small><p class="copy">'+esc(r[1])+'</p></div>').join('')+
+'<div class="row between"><span>派单状态　'+tag(status(x),x.assigned?'green':'')+'</span><small>模拟维修工 · '+(slot?'满载 1/1':'空闲 0/1')+'</small></div>'+
+(role?'<div class="box"><div class="row between"><span>当前占用　<b>'+(slot?number(items.find(y=>y.id===slot)):'空闲')+'</b></span><span>下一张　<b>'+(nextOrder()?number(nextOrder()):'暂无')+'</b></span></div><p class="hint">单人单名额 · 同级按原提交时间，审核冻结期间跳过</p></div>':'')+
+(buttons?'<div class="actions">'+buttons+'</div>':'')+'</section><section class="card"><div class="row between"><h3>处理记录</h3>'+(role&&slot?btn('模拟释放容量','release()','plain'):'')+'</div>'+x.history.filter(h=>role||!h[1].includes('依据：')).map(h=>'<div class="log"><small>'+h[0]+'</small><span>'+esc(h[1])+'</span></div>').join('')+'</section>'}
+function release(){let old=items.find(x=>x.id===slot);if(!old)return;old.done=true;old.assigned=false;slot=null;log(old,'模拟维修完成，释放容量');dispatch();render();toast(slot?'已补派 '+number(items.find(x=>x.id===slot)):'已释放容量，暂无可派工单')}
+function form(){app.innerHTML=head('提交报修','演练账号 · 报修人',btn('我的工单',"screen='orders';detail=false;render()"))+
+'<div class="grid formgrid"><form id="reportForm" class="card stack"><h2>故障信息</h2><div class="pair"><label>故障分类<select name="cat">'+['照明故障','电路故障','管道漏水','门窗损坏','其他故障'].map(c=>'<option '+(c===draft.cat?'selected':'')+'>'+c+'</option>').join('')+'</select></label><label>现场位置<input maxlength="60" name="place" required value="'+esc(draft.place)+'"></label></div><label>故障描述<textarea required maxlength="1000" name="text">'+esc(draft.text)+'</textarea></label><div>优先级<div class="choices">'+['低','普通','紧急'].map(p=>'<label><input type="radio" name="priority" value="'+p+'" '+(p===draft.priority?'checked':'')+'>'+p+'</label>').join('')+'</div></div><div class="box warn" id="warning" '+(draft.priority==='紧急'?'':'hidden')+'>紧急情况会先登记核查，不保证优先派单。此处仅模拟演练，不会发出真实求助。</div><p role="alert" class="red" id="err"></p><div class="actions"><button class="primary" id="submit">提交'+(draft.priority==='紧急'?'紧急':'')+'报修</button></div></form>'+
+'<aside class="card stack"><h3>演练条件</h3><div class="box blue">下一次紧急登记　<b>'+modes[mode]+'</b></div><p>普通单按原提交时间排队。紧急单先冻结派单，等待模拟分流。</p><p class="muted">可在演练设置中切换结果。登记后切换值班身份，继续处理同一事件。</p>'+btn('更改演练条件','tools()')+'</aside></div>'
+let f=$('reportForm');f.oninput=()=>{draft=Object.fromEntries(new FormData(f));$('warning').hidden=draft.priority!=='紧急';$('submit').textContent=draft.priority==='紧急'?'提交紧急报修':'提交报修';$('err').textContent=''}
+f.onsubmit=e=>{e.preventDefault();f.oninput();if(!draft.place.trim()||!draft.text.trim()){$('err').textContent='请填写位置和故障描述';return}
+let urgent=draft.priority==='紧急';let send=()=>{if(urgent&&limited()){$('err').textContent=limitMsg;return}
+let x=item(draft.cat,draft.place.trim(),draft.text.trim());if(urgent)start(x);else dispatch();draft={cat:'照明故障',place:'',text:'',priority:'普通'};selected=x.id;screen='orders';detail=true;render();toast(urgent?'紧急情况已登记，尚未接管':'报修已提交')}
+if(urgent)ask('确认登记紧急情况？','登记后将暂停普通派单，等待核查。此操作仅在演练中生效。','确认登记',send);else send()}}
+const limitMsg='未提交。演练账号每 60 秒最多登记 2 起新事件。模拟值班电话 TEST-555-0100。'
+function limited(){return admit.filter(t=>now-t<60).length>=2}
+function ask(title,body,yes,fn,field='',extra=''){
+modal.innerHTML='<form id="confirm" class="stack"><h2>'+title+'</h2><p>'+esc(body)+'</p>'+extra+(field?'<label>'+field+'<textarea id="reason" required maxlength="'+(field==='现场描述'?1000:300)+'" placeholder="请填写'+field+'"></textarea></label>':'')+'<div class="red" role="alert" id="invalid"></div><div class="actions">'+btn('取消','modal.close()')+'<button class="primary">'+yes+'</button></div></form>'
+$('confirm').onsubmit=e=>{e.preventDefault();let text=$('reason')?.value.trim();if(field&&!text){$('invalid').textContent='请填写'+field;return}let result=fn(text);if(typeof result==='string'){$('invalid').textContent=result;return}modal.close()};modal.showModal()}
+function supplement(){let x=current(),v=x.ver;ask(active(x)?'补充现场情况':'报告情况恶化',number(x)+' · '+x.place+'。提交后保留原工单，已派单不会更换维修工。','提交现场情况',text=>{
+if(x.ver!==v)return '事件已更新，请关闭后重试。'
+if(!active(x)&&limited())return limitMsg
+x.reports.push([stamp(),text]);if(!active(x))start(x);else log(x,'已合并补充报告，未重复通知');render();toast('现场情况已登记')},'现场描述')}
+function claim(){let x=current();if(x.claim||!role||(x.owner!==role&&role!==3))return;x.claim=role;x.owner=role;x.due=now+180;log(x,roles[role]+'已接管，请在 3 分钟内处理');render();toast('接管成功')}
+function decide(a){let x=current(),v=x.ver;const notes={'确认非险情':'解除审核冻结，保留原提交时间。若已有维修工，原指派不变。','核实为险情':'将生成模拟告警，并为未派工单开启优先派单。需要重新接管告警。','纠正误判':'撤销尚未执行的优先派单并转回人工审核。已派单保留原维修工。','确认结案':'结束告警跟进，不代表维修完成。未派工单恢复普通排队。'}
+ask(a+'？',number(x)+' · '+notes[a],a,text=>{if(v!==x.ver)return '事件已变化，未保存。请关闭后核对最新状态。'
+log(x,roles[role]+' · '+a+'。依据：'+text)
+if(a==='核实为险情')duty(x,'告警','人工已核实为险情')
+else if(a==='纠正误判')duty(x,'待审核','优先资格已撤销，等待重新核查')
+else{x.phase=a==='确认非险情'?'已恢复':'已结案';x.claim=0;log(x,x.phase==='已恢复'?'已核实为非险情，恢复原排队顺序':'已结束告警跟进')}
+filter='全部';dispatch();render();toast(a+'已记录')},a==='纠正误判'?'纠正原因':a==='确认结案'?'处置结果':'核查依据')}
+function inbox(){let rows=items.flatMap(x=>x.history.filter(h=>h[1].includes('通知主岗')||h[1].includes('已转交')).map(h=>[h[0],number(x)+' · '+h[1]])).sort((a,b)=>b[0].localeCompare(a[0]))
+ask('模拟收件箱','本页汇总主备岗及管理员的通知记录。查看记录不会接管事件。','知道了',()=>{},'','<div>'+rows.map(r=>'<div class="log"><small>'+r[0]+'</small><span>'+esc(r[1])+'</span></div>').join('')+'</div>')}
+function tools(){ask('演练设置','仅影响下一次新登记的紧急事件。不会调用真实模型。','应用设置',()=>{mode=Number($('mode').value);paused=$('pause').checked;let advance=Number($('advance').value);if(advance)tick(advance);render();toast('演练设置已更新')},'','<label>模拟分流结果<select id="mode">'+modes.map((m,i)=>'<option value="'+i+'" '+(i===mode?'selected':'')+'>'+m+'</option>').join('')+'</select></label><label>推进演练时间<select id="advance"><option value="0">不推进</option><option value="5">5 秒</option><option value="90">90 秒</option><option value="180">3 分钟</option></select></label><label class="row"><input style="width:auto;margin:0" type="checkbox" id="pause" '+(paused?'checked':'')+'>暂停自动计时，仅手动推进</label>')}
+function resetDemo(){ask('重置本次演练？','清除本页新增的模拟工单和处理记录，恢复初始场景。','重置',()=>{draft={cat:'照明故障',place:'图书馆 201',text:'靠窗的灯突然熄灭，开关附近有焦味。',priority:'普通'};seed()})}
+seed();setInterval(()=>{if(!paused)tick(1)},1000)
+</script></body></html>

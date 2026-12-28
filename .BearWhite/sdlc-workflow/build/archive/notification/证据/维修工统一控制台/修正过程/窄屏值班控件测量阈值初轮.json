@@ -1,0 +1,432 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Development\\Lang\\node\\nvm\\nodejs\\node.exe",
+      "C:\\Development\\Projects\\repair-system\\repair-web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.notification.config.ts",
+      "--grep",
+      "共享维修控制台 值班窄屏详情",
+      "--output=C:\\temp\\repair-worker-shared-console-duty",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Development\\Projects\\repair-system\\repair-web\\playwright.notification.config.ts",
+    "rootDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/temp/repair-worker-shared-console-duty",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "C:/Development/Projects/repair-system/repair-web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/notification.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\temp\\repair-worker-shared-console-duty",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "snapshotDir": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/notification.spec.ts"
+        ],
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:12639",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --config vite.notification.config.ts --host 127.0.0.1 --port 12639 --strictPort",
+      "url": "http://127.0.0.1:12639",
+      "reuseExistingServer": false,
+      "env": {
+        "VITE_NOTIFICATION_API_TARGET": "http://127.0.0.1:12649"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "notification.spec.ts",
+      "file": "notification.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "共享维修控制台 值班窄屏详情 390 light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3293,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1294:60",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                      "column": 60,
+                      "line": 1294
+                    },
+                    "snippet": " \u001b[90m 1292 |\u001b[39m       \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m back\u001b[33m.\u001b[39mboundingBox()\n \u001b[90m 1293 |\u001b[39m       expect(a \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mwidth \u001b[33m>=\u001b[39m \u001b[35m90\u001b[39m \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mheight \u001b[33m<=\u001b[39m \u001b[35m110\u001b[39m \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m a\u001b[33m.\u001b[39mwidth \u001b[33m<=\u001b[39m width)\u001b[33m.\u001b[39mtoBeTruthy()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1294 |\u001b[39m       expect(b \u001b[33m&&\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m<=\u001b[39m width \u001b[33m&&\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m>=\u001b[39m \u001b[35m90\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\n \u001b[90m      |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1295 |\u001b[39m       \u001b[36mawait\u001b[39m expect(bell(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\n \u001b[90m 1296 |\u001b[39m       \u001b[36mawait\u001b[39m workspaceShot(page\u001b[33m,\u001b[39m \u001b[32m'worker-duty-detail-'\u001b[39m \u001b[33m+\u001b[39m theme \u001b[33m+\u001b[39m \u001b[32m'-'\u001b[39m \u001b[33m+\u001b[39m width\u001b[33m,\u001b[39m width)\n \u001b[90m 1297 |\u001b[39m       \u001b[36mawait\u001b[39m back\u001b[33m.\u001b[39mclick()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 60,
+                        "line": 1294
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n  1292 |       const b = await back.boundingBox()\n  1293 |       expect(a && a.width >= 90 && a.height <= 110 && a.x + a.width <= width).toBeTruthy()\n> 1294 |       expect(b && b.x + b.width <= width && b.width >= 90).toBeTruthy()\n       |                                                            ^\n  1295 |       await expect(bell(page)).toHaveCount(1)\n  1296 |       await workspaceShot(page, 'worker-duty-detail-' + theme + '-' + width, width)\n  1297 |       await back.click()\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1294:60"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:48:06.396Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-390-light-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-390-light-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-390-light-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                    "column": 60,
+                    "line": 1294
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-dc78faac8d622ec052ff",
+          "file": "notification.spec.ts",
+          "line": 1276,
+          "column": 5
+        },
+        {
+          "title": "共享维修控制台 值班窄屏详情 390 dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1854,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1294:60",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                      "column": 60,
+                      "line": 1294
+                    },
+                    "snippet": " \u001b[90m 1292 |\u001b[39m       \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m back\u001b[33m.\u001b[39mboundingBox()\n \u001b[90m 1293 |\u001b[39m       expect(a \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mwidth \u001b[33m>=\u001b[39m \u001b[35m90\u001b[39m \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mheight \u001b[33m<=\u001b[39m \u001b[35m110\u001b[39m \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m a\u001b[33m.\u001b[39mwidth \u001b[33m<=\u001b[39m width)\u001b[33m.\u001b[39mtoBeTruthy()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1294 |\u001b[39m       expect(b \u001b[33m&&\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m<=\u001b[39m width \u001b[33m&&\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m>=\u001b[39m \u001b[35m90\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\n \u001b[90m      |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1295 |\u001b[39m       \u001b[36mawait\u001b[39m expect(bell(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\n \u001b[90m 1296 |\u001b[39m       \u001b[36mawait\u001b[39m workspaceShot(page\u001b[33m,\u001b[39m \u001b[32m'worker-duty-detail-'\u001b[39m \u001b[33m+\u001b[39m theme \u001b[33m+\u001b[39m \u001b[32m'-'\u001b[39m \u001b[33m+\u001b[39m width\u001b[33m,\u001b[39m width)\n \u001b[90m 1297 |\u001b[39m       \u001b[36mawait\u001b[39m back\u001b[33m.\u001b[39mclick()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 60,
+                        "line": 1294
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n  1292 |       const b = await back.boundingBox()\n  1293 |       expect(a && a.width >= 90 && a.height <= 110 && a.x + a.width <= width).toBeTruthy()\n> 1294 |       expect(b && b.x + b.width <= width && b.width >= 90).toBeTruthy()\n       |                                                            ^\n  1295 |       await expect(bell(page)).toHaveCount(1)\n  1296 |       await workspaceShot(page, 'worker-duty-detail-' + theme + '-' + width, width)\n  1297 |       await back.click()\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1294:60"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:48:12.131Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-390-dark-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-390-dark-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-390-dark-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                    "column": 60,
+                    "line": 1294
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-825d8889cc6f44c2dd50",
+          "file": "notification.spec.ts",
+          "line": 1276,
+          "column": 5
+        },
+        {
+          "title": "共享维修控制台 值班窄屏详情 320 light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2759,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1294:60",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                      "column": 60,
+                      "line": 1294
+                    },
+                    "snippet": " \u001b[90m 1292 |\u001b[39m       \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m back\u001b[33m.\u001b[39mboundingBox()\n \u001b[90m 1293 |\u001b[39m       expect(a \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mwidth \u001b[33m>=\u001b[39m \u001b[35m90\u001b[39m \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mheight \u001b[33m<=\u001b[39m \u001b[35m110\u001b[39m \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m a\u001b[33m.\u001b[39mwidth \u001b[33m<=\u001b[39m width)\u001b[33m.\u001b[39mtoBeTruthy()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1294 |\u001b[39m       expect(b \u001b[33m&&\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m<=\u001b[39m width \u001b[33m&&\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m>=\u001b[39m \u001b[35m90\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\n \u001b[90m      |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1295 |\u001b[39m       \u001b[36mawait\u001b[39m expect(bell(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\n \u001b[90m 1296 |\u001b[39m       \u001b[36mawait\u001b[39m workspaceShot(page\u001b[33m,\u001b[39m \u001b[32m'worker-duty-detail-'\u001b[39m \u001b[33m+\u001b[39m theme \u001b[33m+\u001b[39m \u001b[32m'-'\u001b[39m \u001b[33m+\u001b[39m width\u001b[33m,\u001b[39m width)\n \u001b[90m 1297 |\u001b[39m       \u001b[36mawait\u001b[39m back\u001b[33m.\u001b[39mclick()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 60,
+                        "line": 1294
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n  1292 |       const b = await back.boundingBox()\n  1293 |       expect(a && a.width >= 90 && a.height <= 110 && a.x + a.width <= width).toBeTruthy()\n> 1294 |       expect(b && b.x + b.width <= width && b.width >= 90).toBeTruthy()\n       |                                                            ^\n  1295 |       await expect(bell(page)).toHaveCount(1)\n  1296 |       await workspaceShot(page, 'worker-duty-detail-' + theme + '-' + width, width)\n  1297 |       await back.click()\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1294:60"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:48:16.162Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-320-light-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-320-light-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-320-light-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                    "column": 60,
+                    "line": 1294
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-f0d969548bd7eba84ffb",
+          "file": "notification.spec.ts",
+          "line": 1276,
+          "column": 5
+        },
+        {
+          "title": "共享维修控制台 值班窄屏详情 320 dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2460,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1294:60",
+                    "location": {
+                      "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                      "column": 60,
+                      "line": 1294
+                    },
+                    "snippet": " \u001b[90m 1292 |\u001b[39m       \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m back\u001b[33m.\u001b[39mboundingBox()\n \u001b[90m 1293 |\u001b[39m       expect(a \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mwidth \u001b[33m>=\u001b[39m \u001b[35m90\u001b[39m \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mheight \u001b[33m<=\u001b[39m \u001b[35m110\u001b[39m \u001b[33m&&\u001b[39m a\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m a\u001b[33m.\u001b[39mwidth \u001b[33m<=\u001b[39m width)\u001b[33m.\u001b[39mtoBeTruthy()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1294 |\u001b[39m       expect(b \u001b[33m&&\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m<=\u001b[39m width \u001b[33m&&\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m>=\u001b[39m \u001b[35m90\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\n \u001b[90m      |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1295 |\u001b[39m       \u001b[36mawait\u001b[39m expect(bell(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\n \u001b[90m 1296 |\u001b[39m       \u001b[36mawait\u001b[39m workspaceShot(page\u001b[33m,\u001b[39m \u001b[32m'worker-duty-detail-'\u001b[39m \u001b[33m+\u001b[39m theme \u001b[33m+\u001b[39m \u001b[32m'-'\u001b[39m \u001b[33m+\u001b[39m width\u001b[33m,\u001b[39m width)\n \u001b[90m 1297 |\u001b[39m       \u001b[36mawait\u001b[39m back\u001b[33m.\u001b[39mclick()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                        "column": 60,
+                        "line": 1294
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n  1292 |       const b = await back.boundingBox()\n  1293 |       expect(a && a.width >= 90 && a.height <= 110 && a.x + a.width <= width).toBeTruthy()\n> 1294 |       expect(b && b.x + b.width <= width && b.width >= 90).toBeTruthy()\n       |                                                            ^\n  1295 |       await expect(bell(page)).toHaveCount(1)\n  1296 |       await workspaceShot(page, 'worker-duty-detail-' + theme + '-' + width, width)\n  1297 |       await back.click()\n    at C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts:1294:60"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:48:21.062Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-320-dark-desktop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-320-dark-desktop\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\temp\\repair-worker-shared-console-duty\\notification-共享维修控制台-值班窄屏详情-320-dark-desktop\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Development\\Projects\\repair-system\\repair-web\\e2e\\notification.spec.ts",
+                    "column": 60,
+                    "line": 1294
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dfb18e5cc18e940859b3-92816fbcec082c74da2e",
+          "file": "notification.spec.ts",
+          "line": 1276,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T12:48:03.569Z",
+    "duration": 21499.237999999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

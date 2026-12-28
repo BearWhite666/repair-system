@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>险情核查 · 原型与浏览器实测</title>
+<style>
+body{margin:0;background:#f5f7fc;color:#192339;font:16px system-ui}main{max-width:1672px;margin:auto;padding:18px}header,nav,label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{justify-content:space-between}h1{font-size:21px}button{background:white;border:1px solid #cfd8e5;color:inherit;border-radius:18px;padding:8px 16px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#006cde;color:white}figure{position:relative;margin:12px 0;background:white;outline:1px solid #d7deeb}img{display:block;width:100%}#live{position:absolute;inset:0}input{width:min(32vw,480px);accent-color:#006cde}p{color:#475774;font-size:14px}
+</style>
+<main><header><h1>险情核查 · 视觉对照</h1><nav id="tabs"></nav></header>
+<label><button id="left">原型</button><input id="ratio" type="range" min="0" max="100" value="100" aria-label="实测截图不透明度"><button id="right">浏览器实测</button><output id="value"></output></label>
+<p>拖动滑块叠加两张截图，或点击两端切换。实测使用模拟工单。核查备注选填，实测字号按后台统一规范缩小。</p>
+<figure><img id="design" alt="设计原型"><img id="live" alt="浏览器实测"></figure></main>
+<script>
+const get=id=>document.getElementById(id)
+function opacity(n){get('ratio').value=n;get('live').style.opacity=n/100;get('value').textContent='实测 '+n+'%'}
+get('ratio').oninput=e=>opacity(e.target.value)
+get('left').onclick=()=>opacity(0)
+get('right').onclick=()=>opacity(100)
+for(const [title,file] of Object.entries({'待核查':'pending','确认险情':'confirm','排除险情':'exclude','等待维修':'confirmed'})){
+ const btn=document.createElement('button')
+ btn.textContent=title
+ btn.onclick=()=>{
+  for(const b of get('tabs').children)b.setAttribute('aria-pressed',String(btn===b))
+  get('design').src='视觉截图/核查工作台原型/'+title+'.png'
+  get('live').src='视觉截图/核查字号复验/workbench-'+file+'-1672.png'
+  opacity(100)
+ }
+ get('tabs').append(btn)
+}
+get('tabs').firstChild.click()
+</script></html>

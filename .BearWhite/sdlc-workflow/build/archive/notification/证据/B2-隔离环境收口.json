@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "at": "2026-12-27T19:14:22.006334+08:00",
+  "isolation": {
+    "schema": "repair_p1_it",
+    "syntheticOnly": true,
+    "ports": [
+      11317,
+      16397,
+      18081,
+      18082
+    ]
+  },
+  "productionReadOnlyBefore": {
+    "backend": {
+      "httpStatus": 200,
+      "status": "UP"
+    },
+    "frontend": {
+      "httpStatus": 200,
+      "status": null
+    },
+    "ports": {
+      "3306": true,
+      "6379": true,
+      "5672": true
+    }
+  },
+  "ownedPids": {
+    "mysql": 1756,
+    "redis": 43856,
+    "app": [
+      12708,
+      58792
+    ]
+  },
+  "isolationPortsReleased": {
+    "11317": true,
+    "16397": true,
+    "18081": true,
+    "18082": true
+  },
+  "allOwnedProcessesStopped": true,
+  "disposableDataAndCredentialsRemoved": [
+    "mysql-data",
+    "redis-data",
+    "app-src",
+    "app-final",
+    "app-release",
+    "flyway-lib",
+    "mq-lib",
+    "migrations-v10",
+    "migrations-v11",
+    "test-only-credentials.json",
+    "redis-test.conf",
+    "fixture-v10.sql",
+    "BrokerProbe.class",
+    "IsolatedFlyway.java",
+    "launch_final.py",
+    "launch_release.py",
+    "system_e2e.py",
+    "system_e2e_release.py"
+  ],
+  "retainedEvidence": "Only generated non-secret test logs, hashes and manifests kept in dedicated evidence directory; production and existing backup logs not modified.",
+  "productionReadOnlyAfter": {
+    "backend": {
+      "httpStatus": 200,
+      "status": "UP"
+    },
+    "frontend": {
+      "httpStatus": 200,
+      "status": null
+    },
+    "ports": {
+      "3306": true,
+      "6379": true,
+      "5672": true
+    }
+  }
+}

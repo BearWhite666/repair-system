@@ -1,0 +1,219 @@
+{
+  "version": "V15",
+  "completedAt": "2026-12-28T00:02:20+08:00",
+  "previousEvidence": {
+    "path": ".BearWhite/sdlc-workflow/build/notification/证据/V15-后端离线复验.json",
+    "sha256": "a554e69d81d5728b6accec655dabaae250ec7c12034a8239c997c146cffd63c9"
+  },
+  "scope": "认证 JSON 只读 profileEnabled 能力位；不修改 JWT、权限、登录和数据表；离线 H2 定向复验，不进行正式数据库业务写入",
+  "command": "mvn -o -Dtest=ProfileControllerTest,TicketQueryTest,AuthControllerTest,LocalDemoSeedRunnerTest,ArchitectureTest test checkstyle:check",
+  "totals": {
+    "collected": 35,
+    "passed": 34,
+    "skipped": 1,
+    "errors": 0,
+    "failures": 0,
+    "checkstyleViolations": 0
+  },
+  "suites": [
+    {
+      "suite": "ProfileControllerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "invalidImageDoesNotReplaceAvatar",
+          "skipped": false
+        },
+        {
+          "name": "contactChangesOnlyAllowListedFields",
+          "skipped": false
+        },
+        {
+          "name": "privateIdentityForThreeRoles",
+          "skipped": false
+        },
+        {
+          "name": "avatarIsNormalizedReplacedAndPrivate",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "TicketQueryTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "methods": [
+        {
+          "name": "performance",
+          "skipped": true
+        },
+        {
+          "name": "detail",
+          "skipped": false
+        },
+        {
+          "name": "list",
+          "skipped": false
+        },
+        {
+          "name": "history",
+          "skipped": false
+        },
+        {
+          "name": "activeAndHistoryPartitionBeforePaging",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "AuthControllerTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "wrongPasswordReturns40101",
+          "skipped": false
+        },
+        {
+          "name": "loginAndMe",
+          "skipped": false
+        },
+        {
+          "name": "tokenMissingFromAllowlistIsRejected",
+          "skipped": false
+        },
+        {
+          "name": "firstLoginIsRestrictedToPasswordChange",
+          "skipped": false
+        },
+        {
+          "name": "logoutReturnsUnifiedResponse",
+          "skipped": false
+        },
+        {
+          "name": "nonAdminCannotAccessAdminApi(String)[1]",
+          "skipped": false
+        },
+        {
+          "name": "nonAdminCannotAccessAdminApi(String)[2]",
+          "skipped": false
+        },
+        {
+          "name": "roleGetsOwnPermissionsAndDataScope(String, DataScope, List)[1]",
+          "skipped": false
+        },
+        {
+          "name": "roleGetsOwnPermissionsAndDataScope(String, DataScope, List)[2]",
+          "skipped": false
+        },
+        {
+          "name": "roleGetsOwnPermissionsAndDataScope(String, DataScope, List)[3]",
+          "skipped": false
+        },
+        {
+          "name": "changePasswordInvalidatesOldPassword",
+          "skipped": false
+        },
+        {
+          "name": "loginStoresTokenInAllowlist",
+          "skipped": false
+        },
+        {
+          "name": "adminIsNotForbiddenFromAdminArea",
+          "skipped": false
+        },
+        {
+          "name": "logoutRemovesTokenFromAllowlist",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "LocalDemoSeedRunnerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "acceptsOnlyLocalRepairMysql",
+          "skipped": false
+        },
+        {
+          "name": "requiresAnExplicitRuleForEachSuccessfulMigration",
+          "skipped": false
+        },
+        {
+          "name": "noMarkerNoRulesAcrossSupportedWorkingDirectories",
+          "skipped": false
+        },
+        {
+          "name": "repositoryRulesCoverMigrations",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "suite": "ArchitectureTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "name": "controllerLayer",
+          "skipped": false
+        },
+        {
+          "name": "serviceLayer",
+          "skipped": false
+        },
+        {
+          "name": "mapperLayer",
+          "skipped": false
+        },
+        {
+          "name": "entityLayer",
+          "skipped": false
+        },
+        {
+          "name": "filterLayer",
+          "skipped": false
+        },
+        {
+          "name": "configLayer",
+          "skipped": false
+        },
+        {
+          "name": "utilLayer",
+          "skipped": false
+        },
+        {
+          "name": "commonLayer",
+          "skipped": false
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-server/src/main/java/edu/campus/repair/common/dto/CurrentUser.java",
+      "sha256": "d1845a826fb7f0462228d207bebe05f4ff86123cfef73fab9c4796ae3c58afa4"
+    },
+    {
+      "path": "repair-server/src/test/java/edu/campus/repair/controller/AuthControllerTest.java",
+      "sha256": "f911ad9454b2fc7506d0da7935615f93c295f6f5911c7337c63db8ea7d0ecb9b"
+    },
+    {
+      "path": "repair-server/src/main/resources/db/migration/V15__self_profile.sql",
+      "sha256": "ed6dc99e73ab1ee279325814972eb8295bb452161e95d8a4f6c253f3b55e4482"
+    }
+  ]
+}

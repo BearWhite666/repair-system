@@ -1,0 +1,136 @@
+{
+  "feature": "users",
+  "status": "PASS",
+  "recordedAt": "2026-12-27T11:50:58.773749+00:00",
+  "scope": "V12 source revision with V11 capability absent and existing V10 compatibility; synthetic browser tests only, not deployment or new user acceptance",
+  "oldTechnicalSnapshot": ".BearWhite/sdlc-workflow/build/archive/users/证据/P1-V12前-UI验收.json",
+  "oldTechnicalSnapshotSha256": "061868deaa099b0c3bb7d89785732038cd5ee59c898a397ab41b9c3899edbded",
+  "oldTechnicalMarkdown": ".BearWhite/sdlc-workflow/build/archive/users/证据/P1-V12前-UI验收.md",
+  "oldTechnicalMarkdownSha256": "771afa4f7b082ffe08cddc9b7f7e7c66bceb235c819463e24bd6257e097dc2d4",
+  "changedSources": [
+    {
+      "path": "repair-web/src/icons.ts",
+      "before": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2",
+      "after": "1e3a06f49f53265dd0b8374c298f400d844ea7de84c04dc8bbe9535b5b81d2fa"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "before": "ed7bc15613f2586b42f78858cb2befeda9110887473891ccc92ec2dbc9d29b01",
+      "after": "e911400264b94420e699529af6c1f1ee16304cfd72dbfdecd85a0533ed782378"
+    },
+    {
+      "path": "docs/pending-specs/NoticeList.md",
+      "before": "5eb625b60829995e2b8afbc887bb4319b848b55762ba1d3e33948c82d09baaaf",
+      "after": "f9751780a6d7af19cf611142a3f54114bd6baa5f0e8f5d0aaf00a48f84a3ad24"
+    },
+    {
+      "path": "repair-web/src/components/NotificationCenter.vue",
+      "before": "b3582e3111bb435b1461782977f85fa236cd17171aed451dd18e1dae052b8c7a",
+      "after": "8bbb50b8cd61e52bd87062eb23c07950b7168fd1662fec60b9a21974a47a1ee2"
+    },
+    {
+      "path": "docs/pending-specs/NotificationCenter.md",
+      "before": "2414c04e7baaac8b8273bfc1d3a047eecf196d9282386c42554546d6327b9368",
+      "after": "95da6ce859d6185542c01346c573b2e85bcd43c504af4b5d2edc4441305cb8d7"
+    },
+    {
+      "path": "repair-web/src/api/notification.ts",
+      "before": "235cfc3fd97a2f77ff9aaa772a85d8f5dc60b76096e8a3bf1c275f010085e127",
+      "after": "cb55f1a753f8a6ed6ea5f4c3412d76de32be280628873eb56f4cc01fe389caee"
+    },
+    {
+      "path": "repair-web/src/stores/notificationFeed.ts",
+      "before": "2f55a0efe0518ec22d75f7c33b48467eee2765f10f6bcbf4cda4082e694bc614",
+      "after": "bdbb2ae3147782551bfe56dd2dbf41c8cab63e47827c06cf1344f160e778a62f"
+    },
+    {
+      "path": "repair-web/src/stores/notifications.ts",
+      "before": "06fedd9eb96bd594f4bd970f7a567b6cb5ede37e97e7045a3ed8bf6539c8de84",
+      "after": "454e0dcce0d24342696800eb398410fe82ec643dc6a009abe4c2b1e7dac03c0d"
+    }
+  ],
+  "allCurrentSourceFingerprintsMatch": true,
+  "reuseAstEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/ui-reuse-evidence.json",
+  "runtimeSourceStableDuringExecution": true,
+  "documentationFinalizedDuringExecution": [
+    "docs/pending-specs/NoticeList.md",
+    "docs/pending-specs/NotificationCenter.md"
+  ],
+  "iconExactInverseVerified": {
+    "before": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2",
+    "reverseHash": "f863379b8d5f0cf03304a69b2e604c7aed6117db248c77bd605542dbdddc54e2",
+    "removedOnly": [
+      "import trash from '@iconify-icons/ph/trash'",
+      "  trash,"
+    ]
+  },
+  "standardScreens": 101,
+  "extra320Screens": 0,
+  "replacedVisibleModalScreens": 0,
+  "preservedScreens": 101,
+  "oldAndNewPngActualWidthAndShaChecked": true,
+  "retainedBoundary": "V12 only opt-in when feed advertises dismissalEnabled:true/readCount; without capability, current shared component retains mark/read/import and hides deletion. Unaffected historical state images retained because route, page, roles, token styles, layouts and old runtime source fingerprint (other than these six) unchanged; two candidate specification documents were finalized while tests ran, no runtime drift. Old user acceptance/history untouched.",
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-compat.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/ui-reuse-evidence.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/old-users.json"
+  ],
+  "v11TargetCases": [
+    {
+      "route": "/admin/users",
+      "width": 1440,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-1440-open.png",
+          "sha256": "3c25ad263b93a6e87bf4469859414829654731d62aa0be2ed2b0396680bd9a36"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-1440-read.png",
+          "sha256": "1a0e11f2b3b9eece82b1d9fa12366420d5f759f498747d9cc05f164066941a1e"
+        }
+      ]
+    },
+    {
+      "route": "/admin/users",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-390-open.png",
+          "sha256": "7e7caa8d85fd1a42fbd4bd82e7ce1ec7f837828c31412645d0865123ba753295"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-390-read.png",
+          "sha256": "4e2a04a58382a304530df5c37c7481567f647a80e4bb7b721620e63648480b9c"
+        }
+      ]
+    },
+    {
+      "route": "/admin/users/import",
+      "width": 390,
+      "pass": true,
+      "captures": [
+        {
+          "stage": "open",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-import-390-open.png",
+          "sha256": "53eb1504424a4fb569e5fda0d2aff73a5fc2067f8bc4b1972647bf662801bfca"
+        },
+        {
+          "stage": "read",
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-V12历史通知兼容复验/v11-screens/admin-users-import-390-read.png",
+          "sha256": "5a0e9a95da20525e106be85ea684dc5d800710e345db9f37e24d086e18a28bba"
+        }
+      ]
+    }
+  ],
+  "newUserAcceptance": false
+}

@@ -175,6 +175,9 @@ CREATE TABLE ticket (
     overdue BOOLEAN NOT NULL DEFAULT FALSE,
     assignee_id BIGINT,
     completed_at DATETIME(3),
+    repair_completed_at DATETIME(3),
+    confirmation_due_at DATETIME(3),
+    confirmation_method VARCHAR(8),
     FOREIGN KEY (assignee_id) REFERENCES user_account(id),
     request_key VARCHAR(64),
     request_hash CHAR(64),
@@ -185,12 +188,13 @@ CREATE TABLE ticket (
 );
 CREATE INDEX idx_ticket_reporter_time ON ticket(reporter_id, created_at);
 CREATE INDEX idx_ticket_category ON ticket(category_id);
+CREATE INDEX idx_ticket_confirmation_due ON ticket(status, confirmation_due_at, id);
 
 CREATE TABLE ticket_log (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     ticket_id BIGINT NOT NULL,
-    actor_id BIGINT NOT NULL,
-    action VARCHAR(24) NOT NULL,
+    actor_id BIGINT NULL,
+    action VARCHAR(32) NOT NULL,
     actor_role VARCHAR(24) NOT NULL DEFAULT 'REPORTER',
     from_status VARCHAR(24),
     to_status VARCHAR(24) NOT NULL,
@@ -227,3 +231,270 @@ CREATE TABLE ticket_collaborator (
 );
 CREATE INDEX idx_collaborator_worker ON ticket_collaborator(worker_id, ticket_id);
 CREATE INDEX idx_ticket_reporter_page ON ticket(reporter_id, created_at DESC, id DESC);
+
+ALTER TABLE ticket_log ADD CONSTRAINT ck_ticket_log_actor CHECK (
+    (actor_role = 'SYSTEM' AND actor_id IS NULL) OR (actor_role <> 'SYSTEM' AND actor_id IS NOT NULL)
+);
+CREATE INDEX idx_ticket_dispatch_queue ON ticket(status, priority, created_at, id);
+CREATE INDEX idx_ticket_worker_load ON ticket(assignee_id, status);
+
+CREATE TABLE dispatch_worker_profile (
+    worker_id BIGINT PRIMARY KEY,
+    on_duty BOOLEAN NOT NULL DEFAULT FALSE,
+    duty_changed_at TIMESTAMP(3),
+    max_load INT NOT NULL DEFAULT 5 CHECK (max_load BETWEEN 1 AND 100),
+    version INT NOT NULL DEFAULT 0,
+    historical_rating DECIMAL(3,2) CHECK (historical_rating BETWEEN 1 AND 5),
+    FOREIGN KEY (worker_id) REFERENCES user_account(id)
+);
+CREATE TABLE dispatch_worker_skill (
+    worker_id BIGINT NOT NULL,
+    category_id BIGINT NOT NULL,
+    PRIMARY KEY (worker_id, category_id),
+    FOREIGN KEY (worker_id) REFERENCES dispatch_worker_profile(worker_id),
+    FOREIGN KEY (category_id) REFERENCES category(id)
+);
+CREATE INDEX idx_dispatch_skill ON dispatch_worker_skill(category_id, worker_id);
+CREATE TABLE dispatch_worker_building (
+    worker_id BIGINT NOT NULL,
+    building_code VARCHAR(64) NOT NULL,
+    PRIMARY KEY (worker_id, building_code),
+    FOREIGN KEY (worker_id) REFERENCES dispatch_worker_profile(worker_id),
+    FOREIGN KEY (building_code) REFERENCES user_building_option(building_code)
+);
+CREATE TABLE dispatch_job (
+    ticket_id BIGINT PRIMARY KEY,
+    state VARCHAR(24) NOT NULL,
+    attempts INT NOT NULL DEFAULT 0,
+    available_at TIMESTAMP(3) NOT NULL,
+    reason VARCHAR(32),
+    FOREIGN KEY (ticket_id) REFERENCES ticket(id)
+);
+CREATE INDEX idx_dispatch_job_due ON dispatch_job(state, available_at, ticket_id);
+CREATE TABLE dispatch_record (
+    ticket_id BIGINT NOT NULL,
+    ticket_version INT NOT NULL,
+    worker_id BIGINT NOT NULL,
+    mode VARCHAR(12) NOT NULL,
+    actor_id BIGINT,
+    rule_version VARCHAR(16) NOT NULL,
+    score DECIMAL(9,5) NOT NULL,
+    reason VARCHAR(500) NOT NULL,
+    created_at TIMESTAMP(3) NOT NULL,
+    trace_id VARCHAR(64) NOT NULL,
+    PRIMARY KEY (ticket_id, ticket_version),
+    FOREIGN KEY (ticket_id) REFERENCES ticket(id),
+    FOREIGN KEY (worker_id) REFERENCES user_account(id),
+    FOREIGN KEY (actor_id) REFERENCES user_account(id)
+);
+CREATE INDEX idx_dispatch_worker_latest ON dispatch_record(worker_id, created_at);
+CREATE TABLE dispatch_event (
+    event_key VARCHAR(96) NOT NULL,
+    receiver_user_id BIGINT NOT NULL,
+    ticket_id BIGINT NOT NULL,
+    event_type VARCHAR(32) NOT NULL,
+    state VARCHAR(20) NOT NULL,
+    attempts INT NOT NULL DEFAULT 0,
+    available_at TIMESTAMP(3) NOT NULL,
+    created_at TIMESTAMP(3) NOT NULL,
+    PRIMARY KEY (event_key, receiver_user_id),
+    FOREIGN KEY (receiver_user_id) REFERENCES user_account(id),
+    FOREIGN KEY (ticket_id) REFERENCES ticket(id)
+);
+CREATE INDEX idx_dispatch_event_due ON dispatch_event(state, available_at);
+CREATE TABLE notification (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    receiver_user_id BIGINT NOT NULL,
+    ticket_id BIGINT NOT NULL,
+    event_key VARCHAR(96) NOT NULL,
+    event_type VARCHAR(32) NOT NULL,
+    created_at TIMESTAMP(3) NOT NULL,
+    read_at TIMESTAMP(3),
+    UNIQUE (receiver_user_id, event_key),
+    FOREIGN KEY (receiver_user_id) REFERENCES user_account(id),
+    FOREIGN KEY (ticket_id) REFERENCES ticket(id)
+);
+CREATE INDEX idx_dispatch_notification_receipt ON notification(receiver_user_id, read_at, id);
+
+ALTER TABLE dispatch_job ADD COLUMN hazard_priority INT NOT NULL DEFAULT 0;
+
+CREATE TABLE emergency_case (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    ticket_id BIGINT NOT NULL,
+    reporter BIGINT NOT NULL,
+    active_key VARCHAR(64),
+    active_ticket BIGINT UNIQUE,
+    phase VARCHAR(20) NOT NULL,
+    summary VARCHAR(500) NOT NULL,
+    primary_id BIGINT NOT NULL,
+    backup_id BIGINT NOT NULL,
+    supervisor BIGINT NOT NULL,
+    owner_id BIGINT NOT NULL,
+    claimed_by BIGINT,
+    escalation INT NOT NULL DEFAULT 0,
+    deadline TIMESTAMP(3) NULL,
+    created_at TIMESTAMP(3) NOT NULL,
+    version INT NOT NULL DEFAULT 0,
+    UNIQUE(reporter,active_key)
+);
+CREATE INDEX idx_emergency_due ON emergency_case(phase,deadline,id);
+CREATE INDEX idx_emergency_rate ON emergency_case(reporter,created_at);
+
+CREATE TABLE emergency_report (
+    reporter BIGINT NOT NULL,
+    request_key VARCHAR(64) NOT NULL,
+    case_id BIGINT NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    description VARCHAR(1000) NOT NULL,
+    created_at TIMESTAMP(3) NOT NULL,
+    PRIMARY KEY(reporter,request_key)
+);
+CREATE INDEX idx_emergency_reports ON emergency_report(case_id,created_at);
+
+CREATE TABLE emergency_report_attachment (
+    reporter BIGINT NOT NULL,
+    request_key VARCHAR(64) NOT NULL,
+    attachment_id BIGINT NOT NULL,
+    photo_position INT NOT NULL CHECK (photo_position BETWEEN 0 AND 2),
+    PRIMARY KEY (reporter, request_key, photo_position),
+    UNIQUE (attachment_id),
+    FOREIGN KEY (reporter, request_key) REFERENCES emergency_report(reporter, request_key),
+    FOREIGN KEY (attachment_id) REFERENCES file_attachment(id)
+);
+
+CREATE TABLE emergency_log (
+    case_id BIGINT NOT NULL,
+    version INT NOT NULL,
+    actor BIGINT,
+    previous_phase VARCHAR(20),
+    phase VARCHAR(20) NOT NULL,
+    action VARCHAR(30) NOT NULL,
+    reason VARCHAR(300) NOT NULL,
+    created_at TIMESTAMP(3) NOT NULL,
+    PRIMARY KEY(case_id,version)
+);
+
+CREATE TABLE emergency_sim_inbox (
+    case_id BIGINT NOT NULL,
+    version INT NOT NULL,
+    recipient BIGINT NOT NULL,
+    kind VARCHAR(30) NOT NULL,
+    created_at TIMESTAMP(3) NOT NULL,
+    PRIMARY KEY(case_id,version,recipient,kind)
+);
+
+CREATE TABLE emergency_duty_guard (
+    id INT PRIMARY KEY CHECK (id = 1)
+);
+INSERT INTO emergency_duty_guard(id) VALUES (1);
+
+CREATE TABLE emergency_duty_shift (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    days_mask INT NOT NULL CHECK (days_mask BETWEEN 1 AND 127),
+    start_minute INT NOT NULL CHECK (start_minute BETWEEN 0 AND 1439),
+    end_minute INT NOT NULL CHECK (end_minute BETWEEN 0 AND 1439),
+    primary_id BIGINT NOT NULL,
+    backup_id BIGINT NOT NULL,
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    version INT NOT NULL DEFAULT 0,
+    updated_by BIGINT NOT NULL,
+    updated_at TIMESTAMP(3) NOT NULL,
+    CHECK (primary_id <> backup_id),
+    CHECK (start_minute <> end_minute)
+);
+CREATE INDEX idx_emergency_shift_enabled ON emergency_duty_shift(enabled,id);
+
+ALTER TABLE emergency_case ALTER COLUMN primary_id SET NULL;
+ALTER TABLE emergency_case ALTER COLUMN backup_id SET NULL;
+ALTER TABLE emergency_case ALTER COLUMN supervisor SET NULL;
+ALTER TABLE emergency_case ALTER COLUMN owner_id SET NULL;
+ALTER TABLE emergency_case ADD COLUMN workflow_mode VARCHAR(12) NOT NULL DEFAULT 'SIMULATION';
+ALTER TABLE emergency_case ADD COLUMN duty_state VARCHAR(20) NOT NULL DEFAULT 'LEGACY';
+ALTER TABLE emergency_case ADD COLUMN shift_id BIGINT NULL;
+ALTER TABLE emergency_case ADD COLUMN shift_version INT NULL;
+ALTER TABLE emergency_case ADD COLUMN shift_start TIMESTAMP(3) NULL;
+ALTER TABLE emergency_case ADD COLUMN routing_generation INT NOT NULL DEFAULT 0;
+ALTER TABLE emergency_case ADD COLUMN route_claim_token VARCHAR(64) NULL;
+ALTER TABLE emergency_case ADD COLUMN route_lease_until TIMESTAMP(3) NULL;
+ALTER TABLE emergency_case ADD COLUMN reminder_at TIMESTAMP(3) NULL;
+ALTER TABLE emergency_case ADD COLUMN reminder_number INT NOT NULL DEFAULT 0;
+CREATE INDEX idx_emergency_production_due ON emergency_case(workflow_mode,phase,deadline,id);
+CREATE INDEX idx_emergency_production_reminder ON emergency_case(workflow_mode,duty_state,reminder_at,id);
+
+ALTER TABLE dispatch_event ADD COLUMN emergency_case_id BIGINT NULL;
+ALTER TABLE notification ADD COLUMN emergency_case_id BIGINT NULL;
+
+-- V11 通知前端快照、版本与可靠落箱的 H2 隔离测试等价结构。
+ALTER TABLE dispatch_event ADD COLUMN lease_owner VARCHAR(96);
+ALTER TABLE dispatch_event ADD COLUMN lease_token VARCHAR(36);
+ALTER TABLE dispatch_event ADD COLUMN lease_until TIMESTAMP(3);
+ALTER TABLE dispatch_event ADD COLUMN published_at TIMESTAMP(3);
+ALTER TABLE dispatch_event ADD COLUMN failure_code VARCHAR(48);
+ALTER TABLE dispatch_event ADD COLUMN schema_version SMALLINT NOT NULL DEFAULT 1;
+CREATE INDEX idx_dispatch_event_lease ON dispatch_event(state,lease_until);
+CREATE INDEX idx_dispatch_event_published ON dispatch_event(state,published_at);
+ALTER TABLE notification ADD COLUMN created_seq BIGINT NOT NULL;
+CREATE UNIQUE INDEX uq_notification_receiver_seq ON notification(receiver_user_id,created_seq);
+CREATE TABLE notification_feed_state (
+    receiver_user_id BIGINT PRIMARY KEY,
+    current_rev BIGINT NOT NULL DEFAULT 0,
+    FOREIGN KEY (receiver_user_id) REFERENCES user_account(id) ON DELETE CASCADE
+);
+CREATE TABLE notification_change (
+    receiver_user_id BIGINT NOT NULL,
+    revision BIGINT NOT NULL,
+    kind VARCHAR(16) NOT NULL,
+    notice_id BIGINT,
+    read_through_seq BIGINT,
+    created_at TIMESTAMP(3) NOT NULL,
+    PRIMARY KEY (receiver_user_id,revision),
+    FOREIGN KEY (receiver_user_id) REFERENCES notification_feed_state(receiver_user_id) ON DELETE CASCADE
+);
+CREATE INDEX idx_notification_change_created ON notification_change(created_at);
+
+-- V12 个人已读通知隐去及代际保护的 H2 等价结构。
+ALTER TABLE notification ADD COLUMN read_seq BIGINT;
+ALTER TABLE notification ADD COLUMN deleted_at TIMESTAMP(3);
+ALTER TABLE notification ADD COLUMN deleted_seq BIGINT;
+CREATE INDEX idx_notification_receiver_cleanup ON notification(receiver_user_id,read_seq,created_seq);
+ALTER TABLE notification_change ADD COLUMN hidden_created_seq BIGINT;
+
+-- 仅新增工单通信及每人会话游标，既有通知、工单、附件不回填假数据。
+CREATE TABLE ticket_chat_message (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    ticket_id BIGINT NOT NULL,
+    sender_id BIGINT NOT NULL,
+    sender_role VARCHAR(16) NOT NULL,
+    client_message_id VARCHAR(64) NOT NULL,
+    body VARCHAR(500),
+    attachment_id BIGINT,
+    created_at TIMESTAMP(3) NOT NULL,
+    UNIQUE (ticket_id,sender_id,client_message_id),
+    UNIQUE (attachment_id),
+    CHECK (body IS NOT NULL OR attachment_id IS NOT NULL),
+    CHECK (sender_role IN ('REPORTER','WORKER'))
+);
+CREATE INDEX idx_chat_ticket_message ON ticket_chat_message(ticket_id,id);
+
+CREATE TABLE ticket_chat_read (
+    ticket_id BIGINT NOT NULL,
+    user_id BIGINT NOT NULL,
+    last_read_id BIGINT NOT NULL,
+    PRIMARY KEY (ticket_id,user_id)
+);
+
+-- 每轮维修完成的可选说明与现场照片，只引用真实的完成日志。
+ALTER TABLE ticket_log ADD COLUMN repair_note VARCHAR(500) NULL;
+ALTER TABLE file_attachment ADD COLUMN repair_log_id BIGINT NULL;
+ALTER TABLE file_attachment ADD COLUMN repair_version INT NULL;
+CREATE INDEX idx_file_repair_log ON file_attachment(repair_log_id);
+
+ALTER TABLE user_profile ADD COLUMN email VARCHAR(254) NULL;
+
+CREATE TABLE profile_avatar (
+    user_id BIGINT PRIMARY KEY,
+    mime VARCHAR(16) NOT NULL,
+    content MEDIUMBLOB NOT NULL,
+    CONSTRAINT fk_profile_avatar_profile FOREIGN KEY (user_id) REFERENCES user_profile(user_id) ON DELETE CASCADE,
+    CONSTRAINT ck_profile_avatar_mime CHECK (mime IN ('image/jpeg','image/png'))
+);

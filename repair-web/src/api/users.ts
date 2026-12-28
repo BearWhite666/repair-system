@@ -69,6 +69,7 @@ export interface Job {
   failed: number
   unprocessed: number
   traceId: string
+  createdAt?: string | null
 }
 
 export interface ImportRow {

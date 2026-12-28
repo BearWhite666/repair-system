@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "sourceManifestSHA": "771407128fdfdd192bee7f3ded0a71be2aba5c03e962737156ea1b80457cf00c",
+  "jarSHA": "be2fc9e58a9915bce20babd3e9e5aa7bab05ef122c5d7db52f920445fc5b71fd",
+  "groups": [
+    {
+      "name": "scope, invalid uploads, cross-user/ticket/expired/legacy image and duplicate rollback",
+      "status": "PASS",
+      "detail": {
+        "invalidAttempts": 7,
+        "allTicketLogPhotoOutboxUnchanged": true
+      }
+    },
+    {
+      "name": "first round, exact replay and full evidence comparison",
+      "status": "PASS",
+      "detail": {
+        "repairLog": 21,
+        "firstPhoto": "97283",
+        "sameTimelineProjection": true,
+        "partialDifferentReplay409": true,
+        "legacyReplayCompatible": true
+      }
+    },
+    {
+      "name": "real rework and isolated second completion round, historical worker revocation",
+      "status": "PASS",
+      "detail": {
+        "twoEvidenceRounds": true,
+        "oldRoundTempRejected": true,
+        "oldBoundPhotoRejected": true,
+        "originalLogsRemain": true
+      }
+    },
+    {
+      "name": "old client completion compatible",
+      "status": "PASS",
+      "detail": {
+        "newFieldsAbsent": true,
+        "oneCompleteLog": true
+      }
+    },
+    {
+      "name": "real danger clear vs follow-up and failed evidence rollback",
+      "status": "PASS",
+      "detail": {
+        "trueCaseResolved": true,
+        "falseCaseRemainsAlert": true,
+        "invalidEvidenceRollback": true
+      }
+    }
+  ],
+  "syntheticOnly": true,
+  "directModeNoProductionMQ": true,
+  "port": 18201
+}

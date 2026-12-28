@@ -1,0 +1,320 @@
+{
+  "recordedAt": "2026-12-26T16:40:56.954631+00:00",
+  "scope": "用户指出展开区设计不一致后的局部原型纠正，仅真实管理端 mock 前端，不访问真实数据库/模型/通知。原记录主列表及业务保持不变。",
+  "reference": "已批准的匹配依据原型（用户会话），非全页视觉验收。",
+  "command": "playwright test e2e/dispatch.spec.ts -g 紧凑派单历史与单条展开|管理员调度队列与配置|调度双卡共享空状态",
+  "result": "11/11 PASS (35.5s)",
+  "newHistory": 4,
+  "existingDispatch": 4,
+  "existingEmpty": 3,
+  "assertions": [
+    "匹配依据整行浅色底、内层透明，无内缩蓝卡；标题及分数与主标题左对齐，13px/18px",
+    "原始匹配理由白底、1px边框、8px圆角非交互矩形；1440、1100均等宽130×34px、间距32px，文字中心偏差0px，展开高67.5px",
+    "390两行88px、320四行168px；其旧移动宽高不变；无页面或标签横向溢出",
+    "原折叠、展开/收起、单条切换、页签复位、派单队列和空卡保持正常"
+  ],
+  "shots": [
+    {
+      "viewport": 1440,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-collapsed-1440.png",
+      "sha256": "a5d9194a2d31748c7e041a30b090a6814e1868ee7bf893ab490b878649a20106"
+    },
+    {
+      "viewport": 1440,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-expanded-1440.png",
+      "sha256": "8aaa514fba6652b41fcc1c94ea562cc7992c9df33639c6c6869f1ccca5711a2f"
+    },
+    {
+      "viewport": 1100,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-collapsed-1100.png",
+      "sha256": "d70e8f574a7e9a00d4f3810ac5e2a643771fc29fdc81f632d32155501eebed84"
+    },
+    {
+      "viewport": 1100,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-expanded-1100.png",
+      "sha256": "64f3b9a9464fe4eb12f414898c3ffb5c43deb6f094579803b290e6affcc0569a"
+    },
+    {
+      "viewport": 390,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-collapsed-390.png",
+      "sha256": "431d6712397eb885860a4983b10f02258fe4dcd5925df0d713c9516d061fcd89"
+    },
+    {
+      "viewport": 390,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-expanded-390.png",
+      "sha256": "a05cd3dc1d3034f5bd78a5c495042a33cb84d07224e0dcc49cca6dbb0a98afdc"
+    },
+    {
+      "viewport": 320,
+      "state": "collapsed",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-collapsed-320.png",
+      "sha256": "548abc43a5a2482ba86800393d646bf0113d3a0559ff19d25b5607d9a7878739"
+    },
+    {
+      "viewport": 320,
+      "state": "expanded",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-expanded-320.png",
+      "sha256": "11d177ebb256c79923f80b5a6ef6b1625d9721cda4496d4b09edead38574f5bc"
+    }
+  ],
+  "geometry": [
+    {
+      "viewport": 1440,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-expanded-geometry-1440.json",
+      "sha256": "fe3abd070737ac80297ec8fc8010c805b5b28921682ff0c4916b743af4ab3911",
+      "rowHeight": 67.5,
+      "rowWidth": 1095,
+      "rowBackground": "rgb(247, 249, 253)",
+      "headingX": 299,
+      "titleX": 299,
+      "scoreX": 299,
+      "scoreFont": "18px",
+      "tagsX": [
+        459,
+        621,
+        783,
+        945
+      ],
+      "tagsY": [
+        458.75,
+        458.75,
+        458.75,
+        458.75
+      ],
+      "tagWidth": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "tagHeight": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "tagRadius": [
+        "8px",
+        "8px",
+        "8px",
+        "8px"
+      ],
+      "gapsOnSameRow": [
+        32,
+        32,
+        32
+      ],
+      "textCenterDeviation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scrollWidth": 1425
+    },
+    {
+      "viewport": 1100,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-expanded-geometry-1100.json",
+      "sha256": "ececf6d779a800b85b15e12542e285a063c5e397c5e64c8e4d90c9b0b671d50f",
+      "rowHeight": 67.5,
+      "rowWidth": 815,
+      "rowBackground": "rgb(247, 249, 253)",
+      "headingX": 259,
+      "titleX": 259,
+      "scoreX": 259,
+      "scoreFont": "18px",
+      "tagsX": [
+        419,
+        581,
+        743,
+        905
+      ],
+      "tagsY": [
+        438.75,
+        438.75,
+        438.75,
+        438.75
+      ],
+      "tagWidth": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "tagHeight": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "tagRadius": [
+        "8px",
+        "8px",
+        "8px",
+        "8px"
+      ],
+      "gapsOnSameRow": [
+        32,
+        32,
+        32
+      ],
+      "textCenterDeviation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scrollWidth": 1085
+    },
+    {
+      "viewport": 390,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-expanded-geometry-390.json",
+      "sha256": "7bfda7fe8f3c4ea5c3a07a76a330bf0190d578de077ffff169eaca6730a1e8d4",
+      "rowHeight": 88,
+      "rowWidth": 293,
+      "rowBackground": "rgb(247, 249, 253)",
+      "headingX": 81,
+      "titleX": 81,
+      "scoreX": 81,
+      "scoreFont": "18px",
+      "tagsX": [
+        165,
+        243,
+        165,
+        256.90625
+      ],
+      "tagsY": [
+        558,
+        558,
+        598,
+        598
+      ],
+      "tagWidth": [
+        70,
+        83,
+        83.90625,
+        70
+      ],
+      "tagHeight": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "tagRadius": [
+        "8px",
+        "8px",
+        "8px",
+        "8px"
+      ],
+      "gapsOnSameRow": [
+        8,
+        8.0
+      ],
+      "textCenterDeviation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scrollWidth": 375
+    },
+    {
+      "viewport": 320,
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/视觉截图/匹配依据原型复测-20261227-v2/history-expanded-geometry-320.json",
+      "sha256": "da7cb157e22583836f1c23d2c266e2ce7edef6fac5dc873e47abb1c474ae819d",
+      "rowHeight": 168,
+      "rowWidth": 223,
+      "rowBackground": "rgb(247, 249, 253)",
+      "headingX": 81,
+      "titleX": 81,
+      "scoreX": 81,
+      "scoreFont": "18px",
+      "tagsX": [
+        165,
+        165,
+        165,
+        165
+      ],
+      "tagsY": [
+        610,
+        650,
+        690,
+        730
+      ],
+      "tagWidth": [
+        70,
+        83,
+        83.90625,
+        70
+      ],
+      "tagHeight": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "tagRadius": [
+        "8px",
+        "8px",
+        "8px",
+        "8px"
+      ],
+      "gapsOnSameRow": [],
+      "textCenterDeviation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scrollWidth": 305
+    }
+  ],
+  "sources": [
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "d71bdcf821c624b00ba09181e5dbb066171b0155995c80f3a4f65dc4f81ab584"
+    },
+    {
+      "path": "repair-web/e2e/dispatch.spec.ts",
+      "sha256": "5c841c17d44c2adfbf4568586cc2892fd6721bec51fa61928fd9b5198632f150"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "d279328cf543229460ca168524754b145d940acf8f1702894a302b18339be48e"
+    },
+    {
+      "path": "repair-web/src/views/admin/directory.css",
+      "sha256": "39c4900fc51ebbd9ec16cbd50aba864b949112a41a877ad61dbe3f928fbae0fb"
+    }
+  ],
+  "gates": {
+    "format": "PASS",
+    "lint": "PASS",
+    "stylelint": "PASS",
+    "unit": "52/52",
+    "build": "PASS（既有 chunk-size 提示）",
+    "tokens": "35 文件 PASS",
+    "reuse": "现有 archive/category WorkerTasksView 组件清单既有差异",
+    "strictUi": {
+      "exitCode": 1,
+      "summary": "OK 69, GAP 6, WARN 0",
+      "gaps": [
+        "dispatch docs/ui-assets.md",
+        "auth repair-web/src/icons.ts",
+        "category repair-web/src/icons.ts",
+        "progress docs/ui-assets.md",
+        "report repair-web/src/views/user/ReportView.vue",
+        "users repair-web/src/icons.ts"
+      ]
+    }
+  },
+  "reviewRevision": "首轮独立验收发现桌面标签尺寸不等、间距过散；本轮修正130×34px、32px间距、水平居中，移动保持原样，1100追加回归。",
+  "priorEvidence": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/派单匹配依据原型复测-首轮.json"
+}

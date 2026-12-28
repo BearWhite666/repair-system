@@ -97,6 +97,8 @@
 
 基础阶梯保留 `radius-none/sm/md/lg/xl/pill`，依次为 0、6、8、12、16、999。组件级圆角分别为输入框 10、分段底与弹窗按钮 11、身份卡 16、表格 18、弹窗 23。圆形头像、页码和胶囊主按钮使用 pill。选中与悬停沿用原轮廓。
 
+输入框可用 `--bx-shadow-input-autofill` 覆盖浏览器自动填充底色，使其与当前主题的 `--bx-color-field` 一致，保留外层聚焦和校验边框。
+
 目录组件光学对齐：复选框圆角 `radius-checkbox` 4px，状态点 `radius-round` 50%；分段控件内缩 `space-segment-inset` 3px，批量按钮文字间距 `space-action-caption` 5px。`border-checkbox`、`color-bulk-count-bg` 和 `color-status-off` 分别复用辅助文字、分隔线和禁用文字的主题色值，不改浅色或深色的实际显示。
 
 ## 6. 阴影系统

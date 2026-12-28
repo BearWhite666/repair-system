@@ -271,6 +271,7 @@
 | REQ-report-01 | TBL-report-01、TBL-report-02、TBL-report-03 | 表 | build/report/功能设计.md §6 |
 | REQ-file-01 | PKG-file-01 | 包映射 | `架构设计 §2` |
 | REQ-dispatch-01 | PKG-dispatch-01 | 包映射 | `架构设计 §2` |
+| REQ-dispatch-01 | MOD-dispatch-01 | Java 与 Python 隔离险情服务接口 | 接口文档 §5 |
 | REQ-task-01 | PKG-task-01 | 包映射 | `架构设计 §2` |
 | REQ-sla-01 | PKG-sla-01 | 包映射 | `架构设计 §2` |
 | REQ-progress-01 | PKG-progress-01 | 包映射 | `架构设计 §2` |
@@ -347,3 +348,73 @@
 | AC-users-01、AC-users-03、AC-users-05、AC-users-06 | TC-users-S-90 | 用户和导入状态回归 | build/archive/users/证据/UI验收.json |
 
 | REQ-progress-01 | API-progress-01 至 03、TBL-progress-01/02、TC-progress-P-01、I-04、E-02 | 我的工单实现与验证 | build/archive/progress/功能设计.md §3–7、TicketQueryTest、progress.spec.ts |
+
+- REQ-progress-01、REQ-acceptance-01（确认及返工部分）→ build/archive/dispatch/功能设计.md「报修人确认与 15 天自动确认增量」→ TC-dispatch-AC-01～04。评价、投诉、回访未纳入本次验收。
+
+## 2026-12-27 · notification P1 B2 追踪（设计合同，未执行）
+
+| 上游 | 新增/现有追踪 | 目的 | 证据位置 |
+|---|---|---|---|
+| AC-notification-01 | TC-notification-I-01、TC-notification-P-02、TC-notification-S-01 | 新任务、事务与三端跳转 | 测试计划 notification §7；待 B4 |
+| AC-notification-02 | TC-notification-I-02、TC-notification-I-04、TC-notification-S-01 | 逐条及多端未读一致 | 同上 |
+| AC-notification-03 | TC-notification-I-02、TC-notification-I-04 | 快照全读不吞新通知 | 同上 |
+| AC-notification-04 | TC-notification-U-01、TC-notification-I-03、TC-notification-P-02、TC-notification-P-03、TC-notification-P-05 | 投递幂等、失败与迁移 | 同上 |
+| NFR-global-04 | TC-notification-P-04、TC-notification-I-04 | 认证、越权、断线补偿 | 同上 |
+| NFR-global-05 | TC-notification-S-01 | 浏览器视口与共享 UI | 同上 |
+
+P1 只验通知，TC-chat-P-01 的真实会话送达和成员变化、工单图文与返工业务保留后续独立验收；不据基础接口通过而关闭聊天和工单需求。
+
+- B2 实施合同补充：[精确跳转、补报合并与新序号](build/archive/notification/B2合同细化.md)，沿用 TC-notification-S-01、TC-notification-I-04、TC-notification-P-02；不改变 AC 或提高现网权限。
+
+
+### notification · 已读通知软隐藏增量追踪
+
+2026-12-27 19:36:56（UTC+08）经用户确认。仅扩展站内通知本人管理能力，不修改冻结的原 AC 含义，不引入工单/险情删除或清除未读。关联 [B2增量合同](build/archive/notification/B2增量合同-清除已读通知.md)、[测试计划](tests/测试计划.md) 同名章节和 [测试报告](build/archive/notification/测试报告.md)；正式 V12 切换尚无授权，B5本人验收未完成。
+
+| 需求/既有验收 | 增量用例 | 覆盖关系 | 权威记录 |
+|---|---|---|---|
+| REQ-notification-01；AC-notification-02；NFR-global-04 | TC-notification-U-05 | 本人当前代已读单条软隐藏、旧能力兼容、权限边界 | 测试计划 notification B2 已读通知软隐藏增量；测试报告 V12 增量 |
+| REQ-notification-01；AC-notification-03；NFR-global-04 | TC-notification-I-05 | 签名快照全量已读清除、未读/新读/异人保护、重复 | 同上 |
+| REQ-notification-01；AC-notification-02、AC-notification-03、AC-notification-04 | TC-notification-I-06 | 版本序列、原子回滚、HIDDEN多端补偿及审计 | 同上 |
+| REQ-notification-01；AC-notification-04 | TC-notification-P-06 | 新合法补报重开及普通投递幂等区别 | 同上 |
+| REQ-notification-01；AC-notification-02、AC-notification-03、AC-notification-04 | TC-notification-P-07 | V12隔离迁移、旧投影及业务键/数据保护 | 同上 |
+| REQ-notification-01；AC-notification-02、AC-notification-03；NFR-global-04、NFR-global-05 | TC-notification-S-02 | 三角色共享通知、窄屏、确认/失败、两端及旧版本兼容 | 同上 |
+
+
+### notification · 查看成功后标读微增量追踪
+
+用户20:03:29明确查看成功后标读，20:05:57继续；[增量合同](build/archive/notification/B2增量合同-查看后标读.md)、[权威测试计划](tests/测试计划.md) 与[测试报告](build/archive/notification/测试报告.md)同名章节。原历史“查看不标读”为当时范围，不再作为新能力的要求；旧端无能力仍保持原语义。
+
+| 需求/验收 | 测试编号 | 覆盖关系 | 权威记录 |
+|---|---|---|---|
+| REQ-notification-01；AC-notification-02、AC-notification-04；NFR-global-04 | TC-notification-U-06 | 本人代次与权限、安全幂等能力位 | 测试计划 notification 查看成功后标读增量 |
+| REQ-notification-01；AC-notification-02；NFR-global-04 | TC-notification-I-07 | 关联对象真实授权读取成功后标读，失败/导入不标 | 同上 |
+| REQ-notification-01；AC-notification-02、AC-notification-04 | TC-notification-P-08 | 合法补报新代、两端收敛、会话隔离 | 同上 |
+| REQ-notification-01；AC-notification-02；NFR-global-04、NFR-global-05 | TC-notification-S-03 | 三种角色共享通知、旧能力兼容、历史界面回归 | 同上 |
+
+
+### notification · 维修工统一控制台微增量追踪
+
+用户20:29:32确认参考并批准实施；[冻结原合同字节](build/archive/notification/证据/维修工统一控制台/合同原始冻结.txt) §4 第01–06项不改变原件，[活动合同](build/archive/notification/B2增量合同-维修工统一控制台.md)仅规范正式标签，以下为权威测试ID及原项映射。关联[测试计划](tests/测试计划.md) 同名章节与[测试报告](build/archive/notification/测试报告.md)，不增加后端权限或改变旧需求。
+
+| 需求/验收 | 权威测试ID（合同项） | 覆盖关系 | 权威记录 |
+|---|---|---|---|
+| REQ-auth-01、REQ-task-01、REQ-notification-01；AC-notification-02、NFR-global-05 | TC-notification-S-04（01） | 共享实际控制台及唯一通知、旧角色/路由 | 测试计划 notification 维修工统一控制台 |
+| REQ-auth-01、REQ-task-01、REQ-notification-01；NFR-global-04 | TC-notification-S-05（02） | 值班资格与工作区角色上下文、越权拒绝 | 同上 |
+| REQ-task-01、REQ-progress-01、REQ-notification-01；AC-notification-02 | TC-notification-S-06（03） | 双栏与分页/返回、精确对象、状态与旧数据 | 同上 |
+| REQ-task-01、REQ-dispatch-01、REQ-progress-01、REQ-acceptance-01 | TC-notification-S-07（04） | 原普通/险情维修完成及接管/核查、冲突保护 | 同上 |
+| REQ-notification-01；AC-notification-01、AC-notification-02、AC-notification-03、AC-notification-04、NFR-global-04 | TC-notification-S-08（05） | 共享通知能力与精确读代、旧版本/导入权限 | 同上 |
+| REQ-task-01、REQ-notification-01；NFR-global-05 | TC-notification-S-09（06） | 多尺寸/主题真实浏览器、共享布局及历史实测 | 同上 |
+
+### 任务分组与双端进度
+REQ-task-01、REQ-progress-01、NFR-global-05 → [增量设计](build/archive/notification/功能设计.md) → TC-task-E-04 → [双端截图](build/archive/notification/证据/任务分组与双端进度/) 与 [测试报告](build/archive/notification/测试报告.md)。
+
+REQ-progress-01、REQ-task-01 → [返工照片与完工弹窗](build/archive/notification/功能设计.md) → TC-progress-E-03 → RepairEvidenceTest、progress.spec.ts、notification.spec.ts → [测试报告](build/archive/notification/测试报告.md)。
+
+### notification · 紧急现场照片（V16）
+
+AC-file-01、AC-file-02、AC-file-03、NFR-global-04、NFR-global-05 → [功能设计 §5.2、§6.1、§7.5](build/archive/notification/功能设计.md) → TC-file-I-08、TC-file-E-02 → [测试报告 §15](build/archive/notification/测试报告.md)。
+
+### notification · B5 与 B6 归档（2026-12-28）
+
+REQ-notification-01 → [当前功能设计](build/archive/notification/功能设计.md) → [测试报告](build/archive/notification/测试报告.md)和[视觉证据](build/archive/notification/证据/UI验收.json) → [本人确认](build/archive/notification/证据/用户复查-20261228.md) → [功能归档](build/archive/notification/功能归档.md)。

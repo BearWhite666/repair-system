@@ -1,0 +1,1627 @@
+{
+  "feature": "category",
+  "status": "PASS",
+  "scope": "P2 shared component source changes, old V12 without chatEnabled or chatAvailable; isolated synthetic Edge only, no production writes, no personal acceptance expansion",
+  "previousSnapshot": ".BearWhite/sdlc-workflow/build/archive/category/证据/P2工单沟通前-UI验收.json",
+  "previousSnapshotSha256": "f006d17015b8cb8938f783ada7220e7c79a2829681194c0af02cee9bb71e0a36",
+  "previousMarkdown": ".BearWhite/sdlc-workflow/build/archive/category/证据/P2工单沟通前-UI验收.md",
+  "previousMarkdownSha256": "9705a3841ffbe5675e6b357c4ec05327c9b8e6fc031936a19730d95f42b8f43e",
+  "changedSources": [
+    {
+      "path": "docs/ui-assets.md",
+      "before": "b14e53fe42d9be46ffdf83379e83e1bd188fbb2a4cecfcf375b2a1168f157fe8",
+      "after": "634f66f9f96f15dbe4d4688208cb1edb36b72cb2a27b8600fe4593952d30432e"
+    },
+    {
+      "path": "repair-web/src/views/user/UserLayout.vue",
+      "before": "250b50f686fe4bbbf1f26733a2831e528e6ca9c6a6353ebdfb23a1e4dda2f644",
+      "after": "730a9756e8b6d7bf256aca77ba9000bce34755d44852c89b2b12cdcd476dda00"
+    },
+    {
+      "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "before": "34c7f19145bbb3716dec4d0c6a87fbf928a3ed66f7ac838324707d155540ba49",
+      "after": "c420f37b3d688b0972f5938b7408fb76d33466d6e2437872f78b44932248cf4f"
+    },
+    {
+      "path": "docs/pending-specs/UserLayout.md",
+      "before": "ac6bb807e97dd59fbd33161807f7519fb81d52a51ff6d5f049823fd1beac165f",
+      "after": "ff08ea62ac46ebc1710f800c834ffd76b13b24e5af7b3f23fb756701698d479e"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "before": "37e781f09956555eb96cbbb84ec5f66b9494c543abc819e773c341806ad59998",
+      "after": "686900853d804d443b79606bf5908b67e0a284ade9a5559d7816269ec9f39481"
+    },
+    {
+      "path": "repair-web/src/components/NotificationCenter.vue",
+      "before": "d901f938823574d1c1e1c5813403d24ba718256048f7041ac336390b2df2064c",
+      "after": "79be1bd14cbd3d340c662bddcc4874d894ea317a9dcbe0376e299befad128af1"
+    },
+    {
+      "path": "docs/pending-specs/NotificationCenter.md",
+      "before": "08c24f947172da28e7eea49e75ae79eb0d0dcd132f51b9b113def9473e294494",
+      "after": "90912ab5ae8bd65dd8d7f4d6eedac315904eab7524fbaa435674b28917d23449"
+    },
+    {
+      "path": "repair-web/src/api/notification.ts",
+      "before": "9c110a214c2e4019b3ff78741521e446423b10bc1196cd5805edb146470358d9",
+      "after": "0d74967d41f59371e7123d5cda0218ad3e1e6749dabf4fc45cacc0409f3a0859"
+    },
+    {
+      "path": "repair-web/src/stores/notifications.ts",
+      "before": "90d7613e051f9060f3a42bad08f6f8fde98a8345039137bd7d675a82cedb56fe",
+      "after": "3a17a6b679c7a3c3e20e64edcbe084ee42c4b4d2ca0c3c248cf82c16ecf6d505"
+    },
+    {
+      "path": "repair-web/src/components/notificationTargets.ts",
+      "before": "368d77429b13bd2d4e0565388f6b3c38bb865c2a7071f057ac8ca8a285db683c",
+      "after": "94d15bb4a3d517edf0f8497286893f8be0d7eafe4d90a965fbd249cfdf941dd7"
+    },
+    {
+      "path": "repair-web/src/views/user/OrderRow.vue",
+      "before": "594c1f1df26bfa1c170d1307b7b5f078c821798dc279d6f9fd867a0257d7ed7c",
+      "after": "66e3912d9c929c0bd787b8b2ba014535d959245085b1f5f951bbc5d3763d081a"
+    },
+    {
+      "path": "docs/pending-specs/OrderRow.md",
+      "before": "b17c88ed5c4bd85d6ae946db3474acc24255dbf3e3503f1aa8916fb1493ce4f7",
+      "after": "dc51cf9476a94a1c589db4453e906e45f473e026472a77865f0ea3c9b800e568"
+    }
+  ],
+  "addedSources": [
+    {
+      "path": "repair-web/src/components/TicketInformation.vue",
+      "sha256": "ebc9e77a845f8dd5753d17d44e03818c97d24d84583bad25cd9c48e8e30dc936"
+    },
+    {
+      "path": "docs/pending-specs/TicketInformation.md",
+      "sha256": "2208bbe8009bf2f632fdaf4ade72fd4920bad7e9e5c976e8beb7c1d21bec79d1"
+    },
+    {
+      "path": "repair-web/src/components/TicketTimeline.vue",
+      "sha256": "1111b5c851bf7a7d9889193135ea0d8ae13532451c698e5ef1858b336552579a"
+    },
+    {
+      "path": "docs/pending-specs/TicketTimeline.md",
+      "sha256": "bc860cb57422dd5fc902dd099dbb975b8b12fcdf79b44a5d524e0751dc318a53"
+    },
+    {
+      "path": "repair-web/src/components/TicketChatEntry.vue",
+      "sha256": "57cb9dad0669651e62f8093e09da12731f44920ddf7c3f4ecb246186f5f82ec9"
+    },
+    {
+      "path": "docs/pending-specs/TicketChatEntry.md",
+      "sha256": "25471c727ac9374febb7e0de0c0c9900d771b847d10a4a4771cf61cac63a9dc2"
+    },
+    {
+      "path": "repair-web/src/components/TicketChatPanel.vue",
+      "sha256": "f435f7c1b984ce1e85a9e687a4ba80fb3248f8e17af6b0855bfa1668ea9e34e8"
+    },
+    {
+      "path": "docs/pending-specs/TicketChatPanel.md",
+      "sha256": "345406b544549037ac83b74453323ec656bb67618e5ac363d57ab0871a23f446"
+    },
+    {
+      "path": "repair-web/src/components/PrivateTicketImage.vue",
+      "sha256": "edfdddc438d78f6e46d556a7d925aac1408d64b87012da403d48f0be95c58ae0"
+    },
+    {
+      "path": "docs/pending-specs/PrivateTicketImage.md",
+      "sha256": "bdde7dfee80f876d17e265bb7f8e88bca2103e7dd1ae2d0562098457213c088d"
+    },
+    {
+      "path": "repair-web/src/stores/chat.ts",
+      "sha256": "35cf179d4ed5b9de051e7deadbd496f68b1cb1135c142d38f0fe2fc1b1d9af8f"
+    },
+    {
+      "path": "repair-web/src/api/chat.ts",
+      "sha256": "03488cc81a6bf49cb63427a11ec1bc5ae4c37dc683d9422d09ff86ecb6247a67"
+    }
+  ],
+  "sameStateFreshScreenshotReferences": [
+    {
+      "route": "/admin/categories",
+      "state": "default",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-default-1440.png",
+        "sha256": "eb10e873e9359d7a63b1d9b5b4fddeba0b005c9faf692421670cae7acb62b5ed"
+      },
+      "after": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-default-1440.png",
+        "sha256": "eb10e873e9359d7a63b1d9b5b4fddeba0b005c9faf692421670cae7acb62b5ed"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "default",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-default-768.png",
+        "sha256": "88be85e420f2f59b8b9da82104d138ab33f303d59c99bca708aebf39b9868b27"
+      },
+      "after": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-default-768.png",
+        "sha256": "88be85e420f2f59b8b9da82104d138ab33f303d59c99bca708aebf39b9868b27"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "default",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-default-390.png",
+        "sha256": "fd7c6c71608cdf9caffb2497a260ee39e2795b1b098d9931d63f1b0aa3a77317"
+      },
+      "after": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-default-390.png",
+        "sha256": "fd7c6c71608cdf9caffb2497a260ee39e2795b1b098d9931d63f1b0aa3a77317"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "conflict",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "conflict",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-conflict-1440.png",
+        "sha256": "d096f182dc24d192803a4dedcf35d7b49d5b67374c6a4985d6b38c168e1803ab"
+      },
+      "after": {
+        "state": "conflict",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-conflict-1440.png",
+        "sha256": "568780bf071a6482dfee4062e5ae99fcef0efdedcdeb06db0b958d6f3f23c811"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "conflict",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "conflict",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-conflict-768.png",
+        "sha256": "66d05b77075f4eef717a5ff40bd536e1edc610a11153f2a8c273ddd1ffb6b6b7"
+      },
+      "after": {
+        "state": "conflict",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-conflict-768.png",
+        "sha256": "66d05b77075f4eef717a5ff40bd536e1edc610a11153f2a8c273ddd1ffb6b6b7"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "conflict",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "conflict",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-conflict-390.png",
+        "sha256": "10c9b2c305fb57414bbda8d8021276440e3b84a40df4fc2c589ef078f202494e"
+      },
+      "after": {
+        "state": "conflict",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-conflict-390.png",
+        "sha256": "10c9b2c305fb57414bbda8d8021276440e3b84a40df4fc2c589ef078f202494e"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "create",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "create",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-create-1440.png",
+        "sha256": "408281c03374c011e9d07b2d62bc1dddad4c4ade2e654a986543dce3ac129858"
+      },
+      "after": {
+        "state": "create",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-create-1440.png",
+        "sha256": "408281c03374c011e9d07b2d62bc1dddad4c4ade2e654a986543dce3ac129858"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "create",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "create",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-create-768.png",
+        "sha256": "bcc57117008db1da19a4954bfb20c6a9d7ad7ae1b4c09c4997708706876c3381"
+      },
+      "after": {
+        "state": "create",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-create-768.png",
+        "sha256": "bcc57117008db1da19a4954bfb20c6a9d7ad7ae1b4c09c4997708706876c3381"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "create",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "create",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-create-390.png",
+        "sha256": "2f8eca79cbc8aadaa42ad66076bcc5f30e3e7462da3cad263a5166bd659f9e8d"
+      },
+      "after": {
+        "state": "create",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-create-390.png",
+        "sha256": "981ab62448d4187eae1761da60806c526d8ccd083d399e1a5605fd0cad216b65"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "delete-confirm",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "delete-confirm",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-delete-confirm-1440.png",
+        "sha256": "9e169a19b8672c03232ebf148279aac80041233f95532503ee1dd9110e957168"
+      },
+      "after": {
+        "state": "delete-confirm",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-delete-confirm-1440.png",
+        "sha256": "9e169a19b8672c03232ebf148279aac80041233f95532503ee1dd9110e957168"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "delete-confirm",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "delete-confirm",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-delete-confirm-768.png",
+        "sha256": "24fcad72163e31c596f5a74b59612efbea00dd6e00b04760318e98937ff48bf6"
+      },
+      "after": {
+        "state": "delete-confirm",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-delete-confirm-768.png",
+        "sha256": "24fcad72163e31c596f5a74b59612efbea00dd6e00b04760318e98937ff48bf6"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "delete-confirm",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "delete-confirm",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-delete-confirm-390.png",
+        "sha256": "b2d8dda67f2c588e065c9b86f284aa99c3cb47f252422fb8d775b9bb32e27bc2"
+      },
+      "after": {
+        "state": "delete-confirm",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-delete-confirm-390.png",
+        "sha256": "b2d8dda67f2c588e065c9b86f284aa99c3cb47f252422fb8d775b9bb32e27bc2"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disable-confirm",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "disable-confirm",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-disable-confirm-1440.png",
+        "sha256": "2b3831fde102e1b0022708ca0efa020e48eaeb6830baca8ddd69c44f1eb51648"
+      },
+      "after": {
+        "state": "disable-confirm",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-disable-confirm-1440.png",
+        "sha256": "2b3831fde102e1b0022708ca0efa020e48eaeb6830baca8ddd69c44f1eb51648"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disable-confirm",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "disable-confirm",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-disable-confirm-768.png",
+        "sha256": "0a577891012b6ed653c797163b0d5e04929e1931c7a4cd10882b12b80ddced50"
+      },
+      "after": {
+        "state": "disable-confirm",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-disable-confirm-768.png",
+        "sha256": "0a577891012b6ed653c797163b0d5e04929e1931c7a4cd10882b12b80ddced50"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disable-confirm",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "disable-confirm",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-disable-confirm-390.png",
+        "sha256": "280db83c9b854bb010b0168bd5173d253f40173dc51899dde1b1058d481c535c"
+      },
+      "after": {
+        "state": "disable-confirm",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-disable-confirm-390.png",
+        "sha256": "280db83c9b854bb010b0168bd5173d253f40173dc51899dde1b1058d481c535c"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disabled",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "disabled",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-disabled-1440.png",
+        "sha256": "96dd5fe82edd65e8ad7ac476410b103bd2df6fbcb406f94e95282bc3ef70c85f"
+      },
+      "after": {
+        "state": "disabled",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-disabled-1440.png",
+        "sha256": "34b42e3fb54628219214abb9eb35cf5a5526408492d9a31a1df7031bf64afb54"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disabled",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "disabled",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-disabled-768.png",
+        "sha256": "8f794777ade42cfc979044c60a11acc92eb380bbcadf42732b0388f19fe8341c"
+      },
+      "after": {
+        "state": "disabled",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-disabled-768.png",
+        "sha256": "8f794777ade42cfc979044c60a11acc92eb380bbcadf42732b0388f19fe8341c"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "disabled",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "disabled",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-disabled-390.png",
+        "sha256": "aee89656a53b733d529762f4be8664d7021aab6f0892bdd2687e5d555107d32c"
+      },
+      "after": {
+        "state": "disabled",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-disabled-390.png",
+        "sha256": "aee89656a53b733d529762f4be8664d7021aab6f0892bdd2687e5d555107d32c"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "duplicate",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "duplicate",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-duplicate-1440.png",
+        "sha256": "7510a05507c558edcd4beb1971ed1d0d2c655ad240b13300a2337d8c3368e2f6"
+      },
+      "after": {
+        "state": "duplicate",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-duplicate-1440.png",
+        "sha256": "312bc653d7dac87c0caf44fa1dff291e6764f6c04facfa1c97b5193f3dd31041"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "duplicate",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "duplicate",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-duplicate-768.png",
+        "sha256": "112af90e9b37ad0f9db38a701081148b9a5beb1be9973c62b7c7814007807fc2"
+      },
+      "after": {
+        "state": "duplicate",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-duplicate-768.png",
+        "sha256": "112af90e9b37ad0f9db38a701081148b9a5beb1be9973c62b7c7814007807fc2"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "duplicate",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "duplicate",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-duplicate-390.png",
+        "sha256": "7d66f412359d46caede463247cdf4513b224c101321b0d151a4aa7b6ae2d4cfa"
+      },
+      "after": {
+        "state": "duplicate",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-duplicate-390.png",
+        "sha256": "7d66f412359d46caede463247cdf4513b224c101321b0d151a4aa7b6ae2d4cfa"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "edit",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "edit",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-edit-1440.png",
+        "sha256": "13bcb8ccda88ad940f2ac793b5976087bbf38602295399fdaeeafc364d7d6f72"
+      },
+      "after": {
+        "state": "edit",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-edit-1440.png",
+        "sha256": "13bcb8ccda88ad940f2ac793b5976087bbf38602295399fdaeeafc364d7d6f72"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "edit",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "edit",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-edit-768.png",
+        "sha256": "fbcc878e8e41208a13202e57ab5b7dfbbb3ce8551c6ed05dd7f99a5df132febc"
+      },
+      "after": {
+        "state": "edit",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-edit-768.png",
+        "sha256": "fbcc878e8e41208a13202e57ab5b7dfbbb3ce8551c6ed05dd7f99a5df132febc"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "edit",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "edit",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-edit-390.png",
+        "sha256": "6cef1f563736659572bb85b1c7267c2d97efa3c187eae532e6c05139d725d6b7"
+      },
+      "after": {
+        "state": "edit",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-edit-390.png",
+        "sha256": "6cef1f563736659572bb85b1c7267c2d97efa3c187eae532e6c05139d725d6b7"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "empty",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "empty",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-empty-1440.png",
+        "sha256": "3386f5c80fdd8c0021d6459024fab478e42d75206e37267d4db494bce14c48bf"
+      },
+      "after": {
+        "state": "empty",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-empty-1440.png",
+        "sha256": "3386f5c80fdd8c0021d6459024fab478e42d75206e37267d4db494bce14c48bf"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "empty",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "empty",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-empty-768.png",
+        "sha256": "da2d4caaa1a417437f16c09791b1ddd74162065b5c874575eec124ceeef81b1b"
+      },
+      "after": {
+        "state": "empty",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-empty-768.png",
+        "sha256": "8efdb418de46b5cf01e8047ee828e5c39f8852188b6a650d44c86ed46d06659e"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "empty",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "empty",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-empty-390.png",
+        "sha256": "295a009979ead48a3cb1dacd46458a70e06292aa82cf14099cbd39080cd6a6ce"
+      },
+      "after": {
+        "state": "empty",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-empty-390.png",
+        "sha256": "295a009979ead48a3cb1dacd46458a70e06292aa82cf14099cbd39080cd6a6ce"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "error",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "error",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-error-1440.png",
+        "sha256": "78170ed70bd7ffa742bcc4de3e0b3d0ee13a082e3dfc7963d7e16d43c9ee991f"
+      },
+      "after": {
+        "state": "error",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-error-1440.png",
+        "sha256": "78170ed70bd7ffa742bcc4de3e0b3d0ee13a082e3dfc7963d7e16d43c9ee991f"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "error",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "error",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-error-768.png",
+        "sha256": "b6cf5eb59682260a5c0b67f42022223f06db39c33cc70dd720c60552ea201c62"
+      },
+      "after": {
+        "state": "error",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-error-768.png",
+        "sha256": "6c47e7e60d7f59b69d5dc890ab01b40461d7cb6c35baad6ab1bf3df287f79a06"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "error",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "error",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-error-390.png",
+        "sha256": "c0c4fc1ea27c65659e8770f1a45f7ebd12ab97b2a7cc7725b48323bae66b0aea"
+      },
+      "after": {
+        "state": "error",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-error-390.png",
+        "sha256": "21ab4dd67606b662c24d0b649ec04f20f92118b5d863b530312dcdb5b53cf1dd"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "forbidden",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "forbidden",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-forbidden-1440.png",
+        "sha256": "e045bcee6fdc5f3e3e08ccbfb74a96d05d3ca6c6e3ec6f05626e7d07fa49468f"
+      },
+      "after": {
+        "state": "forbidden",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-forbidden-1440.png",
+        "sha256": "e045bcee6fdc5f3e3e08ccbfb74a96d05d3ca6c6e3ec6f05626e7d07fa49468f"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "forbidden",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "forbidden",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-forbidden-768.png",
+        "sha256": "464a30db9c20ce7e285070c1999b37920790ce7acd8e9b28e31e2a97c0fb4df6"
+      },
+      "after": {
+        "state": "forbidden",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-forbidden-768.png",
+        "sha256": "83c1d7bcbf805db501a392d3b6ae45ba0c8608a8d60b65e07e7912088b08b121"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "forbidden",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "forbidden",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-forbidden-390.png",
+        "sha256": "cc084917863e13528d7285b31de86f30d8b6ab2dc2a164bc947b3f914b32f5b6"
+      },
+      "after": {
+        "state": "forbidden",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-forbidden-390.png",
+        "sha256": "4b4ef3b927869a54b99047e729f0092963be71045aa500cb8919e2a32d0a0b88"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "keyboard",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "keyboard",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-keyboard-1440.png",
+        "sha256": "1d0b223ca251d5289e33b877f8ea73c2fa3bb6f2748becfc6bf815dee726956f"
+      },
+      "after": {
+        "state": "keyboard",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-keyboard-1440.png",
+        "sha256": "1d0b223ca251d5289e33b877f8ea73c2fa3bb6f2748becfc6bf815dee726956f"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "keyboard",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "keyboard",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-keyboard-768.png",
+        "sha256": "95bd5d363f644ff979a24d3864ef3c19ffe04b392d943f5980d4aa3629082d76"
+      },
+      "after": {
+        "state": "keyboard",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-keyboard-768.png",
+        "sha256": "95bd5d363f644ff979a24d3864ef3c19ffe04b392d943f5980d4aa3629082d76"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "keyboard",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "keyboard",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-keyboard-390.png",
+        "sha256": "e27ff09b8d6561250dec8d539aa1463e292feb10c01b8fceed494b3849e6951b"
+      },
+      "after": {
+        "state": "keyboard",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-keyboard-390.png",
+        "sha256": "e27ff09b8d6561250dec8d539aa1463e292feb10c01b8fceed494b3849e6951b"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "loading",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "loading",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-loading-1440.png",
+        "sha256": "5bff7ca9b98c5631e907035d2f084616a013c2db53388c7059b40ba83385991d"
+      },
+      "after": {
+        "state": "loading",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-loading-1440.png",
+        "sha256": "5bff7ca9b98c5631e907035d2f084616a013c2db53388c7059b40ba83385991d"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "loading",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "loading",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-loading-768.png",
+        "sha256": "84cea05f48d9e920f2521f69d6dcce55b99736024063284ac1cf2d6b6de41d69"
+      },
+      "after": {
+        "state": "loading",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-loading-768.png",
+        "sha256": "84cea05f48d9e920f2521f69d6dcce55b99736024063284ac1cf2d6b6de41d69"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "loading",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "loading",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-loading-390.png",
+        "sha256": "5cdcc8744982b8ef02fb6ff7e06fb82e5e89b881453a7d168e3b1f212c2271f6"
+      },
+      "after": {
+        "state": "loading",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-loading-390.png",
+        "sha256": "5cdcc8744982b8ef02fb6ff7e06fb82e5e89b881453a7d168e3b1f212c2271f6"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "referenced",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "referenced",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-referenced-1440.png",
+        "sha256": "f241d1dd462e08b18940de4d420546812ac2ee5ef1b197feebd3d8c449d19894"
+      },
+      "after": {
+        "state": "referenced",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-referenced-1440.png",
+        "sha256": "f241d1dd462e08b18940de4d420546812ac2ee5ef1b197feebd3d8c449d19894"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "referenced",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "referenced",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-referenced-768.png",
+        "sha256": "8de849dc63ec365e7da9316c94d8c78880863efe291027c6039267ea25e47892"
+      },
+      "after": {
+        "state": "referenced",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-referenced-768.png",
+        "sha256": "8de849dc63ec365e7da9316c94d8c78880863efe291027c6039267ea25e47892"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "referenced",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "referenced",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-referenced-390.png",
+        "sha256": "e6c4251d718e0e3fef8b71f893e9c7faa90418db529209ef3c9133cc98500588"
+      },
+      "after": {
+        "state": "referenced",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-referenced-390.png",
+        "sha256": "e6c4251d718e0e3fef8b71f893e9c7faa90418db529209ef3c9133cc98500588"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "validation",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "validation",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-validation-1440.png",
+        "sha256": "48d319d397c881db83ca107008de11f6f732e08700f723e341226c4e11c304b9"
+      },
+      "after": {
+        "state": "validation",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-validation-1440.png",
+        "sha256": "48d319d397c881db83ca107008de11f6f732e08700f723e341226c4e11c304b9"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "validation",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "validation",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-validation-768.png",
+        "sha256": "9ed1eacab1b18b962cf7fa4b202690c7387193b38aed008533184cf58efd83c5"
+      },
+      "after": {
+        "state": "validation",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-validation-768.png",
+        "sha256": "9ed1eacab1b18b962cf7fa4b202690c7387193b38aed008533184cf58efd83c5"
+      }
+    },
+    {
+      "route": "/admin/categories",
+      "state": "validation",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "validation",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-final-20261227/admin-categories-validation-390.png",
+        "sha256": "65a6d0c244a57ef82a55a16dee4c2d36ae73e4429f5a9b0e1c1f61904bafb5fe"
+      },
+      "after": {
+        "state": "validation",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-20261227/admin-categories-validation-390.png",
+        "sha256": "65a6d0c244a57ef82a55a16dee4c2d36ae73e4429f5a9b0e1c1f61904bafb5fe"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "default",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-tasks-light-1440.png",
+        "sha256": "4a42db3b4a3da48b74e35f60b65fa17248493e8cb2a15acb5c1b7747b2c3181e"
+      },
+      "after": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/dispatch/worker-tasks-1440.png",
+        "sha256": "c74f146d51816df6afce2a482d1f5efc877c41ddd39313932ea7ac2408b106aa"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "default",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-768.png",
+        "sha256": "16ea84a320ee6025437450f1264f39958a8bae8af59f9877340a92da43415273"
+      },
+      "after": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/dispatch/worker-tasks-768.png",
+        "sha256": "938662830ed23bbf6e8b5ad3a671e04ba79e987cb7b59a92b7564e6fa39abe96"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "default",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-list-light-390.png",
+        "sha256": "7fa589ad228d671fed7076a6bb6f34edc9b191830e3230fdc188bd927e498686"
+      },
+      "after": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/dispatch/worker-tasks-390.png",
+        "sha256": "93d1a4651e02f90c898ddf504ff1d3d28926df1315444a4967157b6578693e6b"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "notices",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "notices",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-1440.png",
+        "sha256": "b7c351011456a3222ca87492d2267223bfefdcfaae8861dd71b4c947b110a687"
+      },
+      "after": {
+        "state": "notices",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/dispatch/worker-notices-1440.png",
+        "sha256": "41aa4a5c6764a7d06f6b1b0bf25443c414ccb3ceb5a3dca323d09ef1c9f083fb"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "notices",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "notices",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-768.png",
+        "sha256": "06e63fae33433b1a0c260ceb12054defa98ae4c0f79797e7cf2c99c4ba8c71e4"
+      },
+      "after": {
+        "state": "notices",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/dispatch/worker-notices-768.png",
+        "sha256": "af0d0e6e6dee3c317dad69f7fb6290590aa8570fefa7112ad7354f2c29d720ea"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "notices",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "notices",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-notice-tasks-light-390.png",
+        "sha256": "4657e04e8dadfe8843e5a4539781ffe5b1dd0212e3c3a16c1cc99e732543ae48"
+      },
+      "after": {
+        "state": "notices",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/dispatch/worker-notices-390.png",
+        "sha256": "7b6aa1e5f2554131e45d79ce60f0bf8e9e8e9e26ab785b0bdecee582e09f1a34"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "forbidden",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "forbidden",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-latest-20261227/worker-tasks-forbidden-1440.png",
+        "sha256": "df9b7c84ce86a8c93232bfdef35fb27dd73dfc07202976c350ac58757df24128"
+      },
+      "after": {
+        "state": "forbidden",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/dispatch/worker-tasks-forbidden-1440.png",
+        "sha256": "ef169b8d409d53c334a85ac67cc19cfb639cce0301e3511d80de75c6a2ac535d"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "forbidden",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "forbidden",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-latest-20261227/worker-tasks-forbidden-768.png",
+        "sha256": "0bea4cfb344457ab9162251f15e9458c4b448aee2b0ef85da94497566af1318d"
+      },
+      "after": {
+        "state": "forbidden",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/dispatch/worker-tasks-forbidden-768.png",
+        "sha256": "75d908a9e3ea7f957a2d7d8d0dc133924a2cadec2f883436881ee07b22acfc52"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "forbidden",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "forbidden",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-latest-20261227/worker-tasks-forbidden-390.png",
+        "sha256": "582ad40ff87570524c5093e4e6cb5d2fb6cb8c0f76062b6f25059e4a7a795bc3"
+      },
+      "after": {
+        "state": "forbidden",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/dispatch/worker-tasks-forbidden-390.png",
+        "sha256": "06f105b708140fc5171565cf1c1941ddc8a32f51425c24be7011a277a636c6c7"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "detail-heading-auto-focus",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "detail-heading-auto-focus",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-heading-no-outline-1440.png",
+        "sha256": "58a326a5387d84aca86cb3b4bd57f21f2f79eb423919e0311ad085461d23e604"
+      },
+      "after": {
+        "state": "detail-heading-auto-focus",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/focus-banner/task-heading-no-outline-1440.png",
+        "sha256": "dc470043e37aede75c24720c56464fabc2330a1520707538b16dff42bfc589da"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "detail-heading-auto-focus",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "detail-heading-auto-focus",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-heading-no-outline-390.png",
+        "sha256": "4164f4d043c4e5827ef973cacc697569b52f16b2dc3bcd8f0e0732e6a1175eb8"
+      },
+      "after": {
+        "state": "detail-heading-auto-focus",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/focus-banner/task-heading-no-outline-390.png",
+        "sha256": "a8c3bbb0c1e8b6e3f0817c01627d3df0998831766605e35c3f15940c1407270e"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "detail-action-keyboard-focus",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "detail-action-keyboard-focus",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-button-keyboard-focus-1440.png",
+        "sha256": "9783c0aec37af3249751a90611354f5a04ad9e168ff8d5247e8d23e483799c85"
+      },
+      "after": {
+        "state": "detail-action-keyboard-focus",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/focus-banner/task-button-keyboard-focus-1440.png",
+        "sha256": "5a7cea8094f31686952e1598ecfc2e56ad141302a7f0de486b97a848c30b87c8"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "detail-action-keyboard-focus",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "detail-action-keyboard-focus",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/task-button-keyboard-focus-390.png",
+        "sha256": "03e89034a2c7d0dbd64b403fa48ca2f3a14bc55131cfb96aaaae1ad44ce1ec31"
+      },
+      "after": {
+        "state": "detail-action-keyboard-focus",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/focus-banner/task-button-keyboard-focus-390.png",
+        "sha256": "7d32704367b7e5534f492ae43385e0a2bc215d1b5b106dd0291b35357a6bed8c"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "duty-banner-removed",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "duty-banner-removed",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-without-duty-banner-1440.png",
+        "sha256": "21f70b3c11f31fc6bf021aef4b8b84e4d2a3a5fef31fe23ababfb51388da7283"
+      },
+      "after": {
+        "state": "duty-banner-removed",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/focus-banner/worker-task-without-duty-banner-1440.png",
+        "sha256": "21f70b3c11f31fc6bf021aef4b8b84e4d2a3a5fef31fe23ababfb51388da7283"
+      }
+    },
+    {
+      "route": "/worker/tasks",
+      "state": "duty-banner-removed",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "duty-banner-removed",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/notification/证据/维修工任务页值班横幅移除/视觉截图/worker-task-without-duty-banner-390.png",
+        "sha256": "a33fc6c9f6fd49eb869d029cb46a55c42aa691b9ee64b35e6cda6c4c9a630a4d"
+      },
+      "after": {
+        "state": "duty-banner-removed",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/focus-banner/worker-task-without-duty-banner-390.png",
+        "sha256": "aed0aa0e2c6d8553ca28199d6b5727fe06f1eee84979ac8c03ee39bd5c7aa6d1"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "default",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/default-1440.png",
+        "sha256": "97661cf1fb42844cc9f06f259042839c25cbe09bfd4b4d71a9df27dbd7e304ba"
+      },
+      "after": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/default-1440.png",
+        "sha256": "8f468eebbbbc844c5aabcfbd867a3b3c021f6eee8caf5a41a099d58b7c313c2c"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "default",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/default-768.png",
+        "sha256": "110f321a8305a7664f46bc175a0c3b8b1e091cee000259bf5f8d8a0a8abb5f5c"
+      },
+      "after": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/default-768.png",
+        "sha256": "110f321a8305a7664f46bc175a0c3b8b1e091cee000259bf5f8d8a0a8abb5f5c"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "default",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/default-390.png",
+        "sha256": "def629d88b61c534c756f69cefabac523eee2b1c64de009bb890f3e4b3006da9"
+      },
+      "after": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/default-390.png",
+        "sha256": "def629d88b61c534c756f69cefabac523eee2b1c64de009bb890f3e4b3006da9"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "dark",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "dark",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/dark-1440.png",
+        "sha256": "84f584b9e1778f569b0385bf60587769b56e027fa9d8fef7da4c216f2795105b"
+      },
+      "after": {
+        "state": "dark",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/dark-1440.png",
+        "sha256": "84f584b9e1778f569b0385bf60587769b56e027fa9d8fef7da4c216f2795105b"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "dark",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "dark",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/dark-768.png",
+        "sha256": "59afacb29f37c6c6f02e495dbda2bdab01f6167b5d08d01c36e3c3ecb698d25b"
+      },
+      "after": {
+        "state": "dark",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/dark-768.png",
+        "sha256": "d7eed89b14a2e4028e5963865ab95c91ed31c1d234acc66c5d5989ed3175579f"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "dark",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "dark",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/dark-390.png",
+        "sha256": "cd65f85dea135fd7cb09f0f1785f600387e0392e20208439ec6ecf649e25c170"
+      },
+      "after": {
+        "state": "dark",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/dark-390.png",
+        "sha256": "e8a47b1fa9721e62390b6fc23dff8d33fec725abe33f5540f8bf32a4c87432f7"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "error",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "error",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/error-1440.png",
+        "sha256": "e778dc501d966172e911902dcddcb7757c6ec41e615cca9cd90cce694ce7a540"
+      },
+      "after": {
+        "state": "error",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/error-1440.png",
+        "sha256": "e778dc501d966172e911902dcddcb7757c6ec41e615cca9cd90cce694ce7a540"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "error",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "error",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/error-768.png",
+        "sha256": "70f7170c7cb5e1c1ae28a7dba714635a1e78aeca8bd67eb5a8415ed5d9cb143a"
+      },
+      "after": {
+        "state": "error",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/error-768.png",
+        "sha256": "e4ae734ee90b76f3015fbf9c2c3b7b81b0222643568402201e709860cb3a48c6"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "error",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "error",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/error-390.png",
+        "sha256": "a0dc82d0d5007f7c30990d85a714b842af297d744fb3f0f923d79c1ce8dbceee"
+      },
+      "after": {
+        "state": "error",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/error-390.png",
+        "sha256": "5ffb195ff4a353791951eebe86e98ef8eae681d10ab52b0093b449e1ba345c8c"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "success",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "success",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/success-1440.png",
+        "sha256": "4836dbd9d2aefd4e1112e80cb05eb75b00c18cb8f0b09783852b25fbfb1cfee7"
+      },
+      "after": {
+        "state": "success",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/success-1440.png",
+        "sha256": "4836dbd9d2aefd4e1112e80cb05eb75b00c18cb8f0b09783852b25fbfb1cfee7"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "success",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "success",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/success-768.png",
+        "sha256": "e3fac48b5cc8abb91b8a25558a7fe440ad885bbcfe5a5962854a83ebd8efd94f"
+      },
+      "after": {
+        "state": "success",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/success-768.png",
+        "sha256": "e3fac48b5cc8abb91b8a25558a7fe440ad885bbcfe5a5962854a83ebd8efd94f"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "success",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "success",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/success-390.png",
+        "sha256": "03aec3fbb8d9886f696a2a71e6fba0bc4aab349625b7ed3ef4b1e6b74b76f83f"
+      },
+      "after": {
+        "state": "success",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/success-390.png",
+        "sha256": "03aec3fbb8d9886f696a2a71e6fba0bc4aab349625b7ed3ef4b1e6b74b76f83f"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "validation",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "validation",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/validation-1440.png",
+        "sha256": "743c915de88ad25b70de4645ac31bfac0bc99ef502fbe447eb6894c102fa8dc9"
+      },
+      "after": {
+        "state": "validation",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/validation-1440.png",
+        "sha256": "743c915de88ad25b70de4645ac31bfac0bc99ef502fbe447eb6894c102fa8dc9"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "validation",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "validation",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/validation-768.png",
+        "sha256": "788eb438a4d49f5fbd136b3c515f532c3309b472a2d104e64adfd5a9364921d8"
+      },
+      "after": {
+        "state": "validation",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/validation-768.png",
+        "sha256": "788eb438a4d49f5fbd136b3c515f532c3309b472a2d104e64adfd5a9364921d8"
+      }
+    },
+    {
+      "route": "/user/report",
+      "state": "validation",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "validation",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P1-维修工统一控制台历史复验/report/validation-390.png",
+        "sha256": "a1f5a0d119a473997c3c26f2e20931a7ab89dd220eb646e9db9616f91cf9366e"
+      },
+      "after": {
+        "state": "validation",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report/validation-390.png",
+        "sha256": "a1f5a0d119a473997c3c26f2e20931a7ab89dd220eb646e9db9616f91cf9366e"
+      }
+    },
+    {
+      "route": "/access-denied",
+      "state": "default",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-latest-20261227/access-denied-default-1440.png",
+        "sha256": "29ab4f8895dc252de337e65014a7c157932db158fd20bf5889e9b3f87fe0dcef"
+      },
+      "after": {
+        "state": "default",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-role-keyboard-20261227/access-denied-default-1440.png",
+        "sha256": "29ab4f8895dc252de337e65014a7c157932db158fd20bf5889e9b3f87fe0dcef"
+      }
+    },
+    {
+      "route": "/access-denied",
+      "state": "default",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-latest-20261227/access-denied-default-768.png",
+        "sha256": "92fa89f42c4e80e130b4bf52b8da915f6d90e4140facdaf7e1ee5aace06b1a01"
+      },
+      "after": {
+        "state": "default",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-role-keyboard-20261227/access-denied-default-768.png",
+        "sha256": "92fa89f42c4e80e130b4bf52b8da915f6d90e4140facdaf7e1ee5aace06b1a01"
+      }
+    },
+    {
+      "route": "/access-denied",
+      "state": "default",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-latest-20261227/access-denied-default-390.png",
+        "sha256": "cc699a4229e6ab18af75933ee42ddbbd6cdcf365897d51003081738fbd73c54c"
+      },
+      "after": {
+        "state": "default",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-role-keyboard-20261227/access-denied-default-390.png",
+        "sha256": "cc699a4229e6ab18af75933ee42ddbbd6cdcf365897d51003081738fbd73c54c"
+      }
+    },
+    {
+      "route": "/access-denied",
+      "state": "forbidden",
+      "width": 1440,
+      "type": "shots",
+      "before": {
+        "state": "forbidden",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-latest-20261227/access-denied-forbidden-1440.png",
+        "sha256": "b1ac494ff32a6881872944c2fc8a1ecadd547dabbe96cabe006920019144b1f7"
+      },
+      "after": {
+        "state": "forbidden",
+        "width": 1440,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-role-keyboard-20261227/access-denied-forbidden-1440.png",
+        "sha256": "b1ac494ff32a6881872944c2fc8a1ecadd547dabbe96cabe006920019144b1f7"
+      }
+    },
+    {
+      "route": "/access-denied",
+      "state": "forbidden",
+      "width": 768,
+      "type": "shots",
+      "before": {
+        "state": "forbidden",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-latest-20261227/access-denied-forbidden-768.png",
+        "sha256": "834a904af890319c1c3d7daa395b053dfcf4a155c1bb385c79bbbdc5a547abb2"
+      },
+      "after": {
+        "state": "forbidden",
+        "width": 768,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-role-keyboard-20261227/access-denied-forbidden-768.png",
+        "sha256": "834a904af890319c1c3d7daa395b053dfcf4a155c1bb385c79bbbdc5a547abb2"
+      }
+    },
+    {
+      "route": "/access-denied",
+      "state": "forbidden",
+      "width": 390,
+      "type": "shots",
+      "before": {
+        "state": "forbidden",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P1-worker-shell-latest-20261227/access-denied-forbidden-390.png",
+        "sha256": "12d8dbfef1ba0386e06c50064008857e3990c0d11e3c79e9e26507079f95d0cc"
+      },
+      "after": {
+        "state": "forbidden",
+        "width": 390,
+        "path": ".BearWhite/sdlc-workflow/build/archive/category/证据/视觉截图/P2-chat-legacy-v12-role-keyboard-20261227/access-denied-forbidden-390.png",
+        "sha256": "12d8dbfef1ba0386e06c50064008857e3990c0d11e3c79e9e26507079f95d0cc"
+      }
+    }
+  ],
+  "preservedUnchangedStateReferences": [],
+  "allCurrentSourceHashesAndPngWidthsChecked": true,
+  "actualAST": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/actual-ast.json",
+  "browserEvidence": [
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/actual-ast.json",
+    ".BearWhite/sdlc-workflow/build/archive/category/证据/P2工单沟通-最终历史角色浏览器-稳定.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-collector-stable.log",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-collector-stable.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/role-debug.log",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/historical-role-shell.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/view-mark-compat.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/legacy-v12-chat-capability-final.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/legacy-v12-chat-capability-final.mjs",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/legacy-v12-chat-capability.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/production-emergency-移除横幅前测试原文.txt",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/dispatch.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/production.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/report-progress.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/users.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/dispatch.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/production.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/report-progress.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/users.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final/focus-banner.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/execution-summary.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/source-before.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/source-after.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/production-rerun.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/worker-dispatch.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/focus-banner.json",
+    ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/P2工单沟通历史兼容复验/final-after-chat-geometry/reporter-progress.json"
+  ],
+  "notes": [
+    "HMR of chat.test.ts caused initial navigation invalidation; frozen independent no-HMR rerun retains those failures.",
+    "Legacy role keyboard animation focus timing: two timeouts retained; exact diagnostic single passed and stable full 18/18 Tab+Enter/POST/token clear.",
+    "Old production 14/15, outdated assertion expected previously removed duplicate duty banner; original test byte-preserved, current real mobile navigation still selects event #99 and original claim/version/review/error assertions1/1.",
+    "Legacy V12 chat capability absent, original notice view/mark intact and forged chat=1 unable to expose contact CTA, send action or call any chat endpoint 8/8.",
+    "Final 5206 cold after new P2 mobile-chat-only geometry fix verifies affected old role details and original screen states.",
+    "Historical user confirmation remains previous explicit scope, not new P2 acceptance."
+  ]
+}

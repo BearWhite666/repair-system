@@ -9,7 +9,8 @@ function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'repair-ui-reuse-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
   fs.mkdirSync(path.join(root, 'docs'))
-  fs.copyFileSync('docs/ui-assets.md', path.join(root, 'docs/ui-assets.md'))
+  const registry = fs.readFileSync('docs/ui-assets.md', 'utf8').replaceAll('\r\n', '\n')
+  fs.writeFileSync(path.join(root, 'docs/ui-assets.md'), registry)
   fs.cpSync('repair-web/src', path.join(root, 'repair-web/src'), { recursive: true })
   return root
 }
@@ -36,7 +37,10 @@ test('a child route cannot bypass the shared layout', t => {
 test('the shared layout must render its child route', t => {
   const root = fixture(t)
   const file = path.join(root, 'repair-web/src/views/admin/AdminLayout.vue')
-  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replaceAll('<RouterView />', '<main />'))
+  const layout = fs.readFileSync(file, 'utf8')
+  const withoutOutlet = layout.replace(/<RouterView\b[^>]*?(?:\/>|>[\s\S]*?<\/RouterView>)/g, '<main />')
+  assert.notEqual(withoutOutlet, layout)
+  fs.writeFileSync(file, withoutOutlet)
   assert.throws(() => checkReuse(root), /RouterView/)
 })
 

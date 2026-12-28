@@ -17,7 +17,8 @@ html.dark {
   --el-color-primary-light-9: color-mix(in srgb, var(--bx-color-primary), var(--bx-color-surface) 90%);
   --el-color-primary-dark-2: var(--bx-color-primary-active);
 
-  --el-color-success: var(--bx-color-success);
+  --el-color-success: var(--bx-color-success-fg);
+  --el-color-success-light-9: var(--bx-color-success-bg);
   --el-color-warning: var(--bx-color-warning);
   --el-color-danger: var(--bx-color-danger);
   --el-color-error: var(--bx-color-danger);
@@ -95,7 +96,7 @@ html.dark {
   box-shadow: var(--bx-shadow-input-focus), var(--bx-shadow-focus);
 }
 
-.el-form-item.is-success .el-input__wrapper {
+.el-form-item.is-success :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner) {
   box-shadow: var(--bx-shadow-input-success);
 }
 
@@ -104,7 +105,10 @@ html.dark {
 }
 
 /* 校验态获得焦点时仍保留 焦点环（覆盖校验态边框）。 */
-.el-form-item.is-success .el-input__wrapper.is-focus,
+.el-form-item.is-success :is(.el-input__wrapper.is-focus, .el-select__wrapper.is-focused, .el-textarea__inner:focus) {
+  box-shadow: var(--bx-shadow-input-success), var(--bx-shadow-focus);
+}
+
 .el-form-item.is-error .el-input__wrapper.is-focus {
   box-shadow: var(--bx-shadow-input-focus), var(--bx-shadow-focus);
 }
@@ -114,8 +118,15 @@ html.dark {
   box-shadow: var(--bx-shadow-input-disabled);
 }
 
-/* Toast：surface 底 + 语义文字；类型图标颜色保留。 */
-.el-message--success,
+/* 成功消息使用绿色图标和文字，深色主题的半透明底叠在内容面上。 */
+.el-message--success {
+  --el-message-bg-color: var(--bx-color-surface);
+  --el-message-border-color: var(--bx-color-success-bg);
+  --el-message-text-color: var(--bx-color-success-fg);
+
+  background-image: linear-gradient(var(--bx-color-success-bg), var(--bx-color-success-bg));
+}
+
 .el-message--warning,
 .el-message--error,
 .el-message--info {

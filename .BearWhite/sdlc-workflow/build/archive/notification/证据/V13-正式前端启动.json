@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "pid": 49944,
+  "javaPid": 20280,
+  "configuredFormalTarget": "http://127.0.0.1:8080",
+  "actualProxyNotIsolated": true,
+  "checks": [
+    {
+      "route": "/",
+      "status": 200,
+      "sha256": "ba8f282747bf076a7b9f6a3dcc93fa9f6788a1d58a4c90492cb86be597c342bd"
+    },
+    {
+      "route": "/src/api/chat.ts",
+      "status": 200,
+      "sha256": "ba6aed08c486dc0c0d4d2c16656cb837ffa305aca82bbac22c5dba5e3b00a3d0"
+    },
+    {
+      "route": "/src/stores/chat.ts",
+      "status": 200,
+      "sha256": "cd5381e2f0b61832797b59b6482540fed73540904ea32c537e8f8650fb494a14"
+    },
+    {
+      "route": "/src/components/TicketChatEntry.vue",
+      "status": 200,
+      "sha256": "39b456d18c1e2d5ba6bd1e5f7c9a105aafd771eea680be95dc06b71443744db6"
+    },
+    {
+      "route": "/src/components/TicketChatPanel.vue",
+      "status": 200,
+      "sha256": "6965e79a83faef52614f3f755367431af9462fe1f4fd3b31422942ff515250ef"
+    },
+    {
+      "route": "/src/components/TicketTimeline.vue",
+      "status": 200,
+      "sha256": "4583946e2089380bf71b76768ff1970486c40c1af2684f1d7502049309b7d6d2"
+    },
+    {
+      "route": "/src/views/worker/WorkerTasksView.vue",
+      "status": 200,
+      "sha256": "b5c16ef339cbd1e88bdbdf47947819c75f020ec9f59a3e3af908a454b7d566e0"
+    },
+    {
+      "route": "/src/components/NotificationCenter.vue",
+      "status": 200,
+      "sha256": "14e7f9157a7c578c1008ee10a0d43d4317ef3745b5101221032a1b4fea718cc6"
+    },
+    {
+      "route": "/api/chat/unread",
+      "status": 401,
+      "code": 40101
+    },
+    {
+      "route": "/api/tickets/1/chat/messages",
+      "status": 401,
+      "code": 40101
+    },
+    {
+      "route": "/api/notifications/feed",
+      "status": 401,
+      "code": 40101
+    },
+    {
+      "route": "/api/notifications/ws-ticket",
+      "status": 401,
+      "code": 40101
+    },
+    {
+      "route": "/ws",
+      "origin": "http://127.0.0.1:12636",
+      "status": 101,
+      "anonymousHandshakeOnly": true
+    },
+    {
+      "route": "/ws",
+      "origin": "http://localhost:12636",
+      "status": 101,
+      "anonymousHandshakeOnly": true
+    },
+    {
+      "route": "/ws",
+      "invalidOriginRejected": true,
+      "status": 403
+    }
+  ],
+  "noRealUserLoginOrChat": true
+}

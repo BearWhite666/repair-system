@@ -1,3 +1,5 @@
+import { simulation } from '@/api/emergencies'
+import { getEmergencyCapability } from '@/api/productionEmergencies'
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { resolveNavigation } from '@/router/guard'
@@ -14,9 +16,46 @@ const router = createRouter({
     {
       path: '/admin',
       component: () => import('@/views/admin/AdminLayout.vue'),
-      meta: { requiresAuth: true, requiresAdmin: true },
+      meta: { requiresAuth: true, requiresAdmin: true, workspace: 'admin' },
       children: [
         { path: '', redirect: { name: 'admin-categories' } },
+        {
+          path: 'tickets/layout-preview',
+          name: 'admin-tickets-layout-preview',
+          component: () => import('@/views/admin/AdminTicketsLayoutPreview.vue'),
+          beforeEnter: () => (import.meta.env.DEV ? true : { name: 'admin-categories' }),
+        },
+        {
+          path: 'emergencies',
+          name: 'admin-emergencies',
+          component: () => import('@/views/EmergencyEntryView.vue'),
+          beforeEnter: async () =>
+            simulation || (await getEmergencyCapability())?.canManage === true || { name: 'admin-dispatch' },
+        },
+        { path: 'dispatch', name: 'admin-dispatch', component: () => import('@/views/admin/AdminDispatchView.vue') },
+        {
+          path: 'dispatch/workers',
+          name: 'admin-dispatch-workers',
+          component: () => import('@/views/admin/AdminDispatchWorkersView.vue'),
+        },
+        {
+          path: 'dispatch/duty',
+          name: 'admin-dispatch-duty',
+          component: () => import('@/views/admin/AdminEmergencyDutyView.vue'),
+          beforeEnter: async () =>
+            (!simulation && (await getEmergencyCapability())?.canManage === true) || { name: 'admin-dispatch' },
+        },
+        { path: 'me', redirect: { name: 'admin-profile' } },
+        {
+          path: 'me/profile',
+          name: 'admin-profile',
+          component: () => import('@/views/profile/PersonalCenterView.vue'),
+        },
+        {
+          path: 'me/security',
+          name: 'admin-security',
+          component: () => import('@/views/profile/PersonalCenterView.vue'),
+        },
         { path: 'categories', name: 'admin-categories', component: () => import('@/views/admin/CategoryView.vue') },
         { path: 'users', name: 'admin-users', component: () => import('@/views/admin/UserAdminView.vue') },
         {
@@ -27,11 +66,59 @@ const router = createRouter({
       ],
     },
     {
-      path: '/worker/tasks',
-      name: 'worker-tasks',
-      component: () => import('@/views/UnavailableWorkspaceView.vue'),
-      props: { workspace: 'worker' },
-      meta: { requiresAuth: true, requiredRole: 'WORKER' },
+      path: '/duty',
+      component: () => import('@/views/admin/AdminLayout.vue'),
+      meta: { requiresAuth: true, workspace: 'worker' },
+      children: [
+        { path: '', redirect: { name: 'entry' } },
+        {
+          path: 'emergencies',
+          name: 'duty-emergencies',
+          meta: { requiresAuth: true, requiresDuty: simulation, requiredRole: simulation ? undefined : 'WORKER' },
+          component: () => import('@/views/EmergencyEntryView.vue'),
+          beforeEnter: async () =>
+            simulation || (await getEmergencyCapability())?.canDuty === true || { name: 'entry' },
+        },
+      ],
+    },
+    {
+      path: '/worker',
+      component: () => import('@/views/admin/AdminLayout.vue'),
+      meta: { requiresAuth: true, workspace: 'worker' },
+      children: [
+        { path: '', redirect: { name: 'entry' } },
+        {
+          path: 'tasks',
+          name: 'worker-tasks',
+          component: () => import('@/views/worker/WorkerTasksView.vue'),
+          meta: { requiresAuth: true, requiredRole: 'WORKER' },
+        },
+        {
+          path: 'me',
+          name: 'worker-me',
+          component: () => import('@/views/profile/PersonalCenterView.vue'),
+          meta: { requiredRole: 'WORKER' },
+        },
+        {
+          path: 'me/profile',
+          name: 'worker-profile',
+          component: () => import('@/views/profile/PersonalCenterView.vue'),
+          meta: { requiredRole: 'WORKER' },
+        },
+        {
+          path: 'me/security',
+          name: 'worker-security',
+          component: () => import('@/views/profile/PersonalCenterView.vue'),
+          meta: { requiredRole: 'WORKER' },
+        },
+        {
+          path: 'me/history',
+          name: 'worker-history',
+          component: () => import('@/views/worker/WorkerTasksView.vue'),
+          meta: { requiredRole: 'WORKER' },
+          props: { history: true },
+        },
+      ],
     },
     {
       path: '/user',
@@ -43,8 +130,34 @@ const router = createRouter({
         { path: 'orders/:id?', name: 'user-orders', component: () => import('@/views/user/UserOrdersView.vue') },
         { path: 'help', name: 'user-help', component: () => import('@/views/user/UserHomeView.vue') },
         { path: 'ai', name: 'user-ai', component: () => import('@/views/user/UserHomeView.vue') },
-        { path: 'messages', name: 'user-messages', component: () => import('@/views/user/UserHomeView.vue') },
-        { path: 'me', name: 'user-me', component: () => import('@/views/user/UserHomeView.vue') },
+        {
+          path: 'messages',
+          name: 'user-messages',
+          redirect: (to) => ({ name: 'user-home', query: { ...to.query, notifications: 'open' } }),
+        },
+        {
+          path: 'me',
+          component: () => import('@/views/profile/UserPersonalLayout.vue'),
+          children: [
+            { path: '', name: 'user-me', component: () => import('@/views/profile/PersonalCenterView.vue') },
+            {
+              path: 'profile',
+              name: 'user-profile',
+              component: () => import('@/views/profile/PersonalCenterView.vue'),
+            },
+            {
+              path: 'security',
+              name: 'user-security',
+              component: () => import('@/views/profile/PersonalCenterView.vue'),
+            },
+            {
+              path: 'history/:id?',
+              name: 'user-history',
+              component: () => import('@/views/user/UserOrdersView.vue'),
+              props: { history: true },
+            },
+          ],
+        },
       ],
       meta: { requiresAuth: true, requiredRole: 'REPORTER' },
     },

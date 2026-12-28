@@ -187,3 +187,55 @@ search.py “form validation file upload” --domain ux -n 2 采纳常驻标签�
 
 ### progress-B1 我的工单
 filter list navigation --stack vue -n 1 返回 v-memo。每页仅 10 条，暂不采用以免遗漏状态更新。filter empty state --domain ux -n 1 采纳空态引导，区分首次报修和清除筛选。
+
+
+## 2026-12-20 · Build · 自动派单设计
+
+<a id="dispatch-b1"></a>
+
+- 查询（已执行）：`python search.py "Vue responsive admin data table dialog keyboard focus" --stack vue -n 4`；`python search.py "operational admin data table status empty states confirmation inline feedback mobile" --domain ux -n 4`。
+- 采纳：Vue SFC 与行为测试；沿用现有弹窗焦点管理；窄屏表格局部滚动；无候选提供解决路径；提交中、成功、失败均有反馈。
+- 不改变：沿用已验收管理壳与现有语义 Token，不另起视觉体系。页面合同见 `build/archive/dispatch/功能设计.md` §3.1；本记录不代表视觉验收。
+
+## dispatch 险情处理前端增量（待确认）
+
+2026-12-20。Vue 栈 form validation 查询建议统一校验，沿用现有 Element Plus 表单和校验规则，不增表单依赖。UX 域 destructive confirmation 查询采纳高影响操作前说明结果并二次确认，纠正、结案与解除冻结须展示工单、理由及影响。适用报修页、我的工单、管理员与值班审核页。
+
+险情页面对照稿已确认。沿用 Element Plus 校验与带理由的影响说明，使用登录身份隔离操作。切换演练结果由测试故障分类决定，避免客户端提交分流结论。
+
+## dispatch · 第四步正式险情 P4（2026-12-26）
+
+- 执行本地 UI UX Pro Max 查询：schedule management admin dashboard（design-system），form validation error summary（UX：Focusable Error Summary、Error Messages、Submit Feedback），forms（Vue：现有表单验证组件与 v-model）；responsive form accessibility 的 Vue 查询无匹配后重试。
+- 采纳可见焦点、错误公告/失败保留输入、提交反馈、隐藏页面停止轮询、标签文字状态与移动断点。设计系统查询返回的玻璃风格、色板、外部字体不采用；用户已确认沿用现有用户管理布局与 Token。
+- 排班页面直接渲染 AdminDirectoryLayout、DirectorySelect、AdminDialogHeading 和同一 directory.css；险情详情直接渲染 AdminPage、DirectorySelect、AdminDialogHeading、DispatchNotices。原模拟页独立保留，正式页不含模拟按钮。无新增通用组件候选，实际组件登记见 docs/ui-assets.md。
+- 需以正式能力夹具、1440/768/390/320 截图和隔离后端验证，当前不视作用户视觉确认。
+
+## 维修完成联合险情处理（2026-12-26）
+已执行 ui-ux-pro-max UX 查询「confirmation radio irreversible action mobile」；反馈要求成功动作可见，确认弹窗防止误操作。采用既有任务卡、Element Plus 确认弹窗和两项单选，无默认危险结论；未消除提示原工单跟踪；确认后任务状态立即刷新。保留现有色板、Token和320移动布局，不增组件库。
+
+
+### 核查工作台
+
+查询 master detail list navigation（ux），采纳 Keyboard Navigation，交互采用原生按钮和视觉顺序焦点。responsive master detail、responsive rendering（vue）均无匹配，采用批准的桌面原型及既有移动深链。
+
+## 处理记录时间轴（2026-12-26）
+UX 查询「responsive timeline consistent alignment long labels whitespace」；采用避免溢出、保持长内容可读，拒绝关键信息时间省略号截断，使用共享网格及自然换行，保留现有组件和Token。
+
+## 调度双卡空状态（2026-12-27）
+执行UX查询「empty state icon centered title consistency」；采用 Empty States 的清晰信息与必要恢复动作、Deep Linking 保持原深链。抽取正式险情已确认式样的统一图标和标题，普通无数据不增加多段说明；筛选无结果保留恢复动作，加载/异常不伪装为空。
+
+## 最近派单记录紧凑列表（2026-12-27）
+执行 UX 查询「data table progressive disclosure responsive compact rows」。采纳 Table Handling 的手机友好卡式布局，不使用必须横向滚动的宽表；这是只读历史，不采用不适用的批量编辑建议。桌面复用目录表格样式、头像和标签，手机同一表格响应式排版，展开匹配依据按用户已确认原型执行。
+
+## 2026-12-27 · notification B1 已确认/B2 实施
+
+- UX 查询「notification dialog keyboard focus」：Focus States 与 Focus Not Obscured，采纳模态焦点可见、滚动可达及关闭恢复；不采纳“通过去掉 outline 隐藏聚焦”，也不把增强 AAA 指南宣称为既有 AA 门槛。用项目原 focus-visible Token，不恢复用户反感的下划线。
+- Vue stack 查询「shared notification state」：采纳现有 Vue + Pinia 单例状态/会话清理；不换 Vuex，不另补状态框架。
+- 原型 [通知中心](../build/archive/dispatch/证据/P0原型参考/通知中心.png)，共享 el-dialog/AdminDialogHeading/NoticeList。三端相同入口，完整通知列表、不恢复空导入分区和末尾链接；新抽离组件仅经真实使用及验收后登记资产。
+- 用户 18:48:51 +08 确认设计；布局冻结详见 [B1 实施基线 §3.1](../build/archive/notification/B1原始实施基线.md)，本记录不是视觉通过证明。
+
+### 2026-12-27 任务分组与双端进度
+UX 查询 `progress steps accessible color labels mobile`（2 条）及 `workflow step progress indicator`（3 条）。采用 Progress Indicators、ARIA Labels 与 Focus States。沿用险情处理页点线和项目 Token，阶段文字与 aria-current 标明当前状态，保留列表键盘焦点，图标仅作辅助。
+
+### 报修人紧急入口
+UX 查询 `secondary action contrast touch target`，采纳 Touch Target Size 的平台区分建议。沿用项目 ElButton link，手机最小高度 44px、桌面 32px，Iconify 警示图标配文字，限制提示保留在操作弹窗。

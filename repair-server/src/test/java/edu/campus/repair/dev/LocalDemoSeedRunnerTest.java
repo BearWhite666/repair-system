@@ -28,6 +28,30 @@ class LocalDemoSeedRunnerTest {
         var icons = plans.stream().filter(rule -> rule.version() == 4).findFirst().orElseThrow();
         assertThat(icons.action()).isEqualTo("skip");
         assertThat(icons.reason()).isNotBlank();
+        var emergency = plans.stream().filter(rule -> rule.version() == 8).findFirst().orElseThrow();
+        assertThat(emergency.action()).isEqualTo("skip");
+        assertThat(emergency.reason()).isNotBlank();
+        var duty = plans.stream().filter(rule -> rule.version() == 9).findFirst().orElseThrow();
+        assertThat(duty.action()).isEqualTo("skip");
+        assertThat(duty.reason()).isNotBlank();
+        var acceptance = plans.stream().filter(rule -> rule.version() == 10).findFirst().orElseThrow();
+        assertThat(acceptance.action()).isEqualTo("skip");
+        assertThat(acceptance.reason()).isNotBlank();
+        var notification = plans.stream().filter(rule -> rule.version() == 11).findFirst().orElseThrow();
+        assertThat(notification.action()).isEqualTo("skip");
+        assertThat(notification.reason()).isNotBlank();
+        var dismissal = plans.stream().filter(rule -> rule.version() == 12).findFirst().orElseThrow();
+        assertThat(dismissal.action()).isEqualTo("skip");
+        assertThat(dismissal.reason()).isNotBlank();
+        var chat = plans.stream().filter(rule -> rule.version() == 13).findFirst().orElseThrow();
+        assertThat(chat.action()).isEqualTo("skip");
+        assertThat(chat.reason()).isNotBlank();
+        var repair = plans.stream().filter(rule -> rule.version() == 14).findFirst().orElseThrow();
+        assertThat(repair.action()).isEqualTo("skip");
+        assertThat(repair.reason()).isNotBlank();
+        var profile = plans.stream().filter(rule -> rule.version() == 15).findFirst().orElseThrow();
+        assertThat(profile.action()).isEqualTo("skip");
+        assertThat(profile.reason()).isNotBlank();
     }
 
     @TempDir Path temp;

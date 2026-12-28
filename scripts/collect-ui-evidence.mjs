@@ -243,19 +243,23 @@ try {
       }
     }
     await task('category', '/admin/categories', width, 'dialogs', {}, async page => {
-      await expect(page.getByRole('cell', { name: '照明', exact: true })).toBeVisible()
+      await expect(page.locator('tbody td').getByText(category.name, { exact: true })).toBeVisible()
       await shot('category', '/admin/categories', 'default', page)
       if (width === 390) {
-        await expect(page.getByText('左右滑动表格可查看说明和操作。')).toBeVisible()
-        const table = page.getByLabel('分类表格，可横向滚动')
-        await table.focus()
-        await page.keyboard.press('End')
-        await page.getByRole('button', { name: '编辑照明', exact: true }).focus()
-        const button = await page.getByRole('button', { name: '编辑照明', exact: true }).boundingBox()
-        expect(button.x).toBeGreaterThanOrEqual(0)
-        expect(button.x + button.width).toBeLessThanOrEqual(width)
+        const list = page.getByRole('region', { name: '分类列表' })
+        await list.focus()
+        const noOverflow = await list.evaluate(el => el.scrollWidth <= el.clientWidth)
+        expect(noOverflow).toBe(true)
+        const actions = []
+        for (const name of ['编辑照明', '停用照明', '删除照明']) {
+          const action = list.getByRole('button', { name, exact: true })
+          await page.keyboard.press('Tab')
+          await expect(action).toBeFocused()
+          await expect(action).toBeInViewport({ ratio: 1 })
+          actions.push({ name, bounds: await action.boundingBox() })
+        }
         await shot('category', '/admin/categories', 'table-actions', page)
-        results.category.interactions.push({ route: '/admin/categories', width, type: 'internal table scroll with visible hint and keyboard action access', bounds: button })
+        results.category.interactions.push({ route: '/admin/categories', width, type: 'mobile row action wrapping and keyboard access', noOverflow, actions })
       }
       const create = page.getByRole('button', { name: '新增分类', exact: true })
       await keyboard('category', '/admin/categories', page, create)

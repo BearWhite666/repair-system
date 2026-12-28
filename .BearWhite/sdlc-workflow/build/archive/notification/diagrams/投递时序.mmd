@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant W as 派单/险情/返工
+    participant D as MySQL
+    participant P as 单一发布者
+    participant Q as RabbitMQ 持久队列
+    participant C as 通知消费者
+    participant G as 各节点 WS 网关
+    participant U as 已登录客户端
+    W->>D: 同一事务：工单事实 + dispatch_event
+    P->>D: 短事务领取 READY 并获取租约
+    P->>Q: mandatory 持久消息
+    alt publisher confirm 正常且没有 return
+      Q-->>P: ACK
+      P->>D: 按租约条件记录发布，不回退 DELIVERED
+    else 未确认/不可路由
+      P->>D: 退避重试或记录永久失败
+    end
+    Q->>C: 至少一次交付
+    C->>D: 事务内唯一事件/本人通知/变更版本
+    D-->>C: 提交成功或幂等已提交
+    C-->>Q: 手工 ACK
+    C-->>G: 提交后的跨节点变更提示，可丢
+    G-->>U: 仅本人 notification.changed
+    U->>D: 经已认证 HTTP 服务补快照/差量
+    Note over U,D: 读取仅在本人范围；断线时仍能恢复，不产生业务状态变更

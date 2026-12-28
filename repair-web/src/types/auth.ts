@@ -5,6 +5,7 @@ export interface CurrentUser {
   roles: string[]
   permissions: string[]
   mustChangePassword: boolean
+  profileEnabled?: boolean
 }
 
 export interface LoginResult {

@@ -1,0 +1,34 @@
+{
+  "staticOrigin": "http://127.0.0.1:12517",
+  "note": "test fixture filter, latest local Vite built assets only; API/WS never forwarded",
+  "forwarding": {
+    "static": 9043,
+    "blocked": 4
+  },
+  "runs": {
+    "role-workspaces": {
+      "exitCode": 1,
+      "seconds": 40.62
+    },
+    "report-progress": {
+      "exitCode": 0,
+      "seconds": 75.68
+    },
+    "collect-historical-states": {
+      "exitCode": 1,
+      "seconds": 144.57
+    },
+    "dispatch": {
+      "exitCode": 1,
+      "seconds": 142.75
+    },
+    "emergency": {
+      "exitCode": 1,
+      "seconds": 155.32
+    },
+    "users": {
+      "exitCode": 1,
+      "seconds": 199.19
+    }
+  }
+}
