@@ -12,6 +12,7 @@ import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.mapper.NotificationFeedMapper;
 import edu.campus.repair.mapper.TicketChatMapper;
+import edu.campus.repair.mapper.TaskRequestMapper;
 import edu.campus.repair.mapper.NotificationFeedMapper.Row;
 import edu.campus.repair.mapper.NotificationFeedMapper.Dismissible;
 import edu.campus.repair.util.NotificationCursorTokens;
@@ -37,6 +38,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class NotificationFeedService {
     private final NotificationFeedMapper mapper;
     private final TicketChatMapper chats;
+    private final TaskRequestMapper taskRequests;
     private final EmergencyNoticeAccess emergencyAccess;
     private final NotificationCursorTokens tokens;
     private final ApplicationEventPublisher events;
@@ -275,19 +277,39 @@ public class NotificationFeedService {
         boolean admin = emergencyAccess.isAdmin(user);
         boolean caseAccessible = row.caseId() != null && emergencyAccess.canRead(user, row.caseId(), row.ticketId());
         String target = switch (row.type()) {
-            case "DISPATCH_PENDING" -> admin ? "ADMIN_DISPATCH" : "NONE";
+            case "DISPATCH_PENDING", "TASK_REQUEST_CREATED", "TASK_RETURNED" -> admin ? "ADMIN_DISPATCH" : "NONE";
+            case "TASK_REQUEST_APPROVED", "TASK_REQUEST_REJECTED" ->
+                worker && !user.hasRole("ADMIN") ? "WORKER_TASK" : "NONE";
             case "DISPATCH_ASSIGNED", "TICKET_REWORK_REQUESTED", "TICKET_CONFIRMED" -> worker ? "WORKER_TASK" : "NONE";
             case "REPAIR_COMPLETED" -> reporter ? "USER_ORDER" : "NONE";
             case "TICKET_AUTO_CONFIRMED" -> reporter ? "USER_ORDER" : (worker ? "WORKER_TASK" : "NONE");
             case "CHAT_MESSAGE" -> chatTarget(user, row.ticketId());
             default -> caseAccessible ? "EMERGENCY_CASE" : "NONE";
         };
-        boolean scoped = "CHAT_MESSAGE".equals(row.type()) ? !"NONE".equals(target) : reporter || worker || admin;
+        // 值班授权只开放事件深链；普通工单标题和编号仍需要独立工单权限。
+        // 已失去事件责任的收件人即使仍是维修负责人，也不从旧险情通知继续取得事件信息。
+        boolean scoped = row.caseId() != null ? caseAccessible && (reporter || worker || admin)
+                : "CHAT_MESSAGE".equals(row.type()) ? !"NONE".equals(target) : reporter || worker || admin;
         // 原事件键可能编码工单或险情编号；失权时用本人通知行的稳定、不含目标的占位键。
         String eventKey = scoped && (row.caseId() == null || caseAccessible) ? row.eventKey() : "notice:" + row.id();
         return new Notice(text(row.id()), eventKey, row.type(), row.createdAt(), row.readAt(),
                 scoped ? text(row.ticketId()) : null, caseAccessible ? text(row.caseId()) : null,
-                target, text(row.seq()), scoped ? row.ticketNo() : null, scoped ? row.title() : null);
+                target, text(row.seq()), scoped ? row.ticketNo() : null, scoped ? row.title() : null,
+                "WORKER_TASK".equals(target) ? rejectionReason(user.id(), row) : null);
+    }
+
+    /** 仅驳回原接收人且仍授权所在工单时返回此具体申请的原因。 */
+    private String rejectionReason(long worker, Row row) {
+        if (!"TASK_REQUEST_REJECTED".equals(row.type())
+                || !row.eventKey().matches("task-request:[1-9][0-9]{0,18}:rejected")) {
+            return null;
+        }
+        String raw = row.eventKey().split(":")[1];
+        try {
+            return taskRequests.rejection(Long.parseLong(raw), row.ticketId(), worker);
+        } catch (NumberFormatException ex) {
+            return null;
+        }
     }
 
     /** 聊天目标和正文、附件均用同一当前真实参与角色，不复用通用工单管理员查看权。 */

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "scope": "B4 Python CI regression on temporary Python3.12.9 exact lock environment, runtime .venv untouched, live AI disabled and pytest socket plugin",
+  "status": "PASS",
+  "lock": {
+    "path": "repair-ai/requirements-win-py312.lock",
+    "sha256": "c48b35ea302c5436d8100941988374e575b0c4ba2bb53dad93b6d81427fe45dd",
+    "exactVersions": 52
+  },
+  "static": {
+    "ruff": "PASS, 28 files formatted",
+    "mypy": "PASS, 16 files",
+    "importLinter": "PASS, 3 kept/0 broken; 16 modules/11 imports"
+  },
+  "tests": {
+    "passed": 86,
+    "failed": 0,
+    "baseline": 37,
+    "collected": 86,
+    "core": {
+      "covered_lines": 436,
+      "num_statements": 457,
+      "covered_branches": 76,
+      "num_branches": 88,
+      "linePercent": 95.40481400437636,
+      "branchPercent": 86.36363636363636
+    },
+    "guard": {
+      "covered_lines": 109,
+      "num_statements": 121,
+      "covered_branches": 30,
+      "num_branches": 38,
+      "linePercent": 90.08264462809917,
+      "branchPercent": 78.94736842105263
+    }
+  },
+  "command": [
+    "python -B scripts/check.py static",
+    "python -B scripts/check.py tests --output-dir <isolated-output>"
+  ],
+  "notes": "Project execution dependencies were present but runtime .venv lacked dev/test tools; installed exact missing pinned packages in temporary environment only, with pytest plugin isolation. Global unrelated tools not updated."
+}

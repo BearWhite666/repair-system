@@ -35,6 +35,10 @@ const page = ref(1),
   data = ref<ProductionReview>()
 const selected = computed(() => (typeof route.query.event === 'string' ? route.query.event : ''))
 const current = computed(() => data.value?.incident)
+// 仅维修工的无人接管详情收起冗余协调说明；管理员与其他状态保持原布局。
+const workerUnclaimed = computed(
+  () => !admin.value && auth.user?.roles.includes('WORKER') === true && current.value?.dutyState === 'UNCLAIMED',
+)
 const error = ref(''),
   feedback = ref(''),
   listReady = ref(false),
@@ -50,7 +54,6 @@ const groups = computed(() => [
   { title: '其他在办险情', rows: rows.value.filter((row) => !canReview(row) && !waiting(row)) },
   { title: '等待维修确认', rows: waitingRows.value },
 ])
-const unclaimed = computed(() => rows.value.filter((row) => row.dutyState === 'UNCLAIMED').length)
 const clock = ref(Date.now())
 let request = 0,
   offset = 0,
@@ -200,6 +203,16 @@ const targetOptions = computed(() => targets.value.map((person) => ({ value: per
 function owner(row: ProductionIncident) {
   if (!row.owner) return '暂无负责人'
   return row.ownerName || '账号 ' + row.owner
+}
+function claimStateLabel(row: ProductionIncident) {
+  if (row.dutyState === 'PRIMARY' && row.deadline && Date.parse(row.deadline) <= clock.value) return '主岗等待已超时'
+  return dutyNames[row.dutyState]
+}
+function claimableLabel(row: ProductionIncident) {
+  if (row.claimableCount === 0) return '暂无可接管值班人员'
+  if (row.claimableCount === 1) return '当前有 1 名有效值班人员可接管'
+  if (row.claimableCount === 2) return '当班主岗和备岗均可接管'
+  return '接管资格以当前值班安排为准'
 }
 function remaining(row: ProductionIncident) {
   if (!row.deadline) return dutyNames[row.dutyState]
@@ -373,9 +386,10 @@ async function perform(claim = false) {
       }
     }
   } catch (e) {
-    if ((e as ApiError).code === 40901) {
+    if ((e as ApiError).code === 40901 || (e as ApiError).code === 40301) {
       closeDecision()
-      feedback.value = '事件已变化，操作未提交。草稿已保留，请核对最新状态。'
+      data.value = undefined
+      feedback.value = '事件已变化或责任已转移，操作未提交。请核对最新状态。'
     } else if (task) {
       dialogError.value = (e as Error).message
       await nextTick()
@@ -415,9 +429,6 @@ onUnmounted(() => {
         <Icon icon="ph:arrow-counter-clockwise" aria-hidden="true" />刷新
       </el-button>
     </template>
-    <p v-if="admin && unclaimed" role="status" class="mb-4 rounded-control bg-danger-bg p-3 text-danger-fg">
-      本页 {{ unclaimed }} 起险情无人接管，请检查值班安排并人工协调。
-    </p>
     <p v-if="feedback" role="alert" class="mb-4 rounded-control bg-danger-bg p-3 text-danger-fg">{{ feedback }}</p>
     <div class="emergency-workspace grid gap-4 lg:grid-cols-[minmax(0,35.5%)_minmax(0,1fr)] lg:gap-5">
       <section
@@ -472,10 +483,14 @@ onUnmounted(() => {
                   {{ row.descriptionExcerpt || row.aiSummary || verdict(row) }}
                 </span>
                 <span
-                  v-if="row.actions.includes('claim') || row.notificationFailed"
+                  v-if="row.dutyState === 'UNCLAIMED' || row.actions.includes('claim') || row.notificationFailed"
                   class="block text-body-sm text-danger-fg"
                 >
-                  {{ row.actions.includes('claim') ? dutyNames[row.dutyState] : '通知投递异常' }}
+                  {{
+                    row.dutyState === 'UNCLAIMED' || row.actions.includes('claim')
+                      ? claimStateLabel(row)
+                      : '通知投递异常'
+                  }}
                 </span>
               </span>
               <time v-if="row.createdAt" :datetime="row.createdAt" class="pt-1 text-body-sm text-ink-secondary">
@@ -531,6 +546,16 @@ onUnmounted(() => {
                 <Icon v-if="waiting(current)" icon="ph:check-circle" aria-hidden="true" class="size-5" />
                 {{ verdict(current) }}
               </span>
+              <el-button
+                v-if="workerUnclaimed && current.actions.includes('claim')"
+                class="ml-auto shrink-0"
+                round
+                type="primary"
+                :disabled="busy"
+                @click="perform(true)"
+              >
+                接管事件
+              </el-button>
             </div>
             <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-ink-secondary">
               <span>{{ data.ticket.category }}</span><span aria-hidden="true">/</span>
@@ -594,10 +619,12 @@ onUnmounted(() => {
 
           <div
             v-if="
-              current.actions.includes('claim') ||
-              current.dutyState === 'UNCLAIMED' ||
-              current.notificationFailed ||
-              (!canReview(current) && !waiting(current))
+              !workerUnclaimed &&
+              (current.actions.includes('claim') ||
+                current.dutyState === 'UNCLAIMED' ||
+                current.dutyState === 'BACKUP' ||
+                current.notificationFailed ||
+                (!canReview(current) && !waiting(current)))
             "
             class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg p-3"
             :class="
@@ -607,14 +634,17 @@ onUnmounted(() => {
             "
           >
             <div>
-              <strong>{{ dutyNames[current.dutyState] }}</strong>
+              <strong>{{ claimStateLabel(current) }}</strong>
               <p class="text-body-sm">
-                负责人：{{ owner(current) }}<span v-if="current.deadline"> · {{ remaining(current) }}</span>
+                {{ current.claimant ? '接管人' : '当前提醒对象' }}：{{ owner(current)
+                }}<span v-if="current.deadline"> · {{ remaining(current) }} </span>
               </p>
               <p v-if="current.notificationFailed" role="alert" class="text-body-sm">
                 通知投递异常，请直接联系值班人员。
               </p>
-              <p v-else-if="current.dutyState === 'UNCLAIMED'" class="text-body-sm">等待人工协调，系统持续站内提醒。</p>
+              <p v-if="current.dutyState === 'UNCLAIMED' || current.dutyState === 'BACKUP'" class="text-body-sm">
+                {{ claimableLabel(current) }}<span v-if="current.dutyState === 'UNCLAIMED'"> · 持续提醒管理员</span>
+              </p>
               <p v-if="current.actions.includes('claim')" class="text-body-sm">
                 接管告警不等于维修接单，不占用派单容量。
               </p>
@@ -629,6 +659,13 @@ onUnmounted(() => {
               接管事件
             </el-button>
           </div>
+          <p
+            v-if="workerUnclaimed && current.notificationFailed"
+            role="alert"
+            class="mb-4 rounded-control bg-danger-bg p-3 text-danger-fg"
+          >
+            通知投递异常，请直接联系值班人员。
+          </p>
           <div v-if="waiting(current)" class="mb-3">
             <div class="flex flex-wrap items-center justify-between gap-1">
               <h3 class="text-title font-semibold">险情概述</h3>

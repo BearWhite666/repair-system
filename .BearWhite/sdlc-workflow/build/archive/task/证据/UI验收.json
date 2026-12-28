@@ -1,0 +1,1853 @@
+{
+  "version": 2,
+  "feature": "task",
+  "status": "ACCEPTED",
+  "recordedAt": "2026-12-28T11:01:55.528838Z",
+  "sources": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+      "sha256": "6edfda8a3b265f894002bb05104ca9e39a14b524171c1a129aa81d2807887129"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/ui/design.md",
+      "sha256": "97635dfbb81b1a03d1302535db3b57348f5aa5f21be9317a95ed711f9ab9e7f0"
+    },
+    {
+      "path": "docs/pending-specs/AdminDirectoryLayout.md",
+      "sha256": "00d90cc671b46db4a902805ecbde308d19e3de3715c5422133fedd0289965200"
+    },
+    {
+      "path": "docs/pending-specs/AdminEmptyState.md",
+      "sha256": "61f7c6be241e1aed0c006a9731f28148d2532b983b01ac2dd4a8df84e17ffc05"
+    },
+    {
+      "path": "docs/pending-specs/AdminHeader.md",
+      "sha256": "a283c64179423ddc0d2d77f1b99f9ba58e3fc1f799f93e68791332441ab09075"
+    },
+    {
+      "path": "docs/pending-specs/AdminLayout.md",
+      "sha256": "f41d091cca25d6fed0b1594bbb8812e5eaf31f6806ff2144bdcff1f5c7e94f21"
+    },
+    {
+      "path": "docs/pending-specs/AdminPage.md",
+      "sha256": "7c30eb727006ec572d722672b64a1ddfe01a10d29c43a0a7e380e4797645a68c"
+    },
+    {
+      "path": "docs/pending-specs/DispatchTaskOperations.md",
+      "sha256": "834657f7c9935cdc26b25edf71da30ffb12b35934af0deafe75514ed05af80b9"
+    },
+    {
+      "path": "docs/pending-specs/MobileWorkspaceTabs.md",
+      "sha256": "bd07dd769a195d9d2702a64cf04382793a795b75710c5a7eefdd34ca73812d97"
+    },
+    {
+      "path": "docs/pending-specs/NoticeList.md",
+      "sha256": "3e4a475e27eb1807637961dabc227d9941fb8368338c2f20091297ce83c99c82"
+    },
+    {
+      "path": "docs/pending-specs/NotificationCenter.md",
+      "sha256": "a7dea6aca7611d75359411100131df0de1b39ed8550d0d0b0560119bab9e234b"
+    },
+    {
+      "path": "docs/pending-specs/OrderRow.md",
+      "sha256": "638465f95eb585230689e6a042a43858a7882d012f84ce281bbd27e3f14ffa4a"
+    },
+    {
+      "path": "docs/pending-specs/PrivateTicketImage.md",
+      "sha256": "51b2e5a9881fbce055dd55babd710dd1e08bbca7327f067e59450fe17f4cb2c7"
+    },
+    {
+      "path": "docs/pending-specs/TicketChatEntry.md",
+      "sha256": "bf6b087e281d8d3752a8a6bf0bd4614728e9fbe2db74ca5299631b3c3d793344"
+    },
+    {
+      "path": "docs/pending-specs/TicketChatPanel.md",
+      "sha256": "ec5f85c844d8cb5a0e380df780eb7c10d8007e8320b12109146d071d9e2f1be6"
+    },
+    {
+      "path": "docs/pending-specs/TicketInformation.md",
+      "sha256": "fbdbf642b4e9195b79aa9f681d8d42a7855d7363521871b6346079b1e90a851b"
+    },
+    {
+      "path": "docs/pending-specs/TicketRepairProgress.md",
+      "sha256": "788a00b60a398e5ab2a484fa88bdcbd0c4664c3c967b158459a87eaa6d1dfa96"
+    },
+    {
+      "path": "docs/pending-specs/TicketTimeline.md",
+      "sha256": "89baf11529d142932541d3d9e2bee804172eb841f4862f8186c83663aa901130"
+    },
+    {
+      "path": "docs/pending-specs/WorkerTaskOperations.md",
+      "sha256": "ea17d2a7dd622bbab652ef249fc3b1fe3962feb8df05b4c713c8a81c45c80e1f"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "sha256": "529c32a3fb2c5535771d897738bdb35b4d003942491446757bb03538e0f73699"
+    },
+    {
+      "path": "repair-web/package-lock.json",
+      "sha256": "c77ec377f3a428243394e4c5681d032461bb57a1a1cc816694f938065e7638df"
+    },
+    {
+      "path": "repair-web/package.json",
+      "sha256": "4dd7d9872655b884458476e8620b8b5c1f5bab82fe9c0f0597477722a32ff648"
+    },
+    {
+      "path": "repair-web/src/App.vue",
+      "sha256": "e999b9844884549d3e267e3c5e5e4be03be257d93a5445881994a5933d6762a3"
+    },
+    {
+      "path": "repair-web/src/api/auth.ts",
+      "sha256": "0d2d9fdfff75280fc225c560d732bbd006fef39d721825e30f5e730cdba7a86c"
+    },
+    {
+      "path": "repair-web/src/api/chat.ts",
+      "sha256": "03488cc81a6bf49cb63427a11ec1bc5ae4c37dc683d9422d09ff86ecb6247a67"
+    },
+    {
+      "path": "repair-web/src/api/dispatch.ts",
+      "sha256": "76fa7d9fba0b4ead79319d96233930954615cfaf10be41d3ac027d5d07c07234"
+    },
+    {
+      "path": "repair-web/src/api/emergencies.ts",
+      "sha256": "108d2394deceaabbf37521048ca135aa137068534f281b762e1b09ad0fb18e4f"
+    },
+    {
+      "path": "repair-web/src/api/http.ts",
+      "sha256": "a6bffdf55ec13a6fb35b742bccf91d5be5e42b67e57098691902d0429e76362d"
+    },
+    {
+      "path": "repair-web/src/api/notification.ts",
+      "sha256": "7d6d56cf739f063cb603cc848b8d843019da230e6e2a5ed16287d92a3ee7bf99"
+    },
+    {
+      "path": "repair-web/src/api/productionEmergencies.ts",
+      "sha256": "6acc9bc0e94e1500a606a591e2fbbfde9d70770b0465619acd0e25a4e3773cbf"
+    },
+    {
+      "path": "repair-web/src/api/profile.ts",
+      "sha256": "8e623ed4723d171d2b4d6345683ae8d977757910512ee7a3724222051570a609"
+    },
+    {
+      "path": "repair-web/src/api/progress.ts",
+      "sha256": "247eeab81f3319448a4edc73380554c4572690097dc96174b18ebbb32fd29db3"
+    },
+    {
+      "path": "repair-web/src/api/report.ts",
+      "sha256": "e3626b65344bcc4bca75add1a41691a8c53c04f1beeec1fccac7a9b6d7ad3d29"
+    },
+    {
+      "path": "repair-web/src/api/taskManagement.ts",
+      "sha256": "517d78fe52bf435c833cebec9722eef0baec5899702a0c1fa2dd71ba05dc2960"
+    },
+    {
+      "path": "repair-web/src/api/taskOperations.ts",
+      "sha256": "be1844e52e5dd84918daec66e2eca4c5e12e82fba8490258a75cdea0a7063064"
+    },
+    {
+      "path": "repair-web/src/api/users.ts",
+      "sha256": "bb6c9bef86767a19fdf3981c9a9e731be7f20fcafec51e35c9a87123bdd448ee"
+    },
+    {
+      "path": "repair-web/src/assets/logo.png",
+      "sha256": "92ca6d1268acb474b79c1c101675f513e3e909d5560444912966a488a1fde456"
+    },
+    {
+      "path": "repair-web/src/components/AdminDialogHeading.vue",
+      "sha256": "856498cada98978626ae82e339d5c9b5c53141a1590247d7d61a7f58cfddbea3"
+    },
+    {
+      "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "sha256": "6a91d09f92e01b021d92f5d53a1f495c87cb2cfedfe934e70089b0a5b5af4ca8"
+    },
+    {
+      "path": "repair-web/src/components/AdminEmptyState.vue",
+      "sha256": "2574103c342259a143ad5c79e63d738cda13896ef926d325f671b554118d8aa5"
+    },
+    {
+      "path": "repair-web/src/components/AdminHeader.vue",
+      "sha256": "9413737614c81285e3126695fc737c361981769d8b87977e6166b6d22d34e532"
+    },
+    {
+      "path": "repair-web/src/components/AdminPage.vue",
+      "sha256": "210b5398463f2340e181fa9aa1486a12c81b015e3c90d9355c8a95e0ad2af8fc"
+    },
+    {
+      "path": "repair-web/src/components/DirectorySelect.vue",
+      "sha256": "cd31774e4a324469d3e471c5c1271256fef633ee6ebb75ffbca07b2a33db0287"
+    },
+    {
+      "path": "repair-web/src/components/MobileWorkspaceTabs.vue",
+      "sha256": "cea71003c1f57e3ed7df203063a2efdcc9260cae99501d61b11aed91451111d6"
+    },
+    {
+      "path": "repair-web/src/components/NoticeList.vue",
+      "sha256": "6070cf5dc281d3ad6d638468b5f859f272d5a30fa89c3baae53bf72b2fca1cab"
+    },
+    {
+      "path": "repair-web/src/components/NotificationCenter.vue",
+      "sha256": "41d8387bf7cc30e6b0d0ef351183ee66b5d20a7b4de0b8476aea6c2e1c9828f3"
+    },
+    {
+      "path": "repair-web/src/components/PrivateTicketImage.vue",
+      "sha256": "edfdddc438d78f6e46d556a7d925aac1408d64b87012da403d48f0be95c58ae0"
+    },
+    {
+      "path": "repair-web/src/components/ThemeToggle.vue",
+      "sha256": "64850b62f38c59113ec72c3acf4a8a7fc79f6c1fad06ec677f34e20742213ecb"
+    },
+    {
+      "path": "repair-web/src/components/TicketChatEntry.vue",
+      "sha256": "57cb9dad0669651e62f8093e09da12731f44920ddf7c3f4ecb246186f5f82ec9"
+    },
+    {
+      "path": "repair-web/src/components/TicketChatPanel.vue",
+      "sha256": "f435f7c1b984ce1e85a9e687a4ba80fb3248f8e17af6b0855bfa1668ea9e34e8"
+    },
+    {
+      "path": "repair-web/src/components/TicketInformation.vue",
+      "sha256": "ebc9e77a845f8dd5753d17d44e03818c97d24d84583bad25cd9c48e8e30dc936"
+    },
+    {
+      "path": "repair-web/src/components/TicketRepairProgress.vue",
+      "sha256": "0de16fd9ded7087b0d1326c08bc968e48a9fed3f0f5ab9f3b930eebf33a69e5d"
+    },
+    {
+      "path": "repair-web/src/components/TicketTimeline.vue",
+      "sha256": "08c20b1d2f20efaba0e0fbfe11e470c498995041a0e3ba2c707e298d88d50543"
+    },
+    {
+      "path": "repair-web/src/components/UserAvatar.vue",
+      "sha256": "a3d306a339fe13d86fe3b0b0cc2963854e1f6597ed6ada843ad921d291774400"
+    },
+    {
+      "path": "repair-web/src/components/notificationTargets.ts",
+      "sha256": "75831ad1cddf65a8609183f545a173d92664bcd5ffb4784242000685a14322d3"
+    },
+    {
+      "path": "repair-web/src/icons.ts",
+      "sha256": "1e3a06f49f53265dd0b8374c298f400d844ea7de84c04dc8bbe9535b5b81d2fa"
+    },
+    {
+      "path": "repair-web/src/main.ts",
+      "sha256": "60a44ace835c753bcdd6b93fbe029fc25922f49229e6f5b299b0019cffbcc4ee"
+    },
+    {
+      "path": "repair-web/src/router/adminTicketDirectory.ts",
+      "sha256": "c12c79c838c01b33368327e35542ce0ba146db8d2f6919a016eb24b2fe598c5e"
+    },
+    {
+      "path": "repair-web/src/router/guard.ts",
+      "sha256": "d5c78ed31b021f1271b9e51d75d779849f5db3aa7ef5c8606d2df762b4a32740"
+    },
+    {
+      "path": "repair-web/src/router/index.ts",
+      "sha256": "86a77b4a8bde4327356b5c481724f99427824b5f82db6dad98343d7b5380ab84"
+    },
+    {
+      "path": "repair-web/src/router/landing.ts",
+      "sha256": "c68ee58289435363213ad14218147ccc8a6ede94fb73b15b36d3ce32c9abe21e"
+    },
+    {
+      "path": "repair-web/src/router/profileRoutes.ts",
+      "sha256": "0036a12b1887310f91370c0f4274f89dbd87e186f261b2fbfb70ff4848cba3aa"
+    },
+    {
+      "path": "repair-web/src/stores/auth.ts",
+      "sha256": "4e24c780efbdb4de2bc392902c3ae902363e7dfe0aa7d323a8b20a131fdf4918"
+    },
+    {
+      "path": "repair-web/src/stores/chat.ts",
+      "sha256": "35cf179d4ed5b9de051e7deadbd496f68b1cb1135c142d38f0fe2fc1b1d9af8f"
+    },
+    {
+      "path": "repair-web/src/stores/notificationFeed.ts",
+      "sha256": "b905b2074da142ae120e45c89cd7ada5c2d8321f684ff918c3295adca63c65b7"
+    },
+    {
+      "path": "repair-web/src/stores/notifications.ts",
+      "sha256": "aad1780a65c8512b48fbd0d1defa5756caa59d1fc81ec83d77928e3915c8e5da"
+    },
+    {
+      "path": "repair-web/src/stores/profile.ts",
+      "sha256": "b70494a64d132d540afa3323a81f23dd1d794dcbb53238a1f63b9063e2fe60cf"
+    },
+    {
+      "path": "repair-web/src/styles/element-overrides.css",
+      "sha256": "9590db6b8d6ec0be255b88c59d1cd6c6c59a9d5c7d9c3e740d990a4c18e09eac"
+    },
+    {
+      "path": "repair-web/src/styles/tailwind.css",
+      "sha256": "7185933031e9e973965d9735f7d8c0d536dd8d33380eba4900bb5a5b66b7c7d5"
+    },
+    {
+      "path": "repair-web/src/styles/tokens.css",
+      "sha256": "4895df840240ebde00acaf4fcfb25a14509f8112738942f2478d68b25ff85815"
+    },
+    {
+      "path": "repair-web/src/theme.ts",
+      "sha256": "82ebc14da01800e186bf5100ee1262c1786f5f8498b4570777f2f002f1f6e008"
+    },
+    {
+      "path": "repair-web/src/types/auth.ts",
+      "sha256": "4aea7ccbe201ce39e3dceb51f38d9f3dd5b9a1e5aa30d40455893d39bfb2e7c9"
+    },
+    {
+      "path": "repair-web/src/views/EmergencyEntryView.vue",
+      "sha256": "cab122ea92e02ef6468dc7d2803c74e447326ffefe7a52802e7217f2c512fa1a"
+    },
+    {
+      "path": "repair-web/src/views/EmergencyView.vue",
+      "sha256": "90cb1b2da9a35083f9852b712dfb9234cf60b41eaa787f4be501ae9750faf477"
+    },
+    {
+      "path": "repair-web/src/views/ProductionEmergencyView.vue",
+      "sha256": "3ff7c9b30fc5aacbd9e0e1ece04f25f7ff68604028b84834d2fc532b262305cd"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "sha256": "d168ff1796a68c5cf02c1580c57bd4e9426a2eb353277abf1194dfc0990e4c28"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminLayout.vue",
+      "sha256": "3810234c2cdd1e97b3d2299223a3921b0df8ed97dedeaf67c2bce50aa7607d26"
+    },
+    {
+      "path": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "sha256": "68bf8a1931369607604f8445993a07a13dc4f3ee5a7b87fe6add43f716c09362"
+    },
+    {
+      "path": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+      "sha256": "b2d1ffa60e35e4ee06623af8d51b9543b2addf249b0a5c1865a8233ec5ea7238"
+    },
+    {
+      "path": "repair-web/src/views/admin/admin-segments.css",
+      "sha256": "f1a518259718057354462c5723ff0bebdb5ee3f01af177710aba3fbc9d7962a0"
+    },
+    {
+      "path": "repair-web/src/views/admin/directory.css",
+      "sha256": "f0abc496c5f1329e6b8a528e80401944c196b4feca4dacfb37c75a49baa91c5b"
+    },
+    {
+      "path": "repair-web/src/views/admin/userImportStatus.ts",
+      "sha256": "35e5f5cf408874d5ffb31c8a30cc5ea67f2aadbd51584d84f456059e2ae26269"
+    },
+    {
+      "path": "repair-web/src/views/user/OrderRow.vue",
+      "sha256": "c0cb3ebedbbb1180cc8f6f139b76ed35d04b33269fe09233f03b26742a4ccb3f"
+    },
+    {
+      "path": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+      "sha256": "c16a60cfc47d9e5641c844e72bb161586ea8d7ef3fbe8427bf4c198b6f296a23"
+    },
+    {
+      "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "sha256": "579b06379e1a30affab49fecd97fa42e3ceac32277d6df80ba9e0fbc0e904234"
+    }
+  ],
+  "design": {
+    "mode": "design-change",
+    "baseline": [
+      ".BearWhite/sdlc-workflow/ui/design.md",
+      ".BearWhite/sdlc-workflow/build/archive/task/设计预览/工单管理.html",
+      ".BearWhite/sdlc-workflow/build/archive/task/设计预览/调度安排.html"
+    ],
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+      ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md",
+      ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+    ],
+    "approval": [
+      ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+      ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md"
+    ]
+  },
+  "automation": [
+    {
+      "kind": "style",
+      "command": "npm run lint; npm run format:check; npm run stylelint -- --ignore-disables; node scripts/check-ui-token-styles.mjs",
+      "passed": true,
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-前端门禁核验.json",
+        ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-根静态门禁.json"
+      ]
+    },
+    {
+      "kind": "unit",
+      "command": "npm run test:unit",
+      "passed": true,
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-前端门禁核验.json"
+      ]
+    },
+    {
+      "kind": "browser",
+      "command": "isolated task Playwright 24/24 + 8/8 targeted default layout, full first run 292/293 + original failed legacy assertion repass 1/1; historical exact route/state/width re-capture",
+      "passed": true,
+      "evidence": [
+        ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+        ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+      ]
+    }
+  ],
+  "reuse": {
+    "passed": true,
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json",
+      ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+      ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+    ],
+    "components": [
+      {
+        "name": "DirectorySelect",
+        "path": "repair-web/src/components/DirectorySelect.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminTicketsView.vue",
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "repair-web/src/views/admin/DispatchTaskOperations.vue",
+          "repair-web/src/views/worker/WorkerTaskOperations.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue"
+        ],
+        "spec": "design.md §8.2",
+        "action": "扩展复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "AdminEmptyState",
+        "path": "repair-web/src/components/AdminEmptyState.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminTicketsView.vue",
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue",
+          "repair-web/src/views/admin/DispatchTaskOperations.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue",
+          "repair-web/src/components/NoticeList.vue"
+        ],
+        "spec": "docs/pending-specs/AdminEmptyState.md",
+        "action": "扩展复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "AdminDirectoryLayout",
+        "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminTicketsView.vue"
+        ],
+        "spec": "docs/pending-specs/AdminDirectoryLayout.md",
+        "action": "扩展复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "AdminLayout",
+        "path": "repair-web/src/views/admin/AdminLayout.vue",
+        "consumers": [
+          "/admin/tickets/:id([0-9]+)?",
+          "/admin/dispatch",
+          "/worker/tasks",
+          "/admin/emergencies",
+          "/duty/emergencies"
+        ],
+        "spec": "docs/pending-specs/AdminLayout.md",
+        "action": "扩展复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "TicketInformation",
+        "path": "repair-web/src/components/TicketInformation.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminTicketsView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "spec": "docs/pending-specs/TicketInformation.md",
+        "action": "扩展复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "TicketTimeline",
+        "path": "repair-web/src/components/TicketTimeline.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminTicketsView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "spec": "docs/pending-specs/TicketTimeline.md",
+        "action": "扩展复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "UserAvatar",
+        "path": "repair-web/src/components/UserAvatar.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/admin/AdminLayout.vue"
+        ],
+        "spec": "design.md §8.14",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "AdminPage",
+        "path": "repair-web/src/components/AdminPage.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "repair-web/src/views/EmergencyView.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue"
+        ],
+        "spec": "docs/pending-specs/AdminPage.md",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "DispatchTaskOperations",
+        "path": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminDispatchView.vue"
+        ],
+        "spec": "docs/pending-specs/DispatchTaskOperations.md",
+        "action": "新增组件",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "OrderRow",
+        "path": "repair-web/src/views/user/OrderRow.vue",
+        "consumers": [
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "spec": "docs/pending-specs/OrderRow.md",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "TicketRepairProgress",
+        "path": "repair-web/src/components/TicketRepairProgress.vue",
+        "consumers": [
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "spec": "docs/pending-specs/TicketRepairProgress.md",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "TicketChatEntry",
+        "path": "repair-web/src/components/TicketChatEntry.vue",
+        "consumers": [
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "spec": "docs/pending-specs/TicketChatEntry.md",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "TicketChatPanel",
+        "path": "repair-web/src/components/TicketChatPanel.vue",
+        "consumers": [
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "spec": "docs/pending-specs/TicketChatPanel.md",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "WorkerTaskOperations",
+        "path": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+        "consumers": [
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ],
+        "spec": "docs/pending-specs/WorkerTaskOperations.md",
+        "action": "新增组件",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "EmergencyView",
+        "path": "repair-web/src/views/EmergencyView.vue",
+        "consumers": [
+          "repair-web/src/views/EmergencyEntryView.vue"
+        ],
+        "spec": "design.md §8.8",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "ProductionEmergencyView",
+        "path": "repair-web/src/views/ProductionEmergencyView.vue",
+        "consumers": [
+          "repair-web/src/views/EmergencyEntryView.vue"
+        ],
+        "spec": "design.md §8.8",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "AdminDialogHeading",
+        "path": "repair-web/src/components/AdminDialogHeading.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminLayout.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue",
+          "repair-web/src/components/AdminHeader.vue",
+          "repair-web/src/components/NotificationCenter.vue"
+        ],
+        "spec": "design.md §8.8",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "AdminHeader",
+        "path": "repair-web/src/components/AdminHeader.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminLayout.vue"
+        ],
+        "spec": "docs/pending-specs/AdminHeader.md",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "MobileWorkspaceTabs",
+        "path": "repair-web/src/components/MobileWorkspaceTabs.vue",
+        "consumers": [
+          "repair-web/src/views/admin/AdminLayout.vue"
+        ],
+        "spec": "docs/pending-specs/MobileWorkspaceTabs.md",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "PrivateTicketImage",
+        "path": "repair-web/src/components/PrivateTicketImage.vue",
+        "consumers": [
+          "repair-web/src/components/TicketInformation.vue",
+          "repair-web/src/components/TicketTimeline.vue",
+          "repair-web/src/components/TicketChatPanel.vue"
+        ],
+        "spec": "docs/pending-specs/PrivateTicketImage.md",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "ThemeToggle",
+        "path": "repair-web/src/components/ThemeToggle.vue",
+        "consumers": [
+          "repair-web/src/components/AdminHeader.vue"
+        ],
+        "spec": "design.md §8.10",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "NotificationCenter",
+        "path": "repair-web/src/components/NotificationCenter.vue",
+        "consumers": [
+          "repair-web/src/components/AdminHeader.vue"
+        ],
+        "spec": "docs/pending-specs/NotificationCenter.md",
+        "action": "直接复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      {
+        "name": "NoticeList",
+        "path": "repair-web/src/components/NoticeList.vue",
+        "consumers": [
+          "repair-web/src/components/NotificationCenter.vue"
+        ],
+        "spec": "docs/pending-specs/NoticeList.md",
+        "action": "扩展复用",
+        "reason": "实际 Vue/TS 路由与模板关系已核对；复用现有样式和交互，新增候选明确职责和权限，原功能与旧能力回归。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/共享组件AST诊断.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      }
+    ],
+    "libraryUsage": {
+      "repair-web/src/views/admin/AdminTicketsView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDrawer",
+        "element-plus:ElInput",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/views/admin/AdminDispatchView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/views/worker/WorkerTasksView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElInput",
+        "element-plus:ElRadio",
+        "element-plus:ElRadioGroup",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/components/DirectorySelect.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElPopover"
+      ],
+      "repair-web/src/components/AdminEmptyState.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/AdminDirectoryLayout.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElPagination"
+      ],
+      "repair-web/src/views/admin/AdminLayout.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElDrawer",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownItem",
+        "element-plus:ElDropdownMenu",
+        "element-plus:ElTooltip"
+      ],
+      "repair-web/src/views/admin/DispatchTaskOperations.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElInput"
+      ],
+      "repair-web/src/views/user/OrderRow.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElTag"
+      ],
+      "repair-web/src/components/TicketRepairProgress.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/TicketChatEntry.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/TicketChatPanel.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElInput"
+      ],
+      "repair-web/src/views/worker/WorkerTaskOperations.vue": [
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElInput"
+      ],
+      "repair-web/src/views/EmergencyView.vue": [
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElInput",
+        "element-plus:ElTag",
+        "element-plus:ElOption",
+        "element-plus:ElSelect"
+      ],
+      "repair-web/src/views/ProductionEmergencyView.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog",
+        "element-plus:ElDropdown",
+        "element-plus:ElDropdownItem",
+        "element-plus:ElDropdownMenu",
+        "element-plus:ElImage",
+        "element-plus:ElImageViewer",
+        "element-plus:ElInput"
+      ],
+      "repair-web/src/components/AdminDialogHeading.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/AdminHeader.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog"
+      ],
+      "repair-web/src/components/MobileWorkspaceTabs.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/PrivateTicketImage.vue": [
+        "element-plus:ElDialog"
+      ],
+      "repair-web/src/components/ThemeToggle.vue": [
+        "@iconify/vue:Icon"
+      ],
+      "repair-web/src/components/NotificationCenter.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton",
+        "element-plus:ElDialog"
+      ],
+      "repair-web/src/components/NoticeList.vue": [
+        "@iconify/vue:Icon",
+        "element-plus:ElButton"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "route": "/admin/tickets/:id([0-9]+)?",
+      "source": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "reference": {
+        "reason": "复用已确认的用户管理目录及第二版工单只读抽屉，异常仅非终态；当前截图合成记录为真实组件渲染。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "reason": "真实 Vue 浏览器四档宽度（320补充在专项报告），当前可用角色/能力；无真实用户数据。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      "states": [
+        "default",
+        "detail",
+        "exceptions",
+        "empty",
+        "error",
+        "dark",
+        "detail-dark",
+        "page-filter-focus",
+        "expired-target"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "detail": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "exceptions": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "empty": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "error": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "dark": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "detail-dark": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "page-filter-focus": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "expired-target": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-1440.png",
+          "sha256": "db614628f76ed072816b8487b105037eba334c4508d92d433f2b1d34d545ef64"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-768.png",
+          "sha256": "5d0c5d4f321cd2dadeccc5b9955e859956e876c03ea8f989b25446eeb8b53421"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-light-390.png",
+          "sha256": "fdb0f589489a1ad5897569e232d365fb844c3e3cb1d8f33c3a4b1d32a430ab95"
+        },
+        {
+          "state": "detail",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-1440.png",
+          "sha256": "9bf5fc370cdc08b6c233f53406fa56fcd9e6c3ce1863d61f43610347b64a8ca7"
+        },
+        {
+          "state": "detail",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-768.png",
+          "sha256": "0559cc7cd5a7408c562169f3e167f090b6fe4f14cb09c7153c95ceb1654ebc36"
+        },
+        {
+          "state": "detail",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-light-390.png",
+          "sha256": "dd9415fe41213fcdacc6e1116621b1b7009d5e0e5619bb13ee221637cddda82a"
+        },
+        {
+          "state": "exceptions",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-1440.png",
+          "sha256": "5c147131fe9ff9133b4fc6f0dafc77f55a053a01f9b378825c241e0507b07926"
+        },
+        {
+          "state": "exceptions",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-768.png",
+          "sha256": "bd71000639f6658aacd6fe809637a7083f71d69afcbb79e2364aad309a257402"
+        },
+        {
+          "state": "exceptions",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-exception-light-390.png",
+          "sha256": "228fd71de522c514436d345bdfcf7d60e1ebd7b2e8e0da19d5518822325686af"
+        },
+        {
+          "state": "empty",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-1440.png",
+          "sha256": "a3c7f3f60b91dc3653ee2e6d4f466766739cf29478403a72e159bd1ef6d48a34"
+        },
+        {
+          "state": "empty",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-768.png",
+          "sha256": "15d4f5f8961c3e00bfb62d3dfa38e20c6b34be9d514cbb56cc890b74eb2e3bc1"
+        },
+        {
+          "state": "empty",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-empty-light-390.png",
+          "sha256": "4efba912b2f37a276b14bef9900dd80d0c1b2a63c197ccdfd7d73852b6a1331d"
+        },
+        {
+          "state": "error",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-1440.png",
+          "sha256": "f6110af89fb60b792eed682a62e92b66dded5cc56ef0a3c3339b2f8ca85a3660"
+        },
+        {
+          "state": "error",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-768.png",
+          "sha256": "e41480969844b97d6e42cc9e5046ae5402d8114663a590e99ddf6ee6cecd1577"
+        },
+        {
+          "state": "error",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-error-light-390.png",
+          "sha256": "225663710b9d4622c086c5ada54d34d884f9a4fff53b1f6bdd4c5a516f65bf2f"
+        },
+        {
+          "state": "dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-1440.png",
+          "sha256": "d4fd08b6219b72fd21b95baff1af5e7a1550998a1b994b9cab5178befe59518f"
+        },
+        {
+          "state": "dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-768.png",
+          "sha256": "cb2f20766e103612e3c09e499e38e60f7cc9c151f25584c6e153f5ce07e00503"
+        },
+        {
+          "state": "dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-list-dark-390.png",
+          "sha256": "e5a48eb175497a0f85ba4bc56727a9d81cb4932f271156b820692ad965cb682f"
+        },
+        {
+          "state": "detail-dark",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-1440.png",
+          "sha256": "ca9be7fe905594ac2d544967d97fae07a8f419f21df1a6e9baf2cd811ee0c71c"
+        },
+        {
+          "state": "detail-dark",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-768.png",
+          "sha256": "84eb2936db9d81653e40f10dd6491f074a2841511f928b0d25517edcdd282c22"
+        },
+        {
+          "state": "detail-dark",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-directory-detail-dark-390.png",
+          "sha256": "7345ce4b39b6b656f30c0a4ebdbc7740d898e7c9048f7f702976c8203a7bbe20"
+        }
+      ]
+    },
+    {
+      "route": "/admin/dispatch",
+      "source": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "reference": {
+        "reason": "沿用原调度配色、表单、双栏，只采用已确认四分段和新增审批/改派；无权限能力或旧后端无入口。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "reason": "真实 Vue 浏览器四档宽度（320补充在专项报告），当前可用角色/能力；无真实用户数据。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      "states": [
+        "default",
+        "approval",
+        "reject-empty",
+        "reject-filled",
+        "reassign",
+        "target-unavailable",
+        "approve",
+        "manual-only",
+        "409-conflict",
+        "cross-request",
+        "exact-notification"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "approval": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "reject-empty": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "reject-filled": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "reassign": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "target-unavailable": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "approve": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "manual-only": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-queue-manual-only-light-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "409-conflict": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "cross-request": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "exact-notification": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-dark-1440.png",
+          "sha256": "19b664af168137182c4f4d00395e6833dd6bbd707bb5c79812a2cdd64f000c97"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-light-768.png",
+          "sha256": "9b405450b1abec3797f9a6dacdda099f073c6a522d97a654894eb1ff602019c5"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-dispatch-default-dark-390.png",
+          "sha256": "d4b2c8e027f3d10151091bfa694047725c8d6d7e2d3e3d287757ffd8fb1fd7a5"
+        },
+        {
+          "state": "approval",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-1440.png",
+          "sha256": "132f97d27d27a9d23fb4fc41e7a211703f495cf735a6246b99589ce7f6c1a2e4"
+        },
+        {
+          "state": "approval",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-768.png",
+          "sha256": "63cff7055e84085f4e56f381141e7f4ce43b869649b4004f954e9339b14df199"
+        },
+        {
+          "state": "approval",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-detail-light-390.png",
+          "sha256": "4ab43b71ded4055e5fe982e809eceb868672dabdc7803c81ee3f966ea11cfe7a"
+        },
+        {
+          "state": "reject-empty",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-1440.png",
+          "sha256": "62f4bd2041806fe1a0e262acf5f9ce97f0c0722737c1f5265c8e02d9a0b27d10"
+        },
+        {
+          "state": "reject-empty",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-768.png",
+          "sha256": "4df2e0709cee866582bd387aef0802c0cd9e87348e5dc3c01b99d8df1df75ce2"
+        },
+        {
+          "state": "reject-empty",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-empty-light-390.png",
+          "sha256": "afb8c8cfc716853710bc45d7561e58b613f8513c0f97c21fbb3c745a81f306be"
+        },
+        {
+          "state": "reject-filled",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-1440.png",
+          "sha256": "df6607f70a614d7fad750fa735cd613e79eecb6b001567275dbfd552cd9ffa2e"
+        },
+        {
+          "state": "reject-filled",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-768.png",
+          "sha256": "217f31d0a8ebddeb737e89e7d0a96f2422be504ce04cab6b1a2b92e236affd24"
+        },
+        {
+          "state": "reject-filled",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-reject-filled-light-390.png",
+          "sha256": "4baf7644d46fae71453a4d343d62633cca0677c02a5d1f40a0a403a9a9c20670"
+        },
+        {
+          "state": "reassign",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-dark-1440.png",
+          "sha256": "69222df48850bf45d69c7dbab19c7d4a6de26eb59170bc0d0313aeab6eea14aa"
+        },
+        {
+          "state": "reassign",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-light-768.png",
+          "sha256": "1de22b6c73e24663ad2c9d67c18f77df8bc152ea9b0bc24e2b653fc318b22a09"
+        },
+        {
+          "state": "reassign",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-reassign-confirm-dark-390.png",
+          "sha256": "8321d8d6410f441440095b11ae73a20f045dda6d01801a807436a007cfd91497"
+        },
+        {
+          "state": "target-unavailable",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-dark-1440.png",
+          "sha256": "106bd8eaa952793e312ab54b03a8836e2781b1e270b8de53d4397b70adcdf269"
+        },
+        {
+          "state": "target-unavailable",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-light-768.png",
+          "sha256": "0e65daba11556976df984c8f109b97dbd246ace614d7a0bdf766d14e1ce50a22"
+        },
+        {
+          "state": "target-unavailable",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-target-unavailable-dark-390.png",
+          "sha256": "123a6b4f8c1046c2e50e8a279a8f942b81c57871268ca151d793aff42e167a8a"
+        },
+        {
+          "state": "approve",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-dark-1440.png",
+          "sha256": "4d9666e67008eccdcf77558adec0c0b94e542724d56d17ac0c2b182c52a28553"
+        },
+        {
+          "state": "approve",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-light-768.png",
+          "sha256": "e8518c67730f38912780a77291a2c9a23178bbfd60a78c18b0bd80abce786cff"
+        },
+        {
+          "state": "approve",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-approval-approve-dark-390.png",
+          "sha256": "818896679e5b63b4a26a9db7d316602757fe590d1961527b80b25deff52485aa"
+        },
+        {
+          "state": "manual-only",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-queue-manual-only-light-1440.png",
+          "sha256": "f3afeedc5354c17277babfa09371ca14f3387f2401a37e7437b441ed6325bd60"
+        }
+      ]
+    },
+    {
+      "route": "/worker/tasks",
+      "source": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "reference": {
+        "reason": "复用管理端壳层和报修人详情信息，原完成维修/聊天不变，按原负责人或协办真实权限展示。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "reason": "真实 Vue 浏览器四档宽度（320补充在专项报告），当前可用角色/能力；无真实用户数据。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      "states": [
+        "default",
+        "transfer",
+        "pending",
+        "collaboration",
+        "return",
+        "revoked-collaboration",
+        "legacy-capability"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "transfer": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "pending": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "collaboration": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-dark-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-light-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-dark-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "return": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "revoked-collaboration": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "legacy-capability": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-dark-1440.png",
+          "sha256": "931a66deb18c355489e3e603beb8705ff1366d5e8de52557bf4ccb32d08fc705"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-light-768.png",
+          "sha256": "1a62ae45075cc67d5bba2a6bec069dfcc7b43502207838fe0e7c75b1b4f7905b"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-default-layout/task-worker-default-dark-390.png",
+          "sha256": "5b7eb7b559b80cc7c26e18ffe14ef34f3ae93c2f4be0e6aaa22fbb3b4ae8c3e8"
+        },
+        {
+          "state": "transfer",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-dark-1440.png",
+          "sha256": "dcef827ea98123c7e33da90c783e611d8fb1ecf8b1910622840a593f6aeb890e"
+        },
+        {
+          "state": "transfer",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-light-768.png",
+          "sha256": "75912e4c59f62508b8f551689047935ef28ab25f66a56f2a3e4be8dbc50e388c"
+        },
+        {
+          "state": "transfer",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-transfer-request-dark-390.png",
+          "sha256": "b498d99d96200f26e0132fed1b4e978afa5d61d5c21b8b74431505cdc29e6c34"
+        },
+        {
+          "state": "pending",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-dark-1440.png",
+          "sha256": "1fd82994bca8b0468e5da2f9169abaa165a942ad316a1b248be81feb7234250b"
+        },
+        {
+          "state": "pending",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-light-768.png",
+          "sha256": "749851503ad5e8e08888cc463b2dc49a2ea1d4a77259428eae502b63edda711f"
+        },
+        {
+          "state": "pending",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-pending-dark-390.png",
+          "sha256": "8afa6f408cb0508885ddced6b89567a08ea87d40e9b34e7cf040003461f6f67a"
+        },
+        {
+          "state": "collaboration",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-dark-1440.png",
+          "sha256": "b1ccc90214b748a6d6c7d2fd2d8d6004a9633ecde7fc32f043e0cb96bdab8ad8"
+        },
+        {
+          "state": "collaboration",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-light-768.png",
+          "sha256": "ab53039ed84bdf7458205365d1b0b6b3d69ce5504467b984d9a5d8d031136409"
+        },
+        {
+          "state": "collaboration",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/task/证据/视觉截图/V17-B3-final/task-worker-collaboration-dark-390.png",
+          "sha256": "68cc5a31201ace55acbe327140d8c5124de8a2c4dafe0dda6b8b5b2d73f2f8a3"
+        }
+      ]
+    },
+    {
+      "route": "/admin/emergencies",
+      "source": "repair-web/src/views/EmergencyEntryView.vue",
+      "reference": {
+        "reason": "沿用险情表单；管理员列表有紧凑无人接管标记、详情保留协调提示，无用户已删除的全页横幅。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "reason": "真实 Vue 浏览器四档宽度（320补充在专项报告），当前可用角色/能力；无真实用户数据。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      "states": [
+        "default",
+        "unclaimed",
+        "empty",
+        "pending-review",
+        "confirm-review",
+        "exclude-review",
+        "zero-claimable",
+        "double-duty"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-admin-default-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-admin-default-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-admin-default-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "unclaimed": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-unclaimed-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-unclaimed-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-unclaimed-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "empty": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_REVIEW_SHOTS/160b8a7941-empty-review-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "pending-review": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_REVIEW_SHOTS/160b8a7941-workbench-pending-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "confirm-review": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_REVIEW_SHOTS/160b8a7941-workbench-confirm-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "exclude-review": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_REVIEW_SHOTS/160b8a7941-workbench-exclude-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "zero-claimable": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "double-duty": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-admin-default-1440.png",
+          "sha256": "0df3bc1b3655cd8bdb70d16f1df5346747b6c9014807342dcb7dd9949ffcf037"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-admin-default-768.png",
+          "sha256": "54c6022849ab1c276d2edc4873142d7b9786e775767af4cd79375310c6abba8f"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-admin-default-390.png",
+          "sha256": "675d08c8111b007a19108fcddd1a5047047ddf955815d0070fb571e76aed02b5"
+        },
+        {
+          "state": "unclaimed",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-unclaimed-1440.png",
+          "sha256": "262d11c26d11290b9da3235f98c0e49ecfb19d1baffca0d29df35f3aafd9b28a"
+        },
+        {
+          "state": "unclaimed",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-unclaimed-768.png",
+          "sha256": "b27e0d2ef1e362c8533356298c037b1a629f219db9f95150992e88a2d0a8e001"
+        },
+        {
+          "state": "unclaimed",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-unclaimed-390.png",
+          "sha256": "bb4fc6308531fc91cdca9248cbc78a066819993bd8b7d680d72770aac1864c8a"
+        },
+        {
+          "state": "empty",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_REVIEW_SHOTS/160b8a7941-empty-review-390.png",
+          "sha256": "34e39247e5ea147a710804d871c2f4e2689d3ff73d995ab7d423729a770fc1d1"
+        },
+        {
+          "state": "pending-review",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_REVIEW_SHOTS/160b8a7941-workbench-pending-390.png",
+          "sha256": "0581e419c42d19d0f6ea7920d866f3c9604564c096b5aa4af5ffc5b2e80a84e5"
+        },
+        {
+          "state": "confirm-review",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_REVIEW_SHOTS/160b8a7941-workbench-confirm-390.png",
+          "sha256": "ceacf588d9fad14e0fcd6f632f5549d7d9abc8374f8e356d9da152ebb25aa11c"
+        },
+        {
+          "state": "exclude-review",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_REVIEW_SHOTS/160b8a7941-workbench-exclude-390.png",
+          "sha256": "3634f811a7255832fb410e733af3f6dfc97d0e623e973413229ecddc876f1278"
+        }
+      ]
+    },
+    {
+      "route": "/duty/emergencies",
+      "source": "repair-web/src/views/EmergencyEntryView.vue",
+      "reference": {
+        "reason": "双岗超时后双方可办理，接管赢家保留，维修工详情标题区仅当前授权可见接管动作。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+          ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md"
+        ]
+      },
+      "consistency": {
+        "passed": true,
+        "reason": "真实 Vue 浏览器四档宽度（320补充在专项报告），当前可用角色/能力；无真实用户数据。",
+        "evidence": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+        ]
+      },
+      "states": [
+        "default",
+        "detail",
+        "claimed",
+        "race-loser-revocation",
+        "handover"
+      ],
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "stateEvidence": {
+        "default": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-default-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-default-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-default-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "detail": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-detail-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-detail-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-detail-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "claimed": [
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-claimed-1440.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-claimed-768.png",
+          ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-claimed-390.png",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "race-loser-revocation": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ],
+        "handover": [
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+          ".BearWhite/sdlc-workflow/build/archive/task/证据/B4-完整Playwright核验.json"
+        ]
+      },
+      "shots": [
+        {
+          "state": "default",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-default-1440.png",
+          "sha256": "f9c5d29c25488954d2f88eda80853e850db5d08daf6caf6afaa0ff030ab9bb35"
+        },
+        {
+          "state": "default",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-default-768.png",
+          "sha256": "e006a7f8001f21892c1a1740a3fcc813af80ba04ad85de7b6a3059098e750b02"
+        },
+        {
+          "state": "default",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-default-390.png",
+          "sha256": "d0eaba5f930ba5fe0bf84aaf30989c8203cda4128527882474a57aa0ee3ebce9"
+        },
+        {
+          "state": "detail",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-detail-1440.png",
+          "sha256": "86a9acb753a545967c92b35118535f454c04ffa69fce0a43e497ac493105fd2f"
+        },
+        {
+          "state": "detail",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-detail-768.png",
+          "sha256": "b9e0fa9299cda1f4d569562b22d5935e2f5dbda8c3882d6dc85a043a06f7276a"
+        },
+        {
+          "state": "detail",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-duty-detail-390.png",
+          "sha256": "80556002061b8db383b6659248e4a9d753e36e7fc8ae21e86bd2a5210d1b9c93"
+        },
+        {
+          "state": "claimed",
+          "width": 1440,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-claimed-1440.png",
+          "sha256": "7a79ff0093771f4aa1981c568f27ed3005dcc03a6b1ad3a52879e0a537bdb3f8"
+        },
+        {
+          "state": "claimed",
+          "width": 768,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-claimed-768.png",
+          "sha256": "0333b4946cf841d2c16f6b53238fa031da56718d2ae37b8c9eabc290025164c6"
+        },
+        {
+          "state": "claimed",
+          "width": 390,
+          "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/EMERGENCY_MATRIX_SHOTS/0107ecf419-claimed-390.png",
+          "sha256": "35e9056b2071d4fd5252e5b4f9c8c557e0539d20c17ff472e9007a0e9f2e4968"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "additionalViewport320": {
+    "evidence": [
+      ".BearWhite/sdlc-workflow/build/archive/task/证据/B3-task专项浏览器核验.json",
+      ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/V17-B3-历史专项复拍/复拍索引.json"
+    ],
+    "scope": "actual 320px supplemental screenshots stored in task B3 raw evidence; structured protocol uses 1440/768/390"
+  },
+  "priorUserManualAcceptance": {
+    "source": ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md",
+    "at": "2026-12-28T18:03:16+08:00",
+    "exact": "ok这个功能验收通过",
+    "scope": "current delivered hand-test, not independent full B3/B4 technical signoff"
+  },
+  "v17EvidenceSpecCompletion": [
+    {
+      "path": "docs/pending-specs/DispatchTaskOperations.md",
+      "before": "3d581e40e9e7355672c5cb30ae73592f8e5eecb740e1318f88f35362c09b4290",
+      "after": "e296815095f8cb5edb1569ba5ca12282e1b8a1c7b95a3be7cf7c4443efd764a1",
+      "scope": "规范补齐既有实际样式/交互三张表；产品源无变化，已有真实浏览器复拍适用。"
+    },
+    {
+      "path": "docs/pending-specs/WorkerTaskOperations.md",
+      "before": "f1604115fc601ee8812142e03f8f76b96a90cfae62a1b1bae705b19de234b89c",
+      "after": "dbf4c33c23b8f689381787687df0537447dfef9da36656e40faff90bee4b3961",
+      "scope": "规范补齐既有实际样式/交互三张表；产品源无变化，已有真实浏览器复拍适用。"
+    }
+  ],
+  "acceptance": [
+    ".BearWhite/sdlc-workflow/build/archive/task/证据/用户验收-20261228.md",
+    ".BearWhite/sdlc-workflow/build/archive/task/证据/UI验收.md"
+  ],
+  "v17GitStorageNormalization": [
+    {
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+      "oldSha256": "960652e57ff1014c2abf55b570e6f7edc4e6f6670b841799355d7731ba26d154",
+      "newSha256": "6edfda8a3b265f894002bb05104ca9e39a14b524171c1a129aa81d2807887129",
+      "scope": "only Git .gitattributes eol=lf canonicalization; identical text and no product rendered changes"
+    },
+    {
+      "path": "docs/pending-specs/DispatchTaskOperations.md",
+      "oldSha256": "e296815095f8cb5edb1569ba5ca12282e1b8a1c7b95a3be7cf7c4443efd764a1",
+      "newSha256": "834657f7c9935cdc26b25edf71da30ffb12b35934af0deafe75514ed05af80b9",
+      "scope": "only Git .gitattributes eol=lf canonicalization; identical text and no product rendered changes"
+    },
+    {
+      "path": "docs/pending-specs/WorkerTaskOperations.md",
+      "oldSha256": "dbf4c33c23b8f689381787687df0537447dfef9da36656e40faff90bee4b3961",
+      "newSha256": "ea17d2a7dd622bbab652ef249fc3b1fe3962feb8df05b4c713c8a81c45c80e1f",
+      "scope": "only Git .gitattributes eol=lf canonicalization; identical text and no product rendered changes"
+    },
+    {
+      "path": "docs/ui-assets.md",
+      "oldSha256": "6de73060bc66460d4a07ca2dca828835f1e93afc794bd42e30879d5064a151a0",
+      "newSha256": "529c32a3fb2c5535771d897738bdb35b4d003942491446757bb03538e0f73699",
+      "scope": "only Git .gitattributes eol=lf canonicalization; identical text and no product rendered changes"
+    }
+  ]
+}

@@ -1,0 +1,3811 @@
+{
+  "method": "Vue/TS template AST usage exported read-only using original check-ui-reuse implementation; diagnostic only; final original checker is executed separately",
+  "features": {
+    "auth": {
+      "pages": [
+        {
+          "route": "/login",
+          "source": "repair-web/src/views/auth/LoginView.vue"
+        },
+        {
+          "route": "/change-password",
+          "source": "repair-web/src/views/auth/ChangePasswordView.vue"
+        }
+      ],
+      "expected": {
+        "components": [
+          {
+            "name": "AuthShell",
+            "path": "repair-web/src/components/auth/AuthShell.vue",
+            "consumers": [
+              "repair-web/src/views/auth/LoginView.vue",
+              "repair-web/src/views/auth/ChangePasswordView.vue"
+            ],
+            "spec": "docs/pending-specs/AuthShell.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "PasswordForm",
+            "path": "repair-web/src/components/auth/PasswordForm.vue",
+            "consumers": [
+              "repair-web/src/views/auth/ChangePasswordView.vue"
+            ],
+            "spec": "docs/pending-specs/PasswordForm.md",
+            "missingCandidate": false
+          }
+        ],
+        "libraryUsage": {
+          "repair-web/src/views/auth/LoginView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/views/auth/ChangePasswordView.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/auth/PasswordForm.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput"
+          ]
+        }
+      },
+      "delta": {
+        "componentAdded": [],
+        "componentRemoved": [],
+        "componentChanged": [],
+        "libraryUsageAdded": [],
+        "libraryUsageRemoved": [],
+        "libraryUsageChanged": []
+      }
+    },
+    "category": {
+      "pages": [
+        {
+          "route": "/admin/categories",
+          "source": "repair-web/src/views/admin/CategoryView.vue"
+        },
+        {
+          "route": "/worker/tasks",
+          "source": "repair-web/src/views/worker/WorkerTasksView.vue"
+        },
+        {
+          "route": "/user/report",
+          "source": "repair-web/src/views/user/ReportView.vue"
+        },
+        {
+          "route": "/access-denied",
+          "source": "repair-web/src/views/UnavailableWorkspaceView.vue"
+        }
+      ],
+      "expected": {
+        "components": [
+          {
+            "name": "DirectorySelect",
+            "path": "repair-web/src/components/DirectorySelect.vue",
+            "consumers": [
+              "repair-web/src/views/admin/CategoryView.vue",
+              "repair-web/src/views/worker/WorkerTaskOperations.vue"
+            ],
+            "spec": "design.md §8.2",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminDialogHeading",
+            "path": "repair-web/src/components/AdminDialogHeading.vue",
+            "consumers": [
+              "repair-web/src/views/admin/CategoryView.vue",
+              "repair-web/src/views/admin/AdminLayout.vue",
+              "repair-web/src/components/AdminHeader.vue",
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminPage",
+            "path": "repair-web/src/components/AdminPage.vue",
+            "consumers": [
+              "repair-web/src/views/admin/CategoryView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/AdminPage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminLayout",
+            "path": "repair-web/src/views/admin/AdminLayout.vue",
+            "consumers": [
+              "/admin/categories",
+              "/worker/tasks"
+            ],
+            "spec": "docs/pending-specs/AdminLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "OrderRow",
+            "path": "repair-web/src/views/user/OrderRow.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/OrderRow.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminEmptyState",
+            "path": "repair-web/src/components/AdminEmptyState.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/components/NoticeList.vue"
+            ],
+            "spec": "docs/pending-specs/AdminEmptyState.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketInformation",
+            "path": "repair-web/src/components/TicketInformation.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketInformation.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketTimeline",
+            "path": "repair-web/src/components/TicketTimeline.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketTimeline.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketRepairProgress",
+            "path": "repair-web/src/components/TicketRepairProgress.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketRepairProgress.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatEntry",
+            "path": "repair-web/src/components/TicketChatEntry.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatEntry.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatPanel",
+            "path": "repair-web/src/components/TicketChatPanel.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatPanel.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "WorkerTaskOperations",
+            "path": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/WorkerTaskOperations.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserLayout",
+            "path": "repair-web/src/views/user/UserLayout.vue",
+            "consumers": [
+              "/user/report"
+            ],
+            "spec": "docs/pending-specs/UserLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserAvatar",
+            "path": "repair-web/src/components/UserAvatar.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminLayout.vue",
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "design.md §8.14",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminHeader",
+            "path": "repair-web/src/components/AdminHeader.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminLayout.vue"
+            ],
+            "spec": "docs/pending-specs/AdminHeader.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "MobileWorkspaceTabs",
+            "path": "repair-web/src/components/MobileWorkspaceTabs.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminLayout.vue",
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "docs/pending-specs/MobileWorkspaceTabs.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "PrivateTicketImage",
+            "path": "repair-web/src/components/PrivateTicketImage.vue",
+            "consumers": [
+              "repair-web/src/components/TicketInformation.vue",
+              "repair-web/src/components/TicketTimeline.vue",
+              "repair-web/src/components/TicketChatPanel.vue"
+            ],
+            "spec": "docs/pending-specs/PrivateTicketImage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "ThemeToggle",
+            "path": "repair-web/src/components/ThemeToggle.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue",
+              "repair-web/src/components/AdminHeader.vue"
+            ],
+            "spec": "design.md §8.10",
+            "missingCandidate": false
+          },
+          {
+            "name": "NotificationCenter",
+            "path": "repair-web/src/components/NotificationCenter.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue",
+              "repair-web/src/components/AdminHeader.vue"
+            ],
+            "spec": "docs/pending-specs/NotificationCenter.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "NoticeList",
+            "path": "repair-web/src/components/NoticeList.vue",
+            "consumers": [
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "docs/pending-specs/NoticeList.md",
+            "missingCandidate": false
+          }
+        ],
+        "libraryUsage": {
+          "repair-web/src/views/admin/CategoryView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput",
+            "element-plus:ElPagination",
+            "element-plus:ElRadio",
+            "element-plus:ElRadioGroup",
+            "element-plus:ElSkeleton",
+            "element-plus:ElSkeletonItem",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/worker/WorkerTasksView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput",
+            "element-plus:ElRadio",
+            "element-plus:ElRadioGroup",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/user/ReportView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElAlert",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput",
+            "element-plus:ElRadioGroup",
+            "element-plus:ElTag",
+            "element-plus:ElOption",
+            "element-plus:ElRadioButton",
+            "element-plus:ElSelect",
+            "element-plus:ElUpload"
+          ],
+          "repair-web/src/views/UnavailableWorkspaceView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElEmpty"
+          ],
+          "repair-web/src/components/DirectorySelect.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElPopover"
+          ],
+          "repair-web/src/components/AdminDialogHeading.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/views/admin/AdminLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElDrawer",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu",
+            "element-plus:ElTooltip"
+          ],
+          "repair-web/src/views/user/OrderRow.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/components/AdminEmptyState.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketRepairProgress.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatEntry.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatPanel.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/views/worker/WorkerTaskOperations.vue": [
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/views/user/UserLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu"
+          ],
+          "repair-web/src/components/AdminHeader.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/MobileWorkspaceTabs.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/PrivateTicketImage.vue": [
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/ThemeToggle.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/NotificationCenter.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/NoticeList.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton"
+          ]
+        }
+      },
+      "delta": {
+        "componentAdded": [
+          "WorkerTaskOperations"
+        ],
+        "componentRemoved": [],
+        "componentChanged": [
+          {
+            "name": "DirectorySelect",
+            "from": [
+              "repair-web/src/views/admin/CategoryView.vue"
+            ],
+            "to": [
+              "repair-web/src/views/admin/CategoryView.vue",
+              "repair-web/src/views/worker/WorkerTaskOperations.vue"
+            ]
+          }
+        ],
+        "libraryUsageAdded": [
+          "repair-web/src/views/worker/WorkerTaskOperations.vue"
+        ],
+        "libraryUsageRemoved": [],
+        "libraryUsageChanged": []
+      }
+    },
+    "users": {
+      "pages": [
+        {
+          "route": "/admin/users",
+          "source": "repair-web/src/views/admin/UserAdminView.vue"
+        },
+        {
+          "route": "/admin/users/import",
+          "source": "repair-web/src/views/admin/UserImportView.vue"
+        }
+      ],
+      "expected": {
+        "components": [
+          {
+            "name": "UserImportDialog",
+            "path": "repair-web/src/views/admin/UserImportDialog.vue",
+            "consumers": [
+              "repair-web/src/views/admin/UserAdminView.vue",
+              "repair-web/src/views/admin/UserImportView.vue"
+            ],
+            "spec": "docs/pending-specs/UserImportDialog.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserAvatar",
+            "path": "repair-web/src/components/UserAvatar.vue",
+            "consumers": [
+              "repair-web/src/views/admin/UserAdminView.vue",
+              "repair-web/src/views/admin/AdminLayout.vue"
+            ],
+            "spec": "design.md §8.14",
+            "missingCandidate": false
+          },
+          {
+            "name": "DirectorySelect",
+            "path": "repair-web/src/components/DirectorySelect.vue",
+            "consumers": [
+              "repair-web/src/views/admin/UserAdminView.vue",
+              "repair-web/src/components/AdminDirectoryLayout.vue"
+            ],
+            "spec": "design.md §8.2",
+            "missingCandidate": false
+          },
+          {
+            "name": "BuildingTreeSelect",
+            "path": "repair-web/src/components/BuildingTreeSelect.vue",
+            "consumers": [
+              "repair-web/src/views/admin/UserAdminView.vue"
+            ],
+            "spec": "docs/pending-specs/BuildingTreeSelect.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminDialogHeading",
+            "path": "repair-web/src/components/AdminDialogHeading.vue",
+            "consumers": [
+              "repair-web/src/views/admin/UserAdminView.vue",
+              "repair-web/src/views/admin/UserImportDialog.vue",
+              "repair-web/src/views/admin/AdminLayout.vue",
+              "repair-web/src/components/AdminHeader.vue",
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminDirectoryLayout",
+            "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+            "consumers": [
+              "repair-web/src/views/admin/UserAdminView.vue"
+            ],
+            "spec": "docs/pending-specs/AdminDirectoryLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminLayout",
+            "path": "repair-web/src/views/admin/AdminLayout.vue",
+            "consumers": [
+              "/admin/users",
+              "/admin/users/import"
+            ],
+            "spec": "docs/pending-specs/AdminLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserImportTaskResult",
+            "path": "repair-web/src/views/admin/UserImportTaskResult.vue",
+            "consumers": [
+              "repair-web/src/views/admin/UserImportView.vue",
+              "repair-web/src/views/admin/UserImportForm.vue"
+            ],
+            "spec": "docs/pending-specs/UserImportTaskResult.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminPage",
+            "path": "repair-web/src/components/AdminPage.vue",
+            "consumers": [
+              "repair-web/src/views/admin/UserImportView.vue",
+              "repair-web/src/components/AdminDirectoryLayout.vue"
+            ],
+            "spec": "docs/pending-specs/AdminPage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserImportForm",
+            "path": "repair-web/src/views/admin/UserImportForm.vue",
+            "consumers": [
+              "repair-web/src/views/admin/UserImportDialog.vue"
+            ],
+            "spec": "docs/pending-specs/UserImportForm.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminHeader",
+            "path": "repair-web/src/components/AdminHeader.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminLayout.vue"
+            ],
+            "spec": "docs/pending-specs/AdminHeader.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "MobileWorkspaceTabs",
+            "path": "repair-web/src/components/MobileWorkspaceTabs.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminLayout.vue"
+            ],
+            "spec": "docs/pending-specs/MobileWorkspaceTabs.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "ThemeToggle",
+            "path": "repair-web/src/components/ThemeToggle.vue",
+            "consumers": [
+              "repair-web/src/components/AdminHeader.vue"
+            ],
+            "spec": "design.md §8.10",
+            "missingCandidate": false
+          },
+          {
+            "name": "NotificationCenter",
+            "path": "repair-web/src/components/NotificationCenter.vue",
+            "consumers": [
+              "repair-web/src/components/AdminHeader.vue"
+            ],
+            "spec": "docs/pending-specs/NotificationCenter.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "NoticeList",
+            "path": "repair-web/src/components/NoticeList.vue",
+            "consumers": [
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "docs/pending-specs/NoticeList.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminEmptyState",
+            "path": "repair-web/src/components/AdminEmptyState.vue",
+            "consumers": [
+              "repair-web/src/components/NoticeList.vue"
+            ],
+            "spec": "docs/pending-specs/AdminEmptyState.md",
+            "missingCandidate": false
+          }
+        ],
+        "libraryUsage": {
+          "repair-web/src/views/admin/UserAdminView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElAlert",
+            "element-plus:ElButton",
+            "element-plus:ElCheckbox",
+            "element-plus:ElDialog",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/views/admin/UserImportView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDrawer",
+            "element-plus:ElPagination"
+          ],
+          "repair-web/src/views/admin/UserImportDialog.vue": [
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/DirectorySelect.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElPopover"
+          ],
+          "repair-web/src/components/BuildingTreeSelect.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElPopover"
+          ],
+          "repair-web/src/components/AdminDialogHeading.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/AdminDirectoryLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElPagination"
+          ],
+          "repair-web/src/views/admin/AdminLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElDrawer",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu",
+            "element-plus:ElTooltip"
+          ],
+          "repair-web/src/views/admin/UserImportTaskResult.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElCheckbox",
+            "element-plus:ElPagination",
+            "element-plus:ElProgress"
+          ],
+          "repair-web/src/views/admin/UserImportForm.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElCard"
+          ],
+          "repair-web/src/components/AdminHeader.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/MobileWorkspaceTabs.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/ThemeToggle.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/NotificationCenter.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/NoticeList.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton"
+          ],
+          "repair-web/src/components/AdminEmptyState.vue": [
+            "@iconify/vue:Icon"
+          ]
+        }
+      },
+      "delta": {
+        "componentAdded": [],
+        "componentRemoved": [],
+        "componentChanged": [],
+        "libraryUsageAdded": [],
+        "libraryUsageRemoved": [],
+        "libraryUsageChanged": []
+      }
+    },
+    "dispatch": {
+      "pages": [
+        {
+          "route": "/admin/dispatch",
+          "source": "repair-web/src/views/admin/AdminDispatchView.vue"
+        },
+        {
+          "route": "/admin/dispatch/workers",
+          "source": "repair-web/src/views/admin/AdminDispatchWorkersView.vue"
+        },
+        {
+          "route": "/worker/tasks",
+          "source": "repair-web/src/views/worker/WorkerTasksView.vue"
+        },
+        {
+          "route": "/user/orders/:id?",
+          "source": "repair-web/src/views/user/UserOrdersView.vue"
+        },
+        {
+          "route": "/admin/emergencies",
+          "source": "repair-web/src/views/EmergencyEntryView.vue"
+        },
+        {
+          "route": "/duty/emergencies",
+          "source": "repair-web/src/views/EmergencyEntryView.vue"
+        },
+        {
+          "route": "/user/report",
+          "source": "repair-web/src/views/user/ReportView.vue"
+        },
+        {
+          "route": "/admin/dispatch/duty",
+          "source": "repair-web/src/views/admin/AdminEmergencyDutyView.vue"
+        }
+      ],
+      "expected": {
+        "components": [
+          {
+            "name": "UserAvatar",
+            "path": "repair-web/src/components/UserAvatar.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+              "repair-web/src/views/admin/AdminLayout.vue",
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "design.md §8.14",
+            "missingCandidate": false
+          },
+          {
+            "name": "DirectorySelect",
+            "path": "repair-web/src/components/DirectorySelect.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+              "repair-web/src/views/admin/DispatchTaskOperations.vue",
+              "repair-web/src/components/AdminDirectoryLayout.vue",
+              "repair-web/src/views/worker/WorkerTaskOperations.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue"
+            ],
+            "spec": "design.md §8.2",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminPage",
+            "path": "repair-web/src/components/AdminPage.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+              "repair-web/src/components/AdminDirectoryLayout.vue",
+              "repair-web/src/views/EmergencyView.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue"
+            ],
+            "spec": "docs/pending-specs/AdminPage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminEmptyState",
+            "path": "repair-web/src/components/AdminEmptyState.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/admin/DispatchTaskOperations.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue",
+              "repair-web/src/components/NoticeList.vue"
+            ],
+            "spec": "docs/pending-specs/AdminEmptyState.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminLayout",
+            "path": "repair-web/src/views/admin/AdminLayout.vue",
+            "consumers": [
+              "/admin/dispatch",
+              "/admin/dispatch/workers",
+              "/worker/tasks",
+              "/admin/emergencies",
+              "/duty/emergencies",
+              "/admin/dispatch/duty"
+            ],
+            "spec": "docs/pending-specs/AdminLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "DispatchTaskOperations",
+            "path": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchView.vue"
+            ],
+            "spec": "docs/pending-specs/DispatchTaskOperations.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "BuildingTreeSelect",
+            "path": "repair-web/src/components/BuildingTreeSelect.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchWorkersView.vue"
+            ],
+            "spec": "docs/pending-specs/BuildingTreeSelect.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminDialogHeading",
+            "path": "repair-web/src/components/AdminDialogHeading.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+              "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+              "repair-web/src/views/admin/AdminLayout.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue",
+              "repair-web/src/components/AdminHeader.vue",
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminDirectoryLayout",
+            "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchWorkersView.vue"
+            ],
+            "spec": "docs/pending-specs/AdminDirectoryLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "OrderRow",
+            "path": "repair-web/src/views/user/OrderRow.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/OrderRow.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketInformation",
+            "path": "repair-web/src/components/TicketInformation.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketInformation.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketTimeline",
+            "path": "repair-web/src/components/TicketTimeline.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketTimeline.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketRepairProgress",
+            "path": "repair-web/src/components/TicketRepairProgress.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketRepairProgress.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatEntry",
+            "path": "repair-web/src/components/TicketChatEntry.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatEntry.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatPanel",
+            "path": "repair-web/src/components/TicketChatPanel.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatPanel.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "WorkerTaskOperations",
+            "path": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/WorkerTaskOperations.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserLayout",
+            "path": "repair-web/src/views/user/UserLayout.vue",
+            "consumers": [
+              "/user/orders/:id?",
+              "/user/report"
+            ],
+            "spec": "docs/pending-specs/UserLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "EmergencyView",
+            "path": "repair-web/src/views/EmergencyView.vue",
+            "consumers": [
+              "repair-web/src/views/EmergencyEntryView.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "ProductionEmergencyView",
+            "path": "repair-web/src/views/ProductionEmergencyView.vue",
+            "consumers": [
+              "repair-web/src/views/EmergencyEntryView.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminHeader",
+            "path": "repair-web/src/components/AdminHeader.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminLayout.vue"
+            ],
+            "spec": "docs/pending-specs/AdminHeader.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "MobileWorkspaceTabs",
+            "path": "repair-web/src/components/MobileWorkspaceTabs.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminLayout.vue",
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "docs/pending-specs/MobileWorkspaceTabs.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "PrivateTicketImage",
+            "path": "repair-web/src/components/PrivateTicketImage.vue",
+            "consumers": [
+              "repair-web/src/components/TicketInformation.vue",
+              "repair-web/src/components/TicketTimeline.vue",
+              "repair-web/src/components/TicketChatPanel.vue"
+            ],
+            "spec": "docs/pending-specs/PrivateTicketImage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "ThemeToggle",
+            "path": "repair-web/src/components/ThemeToggle.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue",
+              "repair-web/src/components/AdminHeader.vue"
+            ],
+            "spec": "design.md §8.10",
+            "missingCandidate": false
+          },
+          {
+            "name": "NotificationCenter",
+            "path": "repair-web/src/components/NotificationCenter.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue",
+              "repair-web/src/components/AdminHeader.vue"
+            ],
+            "spec": "docs/pending-specs/NotificationCenter.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "NoticeList",
+            "path": "repair-web/src/components/NoticeList.vue",
+            "consumers": [
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "docs/pending-specs/NoticeList.md",
+            "missingCandidate": false
+          }
+        ],
+        "libraryUsage": {
+          "repair-web/src/views/admin/AdminDispatchView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/admin/AdminDispatchWorkersView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElPopover",
+            "element-plus:ElButton",
+            "element-plus:ElCheckbox",
+            "element-plus:ElDialog",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/worker/WorkerTasksView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput",
+            "element-plus:ElRadio",
+            "element-plus:ElRadioGroup",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/user/UserOrdersView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput",
+            "element-plus:ElSkeleton",
+            "element-plus:ElTag",
+            "element-plus:ElOption",
+            "element-plus:ElSelect",
+            "element-plus:ElDatePicker",
+            "element-plus:ElConfigProvider"
+          ],
+          "repair-web/src/views/user/ReportView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElAlert",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput",
+            "element-plus:ElRadioGroup",
+            "element-plus:ElTag",
+            "element-plus:ElOption",
+            "element-plus:ElRadioButton",
+            "element-plus:ElSelect",
+            "element-plus:ElUpload"
+          ],
+          "repair-web/src/views/admin/AdminEmergencyDutyView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElCheckbox",
+            "element-plus:ElCheckboxGroup",
+            "element-plus:ElDialog",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/DirectorySelect.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElPopover"
+          ],
+          "repair-web/src/components/AdminEmptyState.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/views/admin/AdminLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElDrawer",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu",
+            "element-plus:ElTooltip"
+          ],
+          "repair-web/src/views/admin/DispatchTaskOperations.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/BuildingTreeSelect.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElPopover"
+          ],
+          "repair-web/src/components/AdminDialogHeading.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/AdminDirectoryLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElPagination"
+          ],
+          "repair-web/src/views/user/OrderRow.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/components/TicketRepairProgress.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatEntry.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatPanel.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/views/worker/WorkerTaskOperations.vue": [
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/views/user/UserLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu"
+          ],
+          "repair-web/src/views/EmergencyView.vue": [
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput",
+            "element-plus:ElTag",
+            "element-plus:ElOption",
+            "element-plus:ElSelect"
+          ],
+          "repair-web/src/views/ProductionEmergencyView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu",
+            "element-plus:ElImage",
+            "element-plus:ElImageViewer",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/AdminHeader.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/MobileWorkspaceTabs.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/PrivateTicketImage.vue": [
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/ThemeToggle.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/NotificationCenter.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/NoticeList.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton"
+          ]
+        }
+      },
+      "delta": {
+        "componentAdded": [
+          "DispatchTaskOperations",
+          "WorkerTaskOperations"
+        ],
+        "componentRemoved": [],
+        "componentChanged": [
+          {
+            "name": "DirectorySelect",
+            "from": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+              "repair-web/src/components/AdminDirectoryLayout.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue"
+            ],
+            "to": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+              "repair-web/src/views/admin/DispatchTaskOperations.vue",
+              "repair-web/src/components/AdminDirectoryLayout.vue",
+              "repair-web/src/views/worker/WorkerTaskOperations.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue"
+            ]
+          },
+          {
+            "name": "AdminEmptyState",
+            "from": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue",
+              "repair-web/src/components/NoticeList.vue"
+            ],
+            "to": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/admin/DispatchTaskOperations.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue",
+              "repair-web/src/components/NoticeList.vue"
+            ]
+          }
+        ],
+        "libraryUsageAdded": [
+          "repair-web/src/views/admin/DispatchTaskOperations.vue",
+          "repair-web/src/views/worker/WorkerTaskOperations.vue"
+        ],
+        "libraryUsageRemoved": [],
+        "libraryUsageChanged": []
+      }
+    },
+    "notification": {
+      "pages": [
+        {
+          "route": "/user/orders/:id?",
+          "source": "repair-web/src/views/user/UserOrdersView.vue"
+        },
+        {
+          "route": "/worker/tasks",
+          "source": "repair-web/src/views/worker/WorkerTasksView.vue"
+        },
+        {
+          "route": "/admin/dispatch",
+          "source": "repair-web/src/views/admin/AdminDispatchView.vue"
+        },
+        {
+          "route": "/duty/emergencies",
+          "source": "repair-web/src/views/EmergencyEntryView.vue"
+        },
+        {
+          "route": "/user/me",
+          "source": "repair-web/src/views/profile/PersonalCenterView.vue"
+        },
+        {
+          "route": "/user/me/profile",
+          "source": "repair-web/src/views/profile/PersonalCenterView.vue"
+        },
+        {
+          "route": "/user/me/security",
+          "source": "repair-web/src/views/profile/PersonalCenterView.vue"
+        },
+        {
+          "route": "/user/me/history/:id?",
+          "source": "repair-web/src/views/user/UserOrdersView.vue"
+        },
+        {
+          "route": "/worker/me",
+          "source": "repair-web/src/views/profile/PersonalCenterView.vue"
+        },
+        {
+          "route": "/worker/me/profile",
+          "source": "repair-web/src/views/profile/PersonalCenterView.vue"
+        },
+        {
+          "route": "/worker/me/security",
+          "source": "repair-web/src/views/profile/PersonalCenterView.vue"
+        },
+        {
+          "route": "/worker/me/history",
+          "source": "repair-web/src/views/worker/WorkerTasksView.vue"
+        },
+        {
+          "route": "/admin/me/profile",
+          "source": "repair-web/src/views/profile/PersonalCenterView.vue"
+        },
+        {
+          "route": "/admin/me/security",
+          "source": "repair-web/src/views/profile/PersonalCenterView.vue"
+        }
+      ],
+      "expected": {
+        "components": [
+          {
+            "name": "OrderRow",
+            "path": "repair-web/src/views/user/OrderRow.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/OrderRow.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserLayout",
+            "path": "repair-web/src/views/user/UserLayout.vue",
+            "consumers": [
+              "/user/orders/:id?",
+              "/user/me/history/:id?",
+              "/user/me",
+              "/user/me/profile",
+              "/user/me/security"
+            ],
+            "spec": "docs/pending-specs/UserLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketInformation",
+            "path": "repair-web/src/components/TicketInformation.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketInformation.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketTimeline",
+            "path": "repair-web/src/components/TicketTimeline.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketTimeline.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketRepairProgress",
+            "path": "repair-web/src/components/TicketRepairProgress.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketRepairProgress.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatEntry",
+            "path": "repair-web/src/components/TicketChatEntry.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatEntry.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatPanel",
+            "path": "repair-web/src/components/TicketChatPanel.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue",
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatPanel.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminPage",
+            "path": "repair-web/src/components/AdminPage.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/profile/PersonalCenterView.vue",
+              "repair-web/src/views/EmergencyView.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue"
+            ],
+            "spec": "docs/pending-specs/AdminPage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminEmptyState",
+            "path": "repair-web/src/components/AdminEmptyState.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/admin/DispatchTaskOperations.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue",
+              "repair-web/src/components/NoticeList.vue"
+            ],
+            "spec": "docs/pending-specs/AdminEmptyState.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminLayout",
+            "path": "repair-web/src/views/admin/AdminLayout.vue",
+            "consumers": [
+              "/worker/tasks",
+              "/worker/me/history",
+              "/admin/dispatch",
+              "/duty/emergencies",
+              "/admin/me/profile",
+              "/admin/me/security",
+              "/worker/me",
+              "/worker/me/profile",
+              "/worker/me/security"
+            ],
+            "spec": "docs/pending-specs/AdminLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "WorkerTaskOperations",
+            "path": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+            "consumers": [
+              "repair-web/src/views/worker/WorkerTasksView.vue"
+            ],
+            "spec": "docs/pending-specs/WorkerTaskOperations.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserAvatar",
+            "path": "repair-web/src/components/UserAvatar.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/profile/PersonalCenterView.vue",
+              "repair-web/src/views/user/UserLayout.vue",
+              "repair-web/src/views/admin/AdminLayout.vue",
+              "repair-web/src/components/AccountProfilePanel.vue"
+            ],
+            "spec": "design.md §8.14",
+            "missingCandidate": false
+          },
+          {
+            "name": "DirectorySelect",
+            "path": "repair-web/src/components/DirectorySelect.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/worker/WorkerTaskOperations.vue",
+              "repair-web/src/views/admin/DispatchTaskOperations.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue"
+            ],
+            "spec": "design.md §8.2",
+            "missingCandidate": false
+          },
+          {
+            "name": "DispatchTaskOperations",
+            "path": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminDispatchView.vue"
+            ],
+            "spec": "docs/pending-specs/DispatchTaskOperations.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "EmergencyView",
+            "path": "repair-web/src/views/EmergencyView.vue",
+            "consumers": [
+              "repair-web/src/views/EmergencyEntryView.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "ProductionEmergencyView",
+            "path": "repair-web/src/views/ProductionEmergencyView.vue",
+            "consumers": [
+              "repair-web/src/views/EmergencyEntryView.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "AccountProfilePanel",
+            "path": "repair-web/src/components/AccountProfilePanel.vue",
+            "consumers": [
+              "repair-web/src/views/profile/PersonalCenterView.vue"
+            ],
+            "spec": "docs/pending-specs/AccountProfilePanel.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "PasswordForm",
+            "path": "repair-web/src/components/auth/PasswordForm.vue",
+            "consumers": [
+              "repair-web/src/views/profile/PersonalCenterView.vue"
+            ],
+            "spec": "docs/pending-specs/PasswordForm.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "ThemeToggle",
+            "path": "repair-web/src/components/ThemeToggle.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue",
+              "repair-web/src/components/AdminHeader.vue"
+            ],
+            "spec": "design.md §8.10",
+            "missingCandidate": false
+          },
+          {
+            "name": "NotificationCenter",
+            "path": "repair-web/src/components/NotificationCenter.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue",
+              "repair-web/src/components/AdminHeader.vue"
+            ],
+            "spec": "docs/pending-specs/NotificationCenter.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "MobileWorkspaceTabs",
+            "path": "repair-web/src/components/MobileWorkspaceTabs.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue",
+              "repair-web/src/views/admin/AdminLayout.vue"
+            ],
+            "spec": "docs/pending-specs/MobileWorkspaceTabs.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "PrivateTicketImage",
+            "path": "repair-web/src/components/PrivateTicketImage.vue",
+            "consumers": [
+              "repair-web/src/components/TicketInformation.vue",
+              "repair-web/src/components/TicketTimeline.vue",
+              "repair-web/src/components/TicketChatPanel.vue"
+            ],
+            "spec": "docs/pending-specs/PrivateTicketImage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminDialogHeading",
+            "path": "repair-web/src/components/AdminDialogHeading.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminLayout.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue",
+              "repair-web/src/components/NotificationCenter.vue",
+              "repair-web/src/components/AdminHeader.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminHeader",
+            "path": "repair-web/src/components/AdminHeader.vue",
+            "consumers": [
+              "repair-web/src/views/admin/AdminLayout.vue"
+            ],
+            "spec": "docs/pending-specs/AdminHeader.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "NoticeList",
+            "path": "repair-web/src/components/NoticeList.vue",
+            "consumers": [
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "docs/pending-specs/NoticeList.md",
+            "missingCandidate": false
+          }
+        ],
+        "libraryUsage": {
+          "repair-web/src/views/user/UserOrdersView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput",
+            "element-plus:ElSkeleton",
+            "element-plus:ElTag",
+            "element-plus:ElOption",
+            "element-plus:ElSelect",
+            "element-plus:ElDatePicker",
+            "element-plus:ElConfigProvider"
+          ],
+          "repair-web/src/views/worker/WorkerTasksView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput",
+            "element-plus:ElRadio",
+            "element-plus:ElRadioGroup",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/admin/AdminDispatchView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/profile/PersonalCenterView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/user/OrderRow.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/user/UserLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu"
+          ],
+          "repair-web/src/components/TicketRepairProgress.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatEntry.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatPanel.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/AdminEmptyState.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/views/admin/AdminLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElDrawer",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu",
+            "element-plus:ElTooltip"
+          ],
+          "repair-web/src/views/worker/WorkerTaskOperations.vue": [
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/DirectorySelect.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElPopover"
+          ],
+          "repair-web/src/views/admin/DispatchTaskOperations.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/views/EmergencyView.vue": [
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput",
+            "element-plus:ElTag",
+            "element-plus:ElOption",
+            "element-plus:ElSelect"
+          ],
+          "repair-web/src/views/ProductionEmergencyView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu",
+            "element-plus:ElImage",
+            "element-plus:ElImageViewer",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/AccountProfilePanel.vue": [
+            "element-plus:ElButton",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/auth/PasswordForm.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/ThemeToggle.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/NotificationCenter.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/MobileWorkspaceTabs.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/PrivateTicketImage.vue": [
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/AdminDialogHeading.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/AdminHeader.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/NoticeList.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton"
+          ]
+        }
+      },
+      "delta": {
+        "componentAdded": [
+          "WorkerTaskOperations",
+          "DispatchTaskOperations"
+        ],
+        "componentRemoved": [],
+        "componentChanged": [
+          {
+            "name": "AdminEmptyState",
+            "from": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue",
+              "repair-web/src/components/NoticeList.vue"
+            ],
+            "to": [
+              "repair-web/src/views/worker/WorkerTasksView.vue",
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/admin/DispatchTaskOperations.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue",
+              "repair-web/src/components/NoticeList.vue"
+            ]
+          },
+          {
+            "name": "DirectorySelect",
+            "from": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue"
+            ],
+            "to": [
+              "repair-web/src/views/admin/AdminDispatchView.vue",
+              "repair-web/src/views/worker/WorkerTaskOperations.vue",
+              "repair-web/src/views/admin/DispatchTaskOperations.vue",
+              "repair-web/src/views/ProductionEmergencyView.vue"
+            ]
+          }
+        ],
+        "libraryUsageAdded": [
+          "repair-web/src/views/worker/WorkerTaskOperations.vue",
+          "repair-web/src/views/admin/DispatchTaskOperations.vue"
+        ],
+        "libraryUsageRemoved": [],
+        "libraryUsageChanged": []
+      }
+    },
+    "progress": {
+      "pages": [
+        {
+          "route": "/user/orders/:id?",
+          "source": "repair-web/src/views/user/UserOrdersView.vue"
+        },
+        {
+          "route": "/user/home",
+          "source": "repair-web/src/views/user/UserHomeView.vue"
+        }
+      ],
+      "expected": {
+        "components": [
+          {
+            "name": "OrderRow",
+            "path": "repair-web/src/views/user/OrderRow.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue",
+              "repair-web/src/views/user/UserHomeView.vue"
+            ],
+            "spec": "docs/pending-specs/OrderRow.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserLayout",
+            "path": "repair-web/src/views/user/UserLayout.vue",
+            "consumers": [
+              "/user/orders/:id?",
+              "/user/home"
+            ],
+            "spec": "docs/pending-specs/UserLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketInformation",
+            "path": "repair-web/src/components/TicketInformation.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketInformation.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketTimeline",
+            "path": "repair-web/src/components/TicketTimeline.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketTimeline.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketRepairProgress",
+            "path": "repair-web/src/components/TicketRepairProgress.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketRepairProgress.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatEntry",
+            "path": "repair-web/src/components/TicketChatEntry.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatEntry.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatPanel",
+            "path": "repair-web/src/components/TicketChatPanel.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatPanel.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserAvatar",
+            "path": "repair-web/src/components/UserAvatar.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "design.md §8.14",
+            "missingCandidate": false
+          },
+          {
+            "name": "ThemeToggle",
+            "path": "repair-web/src/components/ThemeToggle.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "design.md §8.10",
+            "missingCandidate": false
+          },
+          {
+            "name": "NotificationCenter",
+            "path": "repair-web/src/components/NotificationCenter.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "docs/pending-specs/NotificationCenter.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "MobileWorkspaceTabs",
+            "path": "repair-web/src/components/MobileWorkspaceTabs.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "docs/pending-specs/MobileWorkspaceTabs.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "PrivateTicketImage",
+            "path": "repair-web/src/components/PrivateTicketImage.vue",
+            "consumers": [
+              "repair-web/src/components/TicketInformation.vue",
+              "repair-web/src/components/TicketTimeline.vue",
+              "repair-web/src/components/TicketChatPanel.vue"
+            ],
+            "spec": "docs/pending-specs/PrivateTicketImage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminDialogHeading",
+            "path": "repair-web/src/components/AdminDialogHeading.vue",
+            "consumers": [
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "NoticeList",
+            "path": "repair-web/src/components/NoticeList.vue",
+            "consumers": [
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "docs/pending-specs/NoticeList.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminEmptyState",
+            "path": "repair-web/src/components/AdminEmptyState.vue",
+            "consumers": [
+              "repair-web/src/components/NoticeList.vue"
+            ],
+            "spec": "docs/pending-specs/AdminEmptyState.md",
+            "missingCandidate": false
+          }
+        ],
+        "libraryUsage": {
+          "repair-web/src/views/user/UserOrdersView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput",
+            "element-plus:ElSkeleton",
+            "element-plus:ElTag",
+            "element-plus:ElOption",
+            "element-plus:ElSelect",
+            "element-plus:ElDatePicker",
+            "element-plus:ElConfigProvider"
+          ],
+          "repair-web/src/views/user/UserHomeView.vue": [
+            "element-plus:ElCollapse",
+            "element-plus:ElCollapseItem",
+            "@iconify/vue:Icon",
+            "element-plus:ElSkeleton"
+          ],
+          "repair-web/src/views/user/OrderRow.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/user/UserLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu"
+          ],
+          "repair-web/src/components/TicketRepairProgress.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatEntry.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatPanel.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/ThemeToggle.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/NotificationCenter.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/MobileWorkspaceTabs.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/PrivateTicketImage.vue": [
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/AdminDialogHeading.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/NoticeList.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton"
+          ],
+          "repair-web/src/components/AdminEmptyState.vue": [
+            "@iconify/vue:Icon"
+          ]
+        }
+      },
+      "delta": {
+        "componentAdded": [],
+        "componentRemoved": [],
+        "componentChanged": [],
+        "libraryUsageAdded": [],
+        "libraryUsageRemoved": [],
+        "libraryUsageChanged": []
+      }
+    },
+    "report": {
+      "pages": [
+        {
+          "route": "/user/report",
+          "source": "repair-web/src/views/user/ReportView.vue"
+        },
+        {
+          "route": "/user/home",
+          "source": "repair-web/src/views/user/UserHomeView.vue"
+        },
+        {
+          "route": "/user/ai",
+          "source": "repair-web/src/views/user/UserHomeView.vue"
+        },
+        {
+          "route": "/user/help",
+          "source": "repair-web/src/views/user/UserHomeView.vue"
+        },
+        {
+          "route": "/user/me",
+          "source": "repair-web/src/views/profile/PersonalCenterView.vue"
+        },
+        {
+          "route": "/user/orders/:id?",
+          "source": "repair-web/src/views/user/UserOrdersView.vue"
+        }
+      ],
+      "expected": {
+        "components": [
+          {
+            "name": "UserLayout",
+            "path": "repair-web/src/views/user/UserLayout.vue",
+            "consumers": [
+              "/user/report",
+              "/user/home",
+              "/user/help",
+              "/user/ai",
+              "/user/me",
+              "/user/orders/:id?"
+            ],
+            "spec": "docs/pending-specs/UserLayout.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "OrderRow",
+            "path": "repair-web/src/views/user/OrderRow.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserHomeView.vue",
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/OrderRow.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "UserAvatar",
+            "path": "repair-web/src/components/UserAvatar.vue",
+            "consumers": [
+              "repair-web/src/views/profile/PersonalCenterView.vue",
+              "repair-web/src/views/user/UserLayout.vue",
+              "repair-web/src/components/AccountProfilePanel.vue"
+            ],
+            "spec": "design.md §8.14",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminPage",
+            "path": "repair-web/src/components/AdminPage.vue",
+            "consumers": [
+              "repair-web/src/views/profile/PersonalCenterView.vue"
+            ],
+            "spec": "docs/pending-specs/AdminPage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AccountProfilePanel",
+            "path": "repair-web/src/components/AccountProfilePanel.vue",
+            "consumers": [
+              "repair-web/src/views/profile/PersonalCenterView.vue"
+            ],
+            "spec": "docs/pending-specs/AccountProfilePanel.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "PasswordForm",
+            "path": "repair-web/src/components/auth/PasswordForm.vue",
+            "consumers": [
+              "repair-web/src/views/profile/PersonalCenterView.vue"
+            ],
+            "spec": "docs/pending-specs/PasswordForm.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketInformation",
+            "path": "repair-web/src/components/TicketInformation.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketInformation.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketTimeline",
+            "path": "repair-web/src/components/TicketTimeline.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketTimeline.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketRepairProgress",
+            "path": "repair-web/src/components/TicketRepairProgress.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketRepairProgress.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatEntry",
+            "path": "repair-web/src/components/TicketChatEntry.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatEntry.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "TicketChatPanel",
+            "path": "repair-web/src/components/TicketChatPanel.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserOrdersView.vue"
+            ],
+            "spec": "docs/pending-specs/TicketChatPanel.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "ThemeToggle",
+            "path": "repair-web/src/components/ThemeToggle.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "design.md §8.10",
+            "missingCandidate": false
+          },
+          {
+            "name": "NotificationCenter",
+            "path": "repair-web/src/components/NotificationCenter.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "docs/pending-specs/NotificationCenter.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "MobileWorkspaceTabs",
+            "path": "repair-web/src/components/MobileWorkspaceTabs.vue",
+            "consumers": [
+              "repair-web/src/views/user/UserLayout.vue"
+            ],
+            "spec": "docs/pending-specs/MobileWorkspaceTabs.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "PrivateTicketImage",
+            "path": "repair-web/src/components/PrivateTicketImage.vue",
+            "consumers": [
+              "repair-web/src/components/TicketInformation.vue",
+              "repair-web/src/components/TicketTimeline.vue",
+              "repair-web/src/components/TicketChatPanel.vue"
+            ],
+            "spec": "docs/pending-specs/PrivateTicketImage.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminDialogHeading",
+            "path": "repair-web/src/components/AdminDialogHeading.vue",
+            "consumers": [
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "design.md §8.8",
+            "missingCandidate": false
+          },
+          {
+            "name": "NoticeList",
+            "path": "repair-web/src/components/NoticeList.vue",
+            "consumers": [
+              "repair-web/src/components/NotificationCenter.vue"
+            ],
+            "spec": "docs/pending-specs/NoticeList.md",
+            "missingCandidate": false
+          },
+          {
+            "name": "AdminEmptyState",
+            "path": "repair-web/src/components/AdminEmptyState.vue",
+            "consumers": [
+              "repair-web/src/components/NoticeList.vue"
+            ],
+            "spec": "docs/pending-specs/AdminEmptyState.md",
+            "missingCandidate": false
+          }
+        ],
+        "libraryUsage": {
+          "repair-web/src/views/user/ReportView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElAlert",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput",
+            "element-plus:ElRadioGroup",
+            "element-plus:ElTag",
+            "element-plus:ElOption",
+            "element-plus:ElRadioButton",
+            "element-plus:ElSelect",
+            "element-plus:ElUpload"
+          ],
+          "repair-web/src/views/user/UserHomeView.vue": [
+            "element-plus:ElCollapse",
+            "element-plus:ElCollapseItem",
+            "@iconify/vue:Icon",
+            "element-plus:ElSkeleton"
+          ],
+          "repair-web/src/views/profile/PersonalCenterView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/views/user/UserOrdersView.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog",
+            "element-plus:ElInput",
+            "element-plus:ElSkeleton",
+            "element-plus:ElTag",
+            "element-plus:ElOption",
+            "element-plus:ElSelect",
+            "element-plus:ElDatePicker",
+            "element-plus:ElConfigProvider"
+          ],
+          "repair-web/src/views/user/UserLayout.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElDropdown",
+            "element-plus:ElDropdownItem",
+            "element-plus:ElDropdownMenu"
+          ],
+          "repair-web/src/views/user/OrderRow.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElTag"
+          ],
+          "repair-web/src/components/AccountProfilePanel.vue": [
+            "element-plus:ElButton",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/auth/PasswordForm.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElForm",
+            "element-plus:ElFormItem",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/TicketRepairProgress.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatEntry.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/TicketChatPanel.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElInput"
+          ],
+          "repair-web/src/components/ThemeToggle.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/NotificationCenter.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton",
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/MobileWorkspaceTabs.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/PrivateTicketImage.vue": [
+            "element-plus:ElDialog"
+          ],
+          "repair-web/src/components/AdminDialogHeading.vue": [
+            "@iconify/vue:Icon"
+          ],
+          "repair-web/src/components/NoticeList.vue": [
+            "@iconify/vue:Icon",
+            "element-plus:ElButton"
+          ],
+          "repair-web/src/components/AdminEmptyState.vue": [
+            "@iconify/vue:Icon"
+          ]
+        }
+      },
+      "delta": {
+        "componentAdded": [],
+        "componentRemoved": [],
+        "componentChanged": [],
+        "libraryUsageAdded": [],
+        "libraryUsageRemoved": [],
+        "libraryUsageChanged": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "asset": "OrderRow",
+      "page": "repair-web/src/views/user/UserHomeView.vue",
+      "component": "repair-web/src/views/user/OrderRow.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "OrderRow",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "component": "repair-web/src/views/user/OrderRow.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "OrderRow",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/views/user/OrderRow.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AuthShell",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "component": "repair-web/src/components/auth/AuthShell.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AuthShell",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "component": "repair-web/src/components/auth/AuthShell.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserImportDialog",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "component": "repair-web/src/views/admin/UserImportDialog.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserImportDialog",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "component": "repair-web/src/views/admin/UserImportDialog.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserImportForm",
+      "page": "repair-web/src/views/admin/UserImportDialog.vue",
+      "component": "repair-web/src/views/admin/UserImportForm.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserImportTaskResult",
+      "page": "repair-web/src/views/admin/UserImportForm.vue",
+      "component": "repair-web/src/views/admin/UserImportTaskResult.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserImportTaskResult",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "component": "repair-web/src/views/admin/UserImportTaskResult.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserAvatar",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "component": "repair-web/src/components/UserAvatar.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserAvatar",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "component": "repair-web/src/components/UserAvatar.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserAvatar",
+      "page": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "component": "repair-web/src/components/UserAvatar.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserAvatar",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "component": "repair-web/src/components/UserAvatar.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserAvatar",
+      "page": "repair-web/src/views/user/UserLayout.vue",
+      "component": "repair-web/src/components/UserAvatar.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserAvatar",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/components/UserAvatar.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserAvatar",
+      "page": "repair-web/src/components/AccountProfilePanel.vue",
+      "component": "repair-web/src/components/UserAvatar.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DirectorySelect",
+      "page": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+      "component": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "BuildingTreeSelect",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "component": "repair-web/src/components/BuildingTreeSelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "BuildingTreeSelect",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "component": "repair-web/src/components/BuildingTreeSelect.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDialogHeading",
+      "page": "repair-web/src/components/AdminHeader.vue",
+      "component": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDialogHeading",
+      "page": "repair-web/src/components/NotificationCenter.vue",
+      "component": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDialogHeading",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "component": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDialogHeading",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "component": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDialogHeading",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "component": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDialogHeading",
+      "page": "repair-web/src/views/admin/UserImportDialog.vue",
+      "component": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDialogHeading",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "component": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDialogHeading",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "component": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDialogHeading",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "component": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "ThemeToggle",
+      "page": "repair-web/src/components/AdminHeader.vue",
+      "component": "repair-web/src/components/ThemeToggle.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "ThemeToggle",
+      "page": "repair-web/src/views/user/UserLayout.vue",
+      "component": "repair-web/src/components/ThemeToggle.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminPage",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "component": "repair-web/src/components/AdminPage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminPage",
+      "page": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "component": "repair-web/src/components/AdminPage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminPage",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "component": "repair-web/src/components/AdminPage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminPage",
+      "page": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "component": "repair-web/src/components/AdminPage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminPage",
+      "page": "repair-web/src/views/EmergencyView.vue",
+      "component": "repair-web/src/components/AdminPage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminPage",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "component": "repair-web/src/components/AdminPage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminPage",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "component": "repair-web/src/components/AdminPage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminPage",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/components/AdminPage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminPage",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/components/AdminPage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminEmptyState",
+      "page": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "component": "repair-web/src/components/AdminEmptyState.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminEmptyState",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "component": "repair-web/src/components/AdminEmptyState.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminEmptyState",
+      "page": "repair-web/src/components/NoticeList.vue",
+      "component": "repair-web/src/components/AdminEmptyState.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminEmptyState",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/components/AdminEmptyState.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminEmptyState",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "component": "repair-web/src/components/AdminEmptyState.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminEmptyState",
+      "page": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+      "component": "repair-web/src/components/AdminEmptyState.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDirectoryLayout",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "component": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDirectoryLayout",
+      "page": "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+      "component": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDirectoryLayout",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "component": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminDirectoryLayout",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "component": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "NotificationCenter",
+      "page": "repair-web/src/components/AdminHeader.vue",
+      "component": "repair-web/src/components/NotificationCenter.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "NotificationCenter",
+      "page": "repair-web/src/views/user/UserLayout.vue",
+      "component": "repair-web/src/components/NotificationCenter.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "NoticeList",
+      "page": "repair-web/src/components/NotificationCenter.vue",
+      "component": "repair-web/src/components/NoticeList.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AdminHeader",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "component": "repair-web/src/components/AdminHeader.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/report",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/home",
+      "page": "repair-web/src/views/user/UserHomeView.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/orders/:id?",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/help",
+      "page": "repair-web/src/views/user/UserHomeView.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/ai",
+      "page": "repair-web/src/views/user/UserHomeView.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/me",
+      "page": "repair-web/src/views/profile/UserPersonalLayout.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/me",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/me/profile",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/me/security",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "UserLayout",
+      "route": "/user/me/history/:id?",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "component": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/tickets/layout-preview",
+      "page": "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/emergencies",
+      "page": "repair-web/src/views/EmergencyEntryView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/tickets/:id([0-9]+)?",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/dispatch",
+      "page": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/dispatch/workers",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/dispatch/duty",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/me/profile",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/me/security",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/categories",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/users",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/admin/users/import",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/worker/tasks",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/worker/me",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/worker/me/profile",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/worker/me/security",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/worker/me/history",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "AdminLayout",
+      "route": "/duty/emergencies",
+      "page": "repair-web/src/views/EmergencyEntryView.vue",
+      "component": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "Vue Router parent with RouterView"
+    },
+    {
+      "asset": "EmergencyView",
+      "page": "repair-web/src/views/EmergencyEntryView.vue",
+      "component": "repair-web/src/views/EmergencyView.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "ProductionEmergencyView",
+      "page": "repair-web/src/views/EmergencyEntryView.vue",
+      "component": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketInformation",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/components/TicketInformation.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketInformation",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "component": "repair-web/src/components/TicketInformation.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketInformation",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "component": "repair-web/src/components/TicketInformation.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketTimeline",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/components/TicketTimeline.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketTimeline",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "component": "repair-web/src/components/TicketTimeline.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketTimeline",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "component": "repair-web/src/components/TicketTimeline.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketRepairProgress",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/components/TicketRepairProgress.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketRepairProgress",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "component": "repair-web/src/components/TicketRepairProgress.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketChatEntry",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/components/TicketChatEntry.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketChatEntry",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "component": "repair-web/src/components/TicketChatEntry.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketChatPanel",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/components/TicketChatPanel.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "TicketChatPanel",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "component": "repair-web/src/components/TicketChatPanel.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "PrivateTicketImage",
+      "page": "repair-web/src/components/TicketInformation.vue",
+      "component": "repair-web/src/components/PrivateTicketImage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "PrivateTicketImage",
+      "page": "repair-web/src/components/TicketChatPanel.vue",
+      "component": "repair-web/src/components/PrivateTicketImage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "PrivateTicketImage",
+      "page": "repair-web/src/components/TicketTimeline.vue",
+      "component": "repair-web/src/components/PrivateTicketImage.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "MobileWorkspaceTabs",
+      "page": "repair-web/src/views/user/UserLayout.vue",
+      "component": "repair-web/src/components/MobileWorkspaceTabs.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "MobileWorkspaceTabs",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "component": "repair-web/src/components/MobileWorkspaceTabs.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "AccountProfilePanel",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/components/AccountProfilePanel.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "PasswordForm",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "component": "repair-web/src/components/auth/PasswordForm.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "PasswordForm",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "component": "repair-web/src/components/auth/PasswordForm.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "DispatchTaskOperations",
+      "page": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "component": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "WorkerTaskOperations",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "component": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+      "relation": "script setup import + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCollapse",
+      "page": "repair-web/src/views/user/UserHomeView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCollapseItem",
+      "page": "repair-web/src/views/user/UserHomeView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/user/OrderRow.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/AdminHeader.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/AdminDialogHeading.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/BuildingTreeSelect.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/ThemeToggle.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/auth/ChangePasswordView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/UserImportForm.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/UserImportTaskResult.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/user/UserHomeView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/NotificationCenter.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/NoticeList.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/AdminEmptyState.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/TicketChatEntry.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/TicketChatPanel.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/TicketRepairProgress.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/MobileWorkspaceTabs.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/profile/UserPersonalLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/components/auth/PasswordForm.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "@iconify/vue:Icon",
+      "page": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPopover",
+      "page": "repair-web/src/components/BuildingTreeSelect.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPopover",
+      "page": "repair-web/src/components/DirectorySelect.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPopover",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElAlert",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElAlert",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/components/AdminHeader.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/UserImportForm.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/UserImportTaskResult.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/components/NotificationCenter.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/components/NoticeList.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/EmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/components/TicketChatPanel.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/components/AccountProfilePanel.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/components/auth/PasswordForm.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElButton",
+      "page": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCard",
+      "page": "repair-web/src/views/admin/UserImportForm.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCheckbox",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCheckbox",
+      "page": "repair-web/src/views/admin/UserImportTaskResult.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCheckbox",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCheckbox",
+      "page": "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCheckbox",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElCheckboxGroup",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/components/AdminHeader.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/components/NotificationCenter.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/admin/UserImportDialog.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/EmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/components/PrivateTicketImage.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDialog",
+      "page": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDrawer",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDrawer",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDrawer",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdown",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdown",
+      "page": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdown",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownItem",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownItem",
+      "page": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownItem",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownMenu",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownMenu",
+      "page": "repair-web/src/views/user/UserLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDropdownMenu",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElEmpty",
+      "page": "repair-web/src/views/UnavailableWorkspaceView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElForm",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElForm",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElForm",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElForm",
+      "page": "repair-web/src/components/AccountProfilePanel.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElForm",
+      "page": "repair-web/src/components/auth/PasswordForm.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElFormItem",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElFormItem",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElFormItem",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElFormItem",
+      "page": "repair-web/src/components/AccountProfilePanel.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElFormItem",
+      "page": "repair-web/src/components/auth/PasswordForm.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElImage",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElImageViewer",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/admin/UserAdminView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/auth/LoginView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/EmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/ProductionEmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/components/TicketChatPanel.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/components/AccountProfilePanel.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/components/auth/PasswordForm.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/admin/DispatchTaskOperations.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElInput",
+      "page": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPagination",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPagination",
+      "page": "repair-web/src/components/AdminDirectoryLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPagination",
+      "page": "repair-web/src/views/admin/UserImportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElPagination",
+      "page": "repair-web/src/views/admin/UserImportTaskResult.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElProgress",
+      "page": "repair-web/src/views/admin/UserImportTaskResult.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElRadio",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElRadio",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElRadioGroup",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElRadioGroup",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElRadioGroup",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElSkeleton",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElSkeleton",
+      "page": "repair-web/src/views/user/UserHomeView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElSkeleton",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElSkeletonItem",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/user/OrderRow.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/admin/CategoryView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/admin/AdminDispatchView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/EmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/worker/WorkerTasksView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/profile/PersonalCenterView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTag",
+      "page": "repair-web/src/views/admin/AdminTicketsView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElTooltip",
+      "page": "repair-web/src/views/admin/AdminLayout.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElOption",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElOption",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElOption",
+      "page": "repair-web/src/views/EmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElRadioButton",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElSelect",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElSelect",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElSelect",
+      "page": "repair-web/src/views/EmergencyView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElUpload",
+      "page": "repair-web/src/views/user/ReportView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElDatePicker",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    },
+    {
+      "asset": "element-plus:ElConfigProvider",
+      "page": "repair-web/src/views/user/UserOrdersView.vue",
+      "relation": "library resolution + Vue template element"
+    }
+  ]
+}

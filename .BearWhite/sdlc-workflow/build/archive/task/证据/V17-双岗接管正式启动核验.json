@@ -1,0 +1,152 @@
+{
+  "deployment": "2026-12-28T17:58+08:00",
+  "oldJavaPid": 47108,
+  "newJavaPid": 22584,
+  "javaPort": 18080,
+  "vitePid": 36812,
+  "vitePort": 12636,
+  "jar": {
+    "name": "repair-server-v17-duty-dual-claim.jar",
+    "sha256": "f12c8d38177c060442ee48db700cd90c45ed1c51e8780fed7b5507279a01f113",
+    "bytes": 51358220,
+    "previousJarRetained": "repair-server-v17-task-hotfix-exception.jar",
+    "identicalMigrations": 17
+  },
+  "flywayAppliedMigrations": 0,
+  "backendHealth": "UP",
+  "frontendHTTP": 200,
+  "anonymousApiDirectAndProxy401Paths": [
+    "/api/worker/me/emergencies",
+    "/api/admin/emergencies/8",
+    "/api/notifications/feed"
+  ],
+  "anonymousWebSocket": {
+    "direct101": true,
+    "proxy101": true,
+    "invalidAuthCode": 40101
+  },
+  "redis": "PONG",
+  "rabbit": {
+    "mainConsumer": 1,
+    "realtimeSignalConsumer": 1,
+    "pending": 0,
+    "unacknowledged": 0
+  },
+  "errorLines": 0,
+  "stderrBytes": 0,
+  "before": {
+    "flyway": {
+      "rows": 17,
+      "sha256": "744d215ef4212618b952f25d5af971fbe8b08b6137557c608acb143575c1768a"
+    },
+    "tableCount": 39,
+    "stableTables": {
+      "user_account": {
+        "rows": 101,
+        "sha256": "8091da84b90ac929d08c6e59eb272322def50be331e77b7023ab6dd4c74ca7cb"
+      },
+      "ticket": {
+        "rows": 13,
+        "sha256": "3bfed19e4c722b42354f23f7b6b7b4717aa12872e7eb8bbedbe6bd6e019404d5"
+      },
+      "file_attachment": {
+        "rows": 1,
+        "sha256": "6b9fda0ac2c0124184722e147f8a2ba0c351d295914d193f7e4144c43bd8ef49"
+      },
+      "emergency_duty_shift": {
+        "rows": 2,
+        "sha256": "8c9df2d18e3e21a2d379c0391826ad40becf5d2d8e52ea59189e9f604158a36e"
+      }
+    },
+    "counts": {
+      "emergency_case": 8,
+      "emergency_log": 139,
+      "emergency_report": 8,
+      "dispatch_event": 144,
+      "notification": 143,
+      "task_request": 0
+    }
+  },
+  "after": {
+    "flyway": {
+      "rows": 17,
+      "sha256": "744d215ef4212618b952f25d5af971fbe8b08b6137557c608acb143575c1768a"
+    },
+    "tableCount": 39,
+    "latestVersion": "17",
+    "stableTables": {
+      "user_account": {
+        "rows": 101,
+        "sha256": "bc9c8d0527d37192f6e0188f6ac74eecdbf8dbeb83c2e3871b40ad50ab241a00"
+      },
+      "ticket": {
+        "rows": 13,
+        "sha256": "3bfed19e4c722b42354f23f7b6b7b4717aa12872e7eb8bbedbe6bd6e019404d5"
+      },
+      "file_attachment": {
+        "rows": 1,
+        "sha256": "6b9fda0ac2c0124184722e147f8a2ba0c351d295914d193f7e4144c43bd8ef49"
+      },
+      "emergency_duty_shift": {
+        "rows": 2,
+        "sha256": "8c9df2d18e3e21a2d379c0391826ad40becf5d2d8e52ea59189e9f604158a36e"
+      }
+    },
+    "counts": {
+      "emergency_case": 8,
+      "emergency_log": 140,
+      "emergency_report": 8,
+      "dispatch_event": 145,
+      "notification": 144,
+      "task_request": 0
+    },
+    "stableTableEqual": {
+      "user_account": false,
+      "ticket": true,
+      "file_attachment": true,
+      "emergency_duty_shift": true
+    },
+    "countsDelta": {
+      "emergency_case": 0,
+      "emergency_log": 1,
+      "emergency_report": 0,
+      "dispatch_event": 1,
+      "notification": 1,
+      "task_request": 0
+    },
+    "newEmergencyActions": [
+      {
+        "action": "REMIND",
+        "system": true
+      }
+    ],
+    "case8": {
+      "phase": "REVIEW",
+      "dutyState": "UNCLAIMED",
+      "ownerAssigned": false,
+      "claimantAssigned": false,
+      "deadlinePresent": false,
+      "ticketStatus": "COMPLETED",
+      "reminderNumber": 83,
+      "rosterPresent": true,
+      "snapshotMatchesCurrent": true,
+      "primaryEligible": true,
+      "backupEligible": true,
+      "pagedWorkerVisibility": {
+        "primary": true,
+        "backup": true
+      },
+      "currentRosterVisibleCount": 2
+    },
+    "accountChangeQualification": {
+      "allAccountsActive": 101,
+      "recentLastLoginAtCountSince17_55Local": 3,
+      "recentCreatedAtCount": 0,
+      "recentUpdatedAtCount": 0,
+      "recentAccountAuditRows": 0,
+      "interpretation": "whole-row digest changed during user hand-testing window; observed recent login timestamps, no observed account configuration audit or updated_at change; exact per-column before comparison unavailable"
+    }
+  },
+  "businessTestsRun": false,
+  "authenticatedUserActionsPerformed": false
+}

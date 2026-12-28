@@ -73,6 +73,11 @@ public class FileStorageService {
         return upload(uid, ticket, version, "REPAIR_TEMP", part);
     }
 
+    /** 当前实际协办人独立暂存图片，不与负责人完工证明混用。 */
+    public Map<String, String> uploadCollaboration(long uid, long ticket, int version, MultipartFile part) throws IOException {
+        return upload(uid, ticket, version, "COLLAB_TEMP", part);
+    }
+
     /** 返工照片仅允许原报修人从待确认轮次上传。 */
     public Map<String, String> uploadRework(long uid, long ticket, int version, MultipartFile part) throws IOException {
         return upload(uid, ticket, version, "REWORK_TEMP", part);
@@ -147,7 +152,8 @@ public class FileStorageService {
         if ("CHAT".equals(file.getStage()) || "CHAT_TEMP".equals(file.getStage())) {
             requireChatFile(file, user);
         } else if ("REPAIR".equals(file.getStage()) || "REPAIR_TEMP".equals(file.getStage())
-                || "REWORK".equals(file.getStage()) || "REWORK_TEMP".equals(file.getStage())) {
+                || "REWORK".equals(file.getStage()) || "REWORK_TEMP".equals(file.getStage())
+                || "COLLABORATION".equals(file.getStage()) || "COLLAB_TEMP".equals(file.getStage())) {
             requireRepairFile(file, user);
         } else if ("EMERGENCY".equals(file.getStage()) || "EMERGENCY_TEMP".equals(file.getStage())) {
             requireEmergencyFile(file, user);
@@ -192,12 +198,17 @@ public class FileStorageService {
     /** 完成证据遵守当前真实工单可读角色，历史上传者失权后不可凭所有权绕过。 */
     private void requireRepairFile(FileAttachment file, CurrentUser user) {
         Long ticket = file.getTicketId();
-        boolean valid = ticket != null && (("REPAIR".equals(file.getStage()) || "REWORK".equals(file.getStage())) && "BOUND".equals(file.getState())
+        boolean valid = ticket != null && (("REPAIR".equals(file.getStage()) || "REWORK".equals(file.getStage())
+                || "COLLABORATION".equals(file.getStage())) && "BOUND".equals(file.getState())
                 && file.getRepairLogId() != null && files.canReadRepair(ticket, file.getRepairLogId(), user.id(),
                     user.hasRole("REPORTER"), user.hasRole("WORKER"), user.hasRole("ADMIN")) == 1
                 || "REPAIR_TEMP".equals(file.getStage()) && "TEMP".equals(file.getState()) && file.getOwnerId() == user.id()
                 && file.getRepairVersion() != null && user.hasRole("WORKER") && !user.hasRole("ADMIN")
-                && files.canReadRepairTemp(ticket, file.getRepairVersion(), user.id()) == 1);
+                && files.canReadRepairTemp(ticket, file.getRepairVersion(), user.id()) == 1
+                || "COLLAB_TEMP".equals(file.getStage()) && "TEMP".equals(file.getState())
+                && file.getOwnerId() == user.id() && file.getRepairVersion() != null
+                && user.hasRole("WORKER") && !user.hasRole("ADMIN")
+                && files.canReadCollaborationTemp(ticket, file.getRepairVersion(), user.id()) == 1);
         if (!valid) {
             throw new BizException(BizCode.FORBIDDEN, "FILE_FORBIDDEN", "无权查看附件");
         }

@@ -239,3 +239,20 @@ UX 查询 `progress steps accessible color labels mobile`（2 条）及 `workflo
 
 ### 报修人紧急入口
 UX 查询 `secondary action contrast touch target`，采纳 Touch Target Size 的平台区分建议。沿用项目 ElButton link，手机最小高度 44px、桌面 32px，Iconify 警示图标配文字，限制提示保留在操作弹窗。
+
+## task B1 工单管理（2026-12-28）
+
+- search.py "table dialog focus keyboard feedback" --domain ux -n 2。采纳 Focus States 和 Focus Not Obscured，审批对话框保持可见焦点，关闭后回到触发项，分页栏不得遮挡键盘焦点。
+- search.py "list key form state" --stack vue -n 2。采纳稳定行键，工单与申请分别按自身 ID 定位，筛选翻页后清空旧选择，不以行号绑定审批对象。沿用已确认目录样式。
+
+### task 第二版（2026-12-28）
+
+search.py "data table drill down status color" --domain ux -n 2：采纳 Color Only 的文本标识，窄屏按 Table Handling 将次要列收进详情，无需横滚。search.py "computed filter list" --stack vue -n 1：采用 computed 先过滤再渲染，避免同一行同时使用 v-if 和 v-for。
+
+### task 调度安排第一版
+- search.py "confirmation feedback action" --domain ux -n 2：采用确认对话框明确目标人与后果，处理完毕短消息提示。
+- search.py "form submit state" --stack vue -n 1 未返回可采纳项。补查 "computed filter list" --stack vue -n 1，队列使用 computed 过滤后渲染。
+
+### task B2 实施（2026-12-28）
+
+- search.py "stable key route query validation async state" --stack vue -n 2，采纳 Use key with v-for：列表以工单和申请各自 ID 作为稳定键；不引入新表单库。目录返回仅传筛选键，办理时重新读取同一目标。审批与改派复用原调度样式，两个操作界面为各页面专属。

@@ -185,11 +185,7 @@ public class ProductionEmergencyService {
         }
         Incident updated = change(incident,next.build(),reporter,"SUPPLEMENT","有新增现场信息");
         if (!"ROUTING".equals(s.phase())) {
-            if (s.owner() != null && canReadWorker(incident,s.owner())) {
-                notices.supplement(updated.id(),updated.version(),s.reminderNumber(),s.owner());
-            } else if ("UNCLAIMED".equals(s.dutyState())) {
-                notices.supplementAdmins(updated.id(),updated.version(),s.reminderNumber());
-            }
+            notices.notifyAudience(updated, true);
         }
     }
 
@@ -283,21 +279,24 @@ public class ProductionEmergencyService {
             notifyResponsibility(change(c,assignRoster(s,roster),null,"SHIFT_CHANGE","值班班次已变化"));
             return;
         }
-        if ("PRIMARY".equals(s.dutyState()) && (s.owner() == null || !duty.eligible(s.owner()) || due(s.deadline()))) {
-            if (s.backup() != null && duty.eligible(s.backup())) {
-                State next = s.toBuilder().dutyState("BACKUP").owner(s.backup()).level(1)
+        if ("PRIMARY".equals(s.dutyState()) && (s.owner() == null || !duty.eligible(s.owner())
+                || !EmergencyNoticeAccess.beforeDeadline(s, clock.instant()))) {
+            if (roster != null && roster.backupId() != null) {
+                State next = snapshot(s,roster).dutyState("BACKUP").owner(roster.backupId()).level(1)
                         .deadline(time(settings.backupSeconds())).build();
                 notifyResponsibility(change(c,next,null,"ESCALATE","主岗超时或失效"));
             } else {
                 notifyResponsibility(change(c,unclaimed(s,roster),null,"UNCLAIMED","双岗不可用"));
             }
         } else if (("BACKUP".equals(s.dutyState()) || "HANDOVER".equals(s.dutyState()))
-                && (s.owner() == null || !duty.eligible(s.owner()) || due(s.deadline()))) {
+                && (s.owner() == null || !duty.eligible(s.owner()) || !EmergencyNoticeAccess.beforeDeadline(s, clock.instant()))) {
             notifyResponsibility(change(c,unclaimed(s,roster),null,"UNCLAIMED","无人确认接管"));
         } else if ("UNCLAIMED".equals(s.dutyState()) && due(s.reminderAt())) {
             State next = s.toBuilder().reminderNumber(s.reminderNumber() + 1)
                     .reminderAt(time(settings.reminderSeconds())).build();
-            notifyResponsibility(change(c,next,null,"REMIND","险情仍无人接管"));
+            Incident reminded = change(c,next,null,"REMIND","险情仍无人接管");
+            // 首次无人接管已通知双岗，周期提醒仅发管理员，避免重复轰炸值班工。
+            notices.remindAdmins(reminded.id(),reminded.version(),next.reminderNumber());
         }
     }
 
@@ -333,7 +332,7 @@ public class ProductionEmergencyService {
     private void notifyResponsibility(Incident c) {
         State s = c.state();
         if ("UNCLAIMED".equals(s.dutyState())) {
-            notices.remindAdmins(c.id(),c.version(),s.reminderNumber());
+            notices.notifyFirstUnclaimed(c);
         } else if (s.owner() != null) {
             Kind kind = switch (s.dutyState()) {
                 case "PRIMARY" -> Kind.EMERGENCY_PRIMARY;
@@ -380,7 +379,9 @@ public class ProductionEmergencyService {
         if (!admin && !isWorker(user)) {
             throw forbidden();
         }
-        return db.list(admin ? null : user.id(),(page - 1) * 50).stream().map(id -> get(id,false))
+        var now = clock.instant();
+        return db.list(admin ? null : user.id(),admin ? null : duty.current(now),Timestamp.from(now),
+                (page - 1) * 50).stream().map(id -> get(id,false))
                 .filter(c -> !"NORMAL".equals(c.state().phase()) && !"RESOLVED".equals(c.state().phase()))
                 .filter(c -> admin || canReadWorker(c,user.id()))
                 .map(c -> view(c,user,admin,db.ticket(c.ticket()))).toList();
@@ -440,11 +441,15 @@ public class ProductionEmergencyService {
         long actor = user.id();
         Incident updated;
         if ("claim".equals(action)) {
-            if (!worker || s.claimant() != null || !Objects.equals(s.owner(),actor) || !canReadWorker(c,actor)
-                    || due(s.deadline())) {
+            // 事件行锁已持有；排班守卫、当前账号锁后重新核验即时资格和截止，只有一个人能胜出。
+            if (!worker || s.claimant() != null || !duty.lockClaimEligibility(actor)) {
                 throw DispatchService.conflict();
             }
-            updated = change(c,s.toBuilder().dutyState("CLAIMED").claimant(actor).deadline(null)
+            var now = clock.instant();
+            if (!noticeAccess.claimableWorkers(c,duty.current(now),now).contains(actor)) {
+                throw DispatchService.conflict();
+            }
+            updated = change(c,s.toBuilder().dutyState("CLAIMED").owner(actor).claimant(actor).deadline(null)
                     .reminderAt(null).build(),actor,"CLAIM","");
         } else {
             boolean verification = "review".equals(action)
@@ -491,12 +496,7 @@ public class ProductionEmergencyService {
     }
 
     private void notifyRevision(Incident c) {
-        State s = c.state();
-        if ("CLAIMED".equals(s.dutyState()) && s.claimant() != null && duty.eligible(s.claimant())) {
-            notices.enqueue(c.id(),c.version(),s.reminderNumber(),s.claimant(),Kind.EMERGENCY_SUPPLEMENT);
-        } else {
-            notifyResponsibility(c);
-        }
+        notices.notifyAudience(c, false);
     }
 
     /** 组装授权后的最新事件现场及真实维修进度。 */
@@ -544,10 +544,12 @@ public class ProductionEmergencyService {
         dto.put("shiftId",id(s.shiftId()));
         dto.put("shiftStart",s.shiftStart());
         dto.put("notificationFailed",admin && db.notificationFailed(c.id()));
+        // 仅已授权的事件投影返回实时可接管人数，不新增值班人员名单。
+        var claimable = s.claimant() == null ? noticeAccess.workerAudience(c) : java.util.Set.<Long>of();
+        dto.put("claimableCount",claimable.size());
         List<String> actions = new ArrayList<>();
         if (activeDuty(s)) {
-            if (isWorker(user) && s.claimant() == null && Objects.equals(s.owner(),user.id())
-                    && canReadWorker(c,user.id()) && !due(s.deadline())) {
+            if (isWorker(user) && claimable.contains(user.id())) {
                 actions.add("claim");
             }
             if (admin || Objects.equals(s.claimant(),user.id())) {

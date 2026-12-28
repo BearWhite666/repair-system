@@ -1,0 +1,175 @@
+{
+  "phase": "B4",
+  "scope": "V17 与调度任务后端，独立真实中间件，不是 B3/B5 或整条浏览器验收",
+  "result": "PASS",
+  "verifiedAtLocal": "2026-12-28T18:23:01+08:00",
+  "runtime": {
+    "MySQL": "8.0.40",
+    "Redis": "5.0.14.1 本机独立实例",
+    "RabbitMQ": "4.4.2 同一 broker 的独立 vhost 与最小权限账号"
+  },
+  "testCount": {
+    "passed": 26,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "class": "AdminBootstrapMySqlIntegrationTest",
+      "batch": "ci_mysql",
+      "isolatedTestAdapter": false,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methodNames": [
+        "firstAdministratorUsesStaffFormatAndKeepsNumberOnRestart"
+      ],
+      "seconds": 9.699
+    },
+    {
+      "class": "AuthMySqlIntegrationTest",
+      "batch": "ci_mysql",
+      "isolatedTestAdapter": false,
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methodNames": [
+        "i01ValidReporterLogsIn",
+        "i03ReporterCannotCallAdminApi",
+        "i04FirstLoginTokenOnlyReachesPasswordChange",
+        "i06TokenAllowlistControlsAccess",
+        "i02InvalidLoginsReturnSame40101",
+        "i05FirstLoginPasswordChangeInvalidatesInitialPassword",
+        "s04PrivilegeMatrixAndSecurityControls"
+      ],
+      "seconds": 10.963
+    },
+    {
+      "class": "TaskMySqlCapacityProbeTest",
+      "batch": "task_mysql",
+      "isolatedTestAdapter": true,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methodNames": [
+        "twoApprovalsCompeteForLastCapacity"
+      ],
+      "seconds": 5.609
+    },
+    {
+      "class": "TaskMySqlContractProbeTest",
+      "batch": "task_mysql",
+      "isolatedTestAdapter": true,
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methodNames": [
+        "collaborationCannotCompleteOrSubmit",
+        "revokedWorkerNotificationIsOpaque",
+        "managementDirectory",
+        "completionExpiresPending",
+        "collaborationScopeAndRevalidation",
+        "collaborationPhotoRevoked",
+        "transferAndRevoke",
+        "returnedTaskWaitsAndManualCanChooseOriginal",
+        "returnedTaskDispatchesToAnotherWorker",
+        "transferRechecksCapacityAfterSubmission"
+      ],
+      "seconds": 1.775
+    },
+    {
+      "class": "TaskV17MigrationProbeTest",
+      "batch": "task_mysql",
+      "isolatedTestAdapter": true,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methodNames": [
+        "upgradesV16ExactlyOnceAndPreservesExistingRows"
+      ],
+      "seconds": 2.172
+    },
+    {
+      "class": "NoticeRabbitIntegrationTest",
+      "batch": "rabbitmq",
+      "isolatedTestAdapter": false,
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methodNames": [
+        "redeliveryAfterCommittedTerminalIntentCannotReconsumeOrDuplicate",
+        "terminalWriteFailureKeepsOriginalUntilDurableIntentAndOnlyOneDeadLetter",
+        "transientPersistenceFailureReturnsThroughRealTtlQueue",
+        "confirmsRoutedMessagesButRejectsUnroutableMandatoryReturns",
+        "personalChatAndLegacyFeedHintsFanoutAcrossIndependentActualBrokerConnections",
+        "exhaustingThreeRetriesTransfersDeadBeforeConfirmingOriginalAndRejectsInvalidEnvelope"
+      ],
+      "seconds": 9.817
+    }
+  ],
+  "serialRuntime": {
+    "mavenThreads": 1,
+    "surefireForks": 1,
+    "noRemoteAi": true,
+    "syntheticDataOnly": true
+  },
+  "dataIsolation": {
+    "mySqlFreshDataDirectory": true,
+    "separateSchemaPerContext": true,
+    "redisSeparateProcessNoPersistence": true,
+    "rabbitOwnVhostAndLeastPrivilegeUser": true,
+    "productionConnectionUsedByTests": false
+  },
+  "sourceProvenance": {
+    "productMainFiles": 163,
+    "allProductMainFileBytesMatchRepository": true,
+    "canonicalJsonManifestSha256": "81b6b6bb1cb7024c435f8c6a9dc651e8b0f61a6dde8f740473ec7e420930defb",
+    "manifestAlgorithm": "sorted path->lowercase SHA256 JSON, UTF-8 Python ensure_ascii=False default separators; paths relative to repair-server/src/main",
+    "v17Sha256": "95df7511c990f02dd1f2d6b2896928e33078fe463e6b95674a230633c8a67e37",
+    "testAdapters": [
+      "仅在一次性副本增加两类 MySQL Spring 动态数据源子类；分别继承 TaskOperationsTest 与 TaskCapacityConcurrencyTest 的真实业务断言。子类启用 Flyway、关闭 H2 schema 初始化。",
+      "两份基础测试在临时副本只把合成分类改为不重复的名称，避免 Flyway V1 默认分类与 H2 fixture 碰撞；没有改变产品源码或断言。",
+      "在一次性副本增加独立 V16→V17 迁移探针。CI Auth/AdminBootstrap 与 NoticeRabbitIntegrationTest 直接使用仓库原测试。"
+    ]
+  },
+  "migration": {
+    "applied": [
+      16,
+      1,
+      0
+    ],
+    "beforeAfterTables": [
+      37,
+      38
+    ],
+    "onlyNewTable": "task_request",
+    "priorColumnDefinitionsIdentical": true,
+    "previousFlywayHistoryAndChecksumsIdentical": true,
+    "preservedSyntheticEntityRows": [
+      "user_account",
+      "ticket",
+      "notification"
+    ],
+    "rejectsDuplicatePendingTicket": true,
+    "closedHistoryCoexistsWithNewPending": true,
+    "legacyProductionTableCountNotAssumed": true
+  },
+  "firstAttempt": "CI 两类 8 项净通过。旧 H2 测试分类与 V1 默认分类同名，11项临时适配停在种子数据；迁移探针先按生产库固定表数误判。只修临时 fixture 和探针的集合断言，未删减原断言。",
+  "cleanup": {
+    "temporaryMySqlAndRedisPortsReleased": true,
+    "productionListenerAddressesAndPidsUnchanged": true,
+    "rabbitOwnedVhostAndUserDeleted": true
+  },
+  "limits": [
+    "真实 MySQL 工单断言通过隔离适配器执行，不等于 CI 已自动启用该适配器。",
+    "不声明生产数据逐行对照或生产故障注入。",
+    "不替代本轮浏览器回归与历史 UI 证据。"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Only exception tracking excludes terminal statuses; rows/count share activeBucketPredicate; no detail or schema change",
+  "statusesExcluded": [
+    "COMPLETED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "readOnlyAggregateBeforeRestart": {
+    "total": 13,
+    "completed": 6,
+    "pendingConfirm": 6,
+    "assigned": 1,
+    "previousExceptions": 2,
+    "activeExceptions": 1,
+    "activeRework": 0,
+    "activeOverdue": 1
+  },
+  "actualStartup": {
+    "javaPid": 47108,
+    "javaPort": 18080,
+    "vitePid": 36812,
+    "vitePort": 12636,
+    "health": "UP",
+    "http": {
+      "http://127.0.0.1:18080/api/tickets/management?exception=all": 401,
+      "http://127.0.0.1:12636/api/tickets/management?exception=all": 401,
+      "http://127.0.0.1:12636/": 200
+    },
+    "stderrBytes": 0,
+    "errorLines": 0,
+    "flywayCount": 17,
+    "flywayHistorySha256BeforeAndAfter": "744d215ef4212618b952f25d5af971fbe8b08b6137557c608acb143575c1768a",
+    "migrationsApplied": 0,
+    "tableCount": 39
+  },
+  "jar": {
+    "name": "repair-server-v17-task-hotfix-exception.jar",
+    "sha256": "59249daf018feb0ba0e812b8682ab289f70d2a5655fb57485014672406a165c8",
+    "bytes": 51357447,
+    "previousJarRetained": "repair-server-v17-task-hotfix-detail.jar",
+    "migrationBytesMatchPrevious": 17
+  },
+  "businessTestsRun": false,
+  "authenticatedUserRetest": "pending"
+}

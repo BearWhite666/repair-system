@@ -89,6 +89,8 @@ export type ProductionIncident = {
   deadline: string | null
   version: number
   notificationFailed: boolean
+  /** 服务端实时资格计数；旧版未返回时不推断当前有可接管人员。 */
+  claimableCount?: number
   actions: Action[]
 }
 export type ProductionReview = {
@@ -168,6 +170,11 @@ export const dutyNames: Record<DutyState, string> = {
 export const noticeNames: Record<string, string> = {
   REPAIR_COMPLETED: '维修完成，待确认',
   DISPATCH_ASSIGNED: '新任务',
+  TASK_REQUEST_CREATED: '新的调度申请',
+  TASK_REQUEST_APPROVED: '调度申请已通过',
+  TASK_REQUEST_REJECTED: '调度申请已驳回',
+  TASK_REASSIGNED_AWAY: '工单已改派给其他维修工',
+  TASK_RETURNED: '工单已退回待派',
   TICKET_REWORK_REQUESTED: '工单返工',
   TICKET_CONFIRMED: '报修人已确认维修结果',
   TICKET_AUTO_CONFIRMED: '工单已自动确认',

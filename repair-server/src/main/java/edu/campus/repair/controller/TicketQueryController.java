@@ -25,6 +25,25 @@ public class TicketQueryController {
         return ApiResponse.ok(service.list(service.scope(user, query.get("scope")), query));
     }
 
+    /** 管理员的全量与历史查询，不能利用本人接口参数突破范围。 */
+    @GetMapping("/management")
+    public ApiResponse<?> managementList(@AuthenticationPrincipal CurrentUser user,
+            @RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.managementList(user, query));
+    }
+
+    /** 旧版服务没有管理能力端点，前端不显示尚不可用的入口。 */
+    @GetMapping("/management/capability")
+    public ApiResponse<?> managementCapability(@AuthenticationPrincipal CurrentUser user) {
+        return ApiResponse.ok(Map.of("enabled", user.hasRole("ADMIN")));
+    }
+
+    /** 管理员的只读完整详情。 */
+    @GetMapping("/management/{id}")
+    public ApiResponse<?> managementDetail(@AuthenticationPrincipal CurrentUser user, @PathVariable String id) {
+        return ApiResponse.ok(service.managementDetail(user, id));
+    }
+
     /** 报修详情。 */
     @GetMapping("/{id}")
     public ApiResponse<?> detail(@AuthenticationPrincipal CurrentUser user, @PathVariable String id,

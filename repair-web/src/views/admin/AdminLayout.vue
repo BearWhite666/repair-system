@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { simulation } from '@/api/emergencies'
+import { hasManagementDirectory } from '@/api/taskManagement'
 import { getEmergencyCapability } from '@/api/productionEmergencies'
 import UserAvatar from '@/components/UserAvatar.vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
@@ -54,10 +55,8 @@ function requestLogout() {
 const expanded = computed(() => !mobile.value && (preference.value ? preference.value === 'expanded' : wide.value))
 const workspaceOpen = ref(true)
 const personalOpen = ref(true)
-const workspaceItems = [
-  { label: '工作台', icon: 'ph:squares-four' },
-  { label: '工单管理', icon: 'ph:clipboard-text' },
-]
+const workspaceItems = [{ label: '工作台', icon: 'ph:squares-four' }]
+const catalogReady = ref(false)
 const formalEmergency = ref(false)
 const formalDuty = ref(false)
 const canNavigate = (name: string) => !!auth.user && !routeRoleDenial(router.resolve({ name }).meta, auth.user)
@@ -71,9 +70,12 @@ const workspaceLinks = computed(() =>
             : []),
         ].filter((item) => canNavigate(item.name))
       : []
-    : [{ name: 'admin-dispatch', path: '/admin/dispatch', label: '调度安排', icon: 'ph:calendar-blank' }].filter(
-        (item) => canNavigate(item.name),
-      ),
+    : [
+        ...(catalogReady.value
+          ? [{ name: 'admin-tickets', path: '/admin/tickets', label: '工单管理', icon: 'ph:clipboard-text' }]
+          : []),
+        { name: 'admin-dispatch', path: '/admin/dispatch', label: '调度安排', icon: 'ph:calendar-blank' },
+      ].filter((item) => canNavigate(item.name)),
 )
 const items = computed(() =>
   workerWorkspace.value
@@ -116,17 +118,19 @@ const breadcrumb = computed(() =>
     : workerWorkspace.value
       ? (workspaceLinks.value.find((item) => item.name === route.name)?.label ??
         (route.name === 'duty-emergencies' ? '险情值班' : '我的任务'))
-      : route.name === 'admin-tickets-layout-preview'
-        ? '工单管理（开发预览）'
-        : route.name === 'admin-dispatch-duty'
-          ? '调度安排 / 值班安排'
-          : route.name === 'admin-dispatch-workers'
-            ? '调度安排 / 维修工配置'
-            : route.name === 'admin-dispatch'
-              ? '调度安排'
-              : route.name === 'admin-users-import'
-                ? '用户管理 / 导入用户'
-                : items.value.find((item) => item.name === route.name)?.label,
+      : route.name === 'admin-tickets'
+        ? '工单管理'
+        : route.name === 'admin-tickets-layout-preview'
+          ? '工单管理（开发预览）'
+          : route.name === 'admin-dispatch-duty'
+            ? '调度安排 / 值班安排'
+            : route.name === 'admin-dispatch-workers'
+              ? '调度安排 / 维修工配置'
+              : route.name === 'admin-dispatch'
+                ? '调度安排'
+                : route.name === 'admin-users-import'
+                  ? '用户管理 / 导入用户'
+                  : items.value.find((item) => item.name === route.name)?.label,
 )
 
 function readPreference() {
@@ -177,6 +181,20 @@ async function logout() {
     loggingOut.value = false
   }
 }
+
+watch(
+  [() => auth.user?.id, workerWorkspace],
+  ([id, worker], _, cleanup) => {
+    let current = true
+    cleanup(() => (current = false))
+    catalogReady.value = false
+    if (worker || !id || !auth.user?.roles.includes('ADMIN')) return
+    void hasManagementDirectory().then((enabled) => {
+      if (current) catalogReady.value = enabled
+    })
+  },
+  { immediate: true },
+)
 
 // 角色切换后作废旧能力响应，未成功取得值班资格不能显示菜单。
 watch(

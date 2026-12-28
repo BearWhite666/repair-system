@@ -29,6 +29,11 @@ export function noticeDestination(row: NotificationRow, role: NotificationRole):
       label: '查看险情',
       to: { name: role === 'admin' ? 'admin-emergencies' : 'duty-emergencies', query: { event: caseId } },
     }
+  if (kind === 'ADMIN_DISPATCH' && id && role === 'admin' && row.type === 'TASK_REQUEST_CREATED') {
+    const request = /^task-request:([1-9][0-9]{0,18}):created$/.exec(row.eventKey || '')?.[1]
+    if (!request) return null
+    return { label: '查看调度审批', to: { name: 'admin-dispatch', query: { ticket: id, request, view: 'approval' } } }
+  }
   if (kind === 'ADMIN_DISPATCH' && id && role === 'admin')
     return { label: '查看工单', to: { name: 'admin-dispatch', query: { ticket: id } } }
   if (kind === 'WORKER_CHAT' && id && role === 'worker')

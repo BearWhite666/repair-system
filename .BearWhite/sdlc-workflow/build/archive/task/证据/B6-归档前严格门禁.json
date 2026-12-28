@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "command": "node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui",
+  "ok": 77,
+  "gap": 0,
+  "warn": 4,
+  "warnings": [
+    "TC-dispatch-AC-04",
+    "TC-dispatch-AC-01",
+    "TC-dispatch-AC-02",
+    "TC-dispatch-AC-03"
+  ],
+  "uiReuse": {
+    "status": "PASS",
+    "renderingRelationships": 285,
+    "componentReviews": 8
+  },
+  "note": "归档后还需原检查器复核路径和源SHA。"
+}

@@ -9,6 +9,12 @@ const actions: Record<string, string> = {
   ASSIGN: '已派单',
   DISPATCH: '已派单',
   REASSIGN: '重新派单',
+  TASK_REQUESTED: '发起调度申请',
+  TASK_REQUEST_APPROVED: '调度申请通过',
+  TASK_REQUEST_REJECTED: '调度申请驳回',
+  TASK_REASSIGNED: '管理员改派',
+  TASK_RETURNED: '退回待派',
+  TASK_COLLABORATION_PHOTO: '协办现场资料',
   ACCEPT: '已接单',
   REWORK: '申请返工',
   REPAIR_COMPLETED: '完成维修',
@@ -49,14 +55,26 @@ const recentEvents = computed(() =>
       <div
         v-if="event.repairEvidence"
         class="mt-2 space-y-2 rounded-control border border-line p-3 text-body-sm text-ink-secondary"
-        :aria-label="event.action === 'TICKET_REWORK_REQUESTED' ? '本轮返工资料' : '本轮完工资料'"
+        :aria-label="
+          event.action === 'TASK_COLLABORATION_PHOTO'
+            ? '协办处理资料'
+            : event.action === 'TICKET_REWORK_REQUESTED'
+              ? '本轮返工资料'
+              : '本轮完工资料'
+        "
       >
         <p v-if="event.repairEvidence.note" class="whitespace-pre-wrap break-words">
           <strong class="font-semibold text-ink">维修说明：</strong>{{ event.repairEvidence.note }}
         </p>
         <div v-if="event.repairEvidence.photographs.length" class="space-y-1">
           <p class="font-semibold text-ink">
-            {{ event.action === 'TICKET_REWORK_REQUESTED' ? '返工现场照片' : '完工现场照片' }}
+            {{
+              event.action === 'TASK_COLLABORATION_PHOTO'
+                ? '协办现场照片'
+                : event.action === 'TICKET_REWORK_REQUESTED'
+                  ? '返工现场照片'
+                  : '完工现场照片'
+            }}
           </p>
           <div class="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
             <PrivateTicketImage v-for="photo in event.repairEvidence.photographs" :key="photo.id" :photo="photo" />

@@ -1,5 +1,6 @@
 package edu.campus.repair.common.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.Instant;
 import java.util.List;
 
@@ -11,7 +12,8 @@ public final class NotificationFeedModels {
 
     /** 通知行；可能因权限变化不再提供工单标题或可跳转目标。 */
     public record Notice(String id, String eventKey, String type, Instant createdAt, Instant readAt,
-            String ticketId, String caseId, String targetKind, String createdSeq, String ticketNo, String title) { }
+            String ticketId, String caseId, String targetKind, String createdSeq, String ticketNo, String title,
+            @JsonInclude(JsonInclude.Include.NON_NULL) String decisionReason) { }
 
     /** 同一收件人的有序变化；重开补报按同 ID 的 CREATED 作用于客户端快照。 */
     public record Change(String revision, String kind, String noticeId, String readThroughSeq, Notice notice, String hiddenCreatedSeq) { }

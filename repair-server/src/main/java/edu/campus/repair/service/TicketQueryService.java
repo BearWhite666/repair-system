@@ -5,6 +5,8 @@ import edu.campus.repair.common.dto.TicketQueryModels.Filter;
 import edu.campus.repair.common.dto.TicketQueryModels.Detail;
 import edu.campus.repair.common.dto.TicketQueryModels.Event;
 import edu.campus.repair.common.dto.TicketQueryModels.EventData;
+import edu.campus.repair.common.dto.TicketQueryModels.ManagementDetail;
+import edu.campus.repair.common.dto.TicketQueryModels.ManagementFilter;
 import edu.campus.repair.common.dto.TicketQueryModels.RepairEvidence;
 import edu.campus.repair.common.dto.TicketQueryModels.Row;
 import edu.campus.repair.common.dto.TicketQueryModels.Scope;
@@ -14,8 +16,10 @@ import edu.campus.repair.common.response.PageResult;
 import edu.campus.repair.mapper.TicketQueryMapper;
 import edu.campus.repair.mapper.TicketChatMapper;
 import edu.campus.repair.mapper.FileAttachmentMapper;
+import java.time.Clock;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
@@ -33,6 +37,8 @@ public class TicketQueryService {
     private final TicketChatMapper chats;
     private final FileAttachmentMapper files;
     private final Environment environment;
+    private final Clock clock;
+    private final DispatchRepository dispatch;
     private static final Set<String> STATES = Set.of("PENDING", "ASSIGNED", "PROCESSING", "IN_PROGRESS",
             "PENDING_CONFIRM", "COMPLETED", "CANCELLED", "REJECTED", "NEEDS_DISPATCH", "PENDING_APPROVAL");
 
@@ -104,6 +110,63 @@ public class TicketQueryService {
         }
     }
 
+    /** 管理目录拒绝借用其他身份访问全量工单。 */
+    private Scope managementScope(CurrentUser user) {
+        if (user == null || !user.hasRole("ADMIN") || !dispatch.hasActiveRole(user.id(), "ADMIN")) {
+            throw denied();
+        }
+        return new Scope(user.id(), true, false, false, production());
+    }
+
+    /** 全量目录参数独立校验，所有筛选在同一快照、分页前完成。 */
+    public Map<String, Object> managementList(CurrentUser user, Map<String, String> query) {
+        var scope = managementScope(user);
+        try {
+            int page = Integer.parseInt(query.getOrDefault("page", "1"));
+            int size = Integer.parseInt(query.getOrDefault("size", "10"));
+            String status = query.get("status");
+            String bucket = query.get("bucket");
+            String exception = query.get("exception");
+            String keyword = query.getOrDefault("keyword", "").strip();
+            Long category = query.containsKey("categoryId") ? positive(query.get("categoryId")) : null;
+            if (page < 1 || size < 1 || size > 50 || keyword.length() > 100
+                    || (status != null && !STATES.contains(status))
+                    || (bucket != null && !Set.of("active", "history").contains(bucket))
+                    || (exception != null && !Set.of("all", "rework", "overdue").contains(exception))) {
+                throw invalid();
+            }
+            var paging = new Filter(page, size, (page - 1L) * size, status, category, null, null, bucket);
+            var filter = new ManagementFilter(paging, literalPattern(keyword), exception, clock.instant());
+            return Map.of("result", new PageResult<>(mapper.managementRows(scope, filter, paging),
+                    mapper.managementCount(scope, filter, paging), page, size),
+                    "categories", mapper.options(scope, paging));
+        } catch (NumberFormatException ex) {
+            throw invalid();
+        }
+    }
+
+    /** 搜索词按字面匹配，用户提供的百分号和下划线不是通配符。 */
+    private String literalPattern(String keyword) {
+        return keyword.isEmpty() ? null : "%" + keyword.toLowerCase(Locale.ROOT)
+                .replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
+    }
+
+    /** 详情和真实材料以同一工单关联，不读取聊天记录。 */
+    public ManagementDetail managementDetail(CurrentUser user, String raw) {
+        var scope = managementScope(user);
+        long id = positive(raw);
+        var row = mapper.detail(scope, id);
+        if (row == null) {
+            throw new BizException(BizCode.NOT_FOUND, "TICKET_MISSING", "工单不存在");
+        }
+        var flags = mapper.managementRow(scope, new ManagementFilter(null, null, null, clock.instant()), id);
+        var detail = new Detail(row, mapper.reporterName(scope, id), mapper.photographs(scope, id), false, false);
+        var timeline = mapper.timeline(scope, id).stream().map(log -> event(scope, id, log)).toList();
+        return new ManagementDetail(detail, timeline, flags.rework(), flags.overdue(),
+                "PENDING".equals(row.status()) && dispatch.queueOne(id).isPresent(),
+                scope.production() && row.assigneeName() != null && Set.of("ASSIGNED", "PROCESSING").contains(row.status()));
+    }
+
     /** 通知仅按维修身份读取单个目标；不存在与已失权使用相同的不可区分反馈。 */
     public Object readWorkerTarget(CurrentUser user, String raw) {
         long id = positive(raw);
@@ -142,7 +205,8 @@ public class TicketQueryService {
     /** 同一轮完成资料只对当前真实权限提供，历史轮独立，未提供的旧日志不伪造证据。 */
     private Event event(Scope scope,long ticket,EventData row) {
         RepairEvidence evidence = null;
-        if (("REPAIR_COMPLETED".equals(row.action()) || "TICKET_REWORK_REQUESTED".equals(row.action()))
+        if (("REPAIR_COMPLETED".equals(row.action()) || "TICKET_REWORK_REQUESTED".equals(row.action())
+                || "TASK_COLLABORATION_PHOTO".equals(row.action()))
                 && files.canReadRepair(ticket,row.id(),scope.uid(),
                 scope.reporter(),scope.worker(),scope.admin()) == 1) {
             var photos = mapper.repairPhotographs(scope,ticket,row.id());

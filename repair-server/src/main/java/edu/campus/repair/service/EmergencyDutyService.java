@@ -133,6 +133,12 @@ public class EmergencyDutyService {
         return null;
     }
 
+    /** 事件锁之后锁排班守卫与实际接管账号，与保存班次和账号资格修改串行化。 */
+    boolean lockClaimEligibility(long worker) {
+        db.lockSchedule();
+        return db.lockEligible(worker);
+    }
+
     /** 正式接管前核验当前账号仍为启用维修工，不查询派单容量、签到或维修技能。 */
     public boolean eligible(long id) {
         return db.eligible(id);
