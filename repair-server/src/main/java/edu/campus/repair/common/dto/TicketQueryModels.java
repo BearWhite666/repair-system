@@ -12,7 +12,8 @@ public final class TicketQueryModels {
     private TicketQueryModels() { }
 
     /** 从认证主体派生的范围。 */
-    public record Scope(long uid, boolean admin, boolean reporter, boolean worker, boolean production) { }
+    public record Scope(long uid, boolean admin, boolean reporter, boolean worker, boolean production,
+            Instant reviewCutoff) { }
 
     /** 已验证的分页条件。 */
     public record Filter(int page, int size, long offset, String status, Long categoryId, Instant from, Instant to, String bucket) { }
@@ -32,6 +33,9 @@ public final class TicketQueryModels {
     /** 本人历史分类。 */
     public record Option(String id, String name) { }
 
+    /** 可核实的最终完工日志与实际维修人。 */
+    public record ReviewCompletion(long logId, long worker) { }
+
     /** 工单摘要及详情扩展。 */
     @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
     public record Row(String id, String ticketNo, String title, String building, String room, String categoryId,
@@ -39,7 +43,7 @@ public final class TicketQueryModels {
             Instant slaDeadline, String assigneeName, Integer version, String emergencyPhase,
             String emergencyCaseId, Integer emergencyCaseVersion, Instant repairCompletedAt,
             Instant confirmationDueAt, Instant confirmedAt, String confirmationMethod,
-            Boolean canConfirm, Boolean confirmationPaused, Boolean collaborator) { }
+            Boolean canConfirm, Boolean confirmationPaused, Boolean collaborator, Boolean pendingReview) { }
 
     /** 详情扩展仅序列化授权原报修图和聊天可用能力，摘要列表保持原形状。 */
     public record Detail(@JsonUnwrapped Row row, String reporterName, List<Photograph> photographs, boolean chatAvailable,

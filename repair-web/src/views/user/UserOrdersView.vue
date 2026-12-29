@@ -8,12 +8,15 @@ import { ElMessage } from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import {
   orders,
+  orderDetail,
   orderDetails,
   confirmOrder,
   reworkOrder,
   uploadReworkPhoto,
   tagType,
   labels,
+  pendingReviewStatus,
+  reporterOrderStatus,
   dateRange,
   titleOf,
   type Page,
@@ -23,6 +26,9 @@ import {
 import type { ApiError } from '@/api/http'
 import { useNotificationStore, type NoticeOpenTarget } from '@/stores/notifications'
 import OrderRow from './OrderRow.vue'
+import TicketReviewRecord from '@/components/TicketReviewRecord.vue'
+import { useTicketReview } from '@/composables/useTicketReview'
+import { submitTicketReview } from '@/api/ticketReviews'
 import TicketInformation from '@/components/TicketInformation.vue'
 import TicketTimeline from '@/components/TicketTimeline.vue'
 import TicketRepairProgress from '@/components/TicketRepairProgress.vue'
@@ -30,7 +36,7 @@ import TicketChatEntry from '@/components/TicketChatEntry.vue'
 import TicketChatPanel from '@/components/TicketChatPanel.vue'
 import { useChatStore } from '@/stores/chat'
 import { useProfileStore } from '@/stores/profile'
-import { finishedTicket, userOrderRoute } from '@/router/profileRoutes'
+import { finishedTicket, reporterOrderInHistory, userOrderRoute } from '@/router/profileRoutes'
 
 const props = defineProps<{ history?: boolean }>()
 const route = useRoute(),
@@ -48,11 +54,12 @@ onUnmounted(() => media.removeEventListener('change', resize))
 const tabs = computed(() =>
   props.history
     ? ['', 'COMPLETED', 'CANCELLED', 'REJECTED']
-    : ['', 'PENDING', 'PROCESSING', 'PENDING_CONFIRM', ...(profile.supported ? [] : ['COMPLETED'])],
+    : ['', 'PENDING', 'PROCESSING', 'PENDING_CONFIRM', profile.supported ? pendingReviewStatus : 'COMPLETED'],
 )
 const status = computed(() => {
   const value = String(route.query.status || '')
   if (props.history) return finishedTicket(value) ? value : ''
+  if (value === pendingReviewStatus) return profile.supported ? value : ''
   return profile.supported && finishedTicket(value) ? '' : value
 })
 const category = computed(() => String(route.query.categoryId || ''))
@@ -61,45 +68,83 @@ const page = computed(() => Number(route.query.page || 1))
 const filtered = computed(() => !!(status.value || category.value || date.value || page.value !== 1))
 const data = ref<Page>()
 const failed = ref(false)
+const reviewFilterUnavailable = ref(false)
 const retry = ref(0)
+const quietRefresh = ref(0)
+let loadingList = false
+const listCriteria = computed(
+  () => [status.value, category.value, date.value, page.value, profile.supported, props.history] as const,
+)
 function change(key: string, value?: string) {
   const query = { ...route.query, chat: undefined, page: undefined, [key]: value || undefined }
   void router.replace({ name: listName.value, params: { id: undefined }, query })
   window.scrollTo(0, 0)
 }
 watch(
-  [status, category, date, page, retry, () => profile.supported],
-  async (_, __, cleanup) => {
+  [listCriteria, retry, quietRefresh],
+  async ([criteria, attempt], [previousCriteria, previousAttempt], cleanup) => {
+    const [pickedStatus, pickedCategory, pickedDate, pickedPage, supportsBuckets, history] = criteria
+    const quiet = criteria === previousCriteria && attempt === previousAttempt
     let current = true
     cleanup(() => {
       current = false
     })
-    data.value = undefined
-    failed.value = false
-    if (!profile.supported && props.history) return
+    if (!quiet) {
+      data.value = undefined
+      failed.value = false
+      reviewFilterUnavailable.value = false
+    }
+    loadingList = false
+    if (!supportsBuckets && history) return
+    loadingList = true
     try {
       const result = await orders({
-        bucket: profile.supported ? (props.history ? 'history' : 'active') : undefined,
-        page: page.value,
-        status: status.value || undefined,
-        categoryId: category.value || undefined,
-        ...dateRange(date.value),
+        bucket: supportsBuckets ? (history ? 'history' : 'active') : undefined,
+        page: pickedPage,
+        status: pickedStatus || undefined,
+        categoryId: pickedCategory || undefined,
+        ...dateRange(pickedDate),
       })
       if (!current) return
+      failed.value = false
+      reviewFilterUnavailable.value = false
       if (
         !result.result.items.length &&
-        page.value > 1 &&
-        result.result.total <= (page.value - 1) * result.result.size
+        pickedPage > 1 &&
+        result.result.total <= (pickedPage - 1) * result.result.size
       ) {
-        change('page', String(Math.max(1, Math.ceil(result.result.total / result.result.size))))
+        // 条目迁出后回到有效页，不改变查看中的工单或其工作区。
+        void router.replace({
+          name: listName.value,
+          params: route.params,
+          query: { ...route.query, page: Math.max(1, Math.ceil(result.result.total / result.result.size)).toString() },
+        })
         return
       }
       data.value = result
-    } catch {
-      if (current) failed.value = true
+    } catch (failure) {
+      if (!current) return
+      const invalidFilter =
+        pickedStatus === pendingReviewStatus &&
+        (failure as ApiError).status === 400 &&
+        (failure as ApiError).reason === 'INVALID_QUERY'
+      if (invalidFilter) {
+        // 同一前端暂时连接旧后端时，不把不支持筛选说成“没有待评价”。
+        data.value = undefined
+        reviewFilterUnavailable.value = true
+      } else if (!quiet) failed.value = true
+    } finally {
+      if (current) loadingList = false
     }
   },
   { immediate: true },
+)
+let retainedTicket = ''
+watch(
+  () => route.params.id,
+  (key) => {
+    if (key !== retainedTicket) retainedTicket = ''
+  },
 )
 const id = computed(() => String(route.params.id || (wide.value ? data.value?.result.items[0]?.id : '') || ''))
 const detail = ref<Detail>()
@@ -134,6 +179,7 @@ watch(
   () => noticeStore.openNoticeTarget,
   (target) => {
     if (target?.name === listName.value && target.id === id.value) {
+      retainedTicket = ''
       if (target.chat) chatNotice.value = target
       else {
         chatNotice.value = undefined
@@ -151,7 +197,7 @@ watch([id, () => route.query.chat], ([key, view]) => {
 const panel = ref<HTMLElement>()
 let scroll = 0
 watch(
-  [id, () => route.params.id, reload, () => profile.supported],
+  [id, () => route.params.id, reload, () => profile.supported, () => props.history],
   async ([key], [previous], cleanup) => {
     const noticeIntent = pendingNoticeRead
     pendingNoticeRead = undefined
@@ -183,9 +229,10 @@ watch(
       const [row, history] = await orderDetails(key)
       if (current) {
         if (String(row.id) !== key) throw new Error('工单不匹配')
-        if (profile.supported && route.params.id && finishedTicket(row.status) !== !!props.history) {
+        const inHistory = reporterOrderInHistory(row)
+        if (profile.supported && route.params.id && key !== retainedTicket && inHistory !== !!props.history) {
           await router.replace({
-            name: userOrderRoute(finishedTicket(row.status)),
+            name: userOrderRoute(inHistory),
             params: { id: key },
             query: route.query.chat === '1' ? { chat: '1' } : {},
           })
@@ -232,10 +279,32 @@ const currentProgress = computed(() => {
     }
   )
 })
-type ReviewAction = 'confirm' | 'rework'
+const {
+  availability,
+  loading: ratingLoading,
+  error: ratingError,
+  reload: reloadRating,
+} = useTicketReview(
+  () =>
+    detail.value?.id === id.value && ['PENDING_CONFIRM', 'COMPLETED'].includes(detail.value?.status ?? '')
+      ? detail.value?.id
+      : undefined,
+  () => detail.value?.status,
+)
+type ReviewAction = 'confirm' | 'rework' | 'rate'
 const reviewAction = ref<ReviewAction>()
 const reviewSubmitting = ref(false)
 const reviewReason = ref('')
+const stars = ref(0)
+const ratingComment = ref('')
+const ratingReady = computed(() => availability.value?.canReview === true)
+const ratingDisabled = computed(() =>
+  reviewAction.value === 'rate'
+    ? !ratingReady.value || !stars.value
+    : reviewAction.value === 'confirm' &&
+      Boolean(stars.value || ratingComment.value.trim()) &&
+      (!ratingReady.value || !stars.value),
+)
 const reviewError = ref('')
 const photoInput = ref<HTMLInputElement>()
 const reworkPhotos = ref<{ file: File; url: string; id?: string }[]>([])
@@ -304,22 +373,23 @@ function reviewTime(raw: string) {
     hourCycle: 'h23',
   }).format(new Date(raw))
 }
+function clearRating() {
+  stars.value = 0
+  ratingComment.value = ''
+}
 function openReview(action: ReviewAction) {
+  clearRating()
   reviewReason.value = ''
   reviewError.value = ''
   reviewAction.value = action
 }
-async function refreshReviewedOrder(ticketId: string, confirmed = false) {
+async function refreshReviewedOrder(ticketId: string) {
   if (ticketId === id.value) {
     reviewOpen.value = false
-    if (confirmed && profile.supported && !props.history) {
-      retry.value++
-      await router.replace({ name: listName.value, params: { id: undefined }, query: listQuery.value })
-      return
-    }
-    // 固定当前详情，刷新筛选列表时保留刚操作的工单。
+    // 操作后的详情留在原工作区；只有重新打开深链接时才按最新归属定位。
+    retainedTicket = ticketId
     if (!route.params.id) await router.replace({ name: listName.value, params: { id: ticketId }, query: route.query })
-    reload.value++
+    else reload.value++
   }
   retry.value++
 }
@@ -327,31 +397,43 @@ async function submitReview() {
   const row = detail.value
   const action = reviewAction.value
   const reason = reviewReason.value.trim()
-  if (!row?.canConfirm || row.version === undefined || !action || reviewSubmitting.value) return
+  if (!row || row.id !== id.value || !action || reviewSubmitting.value || ratingDisabled.value) return
+  const version = row.version
+  if (action !== 'rate' && (!row.canConfirm || version === undefined)) return
+  if (action === 'rate' && row.status !== 'COMPLETED') return
   if (action === 'rework' && !reason) return
+  const input = { score: stars.value, comment: ratingComment.value.trim() || undefined }
   reviewSubmitting.value = true
   reviewError.value = ''
   try {
-    if (action === 'confirm') await confirmOrder(row.id, row.version)
-    else {
+    if (action === 'rate') {
+      await submitTicketReview(row.id, input)
+    } else if (action === 'confirm' && version !== undefined) {
+      await confirmOrder(row.id, version, input.score ? input : undefined)
+    } else if (action === 'rework' && version !== undefined) {
       const photos = reworkPhotos.value
       const ids: string[] = []
       for (const photo of photos) {
-        photo.id ??= await uploadReworkPhoto(row.id, row.version, photo.file)
+        photo.id ??= await uploadReworkPhoto(row.id, version, photo.file)
         if (photos !== reworkPhotos.value || row.id !== id.value) return
         ids.push(photo.id)
       }
-      await reworkOrder(row.id, row.version, reason, ids)
+      await reworkOrder(row.id, version, reason, ids)
     }
-    ElMessage.success(action === 'confirm' ? '已确认维修完成' : '已退回原维修工')
-    await refreshReviewedOrder(row.id, action === 'confirm')
+    ElMessage.success(action === 'confirm' ? '已确认维修完成' : action === 'rate' ? '评价已提交' : '已退回原维修工')
+    await refreshReviewedOrder(row.id)
   } catch (e) {
     const failure = e as ApiError
     if (failure.reason === 'REWORK_PHOTO_INVALID') {
       for (const photo of reworkPhotos.value) photo.id = undefined
     }
-    if (failure.reason === 'TICKET_ACCEPTANCE_CONFLICT') {
-      ElMessage.warning(failure.message)
+    if (
+      failure.reason === 'TICKET_ACCEPTANCE_CONFLICT' ||
+      (action !== 'rework' && (failure.code === 40901 || failure.code === 40902))
+    ) {
+      if (row.id === id.value) {
+        ElMessage.warning(failure.code === 40902 ? '这张工单已评价，正在刷新。' : failure.message)
+      }
       await refreshReviewedOrder(row.id)
     } else if (row.id === id.value) {
       reviewError.value = e instanceof Error ? e.message : '提交失败，请重试'
@@ -360,6 +442,61 @@ async function submitReview() {
     reviewSubmitting.value = false
   }
 }
+
+const nextReviewDeadline = computed(() => {
+  if (props.history || !profile.supported) return Infinity
+  const rows = [...(data.value?.result.items ?? []), detail.value]
+  const expiration = rows.flatMap((row) =>
+    row?.pendingReview && row.confirmedAt ? [Date.parse(row.confirmedAt) + 72 * 60 * 60 * 1000] : [],
+  )
+  return Math.min(...expiration.filter(Number.isFinite))
+})
+let lastReviewSync = 0
+async function syncReviewPlacement() {
+  if (document.hidden || !profile.supported || reviewOpen.value || reviewSubmitting.value || chatOpen.value) return
+  lastReviewSync = Date.now()
+  if (data.value && !loadingList) quietRefresh.value++
+  const row = detail.value
+  if (!row?.pendingReview) return
+  try {
+    const fresh = await orderDetail(row.id)
+    if (
+      detail.value === row &&
+      id.value === row.id &&
+      fresh.id === row.id &&
+      fresh.pendingReview !== row.pendingReview
+    ) {
+      detail.value = fresh
+      reloadRating()
+    }
+  } catch {
+    // 保留当前详情，用户仍可重新打开或手动刷新。
+  }
+}
+watch(
+  [nextReviewDeadline, reviewOpen, chatOpen],
+  ([deadline, editing, chatting], _, cleanup) => {
+    if (!Number.isFinite(deadline) || editing || chatting) return
+    let timer: number
+    const check = () => {
+      // 不取消尚未完成的分页请求，也不由客户端时钟自行决定归档。
+      if (loadingList || reviewSubmitting.value) timer = window.setTimeout(check, 1000)
+      else void syncReviewPlacement()
+    }
+    timer = window.setTimeout(check, Math.max(0, deadline - Date.now() + 1000))
+    cleanup(() => window.clearTimeout(timer))
+  },
+  { immediate: true },
+)
+function syncReviewOnFocus() {
+  if (Date.now() - lastReviewSync >= 5000) void syncReviewPlacement()
+}
+window.addEventListener('focus', syncReviewOnFocus)
+document.addEventListener('visibilitychange', syncReviewOnFocus)
+onUnmounted(() => {
+  window.removeEventListener('focus', syncReviewOnFocus)
+  document.removeEventListener('visibilitychange', syncReviewOnFocus)
+})
 
 const formalEmergency = ref(false)
 const canAttachEmergencyPhotos = ref(false)
@@ -552,7 +689,7 @@ async function escalate() {
             </button>
           </div>
         </div>
-        <div class="flex items-center gap-2 px-3 py-3 md:px-5">
+        <div class="flex flex-wrap items-center gap-2 px-3 py-3 md:px-5">
           <div class="flex min-w-0 flex-1 items-center">
             <el-select
               aria-label="故障分类"
@@ -577,11 +714,16 @@ async function escalate() {
               />
             </el-config-provider>
           </div>
-          <span v-if="data" class="text-caption text-ink-caption max-[480px]:hidden"
+          <span v-if="data" aria-live="polite" class="text-caption text-ink-caption max-[480px]:basis-full"
             >共 {{ data.result.total }} 条</span
           >
         </div>
-        <div v-if="failed" role="alert" class="p-8 text-center">
+        <div v-if="reviewFilterUnavailable" role="status" class="p-8 text-center">
+          <p>此筛选待后端更新，已完成工单可在历史中查看。</p>
+          <button class="text-link" @click="retry++">重试</button>
+          <RouterLink class="ml-3 text-link" :to="{ name: 'user-history' }">历史工单</RouterLink>
+        </div>
+        <div v-else-if="failed" role="alert" class="p-8 text-center">
           工单加载失败 <button class="text-link" @click="retry++">重试</button
           ><RouterLink v-if="filtered" class="ml-3 text-link" :to="{ name: listName, params: { id: undefined } }"
             >清空筛选</RouterLink
@@ -598,10 +740,12 @@ async function escalate() {
             :chat-unread="chat.unreadFor(row.id)"
           />
           <div class="flex items-center justify-center gap-4 border-t border-line py-4 text-body-sm text-ink-caption">
-            <template v-if="data.result.total > 10">
+            <template v-if="data.result.total > data.result.size">
               <el-button :disabled="page === 1" @click="change('page', String(page - 1))">上一页</el-button>
-              {{ page }} / {{ Math.ceil(data.result.total / 10) }}
-              <el-button :disabled="page * 10 >= data.result.total" @click="change('page', String(page + 1))"
+              {{ page }} / {{ Math.ceil(data.result.total / data.result.size) }}
+              <el-button
+                :disabled="page * data.result.size >= data.result.total"
+                @click="change('page', String(page + 1))"
                 >下一页</el-button
               > </template
             ><span v-else>已显示全部工单</span>
@@ -611,13 +755,15 @@ async function escalate() {
           <Icon icon="ph:clipboard-text" class="h-9 w-9" />
           <p>
             {{
-              filtered
-                ? '没有符合条件的工单'
-                : history
-                  ? '暂无历史工单'
-                  : profile.supported
-                    ? '暂无当前工单'
-                    : '还没有报修记录'
+              status === pendingReviewStatus && !category && !date
+                ? '暂无待评价工单'
+                : filtered
+                  ? '没有符合条件的工单'
+                  : history
+                    ? '暂无历史工单'
+                    : profile.supported
+                      ? '暂无当前工单'
+                      : '还没有报修记录'
             }}
           </p>
           <RouterLink
@@ -658,8 +804,8 @@ async function escalate() {
         <template v-else>
           <div class="flex items-start justify-between gap-3">
             <h2 class="min-w-0 text-title font-semibold">{{ titleOf(detail) }}</h2>
-            <el-tag disable-transitions round :type="tagType(detail.status)">{{
-              labels[detail.status] || detail.status
+            <el-tag disable-transitions round :type="tagType(reporterOrderStatus(detail))">{{
+              labels[reporterOrderStatus(detail)] || detail.status
             }}</el-tag>
           </div>
           <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3">
@@ -764,6 +910,21 @@ async function escalate() {
             <p v-if="detail.status === 'COMPLETED' && detail.confirmedAt" class="mt-3 text-body-sm text-success-fg">
               确认时间 <time :datetime="detail.confirmedAt">{{ reviewTime(detail.confirmedAt) }}</time>
             </p>
+            <section v-if="detail.status === 'COMPLETED'" class="mt-4 border-t border-line pt-3" aria-label="维修评价">
+              <h4 class="mb-2 text-body-sm font-semibold">维修评价</h4>
+              <p v-if="ratingLoading" role="status" class="text-body-sm text-ink-caption">正在读取评价…</p>
+              <p v-else-if="ratingError" role="alert" class="text-body-sm">
+                {{ ratingError }} <el-button link type="primary" @click="reloadRating">重试</el-button>
+              </p>
+              <TicketReviewRecord v-else-if="availability?.review" :review="availability.review" />
+              <template v-else-if="ratingReady">
+                <el-button :disabled="reviewSubmitting" @click="openReview('rate')">去评价</el-button>
+                <p v-if="detail.pendingReview" class="mt-2 text-body-sm text-ink-caption">
+                  评价后会归入历史。确认满 72 小时后也会自动归入历史，仍可补评。
+                </p>
+              </template>
+              <p v-else class="text-body-sm text-ink-caption">{{ availability?.reason || '暂无评价' }}</p>
+            </section>
             <TicketChatEntry
               v-if="chat.enabled && detail.chatAvailable"
               class="mt-4"
@@ -781,7 +942,7 @@ async function escalate() {
     <el-dialog
       v-model="reviewOpen"
       :align-center="reviewAction === 'rework'"
-      :title="reviewAction === 'rework' ? '维修未解决' : '确认维修完成'"
+      :title="reviewAction === 'rework' ? '维修未解决' : reviewAction === 'rate' ? '维修评价' : '确认维修完成'"
       width="min(460px,92vw)"
       :show-close="!reviewSubmitting"
       :close-on-click-modal="false"
@@ -835,7 +996,45 @@ async function escalate() {
           </ul>
         </div>
       </div>
-      <p v-else class="text-body-sm">请确认故障已解决。确认后，这张工单将标记为已完成。</p>
+      <div v-else class="space-y-3">
+        <p v-if="reviewAction === 'confirm'" class="text-body-sm">请确认故障已解决。确认后，这张工单将标记为已完成。</p>
+        <p v-if="ratingLoading" role="status" class="text-body-sm text-ink-caption">正在读取评价资格…</p>
+        <p v-else-if="ratingError" role="alert" class="text-body-sm">
+          {{ ratingError }} <el-button link type="primary" @click="reloadRating">重试</el-button>
+        </p>
+        <template v-else-if="ratingReady">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="rating-stars-label" class="text-body-sm font-semibold">
+              维修评分{{ reviewAction === 'confirm' ? '（选填）' : '' }}
+            </span>
+            <el-rate v-model="stars" aria-labelledby="rating-stars-label" :disabled="reviewSubmitting" />
+          </div>
+          <div v-if="stars">
+            <label for="rating-comment" class="mb-2 block text-body-sm">评价留言（选填）</label>
+            <el-input
+              id="rating-comment"
+              v-model="ratingComment"
+              type="textarea"
+              :rows="3"
+              maxlength="500"
+              show-word-limit
+              :disabled="reviewSubmitting"
+              placeholder="分享这次维修的体验"
+            />
+          </div>
+        </template>
+        <p v-else-if="availability?.reason" class="text-body-sm text-ink-caption">{{ availability.reason }}</p>
+        <p v-if="ratingReady && stars >= 1 && stars <= 3" class="text-body-sm text-ink-caption">
+          {{ reviewAction === 'confirm' ? '管理员将回访，工单仍正常确认完成。' : '管理员将回访，工单不会重新打开。' }}
+        </p>
+        <el-button
+          v-if="reviewAction === 'confirm' && (stars || ratingComment)"
+          link
+          :disabled="reviewSubmitting"
+          @click="clearRating"
+          >清除评价</el-button
+        >
+      </div>
       <p v-if="reviewError" id="review-error" role="alert" class="mt-2 text-body-sm text-danger-fg">
         {{ reviewError }}
       </p>
@@ -844,9 +1043,17 @@ async function escalate() {
         <el-button
           type="primary"
           :loading="reviewSubmitting"
-          :disabled="reviewAction === 'rework' && !reviewReason.trim()"
+          :disabled="ratingDisabled || (reviewAction === 'rework' && !reviewReason.trim())"
           @click="submitReview"
-          >{{ reviewAction === 'rework' ? '提交返工' : '确认完成' }}</el-button
+          >{{
+            reviewAction === 'rework'
+              ? '提交返工'
+              : reviewAction === 'rate'
+                ? '提交评价'
+                : stars
+                  ? '确认并评价'
+                  : '确认完成'
+          }}</el-button
         >
       </template>
     </el-dialog>

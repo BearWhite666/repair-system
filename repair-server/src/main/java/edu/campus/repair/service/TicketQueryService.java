@@ -17,7 +17,9 @@ import edu.campus.repair.mapper.TicketQueryMapper;
 import edu.campus.repair.mapper.TicketChatMapper;
 import edu.campus.repair.mapper.FileAttachmentMapper;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeParseException;
 import java.util.Locale;
 import java.util.Map;
@@ -26,6 +28,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 /** 工单进度读取与数据范围检查。 */
@@ -39,6 +42,8 @@ public class TicketQueryService {
     private final Environment environment;
     private final Clock clock;
     private final DispatchRepository dispatch;
+    private static final String PENDING_REVIEW = "PENDING_REVIEW";
+    private static final Duration REVIEW_WINDOW = Duration.ofHours(72);
     private static final Set<String> STATES = Set.of("PENDING", "ASSIGNED", "PROCESSING", "IN_PROGRESS",
             "PENDING_CONFIRM", "COMPLETED", "CANCELLED", "REJECTED", "NEEDS_DISPATCH", "PENDING_APPROVAL");
 
@@ -61,13 +66,18 @@ public class TicketQueryService {
         if (scope != null && !roles.contains("REPORTER")) {
             throw denied();
         }
-        return new Scope(user.id(), scope == null && roles.contains("ADMIN"), roles.contains("REPORTER"),
-                scope == null && roles.contains("WORKER"), production());
+        boolean admin = scope == null && roles.contains("ADMIN");
+        boolean reporter = roles.contains("REPORTER");
+        boolean worker = scope == null && roles.contains("WORKER");
+        boolean production = production();
+        Instant reviewCutoff = production && reporter && !admin && !worker
+                ? clock.instant().minus(REVIEW_WINDOW).truncatedTo(ChronoUnit.MILLIS) : null;
+        return new Scope(user.id(), admin, reporter, worker, production, reviewCutoff);
     }
 
     /** 维修工作台仅有本人维修范围，且正常环境才提供正式险情及完成信息。 */
     public Scope workerScope(CurrentUser user) {
-        return new Scope(user.id(), false, false, true, production());
+        return new Scope(user.id(), false, false, true, production(), null);
     }
 
     private boolean production() {
@@ -88,6 +98,7 @@ public class TicketQueryService {
     }
 
     /** 校验筛选条件并读取同一快照。 */
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public Map<String, Object> list(Scope s, Map<String, String> query) {
         try {
             int page = Integer.parseInt(query.getOrDefault("page", "1"));
@@ -97,7 +108,8 @@ public class TicketQueryService {
             Long category = query.containsKey("categoryId") ? positive(query.get("categoryId")) : null;
             Instant from = query.containsKey("from") ? Instant.parse(query.get("from")) : null;
             Instant to = query.containsKey("to") ? Instant.parse(query.get("to")) : null;
-            if (page < 1 || size < 1 || size > 50 || (status != null && !STATES.contains(status))
+            if (page < 1 || size < 1 || size > 50 || (status != null && !STATES.contains(status)
+                    && !(PENDING_REVIEW.equals(status) && s.reviewCutoff() != null))
                     || (bucket != null && (!Set.of("active", "history").contains(bucket) || s.admin() || s.reporter() && s.worker()))
                     || (from != null && to != null && !from.isBefore(to))) {
                 throw invalid();
@@ -115,7 +127,7 @@ public class TicketQueryService {
         if (user == null || !user.hasRole("ADMIN") || !dispatch.hasActiveRole(user.id(), "ADMIN")) {
             throw denied();
         }
-        return new Scope(user.id(), true, false, false, production());
+        return new Scope(user.id(), true, false, false, production(), null);
     }
 
     /** 全量目录参数独立校验，所有筛选在同一快照、分页前完成。 */

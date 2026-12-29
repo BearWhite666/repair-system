@@ -1,9 +1,13 @@
 import type { RouteLocationRaw } from 'vue-router'
+import { reporterOrderStatus, type Order } from '@/api/progress'
 
 export type PersonalWorkspace = 'user' | 'worker' | 'admin'
 
 export const finishedTicket = (status: string | undefined) =>
   status === 'COMPLETED' || status === 'CANCELLED' || status === 'REJECTED'
+
+export const reporterOrderInHistory = (row: Pick<Order, 'status' | 'pendingReview'>) =>
+  finishedTicket(reporterOrderStatus(row))
 
 export const userOrderRoute = (history: boolean) => (history ? 'user-history' : 'user-orders')
 export const workerTaskRoute = (history: boolean) => (history ? 'worker-history' : 'worker-tasks')

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Icon } from '@iconify/vue'
 import type { RouteLocationRaw } from 'vue-router'
 import bulb from '@iconify-icons/ph/lightbulb'
@@ -6,8 +7,8 @@ import drop from '@iconify-icons/ph/drop'
 import wifi from '@iconify-icons/ph/wifi-high'
 import wrench from '@iconify-icons/ph/wrench'
 import caretRight from '@iconify-icons/ph/caret-right'
-import { tagType, labels, formatTime, titleOf, type Order } from '@/api/progress'
-defineProps<{
+import { tagType, labels, formatTime, titleOf, reporterOrderStatus, type Order } from '@/api/progress'
+const props = defineProps<{
   row: Order
   selected?: boolean
   keepFilters?: boolean
@@ -16,6 +17,8 @@ defineProps<{
   unread?: boolean
   chatUnread?: number
 }>()
+const displayStatus = computed(() => (props.worker ? props.row.status : reporterOrderStatus(props.row)))
+
 function symbol(category: string) {
   return /照明|灯/.test(category) ? bulb : /水|管道/.test(category) ? drop : /网络/.test(category) ? wifi : wrench
 }
@@ -60,8 +63,8 @@ function symbol(category: string) {
       >
         {{ row.emergencyPhase === 'ALERT' ? '险情仍未解除' : '紧急情况待核查' }}
       </span>
-      <el-tag disable-transitions round :type="worker && row.status === 'ASSIGNED' ? 'info' : tagType(row.status)">{{
-        labels[row.status] || row.status
+      <el-tag disable-transitions round :type="worker && row.status === 'ASSIGNED' ? 'info' : tagType(displayStatus)">{{
+        labels[displayStatus] || displayStatus
       }}</el-tag>
       <span
         v-if="chatUnread"

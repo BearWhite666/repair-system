@@ -23,6 +23,15 @@ test('actual parsed CI contract passes from current repository', () => {
   assert.equal(result.status, 0, result.stderr)
 })
 
+test('historical baseline must be fetched before checking shared UI rendering', () => {
+  fails(workflow => {
+    const steps = workflow.jobs['frontend-lint'].steps
+    const fetch = steps.findIndex(item => item.name === 'Fetch historical UI evidence baseline')
+    const reuse = steps.findIndex(item => item.name === 'Verify shared UI rendering relationships')
+    ;[steps[fetch], steps[reuse]] = [steps[reuse], steps[fetch]]
+  }, /Verify shared UI rendering relationships: gate order changed/)
+})
+
 test('unrelated Python job addition does not alter UI CI contract', () => {
   const workflow = fresh()
   workflow.jobs['python-extra'] = { 'runs-on': 'ubuntu-latest', steps: [{ run: 'python --version' }] }

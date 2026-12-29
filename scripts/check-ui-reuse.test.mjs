@@ -1,4 +1,5 @@
 import { test } from 'node:test'
+import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -154,9 +155,9 @@ test('user directory and import history share the upload dialog without embeddin
   assert.equal(consumers.has('UserImportView'), false)
 })
 
-function reviewFixture(t) {
+function reviewFixture(t, historical = false) {
   const root = fixture(t)
-  const folder = path.join(root, '.BearWhite/sdlc-workflow/build/archive/demo/证据')
+  const folder = path.join(root, '.BearWhite/sdlc-workflow/build', historical ? 'archive/demo/证据' : 'demo/证据')
   fs.mkdirSync(folder, { recursive: true })
   const spec = 'docs/pending-specs/AuthShell.md'
   fs.mkdirSync(path.join(root, 'docs/pending-specs'))
@@ -169,11 +170,12 @@ function reviewFixture(t) {
     reuse: { components: [component], libraryUsage: { [source]: controls } } }
   fs.writeFileSync(path.join(folder, 'UI验收.md'), '## 组件验收\nLoginView.vue 扩展复用 AuthShell，待收录 ' + spec
     + '\nElForm、ElFormItem、ElInput、ElButton、Icon。登录回归完成。')
+  const writeReport = () => fs.writeFileSync(path.join(folder, 'UI验收.json'), JSON.stringify(report))
   function verify() {
-    fs.writeFileSync(path.join(folder, 'UI验收.json'), JSON.stringify(report))
+    writeReport()
     return checkReuse(root).reports
   }
-  return { verify, root, folder, component, controls }
+  return { verify, root, folder, component, controls, writeReport }
 }
 
 test('failed visual reviews still require consumer, library and Markdown evidence', t => {
@@ -196,4 +198,77 @@ test('pending specifications must exist and describe sizes, states and interacti
   assert.throws(f.verify, /缺少交互反馈/)
   fs.unlinkSync(spec)
   assert.throws(f.verify, /AuthShell\.md/)
+})
+
+
+function historicalFixture(t) {
+  const f = reviewFixture(t, true)
+  const archive = '.BearWhite/sdlc-workflow/build/archive/demo/证据/'
+  const evidence = path.join(f.root, archive, '原证据.txt')
+  fs.writeFileSync(evidence, '原始证据')
+  f.component.evidence.push(archive + '原证据.txt')
+  f.writeReport()
+  fs.writeFileSync(path.join(f.root, '.gitignore'), 'ignored.json\n')
+  const git = (...args) => execFileSync('git', [
+    '-c', 'core.autocrlf=false', '-c', 'core.hooksPath=.git/disabled-hooks',
+    '-c', 'user.name=UI Reuse Fixture', '-c', 'user.email=ui-reuse@example.invalid', ...args,
+  ], { cwd: f.root, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' })
+  git('init', '-q')
+  git('add', '--', '.gitignore', 'docs/ui-assets.md', '.BearWhite/sdlc-workflow/build')
+  git('commit', '-qm', 'Original UI evidence')
+  const baseline = git('rev-parse', 'HEAD').trim()
+  const index = path.join(f.root, '.BearWhite/sdlc-workflow/design/index.json')
+  fs.mkdirSync(path.dirname(index), { recursive: true })
+  function setBaseline(legacyUiBaseline) {
+    fs.writeFileSync(index, JSON.stringify({ schemaVersion: 1, features: [], legacyUiBaseline }))
+  }
+  setBaseline(baseline)
+  return { ...f, baseline, evidence, index, setBaseline, git }
+}
+
+test('live registered reuse may evolve without rewriting frozen reports but unregistered reuse still fails', t => {
+  const f = historicalFixture(t)
+  const registry = path.join(f.root, 'docs/ui-assets.md')
+  const original = fs.readFileSync(registry, 'utf8')
+  const consumer = 'repair-web/src/views/auth/LoginView.vue'
+  const login = path.join(f.root, consumer)
+  register(f.root, 'NoticeCard', 'template:' + consumer)
+  fs.writeFileSync(login, fs.readFileSync(login, 'utf8')
+    .replace(/(<script setup[^>]*>)/, "$1\nimport NoticeCard from '@/components/NoticeCard.vue'\n")
+    .replace('<template>', '<template><NoticeCard />'))
+  const result = checkReuse(f.root)
+  assert.ok(result.evidence.some(e => e.asset === 'NoticeCard' && e.page === consumer))
+  assert.deepEqual(result.reports, [{ feature: 'archive/demo', components: 1, libraryUses: 5 }])
+  fs.writeFileSync(registry, original)
+  assert.throws(() => checkReuse(f.root), /NoticeCard.*未登记该项目组件用处/)
+})
+
+test('historical reports require an available frozen Git baseline', t => {
+  const f = historicalFixture(t)
+  fs.unlinkSync(f.index)
+  assert.throws(() => checkReuse(f.root), /缺少 design\/index\.json/)
+  f.setBaseline(undefined)
+  assert.throws(() => checkReuse(f.root), /缺少冻结 Git 基线/)
+  f.setBaseline('HEAD')
+  assert.throws(() => checkReuse(f.root), /完整 Git 提交 ID/)
+  f.setBaseline('f'.repeat(40))
+  assert.throws(() => checkReuse(f.root), /无法核验历史组件验收 Git 基线/)
+})
+
+test('the frozen archive rejects modified reports, missing evidence, and ignored additions', t => {
+  const f = historicalFixture(t)
+  const report = path.join(f.folder, 'UI验收.json')
+  const original = fs.readFileSync(report)
+  fs.appendFileSync(report, '\n')
+  assert.throws(() => checkReuse(f.root), /历史 build 已冻结.*UI验收\.json/)
+  f.git('add', '--', path.relative(f.root, report).split(path.sep).join('/'))
+  fs.writeFileSync(report, original)
+  assert.throws(() => checkReuse(f.root), /历史 build 已冻结.*UI验收\.json/)
+  f.git('add', '--', path.relative(f.root, report).split(path.sep).join('/'))
+  const evidence = fs.readFileSync(f.evidence)
+  fs.unlinkSync(f.evidence)
+  assert.throws(() => checkReuse(f.root), /历史 build 已冻结.*原证据\.txt/)
+  fs.writeFileSync(f.evidence, evidence)
+  fs.writeFileSync(path.join(f.folder, 'ignored.json'), '{}')
+  assert.throws(() => checkReuse(f.root), /历史 build 已冻结.*ignored\.json/)
 })

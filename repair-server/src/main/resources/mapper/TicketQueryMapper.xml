@@ -17,17 +17,58 @@
   <sql id="activeBucketPredicate">
     t.status NOT IN ('COMPLETED','CANCELLED','REJECTED')
   </sql>
+  <!-- 最终完工溯源与评价可用性共用同一个 SQL 判据。 -->
+  <sql id="reviewCompletionPredicate">
+    l.ticket_id=t.id AND l.id=(SELECT MAX(latest.id) FROM ticket_log latest
+      WHERE latest.ticket_id=t.id AND latest.action='REPAIR_COMPLETED')
+    AND l.actor_role='WORKER' AND l.from_status IN ('ASSIGNED','PROCESSING','IN_PROGRESS')
+    AND l.to_status='PENDING_CONFIRM' AND l.created_at=t.repair_completed_at
+    AND l.created_at&gt;=t.created_at AND (t.completed_at IS NULL OR l.created_at&lt;=t.completed_at)
+    AND EXISTS (SELECT 1 FROM user_account a WHERE a.id=l.actor_id)
+    AND NOT EXISTS (SELECT 1 FROM ticket_log other WHERE other.ticket_id=t.id AND other.id&lt;&gt;l.id
+      AND other.action='REPAIR_COMPLETED' AND other.created_at=t.repair_completed_at)
+  </sql>
+  <sql id="pendingReviewPredicate">
+    (t.status='COMPLETED' AND t.completed_at IS NOT NULL AND t.completed_at &gt; #{s.reviewCutoff}
+      AND NOT EXISTS (SELECT 1 FROM ticket_review r WHERE r.ticket_id=t.id)
+      AND EXISTS (SELECT 1 FROM ticket_log l WHERE <include refid="reviewCompletionPredicate"/>))
+  </sql>
+  <sql id="pendingReviewFlag">
+    <choose>
+      <when test="s.reviewCutoff != null">
+        CASE WHEN <include refid="pendingReviewPredicate"/> THEN TRUE ELSE FALSE END
+      </when>
+      <otherwise>NULL</otherwise>
+    </choose> AS pending_review
+  </sql>
   <sql id="bucketFilter">
     <choose>
-      <when test="f.bucket == 'history'">AND t.status IN ('COMPLETED','CANCELLED','REJECTED')</when>
-      <when test="f.bucket == 'active'">AND <include refid="activeBucketPredicate"/></when>
+      <when test="f.bucket == 'history'">
+        AND t.status IN ('COMPLETED','CANCELLED','REJECTED')
+        <if test="s.reviewCutoff != null">AND NOT <include refid="pendingReviewPredicate"/></if>
+      </when>
+      <when test="f.bucket == 'active'">
+        AND (<include refid="activeBucketPredicate"/>
+          <if test="s.reviewCutoff != null">OR <include refid="pendingReviewPredicate"/></if>)
+      </when>
     </choose>
   </sql>
   <sql id="filters">
-    WHERE <include refid="visible"/> <include refid="bucketFilter"/>
+    WHERE <include refid="visible"/>
     <choose>
-      <when test="f.status == 'PROCESSING'">AND t.status IN ('PROCESSING','ASSIGNED','IN_PROGRESS')</when>
-      <when test="f.status != null">AND t.status=#{f.status}</when>
+      <when test="f.status == 'PENDING_REVIEW' and s.reviewCutoff != null">
+        <choose>
+          <when test="f.bucket == 'history'">AND 1=0</when>
+          <otherwise>AND <include refid="pendingReviewPredicate"/></otherwise>
+        </choose>
+      </when>
+      <otherwise>
+        <include refid="bucketFilter"/>
+        <choose>
+          <when test="f.status == 'PROCESSING'">AND t.status IN ('PROCESSING','ASSIGNED','IN_PROGRESS')</when>
+          <when test="f.status != null">AND t.status=#{f.status}</when>
+        </choose>
+      </otherwise>
     </choose>
     <if test="f.categoryId != null">AND t.category_id=#{f.categoryId}</if>
     <if test="f.from != null">AND t.created_at &gt;= #{f.from}</if>
@@ -52,14 +93,28 @@
   <sql id="emergencyJoin">
     LEFT JOIN emergency_case e ON e.active_ticket=t.id AND e.workflow_mode='PRODUCTION' AND #{s.production}=TRUE
   </sql>
+  <!-- 分页已确定待评价归属时，不重复查验完工记录。 -->
+  <sql id="listPendingReviewFlag">
+    <choose>
+      <when test="s.reviewCutoff != null and f.bucket == 'history'">FALSE AS pending_review</when>
+      <when test="s.reviewCutoff != null and f.status == 'PENDING_REVIEW'">TRUE AS pending_review</when>
+      <when test="s.reviewCutoff != null and f.bucket == 'active'">
+        CASE WHEN t.status='COMPLETED' THEN TRUE ELSE FALSE END AS pending_review
+      </when>
+      <otherwise><include refid="pendingReviewFlag"/></otherwise>
+    </choose>
+  </sql>
   <select id="count" resultType="long">
     SELECT COUNT(*) FROM ticket t <include refid="filters"/>
   </select>
   <select id="rows" resultType="edu.campus.repair.common.dto.TicketQueryModels$Row">
     SELECT <include refid="summary"/>, NULL AS description,NULL AS sla_deadline,NULL AS assignee_name,
       <include refid="emergencyFields"/>,NULL AS repair_completed_at,NULL AS confirmation_due_at,
-      NULL AS confirmed_at,NULL AS confirmation_method,NULL AS can_confirm,NULL AS confirmation_paused,
-      <include refid="collaboratorFlag"/>
+      <choose>
+        <when test="s.reviewCutoff != null">t.completed_at</when>
+        <otherwise>NULL</otherwise>
+      </choose> AS confirmed_at,NULL AS confirmation_method,NULL AS can_confirm,NULL AS confirmation_paused,
+      <include refid="collaboratorFlag"/>,<include refid="listPendingReviewFlag"/>
     FROM (SELECT t.id
           FROM ticket t <include refid="filters"/>
           ORDER BY t.created_at DESC,t.id DESC LIMIT #{f.size} OFFSET #{f.offset}) selected
@@ -78,9 +133,15 @@
       t.confirmation_method,
       CASE WHEN #{s.production} AND #{s.reporter} AND t.reporter_id=#{s.uid} AND t.status='PENDING_CONFIRM'
         THEN TRUE ELSE FALSE END AS can_confirm,
-      FALSE AS confirmation_paused,<include refid="collaboratorFlag"/>
+      FALSE AS confirmation_paused,<include refid="collaboratorFlag"/>,<include refid="pendingReviewFlag"/>
     FROM ticket t JOIN category c ON c.id=t.category_id LEFT JOIN user_profile p ON p.user_id=t.assignee_id <include refid="emergencyJoin"/>
     WHERE t.id=#{id} AND <include refid="visible"/>
+  </select>
+  <select id="reviewCompletion" resultType="edu.campus.repair.common.dto.TicketQueryModels$ReviewCompletion"
+      flushCache="true">
+    SELECT l.id AS log_id,l.actor_id AS worker FROM ticket t
+    JOIN ticket_log l ON <include refid="reviewCompletionPredicate"/>
+    WHERE t.id=#{id}
   </select>
   <select id="reporterName" resultType="string">
     SELECT p.display_name FROM ticket t LEFT JOIN user_profile p ON p.user_id=t.reporter_id

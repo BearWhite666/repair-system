@@ -26,7 +26,11 @@ const time = s => typeof s === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.
   Number.isFinite(Date.parse(s)) && Date.parse(s) <= Date.now()+300000
 // A pointer to a particular external message, not a self-authored local file or a thread home page.
 // Identity and meaning are checked in the original conversation, not asserted by this program.
-export const messageReference = s => name(s) && (
+// Public repositories may store a non-openable SHA-256 commitment to the exact private message
+// coordinate. The original coordinate must remain in the authorized private conversation.
+// The program checks syntax and matching time, not the speaker or the private digest preimage.
+export const messageReference = (s,at) => name(s) && (
+  (time(at) && /^项目负责人 ChatGPT 对话 (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d))；原消息定位私下留存，SHA-256 [a-f0-9]{64}$/u.exec(s)?.[1] === at) ||
   /^codex:\/\/threads\/[\da-f-]{36}#(?:message-|msg-)[\w-]{6,}$/i.test(s) ||
   /^chatgpt:\/\/rooms\/[\w-]{8,}\/messages\/[\w-]{8,}$/i.test(s) ||
   /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(?:pull|issues)\/\d+#(?:issuecomment-|discussion_r)\d+$/.test(s) ||
@@ -75,7 +79,7 @@ function receiptMetadata(entry,record){
   required(seen.size===declared.size,'experience omits an indexed source')
   required(Array.isArray(record.unresolved) && !record.unresolved.length,'unresolved user feedback')
   const c=record.confirmation
-  required(c?.decision==='accepted' && messageReference(c.messageRef) && time(c.at) && acceptanceQuote(c.quote),'missing explicit owner decision, original message reference, time or quote')
+  required(c?.decision==='accepted' && messageReference(c.messageRef,c.at) && time(c.at) && acceptanceQuote(c.quote),'missing explicit owner decision, original message reference, time or quote')
   required(entry.ui.stage==='accepted','workflow still awaiting user acceptance')
   required(record.supersedes===undefined || Array.isArray(record.supersedes),'invalid successor list')
   return {scope,seen}
