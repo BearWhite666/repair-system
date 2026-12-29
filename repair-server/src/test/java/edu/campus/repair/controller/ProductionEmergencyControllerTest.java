@@ -111,7 +111,8 @@ class ProductionEmergencyControllerTest {
     void seed() {
         time.reset();
         for (String table : List.of("emergency_sim_inbox","emergency_log","emergency_report_attachment","emergency_report",
-                "notification","dispatch_event","emergency_case","dispatch_record","dispatch_job","ticket_log",
+                "notification","dispatch_event","emergency_case","dispatch_record","dispatch_job",
+                "review_followup","ticket_review","ticket_log",
                 "file_attachment","ticket_collaborator","ticket","emergency_duty_shift","dispatch_worker_building","dispatch_worker_skill",
                 "dispatch_worker_profile","audit_log","user_role","user_profile","category","user_account","user_building_option")) {
             db.update("DELETE FROM " + table);
@@ -999,10 +1000,18 @@ class ProductionEmergencyControllerTest {
         assertThat(db.queryForMap("SELECT * FROM emergency_case WHERE id=?",id)).isEqualTo(openCase);
         assertThat(db.queryForList("SELECT * FROM dispatch_event WHERE event_type LIKE 'EMERGENCY%'"))
                 .containsExactlyInAnyOrderElementsOf(originalNotices);
-        mvc.perform(get("/api/tickets?scope=mine&bucket=history").with(as(301,"REPORTER")))
+        mvc.perform(get("/api/tickets?scope=mine&bucket=active").with(as(301,"REPORTER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.result.items[0].id").value(Long.toString(ticket)))
+                .andExpect(jsonPath("$.data.result.items[0].status").value("COMPLETED"))
+                .andExpect(jsonPath("$.data.result.items[0].pendingReview").value(true))
                 .andExpect(jsonPath("$.data.result.items[0].emergencyPhase").value("ALERT"));
+        mvc.perform(get("/api/tickets?scope=mine&bucket=active&status=PENDING_REVIEW").with(as(301,"REPORTER")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.result.items[0].id").value(Long.toString(ticket)))
+                .andExpect(jsonPath("$.data.result.items[0].pendingReview").value(true));
+        mvc.perform(get("/api/tickets?scope=mine&bucket=history").with(as(301,"REPORTER")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(0));
         mvc.perform(get("/api/worker/tasks?bucket=history").with(as(202,"WORKER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.result.items[0].id").value(Long.toString(ticket)))
@@ -1010,6 +1019,18 @@ class ProductionEmergencyControllerTest {
         mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.incident.phase").value("ALERT"))
                 .andExpect(jsonPath("$.data.ticket.status").value("COMPLETED"));
+        time.advance(72L * 60 * 60);
+        mvc.perform(get("/api/tickets?scope=mine&bucket=active").with(as(301,"REPORTER")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(0));
+        mvc.perform(get("/api/tickets?scope=mine&bucket=history").with(as(301,"REPORTER")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.result.items[0].id").value(Long.toString(ticket)))
+                .andExpect(jsonPath("$.data.result.items[0].status").value("COMPLETED"))
+                .andExpect(jsonPath("$.data.result.items[0].pendingReview").value(false))
+                .andExpect(jsonPath("$.data.result.items[0].emergencyPhase").value("ALERT"));
+        assertThat(db.queryForMap("SELECT * FROM emergency_case WHERE id=?",id)).isEqualTo(openCase);
+        assertThat(db.queryForList("SELECT * FROM dispatch_event WHERE event_type LIKE 'EMERGENCY%'"))
+                .containsExactlyInAnyOrderElementsOf(originalNotices);
         mvc.perform(post(API).with(as(301,"REPORTER")).header("Idempotency-Key","B").contentType(MediaType.APPLICATION_JSON)
                 .content(json.writeValueAsBytes(Map.of("urgentConfirmed",true,"eventKey","E1","ticketId",Long.toString(ticket),
                         "description","危险仍存在")))).andExpect(status().isAccepted())
