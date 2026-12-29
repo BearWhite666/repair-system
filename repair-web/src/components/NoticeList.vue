@@ -60,7 +60,7 @@ function noticeSubtitle(item: NotificationRow) {
   if (description) return description
   if (
     item.targetKind === 'NONE' &&
-    /^(CHAT_MESSAGE$|EMERGENCY_|DISPATCH_|TICKET_|TASK_|REPAIR_COMPLETED$)/.test(item.type)
+    /^(CHAT_MESSAGE$|EMERGENCY_|DISPATCH_|TICKET_|TASK_|SLA_|REPAIR_COMPLETED$)/.test(item.type)
   )
     return '当前无法查看'
   return ''

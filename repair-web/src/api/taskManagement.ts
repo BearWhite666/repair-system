@@ -11,6 +11,13 @@ export interface DirectoryPage {
   result: { items: ManagementRow[]; total: number; page: number; size: number }
   categories: { id: string; name: string }[]
 }
+export interface SlaEscalation {
+  detectedAt: string
+  decision: 'PENDING' | 'SKIPPED' | 'NO_CANDIDATE' | 'REASSIGNED'
+  reasonCode: string | null
+  decidedAt: string | null
+}
+
 export interface ManagementDetail {
   ticket: Detail
   timeline: Event[]
@@ -18,6 +25,7 @@ export interface ManagementDetail {
   overdue: boolean
   dispatchable: boolean
   reassignable: boolean
+  slaEscalation?: SlaEscalation | null
 }
 
 /** 仅在匹配后端已具备只读目录能力时展示管理导航。 */

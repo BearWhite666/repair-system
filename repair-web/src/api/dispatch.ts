@@ -151,9 +151,26 @@ export type DispatchDecision = {
   title: string
   workerName: string
   mode: 'AUTO' | 'MANUAL'
+  source?: 'SLA_REASSIGNMENT'
   score: number
   reason: string
   createdAt: string
+}
+
+export interface SlaPolicy {
+  autoReassign: boolean
+  effectiveFrom: string | null
+  version: number
+}
+
+const slaPolicyPath = '/admin/dispatch/sla-policy'
+
+export async function readSlaPolicy(): Promise<SlaPolicy | undefined> {
+  return (await http.get<ApiResponse<SlaPolicy>>(slaPolicyPath)).data?.data
+}
+
+export async function saveSlaPolicy(autoReassign: boolean, version: number): Promise<SlaPolicy> {
+  return (await http.put<ApiResponse<SlaPolicy>>(slaPolicyPath, { autoReassign, version })).data.data
 }
 
 export async function history() {

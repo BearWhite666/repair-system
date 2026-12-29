@@ -40,6 +40,7 @@ public class NotificationFeedService {
     private final TicketChatMapper chats;
     private final TaskRequestMapper taskRequests;
     private final EmergencyNoticeAccess emergencyAccess;
+    private final DispatchRepository dispatch;
     private final NotificationCursorTokens tokens;
     private final ApplicationEventPublisher events;
     private final Clock clock;
@@ -284,18 +285,33 @@ public class NotificationFeedService {
             case "REPAIR_COMPLETED" -> reporter ? "USER_ORDER" : "NONE";
             case "TICKET_AUTO_CONFIRMED" -> reporter ? "USER_ORDER" : (worker ? "WORKER_TASK" : "NONE");
             case "CHAT_MESSAGE" -> chatTarget(user, row.ticketId());
+            case "SLA_OVERDUE" -> admin ? "ADMIN_TICKET" : currentSlaWorker(user, row) ? "WORKER_TASK" : "NONE";
+            case "SLA_NO_CANDIDATE" -> admin ? "ADMIN_TICKET" : "NONE";
             default -> caseAccessible ? "EMERGENCY_CASE" : "NONE";
         };
         // 值班授权只开放事件深链；普通工单标题和编号仍需要独立工单权限。
         // 已失去事件责任的收件人即使仍是维修负责人，也不从旧险情通知继续取得事件信息。
         boolean scoped = row.caseId() != null ? caseAccessible && (reporter || worker || admin)
-                : "CHAT_MESSAGE".equals(row.type()) ? !"NONE".equals(target) : reporter || worker || admin;
+                : routeScoped(row) ? !"NONE".equals(target) : reporter || worker || admin;
         // 原事件键可能编码工单或险情编号；失权时用本人通知行的稳定、不含目标的占位键。
         String eventKey = scoped && (row.caseId() == null || caseAccessible) ? row.eventKey() : "notice:" + row.id();
         return new Notice(text(row.id()), eventKey, row.type(), row.createdAt(), row.readAt(),
                 scoped ? text(row.ticketId()) : null, caseAccessible ? text(row.caseId()) : null,
                 target, text(row.seq()), scoped ? row.ticketNo() : null, scoped ? row.title() : null,
                 "WORKER_TASK".equals(target) ? rejectionReason(user.id(), row) : null);
+    }
+
+    /** 自动改派后只保留旧提醒记录，不再提供其工单信息或跳转。 */
+    private static boolean routeScoped(Row row) {
+        String type = row.type();
+        return "CHAT_MESSAGE".equals(type) || "SLA_OVERDUE".equals(type) || "SLA_NO_CANDIDATE".equals(type)
+                || ("TASK_REASSIGNED_AWAY".equals(type) && row.eventKey().startsWith("sla:reassign:"));
+    }
+
+    /** 超时责任提醒仅对在用的当前维修负责人提供工单跳转。 */
+    private boolean currentSlaWorker(CurrentUser user, Row row) {
+        return user.hasRole("WORKER") && !user.hasRole("ADMIN") && Objects.equals(user.id(), row.assignee())
+                && dispatch.hasActiveRole(user.id(), "WORKER");
     }
 
     /** 仅驳回原接收人且仍授权所在工单时返回此具体申请的原因。 */

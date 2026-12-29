@@ -1,5 +1,6 @@
 import type { RouteLocationRaw } from 'vue-router'
 import type { NotificationRow } from '@/stores/notificationFeed'
+import { isTicketId } from '@/router/adminTicketDirectory'
 
 export type NotificationRole = 'admin' | 'worker' | 'reporter'
 export interface NoticeDestination {
@@ -36,6 +37,8 @@ export function noticeDestination(row: NotificationRow, role: NotificationRole):
   }
   if (kind === 'ADMIN_DISPATCH' && id && role === 'admin')
     return { label: '查看工单', to: { name: 'admin-dispatch', query: { ticket: id } } }
+  if (kind === 'ADMIN_TICKET' && role === 'admin' && isTicketId(id))
+    return { label: '查看工单', to: { name: 'admin-tickets', params: { id } } }
   if (kind === 'WORKER_CHAT' && id && role === 'worker')
     return { label: '查看消息', to: { name: 'worker-tasks', query: { ticket: id, chat: '1' } } }
   if (kind === 'USER_CHAT' && id && role === 'reporter')

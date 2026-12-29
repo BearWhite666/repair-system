@@ -174,7 +174,7 @@
   </sql>
   <sql id="managementOverdue">
     (t.status IN ('PENDING','NEEDS_DISPATCH','ASSIGNED','PROCESSING','IN_PROGRESS') AND
-      (t.overdue=TRUE OR t.sla_deadline &lt; #{q.now}))
+      (t.overdue=TRUE OR t.sla_deadline &lt;= #{q.now}))
   </sql>
   <sql id="managementFilter">
     <include refid="filters"/> AND #{s.admin}=TRUE

@@ -13,9 +13,11 @@ import { useTicketReview } from '@/composables/useTicketReview'
 import { formatTime, labels, tagType, titleOf } from '@/api/progress'
 import { managementTicket, managementTickets, type DirectoryPage, type ManagementDetail } from '@/api/taskManagement'
 import { isTicketId, ticketDirectoryQuery } from '@/router/adminTicketDirectory'
+import { useNotificationStore, type NoticeOpenTarget } from '@/stores/notifications'
 
 const route = useRoute()
 const router = useRouter()
+const notices = useNotificationStore()
 const tabs = [
   { value: 'all', label: '全部工单' },
   { value: 'active', label: '进行中' },
@@ -78,6 +80,27 @@ function focusDispatchEntry() {
 let returnId = ''
 let directoryRequest: AbortController | undefined
 let detailRequest: AbortController | undefined
+let detailNotice: NoticeOpenTarget | undefined
+
+const slaReasons: Record<string, string> = {
+  STATE_NOT_REASSIGNABLE: '工单状态不符合自动改派条件',
+  POLICY_DISABLED: '当时未启用自动改派',
+  BEFORE_POLICY_EFFECTIVE: '工单在策略生效前已经到期',
+  POLICY_CHANGED: '策略已变更',
+  TICKET_CHANGED: '工单状态或负责人已变更',
+  COORDINATION_ACTIVE: '工单有险情或调度事项待协调',
+  ASSIGNMENT_UNKNOWN: '无法核实当前负责人的派单时间',
+  ASSIGNED_AFTER_DEADLINE: '当前负责人在到期时或到期后接手',
+}
+const slaOutcome = computed(() => {
+  const item = detail.value?.slaEscalation
+  if (!item) return ''
+  if (item.decision === 'PENDING') return '待判断是否可自动改派'
+  if (item.decision === 'REASSIGNED') return '系统已自动改派'
+  if (item.decision === 'NO_CANDIDATE') return '没有合适人选，保留原负责人，请管理员协调'
+  const reason = item.reasonCode && Object.hasOwn(slaReasons, item.reasonCode) ? slaReasons[item.reasonCode] : ''
+  return reason ? '未自动改派：' + reason : '未自动改派'
+})
 
 const directoryQuery = computed(() => ticketDirectoryQuery(route.query))
 const listKey = computed(() => JSON.stringify(directoryQuery.value))
@@ -151,6 +174,7 @@ async function loadDirectory() {
 
 async function loadDetail() {
   detailRequest?.abort()
+  const intent = detailNotice
   detail.value = undefined
   detailError.value = ''
   detailLoading.value = false
@@ -162,7 +186,12 @@ async function loadDetail() {
   try {
     const response = await managementTicket(ticket, request.signal)
     if (response.ticket.id !== ticket) throw new Error('工单详情与请求编号不符')
-    if (!request.signal.aborted) detail.value = response
+    if (request.signal.aborted || id.value !== ticket || route.name !== 'admin-tickets') return
+    detail.value = response
+    if (intent?.id === ticket && intent === detailNotice) {
+      detailNotice = undefined
+      void notices.authorizedTargetRead(intent, ticket)
+    }
   } catch (e) {
     if (!request.signal.aborted) detailError.value = (e as Error).message
   } finally {
@@ -200,7 +229,22 @@ async function restoreFocus() {
 }
 
 watch(listKey, loadDirectory, { immediate: true })
-watch(id, loadDetail, { immediate: true })
+watch(
+  id,
+  () => {
+    detailNotice = undefined
+    void loadDetail()
+  },
+  { immediate: true },
+)
+watch(
+  () => notices.openNoticeTarget,
+  (target) => {
+    if (route.name !== 'admin-tickets' || target?.name !== 'admin-tickets' || target.id !== id.value) return
+    detailNotice = target
+    void loadDetail()
+  },
+)
 watch(
   () => [read('focus'), detail.value?.ticket.id] as const,
   ([focus, ticket]) => {
@@ -361,6 +405,13 @@ onBeforeUnmount(() => {
             <el-tag v-if="detail.overdue" round type="danger">维修超时</el-tag>
             <span class="text-body-sm text-ink-secondary">负责人：{{ detail.ticket.assigneeName || '未分配' }}</span>
           </div>
+          <p v-if="detail.slaEscalation" class="mb-3 text-body-sm text-ink-secondary">
+            {{ detail.overdue ? '超时处理' : '历史超时处理' }} · {{ slaOutcome }}
+            <span v-if="detail.ticket.slaDeadline"> · 维修期限 {{ formatTime(detail.ticket.slaDeadline) }}</span>
+          </p>
+          <p v-else-if="detail.overdue && detail.ticket.slaDeadline" class="mb-3 text-body-sm text-ink-secondary">
+            维修期限 {{ formatTime(detail.ticket.slaDeadline) }}
+          </p>
           <TicketInformation :detail="detail.ticket" worker />
           <RouterLink
             v-if="detail.dispatchable || detail.reassignable"

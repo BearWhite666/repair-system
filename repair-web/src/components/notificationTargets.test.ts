@@ -33,3 +33,25 @@ describe('任务申请通知深链', () => {
     },
   )
 })
+
+describe('维修超时通知深链', () => {
+  const overdue: NotificationRow = { ...request, type: 'SLA_OVERDUE', targetKind: 'ADMIN_TICKET' }
+
+  it('管理详情只使用精确的路径 id，保留长整数，并拒绝错误角色和无效编号', () => {
+    expect(noticeDestination(overdue, 'admin')).toEqual({
+      label: '查看工单',
+      to: { name: 'admin-tickets', params: { id: '9007199254740993' } },
+    })
+    expect(noticeDestination(overdue, 'worker')).toBeNull()
+    expect(noticeDestination(overdue, 'reporter')).toBeNull()
+    expect(noticeDestination({ ...overdue, ticketId: '12345678901234567890' }, 'admin')).toBeNull()
+  })
+
+  it('有权限的维修工去本人任务，失权通知不提供链接', () => {
+    expect(noticeDestination({ ...overdue, targetKind: 'WORKER_TASK' }, 'worker')).toEqual({
+      label: '查看任务',
+      to: { name: 'worker-tasks', query: { ticket: overdue.ticketId } },
+    })
+    expect(noticeDestination({ ...overdue, ticketId: '', targetKind: 'NONE' }, 'worker')).toBeNull()
+  })
+})

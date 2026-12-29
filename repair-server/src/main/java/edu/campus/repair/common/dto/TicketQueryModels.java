@@ -28,7 +28,11 @@ public final class TicketQueryModels {
 
     /** 管理员详情包括真实处理记录，始终不提供聊天能力。 */
     public record ManagementDetail(Detail ticket, List<Event> timeline,
-            boolean rework, boolean overdue, boolean dispatchable, boolean reassignable) { }
+            boolean rework, boolean overdue, boolean dispatchable, boolean reassignable,
+            @JsonInclude(JsonInclude.Include.NON_NULL) SlaEscalation slaEscalation) { }
+
+    /** 管理员只读的超时处置摘要，不返回内部责任人快照。 */
+    public record SlaEscalation(Instant detectedAt, String decision, String reasonCode, Instant decidedAt) { }
 
     /** 本人历史分类。 */
     public record Option(String id, String name) { }

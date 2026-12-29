@@ -174,6 +174,8 @@ export const noticeNames: Record<string, string> = {
   TASK_REQUEST_APPROVED: '调度申请已通过',
   TASK_REQUEST_REJECTED: '调度申请已驳回',
   TASK_REASSIGNED_AWAY: '工单已改派给其他维修工',
+  SLA_OVERDUE: '维修超时提醒',
+  SLA_NO_CANDIDATE: '超时工单需人工协调',
   TASK_RETURNED: '工单已退回待派',
   TICKET_REWORK_REQUESTED: '工单返工',
   TICKET_CONFIRMED: '报修人已确认维修结果',

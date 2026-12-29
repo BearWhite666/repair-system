@@ -66,14 +66,21 @@ public class DispatchService {
     /** Recent successful assignments, including the original decision explanation. */
     public List<Map<String, Object>> history() {
         return db.sql("""
-                SELECT t.id,t.ticket_no,t.title,p.display_name,d.mode,d.score,d.reason,d.created_at
+                SELECT t.id,t.ticket_no,t.title,p.display_name,d.mode,d.score,d.reason,d.created_at,d.rule_version
                 FROM dispatch_record d JOIN ticket t ON t.id=d.ticket_id
                 JOIN user_profile p ON p.user_id=d.worker_id
                 ORDER BY d.created_at DESC,d.ticket_id DESC,d.ticket_version DESC LIMIT 30
-                """).query((rs, row) -> Map.<String, Object>of("ticketId", rs.getString(1), "ticketNo", rs.getString(2),
-                        "title", rs.getString(3) == null ? "未命名工单" : rs.getString(3), "workerName", rs.getString(4),
-                        "mode", rs.getString(5), "score", rs.getBigDecimal(6).setScale(1, RoundingMode.HALF_UP),
-                        "reason", rs.getString(7), "createdAt", rs.getTimestamp(8).toInstant())).list();
+                """).query((rs, row) -> {
+                    Map<String, Object> item = new java.util.LinkedHashMap<>(Map.of("ticketId", rs.getString(1),
+                            "ticketNo", rs.getString(2), "title", rs.getString(3) == null ? "未命名工单" : rs.getString(3),
+                            "workerName", rs.getString(4), "mode", rs.getString(5),
+                            "score", rs.getBigDecimal(6).setScale(1, RoundingMode.HALF_UP),
+                            "reason", rs.getString(7), "createdAt", rs.getTimestamp(8).toInstant()));
+                    if ("sla-v1".equals(rs.getString(9))) {
+                        item.put("source", "SLA_REASSIGNMENT");
+                    }
+                    return item;
+                }).list();
     }
 
     /** Query pending tickets without changing their assignment state. */

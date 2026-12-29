@@ -103,9 +103,17 @@ test('library components used on reachable pages must be registered', t => {
   fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('<template>', '<template><el-switch />'))
   assert.throws(() => checkReuse(root), /ElSwitch.*LoginView.*实际渲染但未登记/)
   const registry = path.join(root, 'docs/ui-assets.md')
-  const record = '| element-plus | ElSwitch | repair-web/src/views/auth/LoginView.vue |'
-  fs.writeFileSync(registry, fs.readFileSync(registry, 'utf8').replace('| 库 | 组件 | 实际用处 |\n|---|---|---|', '$&\n' + record))
-  assert.ok(checkReuse(root).evidence.some(r => r.asset === 'element-plus:ElSwitch'))
+  const consumer = 'repair-web/src/views/auth/LoginView.vue'
+  const markdown = fs.readFileSync(registry, 'utf8')
+  const row = /^\|\s*`?element-plus`?\s*\|\s*`?ElSwitch`?\s*\|\s*(.*?)\s*\|$/m
+  const existing = markdown.match(row)
+  // Register the new consumer without duplicating the library component.
+  const registered = existing
+    ? markdown.replace(row, '| element-plus | ElSwitch | ' + existing[1].replaceAll('`', '') + '; ' + consumer + ' |')
+    : markdown.replace('| 库 | 组件 | 实际用处 |\n|---|---|---|', '$&\n| element-plus | ElSwitch | ' + consumer + ' |')
+  assert.notEqual(registered, markdown)
+  fs.writeFileSync(registry, registered)
+  assert.ok(checkReuse(root).evidence.some(r => r.asset === 'element-plus:ElSwitch' && r.page === consumer))
 })
 
 test('globally rendered controls require the mounted UI plugin', t => {

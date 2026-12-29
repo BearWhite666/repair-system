@@ -38,6 +38,7 @@ export type NoticeLocation =
   | 'worker-tasks'
   | 'worker-history'
   | 'admin-dispatch'
+  | 'admin-tickets'
   | 'admin-emergencies'
   | 'duty-emergencies'
 /** 点击通知时冻结本人账号及代次，不以导航后更新的通知替代。 */

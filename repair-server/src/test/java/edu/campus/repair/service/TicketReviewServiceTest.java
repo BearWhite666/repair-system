@@ -12,6 +12,7 @@ import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.common.response.PageResult;
 import edu.campus.repair.mapper.FileAttachmentMapper;
+import edu.campus.repair.mapper.SlaMapper;
 import edu.campus.repair.mapper.TicketAcceptanceMapper;
 import edu.campus.repair.mapper.TicketChatMapper;
 import edu.campus.repair.mapper.TicketQueryMapper;
@@ -433,9 +434,10 @@ class TicketReviewServiceTest {
 
         /** 将正式查询服务连到 H2，非本功能的聊天和附件做替身。 */
         @Bean
-        TicketQueryService queries(TicketQueryMapper mapper, Environment environment, DispatchRepository dispatch) {
+        TicketQueryService queries(TicketQueryMapper mapper, Environment environment, DispatchRepository dispatch,
+                JdbcTemplate jdbc) {
             return new TicketQueryService(mapper, mock(TicketChatMapper.class), mock(FileAttachmentMapper.class),
-                    environment, Clock.fixed(NOW, ZoneOffset.UTC), dispatch);
+                    environment, Clock.fixed(NOW, ZoneOffset.UTC), dispatch, new SlaMapper(jdbc));
         }
 
         /** 管理员权限判定也只查询内存库中的合成角色。 */

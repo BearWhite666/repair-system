@@ -13,14 +13,15 @@ import edu.campus.repair.common.dto.TicketQueryModels.Scope;
 import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.common.response.PageResult;
+import edu.campus.repair.mapper.SlaMapper;
 import edu.campus.repair.mapper.TicketQueryMapper;
 import edu.campus.repair.mapper.TicketChatMapper;
 import edu.campus.repair.mapper.FileAttachmentMapper;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -42,6 +43,7 @@ public class TicketQueryService {
     private final Environment environment;
     private final Clock clock;
     private final DispatchRepository dispatch;
+    private final SlaMapper sla;
     private static final String PENDING_REVIEW = "PENDING_REVIEW";
     private static final Duration REVIEW_WINDOW = Duration.ofHours(72);
     private static final Set<String> STATES = Set.of("PENDING", "ASSIGNED", "PROCESSING", "IN_PROGRESS",
@@ -148,7 +150,8 @@ public class TicketQueryService {
                 throw invalid();
             }
             var paging = new Filter(page, size, (page - 1L) * size, status, category, null, null, bucket);
-            var filter = new ManagementFilter(paging, literalPattern(keyword), exception, clock.instant());
+            var filter = new ManagementFilter(paging, literalPattern(keyword), exception,
+                    clock.instant().truncatedTo(ChronoUnit.MILLIS));
             return Map.of("result", new PageResult<>(mapper.managementRows(scope, filter, paging),
                     mapper.managementCount(scope, filter, paging), page, size),
                     "categories", mapper.options(scope, paging));
@@ -171,12 +174,14 @@ public class TicketQueryService {
         if (row == null) {
             throw new BizException(BizCode.NOT_FOUND, "TICKET_MISSING", "工单不存在");
         }
-        var flags = mapper.managementRow(scope, new ManagementFilter(null, null, null, clock.instant()), id);
+        var now = clock.instant().truncatedTo(ChronoUnit.MILLIS);
+        var flags = mapper.managementRow(scope, new ManagementFilter(null, null, null, now), id);
         var detail = new Detail(row, mapper.reporterName(scope, id), mapper.photographs(scope, id), false, false);
         var timeline = mapper.timeline(scope, id).stream().map(log -> event(scope, id, log)).toList();
         return new ManagementDetail(detail, timeline, flags.rework(), flags.overdue(),
                 "PENDING".equals(row.status()) && dispatch.queueOne(id).isPresent(),
-                scope.production() && row.assigneeName() != null && Set.of("ASSIGNED", "PROCESSING").contains(row.status()));
+                scope.production() && row.assigneeName() != null && Set.of("ASSIGNED", "PROCESSING").contains(row.status()),
+                sla.summary(id));
     }
 
     /** 通知仅按维修身份读取单个目标；不存在与已失权使用相同的不可区分反馈。 */
