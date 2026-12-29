@@ -39,6 +39,13 @@ const router = createRouter({
         },
         { path: 'dispatch', name: 'admin-dispatch', component: () => import('@/views/admin/AdminDispatchView.vue') },
         {
+          path: 'inventory',
+          name: 'admin-inventory',
+          component: () => import('@/views/admin/AdminInventoryView.vue'),
+          meta: { requiredPermission: 'INVENTORY_MANAGE' },
+          beforeEnter: () => !simulation || { name: 'admin-categories' },
+        },
+        {
           path: 'dispatch/workers',
           name: 'admin-dispatch-workers',
           component: () => import('@/views/admin/AdminDispatchWorkersView.vue'),

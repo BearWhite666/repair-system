@@ -149,10 +149,40 @@
     {
       "id": "inventory",
       "title": "库存与工单领用",
-      "status": "planned",
-      "path": null,
+      "status": "design",
+      "path": "design/inventory/详细设计.md",
       "history": [],
-      "dependsOn": []
+      "dependsOn": [
+        "task"
+      ],
+      "ui": {
+        "stage": "accepted",
+        "sources": [
+          "docs/pending-specs/InventoryMaterialPicker.md",
+          "docs/pending-specs/TicketTimeline.md",
+          "docs/ui-assets.md",
+          "repair-server/src/main/java/edu/campus/repair/common/dto/InventoryModels.java",
+          "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
+          "repair-server/src/main/java/edu/campus/repair/controller/InventoryAdminController.java",
+          "repair-server/src/main/java/edu/campus/repair/controller/InventoryWorkerController.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/InventoryMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/service/CompletionInventoryService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/InventoryService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/WorkerTaskCompletionService.java",
+          "repair-server/src/main/resources/db/migration/V20__inventory_usage.sql",
+          "repair-web/src/api/dispatch.ts",
+          "repair-web/src/api/inventory.ts",
+          "repair-web/src/api/progress.ts",
+          "repair-web/src/components/InventoryMaterialPicker.vue",
+          "repair-web/src/components/TicketTimeline.vue",
+          "repair-web/src/router/guard.ts",
+          "repair-web/src/router/index.ts",
+          "repair-web/src/views/admin/AdminInventoryView.vue",
+          "repair-web/src/views/admin/AdminLayout.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ]
+      }
     },
     {
       "id": "kb",

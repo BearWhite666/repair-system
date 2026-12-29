@@ -1,6 +1,7 @@
 package edu.campus.repair.service;
 
 import edu.campus.repair.common.dto.CurrentUser;
+import edu.campus.repair.common.dto.InventoryModels.MaterialView;
 import edu.campus.repair.common.dto.TicketQueryModels.Filter;
 import edu.campus.repair.common.dto.TicketQueryModels.Detail;
 import edu.campus.repair.common.dto.TicketQueryModels.Event;
@@ -22,6 +23,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -44,6 +46,7 @@ public class TicketQueryService {
     private final Clock clock;
     private final DispatchRepository dispatch;
     private final SlaMapper sla;
+    private final CompletionInventoryService inventory;
     private static final String PENDING_REVIEW = "PENDING_REVIEW";
     private static final Duration REVIEW_WINDOW = Duration.ofHours(72);
     private static final Set<String> STATES = Set.of("PENDING", "ASSIGNED", "PROCESSING", "IN_PROGRESS",
@@ -177,7 +180,7 @@ public class TicketQueryService {
         var now = clock.instant().truncatedTo(ChronoUnit.MILLIS);
         var flags = mapper.managementRow(scope, new ManagementFilter(null, null, null, now), id);
         var detail = new Detail(row, mapper.reporterName(scope, id), mapper.photographs(scope, id), false, false);
-        var timeline = mapper.timeline(scope, id).stream().map(log -> event(scope, id, log)).toList();
+        var timeline = timeline(scope,id);
         return new ManagementDetail(detail, timeline, flags.rework(), flags.overdue(),
                 "PENDING".equals(row.status()) && dispatch.queueOne(id).isPresent(),
                 scope.production() && row.assigneeName() != null && Set.of("ASSIGNED", "PROCESSING").contains(row.status()),
@@ -196,7 +199,7 @@ public class TicketQueryService {
         long id = positive(raw);
         var scope = workerScope(user);
         readWorkerRow(scope, id);
-        return mapper.timeline(scope,id).stream().map(row -> event(scope,id,row)).toList();
+        return timeline(scope,id);
     }
 
     /** 工单不存在与维修范围外不可区分。 */
@@ -219,19 +222,33 @@ public class TicketQueryService {
         return new Detail(row, mapper.reporterName(scope, id), mapper.photographs(scope, id), available, scope.production());
     }
 
+    /** 已有工单权限过滤后，批量加载本工单真实完工日志所对应的用料快照。 */
+    private List<Event> timeline(Scope scope,long id) {
+        var rows = mapper.timeline(scope,id);
+        var completed = rows.stream().filter(log -> "REPAIR_COMPLETED".equals(log.action()))
+                .map(EventData::id).toList();
+        Map<Long,List<MaterialView>> materials = !scope.production() || completed.isEmpty()
+                ? Map.of() : inventory.materialsByLogIds(completed);
+        return rows.stream().map(row -> event(scope,id,row,materials)).toList();
+    }
+
     /** 同一轮完成资料只对当前真实权限提供，历史轮独立，未提供的旧日志不伪造证据。 */
-    private Event event(Scope scope,long ticket,EventData row) {
+    private Event event(Scope scope,long ticket,EventData row,Map<Long,List<MaterialView>> materials) {
         RepairEvidence evidence = null;
+        List<MaterialView> used = List.of();
         if (("REPAIR_COMPLETED".equals(row.action()) || "TICKET_REWORK_REQUESTED".equals(row.action())
                 || "TASK_COLLABORATION_PHOTO".equals(row.action()))
                 && files.canReadRepair(ticket,row.id(),scope.uid(),
                 scope.reporter(),scope.worker(),scope.admin()) == 1) {
             var photos = mapper.repairPhotographs(scope,ticket,row.id());
+            if ("REPAIR_COMPLETED".equals(row.action())) {
+                used = materials.getOrDefault(row.id(),List.of());
+            }
             if (row.repairNote() != null || !photos.isEmpty()) {
                 evidence = new RepairEvidence(row.repairNote(),photos);
             }
         }
-        return new Event(row.action(),row.fromStatus(),row.toStatus(),row.createdAt(),row.actorName(),row.remark(),evidence);
+        return new Event(row.action(),row.fromStatus(),row.toStatus(),row.createdAt(),row.actorName(),row.remark(),evidence,used);
     }
 
     /** 每个入口都重新校验归属。 */
@@ -245,7 +262,7 @@ public class TicketQueryService {
             throw new BizException(BizCode.NOT_FOUND, "TICKET_MISSING", "工单不存在");
         }
         if (timeline) {
-            return mapper.timeline(s,id).stream().map(log -> event(s,id,log)).toList();
+            return timeline(s,id);
         }
         return s.reporter() && !s.worker() && !s.admin() ? detail(s, id, row, true) : row;
     }

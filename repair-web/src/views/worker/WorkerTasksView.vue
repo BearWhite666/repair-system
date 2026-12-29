@@ -8,6 +8,8 @@ import archive from '@iconify-icons/ph/archive'
 import chatCircle from '@iconify-icons/ph/chat-circle-text'
 import AdminPage from '@/components/AdminPage.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
+import InventoryMaterialPicker from '@/components/InventoryMaterialPicker.vue'
+import { inventoryQuantity, type InventoryUseDraft } from '@/api/inventory'
 import OrderRow from '@/views/user/OrderRow.vue'
 import TicketInformation from '@/components/TicketInformation.vue'
 import TicketTimeline from '@/components/TicketTimeline.vue'
@@ -152,6 +154,19 @@ const size = ref(10)
 let timer = 0
 const completion = ref<Order & Partial<Detail>>()
 const repairNote = ref('')
+const repairMaterials = ref<InventoryUseDraft[]>([])
+const materialPickerEnabled = computed(
+  () =>
+    !simulation &&
+    auth.user?.roles.includes('WORKER') === true &&
+    !auth.user.roles.includes('ADMIN') &&
+    auth.user.permissions?.includes('INVENTORY_USE') === true,
+)
+const canSubmitMaterials = computed(
+  () =>
+    !repairMaterials.value.length ||
+    (materialPickerEnabled.value && repairMaterials.value.every(({ quantity }) => inventoryQuantity(quantity))),
+)
 interface RepairPhotoDraft {
   file: File
   url: string
@@ -177,6 +192,7 @@ function clearRepairDraft() {
   repairPhotos.value.forEach((photo) => URL.revokeObjectURL(photo.url))
   repairPhotos.value = []
   repairNote.value = ''
+  repairMaterials.value = []
   uploadError.value = ''
   repairConflict.value = false
   rechecking.value = false
@@ -295,7 +311,15 @@ function openCompletion(row: Order & Partial<Detail>) {
 async function finishTask() {
   const row = completion.value,
     generation = completionGeneration
-  if (!row || row.version === undefined || completing.value || repairConflict.value || !canSubmitEvidence.value) return
+  if (
+    !row ||
+    row.version === undefined ||
+    completing.value ||
+    repairConflict.value ||
+    !canSubmitEvidence.value ||
+    !canSubmitMaterials.value
+  )
+    return
   if (row.emergencyPhase === 'ALERT' && !dangerChoice.value) return
   completing.value = true
   completionError.value = ''
@@ -315,6 +339,15 @@ async function finishTask() {
         ? {
             repairNote: repairNote.value.trim(),
             photoIds: repairPhotos.value.map((photo) => photo.id!),
+          }
+        : {}),
+      // 新版有领用权限时显式提交空列表，避免丢失响应后删光材料被旧客户端兼容逻辑接受。
+      ...(materialPickerEnabled.value
+        ? {
+            materials: repairMaterials.value.map(({ option, quantity }) => ({
+              itemId: option.id,
+              quantity: quantity!,
+            })),
           }
         : {}),
     })
@@ -868,6 +901,12 @@ onUnmounted(() => {
             </ul>
           </div>
         </template>
+        <InventoryMaterialPicker
+          v-if="completionOpen && completion && materialPickerEnabled"
+          v-model="repairMaterials"
+          :ticket-id="completion.id"
+          :disabled="completing || repairConflict"
+        />
         <div v-if="completion?.emergencyPhase === 'ALERT'" class="space-y-2">
           <p class="font-semibold" id="danger-cleared-question">现场危险是否已消除？</p>
           <el-radio-group
@@ -888,7 +927,12 @@ onUnmounted(() => {
         <el-button
           type="primary"
           :loading="completing"
-          :disabled="repairConflict || !canSubmitEvidence || (completion?.emergencyPhase === 'ALERT' && !dangerChoice)"
+          :disabled="
+            repairConflict ||
+            !canSubmitEvidence ||
+            !canSubmitMaterials ||
+            (completion?.emergencyPhase === 'ALERT' && !dangerChoice)
+          "
           @click="finishTask"
           >确认完成</el-button
         >

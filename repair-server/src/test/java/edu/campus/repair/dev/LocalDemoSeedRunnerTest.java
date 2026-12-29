@@ -58,6 +58,9 @@ class LocalDemoSeedRunnerTest {
         var sla = plans.stream().filter(rule -> rule.version() == 19).findFirst().orElseThrow();
         assertThat(sla.action()).isEqualTo("skip");
         assertThat(sla.reason()).isNotBlank();
+        var inventory = plans.stream().filter(rule -> rule.version() == 20).findFirst().orElseThrow();
+        assertThat(inventory.action()).isEqualTo("skip");
+        assertThat(inventory.reason()).isNotBlank();
     }
 
     @TempDir Path temp;

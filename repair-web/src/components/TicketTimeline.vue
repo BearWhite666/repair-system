@@ -55,7 +55,7 @@ const recentEvents = computed(() =>
         {{ [event.actorName, event.remark].filter(Boolean).join(' · ') }}
       </p>
       <div
-        v-if="event.repairEvidence"
+        v-if="event.repairEvidence || event.materials?.length"
         class="mt-2 space-y-2 rounded-control border border-line p-3 text-body-sm text-ink-secondary"
         :aria-label="
           event.action === 'TASK_COLLABORATION_PHOTO'
@@ -65,10 +65,10 @@ const recentEvents = computed(() =>
               : '本轮完工资料'
         "
       >
-        <p v-if="event.repairEvidence.note" class="whitespace-pre-wrap break-words">
+        <p v-if="event.repairEvidence?.note" class="whitespace-pre-wrap break-words">
           <strong class="font-semibold text-ink">维修说明：</strong>{{ event.repairEvidence.note }}
         </p>
-        <div v-if="event.repairEvidence.photographs.length" class="space-y-1">
+        <div v-if="event.repairEvidence?.photographs.length" class="space-y-1">
           <p class="font-semibold text-ink">
             {{
               event.action === 'TASK_COLLABORATION_PHOTO'
@@ -81,6 +81,19 @@ const recentEvents = computed(() =>
           <div class="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
             <PrivateTicketImage v-for="photo in event.repairEvidence.photographs" :key="photo.id" :photo="photo" />
           </div>
+        </div>
+        <div v-if="event.materials?.length" class="space-y-1">
+          <p class="font-semibold text-ink">领用备件</p>
+          <ul aria-label="本轮实际领用备件" class="space-y-1">
+            <li
+              v-for="(material, index) in event.materials"
+              :key="index"
+              class="flex flex-wrap justify-between gap-x-3 gap-y-1"
+            >
+              <span>{{ [material.name, material.spec].filter(Boolean).join(' · ') }}</span>
+              <span class="font-semibold text-ink">× {{ material.quantity }} {{ material.unit }}</span>
+            </li>
+          </ul>
         </div>
       </div>
     </li>
