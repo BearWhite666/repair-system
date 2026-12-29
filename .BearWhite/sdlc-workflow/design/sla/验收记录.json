@@ -1,0 +1,162 @@
+{
+  "version": 3,
+  "feature": "sla",
+  "scope": [
+    {
+      "page": "管理员·调度安排／超时策略",
+      "role": "ADMIN",
+      "action": "V19维修超时提醒、默认关闭自动改派及已确认策略的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·工单管理／异常跟踪与工单详情",
+      "role": "ADMIN",
+      "action": "V19工单维修时限和处置摘要、异常入口的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "站内铃铛与查看工单",
+      "role": "ADMIN",
+      "action": "V19超时提醒、对应工单入口及通知合同的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "站内铃铛与查看任务",
+      "role": "WORKER",
+      "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "报修人·我的工单／历史工单",
+      "role": "REPORTER",
+      "action": "确认、评价及待评价三天归档这一交付功能整体确认"
+    },
+    {
+      "page": "管理员·工单管理／低分回访",
+      "role": "ADMIN",
+      "action": "补充说明实际入口及低分回访规则后，用户确认本功能验收（未提供逐项操作明细）"
+    }
+  ],
+  "experience": {
+    "version": "V19-9070b6be84da",
+    "sources": [
+      {
+        "path": "docs/pending-specs/DispatchSlaPolicy.md",
+        "sha256": "b7b715620b9148aff7a46c4e1bc602bb6dec8b9906554ca401e2daa8b53a97fe"
+      },
+      {
+        "path": "docs/ui-assets.md",
+        "sha256": "7383414c5f6f79715a356f7f33ef7c662d6c24446c3f05744143dd973658d41c"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
+        "sha256": "0bd9a469cd47ead1175bf90e4341a00628701074c08783d9a7ef198b0e98a1e3"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/controller/SlaPolicyController.java",
+        "sha256": "635b4f777fa58fc4ea370d307fcfbbb9baf39f131884708d628977b64c691d69"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/SlaMapper.java",
+        "sha256": "078e293440f373f014fe5483cacf972e31e7a249d7c840e258bd97704578351d"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/DispatchService.java",
+        "sha256": "de6e16958956f241a39bddb7286a84b7d13dac2dd2bee7e5053e70700c163090"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/NotificationFeedService.java",
+        "sha256": "86ec9f11290bbc0f4646e2f7a9d452b93972ccec4781da07c3927d707055abe4"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/SlaPoller.java",
+        "sha256": "6ceaacfc10ddd21a03de29944a09146e80dd3fc13142db8144818ee855b8bc1c"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/SlaService.java",
+        "sha256": "d305ba4bb8cb334092a56e834b89faf24d31bc2ca6a388307cb1f4ec7ed09d32"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
+        "sha256": "16d1300a7c64e3a78545a86db04870a01e14f385cc43d73c7265cb7671778cad"
+      },
+      {
+        "path": "repair-server/src/main/resources/application.yml",
+        "sha256": "5d641e18722e4304d25fb570340b85179152b48a45e7843e15bdbe82417f9bdc"
+      },
+      {
+        "path": "repair-server/src/main/resources/db/migration/V19__sla_escalation.sql",
+        "sha256": "e84c7bad4412e54b2677c4f5447d7981f5863348de353c71e5842b8e1a29cdfd"
+      },
+      {
+        "path": "repair-server/src/main/resources/mapper/TicketQueryMapper.xml",
+        "sha256": "0635b8b4e57f691a749ac6c3c1398bc814fa84dc1e3b4d6f896e43a0f3d46e60"
+      },
+      {
+        "path": "repair-web/src/api/dispatch.ts",
+        "sha256": "4b7523c12a48318b2855e18d8e9b1cdd5e25c0a57242a841ee9b3667f8cafc75"
+      },
+      {
+        "path": "repair-web/src/api/notification.ts",
+        "sha256": "d42e094224ccdb5fb55949d8a4509abd88d0ae015a6f9e86349e9fa2ab466d07"
+      },
+      {
+        "path": "repair-web/src/api/productionEmergencies.ts",
+        "sha256": "dec777811fb2d6adca0b631162dd872ab789a6ba3ac7ce643a88d41b2ab5b25c"
+      },
+      {
+        "path": "repair-web/src/api/taskManagement.ts",
+        "sha256": "b64d298dac4b7a04ea4aae437eb60fb31751ee618760e570a67efd9e6d407247"
+      },
+      {
+        "path": "repair-web/src/components/NoticeList.vue",
+        "sha256": "5c59e23cab30d670e72add8647163dd1cdb99595d0ce0df4ab2703794a22ce13"
+      },
+      {
+        "path": "repair-web/src/components/NotificationCenter.vue",
+        "sha256": "0ae26db768e6d8a4c47b5727e95c6bc7edd28cfd8366d81a5728ff04cf9435d3"
+      },
+      {
+        "path": "repair-web/src/components/TicketTimeline.vue",
+        "sha256": "f7b71b795f81a1af79d775489cd56e0498b63280889c509ebe90682030b36d9d"
+      },
+      {
+        "path": "repair-web/src/components/notificationTargets.ts",
+        "sha256": "28eb692b1262943703ea01426ac81c2dda910e400a09ae8b107def25c64e18a6"
+      },
+      {
+        "path": "repair-web/src/stores/notifications.ts",
+        "sha256": "a2bcc9f81c77124d65a947bccd19bfbe56020de7f556d100f81258eb9e2526ef"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminDispatchView.vue",
+        "sha256": "5ee39092942648fac904585c7bf6d9e655e044fcbe9208604367abf5330df365"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminTicketsView.vue",
+        "sha256": "aebb2cf8e6fec58e525b91ac60ac6b3ade8e81d13338e570c4251343fc140dc2"
+      },
+      {
+        "path": "repair-web/src/views/admin/DispatchSlaPolicy.vue",
+        "sha256": "2c50986fdba5881bd16750f7b7566c7c4b6a7279c25bd4b79f4c0f69cb2a3e81"
+      }
+    ]
+  },
+  "confirmation": {
+    "decision": "accepted",
+    "quote": "确认验收",
+    "at": "2026-12-29T16:22:32+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2026-12-29T16:22:32+08:00；原消息定位私下留存，SHA-256 e4114a2dbb2df4d1dffe2b7edf808b9aa5e6b9d16adbdfea4049d3568e90304c"
+  },
+  "unresolved": [],
+  "supersedes": [
+    {
+      "feature": "acceptance",
+      "receiptSha256": "dfa5b9820b182ee8a58604bd627201ca2b13ac7e7476bad18696af783dfef20f",
+      "sources": [
+        "docs/ui-assets.md",
+        "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
+        "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
+        "repair-server/src/main/resources/mapper/TicketQueryMapper.xml",
+        "repair-web/src/components/NotificationCenter.vue",
+        "repair-web/src/views/admin/AdminTicketsView.vue"
+      ]
+    }
+  ]
+}

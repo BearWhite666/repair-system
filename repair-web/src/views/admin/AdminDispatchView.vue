@@ -28,6 +28,7 @@ import {
 import { formatTime } from '@/api/progress'
 import { approvals, taskOperationsAvailable } from '@/api/taskOperations'
 import DispatchTaskOperations from './DispatchTaskOperations.vue'
+import DispatchSlaPolicy from './DispatchSlaPolicy.vue'
 import { isTicketId, ticketDirectoryQuery } from '@/router/adminTicketDirectory'
 import type { ApiError } from '@/api/http'
 import { useNotificationStore, type NoticeOpenTarget } from '@/stores/notifications'
@@ -423,6 +424,7 @@ onUnmounted(() => {
 <template>
   <AdminPage :count="total" count-label="当前筛选条件下的待派单总数" title="调度安排" :embedded="mobileDetail">
     <template #actions>
+      <DispatchSlaPolicy v-if="!simulation" />
       <el-button v-if="formalDuty" :tag="RouterLink" to="/admin/dispatch/duty" class="dispatch-action"
         ><template #icon><Icon icon="ph:calendar-blank" /></template>值班安排</el-button
       >
@@ -787,7 +789,9 @@ onUnmounted(() => {
                 </td>
                 <td class="history-mode" role="cell">
                   <el-tag round disable-transitions :type="row.mode === 'AUTO' ? 'info' : 'primary'">
-                    {{ row.mode === 'AUTO' ? '自动派单' : '手动派单' }}
+                    {{
+                      row.source === 'SLA_REASSIGNMENT' ? '超时自动改派' : row.mode === 'AUTO' ? '自动派单' : '手动派单'
+                    }}
                   </el-tag>
                 </td>
                 <td class="history-time text-body-sm text-ink-caption" role="cell">

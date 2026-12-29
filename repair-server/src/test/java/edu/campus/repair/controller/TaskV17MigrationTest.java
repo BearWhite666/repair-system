@@ -2,6 +2,7 @@ package edu.campus.repair.controller;
 
 import edu.campus.repair.common.dto.TicketQueryModels.Filter;
 import edu.campus.repair.common.dto.TicketQueryModels.Scope;
+import edu.campus.repair.mapper.SlaMapper;
 import edu.campus.repair.mapper.TicketQueryMapper;
 import edu.campus.repair.support.PipelineTestEnvironment;
 import java.time.Instant;
@@ -21,7 +22,7 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** 在真实 MySQL 上复查 V16 存量记录及 V17 待审批唯一性。 */
+/** 在真实 MySQL 上独立复查 V16→V17→V18→V19 各次迁移及存量数据。 */
 @Tag("mysql")
 class TaskV17MigrationTest {
     /** 只增调度申请表，保留历史迁移和合成业务记录，重复迁移为空操作。 */
@@ -64,6 +65,7 @@ class TaskV17MigrationTest {
         assertThat(jdbc.queryForList("SELECT status FROM task_request ORDER BY id", String.class))
                 .containsExactly("REJECTED", "PENDING_APPROVAL");
         verifyV18Migration(source, jdbc);
+        verifyV19Migration(source, jdbc);
     }
 
     /** 在同一个 CI 隔离库继续升级 V18，保留 V17 验收后的真实结构和测试数据。 */
@@ -119,6 +121,90 @@ class TaskV17MigrationTest {
         assertPendingReviewProjection(source, false);
         previousRows.forEach((table, rows) ->
                 assertThat(jdbc.queryForList("SELECT * FROM " + table + " ORDER BY id")).isEqualTo(rows));
+    }
+
+    /** 验证 V19 仅新增 SLA 台账、关闭策略和索引，并保留 V18 的评价、通知与险情。 */
+    private static void verifyV19Migration(DriverManagerDataSource source, JdbcTemplate jdbc) throws Exception {
+        var previousTables = new HashSet<>(tables(jdbc));
+        var previousColumns = slaComparableColumns(jdbc);
+        var previousIndexes = indexes(jdbc);
+        var previousHistory = jdbc.queryForList("SELECT * FROM flyway_schema_history ORDER BY installed_rank");
+        var previousRows = new java.util.LinkedHashMap<String, List<Map<String, Object>>>();
+        for (String table : List.of("user_account", "ticket", "ticket_log", "notification", "task_request",
+                "ticket_review", "review_followup", "emergency_case", "dispatch_record", "dispatch_event")) {
+            previousRows.put(table, migrationRows(jdbc, table));
+        }
+
+        var slaMigration = Flyway.configure().dataSource(source).target("19").load();
+        assertThat(slaMigration.migrate().migrationsExecuted).isOne();
+        assertThat(slaMigration.info().current().getVersion().getVersion()).isEqualTo("19");
+        assertThat(slaMigration.migrate().migrationsExecuted).isZero();
+        var newTables = List.of("ticket_sla_policy", "ticket_sla_escalation");
+        assertThat(previousTables.addAll(newTables)).isTrue();
+        assertThat(tables(jdbc)).containsExactlyInAnyOrderElementsOf(previousTables);
+        assertThat(slaComparableColumns(jdbc).stream().filter(column -> !newTables.contains(column.get("TABLE_NAME"))))
+                .containsExactlyElementsOf(previousColumns);
+        var history = jdbc.queryForList("SELECT * FROM flyway_schema_history ORDER BY installed_rank");
+        assertThat(history).hasSize(previousHistory.size() + 1);
+        assertThat(history.subList(0, previousHistory.size())).isEqualTo(previousHistory);
+        previousRows.forEach((table, rows) ->
+                assertThat(migrationRows(jdbc, table)).isEqualTo(rows));
+        assertPendingReviewProjection(source, false);
+
+        var sla = new SlaMapper(jdbc);
+        assertThat(sla.policy(false)).isEqualTo(new SlaMapper.Policy(false, null, 0));
+        assertThat(sla.summary(61)).isNull();
+        assertThat(sla.due(Instant.parse("2026-01-04T00:00:00Z"), null, 10)).isEmpty();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM ticket_sla_policy", Integer.class)).isOne();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM ticket_sla_escalation", Integer.class)).isZero();
+        assertThatThrownBy(() -> jdbc.update("INSERT INTO ticket_sla_policy(id) VALUES (2)"))
+                .isInstanceOf(DataAccessException.class);
+        assertThatThrownBy(() -> jdbc.update("UPDATE ticket_sla_policy SET auto_reassign=TRUE WHERE id=1"))
+                .isInstanceOf(DataAccessException.class);
+        var nextIndexes = indexes(jdbc);
+        assertThat(nextIndexes.stream().filter(index -> !newTables.contains(index.get("TABLE_NAME"))
+                && !("ticket".equals(index.get("TABLE_NAME")) && "idx_ticket_sla_due".equals(index.get("INDEX_NAME")))))
+                .containsExactlyElementsOf(previousIndexes);
+        assertThat(indexColumns(jdbc, "ticket", "idx_ticket_sla_due"))
+                .containsExactly("overdue", "sla_deadline", "id", "status");
+        assertThat(indexColumns(jdbc, "ticket_sla_escalation", "idx_sla_pending"))
+                .containsExactly("decision", "ticket_id");
+    }
+
+    /** 调度日志及出箱使用联合主键，其余快照按 id 稳定读取。 */
+    private static List<Map<String, Object>> migrationRows(JdbcTemplate jdbc, String table) {
+        String key = switch (table) {
+            case "dispatch_record" -> "ticket_id,ticket_version";
+            case "dispatch_event" -> "event_key,receiver_user_id";
+            default -> "id";
+        };
+        return jdbc.queryForList("SELECT * FROM " + table + " ORDER BY " + key);
+    }
+
+    /** 新增覆盖索引只可能改变 overdue 列的 COLUMN_KEY 提示，不是列定义变更。 */
+    private static List<Map<String, Object>> slaComparableColumns(JdbcTemplate jdbc) {
+        var result = columns(jdbc);
+        result.stream().filter(column -> "ticket".equals(column.get("TABLE_NAME"))
+                && "overdue".equals(column.get("COLUMN_NAME"))).forEach(column -> column.remove("COLUMN_KEY"));
+        return result;
+    }
+
+    /** 单独比对原索引，不用 information_schema.columns 的汇总提示推断。 */
+    private static List<Map<String, Object>> indexes(JdbcTemplate jdbc) {
+        return jdbc.queryForList("""
+                SELECT TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX, COLUMN_NAME, NON_UNIQUE, INDEX_TYPE
+                FROM information_schema.statistics WHERE table_schema=DATABASE()
+                ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX
+                """);
+    }
+
+    /** 确认新队列索引按预定顺序组成。 */
+    private static List<String> indexColumns(JdbcTemplate jdbc, String table, String index) {
+        return jdbc.queryForList("""
+                SELECT COLUMN_NAME FROM information_schema.statistics
+                WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND INDEX_NAME=?
+                ORDER BY SEQ_IN_INDEX
+                """, String.class, table, index);
     }
 
     /** 校验 V18 在 CI MySQL 上的实际 Mapper 待评价、分页、详情和历史投影。 */

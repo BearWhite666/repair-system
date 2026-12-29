@@ -2,7 +2,14 @@ import http from './http'
 import type { ApiResponse } from '@/types/auth'
 
 export type NoticeTarget =
-  'WORKER_TASK' | 'ADMIN_DISPATCH' | 'EMERGENCY_CASE' | 'USER_ORDER' | 'WORKER_CHAT' | 'USER_CHAT' | 'NONE'
+  | 'WORKER_TASK'
+  | 'ADMIN_DISPATCH'
+  | 'ADMIN_TICKET'
+  | 'EMERGENCY_CASE'
+  | 'USER_ORDER'
+  | 'WORKER_CHAT'
+  | 'USER_CHAT'
+  | 'NONE'
 
 /** 新接口的长整型标识和游标始终按十进制字符串传输。 */
 export interface FeedNotice {

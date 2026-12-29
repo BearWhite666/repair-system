@@ -13,6 +13,8 @@ const actions: Record<string, string> = {
   TASK_REQUEST_APPROVED: '调度申请通过',
   TASK_REQUEST_REJECTED: '调度申请驳回',
   TASK_REASSIGNED: '管理员改派',
+  OVERDUE: '维修超时',
+  REASSIGNED: '超时自动改派',
   TASK_RETURNED: '退回待派',
   TASK_COLLABORATION_PHOTO: '协办现场资料',
   ACCEPT: '已接单',

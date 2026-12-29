@@ -240,10 +240,44 @@
     {
       "id": "sla",
       "title": "超时升级与自动改派",
-      "status": "planned",
-      "path": null,
+      "status": "design",
+      "path": "design/sla/详细设计.md",
       "history": [],
-      "dependsOn": []
+      "dependsOn": [
+        "dispatch",
+        "task",
+        "notification"
+      ],
+      "ui": {
+        "stage": "accepted",
+        "sources": [
+          "docs/pending-specs/DispatchSlaPolicy.md",
+          "docs/ui-assets.md",
+          "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
+          "repair-server/src/main/java/edu/campus/repair/controller/SlaPolicyController.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/SlaMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/service/DispatchService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/NotificationFeedService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/SlaPoller.java",
+          "repair-server/src/main/java/edu/campus/repair/service/SlaService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
+          "repair-server/src/main/resources/application.yml",
+          "repair-server/src/main/resources/db/migration/V19__sla_escalation.sql",
+          "repair-server/src/main/resources/mapper/TicketQueryMapper.xml",
+          "repair-web/src/api/dispatch.ts",
+          "repair-web/src/api/notification.ts",
+          "repair-web/src/api/productionEmergencies.ts",
+          "repair-web/src/api/taskManagement.ts",
+          "repair-web/src/components/NoticeList.vue",
+          "repair-web/src/components/NotificationCenter.vue",
+          "repair-web/src/components/TicketTimeline.vue",
+          "repair-web/src/components/notificationTargets.ts",
+          "repair-web/src/stores/notifications.ts",
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/admin/AdminTicketsView.vue",
+          "repair-web/src/views/admin/DispatchSlaPolicy.vue"
+        ]
+      }
     },
     {
       "id": "task",

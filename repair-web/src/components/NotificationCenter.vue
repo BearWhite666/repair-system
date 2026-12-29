@@ -178,6 +178,13 @@ async function openTarget(to: RouteLocationRaw, noticeId?: string) {
     const name = expected.name
     await nextTick()
     if (router.currentRoute.value.fullPath !== expected.fullPath) return
+    if (
+      name === 'admin-tickets' &&
+      typeof expected.params.id === 'string' &&
+      run === navigating &&
+      auth.token === session
+    )
+      store.openedTarget(name, expected.params.id, read)
     if ((name === 'user-orders' || name === 'user-history') && typeof expected.params.id === 'string')
       store.openedTarget(name, expected.params.id, read, expected.query.chat === '1')
     if (

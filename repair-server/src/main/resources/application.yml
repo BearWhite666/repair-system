@@ -78,3 +78,8 @@ notification:
   websocket:
     # 仅精确来源，部署时限定为用户访问站点的 HTTPS Origin。
     allowed-origins: ${NOTIFICATION_WS_ORIGINS:http://127.0.0.1:12636,http://localhost:12636}
+
+repair:
+  sla:
+    # 仅停止扫描；自动改派须由管理员启用持久开关。
+    scheduler-enabled: ${REPAIR_SLA_SCHEDULER_ENABLED:true}
