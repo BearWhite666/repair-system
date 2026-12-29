@@ -33,6 +33,24 @@
       "reports": [
         ".BearWhite/sdlc-workflow/build/archive/dispatch/证据/UI验收.json"
       ]
+    },
+    "scripts/check-ui-reuse.mjs": {
+      "kind": "static-checker",
+      "sha256": "43f39941d041347e17fb2be0b71fb9288fa9be12da86082db83f85cec5b5ae3b",
+      "reports": [
+        ".BearWhite/sdlc-workflow/build/archive/auth/证据/UI验收.json",
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/UI验收.json",
+        ".BearWhite/sdlc-workflow/build/archive/users/证据/UI验收.json"
+      ]
+    },
+    "scripts/check-ui-reuse.test.mjs": {
+      "kind": "test-harness",
+      "sha256": "ecf4e5c11b20c1c63dd70c3806f1a9893b5013882b0960222e088e6b72f3345d",
+      "reports": [
+        ".BearWhite/sdlc-workflow/build/archive/auth/证据/UI验收.json",
+        ".BearWhite/sdlc-workflow/build/archive/category/证据/UI验收.json",
+        ".BearWhite/sdlc-workflow/build/archive/users/证据/UI验收.json"
+      ]
     }
   }
 }

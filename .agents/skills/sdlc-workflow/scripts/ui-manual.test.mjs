@@ -5,8 +5,9 @@ import os from 'node:os'
 import path from 'node:path'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {manualUiContext, originalReport, acceptedSuccessor, validateManualRecord,acceptanceQuote} from './ui-manual.mjs'
+import {manualUiContext, originalReport, acceptedSuccessor, validateManualRecord,acceptanceQuote,messageReference} from './ui-manual.mjs'
 import {checkUi} from './ui-check.mjs'
+import {deliveryGaps} from './delivery-check.mjs'
 
 const home='.BearWhite/sdlc-workflow'
 function fixture(t) {
@@ -208,4 +209,42 @@ test('only actual final human acceptance wording may support a receipt',t=>{
   const f=fixture(t)
   f.r.confirmation.quote='确认设计，开始实施';f.save()
   assert(f.gaps().some(g=>g.msg.includes('missing explicit owner decision')))
+})
+
+test('public redacted owner reference requires exact timestamp and private locator digest',t=>{
+  const f=fixture(t), at=f.r.confirmation.at
+  const privateRef=f.r.confirmation.messageRef
+  const digest=f.sha(privateRef)
+  const ref='项目负责人 ChatGPT 对话 '+at+'；原消息定位私下留存，SHA-256 '+digest
+  assert(messageReference(privateRef))
+  assert(messageReference(ref,at))
+  f.r.confirmation.messageRef=ref;f.save()
+  assert.deepEqual(f.gaps(),[])
+  const report=home+'/design/demo/测试报告.md'
+  const writeReport=(reference,when=at)=>f.put(report,[
+    '- 验证版本: V1.2 工作树', '- 验证范围: 维修工指定页面', '- 验证结果: 通过，定向验证完成',
+    '- 验证证据: 本地正式验证日志', '- 未验证或遗留项: 无', '- 本人确认时间: '+when,
+    '- 本人确认引用: '+reference, '- 本人确认原话: 本次修改验收通过'
+  ].join('\n'))
+  writeReport(ref)
+  assert.deepEqual(deliveryGaps(path.join(f.root,home),f.entry,'新功能或重大重构'),[])
+  for(const bad of [
+    '项目负责人 ChatGPT 对话 '+at,
+    ref.replace('SHA-256 '+digest,'SHA-256'),
+    ref.replace(digest,'0'.repeat(63)),
+    ref.replace(digest,'z'.repeat(64)),
+    ref.replace(at,'2025-02-01T08:00:00+08:00'),
+    ref.replace('项目负责人','本地自写'),
+    ref.replace('ChatGPT','任意文档'),
+    ref+' 追加文本',
+    'file:///self-authored.md'
+  ]){
+    assert(!messageReference(bad,at),bad)
+    f.r.confirmation.messageRef=bad;f.save()
+    assert(f.gaps().some(g=>g.msg.includes('missing explicit owner decision')),bad)
+    writeReport(bad)
+    assert(deliveryGaps(path.join(f.root,home),f.entry,'新功能或重大重构').some(g=>g.includes('本人确认引用')),bad)
+  }
+  assert(!messageReference(ref))
+  assert(!messageReference(ref,'2025-02-01T10:00:00+08:00'))
 })

@@ -9,8 +9,8 @@ import { importJobs, type Job } from '@/api/users'
 import { useAuthStore } from '@/stores/auth'
 import { useProfileStore } from '@/stores/profile'
 import { assignedTask } from '@/api/dispatch'
-import { orderDetail } from '@/api/progress'
-import { finishedTicket, ticketLocation } from '@/router/profileRoutes'
+import { orderDetail, pendingReviewStatus } from '@/api/progress'
+import { finishedTicket, reporterOrderInHistory, ticketLocation } from '@/router/profileRoutes'
 import { useNotificationStore, type ReadClearScope } from '@/stores/notifications'
 import type { NotificationRole } from './notificationTargets'
 
@@ -110,7 +110,7 @@ function clearClosed() {
 }
 
 /** 导航只保留工单筛选键，不能转交其他功能的 query 数据。 */
-function orderFilters(query: LocationQuery) {
+function orderFilters(query: LocationQuery, active: boolean) {
   const valid: Record<string, RegExp> = {
     status:
       /^(PENDING|PROCESSING|PENDING_CONFIRM|COMPLETED|ASSIGNED|IN_PROGRESS|REJECTED|CANCELLED|NEEDS_DISPATCH|PENDING_APPROVAL)$/,
@@ -121,7 +121,10 @@ function orderFilters(query: LocationQuery) {
   return Object.fromEntries(
     Object.entries(valid).flatMap(([key, check]) => {
       const value = query[key]
-      return typeof value === 'string' && check.test(value) ? [[key, value]] : []
+      return typeof value === 'string' &&
+        (check.test(value) || (active && key === 'status' && value === pendingReviewStatus))
+        ? [[key, value]]
+        : []
     }),
   )
 }
@@ -143,7 +146,12 @@ async function openTarget(to: RouteLocationRaw, noticeId?: string) {
       if (run !== navigating || auth.token !== session || !open.value || router.currentRoute.value !== current) return
       if (String(ticket.id) !== id) throw new Error('工单不匹配')
       target = router.resolve(
-        ticketLocation(reporter ? 'user' : 'worker', finishedTicket(ticket.status), id, target.query.chat === '1'),
+        ticketLocation(
+          reporter ? 'user' : 'worker',
+          reporter ? reporterOrderInHistory(ticket) : finishedTicket(ticket.status),
+          id,
+          target.query.chat === '1',
+        ),
       )
     }
     // 仅当目标和当前分桶相同时保留原筛选，避免把终态筛选带进当前工单。
@@ -151,7 +159,10 @@ async function openTarget(to: RouteLocationRaw, noticeId?: string) {
       (target.name === 'user-orders' || target.name === 'user-history') && target.name === current.name
         ? {
             path: target.path,
-            query: { ...orderFilters(current.query), ...(target.query.chat === '1' ? { chat: '1' } : {}) },
+            query: {
+              ...orderFilters(current.query, target.name === 'user-orders'),
+              ...(target.query.chat === '1' ? { chat: '1' } : {}),
+            },
             hash: target.hash,
           }
         : target.fullPath

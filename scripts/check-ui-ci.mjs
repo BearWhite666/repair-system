@@ -25,8 +25,8 @@ const commands = {
     rule('Enforce design tokens in Vue with Stylelint', 'node scripts/check-ui-token-styles.mjs'),
     rule('SDLC checker regression tests', nodeTest),
     rule('Verify test inventory', 'node scripts/check-test-inventory.mjs'),
-    rule('Verify shared UI rendering relationships', 'node scripts/check-ui-reuse.mjs'),
     rule('Fetch historical UI evidence baseline', 'git fetch --no-tags --depth=1 origin ec18a540e2160213d4316e65d6d3ab051f1478f6 30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed'),
+    rule('Verify shared UI rendering relationships', 'node scripts/check-ui-reuse.mjs'),
     rule('Strict SDLC and UI evidence gate', 'node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui'),
   ],
   'frontend-unit': [

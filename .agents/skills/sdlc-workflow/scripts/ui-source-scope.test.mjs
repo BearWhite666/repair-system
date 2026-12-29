@@ -38,3 +38,26 @@ test('不能以源分类报告跳过产品源码、活动报告、原意见改�
   assert.equal(validateHistoricToolSource({ ...f, historical: () => Buffer.from('{}') }), false);
   assert.equal(validateHistoricToolSource({ ...f, reportPath: reportPath.replace('/auth/', '/users/') }), false);
 });
+
+test('冻结旧报告可识别已登记的静态组件关系检查器，但不得放过体验源码', () => {
+  const checker = 'scripts/check-ui-reuse.mjs';
+  const f = fixture(checker, 'static-checker');
+  // 旧报告和工具可以追溯到同一个固定 Git 基线，当前静态检查器允许迭代。
+  assert.equal(validateHistoricToolSource(f), true);
+  // 仅这一明确白名单工具；无权追加其他脚本或应用代码。
+  assert.equal(validateHistoricToolSource(fixture('scripts/other-ui-tool.mjs', 'static-checker')), false);
+  assert.equal(validateHistoricToolSource(fixture('repair-web/src/views/Example.vue', 'static-checker')), false);
+  assert.equal(validateHistoricToolSource(fixture(checker, 'test-harness')), false);
+  assert.equal(validateHistoricToolSource(fixture('scripts/check-ui-reuse.test.mjs', 'test-harness')), true);
+  assert.equal(validateHistoricToolSource(fixture('scripts/check-ui-reuse.test.mjs', 'static-checker')), false);
+  assert.equal(validateHistoricToolSource(fixture('scripts/other-ui-tool.test.mjs', 'test-harness')), false);
+  assert.equal(validateHistoricToolSource({ ...f, archived: false }), false);
+  assert.equal(validateHistoricToolSource({ ...f, reportPath: reportPath.replace('/archive/', '/') }), false);
+  // 不可追加未登记历史报告、修改旧收据或伪造旧工具源字节。
+  assert.equal(validateHistoricToolSource({ ...f, reportPath: reportPath.replace('/auth/', '/category/') }), false);
+  const forged = Buffer.from('{"status":"ACCEPTED"}');
+  assert.equal(validateHistoricToolSource({ ...f, report: forged,
+    manifest: { ...f.manifest, reports: { [reportPath]: sha256(forged) } },
+  }), false);
+  assert.equal(validateHistoricToolSource({ ...f, historical: name => name === checker ? Buffer.from('changed') : f.report }), false);
+});

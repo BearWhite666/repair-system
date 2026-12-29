@@ -7,6 +7,9 @@ import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import DirectorySelect from '@/components/DirectorySelect.vue'
 import TicketInformation from '@/components/TicketInformation.vue'
 import TicketTimeline from '@/components/TicketTimeline.vue'
+import TicketReviewRecord from '@/components/TicketReviewRecord.vue'
+import AdminReviewFollowups from './AdminReviewFollowups.vue'
+import { useTicketReview } from '@/composables/useTicketReview'
 import { formatTime, labels, tagType, titleOf } from '@/api/progress'
 import { managementTicket, managementTickets, type DirectoryPage, type ManagementDetail } from '@/api/taskManagement'
 import { isTicketId, ticketDirectoryQuery } from '@/router/adminTicketDirectory'
@@ -56,6 +59,15 @@ const id = computed(() => (isTicketId(route.params.id) ? route.params.id : undef
 const detail = ref<ManagementDetail>()
 const detailLoading = ref(false)
 const detailError = ref('')
+const followupsOpen = ref(false)
+const {
+  availability,
+  loading: ratingLoading,
+  error: ratingError,
+  reload: reloadRating,
+} = useTicketReview(() =>
+  detail.value?.ticket.id === id.value && detail.value?.ticket.status === 'COMPLETED' ? id.value : undefined,
+)
 const table = ref<HTMLElement>()
 function focusDispatchEntry() {
   if (read('focus') === 'dispatch') {
@@ -163,6 +175,11 @@ function openDetail(ticket: string) {
   void router.push({ name: 'admin-tickets', params: { id: ticket }, query: directoryQuery.value })
 }
 
+function openFollowupTicket(ticket: string) {
+  followupsOpen.value = false
+  openDetail(ticket)
+}
+
 function closeDetail() {
   returnId = id.value || returnId
   void router.replace({ name: 'admin-tickets', params: { id: undefined }, query: directoryQuery.value })
@@ -214,6 +231,9 @@ onBeforeUnmount(() => {
     @page-change="replaceQuery({ page: String($event) })"
   >
     <template #segments>
+      <div class="mb-2 flex justify-end">
+        <el-button @click="followupsOpen = true">低分回访</el-button>
+      </div>
       <div class="segments task-directory-tabs" role="group" aria-label="工单目录分类">
         <button
           v-for="tab in tabs"
@@ -303,6 +323,15 @@ onBeforeUnmount(() => {
         </AdminEmptyState>
       </div>
     </template>
+    <el-dialog
+      v-model="followupsOpen"
+      title="低分回访"
+      width="min(640px, 92vw)"
+      destroy-on-close
+      :close-on-click-modal="false"
+    >
+      <AdminReviewFollowups @open-ticket="openFollowupTicket" />
+    </el-dialog>
     <el-drawer
       :model-value="Boolean(id)"
       append-to-body
@@ -358,7 +387,12 @@ onBeforeUnmount(() => {
             {{ formatTime(detail.ticket.confirmedAt) }}
           </p>
           <p v-else class="text-body-sm text-ink-caption">暂无验收记录</p>
-          <p class="text-body-sm text-ink-caption">暂无评价</p>
+          <p v-if="ratingLoading" role="status" class="text-body-sm text-ink-caption">正在读取评价…</p>
+          <p v-else-if="ratingError" role="alert" class="text-body-sm">
+            {{ ratingError }} <el-button link type="primary" @click="reloadRating">重试</el-button>
+          </p>
+          <TicketReviewRecord v-else-if="availability?.review" :review="availability.review" />
+          <p v-else class="text-body-sm text-ink-caption">暂无评价</p>
         </section>
         <section class="border-t border-line pt-4" aria-labelledby="task-timeline-title">
           <h3 id="task-timeline-title" class="mb-2 font-semibold">处理时间轴</h3>

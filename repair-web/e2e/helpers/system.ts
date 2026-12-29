@@ -21,6 +21,7 @@ export interface Ticket {
   assigneeName?: string
   collaborator?: boolean
   confirmationMethod?: string
+  pendingReview?: boolean
   confirmationPaused?: boolean
   confirmationDueAt?: string
   repairCompletedAt?: string
@@ -147,13 +148,22 @@ export async function confirmRepair(page: Page, id: string) {
     page.getByRole('dialog', { name: '确认维修完成' }).getByRole('button', { name: '确认完成' }).click(),
   )
   await expect(page.getByText('已确认维修完成', { exact: true })).toBeVisible()
-  // 完成工单从在办列表退出，但不自动跳到历史页。主动查看同一工单的历史记录。
-  await expect(page).toHaveURL(/\/user\/orders(?:\?.*)?$/)
-  expect(await order(page, id)).toMatchObject({ id, status: 'COMPLETED', confirmationMethod: 'MANUAL' })
+  // 只确认的工单留在原工作区，并以实际完成状态进入待评价；旧历史深链按真实分桶重定向。
+  const currentOrderUrl = new RegExp('/user/orders/' + id + '(?:\\?.*)?$')
+  await expect(page).toHaveURL(currentOrderUrl)
+  const confirmed = await order(page, id)
+  expect(confirmed).toMatchObject({ id, status: 'COMPLETED', confirmationMethod: 'MANUAL', pendingReview: true })
+  await expect(details).toContainText(confirmed.ticketNo)
+  await expect(details.getByText('待评价', { exact: true })).toBeVisible()
+  await expect(details.getByText('报修人已确认', { exact: true })).toBeVisible()
+  await expect(details.getByRole('button', { name: '去评价', exact: true })).toBeVisible()
+  await expect(details.getByRole('list', { name: '处理记录' })).toContainText('确认完成')
   await page.goto('/user/me/history/' + id)
-  const archived = page.getByRole('region', { name: '工单详情' })
-  await expect(archived.getByText('报修人已确认', { exact: true })).toBeVisible()
-  await expect(archived.getByRole('list', { name: '处理记录' })).toContainText('确认完成')
+  await expect(page).toHaveURL(currentOrderUrl)
+  const reopened = page.getByRole('region', { name: '工单详情' })
+  await expect(reopened).toContainText(confirmed.ticketNo)
+  await expect(reopened.getByText('报修人已确认', { exact: true })).toBeVisible()
+  await expect(reopened.getByRole('list', { name: '处理记录' })).toContainText('确认完成')
 }
 
 /** 被动观测原生 WebSocket，保持应用的握手和接收逻辑。 */

@@ -523,3 +523,44 @@ CREATE TABLE task_request (
 );
 CREATE INDEX idx_task_request_queue ON task_request(status,created_at,id);
 CREATE INDEX idx_task_request_ticket ON task_request(ticket_id,requester_id,id);
+
+-- 只新增评分及内部回访；不修补或推断既有工单历史。
+CREATE TABLE ticket_review (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    ticket_id BIGINT NOT NULL,
+    reporter_id BIGINT NOT NULL,
+    repair_worker_id BIGINT NOT NULL,
+    repair_log_id BIGINT NOT NULL,
+    score TINYINT NOT NULL,
+    comment VARCHAR(500),
+    created_at DATETIME(3) NOT NULL,
+    CONSTRAINT uq_ticket_review_ticket UNIQUE (ticket_id),
+    CONSTRAINT ck_ticket_review_score CHECK (score BETWEEN 1 AND 5),
+    FOREIGN KEY (ticket_id) REFERENCES ticket(id),
+    FOREIGN KEY (reporter_id) REFERENCES user_account(id),
+    FOREIGN KEY (repair_worker_id) REFERENCES user_account(id),
+    FOREIGN KEY (repair_log_id) REFERENCES ticket_log(id)
+);
+
+CREATE INDEX idx_ticket_review_worker_time ON ticket_review(repair_worker_id,created_at);
+CREATE INDEX idx_ticket_review_time_score ON ticket_review(created_at,score);
+
+CREATE TABLE review_followup (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    review_id BIGINT NOT NULL,
+    status VARCHAR(8) NOT NULL,
+    version INT NOT NULL DEFAULT 0,
+    created_at DATETIME(3) NOT NULL,
+    handled_by BIGINT,
+    handled_at DATETIME(3),
+    result VARCHAR(1000),
+    CONSTRAINT uq_review_followup_review UNIQUE (review_id),
+    CONSTRAINT ck_review_followup_handling CHECK (
+        (status='OPEN' AND handled_by IS NULL AND handled_at IS NULL AND result IS NULL)
+        OR (status='CLOSED' AND handled_by IS NOT NULL AND handled_at IS NOT NULL AND result IS NOT NULL)
+    ),
+    FOREIGN KEY (review_id) REFERENCES ticket_review(id),
+    FOREIGN KEY (handled_by) REFERENCES user_account(id)
+);
+
+CREATE INDEX idx_review_followup_status_time ON review_followup(status,created_at,id);

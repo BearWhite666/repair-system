@@ -62,7 +62,7 @@
 | REQ-chat-01 | AC-chat-01, AC-chat-02, AC-chat-03 | 需求验收 | 需求规格 §3.4 |
 | REQ-progress-01 | AC-progress-01, AC-progress-02, AC-progress-03 | 需求验收 | 需求规格 §3.5 |
 | REQ-sla-01 | AC-sla-01, AC-sla-02, AC-sla-03 | 需求验收 | 需求规格 §3.6 |
-| REQ-acceptance-01 | AC-acceptance-01, AC-acceptance-02, AC-acceptance-03, AC-acceptance-04 | 需求验收 | 需求规格 §3.7 |
+| REQ-acceptance-01 | AC-acceptance-01, AC-acceptance-02, AC-acceptance-03, AC-acceptance-04, AC-acceptance-05 | 需求验收 | 需求规格 §3.7 |
 | REQ-dashboard-01 | AC-dashboard-01, AC-dashboard-02, AC-dashboard-03 | 需求验收 | 需求规格 §3.8 |
 | REQ-dispatch-01 | AC-dispatch-01, AC-dispatch-02, AC-dispatch-03, AC-dispatch-04 | 需求验收 | 需求规格 §3.9 |
 | REQ-inventory-01 | AC-inventory-01, AC-inventory-02, AC-inventory-03, AC-inventory-04 | 需求验收 | 需求规格 §3.10 |
@@ -162,6 +162,7 @@
 | AC-acceptance-02 | TC-acceptance-U-01、TC-acceptance-I-02、TC-acceptance-P-01 | 返工验证 | 测试计划 §8.1–§8.3 |
 | AC-acceptance-03 | TC-acceptance-U-01、TC-acceptance-I-03 | 重复评价 | 测试计划 §8.1、§8.3 |
 | AC-acceptance-04 | TC-acceptance-U-02、TC-acceptance-I-04、TC-global-A-05 | 低分回访 | 测试计划 §8.1、§8.3、§8.6 |
+| AC-acceptance-05 | TC-acceptance-I-05、TC-acceptance-I-06、TC-acceptance-A-01 | 待评价与归档、历史补评 | 测试计划 §8.3、§8.6；design/acceptance |
 | AC-chat-01 | TC-chat-U-01、TC-chat-I-01、TC-chat-E-01、TC-chat-P-01、TC-global-A-05 | 消息验证 | 测试计划 §8.1–§8.6 |
 | AC-chat-02 | TC-chat-U-01、TC-chat-I-02 | 参与者校验 | 测试计划 §8.1、§8.3 |
 | AC-chat-03 | TC-chat-U-01、TC-chat-I-03、TC-chat-E-01、TC-chat-P-01、TC-global-A-05 | 未读验证 | 测试计划 §8.1–§8.6 |

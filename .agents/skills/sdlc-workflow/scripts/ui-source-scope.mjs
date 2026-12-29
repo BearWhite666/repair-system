@@ -5,7 +5,9 @@ import { execFileSync } from 'node:child_process';
 
 const scopeFile = '.BearWhite/sdlc-workflow/ui/历史证据来源分类.json';
 const npm = 'repair-web/package.json';
-const toolFiles = new Set(['repair-web/playwright.config.ts', 'repair-web/e2e/emergency-browser.mjs']);
+const toolFiles = new Set(['repair-web/playwright.config.ts', 'repair-web/e2e/emergency-browser.mjs', 'scripts/check-ui-reuse.test.mjs']);
+// 此工具是静态组件登记关系校验，不是浏览器体验源码；现行工程检查仍独立运行。
+const staticCheckerFiles = new Set(['scripts/check-ui-reuse.mjs']);
 const npmTestScripts = new Set(['test:unit', 'test:e2e', 'test:system', 'test:ui', 'test:ui:affected', 'test:ui:all', 'typecheck:system']);
 const digest = data => createHash('sha256').update(data).digest('hex');
 const hashPattern = /^[a-f0-9]{64}$/;
@@ -29,11 +31,13 @@ export function validateHistoricToolSource({
   if (!declaration?.reports?.includes(reportPath) || !hashPattern.test(reportHash ?? '') ||
       digest(report) !== reportHash || declaration.sha256 !== source.sha256 ||
       !hashPattern.test(source.sha256)) return false;
-  const kind = source.path === npm ? 'npm-test-entry' : toolFiles.has(source.path) ? 'test-harness' : undefined;
+  const kind = source.path === npm ? 'npm-test-entry' : toolFiles.has(source.path) ? 'test-harness' :
+    staticCheckerFiles.has(source.path) ? 'static-checker' : undefined;
   if (!kind || declaration.kind !== kind) return false;
   const before = historical(source.path);
   if (digest(historical(reportPath)) !== reportHash || digest(before) !== source.sha256) return false;
-  return kind === 'test-harness' || npmRuntimeProjection(before) === npmRuntimeProjection(current);
+  return kind === 'test-harness' || kind === 'static-checker' ||
+    npmRuntimeProjection(before) === npmRuntimeProjection(current);
 }
 
 /** Lazily read Git only for the enumerated archived source migrations. */

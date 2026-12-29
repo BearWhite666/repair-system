@@ -36,12 +36,13 @@ public class TicketAcceptanceService {
     private final FileStorageService storage;
     private final Clock clock;
     private final TransactionTemplate transactions;
+    private final TicketReviewService reviews;
 
     @Value("${ticket.acceptance.scheduler-enabled:true}")
     private boolean schedulerEnabled;
 
-    /** 手动通过时提交当前验收轮次。 */
-    public record Confirmation(Integer version) { }
+    /** 手动验收轮次与可选评价；旧客户端只传版本时行为不变。 */
+    public record Confirmation(Integer version, TicketReviewService.Command review) { }
 
     /** 退回时提交轮次以及完成情况未达到要求的原因。 */
     public record Rework(Integer version, String reason, List<String> photoIds) { }
@@ -64,13 +65,21 @@ public class TicketAcceptanceService {
     /** 原报修人手动验收通过。 */
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public Result confirm(CurrentUser user, long id, Confirmation command) {
-        Ticket ticket = requirePending(user, id, command == null ? null : command.version());
+        Ticket ticket = lockOwned(user, id);
+        TicketReviewService.Command review = command == null ? null : command.review();
+        if (review != null) {
+            reviews.requireUnrated(id);
+        }
+        validatePending(ticket, command == null ? null : command.version());
         Timestamp now = Timestamp.from(clock.instant());
         if (!mapper.confirm(ticket, now, false)) {
             throw conflict();
         }
         mapper.log(id, user.id(), "TICKET_CONFIRMED", "COMPLETED", now, "报修人已确认验收");
         mapper.notifyConfirmation(ticket, now, false);
+        if (review != null) {
+            reviews.recordForConfirmation(id, user.id(), review, now);
+        }
         return new Result("COMPLETED", ticket.version() + 1);
     }
 
@@ -147,6 +156,13 @@ public class TicketAcceptanceService {
 
     /** 每个写入口校验当前原报修人、状态与验收轮次。 */
     private Ticket requirePending(CurrentUser user, long id, Integer version) {
+        Ticket ticket = lockOwned(user, id);
+        validatePending(ticket, version);
+        return ticket;
+    }
+
+    /** 获取与返工和自动确认共用的行锁，在披露评价前校验归属。 */
+    private Ticket lockOwned(CurrentUser user, long id) {
         if (user == null || !user.hasRole("REPORTER")) {
             throw denied();
         }
@@ -157,13 +173,17 @@ public class TicketAcceptanceService {
         if (ticket.reporter() != user.id()) {
             throw denied();
         }
+        return ticket;
+    }
+
+    /** 复核状态和轮次，原返工与不打分的确认沿用既有错误语义。 */
+    private static void validatePending(Ticket ticket, Integer version) {
         if (version == null || version < 0) {
             throw new BizException(BizCode.VALIDATION, "INVALID_TICKET_ACCEPTANCE", "请刷新工单后验收");
         }
         if (!"PENDING_CONFIRM".equals(ticket.status()) || ticket.version() != version) {
             throw conflict();
         }
-        return ticket;
     }
 
     /** 统一返回归属及角色错误。 */

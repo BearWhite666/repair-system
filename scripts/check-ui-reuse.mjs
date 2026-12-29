@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -11,6 +12,8 @@ const { parse: parseTemplate } = require('@vue/compiler-dom')
 const inventory = 'docs/ui-assets.md'
 const routerFile = 'repair-web/src/router/index.ts'
 const frontend = 'repair-web/src/'
+const build = '.BearWhite/sdlc-workflow/build'
+const designIndex = '.BearWhite/sdlc-workflow/design/index.json'
 
 function prop(node, name) {
   return node.properties.find(p => ts.isPropertyAssignment(p) && p.name.text === name)?.initializer
@@ -271,16 +274,89 @@ function sameEntries(actual, expected) {
     && expected.every(value => actual.includes(value))
 }
 
-/** 即使视觉结论为 FAIL，也要能从验收报告追溯真实使用、复用和候选规范。 */
+// 旧证据以迁移前 Git 快照为准，不再用后续变更过的路由、组件或资产表重新认证。
+function frozenComponentReports(root, resolveFile) {
+  const exists = relative => fs.existsSync(path.join(root, relative))
+  const hasFiles = relative => exists(relative) &&
+    fs.readdirSync(path.join(root, relative), { withFileTypes: true, recursive: true })
+      .some(entry => !entry.isDirectory() && entry.name !== '.gitkeep')
+  if (!exists(designIndex)) {
+    if (hasFiles(build + '/archive') || exists('.agents/skills/sdlc-workflow/scripts/ui-manual.mjs')) {
+      throw Error('历史组件验收缺少 design/index.json，不能降级为当前源码校验')
+    }
+    return null
+  }
+
+  const index = JSON.parse(fs.readFileSync(resolveFile(designIndex), 'utf8'))
+  if (index?.schemaVersion !== 1) throw Error('历史组件验收 design/index.json 无效')
+  const baseline = index.legacyUiBaseline
+  if (baseline == null) {
+    if (hasFiles(build)) throw Error('历史组件验收缺少冻结 Git 基线 legacyUiBaseline')
+    return []
+  }
+  if (typeof baseline !== 'string' || !/^[0-9a-f]{40}$/.test(baseline)) {
+    throw Error('历史组件验收 legacyUiBaseline 必须是完整 Git 提交 ID')
+  }
+
+  const git = args => {
+    try {
+      return execFileSync('git', args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024 })
+    } catch {
+      throw Error('无法核验历史组件验收 Git 基线；请获取原始基线提交 ' + baseline)
+    }
+  }
+  const splitPaths = buffer => buffer.toString('utf8').split('\0').filter(Boolean)
+  const tree = new Set(splitPaths(git(['ls-tree', '-r', '--name-only', '-z', baseline + '^{commit}'])))
+  if (tree.has(designIndex)) throw Error('历史组件验收基线必须早于设计索引迁移')
+  // 分别核验工作区与已暂存的改动，避免工作区恢复原状后掩盖已暂存的历史改动。
+  // Git 按项目规则归一行尾；未跟踪文件不以 .gitignore 放行。
+  const diff = ['--no-ext-diff', '--no-renames', '--name-only', '-z', baseline, '--', build]
+  const changes = splitPaths(git(['diff', ...diff]))
+  const staged = splitPaths(git(['diff', '--cached', ...diff]))
+  const added = splitPaths(git(['ls-files', '--others', '-z', '--', build]))
+  const changed = changes[0] ?? staged[0] ?? added[0]
+  if (changed) throw Error('历史 build 已冻结：' + changed)
+
+  const results = []
+  for (const report of tree) {
+    const feature = report.startsWith(build + '/') &&
+      /^(\w[\w-]*|archive\/\w[\w-]*)\/证据\/UI验收\.json$/.exec(report.slice(build.length + 1))?.[1]
+    if (!feature) continue
+    const fail = reason => { throw Error(feature + ' 历史组件验收：' + reason) }
+    const readOriginal = relative => {
+      if (!tree.has(relative)) fail('缺少基线证据 ' + relative)
+      const bytes = fs.readFileSync(resolveFile(relative))
+      if (!git(['show', baseline + ':' + relative]).equals(bytes)) fail('冻结报告内容已变化 ' + relative)
+      return bytes.toString('utf8')
+    }
+    const { pages, reuse } = JSON.parse(readOriginal(report))
+    const markdown = readOriginal(report.slice(0, -5) + '.md')
+    const section = markdown.split(/^## 组件验收\s*$/m)[1]?.split(/^## /m)[0]
+    if (!section?.includes('待收录') || !section.includes('回归')) fail('正文缺少组件验收、待收录说明或回归结果')
+    if (!Array.isArray(pages) || !pages.length || !Array.isArray(reuse?.components) ||
+      !reuse.libraryUsage || typeof reuse.libraryUsage !== 'object') fail('缺少页面或组件使用明细')
+    const components = reuse.components.filter(c => c.action !== '页面专属')
+    for (const c of components) {
+      if (!Array.isArray(c.evidence) || !c.evidence.length) fail(c.name + ' 缺少复用证据')
+      for (const evidence of c.evidence) {
+        if (!tree.has(evidence)) fail('原始证据未存入基线 ' + evidence)
+        if (evidence.startsWith(build + '/')) resolveFile(evidence)
+      }
+    }
+    results.push({ feature, components: components.length, libraryUses: Object.values(reuse.libraryUsage).flat().length })
+  }
+  return results
+}
+
+/** 旧工作流的未归档报告（若有），仍须从实际模板追溯复用和候选规范。 */
 function checkComponentReports(root, source, resolveFile, assets, evidence) {
-  const build = '.BearWhite/sdlc-workflow/build'
-  const dirs = folder => fs.existsSync(path.join(root, folder))
-    ? fs.readdirSync(path.join(root, folder), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
+  const frozen = frozenComponentReports(root, resolveFile)
+  if (frozen !== null) return frozen
+  const active = fs.existsSync(path.join(root, build))
+    ? fs.readdirSync(path.join(root, build), { withFileTypes: true }).filter(d => d.isDirectory() && d.name !== 'archive')
     : []
-  const active = dirs(build).filter(name => name !== 'archive')
-  const archived = dirs(build + '/archive').filter(name => !active.includes(name)).map(name => 'archive/' + name)
   const checked = []
-  for (const feature of [...active, ...archived]) {
+  for (const { name: feature } of active) {
     const base = build + '/' + feature + '/证据/UI验收'
     // 未到 B3 时可没有报告。是否必须出具报告由 SDLC 阶段门禁判断。
     if (!fs.existsSync(path.join(root, base + '.json'))) continue

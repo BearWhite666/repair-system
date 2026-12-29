@@ -66,7 +66,7 @@ export function deliveryGaps(base,feature,task){
   const when=out.get('本人确认时间')||'';
   if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/.test(when)||!Number.isFinite(Date.parse(when)))gaps.push('本人确认时间必须有明确日期、时间、时区');
   const receipt=out.get('本人确认引用')||'';
-  if(!messageReference(receipt))gaps.push('本人确认引用必须可回查真实渠道的原始消息（会话链接加消息 ID）；本地自写文件、一般网页和孤立 ID 不能作为本人确认来源');
+  if(!messageReference(receipt,when))gaps.push('本人确认引用必须是原始消息定位，或符合协议且时间一致的公开留档原消息定位摘要（私下保存原定位）；本地自写文件、一般网页和孤立 ID 不能作为本人确认来源');
   const words=out.get('本人确认原话')||'';
   // Only the original message and its dialogue can prove author, meaning and scope.
   const context=out.get('本人确认语境')||'';

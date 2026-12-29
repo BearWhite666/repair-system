@@ -6,6 +6,7 @@ import edu.campus.repair.common.dto.TicketQueryModels.Filter;
 import edu.campus.repair.common.dto.TicketQueryModels.ManagementFilter;
 import edu.campus.repair.common.dto.TicketQueryModels.ManagementRow;
 import edu.campus.repair.common.dto.TicketQueryModels.Option;
+import edu.campus.repair.common.dto.TicketQueryModels.ReviewCompletion;
 import edu.campus.repair.common.dto.TicketQueryModels.Row;
 import edu.campus.repair.common.dto.TicketQueryModels.Scope;
 import java.util.List;
@@ -35,6 +36,9 @@ public interface TicketQueryMapper {
 
     /** 可见详情。 */
     Row detail(@Param("s") Scope scope, @Param("id") long id);
+
+    /** 读取评价入口和待评价视图共用的最终完工记录。 */
+    ReviewCompletion reviewCompletion(@Param("id") long id);
 
     /** 只投影当前工单的真实报修人显示名。 */
     String reporterName(@Param("s") Scope scope, @Param("id") long id);
