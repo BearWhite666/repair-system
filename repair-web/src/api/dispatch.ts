@@ -2,6 +2,7 @@ import http from './http'
 import type { ApiResponse } from '@/types/auth'
 import type { Detail, Event, OrderBucket, Page } from './progress'
 import type { BuildingOption } from './users'
+import type { InventoryMaterial } from './inventory'
 
 export type Option = { id: string; label: string }
 export type Worker = { id: string; name: string; active: boolean; onDuty: boolean; version: number; maxLoad: number }
@@ -129,6 +130,7 @@ export async function completeTask(
     caseVersion?: number
     repairNote?: string
     photoIds?: string[]
+    materials?: InventoryMaterial[]
   },
 ) {
   return (

@@ -19,6 +19,8 @@ export function routeRoleDenial(meta: RouteMeta, user: NavigationAuth['user']) {
   // 真实维修工作区要求实际 WORKER，不能通过管理员通用绕过伪造维修工身份。
   if (meta.workspace === 'worker' && role === 'WORKER' && !user?.roles?.includes('WORKER')) return 'workspace'
   if (meta.requiresAdmin && !admin) return 'admin'
+  if (typeof meta.requiredPermission === 'string' && !user?.permissions?.includes(meta.requiredPermission))
+    return 'workspace'
   if (role && !admin && !user?.roles?.includes(role)) return 'workspace'
 }
 

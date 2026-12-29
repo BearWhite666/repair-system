@@ -1,6 +1,7 @@
 package edu.campus.repair.service;
 
 import edu.campus.repair.common.dto.CurrentUser;
+import edu.campus.repair.common.dto.InventoryModels.MaterialCommand;
 import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.mapper.ProductionEmergencyMapper;
@@ -30,6 +31,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class WorkerTaskCompletionService {
     private static final Set<String> WORKING = Set.of("ASSIGNED","PROCESSING","IN_PROGRESS");
     private final WorkerTaskCompletionMapper tasks;
+    private final DispatchRepository repository;
+    private final CompletionInventoryService inventory;
     private final TaskRequestMapper requests;
     private final FileAttachmentMapper files;
     private final FileStorageService storage;
@@ -40,7 +43,7 @@ public class WorkerTaskCompletionService {
 
     /** 明确消除必须绑定交互展示过的同一事件与版本；未给选择时安全保留。 */
     public record Command(Integer version, Boolean dangerCleared, String caseId, Integer caseVersion,
-            String repairNote, List<String> photoIds) { }
+            String repairNote, List<String> photoIds, List<MaterialCommand> materials) { }
 
     /** 本次可选完成证据，显式空文本及空列表也参与重放一致性检查。 */
     private record Evidence(String note, List<Long> photos, boolean noteProvided, boolean photosProvided) {
@@ -79,6 +82,8 @@ public class WorkerTaskCompletionService {
         Incident incident = incidents.activeForTicket(ticket,true);
         Task task = tasks.task(ticket,true);
         requireAssigned(task,actor);
+        // 保持事件→工单→维修工账号→备件的锁序，并锁内重验当前真实权限。
+        repository.lockAccount(actor);
         if (!tasks.activeWorker(actor)) {
             throw denied();
         }
@@ -99,6 +104,13 @@ public class WorkerTaskCompletionService {
                 }
             }
             verifyReplay(ticket,actor,evidence);
+            if (command.materials() != null) {
+                var original = tasks.latestCompletion(ticket);
+                if (original == null || original.actor() != actor) {
+                    throw DispatchService.conflict();
+                }
+                inventory.verifyReplay(user,original.id(),command.materials());
+            }
             return response(task.version(),current);
         }
         if (!WORKING.contains(task.status()) || command.version() != task.version()) {
@@ -106,7 +118,8 @@ public class WorkerTaskCompletionService {
         }
         boolean alert = current != null && "ALERT".equals(current.state().phase());
         boolean clear = Boolean.TRUE.equals(command.dangerCleared());
-        if (alert && evidence.explicit() && (command.dangerCleared() == null
+        boolean materialsProvided = command.materials() != null && !command.materials().isEmpty();
+        if (alert && (evidence.explicit() || materialsProvided) && (command.dangerCleared() == null
                 || command.caseId() == null || command.caseVersion() == null)) {
             throw new BizException(BizCode.VALIDATION,"DANGER_RESULT_REQUIRED","请选择现场危险是否解除，并使用本次险情版本");
         }
@@ -117,6 +130,7 @@ public class WorkerTaskCompletionService {
                 throw DispatchService.conflict();
             }
         }
+        var preparedMaterials = inventory.lockAndValidate(user,command.materials());
         Timestamp now = dispatch.now();
         if (!tasks.complete(task,actor,now,TicketAcceptanceService.deadline(now))) {
             throw DispatchService.conflict();
@@ -147,6 +161,7 @@ public class WorkerTaskCompletionService {
                 throw new BizException(BizCode.VALIDATION,"REPAIR_PHOTO_INVALID","现场照片已失效或不属于本轮维修，请重新选择");
             }
         }
+        inventory.recordForCompletion(preparedMaterials,ticket,log,task.version(),actor,now);
         tasks.receipt(task,now);
         dispatch.audit(actor,"REPAIR_COMPLETED","TICKET",ticket,"{\"status\":\"PENDING_CONFIRM\"}");
         // 事务提交后唤醒原派单与站内 outbox，待确认不占活跃维修容量。

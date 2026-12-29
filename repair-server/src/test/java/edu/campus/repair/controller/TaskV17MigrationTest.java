@@ -2,7 +2,9 @@ package edu.campus.repair.controller;
 
 import edu.campus.repair.common.dto.TicketQueryModels.Filter;
 import edu.campus.repair.common.dto.TicketQueryModels.Scope;
+import edu.campus.repair.mapper.InventoryMapper;
 import edu.campus.repair.mapper.SlaMapper;
+import java.sql.Timestamp;
 import edu.campus.repair.mapper.TicketQueryMapper;
 import edu.campus.repair.support.PipelineTestEnvironment;
 import java.time.Instant;
@@ -17,7 +19,9 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -66,6 +70,7 @@ class TaskV17MigrationTest {
                 .containsExactly("REJECTED", "PENDING_APPROVAL");
         verifyV18Migration(source, jdbc);
         verifyV19Migration(source, jdbc);
+        verifyV20Migration(source, jdbc);
     }
 
     /** 在同一个 CI 隔离库继续升级 V18，保留 V17 验收后的真实结构和测试数据。 */
@@ -171,11 +176,104 @@ class TaskV17MigrationTest {
                 .containsExactly("decision", "ticket_id");
     }
 
+    /** V20 单步添加空库存和流水，保持 V19 及以前的历史、结构和业务事实。 */
+    private static void verifyV20Migration(DriverManagerDataSource source, JdbcTemplate jdbc) throws Exception {
+        assertThat(jdbc.update("""
+                INSERT INTO ticket_sla_escalation(ticket_id,deadline,detected_at,observed_status,observed_owner_id,
+                    observed_version,policy_version,decision,reason_code,decided_at)
+                VALUES (61,'2026-01-02','2026-01-02','ASSIGNED',602,0,0,'SKIPPED','POLICY_DISABLED','2026-01-02')
+                """)).isOne();
+        var beforeTables = new HashSet<>(tables(jdbc));
+        var beforeColumns = columns(jdbc);
+        var beforeIndexes = indexes(jdbc);
+        var historySql = "SELECT * FROM flyway_schema_history ORDER BY installed_rank";
+        var beforeHistory = jdbc.queryForList(historySql);
+        var beforeRows = new java.util.LinkedHashMap<String, List<Map<String, Object>>>();
+        for (String table : List.of("user_account", "ticket", "ticket_log", "notification", "task_request",
+                "ticket_review", "review_followup", "emergency_case", "dispatch_record", "dispatch_event",
+                "ticket_sla_policy", "ticket_sla_escalation")) {
+            beforeRows.put(table, migrationRows(jdbc, table));
+        }
+
+        var next = Flyway.configure().dataSource(source).target("20").load();
+        assertThat(next.migrate().migrationsExecuted).isOne();
+        assertThat(next.info().current().getVersion().getVersion()).isEqualTo("20");
+        assertThat(next.migrate().migrationsExecuted).isZero();
+        var newTables = List.of("inventory_item", "inventory_movement");
+        assertThat(beforeTables.addAll(newTables)).isTrue();
+        assertThat(tables(jdbc)).containsExactlyInAnyOrderElementsOf(beforeTables);
+        assertThat(columns(jdbc).stream().filter(col -> !newTables.contains(col.get("TABLE_NAME"))))
+                .containsExactlyElementsOf(beforeColumns);
+        assertThat(indexes(jdbc).stream().filter(index -> !newTables.contains(index.get("TABLE_NAME"))))
+                .containsExactlyElementsOf(beforeIndexes);
+        var history = jdbc.queryForList(historySql);
+        assertThat(history).hasSize(beforeHistory.size() + 1);
+        assertThat(history.subList(0, beforeHistory.size())).isEqualTo(beforeHistory);
+        beforeRows.forEach((table, rows) -> assertThat(migrationRows(jdbc, table)).isEqualTo(rows));
+        assertPendingReviewProjection(source, false);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM inventory_item", Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM inventory_movement", Integer.class)).isZero();
+        assertThat(indexColumns(jdbc, "inventory_item", "idx_inventory_enabled_name"))
+                .containsExactly("enabled", "name", "id");
+        assertThat(indexColumns(jdbc, "inventory_movement", "idx_inventory_movement_ticket"))
+                .containsExactly("ticket_id", "completion_log_id");
+        assertThat(indexColumns(jdbc, "inventory_movement", "idx_inventory_movement_item_time"))
+                .containsExactly("item_id", "happened_at", "id");
+        assertThat(indexColumns(jdbc, "inventory_movement", "idx_inventory_movement_time"))
+                .containsExactly("happened_at", "id");
+        assertThat(indexColumns(jdbc, "inventory_movement", "idx_inventory_movement_origin"))
+                .containsExactly("original_movement_id");
+        verifyInventoryTransaction(source, jdbc);
+        beforeRows.forEach((table, rows) -> assertThat(migrationRows(jdbc, table)).isEqualTo(rows));
+    }
+
+    /** 用真实 InnoDB 履行余额和完工流水的同事务原子性、外键与唯一性。 */
+    private static void verifyInventoryTransaction(DriverManagerDataSource source, JdbcTemplate jdbc) {
+        var mapper = new InventoryMapper(jdbc);
+        var time = Timestamp.from(Instant.parse("2026-01-03T00:00:00Z"));
+        long sku = mapper.insertItem("MIGRATION20", "迁移验收备件", "测试规格", "件", 3, time);
+        assertThatThrownBy(() -> mapper.insertItem("MIGRATION20", "重复规格", "测试规格", "件", 0, time))
+                .isInstanceOf(DuplicateKeyException.class);
+        var tx = new TransactionTemplate(new DataSourceTransactionManager(source));
+        tx.executeWithoutResult(status -> {
+            var item = mapper.item(sku, true);
+            assertThat(mapper.updateBalance(item, 5, 0, time)).isTrue();
+            mapper.insertMovement(new InventoryMapper.Entry(item, "RECEIPT", "IN", 5, 5,
+                    601, time, "合成入库", null, null, null, "migration20-in", null));
+        });
+        tx.executeWithoutResult(status -> {
+            var item = mapper.item(sku, true);
+            assertThat(mapper.updateBalance(item, 3, 2, time)).isTrue();
+            mapper.insertMovement(new InventoryMapper.Entry(item, "COMPLETION_USE", "OUT", 2, 3,
+                    602, time, null, 61L, 71L, 0, null, null));
+            assertThat(mapper.usages(List.of(71L))).hasSize(1);
+            status.setRollbackOnly();
+        });
+        assertThat(mapper.item(sku, false).onHand()).isEqualTo(5);
+        assertThat(mapper.usages(List.of(71L))).isEmpty();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM inventory_movement", Integer.class)).isOne();
+        assertThatThrownBy(() -> mapper.insertMovement(new InventoryMapper.Entry(
+                mapper.item(sku, false), "COMPLETION_USE", "OUT", 2, 3, 602, time,
+                null, 61L, 9999L, 0, null, null))).isInstanceOf(DataAccessException.class);
+        tx.executeWithoutResult(status -> {
+            var item = mapper.item(sku, true);
+            assertThat(mapper.updateBalance(item, 3, 2, time)).isTrue();
+            mapper.insertMovement(new InventoryMapper.Entry(item, "COMPLETION_USE", "OUT", 2, 3,
+                    602, time, null, 61L, 71L, 0, null, null));
+        });
+        assertThat(mapper.item(sku, false).onHand()).isEqualTo(3);
+        assertThat(mapper.usages(List.of(71L))).extracting(InventoryMapper.Usage::quantity).containsExactly(2);
+        assertThatThrownBy(() -> mapper.insertMovement(new InventoryMapper.Entry(
+                mapper.item(sku, false), "COMPLETION_USE", "OUT", 1, 2, 602, time,
+                null, 61L, 71L, 0, null, null))).isInstanceOf(DuplicateKeyException.class);
+    }
+
     /** 调度日志及出箱使用联合主键，其余快照按 id 稳定读取。 */
     private static List<Map<String, Object>> migrationRows(JdbcTemplate jdbc, String table) {
         String key = switch (table) {
             case "dispatch_record" -> "ticket_id,ticket_version";
             case "dispatch_event" -> "event_key,receiver_user_id";
+            case "ticket_sla_escalation" -> "ticket_id";
             default -> "id";
         };
         return jdbc.queryForList("SELECT * FROM " + table + " ORDER BY " + key);

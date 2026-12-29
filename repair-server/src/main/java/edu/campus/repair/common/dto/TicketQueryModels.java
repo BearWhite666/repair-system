@@ -62,5 +62,6 @@ public final class TicketQueryModels {
 
     /** 公开事件；仅真实存在且有权限的完成资料才新增证据字段，旧记录形状保持。 */
     public record Event(String action, String fromStatus, String toStatus, Instant createdAt, String actorName, String remark,
-            @JsonInclude(JsonInclude.Include.NON_NULL) RepairEvidence repairEvidence) { }
+            @JsonInclude(JsonInclude.Include.NON_NULL) RepairEvidence repairEvidence,
+            @JsonInclude(JsonInclude.Include.NON_EMPTY) List<InventoryModels.MaterialView> materials) { }
 }

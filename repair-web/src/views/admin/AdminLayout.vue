@@ -75,6 +75,9 @@ const workspaceLinks = computed(() =>
           ? [{ name: 'admin-tickets', path: '/admin/tickets', label: '工单管理', icon: 'ph:clipboard-text' }]
           : []),
         { name: 'admin-dispatch', path: '/admin/dispatch', label: '调度安排', icon: 'ph:calendar-blank' },
+        ...(!simulation
+          ? [{ name: 'admin-inventory', path: '/admin/inventory', label: '库存管理', icon: 'ph:toolbox' }]
+          : []),
       ].filter((item) => canNavigate(item.name)),
 )
 const items = computed(() =>

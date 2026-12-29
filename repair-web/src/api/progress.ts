@@ -45,6 +45,7 @@ export interface Event {
   actorName: string
   remark?: string
   repairEvidence?: { note: string | null; photographs: TicketPhoto[] }
+  materials?: { name: string; spec: string; unit: string; quantity: number }[]
 }
 export interface Page {
   result: { items: Order[]; total: number; page: number; size: number }
