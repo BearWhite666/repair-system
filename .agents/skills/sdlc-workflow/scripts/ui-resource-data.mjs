@@ -294,6 +294,19 @@ export function componentOverviews(ctx, group, {query,status='formal'} = {}) {
   const rank=['exact-id','exact-name','name-or-id-fragment','group-summary-fragment']
   return rows.sort((a,b)=>rank.indexOf(a.value.match)-rank.indexOf(b.value.match)||assetOrder(a.asset,b.asset)).map(r=>r.value)
 }
+function markdownFact(ctx, ref, marker, line, number, warnMalformed = false) {
+  const match = line.trim().match(new RegExp('^<!--\\s*' + marker + ':\\s*(\\{.*\\})\\s*-->$'))
+  if (!match && !warnMalformed) return null
+  try {
+    const value = JSON.parse(match?.[1])
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error()
+    return {...value, source: {path: ref, line: number}}
+  } catch {
+    ctx.warn('invalid-metadata', ref, '无法读取 ' + marker + ' 第 ' + number + ' 行')
+    return null
+  }
+}
+
 export function markdownFacts(ctx, ref, marker) {
   const input = ctx.optional(ref)
   if (!input) return []
@@ -303,27 +316,86 @@ export function markdownFacts(ctx, ref, marker) {
     const ticks = line.match(/^\s*(\x60{3,}|~{3,})/)
     if (ticks) { if (!fence) fence = ticks[1]; else if (ticks[1][0] === fence[0] && ticks[1].length >= fence.length) fence = null; continue }
     if (fence) continue
-    const match = line.trim().match(new RegExp('^<!--\\s*' + marker + ':\\s*(\\{.*\\})\\s*-->$'))
-    if (!match) continue
-    try {
-      const value = JSON.parse(match[1])
-      if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error()
-      out.push({...value, source: {path: ref, line: idx + 1}})
-    } catch { ctx.warn('invalid-metadata', ref, '无法读取 ' + marker + ' 第 ' + (idx + 1) + ' 行') }
+    const fact = markdownFact(ctx, ref, marker, line, idx + 1)
+    if (fact) out.push(fact)
   }
   return out
 }
 
+function uiDesignFacts(ctx, ref) {
+  const input = ctx.optional(ref)
+  if (!input) return []
+  const lines = input.split(/\r?\n/), rows = []
+  let chapter = null, fence = null, inComment = false
+  const finish = end => {
+    if (!chapter?.declarations.length) return
+    const [{fact, inIntro}] = chapter.declarations
+    if (chapter.declarations.length !== 1 || !inIntro) {
+      ctx.warn('invalid-page-section', ref, '第 ' + chapter.line + ' 行页面章节应在小节前声明唯一的 ui-page')
+      for (const {fact} of chapter.declarations) if (fact) rows.push({fact, design:null})
+    } else if (fact) rows.push({fact, design:{
+      source:{path:ref,line:chapter.line}, title:chapter.title, bodyStart:fact.source.line, sections:chapter.sections, end,
+    }})
+  }
+  for (const [i, line] of lines.entries()) {
+    if (inComment) {
+      if (line.includes('-->')) inComment = false
+      continue
+    }
+    if (fence) {
+      const close = line.match(/^ {0,3}(\x60{3,}|~{3,})[ \t]*$/)
+      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null
+      continue
+    }
+    const open = line.match(/^ {0,3}(\x60{3,}|~{3,})(.*)$/)
+    if (open && (open[1][0] === '~' || !open[2].includes('\x60'))) {
+      fence = open[1]
+      continue
+    }
+    const heading = line.match(/^ {0,3}(#{1,6})(?:[ \t]+|$)(.*)$/)
+    if (heading) {
+      const level = heading[1].length
+      const title = heading[2].replace(/(?:^|[ \t]+)#+[ \t]*$/, '').trim()
+      if (level <= 2) {
+        finish(i)
+        chapter = level === 2 && title ? {line:i + 1, title, declarations:[], sections:[], inIntro:true} : null
+      } else if (chapter) {
+        chapter.inIntro = false
+        if (level === 3 && title) chapter.sections.push({title, index:i})
+      }
+    }
+    if (/^ {0,3}<!--[ \t]*ui-page(?=[: \t]|$)/.test(line)) {
+      const fact = markdownFact(ctx, ref, 'ui-page', line, i + 1, true)
+      if (chapter) chapter.declarations.push({fact, inIntro:chapter.inIntro})
+      else {
+        ctx.warn('invalid-page-section', ref, '第 ' + (i + 1) + ' 行 ui-page 未归入二级页面章节')
+        if (fact) rows.push({fact, design:null})
+      }
+    }
+    if (/^ {0,3}<!--/.test(line) && !line.includes('-->')) inComment = true
+  }
+  finish(lines.length)
+  return rows
+}
+
 function pageFacts(ctx) {
   const files = new Map()
-  for (const f of ctx.index.features ?? []) if (f.path) files.set(f.path, f.id)
-  for (const file of ctx.ui.pageSources ?? []) if (!files.has(file)) files.set(file, null)
+  for (const f of ctx.index.features ?? []) {
+    if (f.path) files.set(f.path, {feature:f.id, dedicated:false})
+    if (ctx.index.format === 'v2' && f.uiDesignPath) files.set(f.uiDesignPath, {feature:f.id, dedicated:true})
+  }
+  for (const file of ctx.ui.pageSources ?? []) if (!files.has(file)) files.set(file, {feature:null, dedicated:false})
   const facts = new Map()
-  for (const [ref, feature] of files) for (const row of markdownFacts(ctx, ref, 'ui-page')) {
-    const id = compact(row.id, 200)
-    if (!id) { ctx.warn('invalid-page', ref, '页面概要缺少 id'); continue }
-    if (facts.has(id)) { ctx.warn('duplicate-page', ref, '页面概要重复；省略冲突标识 ' + id); facts.set(id, null); continue }
-    facts.set(id, {...row, feature})
+  for (const [ref, {feature,dedicated}] of files) {
+    const rows = dedicated ? uiDesignFacts(ctx, ref) : markdownFacts(ctx, ref, 'ui-page').map(fact => ({fact, design:null}))
+    for (const {fact,design} of rows) {
+      const id = compact(fact.id, 200)
+      if (!id || (dedicated && id !== fact.id)) { ctx.warn('invalid-page', ref, '页面概要缺少有效的 id'); continue }
+      const prior = facts.get(id)
+      if (prior) ctx.warn('duplicate-page', ref, '页面概要重复；省略冲突标识 ' + id)
+      facts.set(id, {dedicated:dedicated || prior?.dedicated,
+        fact:prior || (dedicated && !design) ? null : {...fact,feature,design}})
+    }
   }
   return facts
 }
@@ -446,7 +518,7 @@ function vueRoutePages(ctx, source) {
   if (!input) return []
   const tools = packageTools(ctx, source), {ts} = tools
   if (!ts || (ctx.ui.framework && ctx.ui.framework.toLowerCase() !== 'vue')) {
-    ctx.warn('route-parser-unavailable', source, '此路由需要项目的 Vue/TypeScript 静态解析能力；只返回明确声明且能定位源码的页面')
+    ctx.warn('route-parser-unavailable', source, '此路由需要项目的 Vue/TypeScript 静态解析能力；目录以已登记的页面概要为准')
     return []
   }
   const ast = scriptSource(ts, source, input)
@@ -612,7 +684,7 @@ function pageRows(ctx) {
   if (ctx.pages) return ctx.pages
   const metadata = pageFacts(ctx), discovered = new Map()
   const routeSources = Array.isArray(ctx.ui.routeSources) ? ctx.ui.routeSources : []
-  if (!routeSources.length) ctx.warn('no-route-source', null, '索引没有定位路由源码；页面目录仅包含明确声明的源码资源')
+  if (!routeSources.length) ctx.warn('no-route-source', null, '索引没有定位路由源码；目录以已登记的页面概要为准')
   for (const source of routeSources) for (const page of vueRoutePages(ctx, source)) {
     const old = discovered.get(page.id)
     if (old && (old.path !== page.path || old.route !== page.route)) {
@@ -620,28 +692,31 @@ function pageRows(ctx) {
       discovered.set(page.id, {...old, path: null, evidence: null, role: null, ambiguous: true})
     } else if (!old) discovered.set(page.id, page)
   }
-  for (const [id, fact] of metadata) {
+  for (const [id, {fact,dedicated}] of metadata) {
     if (discovered.has(id) || !fact) continue
-    if (!fact.path) { ctx.warn('unverified-page', fact.source.path, '页面概要没有匹配到静态路由，且未提供明确源码：' + id); continue }
-    const body = ctx.optional(fact.path, {roots: uiRoots(ctx)})
-    if (body === null) continue
+    if (!fact.path && !dedicated) { ctx.warn('unverified-page', fact.source.path, '页面概要没有匹配到静态路由，且未提供明确源码：' + id); continue }
+    const roots = uiRoots(ctx)
+    const located = fact.path && (!dedicated || roots.length) && ctx.optional(fact.path, {roots}) !== null
+    if (!located && !dedicated) continue
     discovered.set(id, {
-      id, path: fact.path, route: null, evidence: null, title: null, role: null,
+      id, path: located ? fact.path : null, route: null, evidence: null, title: null, role: null,
     })
   }
   const referenceCounts=new Map()
   for (const p of discovered.values()) if(p.path) referenceCounts.set(p.path,(referenceCounts.get(p.path)||0)+1)
   const result = []
   for (const page of discovered.values()) {
-    let fact = metadata.get(page.id)
-    if (fact?.path && page.path && fact.path !== page.path) {
+    const entry = metadata.get(page.id)
+    let fact = entry?.fact
+    const pathConflict = fact?.path && page.path && fact.path !== page.path
+    if (pathConflict) {
       ctx.warn('page-metadata-conflict', fact.source.path, '页面概要源码与路由不一致：' + page.id)
-      fact = null
+      if (!entry.dedicated) fact = null
     }
     const scopeFeatures = (ctx.index.features || []).filter(f => page.path && f.ui?.sources?.includes(page.path))
     const featureIds = [...new Set([fact?.feature, ...scopeFeatures.map(f => f.id)].filter(Boolean))]
     const declared = scopeFeatures.filter(f => f.ui?.stage === 'accepted').map(f => f.id)
-    const role = page.role || normalizeRole(fact?.role)
+    const role = page.role || ((!entry?.dedicated || (page.path && !pathConflict)) ? normalizeRole(fact?.role) : null)
     if (page.role && fact?.role && normalizeRole(fact.role) !== page.role) ctx.warn('page-role-conflict', fact.source.path, '页面概要角色与静态路由用途不同：' + page.id)
     const fallback = !fact?.title && !page.title ? routeTitle(ctx,page) : null
     result.push({
@@ -658,6 +733,7 @@ function pageRows(ctx) {
       routeStatus: page.ambiguous ? 'ambiguous' : page.evidence ? 'static-route' : 'unverified-route',
       acceptanceStatus: declared.length ? 'recorded-unverified' : 'unknown',
       featureIds, declared, layouts:page.layouts||[], source: fact?.source || page.evidence || null, routeSource: page.evidence,
+      dedicated:entry?.dedicated, design:fact?.design,
     })
   }
   return ctx.pages = sortBy(result)
@@ -778,6 +854,8 @@ export function componentDetails(ctx, id, {limit = 20,status='formal'} = {}) {
 
 function pageAcceptance(ctx, page) {
   if (!page.path || !page.declared.length) return {status:'unknown', basis:null}
+  const verifiedRoute = page.routeStatus === 'static-route' ? page.route : null
+  const acceptedNames = new Set((page.dedicated ? [page.id,verifiedRoute] : [page.id,page.route,page.title]).filter(Boolean))
   let verified = null, stale = false
   for (const id of page.declared) {
     const feature = ctx.index.features.find(f => f.id === id)
@@ -790,9 +868,8 @@ function pageAcceptance(ctx, page) {
       const scope = validateManualRecord(ctx.root,feature,record)
       if (!scope.has(page.path)) continue
       // A matching fingerprint alone proves that this file was covered, not that this route/role was accepted.
-      const registeredNames = new Set([page.id,page.route,page.title].filter(Boolean))
-      const routeScope = record.scope.some(s => registeredNames.has(s.page) && page.role && normalizeRole(s.role) === page.role)
-      if (routeScope) return {status:'verified-accepted', basis:ref}
+      const pageScope = record.scope.some(s => acceptedNames.has(s.page) && page.role && normalizeRole(s.role) === page.role)
+      if (pageScope) return {status:'verified-accepted', basis:ref}
       verified = {status:'verified-feature-source-only',basis:ref}
     } catch {
       stale = true
@@ -801,7 +878,7 @@ function pageAcceptance(ctx, page) {
   return verified || (stale ? {status:'recorded-stale-or-invalid',basis:null} : {status:'recorded-unverified',basis:null})
 }
 
-function pageDesignSections(ctx, page, resources, limit) {
+function legacyPageDesignSections(ctx, page, resources, limit) {
   const found=[]
   for(const ref of resources) {
     const input=ctx.optional(ref.path)
@@ -836,11 +913,29 @@ function pageDesignSections(ctx, page, resources, limit) {
   return found
 }
 
+function uiPageSections(ctx, design, limit) {
+  if (!design) return {designSource:null, designSections:[], omittedDesignSections:0}
+  const {source,title,bodyStart,sections,end} = design
+  const lines = ctx.read(source.path).split(/\r?\n/)
+  const ranges = sections.map(({title,index}, i) => ({title,line:index+1,start:index+1,end:sections[i+1]?.index ?? end}))
+  const introEnd = sections[0]?.index ?? end
+  if (lines.slice(bodyStart,introEnd).some(line => line.trim())) {
+    ranges.unshift({title,line:source.line,start:bodyStart,end:introEnd})
+  }
+  const designSections = ranges.slice(0,limit).map(({title,line,start,end}) => {
+    let first = start, last = end
+    while (first < last && !lines[first].trim()) first++
+    while (last > first && !lines[last-1].trim()) last--
+    return {path:source.path, line, title, content:lines.slice(first,last).join('\n')}
+  })
+  return {designSource:source, designSections, omittedDesignSections:Math.max(0,ranges.length-limit)}
+}
+
 export function pageDetails(ctx, id, {limit = 20} = {}) {
   const page = pageRows(ctx).find(p => p.id === id)
   if (!page) throw new ResourceError('not-found','未定位到指定页面：' + id)
-  const {declared,layouts,...details} = page
-  const components = componentRows(ctx).filter(c => !deprecated(c))
+  const {declared,layouts,dedicated,design,...details} = page
+  const components = page.path ? componentRows(ctx).filter(c => !deprecated(c)) : []
   const evidence = page.path ? vueTemplateEvidence(ctx,page.path) : null
   const used = []
   if (page.path) for (const c of components) {
@@ -857,8 +952,8 @@ export function pageDetails(ctx, id, {limit = 20} = {}) {
   const acceptance = pageAcceptance(ctx,page)
   return {...details, acceptanceStatus:acceptance.status, acceptanceBasis:acceptance.basis,
     layoutSource:page.source, routeLayouts:layouts.slice(0,limit), omittedRouteLayouts:Math.max(0,layouts.length-limit),
-    designSections:pageDesignSections(ctx,page,featureResources.slice(0,limit),Math.min(limit,6)),
-    componentEvidence:evidence?'static-vue-template':'declared-only',
+    ...(dedicated ? uiPageSections(ctx,design,limit) : {designSections:legacyPageDesignSections(ctx,page,featureResources.slice(0,limit),Math.min(limit,6))}),
+    componentEvidence:evidence?'static-vue-template':dedicated&&!page.path?'unknown':'declared-only',
     components:used.slice(0,limit), totalComponents:used.length, omittedComponents:Math.max(0,used.length-limit),
     featureResources:featureResources.slice(0,limit), omittedFeatureResources:Math.max(0,featureResources.length-limit)}
 }

@@ -3,10 +3,12 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import {createHash} from 'node:crypto'
 import {runCatalog} from './resource-catalog.mjs'
 import {runUIResourceSearch} from './ui-resource-search.mjs'
 import {checkedPath, resourceContext} from './ui-resource-data.mjs'
 import {tokenGroups} from './ui-token-resources.mjs'
+import {searchBusinessResources} from './business-resource-search.mjs'
 
 const home='.BearWhite/sdlc-workflow/'
 function fixture(t,{mode='present'}={}) {
@@ -72,6 +74,7 @@ test('global business locator returns design entrance and immediate dependency w
   const detail=f.catalog('--domain','business','--feature','orders')
   assert.deepEqual(detail.dependsOn,['other'])
   assert.equal(detail.ui.pageCatalog.at(-1),'orders')
+  assert.ok(!Object.hasOwn(detail.ui,'uiDesignPath'))
   assert.ok(!JSON.stringify(detail).includes('intentionally'))
 })
 test('component catalog first emits group counts, expands only a selected group with pagination',t=>{
@@ -222,6 +225,209 @@ test('page categories are optional project-defined metadata, and filter the over
   assert.equal(detail.groupSource.path,design)
   assert.equal(detail.path,'web/Orders.svelte')
   assert.equal(detail.acceptanceStatus,'unknown')
+})
+
+test('dedicated UI design is located by exact page ID even for same-name pages sharing source',t=>{
+  const f=fixture(t)
+  const business=home+'build/archive/orders/功能设计.md', uiDesignPath=home+'design/orders/UI设计.md'
+  f.write(business,'# Orders\n## 页面布局\nBusiness design text belongs to the business resource.')
+  const lines=[
+    '# Orders UI',
+    '## Orders',
+    '<!-- ui-page: {"id":"orders-list","title":"Orders","path":"web/Main.svelte","summary":"List orders","category":"列表管理"} -->',
+    '',
+    '### 用户任务与操作路径',
+    'Open the list.  ',
+    '    Preserve this indentation.',
+    '#### Keep nested headings',
+    '\x60\x60\x60\x60md',
+    '## Fenced example',
+    '\x60\x60\x60\x60md',
+    '<!-- ui-page: {"id":"fake-example","path":"web/Main.svelte"} -->',
+    '### Fenced subheading',
+    '\x60\x60\x60\x60',
+    '',
+    '### 交互与状态 ###',
+    'Keep the search when returning.',
+    '## Orders',
+    '<!-- ui-page: {"id":"orders-review","title":"Orders","path":"web/Main.svelte","summary":"Review individual orders","category":"列表管理"} -->',
+    '### 用户任务与操作路径',
+    'Review a selected order.',
+    '# Notes',
+    'Unrelated end matter.',
+  ]
+  f.write(uiDesignPath,lines.join('\r\n'))
+  f.index.legacyUiBaseline='a'.repeat(40)
+  f.index.features.push({id:'orders',title:'Orders',status:'legacy',path:business,uiDesignPath,history:[],dependsOn:[],ui:{stage:'design',sources:['web/Main.svelte']}})
+  f.setIndex()
+
+  const list=f.ui('--kind','page','--group','列表管理','--feature','orders')
+  assert.deepEqual(list.items.map(({id,summary})=>({id,summary})),[
+    {id:'orders-list',summary:'List orders'}, {id:'orders-review',summary:'Review individual orders'},
+  ])
+  assert.ok(list.items.every(item=>!Object.hasOwn(item,'path')&&!Object.hasOwn(item,'designSections')))
+
+  const details=f.detail('page','orders-list').item
+  assert.deepEqual(details.designSource,{path:uiDesignPath,line:2})
+  assert.deepEqual(details.summaryEvidence,{path:uiDesignPath,line:3,status:'page-design'})
+  assert.deepEqual(details.designSections,[
+    {path:uiDesignPath,line:5,title:'用户任务与操作路径',content:lines.slice(5,14).join('\n')},
+    {path:uiDesignPath,line:16,title:'交互与状态',content:'Keep the search when returning.'},
+  ])
+  assert.equal(details.omittedDesignSections,0)
+  assert.equal(f.detail('page','orders-list','--limit','1').item.omittedDesignSections,1)
+  assert.equal(details.path,'web/Main.svelte')
+  assert.equal(details.components.find(c=>c.id==='Table').match.status,'declared-unverified')
+  assert.deepEqual(details.featureResources,[{id:'orders',path:business}])
+  const sibling=f.detail('page','orders-review').item
+  assert.equal(sibling.designSource.line,18)
+  assert.deepEqual(sibling.designSections,[{path:uiDesignPath,line:20,title:'用户任务与操作路径',content:'Review a selected order.'}])
+  const legacy=f.detail('page','orders').item
+  assert.deepEqual(legacy.featureIds,['orders'])
+  assert.ok(legacy.designSections.every(section=>section.path===business))
+  assert.ok(!Object.hasOwn(legacy,'designSource'))
+  assert.throws(()=>f.detail('page','Orders'),{code:'not-found'})
+  assert.throws(()=>f.detail('page','fake-example'),{code:'not-found'})
+
+  const businessDetail=searchBusinessResources(f.root,{feature:'orders',resource:'design'}).result
+  assert.deepEqual(businessDetail.sources.map(source=>source.path),[business])
+  const feature=f.catalog('--domain','business','--feature','orders')
+  assert.deepEqual(feature.resources,[{type:'detail',path:business}])
+  assert.equal(feature.ui.uiDesignPath,uiDesignPath)
+  assert.ok(!JSON.stringify(f.catalog('--domain','business','--list')).includes(uiDesignPath))
+})
+
+test('planned and summary-only UI pages remain discoverable without implementation evidence',t=>{
+  const f=fixture(t)
+  const uiDesignPath=home+'design/next/UI设计.md'
+  f.write(uiDesignPath,[
+    '# Next UI',
+    '## Planned',
+    '<!-- ui-page: {"id":"next-list","title":"Planned","summary":"List next tasks","path":"web/Pending.vue","category":"列表管理","role":"admin","route":"/guessed","routeGuard":"development-only","components":["Table"],"acceptanceStatus":"verified-accepted"} -->',
+    '### 复用资源',
+    'Plan to reuse Table.',
+    '## Summary only',
+    '<!-- ui-page: {"id":"next-summary","title":"Summary only","summary":"A recorded overview","category":"列表管理"} -->',
+    '',
+  ].join('\n'))
+  f.index.features.push({id:'next',title:'Next',status:'planned',path:null,uiDesignPath,history:[],dependsOn:[],ui:{stage:'accepted',sources:['web/Pending.vue']}})
+  f.setIndex()
+
+  const list=f.ui('--kind','page','--group','列表管理','--feature','next')
+  assert.deepEqual(list.items.map(p=>p.id),['next-list','next-summary'])
+  assert.ok(list.warnings.some(w=>w.code==='missing-source'&&w.source==='web/Pending.vue'))
+  const planned=f.detail('page','next-list').item
+  assert.deepEqual(planned.designSections,[{path:uiDesignPath,line:4,title:'复用资源',content:'Plan to reuse Table.'}])
+  assert.deepEqual(planned.featureIds,['next'])
+  assert.equal(planned.path,null)
+  assert.equal(planned.route,null)
+  assert.equal(planned.role,null)
+  assert.equal(planned.roleBasis,'unknown')
+  assert.equal(planned.routeGuard,'unknown')
+  assert.equal(planned.routeSource,null)
+  assert.equal(planned.acceptanceStatus,'unknown')
+  assert.equal(planned.acceptanceBasis,null)
+  assert.equal(planned.componentEvidence,'unknown')
+  assert.deepEqual(planned.components,[])
+  const summary=f.detail('page','next-summary').item
+  assert.deepEqual(summary.designSource,{path:uiDesignPath,line:6})
+  assert.deepEqual(summary.designSections,[])
+
+  f.index.ui=null
+  f.setIndex()
+  assert.equal(f.detail('page','next-list').mode,'undesignated')
+  assert.equal(f.detail('page','next-list').item.designSource.path,uiDesignPath)
+  assert.equal(f.ui('--kind','component').status,'ui-undetermined')
+})
+
+test('a shared source and identical design title and role do not transfer historical page acceptance',t=>{
+  const f=fixture(t)
+  const dir=home+'design/orders/', uiDesignPath=dir+'UI设计.md', acceptanceBasis=dir+'验收记录.json'
+  const source='web/Main.vue', body='<template><main>Existing view</main></template>'
+  const declaration=(id,role)=>'<!-- ui-page: '+JSON.stringify({id,title:'Orders',path:source,role})+' -->'
+  f.write(source,body)
+  f.write('pages.md',['# Legacy pages',declaration('orders-old','worker')].join('\n'))
+  f.write(dir+'详细设计.md','# Orders')
+  f.write(uiDesignPath,['# Orders UI','## New orders page',declaration('orders-new','worker'),'### Interaction','Proposed flow.',
+    '## Role to determine',declaration('orders-no-role')].join('\n'))
+  f.index.features.push({id:'orders',title:'Orders',status:'design',path:dir+'详细设计.md',uiDesignPath,history:[],dependsOn:[],
+    ui:{stage:'accepted',sources:[source]}})
+  f.setIndex()
+  const record={version:3,feature:'orders',scope:[{page:'Orders',role:'维修工',action:'Inspect existing orders'}],
+    experience:{version:'fixture',sources:[{path:source,sha256:createHash('sha256').update(body).digest('hex')}]},
+    confirmation:{messageRef:'chatgpt://rooms/fixture-room/messages/fixture-owner-message',quote:'本次修改验收通过',at:'2025-02-01T09:00:00+08:00',decision:'accepted'},
+    unresolved:[]}
+  f.write(acceptanceBasis,JSON.stringify(record))
+
+  assert.equal(f.detail('page','orders-old').item.acceptanceStatus,'verified-accepted')
+  const planned=f.detail('page','orders-new').item
+  assert.equal(planned.path,source)
+  assert.equal(planned.routeStatus,'unverified-route')
+  assert.equal(planned.roleBasis,'page-design')
+  assert.equal(planned.acceptanceStatus,'verified-feature-source-only')
+  assert.equal(planned.acceptanceBasis,acceptanceBasis)
+  record.scope[0].page='orders-new'
+  f.write(acceptanceBasis,JSON.stringify(record))
+  assert.equal(f.detail('page','orders-new').item.acceptanceStatus,'verified-accepted')
+  record.scope[0].role='管理员'
+  f.write(acceptanceBasis,JSON.stringify(record))
+  assert.equal(f.detail('page','orders-new').item.acceptanceStatus,'verified-feature-source-only')
+  record.scope[0].page='orders-no-role'
+  f.write(acceptanceBasis,JSON.stringify(record))
+  const unknownRole=f.detail('page','orders-no-role').item
+  assert.equal(unknownRole.role,null)
+  assert.equal(unknownRole.acceptanceStatus,'verified-feature-source-only')
+  assert.equal(unknownRole.acceptanceBasis,acceptanceBasis)
+})
+
+test('page text after its overview is kept before or without titled subsections',t=>{
+  const f=fixture(t)
+  const uiDesignPath=home+'design/next/UI设计.md'
+  const declaration=id=>'<!-- ui-page: '+JSON.stringify({id,title:id,summary:'A recorded overview'})+' -->'
+  f.write(uiDesignPath,[
+    '# Feature UI','Shared preface',
+    '## With subsection', 'Before declaration', declaration('with-subsection'), '', '    Indented opening', 'A second line.  ', '',
+    '### Interaction', 'A titled subsection.',
+    '## Without subsection', declaration('without-subsection'), 'The only page text.', '    Retain indentation.',
+    '## Overview only', declaration('overview-only'), '',
+  ].join('\n'))
+  f.index.features.push({id:'next',title:'Next',status:'planned',path:null,uiDesignPath,history:[],dependsOn:[]})
+  f.setIndex()
+
+  const intro=f.detail('page','with-subsection').item
+  assert.deepEqual(intro.designSections,[
+    {path:uiDesignPath,line:3,title:'With subsection',content:'    Indented opening\nA second line.  '},
+    {path:uiDesignPath,line:10,title:'Interaction',content:'A titled subsection.'},
+  ])
+  assert.equal(f.detail('page','with-subsection','--limit','1').item.omittedDesignSections,1)
+  assert.deepEqual(f.detail('page','without-subsection').item.designSections,[
+    {path:uiDesignPath,line:12,title:'Without subsection',content:'The only page text.\n    Retain indentation.'},
+  ])
+  assert.deepEqual(f.detail('page','overview-only').item.designSections,[])
+})
+
+test('invalid or conflicting dedicated page declarations do not supply page chapters',t=>{
+  const f=fixture(t)
+  const uiDesignPath=home+'design/next/UI设计.md'
+  const fact=id=>`<!-- ui-page: {"id":"${id}","title":"${id}","path":"web/Main.svelte","category":"列表管理"} -->`
+  f.write('pages.md',['# Legacy',fact('duplicate'),fact('unmigrated')].join('\n'))
+  f.write(uiDesignPath,[
+    '# Next UI',fact('outside'),
+    '## Duplicate',fact('duplicate'),'### Interaction','Conflicting metadata.',
+    '## Duplicate in one section',fact('one'),fact('two'),'### Interaction','Unclear page.',
+    '## Late declaration','### Interaction',fact('late'),
+    '## Malformed','<!-- ui-page: {"id":"bad",} -->',
+    '## Valid','<!--','## Hidden comment',fact('hidden'),'-->',fact('valid'),
+    '### Interaction','~~~md','## Fake chapter','~~~','Correct details.',
+  ].join('\n'))
+  f.index.features.push({id:'next',title:'Next',status:'planned',path:null,uiDesignPath,history:[],dependsOn:[]})
+  f.setIndex()
+
+  const list=f.ui('--kind','page','--group','列表管理')
+  assert.deepEqual(list.items.map(p=>p.id),['unmigrated','valid'])
+  for(const id of ['outside','duplicate','one','two','late','bad','hidden']) assert.throws(()=>f.detail('page',id),{code:'not-found'})
+  for(const code of ['duplicate-page','invalid-metadata','invalid-page-section']) assert.ok(list.warnings.some(w=>w.code===code))
+  assert.equal(f.detail('page','valid').item.designSections[0].content,'~~~md\n## Fake chapter\n~~~\nCorrect details.')
 })
 
 const candidateHead='| ID | 名称 | 分类 | 职责 | 源码路径 | 定位锚点 | 实际使用位置 | 规范引用 |'

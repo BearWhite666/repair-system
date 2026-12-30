@@ -7,7 +7,7 @@
 - 当前项目使用的 CSS 方案为：Tailwind CSS
 - 本项目的设计规范资产位于：`.BearWhite/sdlc-workflow/ui/design.md`
 - 本项目的 CSS 配置文件位于：`repair-web/tailwind.config.ts`（与 `repair-web/src/styles/tokens.css`）
-- 页面级布局决策写在对应功能的详细设计，`design.md` 只写项目级 Token、组件规范与全局布局规则
+- 页面布局、操作路径与交互写在 `feature-index.json` 的 `uiDesignPath` 指向的功能 UI 设计文档；旧资料中有关功能设计 §3.1 的布局指引以现行 `uiDesignPath` 为准。`ui/design.md` 维护项目级 Token、组件规范与全局布局规则。
 - 图标只能来自上述图标方案；严禁使用 Emoji 作为图标，严禁自行切换图标方案
 - UI 代码必须同时遵守 UI 底线规范与本项目 `design.md` 的 Token 体系
 
@@ -27,7 +27,7 @@
 - 系统架构是当前快照，仅在跨模块职责、边界、部署、共享接口/数据契约变化时更新相应章节；公开接口、表和测试计划维持现有入口。功能设计引用公共契约，不同步手抄多份正文。
 - 用户真实体验决定界面是否通过；静态复用与 Token 约束继续执行。正式组件、候选组件及正式/候选 Token 表由索引 ui 路径唯一定位；`docs/pending-specs/` 仍只保留已有候选规范资料，不代替资源生命周期登记。用户同意设计不等于已验收。
 - 在仓库根执行 `node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --summary`，查看完整缺口和警告。CI/诊断需要机器结果时改用 `--json`。需要测试条目时用 `node .agents/skills/sdlc-workflow/scripts/business-resource-search.mjs --feature <id> --resource tests --id <TC-ID>`。
-- 查资源先运行 `node .agents/skills/sdlc-workflow/scripts/resource-catalog.mjs --domain business --list` 选功能 ID；已知道 ID 时用 `--domain business --feature <ID>` 取文件入口。查界面先用 `node .agents/skills/sdlc-workflow/scripts/resource-catalog.mjs --domain ui --kind page` 看简介，可直接加 `--group <类别>` 筛选、或选用 `--groups` 查看分类统计；再按路由 ID 查询页面详情。组件和 Token 按实际需要直接查正式类别（`--status formal`），无适用项才查同类别候选（`--status candidate`）；两表不匹配时才首次真实实现并登记候选。确认另一个实际使用场景同职责／同语义后，复用或抽离并在同一变更迁入正式表，移出候选；不按查询次数晋升、不复制 Token 值。正式 Token 索引在全局 `.BearWhite/sdlc-workflow/ui/design.md` 内；晋升时同步增量维护该文档中对应的组件职责或 Token 语义规范，首次候选不修改正式规范，登记表只提供检索元数据。明确的小修直接定位源码，不固定全量检索，详见[资源检索设计](.BearWhite/sdlc-workflow/design/sdlc-workflow/详细设计.md)。
+- 业务上下文不足且功能 ID 未知时，用 `node .agents/skills/sdlc-workflow/scripts/resource-catalog.mjs --domain business --list` 选功能。已知 ID 时可用 `node .agents/skills/sdlc-workflow/scripts/business-resource-search.mjs --feature <ID> --resource <类型>` 直接查所需资源，仅需文件入口时用目录的 `--domain business --feature <ID>`。需要挑选参考页面时，用 `node .agents/skills/sdlc-workflow/scripts/resource-catalog.mjs --domain ui --kind page` 看简介，可加 `--group <类别>` 筛选或用 `--groups` 看分类统计。已知页面 ID 时可直接查详情，例如 `node .agents/skills/sdlc-workflow/scripts/ui-resource-search.mjs --kind page --id admin-users`，读取该页设计小节及源码中的路由、组件关系。组件和 Token 按实际需要直接查正式类别（`--status formal`），无适用项才查同类别候选（`--status candidate`）；两表不匹配时才首次真实实现并登记候选。确认另一个实际使用场景同职责／同语义后，复用或抽离并在同一变更迁入正式表，移出候选；不按查询次数晋升、不复制 Token 值。正式 Token 索引在全局 `.BearWhite/sdlc-workflow/ui/design.md` 内；晋升时同步增量维护该文档中对应的组件职责或 Token 语义规范，首次候选不修改正式规范，登记表只提供检索元数据。明确的小修直接定位源码，不固定全量检索，详见[资源检索设计](.BearWhite/sdlc-workflow/design/sdlc-workflow/详细设计.md)。
 - 任务收尾只清理本轮无后续用途、无人引用的临时输出。不要删除正式证据、待验收记录、已登记组件、历史归档、数据库备份或他人文件。
 
 ## CI 与静态检查

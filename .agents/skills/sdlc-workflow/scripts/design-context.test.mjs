@@ -189,6 +189,39 @@ test('V2 索引登记全局文档与功能，并保持旧校验器的相对路�
   assert.match(res.result.sources[0].fragments[0].text,/需求正文/);
 });
 
+test('V2 的独立 UI 设计允许计划功能目录，同时校验本功能路径和未登记的业务设计',t=>{
+  const w=temp(t), uiDoc='design/a/UI设计.md', uiDesignPath=repo(uiDoc);
+  w.write(uiDoc,'# UI design');
+  w.write('design/b/UI设计.md','# Other UI design');
+  const a=feat('a','planned',{uiDesignPath}),b=feat('b','planned',{uiDesignPath:repo('design/b/UI设计.md')});
+  indexV2(w,[a,b]);
+  assert.deepEqual(readResourceIndex(w.root).issues,[]);
+  assert.equal(readDesignIndex(w.base).features[0].path,null);
+  assert.equal(readResourceIndex(w.root).features[0].uiDesignPath,uiDesignPath);
+  for(const ref of [uiDoc,'../UI设计.md',path.join(w.base,uiDoc),b.uiDesignPath,repo('design/a/../a/UI设计.md'),null]) {
+    indexV2(w,[{...a,uiDesignPath:ref},b]);
+    assert.match(readResourceIndex(w.root).issues.join('\n'),/a：uiDesignPath/);
+  }
+  indexV2(w,[feat('a'),b]);
+  assert.match(readResourceIndex(w.root).issues.join('\n'),/a：存在未登记的当前设计目录/);
+  indexV2(w,[a,b]);
+  fs.unlinkSync(path.join(w.base,uiDoc));
+  assert.match(readResourceIndex(w.root).issues.join('\n'),/a：uiDesignPath/);
+  w.write(uiDoc,'# UI design');
+  w.write(designPath('a'),'# Unregistered business design');
+  assert.match(readResourceIndex(w.root).issues.join('\n'),/a：存在未登记的当前设计目录/);
+  indexV2(w,[feat('a','design',{path:repo(designPath('a')),uiDesignPath}),b]);
+  assert.deepEqual(readResourceIndex(w.root).issues,[]);
+});
+
+test('V2 的独立 UI 设计拒绝把其他目录链接为本功能文档',t=>{
+  const w=temp(t);
+  w.write('design/b/UI设计.md','# Other UI design');
+  fs.symlinkSync(path.join(w.base,'design','b'),path.join(w.base,'design','a'),'junction');
+  indexV2(w,[feat('a','planned',{uiDesignPath:repo('design/a/UI设计.md')}),feat('b','planned',{uiDesignPath:repo('design/b/UI设计.md')})]);
+  assert.match(readResourceIndex(w.root).issues.join('\n'),/a：uiDesignPath/);
+});
+
 test('新旧索引冲突不自动任选，坏索引和越界路径不退回旧模式',t=>{
   const w=temp(t);
   w.write(designPath('a'),'# Current');

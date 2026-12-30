@@ -43,11 +43,12 @@ function businessCatalog(ctx,args) {
     if(typeof p==='string')references.push({type:'history',path:p})
     else if(typeof p?.path==='string')references.push({type:'history',path:p.path})
   }
-  const hasUI=uiMode(ctx)
+  const hasUI=uiMode(ctx,{pages:!!found.uiDesignPath})
   return {...common,feature:{id:found.id,title:found.title,summary:short(found.summary),designStatus:found.status||null},
     resources:references.slice(0,args.limit),omittedResources:Math.max(0,references.length-args.limit),
     dependsOn:deps.slice(0,args.limit),omittedDependencies:Math.max(0,deps.length-args.limit),
     ui:{mode:hasUI,design:ctx.ui.design||null,assets:ctx.ui.assets||null,
+      ...(ctx.index.format==='v2' && found.uiDesignPath?{uiDesignPath:found.uiDesignPath}:{}),
       pageCatalog:hasUI==='none'||hasUI==='unknown'?null:['--domain','ui','--kind','page','--feature',found.id]},
     ...warningFields(ctx)}
 }
@@ -65,7 +66,7 @@ function uiCatalog(ctx,args) {
   if(!['formal','candidate'].includes(status))throw new ResourceError('invalid-args','--status 必须为 formal 或 candidate')
   const lifecycle=['component','token'].includes(kind)
   const registry=kind==='component'?(status==='candidate'?ctx.ui.componentCandidates:ctx.ui.assets):(status==='candidate'?ctx.ui.tokenCandidates:ctx.ui.tokenAssets)
-  const mode=uiMode(ctx)
+  const mode=uiMode(ctx,{pages:kind==='page'})
   const common={domain:'ui',kind,mode,indexFormat:ctx.index.format,index:ctx.index.indexFile||null,...(lifecycle?{resourceStatus:status,registryStatus:registry?'configured':status==='candidate'?'not-configured':'legacy'}:{})}
   if(mode==='none' || mode==='unknown') return {...common,status:mode==='none'?'no-ui':'ui-undetermined',level:null,...pageResults([],args.limit,args.offset),...warningFields(ctx)}
   let list,level='entries'

@@ -245,6 +245,11 @@
             }
           ]
         },
+        "uiDesignPath": {
+          "$ref": "#/$defs/ref",
+          "pattern": "^\\.BearWhite/sdlc-workflow/design/[a-z0-9]+(?:-[a-z0-9]+)*/UI设计\\.md$",
+          "description": "已建立的功能 UI 设计文档，路径相对仓库根，目录名与该功能 ID 一致。"
+        },
         "history": {
           "type": "array",
           "uniqueItems": true,

@@ -38,7 +38,12 @@ export const pageResults=(items,limit,offset)=>({
   items:items.slice(offset,offset+limit),
   pagination:{offset,limit,total:items.length,nextOffset:offset+limit<items.length?offset+limit:null},
 })
-export const uiMode=ctx=>ctx.ui.mode||((ctx.ui.design||ctx.ui.assets||ctx.ui.componentCandidates||ctx.ui.tokenAssets||ctx.ui.tokenCandidates||ctx.ui.sourceRoots?.length||ctx.ui.tokenSources?.length||ctx.ui.routeSources?.length)?'undesignated':'unknown')
+export function uiMode(ctx,{pages=false}={}) {
+  const hasPageDesign=pages && ctx.index.format==='v2' && ctx.index.features?.some(f=>f.uiDesignPath)
+  const ui=ctx.ui
+  return ui.mode||((hasPageDesign||ui.design||ui.assets||ui.componentCandidates||ui.tokenAssets||ui.tokenCandidates||
+    ui.sourceRoots?.length||ui.tokenSources?.length||ui.routeSources?.length)?'undesignated':'unknown')
+}
 export const warningFields=ctx=>({warnings:ctx.warnings, omittedWarnings:ctx.omittedWarnings})
 export function outputRun(fn) {
   try {
