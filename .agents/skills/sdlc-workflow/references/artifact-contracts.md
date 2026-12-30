@@ -15,7 +15,7 @@
 
 ## 项目资源索引
 
-`feature-index.json` 是导航文件，不复制正文或元数据全集。路径均相对仓库根（含功能 `path` 与 `history`）。`businessResources` 登记真实存在的 `requirements/architecture/api/data/tests/state` 文档；`ui` 登记有无界面、设计规范、资产及源码、路由和 Token 入口；`features` 保持现行与历史映射、依赖和验收范围，可加简短 `summary`、`keywords`。按同名 schema 校对和索引一起提交真实文档；尚未创建的文档不填假路径。
+`feature-index.json` 是导航文件，不复制正文或元数据全集。路径均相对仓库根（含功能 `path` 与 `history`）。`businessResources` 登记真实存在的 `requirements/architecture/api/data/tests/state` 文档；`ui` 登记有无界面、设计规范、正式组件资产 `assets`、源码、路由和 Token 入口；启用正式/候选生命周期时增加可选的 `componentCandidates/tokenAssets/tokenCandidates`，指向实际登记表（见[资产规范](ui-engineering/asset-sop.md)），不复制条目或 Token 数值。正式 Token 语义表可直接位于全局 `ui.design` 文档，`tokenAssets` 指向同一路径；候选表保持独立。`features` 保持现行与历史映射、依赖和验收范围，可加简短 `summary`、`keywords`。按同名 schema 校对和索引一起提交真实文档；尚未创建的文档不填假路径。
 
 同一工作区只留一个权威索引。旧 `design/index.json`（schema 1）只读兼容；迁移时转换相对路径、保留旧记录原始字节，在同一改动中用 `feature-index.json`（schema 2）替换它。两文件同时存在、索引缺失或损坏都要核对，不能自动降级。旧 `sdlc-context.mjs` 可继续用，新调用用 `business-resource-search.mjs`，两者共用实现。
 
@@ -33,7 +33,7 @@
 
 ## 既有项目不大搬家
 
-- 首次登记来源，保留所有历史位置和原编号。索引根 `schemaVersion: 1`、`features`；每项列 `id/title/status/path/history/dependsOn`。路径相对工作流根，源码的相对基准按 UI 协议。新项目无冻结证据不虚构历史基线；已有旧 UI 证据按其原提交登记 `legacyUiBaseline`。
+- 首次登记来源，保留所有历史位置和原编号。索引根 `schemaVersion: 2`、`features`；每项列 `id/title/status/path/history/dependsOn`。所有路径相对项目根。旧 schema 1 按原相对路径规则兼容。新项目无冻结证据不虚构历史基线；已有旧 UI 证据按其原提交登记 `legacyUiBaseline`。
 - `legacy` 指向原有功能设计；`planned` 的 path 为 null，表示尚无此功能独立设计，不推断系统里一行实现都没有。`design` 指向 `design/<id>/详细设计.md`；`ui: null` 表示核实本次无界面影响，否则按 UI 协议登记影响源码与状态。
 - 只有实际修改旧功能时才核对其旧设计、之后的增量合同、现行代码/迁移与验收记录。把**本次已核实的当前行为**写进相应功能设计，保留历史索引。文档、代码和用户决定不一致时标明各自版本、差异及待决点，不能把旧假设冒充现状。
 - 新版不新建 `build/` 或 `archive/`，不搬移或改写 `build/archive/**`。详细设计、测试报告、适用的验收记录直接放在功能目录；同名设计随修改演进，版本由 Git 保存。未触及的旧功能就近引用。纯样式小修无需抄写不相关设计、重建历史证据或改写系统架构。

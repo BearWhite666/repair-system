@@ -38,7 +38,7 @@ export const pageResults=(items,limit,offset)=>({
   items:items.slice(offset,offset+limit),
   pagination:{offset,limit,total:items.length,nextOffset:offset+limit<items.length?offset+limit:null},
 })
-export const uiMode=ctx=>ctx.ui.mode||((ctx.ui.design||ctx.ui.assets||ctx.ui.sourceRoots?.length||ctx.ui.tokenSources?.length||ctx.ui.routeSources?.length)?'undesignated':'unknown')
+export const uiMode=ctx=>ctx.ui.mode||((ctx.ui.design||ctx.ui.assets||ctx.ui.componentCandidates||ctx.ui.tokenAssets||ctx.ui.tokenCandidates||ctx.ui.sourceRoots?.length||ctx.ui.tokenSources?.length||ctx.ui.routeSources?.length)?'undesignated':'unknown')
 export const warningFields=ctx=>({warnings:ctx.warnings, omittedWarnings:ctx.omittedWarnings})
 export function outputRun(fn) {
   try {

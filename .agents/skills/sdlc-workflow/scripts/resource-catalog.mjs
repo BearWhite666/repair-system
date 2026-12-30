@@ -6,14 +6,14 @@ import {isMain,parseCLI,searchContext,pageResults,uiMode,warningFields,outputRun
 const flags={
   '--root':'value','--domain':'value','--kind':'value','--role':'value','--feature':'value',
   '--group':'value','--subgroup':'value','--query':'value','--limit':'value','--offset':'value',
-  '--groups':'flag','--list':'flag','--help':'flag',
+  '--groups':'flag','--list':'flag','--help':'flag','--status':'value',
 }
 const commands=[
   'resource-catalog.mjs --root . --domain business --list',
   'resource-catalog.mjs --root . --domain business --feature <feature-id>',
   'resource-catalog.mjs --root . --domain ui --kind page [--groups | --group <category>] [--role <role>] [--feature <feature-id>]',
-  'resource-catalog.mjs --root . --domain ui --kind component [--groups | --group <category> [--query <text>] | --query <name-fragment>]',
-  'resource-catalog.mjs --root . --domain ui --kind token [--groups | --group <category> [--subgroup <subcategory>] [--query <text>]]',
+  'resource-catalog.mjs --root . --domain ui --kind component [--status formal|candidate] [--groups | --group <category> [--query <text>] | --query <name-fragment>]',
+  'resource-catalog.mjs --root . --domain ui --kind token [--status formal|candidate] [--groups | --group <category> [--subgroup <subcategory>] [--query <text>]]',
   'resource-catalog.mjs --root . --domain ui --kind spec',
 ]
 const allowedKinds=['page','component','token','spec']
@@ -56,13 +56,17 @@ function uiCatalog(ctx,args) {
   const kind=args['--kind']
   if(!allowedKinds.includes(kind)) throw new ResourceError('invalid-args','请选择 --kind page、component、token 或 spec')
   const role=args['--role'],group=args['--group'],subgroup=args['--subgroup'],query=args['--query'],feature=args['--feature']
-  const fields={page:['--role','--feature','--groups','--group'],component:['--groups','--group','--query'],token:['--groups','--group','--subgroup','--query'],spec:[]}
+  const fields={page:['--role','--feature','--groups','--group'],component:['--groups','--group','--query','--status'],token:['--groups','--group','--subgroup','--query','--status'],spec:[]}
   admit(args,['--domain','--kind',...fields[kind]])
   if(args['--groups']&&(group||query) || subgroup&&!group || query&&!group&&kind==='token')
     throw new ResourceError('invalid-args','分类展开需要 --group；不能同时使用 --groups')
   if(feature && !ctx.index.features?.some(f=>f.id===feature)) throw new ResourceError('not-found','未定位到功能编号：'+feature)
+  const status=args['--status']||'formal'
+  if(!['formal','candidate'].includes(status))throw new ResourceError('invalid-args','--status 必须为 formal 或 candidate')
+  const lifecycle=['component','token'].includes(kind)
+  const registry=kind==='component'?(status==='candidate'?ctx.ui.componentCandidates:ctx.ui.assets):(status==='candidate'?ctx.ui.tokenCandidates:ctx.ui.tokenAssets)
   const mode=uiMode(ctx)
-  const common={domain:'ui',kind,mode,indexFormat:ctx.index.format,index:ctx.index.indexFile||null}
+  const common={domain:'ui',kind,mode,indexFormat:ctx.index.format,index:ctx.index.indexFile||null,...(lifecycle?{resourceStatus:status,registryStatus:registry?'configured':status==='candidate'?'not-configured':'legacy'}:{})}
   if(mode==='none' || mode==='unknown') return {...common,status:mode==='none'?'no-ui':'ui-undetermined',level:null,...pageResults([],args.limit,args.offset),...warningFields(ctx)}
   let list,level='entries'
   if(kind==='page') {
@@ -71,12 +75,12 @@ function uiCatalog(ctx,args) {
   }
   if(kind==='spec') list=specOverviews(ctx)
   if(kind==='component') {
-    if(!group&&!query) {level='groups';list=componentGroups(ctx)}
-    else list=componentOverviews(ctx,group,{query})
+    if(!group&&!query) {level='groups';list=componentGroups(ctx,{status})}
+    else list=componentOverviews(ctx,group,{query,status})
   }
   if (kind==='token') {
-    if(!group) {level='groups';list=tokenGroups(ctx)}
-    else ({level,items:list}=tokenDirectory(ctx,{group,subgroup,query}))
+    if(!group) {level='groups';list=tokenGroups(ctx,{status})}
+    else ({level,items:list}=tokenDirectory(ctx,{group,subgroup,query,status}))
   }
   return {...common,status:'ok',level,...(group?{group}:{}),...(subgroup?{subgroup}:{}),...pageResults(list,args.limit,args.offset),...warningFields(ctx)}
 }

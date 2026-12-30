@@ -223,3 +223,142 @@ test('page categories are optional project-defined metadata, and filter the over
   assert.equal(detail.path,'web/Orders.svelte')
   assert.equal(detail.acceptanceStatus,'unknown')
 })
+
+const candidateHead='| ID | 名称 | 分类 | 职责 | 源码路径 | 定位锚点 | 实际使用位置 | 规范引用 |'
+const tokenHead='| ID | 分类 | 子分类 | 语义 | 规范引用 | 定义文件 | 实际使用位置 |'
+const table=(head,rows=[])=>[head,'|'+head.slice(1,-1).split('|').map(()=> '---').join('|')+'|',...rows.map(row=>'| '+row.join(' | ')+' |')].join('\n')
+function lifecycle(t,{explicit=true}={}) {
+  const f=fixture(t)
+  const candidateComponents='component-candidates.md', formalTokens='token-assets.md',candidateTokens='token-candidates.md'
+  f.index.ui.componentCandidates=candidateComponents
+  f.index.ui.tokenCandidates=candidateTokens
+  if(explicit)f.index.ui.tokenAssets=formalTokens
+  const components=(rows)=>f.write(candidateComponents,table(candidateHead,rows))
+  const formal=(rows)=>f.write(formalTokens,table(tokenHead,rows))
+  const candidate=(rows)=>f.write(candidateTokens,table(tokenHead,rows))
+  components([]);candidate([]);formal([])
+  f.write('web/tokens.css',':root { --fixture-formal: #abc; --fixture-new: #abc; --fixture-unregistered: #def; }\n[data-theme="dark"] { --fixture-new: #012; }')
+  f.write('web/Main.svelte','<section id="detail-block" style="color: var(--fixture-new)">Real detail</section>')
+  const component=['detail-block','Detail Block','数据展示；弹层','Object detail layout','web/Main.svelte','detail-block','orders','—']
+  const first=['--fixture-formal','颜色','背景','Formal purpose','—','web/tokens.css','—']
+  const newToken=['--fixture-new','颜色','背景','Different purpose','—','web/tokens.css','orders']
+  if(explicit)formal([first])
+  f.setIndex()
+  return {...f,component,first,newToken,components,formal,candidate,candidateComponents,formalTokens,candidateTokens}
+}
+test('formal and candidate lifecycle stays separated; real new registrations and promotion do not mutate on lookup',t=>{
+  const f=lifecycle(t)
+  const options=['--kind','component','--group','数据展示']
+  assert.equal(f.ui(...options,'--status','formal').resourceStatus,'formal')
+  assert.equal(f.ui(...options,'--status','candidate').pagination.total,0)
+  const tokenOptions=['--kind','token','--group','颜色','--subgroup','背景']
+  assert.deepEqual(f.ui(...tokenOptions).items.map(x=>x.id),['--fixture-formal'])
+  assert.equal(f.ui(...tokenOptions,'--status','candidate').pagination.total,0)
+  assert.throws(()=>f.detail('token','--fixture-unregistered'),{code:'not-found'})
+  f.components([f.component]);f.candidate([f.newToken])
+  const before=[f.candidateComponents,f.candidateTokens,'web/tokens.css'].map(p=>fs.readFileSync(path.join(f.root,p),'utf8'))
+  assert.equal(f.ui(...options).items.some(c=>c.id==='detail-block'),false)
+  assert.deepEqual(f.ui(...options,'--status','candidate').items.map(c=>c.id),['detail-block'])
+  assert.equal(f.ui('--kind','component','--status','candidate','--groups').items.find(g=>g.id==='弹层').count,1)
+  assert.deepEqual(f.ui(...tokenOptions,'--status','candidate').items.map(x=>x.id),['--fixture-new'])
+  const c=f.detail('component','detail-block','--status','candidate').item
+  assert.equal(c.resourceStatus,'candidate')
+  assert.equal(c.origin,'candidate')
+  assert.equal(c.code.path,'web/Main.svelte')
+  assert.equal(c.code.line,1)
+  assert.equal(c.consumers[0].path,'web/Main.svelte')
+  const token=f.detail('token','--fixture-new','--status','candidate').item
+  assert.equal(token.resourceStatus,'candidate')
+  assert.deepEqual(token.definitions.map(d=>d.value),['#abc','#012'])
+  assert.equal(token.consumers[0].status,'static-token-reference-text')
+  assert.equal(token.summary,'Different purpose')
+  assert.throws(()=>f.detail('component','detail-block'),{code:'not-found'})
+  assert.throws(()=>f.detail('token','--fixture-new'),{code:'not-found'})
+  f.detail('component','detail-block','--status','candidate')
+  f.detail('token','--fixture-new','--status','candidate')
+  assert.deepEqual([f.candidateComponents,f.candidateTokens,'web/tokens.css'].map(p=>fs.readFileSync(path.join(f.root,p),'utf8')),before)
+  // Simulated second real usage, with explicit manual extraction/registration to formal tables.
+  f.write('web/Detail.svelte','<section id="detail-block"><slot/></section>')
+  f.write('web/Main.svelte','<script>import Detail from "./Detail.svelte"</script><Detail style="color: var(--fixture-new)"/>')
+  f.write('web/Second.svelte','<script>import Detail from "./Detail.svelte"</script><Detail style="color: var(--fixture-new)"/>')
+  f.components([])
+  f.write('ui-assets.md','| 名称 | 路径 | 复用场景 | 必需用处 | 状态 | 规范审查 | 分类 |\n| --- | --- | --- | --- | --- | --- | --- |\n| detail-block | web/Detail.svelte | Object detail layout | template:web/Main.svelte;template:web/Second.svelte | 已抽离 | — | 数据展示；弹层 |')
+  f.candidate([])
+  f.formal([f.first,[...f.newToken.slice(0,6),'\x60web/Main.svelte\x60; \x60web/Second.svelte\x60']])
+  assert.equal(f.detail('component','detail-block').item.code.path,'web/Detail.svelte')
+  assert.equal(f.detail('component','detail-block').item.totalConsumers,2)
+  const promoted=f.detail('token','--fixture-new').item
+  assert.equal(promoted.resourceStatus,'formal')
+  assert.equal(promoted.totalConsumers,2)
+  assert.deepEqual(promoted.definitions,token.definitions)
+  assert.deepEqual(f.ui(...tokenOptions).items.map(t=>t.id),['--fixture-formal','--fixture-new'])
+  assert.equal(f.ui(...tokenOptions,'--status','candidate').pagination.total,0)
+  assert.throws(()=>f.detail('token','--fixture-new','--status','candidate'),{code:'not-found'})
+  assert.equal(fs.readFileSync(path.join(f.root,'web/tokens.css'),'utf8'),before[2])
+})
+test('legacy queries remain formal by default; unconfigured candidates and explicitly registered candidates are distinct',t=>{
+  const f=fixture(t)
+  assert.equal(f.ui('--kind','component','--status','candidate','--group','数据展示').registryStatus,'not-configured')
+  assert.equal(f.ui('--kind','token','--status','candidate','--group','颜色','--subgroup','背景').pagination.total,0)
+  assert.equal(f.detail('token','--project-color-bg').item.resourceStatus,'formal')
+  f.index.ui.tokenCandidates='candidate.md'
+  f.write('candidate.md',table(tokenHead,[['--project-color-bg','颜色','背景','Background','—','web/tokens.css','orders']]))
+  f.setIndex()
+  assert.equal(f.detail('token','--project-color-bg','--status','candidate').item.resourceStatus,'candidate')
+  assert.throws(()=>f.detail('token','--project-color-bg'),{code:'not-found'})
+  assert.equal(f.detail('token','--project-space-4').item.resourceStatus,'formal')
+  assert.throws(()=>f.ui('--kind','page','--status','candidate'),{code:'invalid-args'})
+  assert.throws(()=>f.detail('page','orders','--status','formal'),{code:'invalid-args'})
+  assert.throws(()=>f.ui('--kind','component','--status','other'),{code:'invalid-args'})
+})
+test('duplicate lifecycle IDs and invalid registered paths fail rather than fabricate resources',t=>{
+  const f=lifecycle(t)
+  f.components([f.component,f.component])
+  assert.throws(()=>f.ui('--kind','component','--status','candidate'),{code:'duplicate-resource-id'})
+  f.components([[...f.component.slice(0,0),'Table',...f.component.slice(1)]])
+  assert.throws(()=>f.ui('--kind','component'),{code:'duplicate-resource-id'})
+  f.components([[...f.component.slice(0,4),'../outside.vue',...f.component.slice(5)]])
+  assert.throws(()=>f.detail('component','detail-block','--status','candidate'),{code:'invalid-resource-registry'})
+  f.components([])
+  f.candidate([f.first.map((v,i)=>i===6?'orders':v)])
+  assert.throws(()=>f.ui('--kind','token'),{code:'duplicate-resource-id'})
+  f.candidate([f.newToken,f.newToken])
+  assert.throws(()=>f.ui('--kind','token','--status','candidate'),{code:'duplicate-resource-id'})
+  f.candidate([[...f.newToken.slice(0,5),'web/Main.svelte',f.newToken[6]]])
+  assert.throws(()=>f.ui('--kind','token','--status','candidate'),{code:'invalid-resource-registry'})
+  f.candidate([[...f.newToken.slice(0,6),'../outside.vue']])
+  assert.throws(()=>f.detail('token','--fixture-new','--status','candidate'),{code:'invalid-resource-registry'})
+  f.candidate([])
+  f.index.ui.componentCandidates='../bad.md';f.setIndex()
+  assert.throws(()=>f.ui('--kind','component'),{code:'invalid-index'})
+})
+
+test('global design and formal Token registry may alias the same Markdown without reading unrelated or example tables',t=>{
+  const f=lifecycle(t)
+  f.index.ui.tokenAssets=f.index.ui.design
+  const src=f.index.ui.design
+  const formalRow=['--fixture-formal','颜色','背景','—',src+'#L6','web/tokens.css','—']
+  const normative=['# Global UI design','## Token semantics','声明 \x60--fixture-\x60 前缀，下表省略前缀。','| 语义 | 浅色 | 深色 | 用途 |','| --- | --- | --- | --- |','| formal | not runtime value | not runtime value | Official background role |']
+  const unrelated=['## Unrelated records','| ID | 分类 | 说明 |','| --- | --- | --- |','| --fixture-unregistered | 颜色 | This is not a registered Token |']
+  const example=['## Example only','\x60\x60\x60md',table(tokenHead,[f.newToken]),'\x60\x60\x60']
+  const registry=['## Formal Token registry',table(tokenHead,[formalRow])]
+  f.write(src,[normative.join('\n'),unrelated.join('\n'),example.join('\n'),registry.join('\n')].join('\n\n'))
+  f.candidate([f.newToken]);f.setIndex()
+  const before=fs.readFileSync(path.join(f.root,src),'utf8')
+  const opts=['--kind','token','--group','颜色','--subgroup','背景']
+  assert.deepEqual(f.ui(...opts,'--status','formal').items.map(x=>x.id),['--fixture-formal'])
+  assert.deepEqual(f.ui(...opts,'--status','candidate').items.map(x=>x.id),['--fixture-new'])
+  const item=f.detail('token','--fixture-formal').item
+  assert.equal(item.summary,'Official background role')
+  assert.deepEqual(item.semanticSource,{path:src,line:6})
+  assert.deepEqual(item.specSource,{path:src,line:6})
+  assert.deepEqual(item.definitions.map(d=>d.value),['#abc'])
+  assert.equal(JSON.stringify(item.definitions).includes('not runtime value'),false)
+  assert.throws(()=>f.detail('token','--fixture-unregistered'),{code:'not-found'})
+  assert.equal(f.ui('--kind','spec').items.some(s=>s.title==='Token semantics'),true)
+  assert.equal(f.detail('token','--fixture-new','--status','candidate').item.resourceStatus,'candidate')
+  assert.equal(fs.readFileSync(path.join(f.root,src),'utf8'),before)
+  delete f.index.ui.tokenAssets;f.setIndex()
+  assert.equal(f.detail('token','--fixture-unregistered').item.resourceStatus,'formal')
+  assert.throws(()=>f.detail('token','--fixture-new'),{code:'not-found'})
+})

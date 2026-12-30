@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import test from 'node:test';
 import { validateHistoricToolSource, npmRuntimeProjection } from './ui-source-scope.mjs';
 
@@ -60,4 +61,53 @@ test('冻结旧报告可识别已登记的静态组件关系检查器，但不�
     manifest: { ...f.manifest, reports: { [reportPath]: sha256(forged) } },
   }), false);
   assert.equal(validateHistoricToolSource({ ...f, historical: name => name === checker ? Buffer.from('changed') : f.report }), false);
+});
+
+const design = '.BearWhite/sdlc-workflow/ui/design.md';
+const designArchiveNames = ["auth","category","dispatch","notification","progress","report","task","users"];
+const designArchivePath = name => '.BearWhite/sdlc-workflow/build/archive/' + name + '/证据/UI验收.json';
+const readRepo = name => fs.readFileSync(new URL('../../../../' + name, import.meta.url));
+function designFixture(feature = 'auth') {
+  // Real approved inputs, no network or Git-history fetch required in the test job.
+  const manifest = JSON.parse(readRepo('.BearWhite/sdlc-workflow/ui/历史证据来源分类.json').toString('utf8'));
+  const reportPath = designArchivePath(feature), report = readRepo(reportPath), current = readRepo(design);
+  const before = current.subarray(0, 20752), source = JSON.parse(report.toString('utf8')).sources.find(s => s.path === design);
+  return { manifest, archived: true, reportPath, report, source, current, before,
+    historical: ref => ref === design ? before : report };
+}
+
+test('only the one approved design catalog suffix with the frozen original prefix covers eight reports', () => {
+  for (const feature of designArchiveNames) assert.equal(validateHistoricToolSource(designFixture(feature)), true, feature);
+});
+
+test('no change to original design or exact appendix, and no missing appendix pin, is covered by historic approval', () => {
+  const f = designFixture();
+  const beforeEdit = Buffer.from(f.current); beforeEdit[0] ^= 1;
+  const suffixEdit = Buffer.from(f.current); suffixEdit[f.before.length + 45] ^= 1;
+  for (const current of [beforeEdit, suffixEdit, f.current.subarray(0, -1), Buffer.concat([f.current, Buffer.from('\n')])]) {
+    assert.equal(validateHistoricToolSource({ ...f, current }), false);
+  }
+  const decl = f.manifest.sources[design];
+  const altered = changes => ({ ...f.manifest, sources: { ...f.manifest.sources, [design]: { ...decl, ...changes } } });
+  assert.equal(validateHistoricToolSource({ ...f, manifest: altered({appendixSha256: undefined}) }), false);
+  assert.equal(validateHistoricToolSource({ ...f, manifest: altered({appendixSha256: '0'.repeat(64)}) }), false);
+  assert.equal(validateHistoricToolSource({ ...f, manifest: altered({appendixBytes: decl.appendixBytes - 1}) }), false);
+  assert.equal(validateHistoricToolSource({ ...f, manifest: { ...f.manifest, baseline: 'f'.repeat(40) } }), false);
+});
+
+test('the appendix exception rejects active, unlisted or modified reports, foreign paths and changed historic blobs', () => {
+  const f = designFixture();
+  assert.equal(validateHistoricToolSource({ ...f, archived: false }), false);
+  assert.equal(validateHistoricToolSource({ ...f, reportPath: f.reportPath.replace('/archive/','/') }), false);
+  const unknownReport = designArchivePath('faq');
+  const forgedManifest = { ...f.manifest, reports: { ...f.manifest.reports, [unknownReport]: sha256(f.report) },
+    sources: { ...f.manifest.sources, [design]: { ...f.manifest.sources[design], reports: [unknownReport] } } };
+  assert.equal(validateHistoricToolSource({ ...f, reportPath: unknownReport, manifest: forgedManifest }), false);
+  const alienFile = 'repair-web/src/App.vue';
+  const foreignManifest = { ...f.manifest, sources: { ...f.manifest.sources, [alienFile]: f.manifest.sources[design] } };
+  assert.equal(validateHistoricToolSource({ ...f, source: { ...f.source, path: alienFile }, manifest: foreignManifest }), false);
+  const forgedReport = Buffer.concat([f.report, Buffer.from('\n')]);
+  assert.equal(validateHistoricToolSource({ ...f, report: forgedReport, manifest: { ...f.manifest,
+    reports: { ...f.manifest.reports, [f.reportPath]: sha256(forgedReport) } } }), false);
+  assert.equal(validateHistoricToolSource({ ...f, historical: ref => ref === design ? Buffer.from('altered original') : f.report }), false);
 });
