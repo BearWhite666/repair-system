@@ -17,7 +17,7 @@ description: 按任务影响推进软件工程工作，包括既有项目维护�
 
 按风险而非行数选；权限、数据迁移、并发一致性、不可逆操作或影响不明，先扩大分析范围。查询和小修默认单人。确需委派时，按任务向用户确认模型与推理强度；已指定的不再问，不擅自更换。边界、交接和审批见[状态与门禁](references/state-and-gates.md)。
 
-**恢复时只读当前项。** 先读 `state.md` 顶部短卡、`feature-index.json` 的对应条目；按需运行 `node <skill>/scripts/business-resource-search.mjs --feature <id> --section <section> [--id <REQ/TC>]`。不知道功能编号时先用资源目录挑选；业务文档和 UI 资源独立检索。只读影响下一步的内容；未解析、跨功能或冲突时再扩大到相应原文。正式检查运行 `node <skill>/scripts/sdlc-check.mjs --summary`：只缩短展示，不缩小检查范围；逐项处理缺口及警告。CI 或定位原因用 `--json`。从目标项目根运行。
+**恢复时只读当前项。** 先读 `state.md` 顶部短卡、`feature-index.json` 的对应条目；按需运行 `node <skill>/scripts/business-resource-search.mjs --feature <id> --section <section> [--id <REQ/TC>]`。不知道功能编号时先用资源目录挑选；业务文档和 UI 资源独立检索。只读影响下一步的内容；未解析、跨功能或冲突时再扩大到相应原文。正式检查运行 `node <skill>/scripts/sdlc-check.mjs --summary`：只缩短展示，不缩小检查范围；逐项处理缺口及警告。CI 或定位原因用 `--json`。资源登记一致性由独立 `resource-consistency-check.mjs` 提供，仅校验确定性约束；已接入 `sdlc-check.mjs`，正式交付随原 CI 静态门禁执行，无需再单独重复运行。从目标项目根运行。
 
 只读当次所需协议：
 

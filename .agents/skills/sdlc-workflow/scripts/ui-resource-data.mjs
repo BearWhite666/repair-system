@@ -680,9 +680,21 @@ function pageCategories(ctx,fact) {
   return {groups:[...new Set(list.map(label=>label.trim()))].sort(compare),groupBasis:'declared',groupSource:fact.source}
 }
 
+export function pageSourceConflict(fact, page) {
+  if (!fact?.path || !page.path || fact.path === page.path || !page.evidence) return null
+  return {code:'page-metadata-conflict',page:page.id,path:fact.source.path,line:fact.source.line,
+    declaredPath:fact.path,actualPath:page.path,routeSource:page.evidence}
+}
+
+export function pageSourceConflicts(ctx) {
+  pageRows(ctx)
+  return ctx.pageSourceConflicts ?? []
+}
+
 function pageRows(ctx) {
   if (ctx.pages) return ctx.pages
   const metadata = pageFacts(ctx), discovered = new Map()
+  ctx.pageSourceConflicts = []
   const routeSources = Array.isArray(ctx.ui.routeSources) ? ctx.ui.routeSources : []
   if (!routeSources.length) ctx.warn('no-route-source', null, '索引没有定位路由源码；目录以已登记的页面概要为准')
   for (const source of routeSources) for (const page of vueRoutePages(ctx, source)) {
@@ -708,8 +720,9 @@ function pageRows(ctx) {
   for (const page of discovered.values()) {
     const entry = metadata.get(page.id)
     let fact = entry?.fact
-    const pathConflict = fact?.path && page.path && fact.path !== page.path
+    const pathConflict = pageSourceConflict(fact, page)
     if (pathConflict) {
+      ctx.pageSourceConflicts.push(pathConflict)
       ctx.warn('page-metadata-conflict', fact.source.path, '页面概要源码与路由不一致：' + page.id)
       if (!entry.dedicated) fact = null
     }

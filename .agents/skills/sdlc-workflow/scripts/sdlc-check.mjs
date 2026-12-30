@@ -15,6 +15,7 @@ import path from 'node:path';
 import { checkUi } from './ui-check.mjs';
 import { readDesignIndex, under } from './design-index.mjs';
 import { taskTypes, designGaps, deliveryGaps } from './delivery-check.mjs';
+import { checkResourceConsistency } from './resource-consistency-check.mjs';
 
 const STAGE_ORDER = ['init', 'research', 'requirements', 'architecture', 'ui', 'build'];
 const STAGE_FILES = {
@@ -71,6 +72,7 @@ function printHelp() {
   - REQ -> 设计元素
   - UI 设计体系、全局规范与人工验收（旧版证据只读）
   - 每功能唯一详细设计、历史可追溯、功能索引无遗漏
+  - 资源一致性：UI 设计登记、无 UI 声明、页面静态路由源码
 `);
 }
 
@@ -318,6 +320,15 @@ function run(root) {
   const modern = registry.present || registry.requiresIndex;
   for (const msg of registry.issues) gap('设计索引：'+msg);
   if (registry.present && !registry.issues.length) ok('设计索引：'+registry.features.length+' 个功能，权威位置与引用通过');
+  if (registry.format === 'v2' && !registry.issues.length) {
+    const consistency = checkResourceConsistency(root);
+    for (const issue of consistency.issues) {
+      const location = issue.path + (issue.line ? ':' + issue.line : '');
+      const relation = issue.declaredPath ? '（声明：'+issue.declaredPath+'；实际：'+issue.actualPath+'；路由：'+issue.routeSource?.path+':'+issue.routeSource?.line+'）' : '';
+      gap('资源一致性：'+location+' '+issue.message+relation+(issue.feature?' 功能：'+issue.feature:''));
+    }
+    if (!consistency.issues.length) ok('资源一致性：UI 设计登记、项目 UI 声明、可静态定位的页面源码无冲突');
+  }
   const liveDesigns = registry.features.filter(f => f.status === 'design' && under(base,f.path));
   const card = stateText.split(/^##\s+/m,1)[0];
   const task = modern ? getField(card,'任务类型') : null;
