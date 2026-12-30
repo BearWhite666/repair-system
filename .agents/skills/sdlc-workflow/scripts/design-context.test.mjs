@@ -5,8 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {readDesignIndex,designPath,under} from './design-index.mjs';
+import {readDesignIndex,readResourceIndex,resourceHome,designPath,under} from './design-index.mjs';
 import {context} from './sdlc-context.mjs';
+import {searchBusinessResources} from './business-resource-search.mjs';
 
 const script=fileURLToPath(new URL('./sdlc-check.mjs',import.meta.url));
 const baseState='# 状态\n- 工作流版本: 2\n- 当前阶段: 初始化项目\n- 阶段键: init\n- 当前功能: 无\n- 交付状态: 进行中\n- 任务类型: 新功能或重大重构\n- 下一步动作: 确认边界\n';
@@ -156,4 +157,84 @@ test('真实渠道引用和完成验收确认缺一不可；本地自写回执�
   let r=check(w);assert.equal(r.status,0,r.stdout+r.stderr);
   w.write(p,realisticReport.replace('确认验收通过，功能正常','ok')+'- 本人确认语境: 用户实际完成后端验证，在原对话中针对本次功能最终验收问题回答。\n');
   r=check(w);assert.equal(r.status,0,r.stdout+r.stderr);
+});
+
+const repo=ref=>resourceHome+'/'+ref;
+function indexV2(w,features,config={}) {
+  w.write('feature-index.json',JSON.stringify({schemaVersion:2,businessResources:{},ui:null,features,...config}));
+}
+test('V2 索引登记全局文档与功能，并保持旧校验器的相对路径契约',t=>{
+  const w=temp(t);
+  const doc=designPath('a'), requirements='docs/需求.md', web='frontend';
+
+  w.write(doc,'# 详细设计\n## 范围\n当前设计正文');
+  fs.mkdirSync(path.join(w.root,web,'pages'),{recursive:true});
+  fs.mkdirSync(path.join(w.root,'docs'));
+  fs.writeFileSync(path.join(w.root,requirements),'# 需求\n## REQ-a-01 查看库存\n真实的需求正文');
+  const feature=feat('a','design',{path:repo(doc),summary:'库存清单',keywords:['台账']});
+  indexV2(w,[feature],{businessResources:{requirements},ui:{mode:'present',reason:'库存页面需要前端',sourceRoots:[web+'/pages',web+'/public'],packageRoot:web,framework:'运行时可选'}});
+  const idx=readResourceIndex(w.root);
+  assert.deepEqual(idx.issues,[]);
+  assert.equal(idx.indexFile,repo('feature-index.json'));
+  assert.equal(idx.format,'v2');
+  assert.deepEqual(idx.features,[feature]);
+  assert.equal(idx.businessResources.requirements,requirements);
+  assert.deepEqual(idx.ui.routeSources,[]);
+  assert.deepEqual(idx.ui.sourceRoots,[web+'/pages',web+'/public']);
+  assert.equal(readDesignIndex(w.base).features[0].path,doc);
+  const res=searchBusinessResources(w.root,{feature:'a',resource:'requirements',id:'REQ-a-01'});
+  assert.equal(res.code,0);
+  assert.equal(res.result.sources[0].path,requirements);
+  assert.equal(res.result.sources[0].fragments[0].line,2);
+  assert.match(res.result.sources[0].fragments[0].text,/需求正文/);
+});
+
+test('新旧索引冲突不自动任选，坏索引和越界路径不退回旧模式',t=>{
+  const w=temp(t);
+  w.write(designPath('a'),'# Current');
+  indexV2(w,[feat('a','design',{path:repo(designPath('a'))})],{businessResources:{requirements:'../another.md'}});
+  assert.match(readResourceIndex(w.root).issues.join(';'),/businessResources.requirements/);
+  indexV2(w,[feat('a','design')]);
+  assert.match(readResourceIndex(w.root).issues.join(';'),/权威文档/);
+  w.index([]);
+  assert.match(readResourceIndex(w.root).issues.join(';'),/索引冲突/);
+  fs.unlinkSync(path.join(w.base,'design/index.json'));
+  w.write('feature-index.json','not json');
+  assert.match(readResourceIndex(w.root).issues.join(';'),/索引不可解析/);
+  assert.equal(searchBusinessResources(w.root,{feature:'a'}).result.status,'index-error');
+});
+
+test('新 CLI 输出有界的结构化证据，收窄精确编号不读代码块示例',t=>{
+  const w=temp(t), script=fileURLToPath(new URL('./business-resource-search.mjs',import.meta.url));
+  const run=(...args)=>spawnSync(process.execPath,[script,'--root',w.root,...args],{encoding:'utf8'});
+  const long='字'.repeat(500);
+  const doc='# 文档\n~~~md\n## REQ-a-01 误导\n~~~\n## REQ-a-01 真相\n'+long+'\n'+('行 REQ-a-01 '+long+'\n').repeat(9);
+  for(const file of [designPath('a'),'requirements/需求规格.md','architecture/架构设计.md','tests/测试计划.md'])w.write(file,doc);
+  const options={requirements:repo('requirements/需求规格.md'),architecture:repo('architecture/架构设计.md'),tests:repo('tests/测试计划.md')};
+  indexV2(w,[feat('a','design',{path:repo(designPath('a'))})],{businessResources:options});
+  const args=['--feature','a','--section','overview','--id','REQ-a-01'];
+  const attempted=run(...args), result=JSON.parse(attempted.stdout);
+  assert.equal(attempted.status,0);
+  assert.equal(result.shown,12);
+  assert.equal(result.omitted,18);
+  assert.equal(result.totalMatches,30);
+  assert.equal(result.sources[0].fragments[0].line,5);
+  assert(result.sources.every(s=>s.fragments.length<=4&&s.fragments.every(f=>Array.from(f.text).length<=220)));
+  const narrowed=run('--feature','a','--resource','design','--section','REQ-a-01 真相','--id','REQ-a-01');
+  assert.equal(narrowed.status,0);
+  assert.equal(JSON.parse(narrowed.stdout).totalMatches,10);
+  const missingSection=run('--feature','a','--resource','design','--section','REQ-a-01 误导','--id','REQ-a-01');
+  assert.equal(missingSection.status,1);
+  assert.equal(JSON.parse(missingSection.stdout).status,'no-match');
+  const unknown=run('--feature','not-listed');
+  assert.equal(unknown.status,1);
+  assert.equal(JSON.parse(unknown.stdout).status,'unknown-feature');
+  const missing=run('--feature','a','--id','REQ-a-99','--resource','design');
+  assert.equal(missing.status,1);
+  assert.equal(JSON.parse(missing.stdout).status,'no-match');
+  assert.equal(JSON.parse(missing.stdout).expanded,true);
+  const legacy=fileURLToPath(new URL('./sdlc-context.mjs',import.meta.url));
+  const old=spawnSync(process.execPath,[legacy,'--root',w.root,'--feature','a','--section','design','--id','REQ-a-01'],{encoding:'utf8'});
+  assert.equal(old.status,0);
+  assert.match(old.stdout,/L5 .*真相/);
 });

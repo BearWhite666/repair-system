@@ -4,10 +4,20 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
+import { readProjectIndex } from './project-resource-index.mjs'
 
 const workflowPath = '.github/workflows/ci.yml'
 const nodeTest = 'node --test .agents/skills/sdlc-workflow/scripts/*.test.mjs scripts/*.test.mjs'
 const guard = 'node scripts/check-ui-ci.mjs'
+const originalUiAssetReceiptCheckout = 'b9e71c04c9e709edaa92025178407ce184e80036'
+const historicalUiFetch = [
+  'if test "$(git rev-parse --is-shallow-repository)" = true; then',
+  '  git fetch --no-tags --filter=blob:none --unshallow origin "$(git rev-parse HEAD)"',
+  'fi',
+  'git cat-file -e ec18a540e2160213d4316e65d6d3ab051f1478f6^{commit}',
+  'git cat-file -e 30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed^{commit}',
+  'git merge-base --is-ancestor ' + originalUiAssetReceiptCheckout + ' HEAD',
+].join('\n')
 const rule = (name, run, cwd) => ({ name, run, cwd })
 const install = rule('Install dependencies', 'npm ci --prefer-offline --no-audit', 'repair-web')
 const commands = {
@@ -25,7 +35,7 @@ const commands = {
     rule('Enforce design tokens in Vue with Stylelint', 'node scripts/check-ui-token-styles.mjs'),
     rule('SDLC checker regression tests', nodeTest),
     rule('Verify test inventory', 'node scripts/check-test-inventory.mjs'),
-    rule('Fetch historical UI evidence baseline', 'git fetch --no-tags --depth=1 origin ec18a540e2160213d4316e65d6d3ab051f1478f6 30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed'),
+    rule('Fetch historical UI evidence baseline', historicalUiFetch),
     rule('Verify shared UI rendering relationships', 'node scripts/check-ui-reuse.mjs'),
     rule('Strict SDLC and UI evidence gate', 'node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --strict-ui'),
   ],
@@ -233,7 +243,7 @@ export function checkNoVisualGate(workflow) {
 // Application-specific UI roots are fixed here, not hardcoded in the reusable SDLC checker.
 export function checkProjectUiScope(index) {
   const gaps=[]
-  const ui=index?.uiProject
+  const ui=index?.schemaVersion===2 ? index.ui : index?.uiProject
   const roots=ui?.sourceRoots
   if(ui?.mode!=='present' || !Array.isArray(roots) ||
     !['repair-web/src','repair-web/public'].every(root=>roots.includes(root)))
@@ -244,9 +254,12 @@ export function checkProjectUiScope(index) {
 export function verifyProject(root = process.cwd()) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'repair-web/package.json'), 'utf8'))
   const failures = [...checkUiCi(parseWorkflow(root)), ...checkNpmScripts(manifest)]
-  const index = JSON.parse(fs.readFileSync(path.join(root,'.BearWhite/sdlc-workflow/design/index.json'),'utf8'))
+  const index = readProjectIndex(root)
   failures.push(...checkProjectUiScope(index))
-  if(index.legacyUiBaseline!=='30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed') failures.push('migration baseline must match the pinned original checkout')
+  if(index?.legacyUiBaseline!=='30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed') failures.push('migration baseline must match the pinned original checkout')
+  if (index?.schemaVersion === 2 && index.ui?.legacyAssetRegistryBaseline !== originalUiAssetReceiptCheckout) {
+    failures.push('legacy UI asset approval migration must match the pinned original receipt checkout')
+  }
   for(const f of fs.readdirSync(path.join(root,'.github/workflows')).filter(f=>/\.ya?ml$/.test(f))){
     const w=parseWorkflow(root,'.github/workflows/'+f)
     if (Object.hasOwn(w.on ?? {},'pull_request') || Object.hasOwn(w.on ?? {},'push')) failures.push(...checkNoVisualGate(w))

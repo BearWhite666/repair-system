@@ -23,10 +23,11 @@
 ## 项目工作流与文档
 
 - 唯一流程入口：[软件工程工作流](.agents/skills/sdlc-workflow/SKILL.md)。当前进度先读 `.BearWhite/sdlc-workflow/state.md` 顶部短卡，按功能索引精准读取。用自然中文报告正在修改哪个功能、已完成什么、下一步是什么，不对用户暴露内部阶段编号。
-- 项目工作流根为 `.BearWhite/sdlc-workflow/`。以 `design/index.json` 定位既有功能和历史依据；新功能每个独立维护 `design/<feature>/详细设计.md`，并将测试报告、适用的用户验收记录留在本功能目录。不新增实施或归档副本，不改动旧 `build/archive/`；已有功能在下次实际维护时渐进迁移，未触及的不重写。
+- 项目工作流根为 `.BearWhite/sdlc-workflow/`。以 `feature-index.json` 定位既有功能、全局业务文档、UI 资源入口和历史依据；新功能每个独立维护 `design/<feature>/详细设计.md`，并将测试报告、适用的用户验收记录留在本功能目录。不新增实施或归档副本，不改动旧 `build/archive/`；已有功能在下次实际维护时渐进迁移，未触及的不重写。
 - 系统架构是当前快照，仅在跨模块职责、边界、部署、共享接口/数据契约变化时更新相应章节；公开接口、表和测试计划维持现有入口。功能设计引用公共契约，不同步手抄多份正文。
 - 用户真实体验决定界面是否通过；静态复用与 Token 约束继续执行。资产清单在 `docs/ui-assets.md`，新增候选用 `docs/pending-specs/` 记录用途、状态与规范。用户同意设计不等于已验收。
-- 在仓库根执行 `node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --summary`，查看完整缺口和警告。CI/诊断需要机器结果时改用 `--json`。需要测试条目时用 `node .agents/skills/sdlc-workflow/scripts/sdlc-context.mjs --feature <id> --section tests --id <TC-ID>`。
+- 在仓库根执行 `node .agents/skills/sdlc-workflow/scripts/sdlc-check.mjs --root . --summary`，查看完整缺口和警告。CI/诊断需要机器结果时改用 `--json`。需要测试条目时用 `node .agents/skills/sdlc-workflow/scripts/business-resource-search.mjs --feature <id> --resource tests --id <TC-ID>`。
+- 查资源先运行 `node .agents/skills/sdlc-workflow/scripts/resource-catalog.mjs --domain business --list` 选功能 ID；已知道 ID 时用 `--domain business --feature <ID>` 取文件入口。查界面先用 `node .agents/skills/sdlc-workflow/scripts/resource-catalog.mjs --domain ui --kind page` 看简介，可直接加 `--group <类别>` 筛选、或选用 `--groups` 查看分类统计；再按路由 ID 查询页面详情。组件和 Token 可直接按类别查，详见[资源检索设计](.BearWhite/sdlc-workflow/design/sdlc-workflow/详细设计.md)。
 - 任务收尾只清理本轮无后续用途、无人引用的临时输出。不要删除正式证据、待验收记录、已登记组件、历史归档、数据库备份或他人文件。
 
 ## CI 与静态检查

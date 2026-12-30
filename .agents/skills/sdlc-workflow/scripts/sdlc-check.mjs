@@ -619,7 +619,7 @@ function run(root) {
 
   const indexText = readIfExists(path.join(base, 'architecture', '功能实现索引.md'));
   const indexedFeatures = [...activePlans, ...archiveFeatures];
-  if (modern && (indexText || full && STAGE_ORDER.indexOf(currentStage) >= STAGE_ORDER.indexOf('architecture')) && !indexText.includes('design/index.json')) gap('architecture/功能实现索引.md 未链接 design/index.json');
+  if (modern && (indexText || full && STAGE_ORDER.indexOf(currentStage) >= STAGE_ORDER.indexOf('architecture')) && registry.indexFile && !indexText.includes(registry.indexFile)) gap('architecture/功能实现索引.md 未链接 '+registry.indexFile);
   if (!modern && indexedFeatures.length > 0) {
     if (!indexText) {
       gap('缺少 architecture/功能实现索引.md');

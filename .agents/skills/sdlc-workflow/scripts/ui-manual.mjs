@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
+import { indexRequired, legacyIndexFile, readIndexSource } from './design-index.mjs'
 
 const home = '.BearWhite/sdlc-workflow'
 const build = home + '/build/'
@@ -85,9 +86,39 @@ function receiptMetadata(entry,record){
   return {scope,seen}
 }
 const scopeKey=s=>JSON.stringify([s.page,s.role,s.action])
-function sourceMatches(root,s){
+// The initial classification upgrade appends this one column to the original
+// project asset table. Keep every earlier byte, including the original CRLF/LF
+// and all other tables. No projection applies to any other source or new receipt.
+function withoutAssetClassification(bytes){
+  const raw=bytes.toString('utf8')
+  if(!Buffer.from(raw,'utf8').equals(bytes))return null
+  const oldHeader='| 名称 | 路径 | 复用场景 | 状态 | 规范审查 | 必需用处 |'
+  const oldSeparator='|---|---|---|---|---|---|'
+  const parts=raw.split(/(\r\n|\n)/)
+  const indexes=parts.flatMap((line,i)=>i%2===0&&line===oldHeader+' 分类 |'?[i]:[])
+  if(indexes.length!==1)return null
+  const i=indexes[0]
+  if(parts[i+2]!==oldSeparator+'---|')return null
+  parts[i]=oldHeader; parts[i+2]=oldSeparator
+  let rows=0
+  for(let n=i+4;n<parts.length && parts[n].startsWith('|');n+=2){
+    const row=parts[n]
+    const cells=row.split(/(?<!\\)\|/)
+    if(cells.length!==9 || cells[0]!=='' || cells.at(-1)!=='' || !/^ [^|\t\r\n]+ \|$/.test(row.slice(row.lastIndexOf('|',row.length-2)+1)))
+      return null
+    parts[n]=row.slice(0,row.lastIndexOf('|',row.length-2)+1)
+    rows++
+  }
+  return rows?Buffer.from(parts.join(''),'utf8'):null
+}
+function sourceMatches(root,s,legacyAssetPath){
   if(s.sha256===null) return !fs.existsSync(path.join(root,s.path)) && s.removed===true
-  try{return hash(read(root,s.path))===s.sha256}catch{return false}
+  try{
+    const bytes=read(root,s.path)
+    if(hash(bytes)===s.sha256)return true
+    const original=legacyAssetPath===s.path ? withoutAssetClassification(bytes) : null
+    return original!==null&&hash(original)===s.sha256
+  }catch{return false}
 }
 export function validateManualRecord(root,entry,record){
   const {seen}=receiptMetadata(entry,record)
@@ -118,7 +149,7 @@ function latestCoverage(root, records, emit){
         for(const p of link.sources){
           required(old.seen.has(p) && current.seen.has(p),'successor source is not shared with predecessor: '+p)
           const source=current.record.experience.sources.find(s=>s.path===p)
-          if(sourceMatches(root,source)){
+          if(sourceMatches(root,source,current.legacyAssetPath)){
             const key=JSON.stringify([link.feature,p])
             if(!candidates.has(key))candidates.set(key,[])
             candidates.get(key).push(id)
@@ -133,7 +164,7 @@ function latestCoverage(root, records, emit){
   const newestFirst=[...records].sort((a,b)=>Date.parse(b[1].record.confirmation.at)-Date.parse(a[1].record.confirmation.at))
   for(const [id,current] of newestFirst){
     if(invalid.has(id))continue
-    const missing=current.record.experience.sources.filter(s=>!sourceMatches(root,s) &&
+    const missing=current.record.experience.sources.filter(s=>!sourceMatches(root,s,current.legacyAssetPath) &&
       !(candidates.get(JSON.stringify([id,s.path]))??[]).some(next=>finished.has(next)))
     if(missing.length){fail(id,Error('experience fingerprint no longer matches and has no current scoped user successor: '+missing.map(s=>s.path).join(', ')));continue}
     finished.add(id)
@@ -197,22 +228,31 @@ const candidate=(root,p,project)=> qualifies(p) || (uiSource(p) && project.sourc
 // new product changes must be covered by a current feature with known code fingerprints.
 export function manualUiContext(root) {
   const results = [], accepted = new Set(), claimed = new Set(), historicalReports = new Set()
-  const indexLocation=home+'/design/index.json'
+  const base=path.join(root,home), source=readIndexSource(base)
   const emit = (level,msg)=>results.push({level,msg})
   const state={results,accepted,claimed,historicalReports,changes:new Set(),modern:false,baseline:null}
-  if(!fs.existsSync(path.join(root,indexLocation))){
+  if(!source.present){
     // A migrated checkout must fail closed on accidental index deletion. Pre-v3 standalone
     // evidence fixtures/archives are still readable without modifying their old format.
-    if(fs.existsSync(path.join(root,'.agents/skills/sdlc-workflow/scripts/ui-manual.mjs'))){
-      state.modern=true; emit('GAP','UI protocol: missing design/index.json; cannot downgrade to v2')
+    if(indexRequired(base)||fs.existsSync(path.join(root,'.agents/skills/sdlc-workflow/scripts/ui-manual.mjs'))){
+      state.modern=true; emit('GAP','UI protocol: missing design/index.json or feature-index.json; cannot downgrade to v2')
     }
     return state
   }
   state.modern=true
   try {
-    const index=JSON.parse(read(root,indexLocation))
-    required(index.schemaVersion===1 && Array.isArray(index.features),'invalid design/index.json')
-    const project=projectScope(index), seen=new Set(), records=new Map()
+    required(!source.issues.length,source.issues.join('; '))
+    const index=source.json, ui=source.format==='v2'?index.ui:index.uiProject
+    const project=projectScope({uiProject:ui}), seen=new Set(), records=new Map()
+    let provenLegacyReceipts=null
+    if(source.format==='v2' && ui?.legacyAssetRegistryBaseline!==undefined){
+      const legacy=ui.legacyAssetRegistryBaseline
+      required(/^[a-f0-9]{40}$/.test(legacy) && safe(ui.assets),'invalid asset classification migration baseline')
+      git(root,['merge-base','--is-ancestor',legacy,'HEAD'])
+      const original=JSON.parse(git(root,['show',legacy+':'+home+'/'+legacyIndexFile]).toString('utf8'))
+      required(original.schemaVersion===1 && Array.isArray(original.features),'asset classification baseline must predate the v2 resource index')
+      provenLegacyReceipts={revision:legacy,features:new Set(original.features.filter(f=>f?.ui?.stage==='accepted').map(f=>f.id))}
+    }
     for(const entry of index.features){
       try {
         required(slug.test(entry?.id??'') && !seen.has(entry.id),'bad or duplicate feature id')
@@ -232,11 +272,18 @@ export function manualUiContext(root) {
         if(!exists && ['design','implementation'].includes(u.stage)){emit('INFO',entry.id+' UI 尚在设计或实现，未验收');continue}
         required(exists,'missing design/'+entry.id+'/验收记录.json；尚未取得用户确认')
         const bytes=read(root,target), record=JSON.parse(bytes)
-        records.set(entry.id,{record,digest:hash(bytes),...receiptMetadata(entry,record)})
+        let legacyAssetPath
+        if(provenLegacyReceipts?.features.has(entry.id)){
+          try{
+            if(git(root,['show',provenLegacyReceipts.revision+':'+target]).equals(bytes))legacyAssetPath=ui.assets
+          }catch{/* Not an immutable pre-migration receipt. Raw fingerprints remain mandatory. */}
+        }
+        records.set(entry.id,{record,digest:hash(bytes),legacyAssetPath,...receiptMetadata(entry,record)})
       }catch(e){emit('GAP',(entry?.id??'?')+' UI: '+e.message)}
     }
     for(const p of latestCoverage(root,records,emit))accepted.add(p)
-    for(const d of fs.readdirSync(path.join(root,home,'design'),{withFileTypes:true})){
+    const designs=path.join(root,home,'design')
+    for(const d of fs.existsSync(designs)?fs.readdirSync(designs,{withFileTypes:true}):[]){
       required(!d.isDirectory() || seen.has(d.name) || !fs.existsSync(path.join(root,home,'design',d.name,'验收记录.json')), 'unindexed UI record: '+d.name)
     }
     const baseline=index.legacyUiBaseline

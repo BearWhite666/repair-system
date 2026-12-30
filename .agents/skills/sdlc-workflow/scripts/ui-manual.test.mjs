@@ -248,3 +248,37 @@ test('public redacted owner reference requires exact timestamp and private locat
   assert(!messageReference(ref))
   assert(!messageReference(ref,'2025-02-01T10:00:00+08:00'))
 })
+
+test('资产分类新增列仅兼容不可变旧记录；不放行修改过的旧行或新记录',t=>{
+  const f=fixture(t), asset='docs/ui-assets.md';
+  const head='| 名称 | 路径 | 复用场景 | 状态 | 规范审查 | 必需用处 |';
+  const sep='|---|---|---|---|---|---|';
+  const row='| Page | web/src/Page.vue | 工单 | 正式 | 通过 | web/src/Parent.vue |';
+  const tail='\r\n\r\n## 登记与检查\r\n本文档后续说明\r\n';
+  const old='# UI 实现资产\r\n\r\n'+[head,sep,row].join('\r\n')+tail;
+  const next='# UI 实现资产\r\n\r\n'+[head+' 分类 |',sep+'---|',row+' 数据展示 |'].join('\r\n')+tail;
+  f.put(asset,old);
+  f.entry.ui.sources.push(asset);
+  f.r.experience.sources.push({path:asset,sha256:f.sha(old)});
+  f.save();
+  f.sh('add','--all');f.sh('commit','-qm','verified pre-classification records');
+  const baseline=f.sh('rev-parse','HEAD').trim();
+  fs.unlinkSync(path.join(f.root,home,'design/index.json'));
+  const {uiProject,...legacy}=f.index;
+  f.put(home+'/feature-index.json',{...legacy,schemaVersion:2,businessResources:{},
+    ui:{...uiProject,assets:asset,legacyAssetRegistryBaseline:baseline}});
+  f.put(asset,next);
+  assert.deepEqual(f.gaps(),[]);
+  for(const changed of [next.replace('正式','候选'),next.replace('Parent.vue','Other.vue'),
+    next.replace('工单','库存'),next+ '附加内容\r\n',next.replaceAll('\r\n','\n')]) {
+    f.put(asset,changed);
+    assert(f.gaps().some(g=>g.msg.includes(asset)),JSON.stringify(changed));
+  }
+  f.put(asset,next);
+  f.r.confirmation.quote='验收通过';
+  f.put(f.target,f.r);
+  assert(f.gaps().some(g=>g.msg.includes(asset)));
+  f.r.experience.sources.at(-1).sha256=f.sha(next);
+  f.put(f.target,f.r);
+  assert.deepEqual(f.gaps(),[]);
+});

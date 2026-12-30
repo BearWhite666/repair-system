@@ -108,7 +108,13 @@ jobs:
         run: node scripts/check-test-inventory.mjs
 
       - name: Fetch historical UI evidence baseline
-        run: git fetch --no-tags --depth=1 origin ec18a540e2160213d4316e65d6d3ab051f1478f6 30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed
+        run: |
+          if test "$(git rev-parse --is-shallow-repository)" = true; then
+            git fetch --no-tags --filter=blob:none --unshallow origin "$(git rev-parse HEAD)"
+          fi
+          git cat-file -e ec18a540e2160213d4316e65d6d3ab051f1478f6^{commit}
+          git cat-file -e 30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed^{commit}
+          git merge-base --is-ancestor b9e71c04c9e709edaa92025178407ce184e80036 HEAD
 
       - name: Verify shared UI rendering relationships # 检查组件是否复用的脚本
         run: node scripts/check-ui-reuse.mjs
