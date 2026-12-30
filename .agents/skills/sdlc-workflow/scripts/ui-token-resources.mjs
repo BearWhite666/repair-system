@@ -1,4 +1,4 @@
-import {groupCounts, markdownFacts, tableCells, ResourceError} from './ui-resource-data.mjs'
+import {groupCounts, markdownFacts, tableCells, ResourceError, registryRows, resourceList, assertReference, registeredUses, validateUsePaths, registrySpecSource} from './ui-resource-data.mjs'
 
 const unknown = '未分类'
 const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0
@@ -144,7 +144,7 @@ function specTokenMeanings(ctx, definitions) {
   return documented
 }
 
-function tokenRows(ctx) {
+function runtimeTokenRows(ctx) {
   if (ctx.tokens) return ctx.tokens
   const manual = new Map(), grouped = new Map()
   for (const m of markdownFacts(ctx,ctx.ui.design,'ui-token')) {
@@ -181,26 +181,68 @@ function tokenRows(ctx) {
   }).sort((a,b)=>compare(a.id,b.id))
   return ctx.tokens
 }
-export function tokenGroups(ctx) {return groupCounts(tokenRows(ctx))}
-export function tokenDirectory(ctx,{group,subgroup,query}={}) {
-  let entries=tokenRows(ctx).filter(t=>t.group===group)
-  if (!entries.length) throw new ResourceError('unknown-group','未知 Token 分类：'+group,{groups:tokenGroups(ctx).slice(0,15).map(g=>g.id)})
+const tokenColumns=['ID','分类','子分类','语义','规范引用','定义文件','实际使用位置']
+function registeredTokens(ctx,ref,status,runtime) {
+  return registryRows(ctx,ref,tokenColumns).map(({row,source})=>{
+    const id=row.ID, files=resourceList(row['定义文件']),uses=resourceList(row['实际使用位置'])
+    if(!tokenName.test(id)||!files.length||status==='candidate'&&!uses.length)
+      throw new ResourceError('invalid-resource-registry','Token 登记缺少真实变量、定义文件或候选实际使用位置',{...source,id})
+    for(const file of files){
+      assertReference(ctx,file)
+      if(!ctx.ui.tokenSources?.includes(file))throw new ResourceError('invalid-resource-registry','Token 定义不在索引声明的 tokenSources：'+file,{...source,id})
+    }
+    validateUsePaths(ctx,uses,{token:true})
+    const existing=runtime.find(x=>x.id===id)
+    if(!existing || files.some(f=>!existing.definitions.some(d=>d.path===f)) || existing.definitions.some(d=>!files.includes(d.path)))
+      throw new ResourceError('invalid-resource-registry','Token 登记定义文件与实际变量声明不一致：'+id,{...source,id})
+    const summary=clean(row['语义'])
+    return {...existing,resourceStatus:status,group:clean(row['分类'],70)||unknown,subgroup:clean(row['子分类'],70)||null,
+      summary:summary||existing.summary,semanticSource:summary?source:existing.semanticSource,
+      semanticBasis:summary?'registry-semantics':existing.semanticBasis,spec:clean(row['规范引用'],240)||null,
+      source,definitionFiles:files,uses}
+  })
+}
+function tokenSet(ctx,status='formal'){
+  if(!ctx.tokenLifecycle){
+    const runtime=runtimeTokenRows(ctx)
+    const candidate=registeredTokens(ctx,ctx.ui.tokenCandidates,'candidate',runtime)
+    const candidateIds=new Set(candidate.map(t=>t.id))
+    const formal=ctx.ui.tokenAssets?registeredTokens(ctx,ctx.ui.tokenAssets,'formal',runtime):
+      runtime.filter(t=>!candidateIds.has(t.id)).map(t=>({...t,resourceStatus:'formal'}))
+    const formalIds=new Set(formal.map(t=>t.id))
+    for(const c of candidate)if(formalIds.has(c.id))throw new ResourceError('duplicate-resource-id','同一 Token ID 同时登记于正式与候选表：'+c.id,{id:c.id,source:c.source})
+    if(ctx.ui.tokenAssets){
+      const unregistered=runtime.filter(t=>!formalIds.has(t.id)&&!candidateIds.has(t.id))
+      if(unregistered.length)ctx.warn('unregistered-token',ctx.ui.tokenAssets,'存在 '+unregistered.length+' 个未登记 Token；不会自动归为正式或候选')
+    }
+    ctx.tokenLifecycle={formal:formal.sort((a,b)=>compare(a.id,b.id)),candidate:candidate.sort((a,b)=>compare(a.id,b.id))}
+  }
+  return ctx.tokenLifecycle[status]
+}
+export function tokenGroups(ctx,{status='formal'}={}) {return groupCounts(tokenSet(ctx,status))}
+export function tokenDirectory(ctx,{group,subgroup,query,status='formal'}={}) {
+  let entries=tokenSet(ctx,status).filter(t=>t.group===group)
+  const knownOther=status==='candidate'?tokenSet(ctx,'formal').filter(t=>t.group===group):[]
+  if(!entries.length && status==='candidate' && (!ctx.ui.tokenCandidates||knownOther.length))return {level:'entries',items:[]}
+  if (!entries.length) throw new ResourceError('unknown-group','未知 Token 分类：'+group,{groups:tokenGroups(ctx,{status}).slice(0,15).map(g=>g.id)})
   const useSubgroup=entries.some(t=>t.subgroup)
   if (!subgroup && useSubgroup) return {level:'subgroups',items:groupCounts(entries,e=>[e.subgroup||unknown])}
   if (subgroup) {
     entries=entries.filter(t=>(t.subgroup||unknown)===subgroup)
+    if(!entries.length&&status==='candidate'&&knownOther.some(t=>(t.subgroup||unknown)===subgroup))return {level:'entries',items:[]}
     if (!entries.length) throw new ResourceError('unknown-subgroup','未知 Token 子类：'+subgroup,{group})
   }
   const q=query?.toLowerCase()
   return {level:'entries',items:entries.filter(e=>!q || [e.id,e.summary].some(s=>s?.toLowerCase().includes(q)))
-    .map(({id,group,subgroup,summary})=>({id,group,subgroup,summary}))}
+    .map(({id,group,subgroup,summary,resourceStatus})=>({id,group,subgroup,summary,resourceStatus}))}
 }
-export function tokenDetails(ctx,id,{limit=20}={}) {
-  const item=tokenRows(ctx).find(t=>t.id===id)
+export function tokenDetails(ctx,id,{limit=20,status='formal'}={}) {
+  const item=tokenSet(ctx,status).find(t=>t.id===id)
   if (!item) throw new ResourceError('not-found','未定位到指定 Token：'+id)
-  const {definitions,...meta}=item
+  const {definitions,uses,...meta}=item
   return {...meta,definitions:definitions.slice(0,limit).map(({comments,name,value,...d})=>({...d,value:value.slice(0,300),valueTruncated:value.length>300})),
     totalDefinitions:definitions.length,omittedDefinitions:Math.max(0,definitions.length-limit),
+    ...(uses?{specSource:registrySpecSource(ctx,item.spec),consumers:registeredUses(ctx,uses,{limit,token:id}),totalConsumers:uses.length,omittedConsumers:Math.max(0,uses.length-limit)}:{}),
     valueEvidence:'css-declarations-only'}
 }
 

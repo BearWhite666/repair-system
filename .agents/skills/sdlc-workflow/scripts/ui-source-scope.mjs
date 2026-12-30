@@ -12,6 +12,35 @@ const npmTestScripts = new Set(['test:unit', 'test:e2e', 'test:system', 'test:ui
 const digest = data => createHash('sha256').update(data).digest('hex');
 const hashPattern = /^[a-f0-9]{64}$/;
 
+// This is the one approved, byte-preserving resource catalog migration in this project.
+// A future change to the actual design or the indexed appendix needs its own review.
+const designMetadataPath = '.BearWhite/sdlc-workflow/ui/design.md';
+const designMetadataKind = 'design-token-metadata-append';
+const designMetadataBaseline = 'ec18a540e2160213d4316e65d6d3ab051f1478f6';
+const designOriginalHash = '97635dfbb81b1a03d1302535db3b57348f5aa5f21be9317a95ed711f9ab9e7f0';
+const designOriginalBytes = 20752;
+const designAppendixHash = '02891dec5a101e5f447adb3c4d84a08a04aea256b449de566df7831d206562ff';
+const designAppendixBytes = 64755;
+const designMetadataReports = new Set(["auth","category","dispatch","notification","progress","report","task","users"].map(feature =>
+  '.BearWhite/sdlc-workflow/build/archive/' + feature + '/证据/UI验收.json'));
+
+function approvedDesignAppend({manifest, declaration, reportPath, before, current, source, report}) {
+  if (manifest.baseline !== designMetadataBaseline || !designMetadataReports.has(reportPath) ||
+      source.sha256 !== designOriginalHash || declaration.appendixSha256 !== designAppendixHash ||
+      declaration.appendixBytes !== designAppendixBytes || !Buffer.isBuffer(before) || !Buffer.isBuffer(current) ||
+      before.length !== designOriginalBytes || digest(before) !== designOriginalHash ||
+      current.length !== designOriginalBytes + designAppendixBytes ||
+      !current.subarray(0, designOriginalBytes).equals(before)) return false;
+  const appendix = current.subarray(designOriginalBytes);
+  if (digest(appendix) !== designAppendixHash) return false;
+  const text = appendix.toString('utf8');
+  if (!text.startsWith('\n## 附录 C · 正式 Token 检索元数据\n') ||
+      !text.includes('\n| ID | 分类 | 子分类 | 语义 | 规范引用 | 定义文件 | 实际使用位置 |\n')) return false;
+  const entry = JSON.parse(report.toString('utf8')).sources;
+  return Array.isArray(entry) && entry.filter(s => s.path === designMetadataPath && s.sha256 === designOriginalHash).length === 1;
+}
+
+
 /** Only approved test-entry script fields may differ in the archived npm runtime snapshot. */
 export function npmRuntimeProjection(bytes) {
   const json = JSON.parse(bytes.toString('utf8'));
@@ -32,10 +61,12 @@ export function validateHistoricToolSource({
       digest(report) !== reportHash || declaration.sha256 !== source.sha256 ||
       !hashPattern.test(source.sha256)) return false;
   const kind = source.path === npm ? 'npm-test-entry' : toolFiles.has(source.path) ? 'test-harness' :
-    staticCheckerFiles.has(source.path) ? 'static-checker' : undefined;
+    staticCheckerFiles.has(source.path) ? 'static-checker' :
+    source.path === designMetadataPath ? designMetadataKind : undefined;
   if (!kind || declaration.kind !== kind) return false;
   const before = historical(source.path);
   if (digest(historical(reportPath)) !== reportHash || digest(before) !== source.sha256) return false;
+  if (kind === designMetadataKind) return approvedDesignAppend({manifest, declaration, reportPath, before, current, source, report});
   return kind === 'test-harness' || kind === 'static-checker' ||
     npmRuntimeProjection(before) === npmRuntimeProjection(current);
 }

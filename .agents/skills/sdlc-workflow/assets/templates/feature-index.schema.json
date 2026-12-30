@@ -117,6 +117,15 @@
               "type": "string",
               "pattern": "^[0-9a-f]{40}$",
               "description": "仅用于兼容迁移前的旧资产表凭证；锚定原 v1 索引和原始现行凭证所在 Git 提交。"
+            },
+            "componentCandidates": {
+              "$ref": "#/$defs/ref"
+            },
+            "tokenAssets": {
+              "$ref": "#/$defs/ref"
+            },
+            "tokenCandidates": {
+              "$ref": "#/$defs/ref"
             }
           },
           "allOf": [
@@ -165,7 +174,10 @@
                   "assets": false,
                   "packageRoot": false,
                   "framework": false,
-                  "legacyAssetRegistryBaseline": false
+                  "legacyAssetRegistryBaseline": false,
+                  "componentCandidates": false,
+                  "tokenAssets": false,
+                  "tokenCandidates": false
                 }
               }
             }

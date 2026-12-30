@@ -154,7 +154,7 @@ function readIndex(root,base) {
 function normalizeUi(root,prefix,format,json,issues) {
   const explicit=format==='v2', value=explicit?json?.ui:json?.uiProject;
   const arrayKeys=['sourceRoots','tokenSources','routeSources','pageSources'];
-  const scalarKeys=['design','assets','packageRoot'];
+  const scalarKeys=['design','assets','packageRoot','componentCandidates','tokenAssets','tokenCandidates'];
   const ui={sourceRoots:[],tokenSources:[],routeSources:[],pageSources:[]};
   if(explicit&&json&&!own(json,'ui'))issues.push('索引缺少 ui 配置；未判断时写 null');
   if(value!=null&&!object(value)) { if(explicit)issues.push('ui 应为对象或 null'); return ui; }

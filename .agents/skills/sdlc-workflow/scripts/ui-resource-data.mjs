@@ -117,6 +117,102 @@ const fieldAliases = {
 const fieldIndex = (headers, key) => headers.findIndex(c => fieldAliases[key].includes(c))
 const rowField = (cells, headers, key) => cells[fieldIndex(headers, key)] || ''
 
+// Stage 2 lifecycle registries are data only. Never write or promote while reading.
+export function registryRows(ctx, ref, columns) {
+  if (!ref) return []
+  const source=ctx.read(ref)
+  const rows=[]
+  const names=new Set()
+  let headers=null, fence=null, tableFound=false
+  for(const [idx,line] of source.split(/\r?\n/).entries()){
+    const ticks=line.match(/^\s*(\x60{3,}|~{3,})/)
+    if(ticks){
+      if(!fence)fence=ticks[1]
+      else if(ticks[1][0]===fence[0]&&ticks[1].length>=fence.length)fence=null
+      headers=null;continue
+    }
+    if(fence)continue
+    const cells=tableCells(line)
+    if(!cells){headers=null;continue}
+    if(cells.includes('ID')&&columns.every(c=>cells.includes(c))){
+      if(cells.length!==columns.length||new Set(cells).size!==cells.length)throw new ResourceError('invalid-resource-registry','资源表列不符合约定',{path:ref,line:idx+1})
+      headers=cells;tableFound=true;continue
+    }
+    if(!headers)continue
+    if(cells.every(c=>/^:?-{2,}:?$/.test(c)))continue
+    if(cells.length!==headers.length)throw new ResourceError('invalid-resource-registry','资源行列数与表头不一致',{path:ref,line:idx+1})
+    const row=Object.fromEntries(headers.map((name,i)=>[name,cells[i]==='-'||cells[i]==='—'?'':cells[i]]))
+    const id=row.ID
+    if(!id||id.length>200||/[\u0000-\u001f]/.test(id))throw new ResourceError('invalid-resource-registry','资源 ID 无效',{path:ref,line:idx+1})
+    if(names.has(id))throw new ResourceError('duplicate-resource-id','资源表重复 ID：'+id,{path:ref,line:idx+1,id})
+    names.add(id)
+    rows.push({row,source:{path:ref,line:idx+1}})
+  }
+  if(!tableFound)throw new ResourceError('invalid-resource-registry','已配置的资源表缺少约定表头',{path:ref,columns})
+  return rows
+}
+export const resourceList=value=>[...new Set(splitItems(value).map(v=>v.replace(/^\x60+|\x60+$/g,'').trim()).filter(v=>v&&!/^[-—]$/.test(v)))]
+export const resourceText=compact
+export function assertReference(ctx, ref, options) {
+  try {checkedPath(ctx.root,ref,options)}
+  catch(err){if(err instanceof ResourceError)throw new ResourceError('invalid-resource-registry','登记资源路径无效：'+ref,{path:ref,reason:err.code});throw err}
+  return ref
+}
+export function registrySpecSource(ctx,value){
+  const match=String(value||'').match(/^([^#\s]+\.md)(?:#L([1-9]\d*))?$/i)
+  if(!match)return null
+  const ref=assertReference(ctx,match[1]),line=Number(match[2]||1)
+  if(line>ctx.read(ref).split(/\r?\n/).length)throw new ResourceError('invalid-resource-registry','规范引用行号超出文件范围',{path:ref,line})
+  return {path:ref,line}
+}
+export function registeredUses(ctx, values,{limit=20,token}={}) {
+  return values.slice(0,limit).map(ref=>{
+    const raw=ref.startsWith('template:')?ref.slice(9):ref
+    const looksPath=/[/:\\]/.test(raw)||/\.[a-z0-9]{1,8}$/i.test(raw)
+    let source,scope
+    if(looksPath){source=assertReference(ctx,raw,token?{}:{roots:uiRoots(ctx)});scope='declared-source'}
+    else {
+      const page=pageRows(ctx).find(p=>p.id===raw)
+      if(!page?.path)return {ref,status:'declared-unverified'}
+      source=assertReference(ctx,page.path,{roots:uiRoots(ctx)});scope='declared-page'
+    }
+    if(token){
+      const text=ctx.read(source)
+      const escaped=token.replace(/[.*+?^\${}()|[\]\\]/g,'\\function componentRows(ctx) {')
+      const found=text.match(new RegExp('var\\(\\s*'+escaped+'(?=\\s*[,)]|\\s*$)'))
+      if(found)return {ref,path:source,line:text.slice(0,found.index).split(/\r?\n/).length,status:'static-token-reference-text',scope}
+    }
+    return {ref,path:source,status:'located-declaration',scope}
+  })
+}
+function validateUsePaths(ctx,uses,{token=false}={}) {
+  for(const ref of uses){
+    const raw=ref.startsWith('template:')?ref.slice(9):ref
+    if(/[/:\\]/.test(raw)||/\.[a-z0-9]{1,8}$/i.test(raw))assertReference(ctx,raw,token?{}:{roots:uiRoots(ctx)})
+  }
+}
+export {validateUsePaths}
+const candidateColumns=['ID','名称','分类','职责','源码路径','定位锚点','实际使用位置','规范引用']
+function candidateComponents(ctx) {
+  if(ctx.candidateComponents)return ctx.candidateComponents
+  const result=registryRows(ctx,ctx.ui.componentCandidates,candidateColumns).map(({row,source})=>{
+    const groups=resourceList(row['分类']),uses=resourceList(row['实际使用位置'])
+    if(!row['名称']||!row['职责']||!row['定位锚点']||!uses.length)throw new ResourceError('invalid-resource-registry','候选组件必须有名称、职责、实现锚点和实际使用位置',{...source,id:row.ID})
+    const ref=assertReference(ctx,row['源码路径'],{roots:uiRoots(ctx)})
+    validateUsePaths(ctx,uses)
+    return {id:row.ID,name:compact(row['名称']),path:ref,origin:'candidate',library:null,status:'未晋升',resourceStatus:'candidate',
+      anchor:compact(row['定位锚点'],300),groups:groups.length?groups:[unclassified],summary:compact(row['职责']),uses,spec:compact(row['规范引用'],240)||null,source}
+  })
+  return ctx.candidateComponents=sortBy(result)
+}
+function componentSet(ctx,status='formal') {
+  const formal=componentRows(ctx),candidate=candidateComponents(ctx)
+  const ids=new Set(formal.map(c=>c.id))
+  for(const c of candidate)if(ids.has(c.id))throw new ResourceError('duplicate-resource-id','同一组件 ID 同时登记于正式与候选表：'+c.id,{id:c.id,source:c.source})
+  return status==='candidate'?candidate:formal
+}
+
+
 function componentRows(ctx) {
   if (ctx.components) return ctx.components
   const source = ctx.ui.assets
@@ -140,12 +236,12 @@ function componentRows(ctx) {
     const name = get(kind === 'library' ? 'component' : 'name')
     if (!name || (kind === 'library' && !library)) continue
     const id = library ? library + '/' + name : name
-    if (seen.has(id)) { ctx.warn('duplicate-component', source, '重复组件标识：' + id); continue }
+    if (seen.has(id)) throw new ResourceError('duplicate-resource-id','正式组件表重复 ID：'+id,{path:source,line:line+1,id})
     seen.add(id)
     const status = compact(get('status'), 40) || (library ? 'third-party' : 'unknown')
     const groups = splitItems(get('groups'))
     items.push({
-      id, name, path: library ? null : get('path') || null, origin: kind, library, status,
+      id, name, path: library ? null : get('path') || null, origin: kind, library, status,resourceStatus:'formal',
       groups: groups.length ? groups : [unclassified],
       summary: compact(get('summary')) || null,
       spec: compact(get('review'), 240) || null,
@@ -166,17 +262,18 @@ const assetRank = asset => asset.origin === 'library' ? 3 : /正式|已收录|pu
   /已抽离|available/i.test(asset.status) ? 1 : 2
 const assetOrder = (a, b) => assetRank(a) - assetRank(b) || compare(a.id, b.id)
 
-export function componentGroups(ctx) {
-  const candidates = componentRows(ctx).filter(c => !deprecated(c))
+export function componentGroups(ctx,{status='formal'}={}) {
+  const candidates = componentSet(ctx,status).filter(c => !deprecated(c))
   return groupCounts(candidates, c => c.groups).map(group => ({
     ...group,
-    projectCount: candidates.filter(c => c.origin === 'project' && c.groups.includes(group.id)).length,
+    projectCount: candidates.filter(c => c.origin !== 'library' && c.groups.includes(group.id)).length,
     libraryCount: candidates.filter(c => c.origin === 'library' && c.groups.includes(group.id)).length,
   }))
 }
-export function componentOverviews(ctx, group, {query} = {}) {
-  const all = componentRows(ctx).filter(c => !deprecated(c))
-  if (group && !all.some(item => item.groups.includes(group))) throw new ResourceError('unknown-group', '未知组件职责分类：' + group, {groups: componentGroups(ctx).map(g => g.id).slice(0, 15)})
+export function componentOverviews(ctx, group, {query,status='formal'} = {}) {
+  const all = componentSet(ctx,status).filter(c => !deprecated(c))
+  if (group && !all.some(item => item.groups.includes(group)) && status==='candidate' && (!ctx.ui.componentCandidates||componentSet(ctx,'formal').some(c=>c.groups.includes(group)))) return []
+  if (group && !all.some(item => item.groups.includes(group))) throw new ResourceError('unknown-group', '未知组件职责分类：' + group, {groups: componentGroups(ctx,{status}).map(g => g.id).slice(0, 15)})
   const q = query?.trim().toLowerCase()
   if (query!==undefined && (!q || [...q].length<2 || q.length>80))
     throw new ResourceError('invalid-args','组件查找词必须包含 2–80 个字符')
@@ -191,8 +288,8 @@ export function componentOverviews(ctx, group, {query} = {}) {
       else if(group&&c.summary?.toLowerCase().includes(q))match='group-summary-fragment'
       else continue
     }
-    const {id,name,status,summary,origin,groups}=c
-    rows.push({asset:c,value:{id,name,status,summary,origin,groups,...(match?{match}:{})}})
+    const {id,name,status,summary,origin,groups,resourceStatus}=c
+    rows.push({asset:c,value:{id,name,status,summary,origin,groups,resourceStatus,...(match?{match}:{})}})
   }
   const rank=['exact-id','exact-name','name-or-id-fragment','group-summary-fragment']
   return rows.sort((a,b)=>rank.indexOf(a.value.match)-rank.indexOf(b.value.match)||assetOrder(a.asset,b.asset)).map(r=>r.value)
@@ -656,14 +753,19 @@ function checkConsumer(ctx, item, use) {
   return {path: ref, status: 'not-verified-in-template'}
 }
 
-export function componentDetails(ctx, id, {limit = 20} = {}) {
-  const items = componentRows(ctx)
+export function componentDetails(ctx, id, {limit = 20,status='formal'} = {}) {
+  const items = componentSet(ctx,status)
   const exact = items.find(a => a.id === id)
-  const byName = items.filter(a => a.name === id)
+  const byName = status==='formal'?items.filter(a => a.name === id):[]
   if (!exact && byName.length > 1) throw new ResourceError('ambiguous-id','组件名称不唯一，请使用资源 id',{candidates: byName.map(x => x.id).slice(0,15)})
   const item = exact || byName[0]
   if (!item) throw new ResourceError('not-found','未定位到指定组件：' + id)
   const {uses,...detail} = item
+  if(status==='candidate'){
+    const code=ctx.read(item.path,{roots:uiRoots(ctx)})
+    const at=code.indexOf(item.anchor)
+    return {...detail,sourceStatus:'located-candidate',code:{path:item.path,line:at<0?null:code.slice(0,at).split(/\r?\n/).length,anchor:item.anchor,anchorStatus:at<0?'declared-anchor':'literal-anchor'},specSource:registrySpecSource(ctx,item.spec),consumers:registeredUses(ctx,uses,{limit}),totalConsumers:uses.length,omittedConsumers:Math.max(0,uses.length-limit)}
+  }
   const code = item.path && ctx.optional(item.path,{roots:uiRoots(ctx)})
   const match = item.spec?.match(/(?:[^\s\x60，；;]+\/)?[^\s\x60，；;]+\.md/)
   const specRef = match?.[0]?.startsWith('docs/') || match?.[0]?.startsWith('.BearWhite/') ? match[0] : null
