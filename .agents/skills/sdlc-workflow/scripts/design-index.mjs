@@ -10,6 +10,7 @@ export const defaultBusinessResources = Object.freeze({
   tests:'tests/测试计划.md', state:'state.md',
 });
 export const designPath = id => 'design/' + id + '/详细设计.md';
+const uiDesignPath = id => 'design/' + id + '/UI设计.md';
 const idRe = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const dirs = (p) => fs.existsSync(p) ? fs.readdirSync(p,{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name) : [];
@@ -32,6 +33,13 @@ function safeEntry(base,ref,directory=false) {
 }
 export function under(base,ref) { return safeEntry(base,ref); }
 const hasEntry = file => { try { fs.lstatSync(file); return true; } catch { return false; } };
+function isFeatureUiDesign(root,ref,expected) {
+  if(ref!==expected||!under(root,ref))return false;
+  try {
+    const abs=path.join(fs.realpathSync(root),ref);
+    return path.relative(abs,fs.realpathSync(abs))==='';
+  } catch { return false; }
+}
 function safeSourceRoot(root,ref) {
   if(ref!=='.'&&!isRelative(ref))return false;
   let current=path.resolve(root,ref);
@@ -112,7 +120,7 @@ function readIndex(root,base) {
     return {...result,features};
   }
   if(!json)return {...result,features:[]};
-  const features=[], ids=new Set(), paths=new Set();
+  const features=[], ids=new Set(), paths=new Set(), uiDesignIds=new Set();
   const baseline = typeof json.legacyUiBaseline === 'string' && /^[0-9a-f]{40}$/.test(json.legacyUiBaseline);
   if(fs.existsSync(path.join(base,'build')) && !baseline) issues.push('新版项目不可新建 build；旧在途/归档目录只有固定迁移前 Git 基线才可保留');
 
@@ -129,6 +137,11 @@ function readIndex(root,base) {
     if(f.path) paths.add(f.path);
     if(f.status==='design'&&f.path!==designPath(f.id)) bad('当前设计应为 '+designPath(f.id));
     if(f.status==='legacy'&&!(typeof f.path==='string' && (/^build\/archive\/[a-z0-9-]+\/[^/]+\.md$/.test(f.path)||(baseline&&f.path==='build/'+f.id+'/功能设计.md')))) bad('旧设计必须能定位到本功能的原始设计');
+    if(format==='v2'&&own(f,'uiDesignPath')) {
+      const expected=fromBase(prefix,uiDesignPath(f.id));
+      if(isFeatureUiDesign(root,f.uiDesignPath,expected))uiDesignIds.add(f.id);
+      else bad('uiDesignPath 应为可读取的本功能 UI 设计文档：'+expected);
+    }
     if(!Array.isArray(f.history)||new Set(f.history).size!==f.history.length||f.history.some((ref,i)=>!under(root,fromBase(prefix,ref))||ref===f.path||(format==='v2'&&fromBase(prefix,ref)!==raw.history[i]))) bad('历史资料引用重复、不存在、越界或与权威文档相同');
     if(!Array.isArray(f.dependsOn)||new Set(f.dependsOn).size!==f.dependsOn.length||f.dependsOn.some(x=>typeof x!=='string'||x===f.id)) bad('依赖应为不重复的其他功能 id');
     if(format==='v2' && f.summary!==undefined && (typeof f.summary!=='string'||!f.summary.trim()||f.summary.length>240)) bad('summary 应为最多 240 字的简述');
@@ -142,7 +155,8 @@ function readIndex(root,base) {
       const old='build/archive/'+f.id+'/功能设计.md';
       if(f.path!==old && !f.history.includes(old)) issues.push(f.id+'：遗漏历史设计 '+old);
     }
-    if(currentDirs.includes(f.id) && f.status!=='design') issues.push(f.id+'：存在未登记的当前设计目录');
+    if(currentDirs.includes(f.id) && f.status!=='design' &&
+      (!uiDesignIds.has(f.id)||hasEntry(path.join(base,designPath(f.id))))) issues.push(f.id+'：存在未登记的当前设计目录');
     if(active.includes(f.id)){
       const old='build/'+f.id+'/功能设计.md';
       if(!baseline || (f.path!==old&&!f.history.includes(old))) issues.push(f.id+'：已有新索引，不可再在 build 下创建工作副本；原在途设计迁移后只作冻结背景');

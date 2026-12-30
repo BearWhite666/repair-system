@@ -25,7 +25,7 @@
 
 - `node <skill>/scripts/resource-catalog.mjs --domain ui --kind component --status formal --group <类别>`。未找到适用项时，原类别改用 `--status candidate`；分类未知才先用 `--groups`。
 - Token 用 `--kind token`，可加 `--subgroup <子分类>` 精确筛选；正式优先、候选后查。
-- 已选资源的详情：`node <skill>/scripts/ui-resource-search.mjs --kind <component|token> --status <formal|candidate> --id <资源ID>`。省略 `--status` 为正式资源；精确 Token 详情从定义源码返回实际声明。JSON 的 `status` 表示查询结果，`resourceStatus` 区分生命周期。页面和业务资源检索保持原行为，不使用正式/候选状态。
+- 已选资源的详情：`node <skill>/scripts/ui-resource-search.mjs --kind <component|token> --status <formal|candidate> --id <资源ID>`。省略 `--status` 为正式资源；精确 Token 详情从定义源码返回实际声明。JSON 的 `status` 表示查询结果，`resourceStatus` 区分生命周期。正式/候选状态仅适用于组件和 Token 查询。
 
 检索只定位真实类别、编号和来源；AI 根据职责或语义与必要源码判断适用性。非空结果不代表匹配。组件要判断实际交互、结构及可分离依赖；已有资源能合理扩展时不重复实现。Token 按视觉用途判断，不因取值相同而强行合并。无需重复已获得的资料。
 
@@ -54,7 +54,7 @@ ID 必须是真实变量名，定义文件应是 `ui.tokenSources` 登记且实�
 - 候选 Token：第二个真实场景确认同语义，直接引用原变量并核对两处代码引用和主题定义。不同语义的相同数值不合并；晋升不重新定义变量或为了改状态而改名。
 - 只有两处真实使用已经复用同一实现，才在同一变更中增量更新正式登记和全局设计规范、移除原候选记录。组件在全局规范补齐职责及适用规则（有可用章节时引用或补充，不重复撰写），正式组件表登记真实实现和双方消费；Token 将同一 ID 的语义、定义及消费位置迁入正式 Token 表，适用规则在全局规范明确，实际变量值仍由源码唯一维护。一次查询重复执行、重新渲染、加一层标签、尚未实施的计划均不算第二次使用。失败不宣称晋升完成；命中但职责/语义不符时仍可按独立资源处理。
 
-功能详细设计仅记录影响实现的复用决策、实际约束及必要规范引用；使用「直接复用 / 扩展复用 / 抽离复用 / 新增组件 / 页面专属」等说明。旧候选规范继续按原来源引用；正式收录后如已将规范完整合并到权威章节，再清理重复来源。资源表迁移不改写历史报告、验收记录或旧源指纹，不代替用户确认。
+功能 UI 设计的页面章节记录影响界面的复用决策、实际约束及必要规范引用；使用「直接复用 / 扩展复用 / 抽离复用 / 新增组件 / 页面专属」等说明。旧候选规范继续按原来源引用；正式收录后如已将规范完整合并到权威章节，再清理重复来源。资源表迁移不改写历史报告、验收记录或旧源指纹，不代替用户确认。
 
 ### 登记驱动的源码核验
 
@@ -65,7 +65,7 @@ ID 必须是真实变量名，定义文件应是 `ui.tokenSources` 登记且实�
 ## 5. Storybook（可选）
 
 - 项目已配置 Storybook 时，对`已抽离`组件生成 Story，模板见 `assets/ui-engineering/storybook-templates/`。
-- 项目未配置时不强制安装；在 `ui.assets` 指向的项目资产表或功能设计 §3.1 记录「未使用 Storybook」。
+- 项目未配置时不强制安装；在 `ui.assets` 指向的项目资产表或相关 UI 设计页面章节记录「未使用 Storybook」。
 - Story 的 `parameters.tokens` 必须与 `design.md` §8 的规范一致。
 
 ## 6. 收尾检查

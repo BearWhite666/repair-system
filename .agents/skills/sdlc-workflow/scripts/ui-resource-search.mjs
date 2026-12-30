@@ -15,7 +15,7 @@ export function runUIResourceSearch(argv) {
   if(!Object.hasOwn(find,kind)||!id)throw new ResourceError('invalid-args','需要 --kind page、component、token 或 spec 以及精确 --id')
   const lifecycle=['component','token'].includes(kind),status=args['--status']||'formal'
   if(args['--status']&&!lifecycle || !['formal','candidate'].includes(status))throw new ResourceError('invalid-args','--status formal|candidate 仅适用于 component 或 token')
-  const ctx=searchContext(args['--root']),mode=uiMode(ctx)
+  const ctx=searchContext(args['--root']),mode=uiMode(ctx,{pages:kind==='page'})
   const registry=kind==='component'?(status==='candidate'?ctx.ui.componentCandidates:ctx.ui.assets):(status==='candidate'?ctx.ui.tokenCandidates:ctx.ui.tokenAssets)
   const common={domain:'ui',kind,mode,indexFormat:ctx.index.format,index:ctx.index.indexFile||null,...(lifecycle?{resourceStatus:status,registryStatus:registry?'configured':status==='candidate'?'not-configured':'legacy'}:{})}
   if (mode==='none'||mode==='unknown')return {...common,status:mode==='none'?'no-ui':'ui-undetermined',item:null,...warningFields(ctx)}
