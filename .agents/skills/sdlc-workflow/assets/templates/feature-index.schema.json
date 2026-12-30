@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "项目资源索引",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "businessResources",
+    "ui",
+    "features"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "businessResources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requirements": {
+          "$ref": "#/$defs/ref"
+        },
+        "architecture": {
+          "$ref": "#/$defs/ref"
+        },
+        "api": {
+          "$ref": "#/$defs/ref"
+        },
+        "data": {
+          "$ref": "#/$defs/ref"
+        },
+        "tests": {
+          "$ref": "#/$defs/ref"
+        },
+        "state": {
+          "$ref": "#/$defs/ref"
+        }
+      }
+    },
+    "ui": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "mode",
+            "reason"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "present",
+                "none"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 5
+            },
+            "sourceRoots": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "const": "."
+                  }
+                ]
+              }
+            },
+            "tokenSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "routeSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "pageSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "design": {
+              "$ref": "#/$defs/ref"
+            },
+            "assets": {
+              "$ref": "#/$defs/ref"
+            },
+            "packageRoot": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "const": "."
+                }
+              ]
+            },
+            "framework": {
+              "type": "string",
+              "minLength": 1
+            },
+            "legacyAssetRegistryBaseline": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$",
+              "description": "仅用于兼容迁移前的旧资产表凭证；锚定原 v1 索引和原始现行凭证所在 Git 提交。"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "present"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "sourceRoots"
+                ],
+                "properties": {
+                  "sourceRoots": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "none"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "sourceRoots": {
+                    "maxItems": 0
+                  },
+                  "tokenSources": {
+                    "maxItems": 0
+                  },
+                  "routeSources": {
+                    "maxItems": 0
+                  },
+                  "pageSources": {
+                    "maxItems": 0
+                  },
+                  "design": false,
+                  "assets": false,
+                  "packageRoot": false,
+                  "framework": false,
+                  "legacyAssetRegistryBaseline": false
+                }
+              }
+            }
+          ],
+          "dependentRequired": {
+            "legacyAssetRegistryBaseline": [
+              "assets"
+            ]
+          }
+        }
+      ]
+    },
+    "legacyUiBaseline": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "历史归档冻结的 Git 提交；没有旧归档的新项目不填写。"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/feature"
+      }
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*[:\\\\\\u0000-\\u001f\\u007f])(?!.*//)(?!.*(?:^|/)\\.\\.?(?:/|$)).+[^/]$|^[^/.:\\\\\\u0000-\\u001f\\u007f]$",
+      "description": "相对仓库根目录的单一路径；不允许绝对路径或越界。"
+    },
+    "feature": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "status",
+        "path",
+        "history",
+        "dependsOn"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "legacy",
+            "design"
+          ]
+        },
+        "path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ref"
+          }
+        },
+        "dependsOn": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "ui": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "sources",
+                "stage"
+              ],
+              "properties": {
+                "stage": {
+                  "enum": [
+                    "design",
+                    "implementation",
+                    "user-review",
+                    "accepted"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/ref"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "keywords": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "planned"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "legacy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^\\.BearWhite/sdlc-workflow/build/"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "design"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ui"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^\\.BearWhite/sdlc-workflow/design/[a-z0-9-]+/详细设计\\.md$"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "description": "项目根相对路径；文档和资源目录不复制正文。唯一性、路径实际存在、验收与原始 Git 证据由脚本核验。"
+}

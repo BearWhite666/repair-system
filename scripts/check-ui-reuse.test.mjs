@@ -10,7 +10,10 @@ function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'repair-ui-reuse-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
   fs.mkdirSync(path.join(root, 'docs'))
-  const registry = fs.readFileSync('docs/ui-assets.md', 'utf8').replaceAll('\r\n', '\n')
+  const currentRegistry = fs.readFileSync('docs/ui-assets.md', 'utf8').replaceAll('\r\n', '\n')
+  // Existing fixtures keep exercising the six-column registry; schema 2 is checked separately.
+  const registry = currentRegistry.replace(/^\| 名称 \|[^\n]+ \| 分类 \|\n(?:\|[^\n]+\|\n)+/m, table =>
+    table.replace(/\|[^|\n]+\|$/gm, '|'))
   fs.writeFileSync(path.join(root, 'docs/ui-assets.md'), registry)
   fs.cpSync('repair-web/src', path.join(root, 'repair-web/src'), { recursive: true })
   return root
@@ -254,7 +257,7 @@ test('live registered reuse may evolve without rewriting frozen reports but unre
 test('historical reports require an available frozen Git baseline', t => {
   const f = historicalFixture(t)
   fs.unlinkSync(f.index)
-  assert.throws(() => checkReuse(f.root), /缺少 design\/index\.json/)
+  assert.throws(() => checkReuse(f.root), /缺少 feature-index\.json 或旧 design\/index\.json/)
   f.setBaseline(undefined)
   assert.throws(() => checkReuse(f.root), /缺少冻结 Git 基线/)
   f.setBaseline('HEAD')
@@ -279,4 +282,29 @@ test('the frozen archive rejects modified reports, missing evidence, and ignored
   fs.writeFileSync(f.evidence, evidence)
   fs.writeFileSync(path.join(f.folder, 'ignored.json'), '{}')
   assert.throws(() => checkReuse(f.root), /历史 build 已冻结.*ignored\.json/)
+})
+
+test('schema 2 and asset classifications retain live and frozen reuse checks', t => {
+  const f = historicalFixture(t)
+  const featureIndex = path.join(f.root, '.BearWhite/sdlc-workflow/feature-index.json')
+  fs.writeFileSync(featureIndex, JSON.stringify({ schemaVersion: 2, features: [], legacyUiBaseline: f.baseline }))
+  assert.throws(() => checkReuse(f.root), /同时存在/)
+  fs.unlinkSync(f.index)
+
+  const registry = path.join(f.root, 'docs/ui-assets.md')
+  const original = fs.readFileSync(registry, 'utf8')
+  const classified = original.replace(/\| 名称 \|.*\r?\n(?:\|[^\r\n]*\r?\n)*/, table =>
+    table.replace(/^(\|[^\r\n]*\|)(\r?)$/gm, (line, row, cr) =>
+      row + (row.startsWith('| 名称 |') ? ' 分类 |' : row.startsWith('|---') ? '---|' : ' 反馈 |') + cr))
+  fs.writeFileSync(registry, classified)
+  assert.match(classified, /分类/)
+  assert.deepEqual(checkReuse(f.root).reports, [{ feature: 'archive/demo', components: 1, libraryUses: 5 }])
+
+  fs.writeFileSync(registry, classified.replace(' 分类 |', ' 额外列 |'))
+  assert.throws(() => checkReuse(f.root), /「分类」/)
+  fs.writeFileSync(registry, classified.replace(' 反馈 |', ''))
+  assert.throws(() => checkReuse(f.root), /UI 资产登记行格式无效/)
+  fs.writeFileSync(registry, classified)
+  fs.appendFileSync(path.join(f.folder, 'UI验收.json'), '\n')
+  assert.throws(() => checkReuse(f.root), /历史 build 已冻结/)
 })

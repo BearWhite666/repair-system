@@ -1,15 +1,45 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "legacyUiBaseline": "30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed",
+  "businessResources": {
+    "requirements": ".BearWhite/sdlc-workflow/requirements/需求规格.md",
+    "architecture": ".BearWhite/sdlc-workflow/architecture/架构设计.md",
+    "api": ".BearWhite/sdlc-workflow/architecture/接口文档.md",
+    "data": ".BearWhite/sdlc-workflow/architecture/数据库表.md",
+    "tests": ".BearWhite/sdlc-workflow/tests/测试计划.md",
+    "state": ".BearWhite/sdlc-workflow/state.md"
+  },
+  "ui": {
+    "mode": "present",
+    "sourceRoots": [
+      "repair-web/src",
+      "repair-web/public"
+    ],
+    "reason": "Vue 用户门户、管理端、维修工工作台均包含用户可见界面",
+    "design": ".BearWhite/sdlc-workflow/ui/design.md",
+    "assets": "docs/ui-assets.md",
+    "framework": "vue",
+    "packageRoot": "repair-web",
+    "routeSources": [
+      "repair-web/src/router/index.ts"
+    ],
+    "pageSources": [
+      ".BearWhite/sdlc-workflow/ui/页面概要.md"
+    ],
+    "tokenSources": [
+      "repair-web/src/styles/tokens.css"
+    ],
+    "legacyAssetRegistryBaseline": "b9e71c04c9e709edaa92025178407ce184e80036"
+  },
   "features": [
     {
       "id": "acceptance",
       "title": "验收与评价（含低分投诉/回访）",
       "status": "design",
-      "path": "design/acceptance/详细设计.md",
+      "path": ".BearWhite/sdlc-workflow/design/acceptance/详细设计.md",
       "history": [
-        "build/archive/progress/功能设计.md",
-        "build/archive/notification/功能归档.md"
+        ".BearWhite/sdlc-workflow/build/archive/progress/功能设计.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/功能归档.md"
       ],
       "dependsOn": [
         "auth",
@@ -67,10 +97,10 @@
       "id": "auth",
       "title": "登录与 RBAC",
       "status": "legacy",
-      "path": "build/archive/auth/功能设计.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/auth/功能设计.md",
       "history": [
-        "build/archive/auth/功能归档.md",
-        "build/archive/auth/测试报告.md"
+        ".BearWhite/sdlc-workflow/build/archive/auth/功能归档.md",
+        ".BearWhite/sdlc-workflow/build/archive/auth/测试报告.md"
       ],
       "dependsOn": []
     },
@@ -78,10 +108,10 @@
       "id": "category",
       "title": "故障分类管理",
       "status": "legacy",
-      "path": "build/archive/category/功能设计.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/category/功能设计.md",
       "history": [
-        "build/archive/category/功能归档.md",
-        "build/archive/category/测试报告.md"
+        ".BearWhite/sdlc-workflow/build/archive/category/功能归档.md",
+        ".BearWhite/sdlc-workflow/build/archive/category/测试报告.md"
       ],
       "dependsOn": []
     },
@@ -89,9 +119,9 @@
       "id": "chat",
       "title": "工单内沟通",
       "status": "legacy",
-      "path": "build/archive/notification/P2增量合同-工单详情与双端沟通.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/notification/P2增量合同-工单详情与双端沟通.md",
       "history": [
-        "build/archive/progress/功能设计.md"
+        ".BearWhite/sdlc-workflow/build/archive/progress/功能设计.md"
       ],
       "dependsOn": [
         "auth",
@@ -111,16 +141,16 @@
       "id": "dispatch",
       "title": "自动派单",
       "status": "legacy",
-      "path": "build/archive/dispatch/功能设计.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/功能设计.md",
       "history": [
-        "build/archive/dispatch/B1原始实施基线.md",
-        "build/archive/dispatch/Python智能体架构改造计划.md",
-        "build/archive/dispatch/功能归档.md",
-        "build/archive/dispatch/归档迁移说明.md",
-        "build/archive/dispatch/测试报告.md",
-        "build/archive/dispatch/界面改版-实施基线.md",
-        "build/archive/dispatch/界面统一-实施记录.md",
-        "build/archive/dispatch/自动补派与险情告警-实施草案.md"
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/B1原始实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/Python智能体架构改造计划.md",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/功能归档.md",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/归档迁移说明.md",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/测试报告.md",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/界面改版-实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/界面统一-实施记录.md",
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/自动补派与险情告警-实施草案.md"
       ],
       "dependsOn": [
         "users",
@@ -141,8 +171,8 @@
       "status": "planned",
       "path": null,
       "history": [
-        "build/archive/report/功能设计.md",
-        "build/archive/notification/P2增量合同-维修完成证据与任务栏.md"
+        ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/P2增量合同-维修完成证据与任务栏.md"
       ],
       "dependsOn": []
     },
@@ -150,7 +180,7 @@
       "id": "inventory",
       "title": "库存与工单领用",
       "status": "design",
-      "path": "design/inventory/详细设计.md",
+      "path": ".BearWhite/sdlc-workflow/design/inventory/详细设计.md",
       "history": [],
       "dependsOn": [
         "task"
@@ -204,19 +234,19 @@
       "id": "notification",
       "title": "站内通知",
       "status": "legacy",
-      "path": "build/archive/notification/功能设计.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/notification/功能设计.md",
       "history": [
-        "build/archive/notification/B1原始实施基线.md",
-        "build/archive/notification/B2合同细化.md",
-        "build/archive/notification/B2增量合同-查看后标读.md",
-        "build/archive/notification/B2增量合同-清除已读通知.md",
-        "build/archive/notification/B2增量合同-维修工统一控制台.md",
-        "build/archive/notification/P2增量合同-工单详情与双端沟通.md",
-        "build/archive/notification/P2增量合同-维修完成证据与任务栏.md",
-        "build/archive/notification/功能归档.md",
-        "build/archive/notification/增量合同-个人中心与历史工单.md",
-        "build/archive/notification/正式启动说明.md",
-        "build/archive/notification/测试报告.md"
+        ".BearWhite/sdlc-workflow/build/archive/notification/B1原始实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/B2合同细化.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/B2增量合同-查看后标读.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/B2增量合同-清除已读通知.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/B2增量合同-维修工统一控制台.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/P2增量合同-工单详情与双端沟通.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/P2增量合同-维修完成证据与任务栏.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/功能归档.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/增量合同-个人中心与历史工单.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/正式启动说明.md",
+        ".BearWhite/sdlc-workflow/build/archive/notification/测试报告.md"
       ],
       "dependsOn": [
         "auth"
@@ -226,15 +256,15 @@
       "id": "progress",
       "title": "进度可见",
       "status": "legacy",
-      "path": "build/archive/progress/功能设计.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/progress/功能设计.md",
       "history": [
-        "build/archive/progress/B1实施基线.md",
-        "build/archive/progress/功能归档.md",
-        "build/archive/progress/测试报告.md",
-        "build/archive/progress/状态筛选-实施基线.md",
-        "build/archive/progress/状态筛选-改版草稿.md",
-        "build/archive/progress/维修进度区-实施基线.md",
-        "build/archive/progress/维修进度区-改版草稿.md"
+        ".BearWhite/sdlc-workflow/build/archive/progress/B1实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/progress/功能归档.md",
+        ".BearWhite/sdlc-workflow/build/archive/progress/测试报告.md",
+        ".BearWhite/sdlc-workflow/build/archive/progress/状态筛选-实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/progress/状态筛选-改版草稿.md",
+        ".BearWhite/sdlc-workflow/build/archive/progress/维修进度区-实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/progress/维修进度区-改版草稿.md"
       ],
       "dependsOn": [
         "report"
@@ -244,11 +274,11 @@
       "id": "report",
       "title": "提交报修",
       "status": "legacy",
-      "path": "build/archive/report/功能设计.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md",
       "history": [
-        "build/archive/report/B1实施基线.md",
-        "build/archive/report/功能归档.md",
-        "build/archive/report/测试报告.md"
+        ".BearWhite/sdlc-workflow/build/archive/report/B1实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/report/功能归档.md",
+        ".BearWhite/sdlc-workflow/build/archive/report/测试报告.md"
       ],
       "dependsOn": [
         "auth",
@@ -260,7 +290,7 @@
       "id": "sdlc-workflow",
       "title": "开发工作流升级",
       "status": "design",
-      "path": "design/sdlc-workflow/详细设计.md",
+      "path": ".BearWhite/sdlc-workflow/design/sdlc-workflow/详细设计.md",
       "history": [],
       "dependsOn": [
         "test-pipeline"
@@ -271,7 +301,7 @@
       "id": "sla",
       "title": "超时升级与自动改派",
       "status": "design",
-      "path": "design/sla/详细设计.md",
+      "path": ".BearWhite/sdlc-workflow/design/sla/详细设计.md",
       "history": [],
       "dependsOn": [
         "dispatch",
@@ -313,16 +343,16 @@
       "id": "task",
       "title": "员工工单、在岗签到、转派/协办",
       "status": "legacy",
-      "path": "build/archive/task/功能设计.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
       "history": [
-        "build/archive/task/B1原始实施方案.md",
-        "build/archive/task/B2实施记录.md",
-        "build/archive/task/B3-B4验证进度.md",
-        "build/archive/task/功能归档.md",
-        "build/archive/task/布局约定.md",
-        "build/archive/task/正式启动说明.md",
-        "build/archive/task/测试报告.md",
-        "build/archive/task/险情双岗接管增量.md"
+        ".BearWhite/sdlc-workflow/build/archive/task/B1原始实施方案.md",
+        ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md",
+        ".BearWhite/sdlc-workflow/build/archive/task/B3-B4验证进度.md",
+        ".BearWhite/sdlc-workflow/build/archive/task/功能归档.md",
+        ".BearWhite/sdlc-workflow/build/archive/task/布局约定.md",
+        ".BearWhite/sdlc-workflow/build/archive/task/正式启动说明.md",
+        ".BearWhite/sdlc-workflow/build/archive/task/测试报告.md",
+        ".BearWhite/sdlc-workflow/build/archive/task/险情双岗接管增量.md"
       ],
       "dependsOn": [
         "dispatch"
@@ -332,11 +362,11 @@
       "id": "test-pipeline",
       "title": "测试体系重构",
       "status": "legacy",
-      "path": "build/archive/test-pipeline/功能设计.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/test-pipeline/功能设计.md",
       "history": [
-        "build/archive/test-pipeline/B2实施设计及审阅补充.md",
-        "build/archive/test-pipeline/功能归档.md",
-        "build/archive/test-pipeline/测试报告.md"
+        ".BearWhite/sdlc-workflow/build/archive/test-pipeline/B2实施设计及审阅补充.md",
+        ".BearWhite/sdlc-workflow/build/archive/test-pipeline/功能归档.md",
+        ".BearWhite/sdlc-workflow/build/archive/test-pipeline/测试报告.md"
       ],
       "dependsOn": []
     },
@@ -344,30 +374,22 @@
       "id": "users",
       "title": "用户管理",
       "status": "legacy",
-      "path": "build/archive/users/功能设计.md",
+      "path": ".BearWhite/sdlc-workflow/build/archive/users/功能设计.md",
       "history": [
-        "build/archive/users/B1实施基线.md",
-        "build/archive/users/功能归档.md",
-        "build/archive/users/基准组件对照.md",
-        "build/archive/users/导入用户独立页-实施基线.md",
-        "build/archive/users/导入用户独立页-改版草稿.md",
-        "build/archive/users/批量导入-记录入口改版方案.md",
-        "build/archive/users/新建用户弹窗-宽屏实施基线.md",
-        "build/archive/users/新建用户弹窗-宽屏布局草稿.md",
-        "build/archive/users/测试报告.md",
-        "build/archive/users/组织与楼栋选择-变更设计.md"
+        ".BearWhite/sdlc-workflow/build/archive/users/B1实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/users/功能归档.md",
+        ".BearWhite/sdlc-workflow/build/archive/users/基准组件对照.md",
+        ".BearWhite/sdlc-workflow/build/archive/users/导入用户独立页-实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/users/导入用户独立页-改版草稿.md",
+        ".BearWhite/sdlc-workflow/build/archive/users/批量导入-记录入口改版方案.md",
+        ".BearWhite/sdlc-workflow/build/archive/users/新建用户弹窗-宽屏实施基线.md",
+        ".BearWhite/sdlc-workflow/build/archive/users/新建用户弹窗-宽屏布局草稿.md",
+        ".BearWhite/sdlc-workflow/build/archive/users/测试报告.md",
+        ".BearWhite/sdlc-workflow/build/archive/users/组织与楼栋选择-变更设计.md"
       ],
       "dependsOn": [
         "auth"
       ]
     }
-  ],
-  "uiProject": {
-    "mode": "present",
-    "sourceRoots": [
-      "repair-web/src",
-      "repair-web/public"
-    ],
-    "reason": "Vue 用户门户、管理端、维修工工作台均包含用户可见界面"
-  }
+  ]
 }

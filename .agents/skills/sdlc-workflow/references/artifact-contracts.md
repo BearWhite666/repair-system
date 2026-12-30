@@ -6,12 +6,18 @@
 |---|---|
 | 做什么、满足哪些用户条件？ | `requirements/需求规格.md`：角色、REQ/AC/NFR、业务/边界/异常；正式流程图保留在 `requirements/flows/<feature>/`。调研结论及来源在 `research/调研报告.md`。 |
 | 系统如何分层、依赖与部署？ | `architecture/架构设计.md` 当前快照及 `architecture/diagrams/`；仅修改真正变化的跨功能边界。 |
-| 哪份材料代表这个功能现状？ | `design/index.json` 是机器入口；`architecture/功能实现索引.md` 是人读定位视图。两个入口都应指向同一来源，不另写两份事实。 |
+| 哪份材料代表这个功能现状？ | `feature-index.json` 是机器入口；`architecture/功能实现索引.md` 是人读定位视图。两个入口都应指向同一来源，不另写两份事实。 |
 | 具体怎样实现？ | `design/<feature>/详细设计.md`；每功能独立、持续维护。页面合同与类协作、内部流程专属于该功能。 |
 | 公共 API 与共享数据如何约定？ | `architecture/接口文档.md`、`architecture/数据库表.md` 中已确立的公共契约、通用约定和跨功能锚点；功能详细设计引用契约并解释实现，不复制整张表。旧功能的现有定义继续生效，直至明确迁移。 |
 | 如何设计及执行验证？ | `tests/测试计划.md` 维护 TC 和验收映射；详细设计记录关键测试义务、场景和 TC 引用，结果在 `design/<feature>/测试报告.md`。没有全局测试报告。 |
 | UI 工程与用户是否接受？ | `ui/design.md` 维护全局 Token/组件规范，项目资产记录遵循[资产规范](ui-engineering/asset-sop.md)；手动体验记录在 `design/<feature>/验收记录.json`，适用协议见[UI 记录](ui-engineering/ui-evidence.md)。 |
 | 做到哪里、如何定位证据？ | `state.md` 顶部短卡；`traceability.md` 关联来源、设计与用例，不复制正文。 |
+
+## 项目资源索引
+
+`feature-index.json` 是导航文件，不复制正文或元数据全集。路径均相对仓库根（含功能 `path` 与 `history`）。`businessResources` 登记真实存在的 `requirements/architecture/api/data/tests/state` 文档；`ui` 登记有无界面、设计规范、资产及源码、路由和 Token 入口；`features` 保持现行与历史映射、依赖和验收范围，可加简短 `summary`、`keywords`。按同名 schema 校对和索引一起提交真实文档；尚未创建的文档不填假路径。
+
+同一工作区只留一个权威索引。旧 `design/index.json`（schema 1）只读兼容；迁移时转换相对路径、保留旧记录原始字节，在同一改动中用 `feature-index.json`（schema 2）替换它。两文件同时存在、索引缺失或损坏都要核对，不能自动降级。旧 `sdlc-context.mjs` 可继续用，新调用用 `business-resource-search.mjs`，两者共用实现。
 
 ## 每个功能的详细设计
 

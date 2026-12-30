@@ -3,6 +3,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { featureIndexPath, legacyIndexPath, readProjectIndex } from './project-resource-index.mjs'
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(path.join(project, 'repair-web/package.json'))
@@ -13,7 +14,6 @@ const inventory = 'docs/ui-assets.md'
 const routerFile = 'repair-web/src/router/index.ts'
 const frontend = 'repair-web/src/'
 const build = '.BearWhite/sdlc-workflow/build'
-const designIndex = '.BearWhite/sdlc-workflow/design/index.json'
 
 function prop(node, name) {
   return node.properties.find(p => ts.isPropertyAssignment(p) && p.name.text === name)?.initializer
@@ -50,17 +50,22 @@ function hasTag(node, name) {
 function readInventory(markdown) {
   const assets = new Map()
   let found = false
+  let columnCount = 6
   for (const line of markdown.split(/\r?\n/)) {
     const cells = line.trim().split('|').slice(1, -1).map(s => s.trim().replaceAll(String.fromCharCode(96), ''))
     if (cells[0] === '名称' && cells[1] === '路径') {
       if (cells[5] !== '必需用处') throw Error('UI 资产表缺少「必需用处」列')
+      if (cells.length !== 6 && !(cells.length === 7 && cells[6] === '分类')) {
+        throw Error('UI 资产表仅允许在原六列之后增加「分类」')
+      }
+      columnCount = cells.length
       found = true
       continue
     }
     if (!found) continue
     if (cells.length === 0) break
+    if (cells.length !== columnCount) throw Error('UI 资产登记行格式无效: ' + line)
     if (cells.every(c => /^:?-+:?$/.test(c))) continue
-    if (cells.length !== 6) throw Error('UI 资产登记行格式无效: ' + line)
     const [name, file, , status, review, declaration] = cells
     if (!name || assets.has(name) || !['未抽离', '已抽离', '已废弃'].includes(status)) throw Error('UI 资产名称重复或状态无效: ' + name)
     const usage = declaration && declaration !== '—' ? declaration.split(';').map(x => x.trim()) : []
@@ -280,15 +285,13 @@ function frozenComponentReports(root, resolveFile) {
   const hasFiles = relative => exists(relative) &&
     fs.readdirSync(path.join(root, relative), { withFileTypes: true, recursive: true })
       .some(entry => !entry.isDirectory() && entry.name !== '.gitkeep')
-  if (!exists(designIndex)) {
+  const index = readProjectIndex(root)
+  if (!index) {
     if (hasFiles(build + '/archive') || exists('.agents/skills/sdlc-workflow/scripts/ui-manual.mjs')) {
-      throw Error('历史组件验收缺少 design/index.json，不能降级为当前源码校验')
+      throw Error('历史组件验收缺少 feature-index.json 或旧 design/index.json，不能降级为当前源码校验')
     }
     return null
   }
-
-  const index = JSON.parse(fs.readFileSync(resolveFile(designIndex), 'utf8'))
-  if (index?.schemaVersion !== 1) throw Error('历史组件验收 design/index.json 无效')
   const baseline = index.legacyUiBaseline
   if (baseline == null) {
     if (hasFiles(build)) throw Error('历史组件验收缺少冻结 Git 基线 legacyUiBaseline')
@@ -307,7 +310,7 @@ function frozenComponentReports(root, resolveFile) {
   }
   const splitPaths = buffer => buffer.toString('utf8').split('\0').filter(Boolean)
   const tree = new Set(splitPaths(git(['ls-tree', '-r', '--name-only', '-z', baseline + '^{commit}'])))
-  if (tree.has(designIndex)) throw Error('历史组件验收基线必须早于设计索引迁移')
+  if (tree.has(legacyIndexPath) || tree.has(featureIndexPath)) throw Error('历史组件验收基线必须早于设计索引迁移')
   // 分别核验工作区与已暂存的改动，避免工作区恢复原状后掩盖已暂存的历史改动。
   // Git 按项目规则归一行尾；未跟踪文件不以 .gitignore 放行。
   const diff = ['--no-ext-diff', '--no-renames', '--name-only', '-z', baseline, '--', build]

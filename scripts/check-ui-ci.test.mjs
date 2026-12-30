@@ -32,6 +32,15 @@ test('historical baseline must be fetched before checking shared UI rendering', 
   }, /Verify shared UI rendering relationships: gate order changed/)
 })
 
+test('shallow frontend check must retain actual history and prove the asset receipt anchor', () => {
+  for (const condition of [/--unshallow /, /^git merge-base[^\n]*\n/m]) {
+    fails(workflow => {
+      const fetch = step(workflow, 'frontend-lint', 'Fetch historical UI evidence baseline')
+      fetch.run = fetch.run.replace(condition, '')
+    }, /Fetch historical UI evidence baseline/)
+  }
+})
+
 test('unrelated Python job addition does not alter UI CI contract', () => {
   const workflow = fresh()
   workflow.jobs['python-extra'] = { 'runs-on': 'ubuntu-latest', steps: [{ run: 'python --version' }] }
@@ -142,9 +151,11 @@ test('UI is accepted by the user, not by screenshot jobs; the system journeys st
 })
 
 test('project frontend roots cannot be disabled or selectively hidden',()=>{
-  const index=JSON.parse(fs.readFileSync(path.join(root,'.BearWhite/sdlc-workflow/design/index.json'),'utf8'))
-  assert.deepEqual(checkProjectUiScope(index),[])
-  for(const uiProject of [null,{mode:'none',reason:'not UI'},{mode:'present',sourceRoots:['repair-web/public']},{mode:'present',sourceRoots:['repair-web/src']}]) {
-    assert.match(checkProjectUiScope({...index,uiProject}).join(' '),/real frontend source roots/)
+  const ui={mode:'present',sourceRoots:['repair-web/src','repair-web/public']}
+  for(const [schemaVersion,key] of [[1,'uiProject'],[2,'ui']]) {
+    assert.deepEqual(checkProjectUiScope({schemaVersion,[key]:ui}),[])
+    for(const scope of [null,{mode:'none',reason:'not UI'},{mode:'present',sourceRoots:['repair-web/public']},{mode:'present',sourceRoots:['repair-web/src']}]) {
+      assert.match(checkProjectUiScope({schemaVersion,[key]:scope}).join(' '),/real frontend source roots/)
+    }
   }
 })
