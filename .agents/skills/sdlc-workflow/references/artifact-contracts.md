@@ -18,6 +18,8 @@
 
 `feature-index.json` 是导航文件，不复制正文或元数据全集。路径均相对仓库根（含功能 `path` 与 `history`）。`businessResources` 登记真实存在的 `requirements/architecture/api/data/tests/state` 文档；`ui` 登记有无界面、设计规范、正式组件资产 `assets`、源码、路由和 Token 入口；启用正式/候选生命周期时增加可选的 `componentCandidates/tokenAssets/tokenCandidates`，指向实际登记表（见[资产规范](ui-engineering/asset-sop.md)），不复制条目或 Token 数值。正式 Token 语义表可直接位于全局 `ui.design` 文档，`tokenAssets` 指向同一路径；候选表保持独立。`features` 保持现行与历史映射、依赖和验收范围，可加简短 `summary`、`keywords`。schema 2 的可选 `features[].uiDesignPath` 只登记 UI 设计文档的仓库根相对路径 `.BearWhite/sdlc-workflow/design/<id>/UI设计.md`，目录名沿用功能 ID。`path` 继续定位业务详细设计（包括原有业务路径），`ui.stage` 与 `ui.sources` 继续登记验收状态和源码范围。按同名 schema 校对和索引一起提交真实文档；尚未创建的文档不填假路径。
 
+资源一致性门禁（`resource-consistency-check.mjs`）仅核对 UI 设计文件是否已登记、无 UI 声明是否与设计文档冲突、以及可静态定位的实际路由源码是否与页面声明一致；确定冲突时输出文件、位置和修复原因并阻断既有 SDLC CI 门禁。未实现、无静态路由或框架解析能力不足的页面不冒充已验证冲突。AI 仍负责页面功能归属和分类判断，不增加语义推断。
+
 按功能定位时，`resource-catalog.mjs --domain business --feature <id>` 将已配置的 UI 设计路径返回在 `ui.uiDesignPath`，`resources` 继续列业务详细设计及历史位置。
 
 同一工作区只留一个权威索引。旧 `design/index.json`（schema 1）只读兼容；迁移时转换相对路径、保留旧记录原始字节，在同一改动中用 `feature-index.json`（schema 2）替换它。两文件同时存在、索引缺失或损坏都要核对，不能自动降级。旧 `sdlc-context.mjs` 可继续用，新调用用 `business-resource-search.mjs`，两者共用实现。
