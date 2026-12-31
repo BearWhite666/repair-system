@@ -103,7 +103,7 @@ export function verifySystem(report) {
     suite.suites?.forEach(visit)
   }
   visit(report)
-  for (let i = 1; i <= 15; i++) if (!ids.has(String(i).padStart(2, '0'))) throw Error('漏跑系统旅程 ' + i)
+  for (let i = 1; i <= 16; i++) if (!ids.has(String(i).padStart(2, '0'))) throw Error('漏跑系统旅程 ' + i)
   if (report.errors?.length || report.stats.expected !== ids.size || report.stats.skipped || report.stats.flaky || report.stats.unexpected)
     throw Error('系统旅程结果不完整')
   return [...ids]

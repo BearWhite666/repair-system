@@ -74,6 +74,12 @@ const router = createRouter({
           meta: { requiresAdmin: true, requiredPermission: 'AUDIT_VIEW' },
           component: () => import('@/views/admin/AdminAuditView.vue'),
         },
+        {
+          path: 'knowledge',
+          name: 'admin-knowledge',
+          component: () => import('@/views/admin/AdminKnowledgeView.vue'),
+          meta: { requiresAdmin: true, requiredPermission: 'KB_MANAGE' },
+        },
         { path: 'categories', name: 'admin-categories', component: () => import('@/views/admin/CategoryView.vue') },
         { path: 'users', name: 'admin-users', component: () => import('@/views/admin/UserAdminView.vue') },
         {
@@ -146,7 +152,7 @@ const router = createRouter({
         { path: 'report', name: 'user-report', component: () => import('@/views/user/ReportView.vue') },
         { path: 'home', name: 'user-home', component: () => import('@/views/user/UserHomeView.vue') },
         { path: 'orders/:id?', name: 'user-orders', component: () => import('@/views/user/UserOrdersView.vue') },
-        { path: 'help', name: 'user-help', component: () => import('@/views/user/UserHomeView.vue') },
+        { path: 'help/:id?', name: 'user-help', component: () => import('@/views/user/FaqHelpView.vue') },
         { path: 'ai', name: 'user-ai', component: () => import('@/views/user/UserHomeView.vue') },
         {
           path: 'messages',

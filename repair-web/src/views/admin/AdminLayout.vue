@@ -90,6 +90,7 @@ const items = computed(() =>
           : []),
         { name: 'admin-users', path: '/admin/users', label: '用户管理', icon: 'ph:users' },
         { name: 'admin-categories', path: '/admin/categories', label: '故障分类', icon: 'ph:squares-four' },
+        { name: 'admin-knowledge', path: '/admin/knowledge', label: '知识库', icon: 'ph:book-open-text' },
         { name: 'admin-audit-logs', path: '/admin/audit-logs', label: '操作审计', icon: 'ph:clipboard-text' },
       ].filter((item) => canNavigate(item.name)),
 )

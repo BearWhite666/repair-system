@@ -21,6 +21,10 @@ import buildings from '@iconify-icons/ph/buildings'
 import checkCircle from '@iconify-icons/ph/check-circle'
 import devices from '@iconify-icons/ph/devices'
 import dotsThree from '@iconify-icons/ph/dots-three'
+import bookOpenText from '@iconify-icons/ph/book-open-text'
+import chartBar from '@iconify-icons/ph/chart-bar'
+import database from '@iconify-icons/ph/database'
+import notePencil from '@iconify-icons/ph/note-pencil'
 import eye from '@iconify-icons/ph/eye'
 import info from '@iconify-icons/ph/info'
 import key from '@iconify-icons/ph/key'
@@ -85,6 +89,10 @@ const icons = {
   'check-circle': checkCircle,
   devices,
   'dots-three': dotsThree,
+  'book-open-text': bookOpenText,
+  'chart-bar': chartBar,
+  database,
+  'note-pencil': notePencil,
   eye,
   info,
   key,

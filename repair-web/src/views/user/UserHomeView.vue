@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useProfileStore } from '@/stores/profile'
 import OrderRow from './OrderRow.vue'
 import { orders, type Order } from '@/api/progress'
+import { faqApi, type FaqItem } from '@/api/knowledge'
+import AdminEmptyState from '@/components/AdminEmptyState.vue'
 const auth = useAuthStore()
 const route = useRoute()
 const profile = useProfileStore()
@@ -33,12 +35,33 @@ const shortcuts = [
   ['help', '自助排查', '查找解决方法', 'ph:toolbox'],
   ['messages', '消息中心', '查看最新通知', 'ph:bell'],
 ]
-const questions = [
-  ['宿舍突然断电怎么办？', '记录停电范围、楼栋、房间和发生时间，联系宿管或提交报修。'],
-  ['如何保留报修凭证？', '提交成功后，在回执中复制工单号或截图保存。'],
-  ['空调不制冷怎么描述？', '请注明所在房间、设定温度、运行模式和显示屏故障码。'],
-  ['现场照片或视频有哪些限制？', '可上传 JPG、PNG、WebP 或 MP4，最多 3 个，每个不超过 5 MiB。'],
-]
+const questions = ref<FaqItem[]>()
+const questionsFailed = ref(false)
+let questionsRequest: AbortController | undefined
+async function loadQuestions() {
+  questionsRequest?.abort()
+  const request = new AbortController()
+  questionsRequest = request
+  questions.value = undefined
+  questionsFailed.value = false
+  try {
+    const response = await faqApi.search({ size: 4, contextKey: crypto.randomUUID() }, request.signal)
+    if (!request.signal.aborted) questions.value = response.data.items
+  } catch {
+    if (!request.signal.aborted) questionsFailed.value = true
+  }
+}
+watch(
+  [home, () => auth.token],
+  ([value]) => {
+    questionsRequest?.abort()
+    questions.value = undefined
+    questionsFailed.value = false
+    if (value) void loadQuestions()
+  },
+  { immediate: true },
+)
+onBeforeUnmount(() => questionsRequest?.abort())
 const hour = new Date().getHours()
 const greeting = hour < 6 || hour >= 18 ? '晚上好' : hour < 12 ? '上午好' : '下午好'
 const service = computed(() => shortcuts.find(([path]) => route.name === 'user-' + path))
@@ -98,25 +121,33 @@ const service = computed(() => shortcuts.find(([path]) => route.name === 'user-'
           <RouterLink class="text-primary" to="/user/report">去报修</RouterLink>
         </div>
       </section>
-      <section v-if="home || route.name === 'user-help'" class="rounded-xl border border-line bg-surface p-4 md:p-6">
+      <section v-if="home" class="rounded-xl border border-line bg-surface p-4 md:p-6">
         <div class="mb-3 flex items-center justify-between">
-          <h2 class="text-title font-semibold">{{ home ? '常见问题' : '帮助中心' }}</h2>
-          <RouterLink v-if="home" to="/user/help" class="flex items-center gap-1 text-body-sm text-ink-caption"
+          <h2 class="text-title font-semibold">常见问题</h2>
+          <RouterLink to="/user/help" class="flex items-center gap-1 text-body-sm text-ink-caption"
             >更多<Icon icon="ph:caret-right"
           /></RouterLink>
         </div>
-        <el-collapse accordion
-          ><el-collapse-item v-for="[q, a] in questions" :key="q" :name="q"
-            ><template #title
-              ><span class="flex items-center"
-                ><Icon icon="ph:question" class="mr-2 h-5 w-5 text-ink-caption" />{{ q }}</span
-              ></template
-            >{{ a }}</el-collapse-item
-          ></el-collapse
-        >
-        <RouterLink v-if="!home" class="mt-5 inline-block text-primary" to="/user/report"
-          >仍需帮助？提交报修</RouterLink
-        >
+        <AdminEmptyState v-if="questionsFailed" icon="ph:book-open-text" title="常见问题暂时无法加载">
+          <button type="button" class="text-link" @click="loadQuestions">重试</button>
+          <RouterLink class="text-link" to="/user/help">去帮助中心</RouterLink>
+        </AdminEmptyState>
+        <el-skeleton v-else-if="!questions" :rows="3" animated />
+        <ul v-else-if="questions.length" class="divide-y divide-line">
+          <li v-for="item in questions" :key="item.id">
+            <RouterLink
+              :to="{ name: 'user-help', params: { id: item.id } }"
+              class="flex min-h-touch items-center gap-2 py-2 text-body hover:text-primary focus-visible:shadow-focus"
+            >
+              <Icon icon="ph:question" class="h-5 w-5 shrink-0 text-ink-caption" aria-hidden="true" />
+              <span class="min-w-0 flex-1 break-words">{{ item.question }}</span>
+              <Icon icon="ph:caret-right" class="shrink-0 text-ink-caption" aria-hidden="true" />
+            </RouterLink>
+          </li>
+        </ul>
+        <AdminEmptyState v-else icon="ph:book-open-text" title="暂无已发布的问题">
+          <RouterLink class="text-link" to="/user/help">去帮助中心</RouterLink>
+        </AdminEmptyState>
       </section>
       <section v-else-if="!home" class="rounded-xl border border-line bg-surface p-6">
         <template

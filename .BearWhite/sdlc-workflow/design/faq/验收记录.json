@@ -1,0 +1,116 @@
+{
+  "version": 3,
+  "feature": "faq",
+  "scope": [
+    {
+      "page": "帮助中心",
+      "role": "REPORTER",
+      "action": "搜索 FAQ，检查发布、停用和版本回滚后的公开可见性"
+    },
+    {
+      "page": "报修页面",
+      "role": "REPORTER",
+      "action": "未解决进入可编辑报修草稿且不自动建单；原报修页面联动正常"
+    }
+  ],
+  "experience": {
+    "version": "V22-fad35052eab1-20261231",
+    "sources": [
+      {
+        "path": "docs/ui-assets.md",
+        "sha256": "3892473ed5881c0e95b346f3245c84d914c5495bd318173449048040b6910cef"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/dto/KnowledgeModels.java",
+        "sha256": "fc9854149efcd930c021a5dff57127c1b88f4d0bb4f85d8fed3c24dc50ae720b"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/controller/FaqController.java",
+        "sha256": "ff820efe15533d33c0d32fa679f83e799dcfef7d2aa4961e9ae207d5014f73c1"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/entity/KnowledgeRows.java",
+        "sha256": "c3a0fb6ae1ba5b5cf3b159641e5500dd15b488e4683dff618de37c46e1f6b693"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeAdminMapper.java",
+        "sha256": "52029ecaca6f1e8be8a3a04927f99c0b01875038fa2c4eedbdc9e383f18030d7"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeFeedbackMapper.java",
+        "sha256": "c4127f19fd3a38b4d0a99364e55895741712e4a1e3e8f61aca69cde7dffe6648"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeIndexMapper.java",
+        "sha256": "9f2408bc61cde530d05a1c737267f4da355236199d79ef577b22d82bcd649af7"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeReadMapper.java",
+        "sha256": "c2b1091ffef087857666c602ab6a74e22e304bb3f061ef2a073975a18d1cbf00"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeRowMappers.java",
+        "sha256": "cf6e9412aaea349489395fdd92990ac2d649ea0c8a35e6cff04f0f3cab550128"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/FaqQueryService.java",
+        "sha256": "09ede825041ae6dacd8e5cb404f13a0c314edf2714616effc6ddbf6238a2d4f3"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/KnowledgeSafetyPolicy.java",
+        "sha256": "e474840091b3a47d3f66101e3f6a11ad52c8a54a87d864d0dac4beb899d2fb40"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/PublishedKnowledgeReader.java",
+        "sha256": "b4eeb17b33982c40060dcb1c4a2201d8886be3f320d5b3e463ece865360c22c8"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/util/KnowledgeFeedbackToken.java",
+        "sha256": "e57ff23858c83fa742606eeb022f9e1111c666574be134d5ebeba22376bf1796"
+      },
+      {
+        "path": "repair-server/src/main/resources/db/migration/V22__knowledge_faq.sql",
+        "sha256": "1ab3c357c0076c40a0c307c479ac7af97f6228007cd3d1701a57ad913386b535"
+      },
+      {
+        "path": "repair-web/src/api/knowledge.ts",
+        "sha256": "2f1b6786e5932dcc08a6540defd8253e44af765ce00abf32d103bf1041b50815"
+      },
+      {
+        "path": "repair-web/src/icons.ts",
+        "sha256": "72d1b842e88cbc0b0fc7e2358dd11909501b2a67a63c79f68332437c262071f5"
+      },
+      {
+        "path": "repair-web/src/router/index.ts",
+        "sha256": "a32fda84400209c028c638f5768261ece6278c92a8996be3f50ab710d0cf0937"
+      },
+      {
+        "path": "repair-web/src/stores/auth.ts",
+        "sha256": "6816cda15982c8462c8dbd7cf12e995e230683e6e7318d1e2ff39fb5a4391aea"
+      },
+      {
+        "path": "repair-web/src/utils/faqReportDraft.ts",
+        "sha256": "7cfcc98a3b635b0c9f9621631ac155b9489053d663d57bb9879c3f14d8547cb6"
+      },
+      {
+        "path": "repair-web/src/views/user/FaqHelpView.vue",
+        "sha256": "8a1dec6d7338ba8d580b878a94b23030946c4a3ddf88d1157f4b18bd1205bd32"
+      },
+      {
+        "path": "repair-web/src/views/user/ReportView.vue",
+        "sha256": "55b4855f33113d942e5303b1eb563c59f937903a3422fa1a2d60dcf20579ba63"
+      },
+      {
+        "path": "repair-web/src/views/user/UserHomeView.vue",
+        "sha256": "9e04cc7a2140c04351a3c1319dac83800450914492821806a77c49a4a6fb7a12"
+      }
+    ]
+  },
+  "confirmation": {
+    "decision": "accepted",
+    "quote": "V22 功能及联动验收通过",
+    "at": "2026-12-31T22:32:01+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2026-12-31T22:32:01+08:00；原消息定位私下留存，SHA-256 f2b4648dba277463d8bf50efa99eb707fcc23847c0e94e3c24e7e0faaeed6ac4"
+  },
+  "unresolved": []
+}

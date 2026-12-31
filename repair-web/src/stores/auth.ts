@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { changePasswordApi, loginApi, logoutApi, meApi } from '@/api/auth'
 import { TOKEN_KEY } from '@/api/http'
 import type { CurrentUser, LoginResult } from '@/types/auth'
+import { revokeFaqReportDraft } from '@/utils/faqReportDraft'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref(localStorage.getItem(TOKEN_KEY) ?? '')
@@ -13,6 +14,7 @@ export const useAuthStore = defineStore('auth', () => {
   const mustChangePassword = computed(() => user.value?.mustChangePassword === true)
 
   function setSession(result: LoginResult) {
+    if (token.value !== result.token || user.value?.id !== result.user.id) revokeFaqReportDraft()
     token.value = result.token
     user.value = result.user
     localStorage.setItem(TOKEN_KEY, result.token)
@@ -49,6 +51,7 @@ export const useAuthStore = defineStore('auth', () => {
         await logoutApi()
       }
     } finally {
+      revokeFaqReportDraft()
       token.value = ''
       user.value = null
       localStorage.removeItem(TOKEN_KEY)
