@@ -4,7 +4,7 @@
 
 ## 库存管理（admin-inventory）
 
-<!-- ui-page: {"id":"admin-inventory","title":"库存管理","role":"管理员（具备库存管理权限）","summary":"查询备件库存、登记出入库与盘点，查看库存流水。","category":"列表管理","path":"repair-web/src/views/admin/AdminInventoryView.vue"} -->
+<!-- ui-page: {"id":"admin-inventory","title":"库存管理","role":"管理员（具备库存管理权限）","summary":"查询备件库存、登记出入库与盘点，查看库存流水。","category":"列表管理","path":"repair-web/src/views/admin/AdminInventoryView.vue","rules":[{"id":"admin-directory-layout","scope":{"kind":"file","path":"repair-web/src/views/admin/AdminInventoryView.vue"}}]} -->
 
 ### 用户任务与操作路径
 
@@ -16,7 +16,7 @@
 
 ### 复用资源
 
-复用管理端导航与 `AdminDirectoryLayout`，表单和流水沿用 `AdminDialogHeading`、`AdminEmptyState` 和 Element Plus 的现有表单与抽屉。
+目录外壳、工具栏与列表分页直接复用 `AdminDirectoryLayout`（规则 `admin-directory-layout`）。物品流水抽屉的分页由本页独立控制。复用管理端导航，表单和流水沿用 `AdminDialogHeading`、`AdminEmptyState` 和 Element Plus 的现有表单与抽屉。
 
 ## 我的任务（worker-tasks）
 

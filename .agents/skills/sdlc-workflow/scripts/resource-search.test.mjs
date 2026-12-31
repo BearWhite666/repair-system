@@ -502,6 +502,40 @@ test('formal and candidate lifecycle stays separated; real new registrations and
   assert.throws(()=>f.detail('token','--fixture-new','--status','candidate'),{code:'not-found'})
   assert.equal(fs.readFileSync(path.join(f.root,'web/tokens.css'),'utf8'),before[2])
 })
+test('候选 1→0 退出，正式 2→1 保留、1→0 退出，源码和主题定义保留', t => {
+  const f = lifecycle(t)
+  const lookup = (status) => f.detail('component','detail-block','--status',status).item
+  const missing = status => assert.throws(() => lookup(status), {code:'not-found'})
+  f.components([f.component])
+  assert.equal(lookup('candidate').totalConsumers, 1)
+  f.write('web/Main.svelte','<main/>')
+  f.components([])
+  missing('candidate')
+
+  const source = '<section id="detail-block"><slot/></section>'
+  const consumer = '<script>import Detail from "./Detail.svelte"</script><Detail style="color: var(--fixture-new)"/>'
+  f.write('web/Detail.svelte',source)
+  const theme = fs.readFileSync(path.join(f.root,'web/tokens.css'))
+  const pages = ['web/Main.svelte','web/Second.svelte']
+  for (const count of [2,1,0]) {
+    // 同步修改临时页面及登记，不由检索脚本推断或删除源码。
+    pages.forEach((page,i) => f.write(page, i < count ? consumer : '<main/>'))
+    const uses = pages.slice(0,count)
+    const row = ['detail-block','web/Detail.svelte','Object detail layout',
+      uses.map(p => 'template:'+p).join(';'),'已抽离','—','数据展示']
+    f.write('ui-assets.md',table('| 名称 | 路径 | 复用场景 | 必需用处 | 状态 | 规范审查 | 分类 |', count ? [row] : []))
+    f.formal([f.first,[...f.newToken.slice(0,6),uses.join(';') || '—']])
+    if (count) {
+      const item = lookup('formal')
+      assert.equal(item.resourceStatus,'formal')
+      assert.deepEqual(item.consumers.map(c => c.path),uses)
+    } else missing('formal')
+    missing('candidate')
+    assert.equal(f.detail('token','--fixture-new').item.totalConsumers,count)
+  }
+  assert.equal(fs.readFileSync(path.join(f.root,'web/Detail.svelte'),'utf8'),source)
+  assert.deepEqual(fs.readFileSync(path.join(f.root,'web/tokens.css')),theme)
+})
 test('legacy queries remain formal by default; unconfigured candidates and explicitly registered candidates are distinct',t=>{
   const f=fixture(t)
   assert.equal(f.ui('--kind','component','--status','candidate','--group','数据展示').registryStatus,'not-configured')

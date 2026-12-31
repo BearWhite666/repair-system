@@ -11,14 +11,14 @@
 | 用户怎样完成页面任务？ | `design/<feature>/UI设计.md` 按功能维护页面概要、操作路径、信息层级、结构、交互与资源选用，引用业务详细设计和全局 UI 规范。 |
 | 公共 API 与共享数据如何约定？ | `architecture/接口文档.md`、`architecture/数据库表.md` 中已确立的公共契约、通用约定和跨功能锚点；功能详细设计引用契约并解释实现，不复制整张表。旧功能的现有定义继续生效，直至明确迁移。 |
 | 如何设计及执行验证？ | `tests/测试计划.md` 维护 TC 和验收映射；详细设计记录关键测试义务、场景和 TC 引用，结果在 `design/<feature>/测试报告.md`。没有全局测试报告。 |
-| 通用 UI 规则、可复用资源及用户体验证据在哪里？ | `ui/design.md` 维护全局布局、交互惯例、组件规范和正式 Token 语义。正式与候选登记维护资源用途、源码和实际使用关系，见[资产规范](ui-engineering/asset-sop.md)。用户体验记录在 `design/<feature>/验收记录.json`，见[UI 记录](ui-engineering/ui-evidence.md)。 |
+| 通用 UI 规则、可复用资源及用户体验证据在哪里？ | `ui/design.md` 维护全局布局、交互惯例、组件规范、正式 Token 语义及结构化 [UI 规则](ui-engineering/ui-validation.md)。正式与候选登记维护资源用途、源码和实际使用关系，见[资产规范](ui-engineering/asset-sop.md)。用户体验记录在 `design/<feature>/验收记录.json`，见[UI 记录](ui-engineering/ui-evidence.md)。 |
 | 做到哪里、如何定位证据？ | `state.md` 顶部短卡；`traceability.md` 关联来源、设计与用例，不复制正文。 |
 
 ## 项目资源索引
 
 `feature-index.json` 是导航文件，不复制正文或元数据全集。路径均相对仓库根（含功能 `path` 与 `history`）。`businessResources` 登记真实存在的 `requirements/architecture/api/data/tests/state` 文档；`ui` 登记有无界面、设计规范、正式组件资产 `assets`、源码、路由和 Token 入口；启用正式/候选生命周期时增加可选的 `componentCandidates/tokenAssets/tokenCandidates`，指向实际登记表（见[资产规范](ui-engineering/asset-sop.md)），不复制条目或 Token 数值。正式 Token 语义表可直接位于全局 `ui.design` 文档，`tokenAssets` 指向同一路径；候选表保持独立。`features` 保持现行与历史映射、依赖和验收范围，可加简短 `summary`、`keywords`。schema 2 的可选 `features[].uiDesignPath` 只登记 UI 设计文档的仓库根相对路径 `.BearWhite/sdlc-workflow/design/<id>/UI设计.md`，目录名沿用功能 ID。`path` 继续定位业务详细设计（包括原有业务路径），`ui.stage` 与 `ui.sources` 继续登记验收状态和源码范围。按同名 schema 校对和索引一起提交真实文档；尚未创建的文档不填假路径。
 
-资源一致性门禁（`resource-consistency-check.mjs`）仅核对 UI 设计文件是否已登记、无 UI 声明是否与设计文档冲突、以及可静态定位的实际路由源码是否与页面声明一致；确定冲突时输出文件、位置和修复原因并阻断既有 SDLC CI 门禁。未实现、无静态路由或框架解析能力不足的页面不冒充已验证冲突。AI 仍负责页面功能归属和分类判断，不增加语义推断。
+资源一致性门禁（`resource-consistency-check.mjs`）仅核对 UI 设计文件是否已登记、无 UI 声明是否与设计文档冲突、以及可静态定位的实际路由源码是否与页面声明一致；确定冲突时输出文件、位置和修复原因并阻断既有 SDLC CI 门禁。声明的 UI 规则由同一 SDLC 入口校验，定义、范围与适配器见[规则契约](ui-engineering/ui-validation.md)。未实现、无静态路由或框架解析能力不足的页面不冒充已验证冲突。AI 仍负责页面功能归属和分类判断，不增加语义推断。
 
 按功能定位时，`resource-catalog.mjs --domain business --feature <id>` 将已配置的 UI 设计路径返回在 `ui.uiDesignPath`，`resources` 继续列业务详细设计及历史位置。
 
@@ -38,7 +38,7 @@
 
 ## 每个功能的 UI 设计
 
-有界面设计内容的功能维护一份 [UI 设计](../assets/templates/UI设计.md)。每个页面使用一个 `## 页面标题（页面 ID）` 章节，标题下放一条单行 `<!-- ui-page: {...} -->` 声明，正文使用 `###` 小节，章节到下一个 `##` 或文档结尾。`id` 是页面 ID，`title` 是页面名称，`summary` 概括用途，`category` 沿用页面用途分类，`path` 为页面源码的仓库根相对路径（尚未确定时可省略，预定路径需待源码核实）。迁移时保留已有字段、页面 ID、分类、摘要和实际源码路径。同一页面 ID 只在一个页面概要来源声明。
+有界面设计内容的功能维护一份 [UI 设计](../assets/templates/UI设计.md)。每个页面使用一个 `## 页面标题（页面 ID）` 章节，标题下放一条单行 `<!-- ui-page: {...} -->` 声明，正文使用 `###` 小节，章节到下一个 `##` 或文档结尾。`id` 是页面 ID，`title` 是页面名称，`summary` 概括用途，`category` 沿用页面用途分类，`path` 为页面源码的仓库根相对路径（尚未确定时可省略，预定路径需待源码核实）。迁移时保留已有字段、页面 ID、分类、摘要和实际源码路径。同一页面 ID 只在一个页面概要来源声明。适用规则以可选 `rules` 引用全局规则 ID 和真实源码范围，定义及范围格式见[规则契约](ui-engineering/ui-validation.md)。
 
 设计内注明计划复用的组件或 Token。实际路由、权限与消费关系由真实源码和资产核验提供。页面验收以可唯一对应到该页面和体验角色的原有用户记录为准。同名、同角色且共用源码的页面仍需可区分的实际验收证据，证据不足时保持未确认。按[界面协议](../commands/sdlc-ui.md)用目录查询页面简介，按选定 ID 查询对应页面章节与实现关系。独立 UI 设计的页面详情用 `summaryEvidence` 定位概要声明，用 `designSource` 定位 `##` 页面标题，用 `designSections` 返回该页 `###` 小节的来源路径、行号、标题和正文。概要声明后、首个 `###` 前有非空正文时，该正文作为首节返回。`omittedDesignSections` 表示因结果数量限制省略的小节数。
 

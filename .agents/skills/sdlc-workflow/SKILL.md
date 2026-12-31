@@ -24,5 +24,5 @@ description: 按任务影响推进软件工程工作，包括既有项目维护�
 - 立项、恢复/进度：[初始化](commands/sdlc-init.md)、[状态](commands/sdlc-status.md)。
 - 确定系统或功能边界：[调研](commands/sdlc-research.md)、[需求](commands/sdlc-requirements.md)、[架构](commands/sdlc-architecture.md)。
 - 编写详细设计、实施、验证及交付：[功能实施](commands/sdlc-build.md)。现行详细设计一功能一份；架构只维护系统快照，旧档不动。[产物归属](references/artifact-contracts.md)；查 ID 关系时看[追踪](references/traceability.md)。
-- 改界面：[UI 协议](commands/sdlc-ui.md)。界面设计按功能维护在 `design/<feature>/UI设计.md`，按页面查询和更新。按任务检索页面、组件或 Token，不重复查询；组件和 Token 正式优先、未匹配才查候选，第二处真实匹配再晋升。工程规范由静态检查保障，体验由用户在真实入口确认。
+- 改界面：[UI 协议](commands/sdlc-ui.md)。界面设计按功能维护在 `design/<feature>/UI设计.md`，按页面查询和更新。按任务检索页面、组件或 Token，不重复查询；组件和 Token 正式优先、未匹配才查候选，第二处真实匹配再晋升，消费减少时同步资产登记。按已确认设计进入实施，页面声明的 [UI 规则](references/ui-engineering/ui-validation.md)随原 SDLC 静态门禁检查，体验由用户在真实入口确认。
 - 设计用例、决定复用还是重跑：[测试准则](references/test-criteria.md)。小修不例行跑整套；本地证据不能替代远端必需 CI。确认设计、最终验收、发布授权分别记录。

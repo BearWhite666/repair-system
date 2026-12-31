@@ -541,3 +541,7 @@
 | `--bx-z-sticky` | 层级 | — | — | — | `repair-web/src/styles/tokens.css` | `repair-web/tailwind.config.ts` |
 | `--bx-z-toast` | 层级 | — | — | — | `repair-web/src/styles/tokens.css` | `repair-web/tailwind.config.ts` |
 | `--bx-z-tooltip` | 层级 | — | — | — | `repair-web/src/styles/tokens.css` | `repair-web/tailwind.config.ts` |
+
+## 附录 D · 目录布局复用规则
+
+<!-- ui-rule: {"id":"admin-directory-layout","requiredComponent":"AdminDirectoryLayout","forbiddenComponents":["AdminPage"],"protectedStyles":[{"selector":".directory-default-toolbar","properties":["display"]},{"selector":".directory-select--page","properties":["width"]}]} -->

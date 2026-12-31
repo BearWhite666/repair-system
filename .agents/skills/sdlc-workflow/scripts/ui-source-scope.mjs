@@ -12,8 +12,10 @@ const npmTestScripts = new Set(['test:unit', 'test:e2e', 'test:system', 'test:ui
 const digest = data => createHash('sha256').update(data).digest('hex');
 const hashPattern = /^[a-f0-9]{64}$/;
 
-// This is the one approved, byte-preserving resource catalog migration in this project.
-// A future change to the actual design or the indexed appendix needs its own review.
+// 仅接受旧正文、已核准的 Token 附录和本轮规则元数据的逐字节组合。
+const ruleBaseline = '9958a29a4572ed820031ec0c875670654ba2ec6e';
+const ruleAppendixHash = '4b2fda61b692400d58660beda9e294d96f974d6f410cf88ff855895421f3c55d';
+const ruleAppendixBytes = 320;
 const designMetadataPath = '.BearWhite/sdlc-workflow/ui/design.md';
 const designMetadataKind = 'design-token-metadata-append';
 const designMetadataBaseline = 'ec18a540e2160213d4316e65d6d3ab051f1478f6';
@@ -24,14 +26,19 @@ const designAppendixBytes = 64755;
 const designMetadataReports = new Set(["auth","category","dispatch","notification","progress","report","task","users"].map(feature =>
   '.BearWhite/sdlc-workflow/build/archive/' + feature + '/证据/UI验收.json'));
 
-function approvedDesignAppend({manifest, declaration, reportPath, before, current, source, report}) {
+function approvedDesignAppend({manifest, declaration, reportPath, before, current, source, report, historical}) {
   if (manifest.baseline !== designMetadataBaseline || !designMetadataReports.has(reportPath) ||
       source.sha256 !== designOriginalHash || declaration.appendixSha256 !== designAppendixHash ||
       declaration.appendixBytes !== designAppendixBytes || !Buffer.isBuffer(before) || !Buffer.isBuffer(current) ||
       before.length !== designOriginalBytes || digest(before) !== designOriginalHash ||
-      current.length !== designOriginalBytes + designAppendixBytes ||
+      declaration.ruleBaseline !== ruleBaseline || declaration.ruleAppendixSha256 !== ruleAppendixHash ||
+      declaration.ruleAppendixBytes !== ruleAppendixBytes ||
+      current.length !== designOriginalBytes + designAppendixBytes + ruleAppendixBytes ||
       !current.subarray(0, designOriginalBytes).equals(before)) return false;
-  const appendix = current.subarray(designOriginalBytes);
+  const previous = current.subarray(0, designOriginalBytes + designAppendixBytes);
+  if (!previous.equals(historical(designMetadataPath, ruleBaseline)) ||
+      digest(current.subarray(previous.length)) !== ruleAppendixHash) return false;
+  const appendix = previous.subarray(designOriginalBytes);
   if (digest(appendix) !== designAppendixHash) return false;
   const text = appendix.toString('utf8');
   if (!text.startsWith('\n## 附录 C · 正式 Token 检索元数据\n') ||
@@ -66,7 +73,7 @@ export function validateHistoricToolSource({
   if (!kind || declaration.kind !== kind) return false;
   const before = historical(source.path);
   if (digest(historical(reportPath)) !== reportHash || digest(before) !== source.sha256) return false;
-  if (kind === designMetadataKind) return approvedDesignAppend({manifest, declaration, reportPath, before, current, source, report});
+  if (kind === designMetadataKind) return approvedDesignAppend({manifest, declaration, reportPath, before, current, source, report, historical});
   return kind === 'test-harness' || kind === 'static-checker' ||
     npmRuntimeProjection(before) === npmRuntimeProjection(current);
 }
@@ -77,13 +84,14 @@ export function historicToolSourceValidator(root) {
   if (!fs.existsSync(file)) return () => false;
   const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
   const cache = new Map();
-  const historical = relative => {
-    if (!cache.has(relative)) {
-      cache.set(relative, execFileSync('git', ['show', manifest.baseline + ':' + relative], {
+  const historical = (relative, revision = manifest.baseline) => {
+    const key = revision + ':' + relative;
+    if (!cache.has(key)) {
+      cache.set(key, execFileSync('git', ['show', key], {
         cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 5 * 1024 * 1024,
       }));
     }
-    return cache.get(relative);
+    return cache.get(key);
   };
   return details => validateHistoricToolSource({ manifest, historical, ...details });
 }

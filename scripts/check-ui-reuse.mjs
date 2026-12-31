@@ -8,8 +8,10 @@ import { featureIndexPath, legacyIndexPath, readProjectIndex } from './project-r
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(path.join(project, 'repair-web/package.json'))
 const ts = require('typescript')
-const { parse } = require('@vue/compiler-sfc')
-const { parse: parseTemplate } = require('@vue/compiler-dom')
+const vueCompiler = require('@vue/compiler-sfc')
+const { parse } = vueCompiler
+const vueTemplate = require('@vue/compiler-dom')
+const { parse: parseTemplate } = vueTemplate
 const inventory = 'docs/ui-assets.md'
 const routerFile = 'repair-web/src/router/index.ts'
 const frontend = 'repair-web/src/'
@@ -402,6 +404,8 @@ function checkComponentReports(root, source, resolveFile, assets, evidence) {
   }
   return checked
 }
+
+export { frontend, importTarget, kebab, mountedApp, parseScript, runtimeBindings, ts, vueCompiler, vueTemplate, require as webRequire }
 
 export function checkReuse(root = project) {
   const rootPath = fs.realpathSync(root)
