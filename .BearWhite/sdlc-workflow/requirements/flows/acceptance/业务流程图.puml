@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -25,8 +25,29 @@ title 验收与评价（含低分投诉/回访）：业务流程图
 start
 :FLW-acceptance-business-01\n维修工完成并上传处理前后照片;
 :FLW-acceptance-business-02\n用户查看处理结果;
+if (非本人工单) then ([是])
+  :FLW-acceptance-boundary-01\n返回 40301;
+  stop
+else ([否])
+endif
 :FLW-acceptance-business-03\n用户选择验收通过或返工;
+if (返工未填原因) then ([是])
+  :FLW-acceptance-boundary-03\n返回 40001;
+  stop
+else ([否])
+endif
 :FLW-acceptance-business-04\n通过后提交 1–5 星与留言;
+if (同一工单重复评价) then ([是])
+  :FLW-acceptance-boundary-02\n返回 40902;
+  stop
+else ([否])
+endif
+
+if (评价写入失败？) then ([是])
+  :FLW-acceptance-exception-01\n验收与评价同事务回滚;
+  stop
+else ([否])
+endif
 :FLW-acceptance-business-05\n评分≤3 生成投诉/回访任务;
 :FLW-acceptance-business-06\n更新看板与考核;
 stop
@@ -35,7 +56,8 @@ legend bottom
   <b>REQ-acceptance-01</b> · 需求规格 §3.7
   开始：用户收到待确认工单
   结束：状态 COMPLETED 或返工/回访任务 已生成
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-acceptance-01、AC-acceptance-02、AC-acceptance-03、AC-acceptance-04、AC-acceptance-05
 endlegend
 
 @enduml

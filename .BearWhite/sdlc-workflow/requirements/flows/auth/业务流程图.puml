@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -26,16 +26,38 @@ start
 :FLW-auth-business-01\n打开登录页;
 :FLW-auth-business-02\n输入用户名与密码;
 :FLW-auth-business-03\n校验密码与账号状态;
+if (密码错误或账号禁用) then ([是])
+  :FLW-auth-boundary-01\n返回 40101，不签发 token;
+  stop
+else ([否])
+endif
+
+if (短时间连续失败？) then ([是])
+  :FLW-auth-exception-01\n限流或加验证码;
+  stop
+else ([否])
+endif
 :FLW-auth-business-04\n签发 JWT;
 :FLW-auth-business-05\n按角色跳转;
 :FLW-auth-business-06\n加载菜单与权限;
+if (token 过期) then ([是])
+  :FLW-auth-boundary-02\n返回 40102，前端清理登录态;
+  stop
+else ([否])
+endif
+if (用户访问管理端接口) then ([是])
+  :FLW-auth-boundary-03\n返回 40301;
+  stop
+else ([否])
+endif
 stop
 
 legend bottom
   <b>REQ-auth-01</b> · 需求规格 §3.13
   开始：未登录用户访问系统
   结束：进入对应端并加载授权菜单
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-auth-01、AC-auth-02、AC-auth-03、AC-auth-04、AC-auth-05、AC-auth-06
 endlegend
 
 @enduml

@@ -10,7 +10,7 @@
 - `REQ-<feature>-<nn>`：功能需求
 - `AC-<feature>-<nn>`：验收标准
 - `NFR-<feature>-<nn>`：非功能需求
-- `FLW-<feature>-<view>-<nn>`：流程节点（business / boundary / exception）
+- `FLW-<feature>-<view>-<nn>`：统一业务流程图节点（原 business / boundary / exception ID 保留）
 - `PKG-<feature>-<nn>`：包
 - `CLS-<feature>-<nn>`：类
 - `API-<feature>-<nn>`：接口
@@ -23,7 +23,7 @@
 | 上游 | 下游 | 关系 | 证据 |
 |---|---|---|---|
 | INS-01 | CMP-01, CMP-02, CMP-05 | 现状入口分散 vs 竞品多渠道覆盖 | 调研报告 §2.2 |
-| INS-02 | ALG-01, ALG-02, ALG-03 | 描述结构化候选 | 调研报告 §4.1 |
+| INS-02 | ALG-01, ALG-02, ALG-03 | 描述结构化候选 | 技术调研 §4.1 |
 | INS-03 | CMP-02, CMP-05 | 进度可见与超时升级对照 | 调研报告 §2.2 |
 | INS-04 | CMP-02, CMP-05 | 派单与改派能力对照 | 调研报告 §2.2 |
 | INS-05 | CMP-02, CMP-05 | 超时提醒能力对照 | 调研报告 §2.2 |
@@ -31,7 +31,7 @@
 | INS-07 | CMP-01, CMP-02, CMP-03 | 统计能力对照 | 调研报告 §2.2 |
 | INS-08 | CMP-03, CMP-04, CMP-06 | 校园专用与通用平台差异 | 调研报告 §2.3 |
 | INS-09 | CMP-05 | 权限隔离能力对照 | 调研报告 §2.2 |
-| INS-10 | ALG-01, ALG-03 | 主路径与规则降级 | 调研报告 §4.3 |
+| INS-10 | ALG-01, ALG-03 | 主路径与规则降级 | 技术调研 §4.3 |
 | INS-11 | CMP-01, CMP-02, CMP-04, CMP-05 | 工单内沟通与外部 IM 承接对照 | 调研报告 §2.2 |
 | INS-01 | REQ-faq-01, REQ-assistant-01 | 现状入口分散 → FAQ 自助与 AI 诊断入口 | 需求规格 §3.2、§3.3 |
 | INS-02 | REQ-report-01, REQ-faq-01, REQ-chat-01, REQ-category-01 | 描述与沟通问题 | 需求规格 §3.1、§3.2、§3.4、§3.15 |
@@ -306,6 +306,10 @@
 | AC-faq-06 | 2026-12-02 | 管理端 FAQ 维护拆到知识库功能 | AC-kb-01、AC-kb-03 |
 | API-auth-04 | 2026-12-07 | 取消自助注册，改为管理员批量导入 | API-users-06、API-auth-05 |
 | API-task-02 | 2026-12-07 | 取消维修工接单，自动派单直接到人 | 无（派单由 API-dispatch-01 完成） |
+| TC-dispatch-AC-01 | 2026-12-31 | 旧层级 AC 不符合现行测试 ID；同一原测试定义与历史证据保留 | TC-dispatch-I-20 |
+| TC-dispatch-AC-02 | 2026-12-31 | 旧层级 AC 不符合现行测试 ID；同一原测试定义与历史证据保留 | TC-dispatch-I-21 |
+| TC-dispatch-AC-03 | 2026-12-31 | 旧层级 AC 不符合现行测试 ID；同一原测试定义与历史证据保留 | TC-dispatch-I-22 |
+| TC-dispatch-AC-04 | 2026-12-31 | 旧层级 AC 不符合现行测试 ID；同一原测试定义与历史证据保留 | TC-dispatch-E-20 |
 
 ## 说明
 

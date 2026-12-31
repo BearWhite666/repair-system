@@ -11,6 +11,7 @@ const flags={
 const commands=[
   'resource-catalog.mjs --root . --domain business --list',
   'resource-catalog.mjs --root . --domain business --feature <feature-id>',
+  'business-resource-search.mjs --root . --resource <global-resource> [--feature <feature-id>] [--section <heading>] [--id <tracking-id>]',
   'resource-catalog.mjs --root . --domain ui --kind page [--groups | --group <category>] [--role <role>] [--feature <feature-id>]',
   'resource-catalog.mjs --root . --domain ui --kind component [--status formal|candidate] [--groups | --group <category> [--query <text>] | --query <name-fragment>]',
   'resource-catalog.mjs --root . --domain ui --kind token [--status formal|candidate] [--groups | --group <category> [--subgroup <subcategory>] [--query <text>]]',

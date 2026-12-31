@@ -13,22 +13,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkUi } from './ui-check.mjs';
-import { readDesignIndex, under } from './design-index.mjs';
+import { defaultBusinessResources, readDesignIndex, under } from './design-index.mjs';
+import { tableCells, validateUiDesignMockups } from './ui-resource-data.mjs';
 import { taskTypes, designGaps, deliveryGaps } from './delivery-check.mjs';
 import { checkUIRules } from './ui-rule-check.mjs';
 import { checkResourceConsistency } from './resource-consistency-check.mjs';
 
-const STAGE_ORDER = ['init', 'research', 'requirements', 'architecture', 'ui', 'build'];
+const STAGE_ORDER = ['init', 'research', 'requirements', 'architecture', 'standards', 'ui', 'test', 'ci', 'build'];
+const LEGACY_STAGES = new Set(['init', 'research', 'requirements', 'architecture', 'ui', 'build']);
 const STAGE_FILES = {
-  research: ['research/调研报告.md'],
-  requirements: ['requirements/需求规格.md'],
-  architecture: [
-    'architecture/架构设计.md',
-    'architecture/接口文档.md',
-    'architecture/数据库表.md',
-    'architecture/功能实现索引.md',
-  ],
-  ui: ['ui/design.md'],
+  research: ['research'],
+  requirements: ['requirements'],
+  architecture: ['technology', 'architecture', 'api', 'data', 'implementationIndex'],
+  standards: ['standards'],
+  ui: ['ui'],
+  test: ['tests'],
+  ci: ['ci'],
 };
 
 // ALG- 是 2026-12 前旧调研模型的历史前缀：保留解析，不参与新覆盖检查。
@@ -68,8 +68,8 @@ function printHelp() {
 
 检查:
   - state.md / traceability.md
-  - 当前阶段及之前阶段的必备产物
-  - REQ -> AC、AC -> TC、NFR -> 验证方法 + TC
+  - 完整工程按阶段核对产物，单项任务不强制重做项目初始化
+  - 统一业务流程图、REQ -> AC、AC/NFR -> 明确关联的 TC（不证明运行通过）
   - REQ -> 设计元素
   - UI 设计体系、全局规范与人工验收（旧版证据只读）
   - 每功能唯一详细设计、历史可追溯、功能索引无遗漏
@@ -125,7 +125,7 @@ function escapeRegExp(value) {
 
 function getField(text, name) {
   if (!text) return null;
-  const re = new RegExp(`^-\\s*${escapeRegExp(name)}\\s*:\\s*(.+)$`, 'm');
+  const re = new RegExp(`^-[ \\t]*${escapeRegExp(name)}[ \\t]*[:：][ \\t]*(.+)$`, 'm');
   const match = text.match(re);
   return match ? match[1].trim() : null;
 }
@@ -155,9 +155,18 @@ function isValidId(id) {
   return false;
 }
 
-function linesForId(text, id) {
-  if (!text) return [];
-  return text.split(/\r?\n/).filter((line) => line.includes(id));
+// 只将可见正文计入追踪，模板代码块和注释里的编号不是定义。
+function prose(text) {
+  let fence;
+  return text.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/).filter(line => {
+    const mark = /^ {0,3}(\x60{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      if (mark && mark[1].startsWith(fence) && !mark[2].trim()) fence = null;
+      return false;
+    }
+    if (mark) fence = mark[1];
+    return !mark && !/^ {0,3}>/.test(line);
+  }).join('\n');
 }
 
 function windowForId(text, id, radius = 8) {
@@ -165,7 +174,7 @@ function windowForId(text, id, radius = 8) {
   const lines = text.split(/\r?\n/);
   const out = [];
   lines.forEach((line, index) => {
-    if (!line.includes(id)) return;
+    if (!extractIds(line).includes(id)) return;
     const start = Math.max(0, index - radius);
     const end = Math.min(lines.length, index + radius + 1);
     out.push(...lines.slice(start, end));
@@ -173,18 +182,68 @@ function windowForId(text, id, radius = 8) {
   return out;
 }
 
-function makeEntries(ids, text) {
-  return unique(ids).map((id) => ({
-    id,
-    slug: slugOf(id),
-    lines: linesForId(text, id),
-  }));
+function linkedIds(text, from, to) {
+  const result = new Set();
+  for (const line of text.split('\n')) {
+    const ids = extractIds(line);
+    if (ids.some(id => prefixOf(id) === from)) {
+      for (const id of ids) if (to.includes(prefixOf(id))) result.add(id);
+    }
+  }
+  return result;
 }
 
-function hasCoverage(entries, targetId, targetSlug) {
-  return entries.some(
-    (entry) => (targetSlug && entry.slug === targetSlug) || entry.lines.some((line) => line.includes(targetId)),
-  );
+// 取用例定义的覆盖列，忽略路线图、设计中的编号引用和期望/证据列提到的其他验收点。
+function caseDefinitions(text, retiredIds, allowLegacy) {
+  const cases = new Map(), covered = new Set();
+  let coverageColumn = -1;
+  for (const line of text.split('\n')) {
+    const cells = tableCells(line);
+    if (!cells) coverageColumn = -1;
+    const first = (cells ? cells[0] : line).trim().replace(/^[-*]\s+/, '').replace(/^[\x60*]+/, '');
+    const tc = extractIds(first)[0];
+    if (!tc || !first.startsWith(tc) || prefixOf(tc) !== 'TC') {
+      if (cells && !/^[-:\s]+$/.test(first)) coverageColumn = cells.findIndex(cell => /^(?:覆盖(?:的)?(?:\s*AC\s*\/\s*NFR)?|关联.*(?:AC|NFR))$/.test(cell));
+      continue;
+    }
+    if (!isValidId(tc) || retiredIds.has(tc)) continue;
+    if (!allowLegacy && (!cells || coverageColumn < 0)) continue;
+    const target = cells && coverageColumn >= 0 ? cells[coverageColumn] : line;
+    if (!cases.has(tc)) cases.set(tc, new Set());
+    for (const id of extractIds(target)) {
+      if (!['AC','NFR'].includes(prefixOf(id)) || retiredIds.has(id)) continue;
+      cases.get(tc).add(id);
+      covered.add(id);
+    }
+  }
+  return {cases, covered};
+}
+
+// 只核对正式交付时声称“通过”的报告。用例被收集或仅有覆盖矩阵都不是已执行证据。
+function checkPassingReport(base, feature, cases, targets, gap) {
+  const ref = 'design/'+feature.id+'/测试报告.md';
+  if (!targets.length || !under(base,ref)) return;
+  const text = prose(readText(path.join(base,ref)));
+  const result = getField(text.split(/^##\s+/m,1)[0],'验证结果')?.replace(/^\x60/,'');
+  if (!result?.startsWith('通过')) return;
+  const passed = new Set();
+  let header;
+  for (const line of text.split('\n')) {
+    const row = tableCells(line);
+    if (!row) { header = null; continue; }
+    if (row[0] === '用例') { header = row; continue; }
+    if (!header || !cases.has(row[0])) continue;
+    const field = name => row[header.indexOf(name)];
+    if (!['本轮执行','可信复用'].includes(field('执行情况')) || field('断言结果') !== '通过') continue;
+    const evidence = field('证据路径/命令输出');
+    if (!evidence || /^(?:无|待补|待定|未运行|[-—]+|TODO|N\/A|<.*>)$/i.test(evidence)) continue;
+    for (const id of extractIds(field('实际断言对应的 AC/NFR'))) {
+      if (cases.get(row[0]).has(id)) passed.add(id);
+    }
+  }
+  for (const id of targets) {
+    if (!passed.has(id)) gap(id+' 缺少通过证据，请核对 '+ref+' 的用例、实际断言、执行情况和证据');
+  }
 }
 
 const FLOW_REQUIRED = {
@@ -201,14 +260,14 @@ function viewOf(name) {
 }
 
 function checkFlowIds(src, relPath, slug, view, add, sourceLabel) {
-  const businessRe = new RegExp(`FLW-${slug}-business-\\d{2,3}`);
+  const businessRe = new RegExp(`FLW-${slug}-business-\\d{2,3}\\b`);
   if (!businessRe.test(src)) add('GAP', `${sourceLabel} 缺少主流程业务节点 ID（FLW-${slug}-business-nn）: ${relPath}`);
   if (view === 'boundary') {
-    const boundaryRe = new RegExp(`FLW-${slug}-boundary-\\d{2,3}`);
+    const boundaryRe = new RegExp(`FLW-${slug}-boundary-\\d{2,3}\\b`);
     if (!boundaryRe.test(src)) add('GAP', `${sourceLabel} 缺少边界节点 ID（FLW-${slug}-boundary-nn）: ${relPath}`);
   }
   if (view === 'exception') {
-    const exceptionRe = new RegExp(`FLW-${slug}-exception-\\d{2,3}`);
+    const exceptionRe = new RegExp(`FLW-${slug}-exception-\\d{2,3}\\b`);
     if (!exceptionRe.test(src)) add('GAP', `${sourceLabel} 缺少异常节点 ID（FLW-${slug}-exception-nn）: ${relPath}`);
   }
 }
@@ -217,10 +276,10 @@ function checkFlowPuml(pumlPath, relPath, slug, view, add) {
   const src = readText(pumlPath);
   checkFlowIds(src, relPath, slug, view, add, 'PlantUML');
   if (view === 'business') {
-    if (!/^start$/m.test(src) || !/^stop$/m.test(src)) add('GAP', `业务图缺少 start/stop: ${relPath}`);
+    if (!/^[ \t]*start[ \t]*$/m.test(src) || !/^[ \t]*stop[ \t]*$/m.test(src)) add('GAP', `业务图缺少 start/stop: ${relPath}`);
   }
   if (view === 'boundary') {
-    if (!/^start$/m.test(src) || !/^stop$/m.test(src)) add('GAP', `边界图缺少 start/stop: ${relPath}`);
+    if (!/^[ \t]*start[ \t]*$/m.test(src) || !/^[ \t]*stop[ \t]*$/m.test(src)) add('GAP', `边界图缺少 start/stop: ${relPath}`);
     if (!/^if \(/m.test(src)) add('GAP', `边界图缺少判断 if (...): ${relPath}`);
     if (!/then \(\[是\]\)/.test(src) || !/else \(\[否\]\)/.test(src)) add('GAP', `边界图缺少 [是]/[否] 分支: ${relPath}`);
   }
@@ -244,7 +303,7 @@ function checkFlowMermaid(mmdPath, relPath, slug, view, add) {
   add('OK', `SVG 纵向流程图: ${relPath}（Mermaid 图源）`);
 }
 
-function checkSvg(base, relPath, slug, add) {
+function checkSvg(base, relPath, slug, add, combined = false) {
   const full = path.join(base, relPath);
   if (!exists(full)) {
     add('GAP', `缺少 SVG: ${relPath}`);
@@ -262,11 +321,21 @@ function checkSvg(base, relPath, slug, add) {
     return;
   }
   const pumlPath = full.replace(/\.svg$/i, '.puml');
+  const mmdPath = full.replace(/\.svg$/i, '.mmd');
+  if (combined) {
+    const src = exists(pumlPath) ? readText(pumlPath) : exists(mmdPath) ? readText(mmdPath) : text;
+    const branch = extractIds(src).some(id => slugOf(id) === slug && /-(boundary|exception)-/.test(id));
+    if (branch && exists(pumlPath) && !/^\s*if\s*\(.+\)\s*then\s*\(.+\)/m.test(src)) {
+      add('GAP', '统一业务流程图缺少带条件的判断分支: '+relPath);
+    }
+    if (branch && !exists(pumlPath) && exists(mmdPath) && !/\{[^}]+\}/.test(src)) {
+      add('GAP', '统一业务流程图缺少判断节点: '+relPath);
+    }
+  }
   if (exists(pumlPath)) {
     checkFlowPuml(pumlPath, relPath, slug, view, add);
     return;
   }
-  const mmdPath = full.replace(/\.svg$/i, '.mmd');
   if (exists(mmdPath)) {
     checkFlowMermaid(mmdPath, relPath, slug, view, add);
     return;
@@ -292,6 +361,28 @@ function checkSvg(base, relPath, slug, add) {
   add('OK', `SVG 纵向流程图: ${relPath}（SVG 源，未识别独立源格式）`);
 }
 
+// 懒迁移时同一仓库可同时存在单图和旧三图，按功能解析，不能用其他功能或正文中的 ID 补图。
+function checkFeatureFlow(base, slug, declared, currentFormat, add) {
+  const dir = 'requirements/flows/' + slug + '/';
+  const extras = ['边界流程图.svg', '异常流程图.svg'];
+  const hasExtras = extras.some(name => exists(path.join(base, dir, name)));
+  const legacy = !currentFormat && hasExtras;
+  if (currentFormat && hasExtras) add('GAP', dir+' 仍有独立边界或异常图，请合并并同步引用');
+  checkSvg(base, dir+'业务流程图.svg', slug, add, !legacy);
+  if (legacy) for (const name of extras) checkSvg(base, dir+name, slug, add);
+  const ids = new Set();
+  for (const file of walk(path.join(base, dir), ['.svg'])) {
+    const sibling = ext => file.replace(/\.svg$/i, ext);
+    const source = [sibling('.puml'), sibling('.mmd')].find(exists) || file;
+    for (const id of extractIds(readText(source))) {
+      if (prefixOf(id) === 'FLW' && slugOf(id) === slug) ids.add(id);
+    }
+  }
+  for (const id of declared) {
+    if (slugOf(id) === slug && !ids.has(id)) add('GAP', dir+' 缺少需求引用的流程节点 '+id);
+  }
+}
+
 function run(root) {
   const base = path.join(root, '.BearWhite', 'sdlc-workflow');
   const results = [];
@@ -311,7 +402,10 @@ function run(root) {
   const stateText = readIfExists(statePath);
   const traceText = readIfExists(tracePath);
   const retiredSection = (traceText.match(/## 已退役 ID([\s\S]*?)(?:\n## |$)/) || [])[1] || '';
-  const retiredIds = new Set(extractIds(retiredSection));
+  const retiredIds = new Set(prose(retiredSection).split('\n').flatMap(line => {
+    const cells = tableCells(line);
+    return extractIds(cells ? cells[0] : line).slice(0, 1);
+  }));
 
   if (!stateText) gap('缺少 state.md');
   else ok('state.md 存在');
@@ -333,6 +427,14 @@ function run(root) {
   }
   const liveDesigns = registry.features.filter(f => f.status === 'design' && under(base,f.path));
   const card = stateText.split(/^##\s+/m,1)[0];
+  const workflowVersion = getField(card, '工作流版本')?.trim();
+  const currentFormat = modern && /^3(?:\.0){0,2}$/.test(workflowVersion);
+  const defaultRefs = {...defaultBusinessResources, ui:'ui/design.md', implementationIndex:'architecture/功能实现索引.md'};
+  const resourcePath = key => {
+    const ref = key === 'ui' ? registry.ui.design : registry.businessResources[key];
+    return ref ? path.join(root, ref) : path.join(base, defaultRefs[key]);
+  };
+  const resourceText = key => readIfExists(resourcePath(key));
   const task = modern ? getField(card,'任务类型') : null;
   const full = task === '完整软件工程';
   const uiNone = modern && registry.uiProject?.mode === 'none' && typeof registry.uiProject.reason === 'string' && registry.uiProject.reason.trim().length >= 5 && registry.features.every(f=>!f.ui);
@@ -346,7 +448,7 @@ function run(root) {
   if (!modern && currentStage === 'build' && !/^B[1-6]$/.test(buildStep || '')) gap('build 阶段必须记录当前子阶段 B1–B6');
   if (stateText) {
     if (modern) {
-      if (getField(card,'工作流版本') !== '2') gap('新版 state.md 缺少 工作流版本: 2');
+      if (!workflowVersion) warn('状态卡没有工作流版本，按历史资料核对，不自动升级');
       if (!getField(card,'当前阶段') || !getField(card,'任务类型')) gap('状态卡缺少自然中文的当前阶段或任务类型');
       const delivery=getField(card,'交付状态');
       if (!['进行中','待用户验收','已交付'].includes(delivery)) gap('状态卡交付状态须明确为进行中、待用户验收或已交付');
@@ -389,10 +491,11 @@ function run(root) {
   }
 
   // 阶段必备产物
-  if (currentStage && STAGE_ORDER.includes(currentStage) && (!modern || full || registry.legacyUiBaseline)) {
+  if (currentStage && STAGE_ORDER.includes(currentStage) && (!modern || full)) {
     const index = STAGE_ORDER.indexOf(currentStage);
     for (let i = 1; i <= index; i += 1) {
       const stage = STAGE_ORDER[i];
+      if (!currentFormat && !LEGACY_STAGES.has(stage) && stage !== currentStage) continue;
       if (modern && stage==='ui' && uiNone) { ok('UI 不适用：已登记纯非界面系统边界，源码检查仍执行');continue; }
       if (!modern && skipped.has(stage)) {
         ok(`阶段已跳过: ${stage}`);
@@ -403,20 +506,14 @@ function run(root) {
         const active = listDirs(buildRoot).filter((name) => name !== 'archive');
         const archived = listDirs(path.join(buildRoot, 'archive'));
         if ((full && liveDesigns.length===0) || (liveDesigns.length === 0 && active.length === 0 && archived.length === 0 && !(modern && ['查询','小修'].includes(task)))) gap('build 阶段缺少功能设计或归档');
-        if (!exists(path.join(base, 'tests', '测试计划.md'))) gap('build 阶段缺少 tests/测试计划.md');
+        if (!currentFormat && !exists(resourcePath('tests'))) gap('build 阶段缺少 tests/测试计划.md');
         continue;
       }
-      const files = STAGE_FILES[stage] || [];
-      for (const relPath of files) {
-        if (Array.isArray(relPath)) {
-          const found = relPath.find((candidate) => exists(path.join(base, candidate)));
-          if (!found) gap(`缺少阶段产物: ${relPath.join(' 或 ')}`);
-          else ok(`存在: ${found}`);
-          continue;
-        }
-        if (relPath.endsWith('.svg')) checkSvg(base, relPath, '', add);
-        else if (!exists(path.join(base, relPath))) gap(`缺少阶段产物: ${relPath}`);
-        else ok(`存在: ${relPath}`);
+      for (const key of STAGE_FILES[stage] || []) {
+        if (key === 'technology' && !currentFormat) continue;
+        const file = resourcePath(key);
+        if (!exists(file) || !readText(file).trim()) gap('缺少阶段产物: '+rel(base, file));
+        else ok('存在: '+rel(base, file));
       }
     }
   } else if (stateText && !STAGE_ORDER.includes(currentStage)) {
@@ -425,24 +522,19 @@ function run(root) {
 
   if(modern && !full && currentStage==='build' && !['查询','小修'].includes(task) && !liveDesigns.some(f=>f.id===currentFeature)) gap('当前正式实施需先建立或迁移该功能的详细设计');
   // 收集产物
-  const researchText = readIfExists(path.join(base, 'research', '调研报告.md'));
-  const requirementsText = readIfExists(path.join(base, 'requirements', '需求规格.md'));
+  const researchText = prose(resourceText('research')+'\n'+resourceText('technology'));
+  const requirementsText = prose(resourceText('requirements'));
   const livingText = liveDesigns.map(f => readIfExists(path.join(base,f.path))).join('\n');
   const featureDesignText = walk(path.join(base, 'build'))
     .filter((file) => file.endsWith('功能设计.md'))
     .map((file) => readIfExists(file))
     .join('\n') + '\n' + livingText;
-  const architectureText = [
-    'architecture/架构设计.md',
-    'architecture/接口文档.md',
-    'architecture/数据库表.md',
-    'architecture/功能实现索引.md',
-  ].map((relPath) => readIfExists(path.join(base, relPath))).join('\n') + '\n' + featureDesignText;
+  const architectureText = prose(['architecture','api','data','implementationIndex'].map(resourceText).join('\n'));
   const detailText = featureDesignText;
-  const uiText = readIfExists(path.join(base, 'ui', 'design.md'));
-  const sharedTestPlan = readIfExists(path.join(base, 'tests', '测试计划.md'));
-  const localTestPlans = liveDesigns.map(f => readIfExists(path.join(base,f.path)).split(/(?=^## )/m).filter(section=>/^## [^\n]*(?:测试|验证)/.test(section)).join('\n'));
-  const testPlanText = [sharedTestPlan,...localTestPlans].filter(Boolean).join('\n');
+  const uiText = resourceText('ui');
+  const sharedTestPlan = resourceText('tests');
+  const localTestPlans = currentFormat ? [] : liveDesigns.map(f => readIfExists(path.join(base,f.path)).split(/(?=^## )/m).filter(section=>/^## [^\n]*(?:测试|验证)/.test(section)).join('\n'));
+  const testPlanText = prose([sharedTestPlan,...localTestPlans].filter(Boolean).join('\n'));
   const flowSvgText = walk(path.join(base, 'requirements', 'flows'))
     .filter((file) => file.toLowerCase().endsWith('.svg'))
     .map((file) => readIfExists(file))
@@ -450,7 +542,7 @@ function run(root) {
 
   const allFiles = walk(base);
   const allTexts = allFiles.map((file) => ({ rel: rel(base, file), text: readIfExists(file) }));
-  const allText = allTexts.map((item) => item.text).join('\n');
+  const allText = allTexts.map(item => item.rel.endsWith('.md') ? prose(item.text) : item.text).join('\n');
   const allIds = unique(extractIds(allText));
 
   for (const id of allIds) {
@@ -465,7 +557,8 @@ function run(root) {
   const designIds = extractIds(architectureText + '\n' + detailText).filter((id) =>
     ['PKG', 'CLS', 'API', 'MOD', 'TBL'].includes(prefixOf(id)),
   );
-  const testIds = extractIds(testPlanText).filter((id) => prefixOf(id) === 'TC');
+  const {cases, covered} = caseDefinitions(testPlanText, retiredIds, !currentFormat);
+  const testIds = [...cases.keys()];
 
   const groups = [
     { name: '调研', prefixes: ['INS', 'CMP', 'OSS', 'ARC'], ids: researchIds, text: researchText },
@@ -477,75 +570,66 @@ function run(root) {
   for (const id of allIds) {
     if (retiredIds.has(id)) continue;
     const prefix = prefixOf(id);
-        const group = groups.find((item) => item.prefixes.includes(prefix));
+    const group = groups.find((item) => item.prefixes.includes(prefix));
     if (!group) continue;
     if (group.text && !group.ids.includes(id)) {
       gap(`ID 未在权威产物中定义: ${id}（应为 ${group.name}）`);
     }
   }
 
-  // 覆盖检查
-  const reqIds = unique(requirementIds.filter((id) => prefixOf(id) === 'REQ'));
-  const reqSlugs = unique(reqIds.map((id) => slugOf(id)).filter(Boolean));
+  // 流程节点按功能分组；用例覆盖只接受精确编号。
+  const active = (ids, prefix) => unique(ids.filter(id => prefixOf(id) === prefix && !retiredIds.has(id)));
+  const reqIds = active(requirementIds, 'REQ');
+  const reqSlugs = new Set(reqIds.map(slugOf));
+  const declaredNodes = active(extractIds(requirementsText), 'FLW');
   for (const slug of reqSlugs) {
-    for (const name of ['业务流程图.svg', '边界流程图.svg', '异常流程图.svg']) {
-      checkSvg(base, `requirements/flows/${slug}/${name}`, slug, add);
-    }
+    checkFeatureFlow(base, slug, declaredNodes, currentFormat, add);
   }
-  const acIds = unique(requirementIds.filter((id) => prefixOf(id) === 'AC'));
-  const nfrIds = unique(requirementIds.filter((id) => prefixOf(id) === 'NFR'));
-  const flwIds = unique(requirementIds.filter((id) => prefixOf(id) === 'FLW'));
-  const tcIds = unique(testIds);
-  const designElementIds = unique(designIds.filter((id) => ['PKG', 'CLS', 'API', 'MOD', 'TBL'].includes(prefixOf(id))));
-
-  const reqEntries = makeEntries(reqIds, requirementsText);
-  const acEntries = makeEntries(acIds, requirementsText);
-  const nfrEntries = makeEntries(nfrIds, requirementsText);
-  const tcEntries = makeEntries(tcIds, testPlanText);
-  const designEntries = makeEntries(designElementIds, architectureText + '\n' + detailText);
+  const acIds = active(requirementIds, 'AC');
+  const nfrIds = active(requirementIds, 'NFR');
+  const designElementIds = unique(designIds.filter(id => !retiredIds.has(id)));
+  const reqWithAC = linkedIds(requirementsText, 'AC', ['REQ']);
+  const designSlugs = new Set(designElementIds.map(slugOf));
+  const designLinks = (architectureText+'\n'+detailText).split('\n').map(extractIds)
+    .filter(ids => ids.some(id => prefixOf(id) === 'REQ') && ids.some(id => designElementIds.includes(id)));
+  const linkedDesign = new Set(designLinks.flat());
+  const features = new Map(registry.features.map(f => [f.id, f]));
+  const delivery = getField(card,'交付状态') === '已交付';
+  const needsCases = id => {
+    const slug = slugOf(id);
+    if (!modern) return !!testPlanText;
+    if (features.get(slug)?.status === 'planned') return false;
+    if (full && delivery) return true;
+    if (slug === currentFeature && !['小修','查询'].includes(task) && ['test','build'].includes(currentStage)) return true;
+    return !!testPlanText && features.get(slug)?.status === 'design';
+  };
 
   if (requirementsText) {
-    if (reqIds.length === 0 && currentStage && STAGE_ORDER.indexOf(currentStage) >= STAGE_ORDER.indexOf('requirements')) {
+    if (!reqIds.length && currentStage && STAGE_ORDER.indexOf(currentStage) >= STAGE_ORDER.indexOf('requirements')) {
       gap('需求规格未包含 REQ 编号');
     }
-    if (acIds.length === 0 && reqIds.length > 0) gap('需求规格未包含 AC 编号');
-
+    if (!acIds.length && reqIds.length) gap('需求规格未包含 AC 编号');
     for (const reqId of reqIds) {
-      const reqSlug = slugOf(reqId);
-      if (!hasCoverage(acEntries, reqId, reqSlug)) gap(`${reqId} 缺少验收标准 AC`);
-      if (!hasCoverage(designEntries, reqId, reqSlug) && (architectureText || detailText)) {
-        gap(`${reqId} 缺少设计元素映射（PKG/CLS/API/MOD/TBL）`);
+      const slug = slugOf(reqId);
+      const uniqueRequirement = reqIds.filter(id => slugOf(id) === slug).length === 1;
+      if (!reqWithAC.has(reqId) && !((uniqueRequirement || !currentFormat) && acIds.some(id => slugOf(id) === slug))) {
+        gap(reqId+' 缺少验收标准 AC');
       }
-      const reqFlws = flwIds.filter((id) => slugOf(id) === reqSlug);
-      if (reqFlws.length === 0) gap(`${reqId} 缺少流程节点 FLW`);
-      else {
-        const views = new Set(reqFlws.map((id) => id.split('-').slice(-2, -1)[0]));
-        if (!views.has('business')) warn(`${reqId} 缺少业务流程节点`);
-        if (!views.has('boundary')) warn(`${reqId} 缺少边界流程节点`);
-        if (!views.has('exception')) warn(`${reqId} 缺少异常流程节点`);
+      if (!designSlugs.has(slug) && !linkedDesign.has(reqId) && (architectureText || detailText)
+          && features.get(slug)?.status !== 'planned') {
+        gap(reqId+' 缺少设计元素映射（PKG/CLS/API/MOD/TBL）');
       }
     }
-
-    for (const acId of acIds) {
-      if (testPlanText && !hasCoverage(tcEntries, acId, slugOf(acId))) gap(`${acId} 缺少测试用例 TC`);
+    for (const id of [...acIds, ...nfrIds]) {
+      if (!covered.has(id) && needsCases(id)) gap(id+' 缺少测试用例 TC 的明确关联');
     }
-
     for (const nfrId of nfrIds) {
       const context = windowForId(requirementsText, nfrId, 10).join('\n');
-      if (!/[验证测量目标方法]/.test(context)) gap(`${nfrId} 缺少指标、目标或测量方法`);
-      if (testPlanText && !tcEntries.some((entry) => entry.lines.some((line) => line.includes(nfrId)))) {
-        gap(`${nfrId} 缺少验证用例 TC`);
-      }
+      if (!/[验证测量目标方法]/.test(context)) gap(nfrId+' 缺少指标、目标或测量方法');
     }
-
-    if (testPlanText && tcIds.length === 0 && acIds.length > 0) gap('测试计划未包含 TC 编号');
   }
-
-  if (architectureText || detailText) {
-    for (const designId of designElementIds) {
-      const designSlug = slugOf(designId);
-      if (!hasCoverage(reqEntries, designId, designSlug)) warn(`${designId} 缺少需求来源 REQ`);
-    }
+  for (const designId of designElementIds) {
+    if (!reqSlugs.has(slugOf(designId)) && !linkedDesign.has(designId)) warn(designId+' 缺少需求来源 REQ');
   }
 
   // 追踪链
@@ -581,6 +665,18 @@ function run(root) {
     const doc = readText(path.join(base,f.path));
     const detailed=full || (f.id===currentFeature && task==='新功能或重大重构');
     for(const msg of designGaps(doc,{detailed})) gap(f.id+' 详细设计：'+msg);
+    if (currentFormat && detailed && delivery) {
+      const targets = [...acIds, ...nfrIds].filter(id => slugOf(id) === f.id);
+      checkPassingReport(base,f,cases,targets,gap);
+    }
+    if (currentFormat && detailed && f.ui) {
+      if (!f.uiDesignPath) gap(f.id+' 界面设计缺少 uiDesignPath');
+      else if (!registry.issues.length) {
+        for (const issue of validateUiDesignMockups(root, f.uiDesignPath)) {
+          gap(issue.path+':'+issue.line+' '+issue.message);
+        }
+      }
+    }
   }
   for (const slug of modern ? [] : activePlans) {
     const designPath = featureDesignPath(path.join(buildRoot, slug));
@@ -655,7 +751,7 @@ function run(root) {
     }
   }
 
-  return { base, results, meta: modern ? {workflowVersion:2, currentStage, phase:getField(card,'当前阶段'), currentFeature, nextAction:nextCommand} : { profile, currentStage, currentFeature, buildStep, nextCommand } };
+  return { base, results, meta: modern ? {workflowVersion:workflowVersion === '2' ? 2 : workflowVersion || null, currentStage, phase:getField(card,'当前阶段'), currentFeature, nextAction:nextCommand} : { profile, currentStage, currentFeature, buildStep, nextCommand } };
 }
 
 function printResults(runResult, json, summary) {

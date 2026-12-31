@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -25,15 +25,32 @@ title 进度可见：业务流程图
 start
 :FLW-progress-business-01\n打开我的工单;
 :FLW-progress-business-02\n选择工单;
+if (工单不存在) then ([是])
+  :FLW-progress-boundary-02\n返回 40401;
+  stop
+else ([否])
+endif
 :FLW-progress-business-03\n查看状态时间线与日志;
+if (用户查看他人工单，或维修工查看非本人工单) then ([是])
+  :FLW-progress-boundary-01\n返回 40301;
+  stop
+else ([否])
+endif
 :FLW-progress-business-04\n状态变化后刷新或收到通知;
+if (日志写入失败？) then ([是])
+  :FLW-progress-exception-01\n状态更新与日志写入同事务，失败回滚;
+  stop
+else ([否])
+endif
+
 stop
 
 legend bottom
   <b>REQ-progress-01</b> · 需求规格 §3.5
   开始：用户进入用户端
   结束：显示最新状态与时间线
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-progress-01、AC-progress-02、AC-progress-03
 endlegend
 
 @enduml

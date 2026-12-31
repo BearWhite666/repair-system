@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -25,8 +25,29 @@ title 超时升级与自动改派：业务流程图
 start
 :FLW-sla-business-01\n定时扫描非终态工单;
 :FLW-sla-business-02\n比较 slaDeadline 与当前时间;
+if (工单已终态（\nCOMPLETED/CANCELLED/REJECTED ）) then ([是])
+  :FLW-sla-boundary-01\n跳过，不标记;
+  stop
+else ([否])
+endif
 :FLW-sla-business-03\n条件更新 overdue 标记;
+if (已标记超时的工单再次被扫描) then ([是])
+  :FLW-sla-boundary-02\n条件更新 overdue=0 保证只成功一次;
+  stop
+else ([否])
+endif
+
+if (并发扫描同一工单？) then ([是])
+  :FLW-sla-exception-01\n条件更新只有一次成功，其余跳过;
+  stop
+else ([否])
+endif
 :FLW-sla-business-04\n通知管理员与维修工;
+
+if (通知写入失败？) then ([是])
+  :FLW-sla-exception-02\n子流程：重试\n异常写入 Loki 错误日志（含 traceId/堆栈）；重试，不阻塞扫描\n↳ 回到主流程;
+else ([否])
+endif
 :FLW-sla-business-05\n按规则自动改派;
 stop
 
@@ -34,7 +55,8 @@ legend bottom
   <b>REQ-sla-01</b> · 需求规格 §3.6
   开始：定时任务触发
   结束：超时标记或改派完成
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-sla-01、AC-sla-02、AC-sla-03
 endlegend
 
 @enduml

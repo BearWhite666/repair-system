@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -25,8 +25,24 @@ title 库存与工单领用：业务流程图
 start
 :FLW-inventory-business-01\n管理员维护物品与备件台账;
 :FLW-inventory-business-02\n入库或出库;
+if (非管理员调整库存) then ([是])
+  :FLW-inventory-boundary-02\n返回 40301;
+  stop
+else ([否])
+endif
 :FLW-inventory-business-03\n维修工完成工单时登记领用;
 :FLW-inventory-business-04\n校验库存并扣减;
+if (领用数量大于当前库存) then ([是])
+  :FLW-inventory-boundary-01\n拒绝完成工单，提示库存不足;
+  stop
+else ([否])
+endif
+
+if (并发扣减同一备件？) then ([是])
+  :FLW-inventory-exception-01\n乐观锁/条件更新，失败重试或返回冲突;
+  stop
+else ([否])
+endif
 :FLW-inventory-business-05\n低于阈值触发预警;
 stop
 
@@ -34,7 +50,8 @@ legend bottom
   <b>REQ-inventory-01</b> · 需求规格 §3.10
   开始：管理员或维修工操作库存
   结束：库存已扣减或预警已生成
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-inventory-01、AC-inventory-02、AC-inventory-03、AC-inventory-04
 endlegend
 
 @enduml

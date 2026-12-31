@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -26,16 +26,59 @@ start
 :FLW-log-business-01\n接收请求或业务操作;
 :FLW-log-business-02\n生成或继承 traceId;
 :FLW-log-business-03\n执行核心业务;
+
+switch (按实际异常或正常结果分支)
+case (业务异常或 5xx)
+  :FLW-log-exception-01\n前端提示错误编号；结构化错误日志写 Loki（含堆栈）;
+  stop
+case (Loki 写入失败)
+  :FLW-log-exception-02\n子流程：重试\n本地缓冲并重试 + 告警；业务不阻塞\n↳ 回到主流程;
+case (PII 检测命中)
+  :FLW-log-exception-05\n子流程：重试\n脱敏后写入 + 告警；业务不阻塞\n↳ 回到主流程;
+case (无对应异常)
+endswitch
 :FLW-log-business-04\n关键操作写审计（MySQL）;
+
+if (MySQL 审计写入失败？) then ([是])
+  :FLW-log-exception-03\n关键操作回滚并提示重试；非关键进补偿队列;
+  stop
+else ([否])
+endif
 :FLW-log-business-05\n上报 trace span（Jaeger）;
+if (trace 采样未命中) then ([是])
+  :FLW-log-boundary-01\n不导出 trace；审计与错误日志仍可查;
+  stop
+else ([否])
+endif
+
+if (Jaeger/OTLP 导出失败？) then ([是])
+  :FLW-log-exception-04\n子流程：重试\n本地缓冲/丢弃低优先级 trace + 告警；业务不阻塞\n↳ 回到主流程;
+else ([否])
+endif
 :FLW-log-business-06\n管理员/开发按 traceId 查询诊断信息;
+if (traceId 格式非法) then ([是])
+  :FLW-log-boundary-02\n返回 40001，提示输入错误;
+  stop
+else ([否])
+endif
+if (查询者无权限) then ([是])
+  :FLW-log-boundary-03\n返回 40301，不展示日志/审计/trace;
+  stop
+else ([否])
+endif
+if (查询超出保留期) then ([是])
+  :FLW-log-boundary-04\n返回 404，提示可查时间范围;
+  stop
+else ([否])
+endif
 stop
 
 legend bottom
   <b>REQ-log-01</b> · 需求规格 §3.18
   开始：用户操作或系统请求进入
   结束：审计可查、诊断信息可定位
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-log-01、AC-log-02、AC-log-03、AC-log-04、AC-log-05、AC-log-06、AC-log-07、AC-log-08、AC-log-09
 endlegend
 
 @enduml

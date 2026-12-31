@@ -52,7 +52,7 @@ export function checkedPath(root, ref, {directory = false, roots} = {}) {
   return real
 }
 
-export function resourceContext(root, loader = readResourceIndex) {
+export function resourceContext(root, loader = root=>readResourceIndex(root,{validateRequirements:false})) {
   const real = fs.realpathSync(root)
   const index = loader(real)
   if (index.issues?.length) throw new ResourceError('invalid-index', '资源索引校验失败', {
@@ -320,7 +320,7 @@ function markdownFact(ctx, ref, marker, line, number, warnMalformed = false) {
     if (marker === 'ui-page' && own(value, 'rules')) parseRuleJSON(match[1])
     return {...value, source: {path: ref, line: number}}
   } catch {
-    ctx.warn('invalid-metadata', ref, '无法读取 ' + marker + ' 第 ' + number + ' 行')
+    ctx.warn('invalid-metadata', ref, '无法读取 ' + marker + ' 第 ' + number + ' 行', number)
     return null
   }
 }
@@ -409,7 +409,7 @@ function uiDesignFacts(ctx, ref) {
     if (!chapter?.declarations.length) return
     const [{fact, inIntro}] = chapter.declarations
     if (chapter.declarations.length !== 1 || !inIntro) {
-      ctx.warn('invalid-page-section', ref, '第 ' + chapter.line + ' 行页面章节应在小节前声明唯一的 ui-page')
+      ctx.warn('invalid-page-section', ref, '第 ' + chapter.line + ' 行页面章节应在小节前声明唯一的 ui-page', chapter.line)
       for (const {fact} of chapter.declarations) if (fact) rows.push({fact, design:null})
     } else if (fact) rows.push({fact, design:{
       source:{path:ref,line:chapter.line}, title:chapter.title, bodyStart:fact.source.line, sections:chapter.sections, end,
@@ -432,7 +432,7 @@ function uiDesignFacts(ctx, ref) {
       const fact = pageMarkdownFact(ctx, ref, line, i + 1, true)
       if (chapter) chapter.declarations.push({fact, inIntro:chapter.inIntro})
       else {
-        ctx.warn('invalid-page-section', ref, '第 ' + (i + 1) + ' 行 ui-page 未归入二级页面章节')
+        ctx.warn('invalid-page-section', ref, '第 ' + (i + 1) + ' 行 ui-page 未归入二级页面章节', i + 1)
         if (fact) rows.push({fact, design:null})
       }
     }
@@ -441,6 +441,95 @@ function uiDesignFacts(ctx, ref) {
   return rows
 }
 
+const referenceLabel = label => label.trim().replace(/\s+/g,' ').toLowerCase()
+const referenceImageTarget = /^ {0,3}\[((?:\\.|[^\]\\])+)\]:[ \t]*(?:<([^>\n]+)>|(\S+))/
+const markdownImage = /\\.|\x60+|<!--.*?(?:-->|$)|!\[((?:\\.|[^\]\\])*)\](?:\([ \t]*(?:<([^>\n]+)>|((?:\\.|[^\s()\\]|\([^()\s]*\))+))(?:[ \t]+(?:"[^"]*"|'[^']*'|\([^)]*\)))?[ \t]*\)|\[([^\]]*)\]|(?![([]))/g
+
+function* imageDestinations(line, references) {
+  const matches = [...line.matchAll(markdownImage)]
+  for (let i=0; i<matches.length; i++) {
+    const [text, alt, angle, bare, label] = matches[i]
+    if (text.startsWith('\x60')) {
+      const close = matches.findIndex((match,index) => index>i && match[0]===text)
+      if (close!==-1) i=close
+      continue
+    }
+    const destination = angle ?? bare ?? (alt!==undefined ? references.get(referenceLabel(label||alt)) : null)
+    if (destination) yield destination
+  }
+}
+
+function mockupPath(destination) {
+  try {
+    return decodeURIComponent(destination.replace(/\\([!-/:-@[-\x60{-~])/g,'$1').split(/[?#]/,1)[0])
+      .replace(/^(?:\.\/)+/,'')
+  } catch { return '' }
+}
+
+function isMockupFile(root, directory, relative) {
+  if (!safeRelative(relative) || !/\.(?:svg|png|jpe?g|webp|gif|avif|bmp|apng)$/i.test(relative)) return false
+  try {
+    // Compare the file with the actual feature directory, including when a
+    // path component is a symbolic link. Images are never loaded into memory.
+    const real = fs.realpathSync(path.join(root,directory,relative))
+    if (!inside(path.join(root,directory),real)) return false
+    const stat = fs.statSync(real)
+    return stat.isFile() && stat.size>0
+  } catch { return false }
+}
+
+export function validateUiDesignMockups(root, ref) {
+  const issues=[]
+  const issue=(code,line,page,message)=>issues.push({code,path:ref,line,page,message})
+  let input
+  try { input=fs.readFileSync(checkedPath(root,ref),'utf8').replace(/^\uFEFF/,'') }
+  catch { issue('invalid-ui-design',1,null,'无法读取功能 UI 设计'); return issues }
+  const ctx={
+    optional:()=>input, ruleDeclarations:[],
+    warn:(code,source,message,line)=>issue(code,line,null,message),
+  }
+  const pages=uiDesignFacts(ctx,ref).filter(({design,fact})=>{
+    if (!design) return false
+    if (fact.id && compact(fact.id,200)===fact.id) return true
+    issue('invalid-page',fact.source.line,null,'页面概要缺少有效的 id')
+    return false
+  })
+  const visible=[...visibleMarkdownLines(input.split(/\r?\n/))]
+  if (!pages.length) {
+    const heading=visible.find(([,line])=>/^ {0,3}##[ \t]+/.test(line))
+    issue('missing-ui-page',(heading?.[0]??0)+1,null,'功能 UI 设计缺少有效的页面章节及 ui-page 声明')
+    return issues
+  }
+  const references=new Map()
+  for(const [,line] of visible) {
+    const target=line.match(referenceImageTarget)
+    if(!target) continue
+    const key=referenceLabel(target[1])
+    if(!references.has(key)) references.set(key,target[2]??target[3])
+  }
+  const directory=path.posix.join(path.posix.dirname(ref),'mockups')
+  const realRoot=fs.realpathSync(root)
+  const seen=new Set()
+  let i=0
+  for (const {fact,design} of pages) {
+    const page=fact.id
+    if (seen.has(page)) issue('duplicate-ui-page',fact.source.line,page,'UI 设计内页面 id 重复')
+    seen.add(page)
+    let hasMockup=false
+    while (i<visible.length && visible[i][0]<design.end) {
+      const [index,line]=visible[i++]
+      if(index<design.source.line||referenceImageTarget.test(line)) continue
+      for (const destination of imageDestinations(line,references)) {
+        const target=mockupPath(destination)
+        if (!target.startsWith('mockups/')) continue
+        if (isMockupFile(realRoot,directory,target.slice('mockups/'.length))) hasMockup=true
+        else issue('invalid-mockup-image',index+1,page,'目标界面效果图引用无效或文件为空：'+destination)
+      }
+    }
+    if(!hasMockup)issue('missing-mockup-image',design.source.line,page,'页面章节缺少可读取的 mockups/ 目标界面效果图')
+  }
+  return issues
+}
 function pageFacts(ctx) {
   if (ctx.pageFacts) return ctx.pageFacts
   ctx.ruleDeclarations = []
