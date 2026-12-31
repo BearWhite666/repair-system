@@ -7,6 +7,13 @@ from langsmith import tracing_context
 from starlette.requests import ClientDisconnect
 
 from repair_ai.filter.auth import require_service_token
+from repair_ai.service.agent.assistant import (
+    MAX_REQUEST_BYTES as MAX_ASSISTANT_REQUEST_BYTES,
+)
+from repair_ai.service.agent.assistant import (
+    AssistantInput,
+    DiagnosticAssistant,
+)
 from repair_ai.service.agent.foundation import AgentRuntime
 from repair_ai.service.agent.triage import Decision, EmergencyAgent, Signal
 
@@ -105,3 +112,43 @@ async def triage(request: Request, signal: Signal = Depends(read_signal)) -> dic
         "latencyMs": result.latency_ms,
         "httpStatus": result.http_status,
     }
+
+
+async def read_assistant(request: Request) -> AssistantInput:
+    """单独验证图文内部入口的请求大小、媒体类型、严谨 JSON 和图片结构。"""
+    media_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+    if media_type != "application/json" or "transfer-encoding" in request.headers:
+        raise HTTPException(415, "unsupported_content")
+    lengths = request.headers.getlist("content-length")
+    if len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdigit():
+        raise HTTPException(400, "invalid_size")
+    digits = lengths[0].lstrip("0")
+    if not digits:
+        raise HTTPException(400, "invalid_size")
+    if len(digits) > 8 or int(digits) > MAX_ASSISTANT_REQUEST_BYTES:
+        raise HTTPException(413, "payload_too_large")
+    size = int(digits)
+    data = bytearray()
+    try:
+        async with asyncio.timeout(5):
+            async for chunk in request.stream():
+                if len(data) + len(chunk) > MAX_ASSISTANT_REQUEST_BYTES:
+                    raise HTTPException(413, "payload_too_large")
+                data.extend(chunk)
+        if len(data) != size:
+            raise ValueError("size mismatch")
+        return AssistantInput.model_validate(json.loads(data, object_pairs_hook=unique_keys))
+    except TimeoutError:
+        raise HTTPException(408, "request_timeout") from None
+    except (ValueError, RecursionError, ClientDisconnect):
+        raise HTTPException(400, "invalid_assistant_request") from None
+
+
+@router.post("/internal/v1/assistant/turn", dependencies=[Depends(require_service_token)])
+async def assistant_turn(
+    request: Request, signal: AssistantInput = Depends(read_assistant)
+) -> dict[str, object]:
+    """仅鉴权 Java 能提交有界图文诊断；不接受用户身份、日志文本或业务写命令。"""
+    agent: DiagnosticAssistant = request.app.state.assistant_agent
+    result = await agent.run(signal)
+    return result.model_dump(exclude_none=True, by_alias=True)

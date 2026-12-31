@@ -56,7 +56,6 @@ const expanded = computed(() => !mobile.value && (preference.value ? preference.
 const workspaceOpen = ref(true)
 const systemOpen = ref(true)
 const personalOpen = ref(true)
-const workspaceItems = [{ label: '工作台', icon: 'ph:squares-four' }]
 const catalogReady = ref(false)
 const formalEmergency = ref(false)
 const formalDuty = ref(false)
@@ -72,6 +71,7 @@ const workspaceLinks = computed(() =>
         ].filter((item) => canNavigate(item.name))
       : []
     : [
+        { name: 'admin-dashboard', path: '/admin/dashboard', label: '工作台', icon: 'ph:squares-four' },
         ...(catalogReady.value
           ? [{ name: 'admin-tickets', path: '/admin/tickets', label: '工单管理', icon: 'ph:clipboard-text' }]
           : []),
@@ -90,6 +90,7 @@ const items = computed(() =>
           : []),
         { name: 'admin-users', path: '/admin/users', label: '用户管理', icon: 'ph:users' },
         { name: 'admin-categories', path: '/admin/categories', label: '故障分类', icon: 'ph:squares-four' },
+        { name: 'admin-assessment', path: '/admin/assessment', label: '维修工考核', icon: 'ph:chart-bar' },
         { name: 'admin-knowledge', path: '/admin/knowledge', label: '知识库', icon: 'ph:book-open-text' },
         { name: 'admin-audit-logs', path: '/admin/audit-logs', label: '操作审计', icon: 'ph:clipboard-text' },
       ].filter((item) => canNavigate(item.name)),
@@ -136,7 +137,7 @@ const breadcrumb = computed(() =>
                 ? '调度安排'
                 : route.name === 'admin-users-import'
                   ? '用户管理 / 导入用户'
-                  : items.value.find((item) => item.name === route.name)?.label,
+                  : [...workspaceLinks.value, ...items.value].find((item) => item.name === route.name)?.label,
 )
 
 function readPreference() {
@@ -265,17 +266,6 @@ onBeforeUnmount(() => {
             工作空间<Icon icon="ph:caret-down" :class="{ '-rotate-90': !workspaceOpen }" aria-hidden="true" />
           </button>
           <div v-else class="admin-nav-divider" aria-hidden="true"></div>
-          <ul v-if="!workerWorkspace && (workspaceOpen || !expanded)" aria-label="尚未开放的工作空间模块">
-            <li
-              v-for="item in workspaceItems"
-              :key="item.label"
-              :title="item.label + '（暂未开放）'"
-              class="admin-upcoming-row"
-              :class="{ 'justify-center': !expanded }"
-            >
-              <Icon :icon="item.icon" aria-hidden="true" /><span v-if="expanded">{{ item.label }}</span>
-            </li>
-          </ul>
           <template v-if="workspaceOpen || !expanded">
             <RouterLink
               v-for="item in workspaceLinks"

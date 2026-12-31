@@ -23,6 +23,8 @@ def pytest_configure(config):
         "REPAIR_AI_TIMEOUT_SECONDS": "2.5",
         "REPAIR_AI_EVAL_TIMEOUT_SECONDS": "8",
         "REPAIR_AI_MODE": "offline",
+        "REPAIR_ASSISTANT_MODE": "offline",
+        "REPAIR_ASSISTANT_TIMEOUT_SECONDS": "6.5",
         "REPAIR_AGENT_TOKEN": "synthetic-internal-token",
         "LANGSMITH_TRACING": "false",
         "LANGCHAIN_TRACING": "false",

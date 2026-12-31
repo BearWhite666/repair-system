@@ -441,3 +441,11 @@ INS-04、INS-06 → REQ-task-01 → AC-task-01 至 AC-task-10 → PKG-task-01 �
 REQ-task-01、REQ-dispatch-01 等原业务需求及 NFR-global-01 至 NFR-global-05 → [分层设计](build/archive/test-pipeline/B2实施设计及审阅补充.md) §7 → [执行用例](tests/测试计划.md) TC-test-pipeline-U-01 至 TC-test-pipeline-A-02。原确认范围保持不变。 B4 本地实际结果见 [分层测试报告](build/archive/test-pipeline/测试报告.md)。
 
 - 2026-12-28 20:47:54 +08：test-pipeline B5 用户明确通过，B6 正式归档；Astra 二轮 PASS。见[功能归档](build/archive/test-pipeline/功能归档.md)，不含 Git 提交或远端 CI 执行。
+
+### 维修工考核（V24 候选）
+
+REQ-assessment-01 / AC-assessment-01..03 → [业务设计](design/assessment/详细设计.md) · [页面设计](design/assessment/UI设计.md) → TC-assessment-U-01、TC-assessment-I-01..03 → AssessmentContractTest → [执行与待验收](design/assessment/测试报告.md)。不把设计图或测试通过当作用户验收。
+
+### V23–V25 联合候选
+
+REQ-assistant-01 → [独立助手设计](design/assistant/详细设计.md) → AssistantServiceTest、Python test_assistant.py；REQ-dashboard-01 → [独立看板设计](design/dashboard/详细设计.md) → DashboardContractTest、AdminDashboardView.test.ts、dashboardAssessment.test.ts。三功能合并不表示验收，原验收记录不改写。

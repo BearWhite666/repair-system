@@ -20,6 +20,12 @@ const router = createRouter({
       children: [
         { path: '', redirect: { name: 'admin-categories' } },
         {
+          path: 'dashboard',
+          name: 'admin-dashboard',
+          meta: { requiresAdmin: true, requiredPermission: 'DASHBOARD_VIEW' },
+          component: () => import('@/views/admin/AdminDashboardView.vue'),
+        },
+        {
           path: 'tickets/layout-preview',
           name: 'admin-tickets-layout-preview',
           component: () => import('@/views/admin/AdminTicketsLayoutPreview.vue'),
@@ -73,6 +79,12 @@ const router = createRouter({
           name: 'admin-audit-logs',
           meta: { requiresAdmin: true, requiredPermission: 'AUDIT_VIEW' },
           component: () => import('@/views/admin/AdminAuditView.vue'),
+        },
+        {
+          path: 'assessment',
+          name: 'admin-assessment',
+          component: () => import('@/views/admin/AdminAssessmentView.vue'),
+          meta: { requiresAdmin: true, requiredPermission: 'ASSESSMENT_VIEW' },
         },
         {
           path: 'knowledge',
@@ -153,7 +165,7 @@ const router = createRouter({
         { path: 'home', name: 'user-home', component: () => import('@/views/user/UserHomeView.vue') },
         { path: 'orders/:id?', name: 'user-orders', component: () => import('@/views/user/UserOrdersView.vue') },
         { path: 'help/:id?', name: 'user-help', component: () => import('@/views/user/FaqHelpView.vue') },
-        { path: 'ai', name: 'user-ai', component: () => import('@/views/user/UserHomeView.vue') },
+        { path: 'ai', name: 'user-ai', component: () => import('@/views/user/AssistantView.vue') },
         {
           path: 'messages',
           name: 'user-messages',

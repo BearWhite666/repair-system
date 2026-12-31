@@ -1,5 +1,6 @@
 import type { ReportSuggestion } from '@/api/knowledge'
 import type { Fields, Options } from '@/api/report'
+import type { AssistantDraft } from '@/api/assistant'
 
 type Handoff = {
   userId: number
@@ -7,6 +8,9 @@ type Handoff = {
   suggestion: ReportSuggestion
   feedback?: Promise<boolean>
   session: string
+  source?: 'assistant'
+  priority?: 'HIGH' | 'NORMAL'
+  photos?: File[]
 }
 type DraftFields = Pick<Fields, 'categoryId' | 'buildingCode' | 'room' | 'title' | 'description'>
 type TextField = keyof DraftFields
@@ -41,14 +45,32 @@ export function createFaqReportDraft(
   return id
 }
 
+/** 诊断结束后只交接浏览器内存里的可编辑草稿与原始照片，不上传。 */
+export function createAssistantReportDraft(
+  userId: number,
+  session: string,
+  suggestion: AssistantDraft,
+  photos: File[],
+  now = Date.now(),
+) {
+  const id = createFaqReportDraft(userId, session, suggestion, undefined, now)
+  if (pending) {
+    pending.source = 'assistant'
+    pending.priority =
+      suggestion.priority === 'HIGH' || suggestion.priority === 'NORMAL' ? suggestion.priority : undefined
+    pending.photos = photos.slice(0, 3)
+  }
+  return id
+}
+
 /** 账号和同一会话都要匹配；消费或失效后旧链接不会重复覆盖已填写内容。 */
 export function consumeFaqReportDraft(id: string, userId: number, session: string, now = Date.now()) {
   const draft = pending
   if (draft && (draft.userId !== userId || draft.session !== session || draft.expires <= now)) revokeFaqReportDraft()
   if (!pending || pending.id !== id) return undefined
-  const { suggestion, feedback } = pending
+  const { suggestion, feedback, source, priority, photos } = pending
   revokeFaqReportDraft()
-  return { suggestion, feedback }
+  return { suggestion, feedback, source, priority, photos }
 }
 
 /** 已有内容不会自动覆盖；仍有效的地点只在本次候选楼栋得到验证后才允许预填。 */
