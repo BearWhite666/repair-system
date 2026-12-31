@@ -213,7 +213,7 @@ function componentSet(ctx,status='formal') {
 }
 
 
-function componentRows(ctx) {
+export function componentRows(ctx) {
   if (ctx.components) return ctx.components
   const source = ctx.ui.assets
   const input = ctx.optional(source)
@@ -294,12 +294,30 @@ export function componentOverviews(ctx, group, {query,status='formal'} = {}) {
   const rank=['exact-id','exact-name','name-or-id-fragment','group-summary-fragment']
   return rows.sort((a,b)=>rank.indexOf(a.value.match)-rank.indexOf(b.value.match)||assetOrder(a.asset,b.asset)).map(r=>r.value)
 }
+// JSON.parse 接受重复字段，规则声明必须只有一种解释。
+export function parseRuleJSON(text) {
+  const value = JSON.parse(text)
+  const contexts = []
+  for (const match of text.matchAll(/"(?:\\[\s\S]|[^"\\])*"|[{}\[\]]/g)) {
+    const token = match[0]
+    if (token === '{' || token === '[') contexts.push(new Set())
+    else if (token === '}' || token === ']') contexts.pop()
+    else if (/^\s*:/.test(text.slice(match.index + token.length))) {
+      const key = JSON.parse(token)
+      if (contexts.at(-1).has(key)) throw new Error('重复 JSON 字段：' + key)
+      contexts.at(-1).add(key)
+    }
+  }
+  return value
+}
+
 function markdownFact(ctx, ref, marker, line, number, warnMalformed = false) {
   const match = line.trim().match(new RegExp('^<!--\\s*' + marker + ':\\s*(\\{.*\\})\\s*-->$'))
   if (!match && !warnMalformed) return null
   try {
     const value = JSON.parse(match?.[1])
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error()
+    if (marker === 'ui-page' && own(value, 'rules')) parseRuleJSON(match[1])
     return {...value, source: {path: ref, line: number}}
   } catch {
     ctx.warn('invalid-metadata', ref, '无法读取 ' + marker + ' 第 ' + number + ' 行')
@@ -307,26 +325,86 @@ function markdownFact(ctx, ref, marker, line, number, warnMalformed = false) {
   }
 }
 
-export function markdownFacts(ctx, ref, marker) {
+function* visibleMarkdownLines(lines) {
+  let fence = null, inComment = false, rawTag = null
+  for (const [index, line] of lines.entries()) {
+    if (rawTag) {
+      if (new RegExp('</' + rawTag + '\\s*>','i').test(line)) rawTag = null
+      continue
+    }
+    if (fence) {
+      const close = line.match(/^ {0,3}(\x60{3,}|~{3,})[ \t]*$/)
+      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null
+      continue
+    }
+    if (!inComment) {
+      const open = line.match(/^ {0,3}(\x60{3,}|~{3,})(.*)$/)
+      if (open && (open[1][0] === '~' || !open[2].includes('\x60'))) {
+        fence = open[1]
+        continue
+      }
+      const html = line.match(/^ {0,3}<(pre|script|style|textarea)(?=[ \t>]|$)/i)
+      if (html) {
+        if (!new RegExp('</' + html[1] + '\\s*>','i').test(line)) rawTag = html[1]
+        continue
+      }
+      if (!/^(?: {4}|\t| {0,3}>)/.test(line)) yield [index,line]
+      else continue
+    }
+    const tokens = [...line.matchAll(/\\.|\x60+|<!--|-->/g)].map(match => match[0])
+    for (let i = 0; i < tokens.length; i++) {
+      const token = tokens[i]
+      if (inComment) { if (token === '-->') inComment = false; continue }
+      if (token === '<!--') inComment = true
+      if (token.startsWith('\x60')) {
+        const close = tokens.indexOf(token,i+1)
+        if (close !== -1) i = close
+      }
+    }
+  }
+}
+
+export function markdownMarkers(ctx, ref, marker) {
   const input = ctx.optional(ref)
   if (!input) return []
-  const out = []
-  let fence
-  for (const [idx, line] of input.split(/\r?\n/).entries()) {
-    const ticks = line.match(/^\s*(\x60{3,}|~{3,})/)
-    if (ticks) { if (!fence) fence = ticks[1]; else if (ticks[1][0] === fence[0] && ticks[1].length >= fence.length) fence = null; continue }
-    if (fence) continue
-    const fact = markdownFact(ctx, ref, marker, line, idx + 1)
-    if (fact) out.push(fact)
+  const prefix = new RegExp('^ {0,3}<!--[ \\t]*' + marker + '(?=[: \\t]|-->|$)')
+  return [...visibleMarkdownLines(input.split(/\r?\n/))].filter(([,line]) => prefix.test(line))
+    .map(([index,text]) => ({text,source:{path:ref,line:index+1}}))
+}
+
+function pageMarkdownFact(ctx, ref, line, number, warnMalformed) {
+  const fact = markdownFact(ctx, ref, 'ui-page', line, number, warnMalformed)
+  if ((fact && own(fact, 'rules')) || (!fact && /"rules"\s*:/.test(line))) {
+    const source = {path:ref,line:number}
+    ctx.ruleDeclarations.push({fact, source})
   }
-  return out
+  return fact
+}
+
+export function pageRuleDeclarations(ctx) {
+  const facts = pageFacts(ctx)
+  return ctx.ruleDeclarations.map(({fact,source}) => ({
+    fact, source, unique: !!fact && facts.get(fact.id)?.fact?.source === fact.source,
+  }))
+}
+
+export function ruleRoutePages(ctx) {
+  return new Map(pageRows(ctx).filter(page => page.path && page.routeStatus === 'static-route' &&
+    !ctx.ruleAmbiguousRoutes.has(page.id) &&
+    !ctx.pageSourceConflicts.some(conflict => conflict.page === page.id)).map(page => [page.id,page]))
+}
+
+export function markdownFacts(ctx, ref, marker) {
+  return markdownMarkers(ctx, ref, marker).map(({text,source}) =>
+    marker === 'ui-page' ? pageMarkdownFact(ctx, ref, text, source.line, false) :
+      markdownFact(ctx, ref, marker, text, source.line)).filter(Boolean)
 }
 
 function uiDesignFacts(ctx, ref) {
   const input = ctx.optional(ref)
   if (!input) return []
   const lines = input.split(/\r?\n/), rows = []
-  let chapter = null, fence = null, inComment = false
+  let chapter = null
   const finish = end => {
     if (!chapter?.declarations.length) return
     const [{fact, inIntro}] = chapter.declarations
@@ -337,21 +415,7 @@ function uiDesignFacts(ctx, ref) {
       source:{path:ref,line:chapter.line}, title:chapter.title, bodyStart:fact.source.line, sections:chapter.sections, end,
     }})
   }
-  for (const [i, line] of lines.entries()) {
-    if (inComment) {
-      if (line.includes('-->')) inComment = false
-      continue
-    }
-    if (fence) {
-      const close = line.match(/^ {0,3}(\x60{3,}|~{3,})[ \t]*$/)
-      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null
-      continue
-    }
-    const open = line.match(/^ {0,3}(\x60{3,}|~{3,})(.*)$/)
-    if (open && (open[1][0] === '~' || !open[2].includes('\x60'))) {
-      fence = open[1]
-      continue
-    }
+  for (const [i, line] of visibleMarkdownLines(lines)) {
     const heading = line.match(/^ {0,3}(#{1,6})(?:[ \t]+|$)(.*)$/)
     if (heading) {
       const level = heading[1].length
@@ -365,20 +429,21 @@ function uiDesignFacts(ctx, ref) {
       }
     }
     if (/^ {0,3}<!--[ \t]*ui-page(?=[: \t]|$)/.test(line)) {
-      const fact = markdownFact(ctx, ref, 'ui-page', line, i + 1, true)
+      const fact = pageMarkdownFact(ctx, ref, line, i + 1, true)
       if (chapter) chapter.declarations.push({fact, inIntro:chapter.inIntro})
       else {
         ctx.warn('invalid-page-section', ref, '第 ' + (i + 1) + ' 行 ui-page 未归入二级页面章节')
         if (fact) rows.push({fact, design:null})
       }
     }
-    if (/^ {0,3}<!--/.test(line) && !line.includes('-->')) inComment = true
   }
   finish(lines.length)
   return rows
 }
 
 function pageFacts(ctx) {
+  if (ctx.pageFacts) return ctx.pageFacts
+  ctx.ruleDeclarations = []
   const files = new Map()
   for (const f of ctx.index.features ?? []) {
     if (f.path) files.set(f.path, {feature:f.id, dedicated:false})
@@ -397,7 +462,7 @@ function pageFacts(ctx) {
         fact:prior || (dedicated && !design) ? null : {...fact,feature,design}})
     }
   }
-  return facts
+  return ctx.pageFacts = facts
 }
 
 function packageTools(ctx, from) {
@@ -695,10 +760,12 @@ function pageRows(ctx) {
   if (ctx.pages) return ctx.pages
   const metadata = pageFacts(ctx), discovered = new Map()
   ctx.pageSourceConflicts = []
+  ctx.ruleAmbiguousRoutes = new Set()
   const routeSources = Array.isArray(ctx.ui.routeSources) ? ctx.ui.routeSources : []
   if (!routeSources.length) ctx.warn('no-route-source', null, '索引没有定位路由源码；目录以已登记的页面概要为准')
   for (const source of routeSources) for (const page of vueRoutePages(ctx, source)) {
     const old = discovered.get(page.id)
+    if (old) ctx.ruleAmbiguousRoutes.add(page.id)
     if (old && (old.path !== page.path || old.route !== page.route)) {
       ctx.warn('ambiguous-route', source, '页面标识对应多个路由：' + page.id)
       discovered.set(page.id, {...old, path: null, evidence: null, role: null, ambiguous: true})
@@ -747,6 +814,7 @@ function pageRows(ctx) {
       acceptanceStatus: declared.length ? 'recorded-unverified' : 'unknown',
       featureIds, declared, layouts:page.layouts||[], source: fact?.source || page.evidence || null, routeSource: page.evidence,
       dedicated:entry?.dedicated, design:fact?.design,
+      ...(fact && own(fact, 'rules') ? {rules:fact.rules, ruleSource:fact.source} : {}),
     })
   }
   return ctx.pages = sortBy(result)
@@ -947,7 +1015,7 @@ function uiPageSections(ctx, design, limit) {
 export function pageDetails(ctx, id, {limit = 20} = {}) {
   const page = pageRows(ctx).find(p => p.id === id)
   if (!page) throw new ResourceError('not-found','未定位到指定页面：' + id)
-  const {declared,layouts,dedicated,design,...details} = page
+  const {declared,layouts,dedicated,design,rules,ruleSource,...details} = page
   const components = page.path ? componentRows(ctx).filter(c => !deprecated(c)) : []
   const evidence = page.path ? vueTemplateEvidence(ctx,page.path) : null
   const used = []
@@ -963,7 +1031,8 @@ export function pageDetails(ctx, id, {limit = 20} = {}) {
   used.sort((a,b) => (a.match.status === 'static-template-use' ? 0 : 1) - (b.match.status === 'static-template-use' ? 0 : 1) || compare(a.id,b.id))
   const featureResources = (ctx.index.features || []).filter(f => f.path && page.featureIds.includes(f.id)).map(f=>({id:f.id,path:f.path}))
   const acceptance = pageAcceptance(ctx,page)
-  return {...details, acceptanceStatus:acceptance.status, acceptanceBasis:acceptance.basis,
+  return {...details, ...(Array.isArray(rules) ? {rules:rules.map(rule => ({...rule,source:ruleSource}))} : {}),
+    acceptanceStatus:acceptance.status, acceptanceBasis:acceptance.basis,
     layoutSource:page.source, routeLayouts:layouts.slice(0,limit), omittedRouteLayouts:Math.max(0,layouts.length-limit),
     ...(dedicated ? uiPageSections(ctx,design,limit) : {designSections:legacyPageDesignSections(ctx,page,featureResources.slice(0,limit),Math.min(limit,6))}),
     componentEvidence:evidence?'static-vue-template':dedicated&&!page.path?'unknown':'declared-only',

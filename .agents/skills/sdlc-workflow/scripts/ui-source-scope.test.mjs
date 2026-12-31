@@ -73,10 +73,10 @@ function designFixture(feature = 'auth') {
   const reportPath = designArchivePath(feature), report = readRepo(reportPath), current = readRepo(design);
   const before = current.subarray(0, 20752), source = JSON.parse(report.toString('utf8')).sources.find(s => s.path === design);
   return { manifest, archived: true, reportPath, report, source, current, before,
-    historical: ref => ref === design ? before : report };
+    historical: (ref, revision) => ref !== design ? report : revision ? current.subarray(0, 85507) : before };
 }
 
-test('only the one approved design catalog suffix with the frozen original prefix covers eight reports', () => {
+test('冻结的原文、Token 附录和精确的规则元数据只适用于原八份报告', () => {
   for (const feature of designArchiveNames) assert.equal(validateHistoricToolSource(designFixture(feature)), true, feature);
 });
 
@@ -87,9 +87,15 @@ test('no change to original design or exact appendix, and no missing appendix pi
   for (const current of [beforeEdit, suffixEdit, f.current.subarray(0, -1), Buffer.concat([f.current, Buffer.from('\n')])]) {
     assert.equal(validateHistoricToolSource({ ...f, current }), false);
   }
+  const changedRule = Buffer.from(f.current); changedRule[85550] ^= 1;
+  assert.equal(validateHistoricToolSource({ ...f, current: changedRule }), false);
+  assert.equal(validateHistoricToolSource({ ...f, historical: (ref, revision) =>
+    revision ? Buffer.from('wrong Git prefix') : f.historical(ref) }), false);
   const decl = f.manifest.sources[design];
   const altered = changes => ({ ...f.manifest, sources: { ...f.manifest.sources, [design]: { ...decl, ...changes } } });
-  assert.equal(validateHistoricToolSource({ ...f, manifest: altered({appendixSha256: undefined}) }), false);
+  for (const key of ['ruleBaseline','ruleAppendixSha256','ruleAppendixBytes','appendixSha256']) {
+    assert.equal(validateHistoricToolSource({ ...f, manifest: altered({[key]: undefined}) }), false);
+  }
   assert.equal(validateHistoricToolSource({ ...f, manifest: altered({appendixSha256: '0'.repeat(64)}) }), false);
   assert.equal(validateHistoricToolSource({ ...f, manifest: altered({appendixBytes: decl.appendixBytes - 1}) }), false);
   assert.equal(validateHistoricToolSource({ ...f, manifest: { ...f.manifest, baseline: 'f'.repeat(40) } }), false);

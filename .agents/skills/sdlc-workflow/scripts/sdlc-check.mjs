@@ -15,6 +15,7 @@ import path from 'node:path';
 import { checkUi } from './ui-check.mjs';
 import { readDesignIndex, under } from './design-index.mjs';
 import { taskTypes, designGaps, deliveryGaps } from './delivery-check.mjs';
+import { checkUIRules } from './ui-rule-check.mjs';
 import { checkResourceConsistency } from './resource-consistency-check.mjs';
 
 const STAGE_ORDER = ['init', 'research', 'requirements', 'architecture', 'ui', 'build'];
@@ -73,6 +74,7 @@ function printHelp() {
   - UI 设计体系、全局规范与人工验收（旧版证据只读）
   - 每功能唯一详细设计、历史可追溯、功能索引无遗漏
   - 资源一致性：UI 设计登记、无 UI 声明、页面静态路由源码
+  - 已声明的 UI 规则及源码范围
 `);
 }
 
@@ -689,7 +691,7 @@ function printResults(runResult, json, summary) {
   process.exitCode = gaps.length > 0 ? 1 : 0;
 }
 
-function main() {
+async function main() {
   if (Number(process.versions.node.split('.')[0]) < 18) {
     console.error(`sdlc-check 需要 Node.js >= 18，当前 ${process.version}`);
     process.exitCode = 2;
@@ -707,6 +709,19 @@ function main() {
       ? { base: root, results: checkUi(root, { strict: true }) }
       : run(root);
     if (!args.uiOnly) result.results.push(...checkUi(root, { strict: true }));
+    if (exists(path.join(root, '.BearWhite', 'sdlc-workflow'))) {
+      const uiRules = await checkUIRules(root);
+      for (const [level, entries] of [['GAP', uiRules.issues], ['WARN', uiRules.warnings]]) {
+        for (const issue of entries) {
+          const location = issue.path + (issue.line ? ':' + issue.line : '');
+          const rule = issue.ruleId ? ' [' + issue.ruleId + ']' : '';
+          result.results.push({ level, msg: 'UI 规则：' + location + rule + ' ' + issue.message });
+        }
+      }
+      if (uiRules.status === 'ok' && !uiRules.skipped) {
+        result.results.push({ level: 'OK', msg: 'UI 规则：定义有效，已校验 ' + uiRules.checked + ' 个页面规则范围' });
+      }
+    }
     printResults(result, args.json, args.summary);
   } catch (error) {
     console.error(`sdlc-check: ${error.message}`);

@@ -6,5 +6,5 @@
 
 - 任务选择、协议入口：[使用说明](SKILL.md)。
 - [既有项目接入、功能文档与资源索引](references/artifact-contracts.md)。
-- [界面设计和页面检索](commands/sdlc-ui.md)，适用时使用[功能 UI 设计模板](assets/templates/UI设计.md)。
+- [界面设计、页面检索和开发衔接](commands/sdlc-ui.md)，适用时使用[功能 UI 设计模板](assets/templates/UI设计.md)。已声明的 [UI 规则](references/ui-engineering/ui-validation.md)随原 SDLC 静态门禁运行。
 - 宿主差异：[host-compatibility.md](references/host-compatibility.md)；画工程图时再看 [diagram-renderers.md](references/diagram-renderers.md)。
