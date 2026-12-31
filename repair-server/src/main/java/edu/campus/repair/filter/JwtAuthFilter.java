@@ -96,14 +96,16 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 writeError(response, BizCode.PASSWORD_CHANGE_REQUIRED, "PASSWORD_CHANGE_REQUIRED: 请先修改初始密码");
                 return;
             }
-            chain.doFilter(request, response);
         } catch (DataAccessException ex) {
             SecurityContextHolder.clearContext();
             writeError(response, BizCode.INTERNAL, "AUTH_STORE_UNAVAILABLE: 认证服务暂不可用");
+            return;
         } catch (JwtAuthenticationException | BizException ex) {
             SecurityContextHolder.clearContext();
             writeError(response, BizCode.UNAUTHORIZED, "TOKEN_INVALID: 登录已失效");
+            return;
         }
+        chain.doFilter(request, response);
     }
 
     /**

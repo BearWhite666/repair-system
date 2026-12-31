@@ -927,121 +927,121 @@ class ProductionEmergencyControllerTest {
                 Integer.class,first)).isEqualTo(1);
     }
 
-    /** 实际受派维修工可以与告警接管人不同；明确危险消除时原子结案，后续提醒停止。 */
+    /** 只允许原维修人完工，旧险情版本或选择不改变本次关闭的业务含义。 */
     @Test
-    void confirmedHazardClosesOnlyForActualAssigneeAndCurrentVersion() throws Exception {
+    void confirmedHazardClosesWithRepairAndRetainsVerificationHistory() throws Exception {
         readyWorker();
         roster("07:00","09:00",201,203);
         mockHazard();
         long id=submit("A","E1","合成险情"); poller.runRoutes(); delivery.runBatch();
         long ticket=ticket(id);
         assertThat(taskState(ticket)).isEqualTo("ASSIGNED");
-        var old=completion(ticket,id,true);
+        service.decide(user(101,"ADMIN"),id,"review",new Decision(version(id),"HAZARD","原核查记录",null));
+        var old=new LinkedHashMap<>(completion(ticket,id,true));
+        old.put("repairNote","维修已完成");
+        old.put("photoIds",List.of());
         complete(ticket,201,"WORKER",old).andExpect(status().isForbidden());
-        submit("B","E1","新增现场风险");
-        complete(ticket,202,"WORKER",old).andExpect(status().isConflict());
+        submit("B","E1","补充现场信息");
+        assertThat(taskVersion(ticket)).isEqualTo(old.get("version"));
+        assertThat(version(id)).isNotEqualTo(old.get("caseVersion"));
+        var staleTask=new LinkedHashMap<>(old);
+        staleTask.put("version",taskVersion(ticket)-1);
+        complete(ticket,202,"WORKER",staleTask).andExpect(status().isConflict());
+        var invalidNote=new LinkedHashMap<>(old);
+        invalidNote.put("repairNote","x".repeat(501));
+        complete(ticket,202,"WORKER",invalidNote).andExpect(status().isBadRequest());
         assertThat(taskState(ticket)).isEqualTo("ASSIGNED");
-        complete(ticket,202,"WORKER",Map.of("version",taskVersion(ticket),"repairNote","","photoIds",List.of()))
-                .andExpect(status().isBadRequest());
-        assertThat(taskState(ticket)).isEqualTo("ASSIGNED");
-        var fresh=new LinkedHashMap<>(completion(ticket,id,true));
-        fresh.put("repairNote","现场危险已消除");
-        fresh.put("photoIds",List.of());
+        assertThat(phase(id)).isEqualTo("ALERT");
         mvc.perform(get("/api/worker/tasks").with(as(202,"WORKER"))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.result.items[0].emergencyCaseId").value(Long.toString(id)))
                 .andExpect(jsonPath("$.data.result.items[0].emergencyPhase").value("ALERT"));
-        complete(ticket,202,"WORKER",fresh).andExpect(status().isOk())
+        complete(ticket,202,"WORKER",old).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.emergencyPhase").value("NONE"));
-        complete(ticket,202,"WORKER",fresh).andExpect(status().isOk());
-        assertThat(taskState(ticket)).isEqualTo("PENDING_CONFIRM");
-        assertThat(phase(id)).isEqualTo("RESOLVED");
-        assertThat(state(id)).isEqualTo("CLOSED");
-        assertThat(db.queryForObject("SELECT active_ticket FROM emergency_case WHERE id=?",Long.class,id)).isNull();
-        assertThat(db.queryForObject("SELECT active_key FROM emergency_case WHERE id=?",String.class,id)).isNull();
-        assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_log WHERE case_id=? AND action='REPAIR_RESOLVE' AND actor=202",
+        complete(ticket,202,"WORKER",old).andExpect(status().isOk());
+        var changed=new LinkedHashMap<>(old);
+        changed.put("repairNote","不能修改既有维修记录");
+        complete(ticket,202,"WORKER",changed).andExpect(status().isConflict());
+        assertRepairClosed(ticket,id);
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_log WHERE case_id=? AND action='CONFIRM'",
                 Integer.class,id)).isEqualTo(1);
-        service.advanceDuty(id);
-        assertThat(db.queryForObject("SELECT COUNT(*) FROM dispatch_event WHERE emergency_case_id=? AND state='READY'",
-                Integer.class,id)).isZero();
         assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_report WHERE case_id=?",Integer.class,id)).isEqualTo(2);
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(101,"ADMIN"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.incident.phase").value("CLOSED_BY_REPAIR"))
+                .andExpect(jsonPath("$.data.incident.dutyState").value("CLOSED"))
+                .andExpect(jsonPath("$.data.incident.confirmed").value(false))
+                .andExpect(jsonPath("$.data.incident.actions.length()").value(0))
+                .andExpect(jsonPath("$.data.history[0].action").value("CLOSE_WITH_REPAIR"));
     }
 
-    /** 未消除时保留同一工单、同一告警，可继续补报并由授权人员后续解除。 */
+    /** 完工关闭只记录业务原因，不增加人工核实；自动确认与评价期限保持原规则。 */
     @Test
-    void unclearedHazardRemainsLinkedAfterRepair() throws Exception {
+    void unverifiedAlertClosesRegardlessOfLegacyFlagAndAutomaticAcceptanceStillWorks() throws Exception {
         readyWorker(); mockHazard(); roster("07:00","09:00",201,202);
         long id=submit("A","E1","合成险情"); poller.runRoutes(); delivery.runBatch();
         long ticket=ticket(id);
         service.decide(user(201,"WORKER"),id,"claim",new Decision(version(id),null,null,null));
+        var dutySnapshot=db.queryForMap("""
+                SELECT primary_id,backup_id,shift_id,shift_version,shift_start FROM emergency_case WHERE id=?
+                """,id);
+        assertThat(dutySnapshot.values()).doesNotContainNull();
         var original=new LinkedHashMap<>(completion(ticket,id,false));
-        original.put("repairNote","修理完成但险情继续跟踪");
+        original.put("repairNote","维修记录");
         original.put("photoIds",List.of());
         complete(ticket,202,"WORKER",original).andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.emergencyPhase").value("ALERT"));
-        complete(ticket,202,"WORKER",original).andExpect(status().isOk());
-        var newChoice=new LinkedHashMap<>(original); newChoice.put("dangerCleared",true);
-        complete(ticket,202,"WORKER",newChoice).andExpect(status().isConflict());
-        assertThat(taskState(ticket)).isEqualTo("PENDING_CONFIRM");
-        assertThat(db.queryForObject("SELECT active_ticket FROM emergency_case WHERE id=?",Long.class,id)).isEqualTo(ticket);
-        assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_log WHERE case_id=? AND action='REPAIR_FOLLOWUP'",
-                Integer.class,id)).isEqualTo(1);
-        mvc.perform(get("/api/tickets/{id}",ticket).with(as(301,"REPORTER"))).andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.emergencyPhase").value("ALERT"))
-                .andExpect(jsonPath("$.data.emergencyCaseId").doesNotExist());
-        mvc.perform(get("/api/worker/tasks").with(as(202,"WORKER"))).andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.result.items[0].emergencyPhase").value("ALERT"));
-        var openCase = db.queryForMap("SELECT * FROM emergency_case WHERE id=?",id);
-        var originalNotices = db.queryForList("SELECT * FROM dispatch_event WHERE event_type LIKE 'EMERGENCY%'");
-        int originalDispatches = db.queryForObject("SELECT COUNT(*) FROM dispatch_record", Integer.class);
+                .andExpect(jsonPath("$.data.emergencyPhase").value("NONE"));
+        var replay=new LinkedHashMap<>(original); replay.put("dangerCleared",true);
+        complete(ticket,202,"WORKER",replay).andExpect(status().isOk());
+        assertRepairClosed(ticket,id);
+        assertThat(db.queryForMap("""
+                SELECT primary_id,backup_id,shift_id,shift_version,shift_start FROM emergency_case WHERE id=?
+                """,id)).isEqualTo(dutySnapshot);
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_log WHERE case_id=? AND action='CONFIRM'",
+                Integer.class,id)).isZero();
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isForbidden());
+        mvc.perform(get(ADMIN).with(as(101,"ADMIN"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(0));
+        mvc.perform(get("/api/worker/me/emergencies").with(as(201,"WORKER"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(0));
+        var closedCase=db.queryForMap("SELECT * FROM emergency_case WHERE id=?",id);
+        var notices=db.queryForList("SELECT * FROM dispatch_event WHERE emergency_case_id=?",id);
         time.advance(360L * 60 * 60);
         assertThat(acceptance.confirmExpired()).isEqualTo(1);
         assertThat(acceptance.confirmExpired()).isZero();
         assertThat(taskState(ticket)).isEqualTo("COMPLETED");
-        assertThat(db.queryForMap("SELECT * FROM emergency_case WHERE id=?",id)).isEqualTo(openCase);
-        assertThat(db.queryForList("SELECT * FROM dispatch_event WHERE event_type LIKE 'EMERGENCY%'"))
-                .containsExactlyInAnyOrderElementsOf(originalNotices);
-        mvc.perform(get("/api/tickets?scope=mine&bucket=active").with(as(301,"REPORTER")))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.result.items[0].id").value(Long.toString(ticket)))
-                .andExpect(jsonPath("$.data.result.items[0].status").value("COMPLETED"))
-                .andExpect(jsonPath("$.data.result.items[0].pendingReview").value(true))
-                .andExpect(jsonPath("$.data.result.items[0].emergencyPhase").value("ALERT"));
+        assertThat(db.queryForMap("SELECT * FROM emergency_case WHERE id=?",id)).isEqualTo(closedCase);
+        assertThat(db.queryForList("SELECT * FROM dispatch_event WHERE emergency_case_id=?",id))
+                .containsExactlyInAnyOrderElementsOf(notices);
         mvc.perform(get("/api/tickets?scope=mine&bucket=active&status=PENDING_REVIEW").with(as(301,"REPORTER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.result.items[0].id").value(Long.toString(ticket)))
-                .andExpect(jsonPath("$.data.result.items[0].pendingReview").value(true));
-        mvc.perform(get("/api/tickets?scope=mine&bucket=history").with(as(301,"REPORTER")))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(0));
-        mvc.perform(get("/api/worker/tasks?bucket=history").with(as(202,"WORKER")))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.result.items[0].id").value(Long.toString(ticket)))
-                .andExpect(jsonPath("$.data.result.items[0].emergencyPhase").value("ALERT"));
-        mvc.perform(get(ADMIN + "/{id}",id).with(as(201,"WORKER"))).andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.incident.phase").value("ALERT"))
-                .andExpect(jsonPath("$.data.ticket.status").value("COMPLETED"));
+                .andExpect(jsonPath("$.data.result.items[0].pendingReview").value(true))
+                .andExpect(jsonPath("$.data.result.items[0].emergencyPhase").doesNotExist());
         time.advance(72L * 60 * 60);
         mvc.perform(get("/api/tickets?scope=mine&bucket=active").with(as(301,"REPORTER")))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(0));
         mvc.perform(get("/api/tickets?scope=mine&bucket=history").with(as(301,"REPORTER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.result.items[0].id").value(Long.toString(ticket)))
-                .andExpect(jsonPath("$.data.result.items[0].status").value("COMPLETED"))
-                .andExpect(jsonPath("$.data.result.items[0].pendingReview").value(false))
-                .andExpect(jsonPath("$.data.result.items[0].emergencyPhase").value("ALERT"));
-        assertThat(db.queryForMap("SELECT * FROM emergency_case WHERE id=?",id)).isEqualTo(openCase);
-        assertThat(db.queryForList("SELECT * FROM dispatch_event WHERE event_type LIKE 'EMERGENCY%'"))
-                .containsExactlyInAnyOrderElementsOf(originalNotices);
-        mvc.perform(post(API).with(as(301,"REPORTER")).header("Idempotency-Key","B").contentType(MediaType.APPLICATION_JSON)
-                .content(json.writeValueAsBytes(Map.of("urgentConfirmed",true,"eventKey","E1","ticketId",Long.toString(ticket),
-                        "description","危险仍存在")))).andExpect(status().isAccepted())
-                .andExpect(jsonPath("$.data.id").value(Long.toString(id)));
-        assertThat(db.queryForObject("SELECT COUNT(*) FROM ticket",Integer.class)).isEqualTo(1);
-        assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_case",Integer.class)).isEqualTo(1);
-        service.decide(user(201,"WORKER"),id,"review",new Decision(version(id),"RESOLVED","独立确认危险消除",null));
-        assertThat(taskState(ticket)).isEqualTo("COMPLETED");
-        assertThat(phase(id)).isEqualTo("RESOLVED");
-        delivery.runBatch();
-        assertThat(db.queryForObject("SELECT COUNT(*) FROM dispatch_record",Integer.class)).isEqualTo(originalDispatches);
+                .andExpect(jsonPath("$.data.result.items[0].pendingReview").value(false));
+    }
+
+    /** 同次完工终止活跃键与租约、不新增虚假核查/解除历史。 */
+    private void assertRepairClosed(long ticket,long id) {
+        assertThat(taskState(ticket)).isEqualTo("PENDING_CONFIRM");
+        assertThat(phase(id)).isEqualTo("CLOSED_BY_REPAIR");
+        assertThat(state(id)).isEqualTo("CLOSED");
+        assertThat(db.queryForObject("""
+                SELECT COUNT(*) FROM emergency_case WHERE id=? AND active_ticket IS NULL AND active_key IS NULL
+                AND owner_id IS NULL AND claimed_by IS NULL
+                AND deadline IS NULL AND reminder_at IS NULL AND route_claim_token IS NULL AND route_lease_until IS NULL
+                """,Integer.class,id)).isEqualTo(1);
+        assertThat(db.queryForObject("""
+                SELECT COUNT(*) FROM emergency_log WHERE case_id=? AND action='CLOSE_WITH_REPAIR' AND actor=202
+                """,Integer.class,id)).isEqualTo(1);
+        assertThat(db.queryForObject("""
+                SELECT COUNT(*) FROM dispatch_event WHERE emergency_case_id=?
+                AND state IN ('READY','CLAIMED','PUBLISHED','FAILED')
+                """,Integer.class,id)).isZero();
     }
 
     private long escalateExisting(long ticket,String key) throws Exception {
@@ -1052,27 +1052,56 @@ class ProductionEmergencyControllerTest {
         return json.readTree(result).at("/data/id").asLong();
     }
 
-    /** 未核查阶段永不自动关闭；未提供新版字段的请求也不能静默关掉任何已确认告警。 */
+    /** 完工同样结束路由与待核查事件；旧模型回调不能重新开启事件。 */
     @Test
-    void routingReviewAndLegacyOptionsNeverCloseIncidents() throws Exception {
+    void routingAndReviewCloseWithRepairAndLateCallbacksDoNotReviveThem() throws Exception {
         readyWorker();
-        long first=ordinary("已经派单"), second=ordinary("第二张工单"), third=ordinary("第三张工单");
+        long first=ordinary("已经派单"), second=ordinary("第二张工单");
         delivery.runBatch();
         long routing=escalateExisting(first,"E1");
-        complete(first,202,"WORKER",completion(first,routing,true)).andExpect(status().isConflict());
+        var lease=service.claimRoute(routing);
+        assertThat(lease).isNotNull();
         complete(first,202,"WORKER",Map.of("version",taskVersion(first))).andExpect(status().isOk());
-        assertThat(phase(routing)).isEqualTo("ROUTING");
+        assertRepairClosed(first,routing);
+        service.consume(lease,new Result("HAZARD","迟到结果"));
+        service.expireRoute(routing);
+        assertThat(service.claimRoute(routing)).isNull();
+        assertRepairClosed(first,routing);
         delivery.runBatch();
         long review=escalateExisting(second,"E2"); poller.runRoutes();
         assertThat(phase(review)).isEqualTo("REVIEW");
         complete(second,202,"WORKER",Map.of("version",taskVersion(second))).andExpect(status().isOk());
-        assertThat(phase(review)).isEqualTo("REVIEW");
+        assertRepairClosed(second,review);
+        service.advanceDuty(review);
+        assertRepairClosed(second,review);
+    }
+
+    /** 原请求仍可只读重放；完工后不收新补充，报修人打回后开启新的险情轮次。 */
+    @Test
+    void reworkAllowsNewIncidentWithoutReopeningHistory() throws Exception {
+        readyWorker();
+        long ticket=ordinary("已派维修");
         delivery.runBatch();
-        mockHazard();
-        long alert=escalateExisting(third,"E3"); poller.runRoutes();
-        assertThat(phase(alert)).isEqualTo("ALERT");
-        complete(third,202,"WORKER",Map.of("version",taskVersion(third))).andExpect(status().isOk());
-        assertThat(phase(alert)).isEqualTo("ALERT");
+        long id=escalateExisting(ticket,"E1");
+        complete(ticket,202,"WORKER",Map.of("version",taskVersion(ticket))).andExpect(status().isOk());
+        assertRepairClosed(ticket,id);
+        assertThat(escalateExisting(ticket,"E1")).isEqualTo(id);
+        mvc.perform(post(API).with(as(301,"REPORTER")).header("Idempotency-Key","E2")
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(Map.of(
+                        "urgentConfirmed",true,"eventKey","E1","ticketId",Long.toString(ticket),
+                        "description","完工后提交补充")))).andExpect(status().isForbidden());
+        mvc.perform(multipart("/api/emergencies/tickets/{ticketId}/photos",ticket)
+                .file(new MockMultipartFile("file","repair.png","image/png",PNG))
+                .with(as(301,"REPORTER"))).andExpect(status().isForbidden());
+        mvc.perform(post("/api/tickets/{id}/rework",ticket).with(as(301,"REPORTER"))
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(Map.of(
+                        "version",taskVersion(ticket),"reason","报修人要求返工","photoIds",List.of()))))
+                .andExpect(status().isOk());
+        assertThat(taskState(ticket)).isEqualTo("PROCESSING");
+        long next=escalateExisting(ticket,"E3");
+        assertThat(next).isNotEqualTo(id);
+        assertThat(phase(next)).isEqualTo("ROUTING");
+        assertThat(phase(id)).isEqualTo("CLOSED_BY_REPAIR");
     }
 
     /** 并发重复完成只产生一条维修/险情审计；模拟告警不会被正式完成路径关闭。 */
@@ -1093,7 +1122,7 @@ class ProductionEmergencyControllerTest {
             assertThat(List.of(a.get(10,java.util.concurrent.TimeUnit.SECONDS),b.get(10,java.util.concurrent.TimeUnit.SECONDS)))
                     .containsOnly(200);
         } finally {pool.shutdownNow();}
-        assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_log WHERE case_id=? AND action='REPAIR_RESOLVE'",
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_log WHERE case_id=? AND action='CLOSE_WITH_REPAIR'",
                 Integer.class,id)).isEqualTo(1);
         assertThat(db.queryForObject("SELECT COUNT(*) FROM ticket_log WHERE ticket_id=? AND action='REPAIR_COMPLETED'",
                 Integer.class,ticket)).isEqualTo(1);
@@ -1129,9 +1158,13 @@ class ProductionEmergencyControllerTest {
             assertThat(finished).isIn(200,409);
             assertThat(registered).isIn(202,403);
             if (registered == 202) {
-                assertThat(db.queryForObject("SELECT phase FROM emergency_case WHERE active_ticket=?",String.class,ticket))
-                        .isEqualTo("ROUTING");
-                assertThat(taskState(ticket)).isIn("ASSIGNED","PENDING_CONFIRM");
+                long incident=db.queryForObject("SELECT id FROM emergency_case WHERE ticket_id=?",Long.class,ticket);
+                if (finished == 409) {
+                    assertThat(taskState(ticket)).isEqualTo("ASSIGNED");
+                    assertThat(phase(incident)).isEqualTo("ROUTING");
+                    complete(ticket,202,"WORKER",request).andExpect(status().isOk());
+                }
+                assertRepairClosed(ticket,incident);
             } else {
                 assertThat(finished).isEqualTo(200);
                 assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_case WHERE ticket_id=?",Integer.class,ticket))

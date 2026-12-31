@@ -37,6 +37,11 @@ import timer from '@iconify-icons/ph/timer'
 import tray from '@iconify-icons/ph/tray'
 import trash from '@iconify-icons/ph/trash'
 import uploadSimple from '@iconify-icons/ph/upload-simple'
+import chatCircleText from '@iconify-icons/ph/chat-circle-text'
+import copy from '@iconify-icons/ph/copy'
+import fadersHorizontal from '@iconify-icons/ph/faders-horizontal'
+import hash from '@iconify-icons/ph/hash'
+import user from '@iconify-icons/ph/user'
 import userCircle from '@iconify-icons/ph/user-circle'
 import userPlus from '@iconify-icons/ph/user-plus'
 import users from '@iconify-icons/ph/users'
@@ -96,6 +101,11 @@ const icons = {
   tray,
   trash,
   'upload-simple': uploadSimple,
+  'chat-circle-text': chatCircleText,
+  copy,
+  'faders-horizontal': fadersHorizontal,
+  hash,
+  user,
   'user-circle': userCircle,
   'user-plus': userPlus,
   users,

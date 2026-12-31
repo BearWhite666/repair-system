@@ -202,3 +202,18 @@ test('historical baseline is immutable, a classified incremental feature is acce
   const deleted=structuredClone(matrix);deleted.cases.shift()
   assert.match(validateInventory(deleted,listed.slice(1),read).join('\n'),/Missing historical baseline/)
 })
+
+test("V21 更名只能凭原始 Git 行、旧断言及真实一对一风险替换记录保留历史身份", () => {
+  assert.equal(matrix.replacements.length, 3);
+  for (const link of matrix.replacements) {
+    assert.match(errorsAfter(c => { c.replacements = c.replacements.filter(x => x.historicalId !== link.historicalId) }),
+      /Missing historical baseline instance/);
+    assert.match(errorsAfter(c => { c.replacements.find(x => x.historicalId === link.historicalId).original.risk = "rewritten" }),
+      /Invalid historical test replacement/);
+    assert.match(errorsAfter(c => { c.cases.find(x => x.id === link.replacementId).historicalAssertions.anchorsSha256 = "0".repeat(64) }),
+      /Historical assertion or risk evidence changed/);
+  }
+  assert.match(errorsAfter(c => { c.replacements.push(c.replacements[0]) }), /Invalid historical test replacement/);
+  assert.match(errorsAfter(c => { delete c.sourceRevisions["repair-web/e2e/notification.spec.ts"] }),
+    /lacks revision evidence/);
+});

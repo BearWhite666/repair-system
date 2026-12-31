@@ -156,7 +156,13 @@ class UserAdminControllerTest {
                         .content("{\"version\":" + current + ",\"status\":\"DISABLED\"}"))
                 .andExpect(status().isNoContent());
         assertThat(users.eligibleWorkers()).doesNotContain(userId);
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM audit_log", Long.class)).isEqualTo(5);
+        assertThat(jdbc.queryForList("SELECT action FROM audit_log ORDER BY id", String.class))
+                .containsExactly("USER_CREATE", "USER_CREATE", "USER_CREATE", "LOGIN", "CHANGE_PASSWORD",
+                        "USER_PASSWORD_RESET", "LOGIN", "USER_STATUS_CHANGE");
+        assertThat(jdbc.queryForList("SELECT resource_id FROM audit_log WHERE resource_type='USER_ACCOUNT' "
+                + "AND result='SUCCESS' ORDER BY id", Long.class)).containsExactly(userId, userId, userId);
+        assertThat(jdbc.queryForList("SELECT actor_user_id FROM audit_log WHERE resource_type='USER_ACCOUNT' "
+                + "AND result='SUCCESS' ORDER BY id", Long.class)).containsExactly(userId, userId, userId);
     }
 
     /** Committed rows, duplicate source handling, same-key retry and owner-scoped results. */

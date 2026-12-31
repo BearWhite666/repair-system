@@ -44,6 +44,7 @@ const error = ref(''),
   listReady = ref(false),
   loading = ref(false),
   busy = ref(false)
+const activeIncident = (row: ProductionIncident) => ['ROUTING', 'REVIEW', 'ALERT'].includes(row.phase)
 const canReview = (row: ProductionIncident) =>
   (row.phase === 'REVIEW' || (row.phase === 'ALERT' && !row.confirmed)) && row.actions.includes('review')
 const waiting = (row: ProductionIncident) => row.phase === 'ALERT' && row.confirmed === true
@@ -51,8 +52,8 @@ const reviewRows = computed(() => rows.value.filter(canReview))
 const waitingRows = computed(() => rows.value.filter(waiting))
 const groups = computed(() => [
   { title: '待我核查', rows: reviewRows.value },
-  { title: '其他在办险情', rows: rows.value.filter((row) => !canReview(row) && !waiting(row)) },
-  { title: '等待维修确认', rows: waitingRows.value },
+  { title: '其他在办险情', rows: rows.value.filter((row) => activeIncident(row) && !canReview(row) && !waiting(row)) },
+  { title: '等待维修完成', rows: waitingRows.value },
 ])
 const clock = ref(Date.now())
 let request = 0,
@@ -154,6 +155,8 @@ const actionLabels: Record<string, string> = {
   RESOLVE: '手动解除告警',
   REPAIR_RESOLVE: '维修完成，现场危险已消除',
   REPAIR_FOLLOWUP: '维修完成，险情仍未解除',
+  CLOSE_WITH_REPAIR: '随工单完工关闭',
+  RECONCILE_REPAIR_CLOSED: '随工单完工关闭',
 }
 const records = computed(() => {
   const result = data.value
@@ -174,9 +177,9 @@ const records = computed(() => {
 })
 const choices = {
   NORMAL: ['排除险情', '排除后，工单将按原提交时间进入普通派单队列，并从险情列表移除。'],
-  HAZARD: ['确认险情', '确认后，工单将优先排队，并移至「等待维修确认」。'],
+  HAZARD: ['确认险情', '确认后，工单将优先排队，并移至「等待维修完成」。'],
   CORRECT: ['纠正误判', '撤回尚未执行的优先资格并转人工核查，已派负责人不变。'],
-  RESOLVED: ['手动解除告警', '通常由维修完成时确认。仅在独立确认现场危险已消除时使用，维修状态保持不变。'],
+  RESOLVED: ['手动解除告警', '仅在独立确认现场危险已消除时使用，维修状态保持不变。'],
   HANDOVER: ['明确交接', '将责任交给另一名启用维修工，由对方明确确认接管。'],
 }
 type Choice = keyof typeof choices
@@ -188,7 +191,7 @@ const decisionHint = computed(() => {
   if (!choice) return ''
   if (data.value?.ticket.status && data.value.ticket.status !== 'PENDING') {
     if (choice === 'NORMAL') return '排除后，险情将从列表移除，工单保留当前维修进度。'
-    if (choice === 'HAZARD') return '确认后，险情将移至「等待维修确认」，工单保留当前维修进度。'
+    if (choice === 'HAZARD') return '确认后，险情将移至「等待维修完成」，工单保留当前维修进度。'
   }
   return choices[choice][1]
 })
@@ -223,7 +226,7 @@ function remaining(row: ProductionIncident) {
   )
 }
 function repairStatus(status?: string | null, jobState?: string | null) {
-  if (status === 'PENDING_CONFIRM' || status === 'COMPLETED') return '维修已完成，待确认现场安全'
+  if (status === 'PENDING_CONFIRM' || status === 'COMPLETED') return '维修已完成'
   if (status === 'PROCESSING' || status === 'IN_PROGRESS') return '维修中'
   if (status === 'ASSIGNED') return '已派单'
   if (jobState === 'FAILED') return '派单失败'
@@ -500,7 +503,7 @@ onUnmounted(() => {
             <AdminEmptyState
               v-if="!group.rows.length && listReady"
               :icon="index === 0 ? 'ph:clipboard-text' : 'ph:tray'"
-              :title="index === 0 ? '暂无待核查险情' : '暂无等待维修确认的险情'"
+              :title="index === 0 ? '暂无待核查险情' : '暂无等待维修完成的险情'"
             />
             <p v-else-if="!group.rows.length && loading" class="py-4 text-center text-body text-ink-caption">
               正在加载…
@@ -541,7 +544,13 @@ onUnmounted(() => {
               </h2>
               <span
                 class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-body-sm font-semibold"
-                :class="waiting(current) ? 'bg-success-bg text-success-fg' : 'bg-warning-bg text-warning-fg'"
+                :class="
+                  waiting(current)
+                    ? 'bg-success-bg text-success-fg'
+                    : activeIncident(current)
+                      ? 'bg-warning-bg text-warning-fg'
+                      : 'bg-surface-sunken text-ink-secondary'
+                "
               >
                 <Icon v-if="waiting(current)" icon="ph:check-circle" aria-hidden="true" class="size-5" />
                 {{ verdict(current) }}
@@ -567,7 +576,7 @@ onUnmounted(() => {
 
           <div v-if="waiting(current)" class="mb-4 rounded-xl bg-primary-subtle p-4 lg:mb-5 lg:p-5">
             <h3 class="flex items-center gap-2 text-title font-semibold text-link">
-              <Icon icon="ph:wrench" aria-hidden="true" class="size-6 shrink-0" />等待维修工确认现场安全
+              <Icon icon="ph:wrench" aria-hidden="true" class="size-6 shrink-0" />等待维修完成
             </h3>
             <p class="mt-1 text-body text-ink-secondary">
               <template v-if="data.ticket.assigneeName">维修工 {{ data.ticket.assigneeName }} · </template>
@@ -599,10 +608,9 @@ onUnmounted(() => {
               </li>
               <li class="emergency-step text-ink-secondary">
                 <span class="step-marker border-line-strong bg-surface"></span>
-                确认安全
+                险情关闭
               </li>
             </ol>
-            <p class="text-body text-ink-secondary">核查已完成，等待维修工反馈现场安全情况。</p>
           </div>
           <div v-else class="mb-4 rounded-xl bg-primary-subtle p-4 lg:mb-5 lg:p-5">
             <h3 class="flex flex-wrap items-center gap-2 text-title font-semibold text-link">
@@ -619,6 +627,7 @@ onUnmounted(() => {
 
           <div
             v-if="
+              activeIncident(current) &&
               !workerUnclaimed &&
               (current.actions.includes('claim') ||
                 current.dutyState === 'UNCLAIMED' ||

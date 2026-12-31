@@ -15,6 +15,7 @@ function fixture(t) {
   const registry = currentRegistry.replace(/^\| 名称 \|[^\n]+ \| 分类 \|\n(?:\|[^\n]+\|\n)+/m, table =>
     table.replace(/\|[^|\n]+\|$/gm, '|'))
   fs.writeFileSync(path.join(root, 'docs/ui-assets.md'), registry)
+  fs.copyFileSync('docs/ui-component-candidates.md', path.join(root, 'docs/ui-component-candidates.md'))
   fs.cpSync('repair-web/src', path.join(root, 'repair-web/src'), { recursive: true })
   return root
 }
@@ -26,6 +27,29 @@ test('valid rendering and routing relationships are checked for both sources', t
   assert.ok(report.evidence.some(r => r.asset === 'element-plus:ElButton' && r.page.endsWith('/LoginView.vue')))
   assert.ok(report.evidence.some(r => r.asset === '@iconify/vue:Icon'))
 })
+test('a first-use candidate is checked without declaring it as formal', t => {
+  const root = fixture(t)
+  const part = 'repair-web/src/components/CandidateNotice.vue'
+  const consumer = 'repair-web/src/views/auth/LoginView.vue'
+  const assetTable = path.join(root, 'docs/ui-assets.md')
+  const table = path.join(root, 'docs/ui-component-candidates.md')
+  const originalTable = fs.readFileSync(table, 'utf8')
+  const login = path.join(root, consumer)
+  const originalLogin = fs.readFileSync(login, 'utf8')
+  const entry = '| CandidateNotice | 候选提示 | 反馈 | 短提示 | ' + part
+    + ' | CandidateNotice | template:' + consumer + ' | — |\n'
+  fs.writeFileSync(path.join(root, part), '<template><strong>测试</strong></template>')
+  fs.writeFileSync(table, originalTable.trimEnd() + '\n' + entry)
+  const withImport = originalLogin.replace(/(<script setup[^>]*>)/, "$1\nimport CandidateNotice from '@/components/CandidateNotice.vue'\n")
+  fs.writeFileSync(login, withImport)
+  assert.throws(() => checkReuse(root), /CandidateNotice.*真实模板/)
+  fs.writeFileSync(login, withImport.replace('<template>', '<template><CandidateNotice />'))
+  assert.ok(checkReuse(root).evidence.some(r => r.asset === 'CandidateNotice' && r.page === consumer))
+  assert.doesNotMatch(fs.readFileSync(assetTable, 'utf8'), /CandidateNotice/)
+  fs.writeFileSync(table, originalTable)
+  assert.throws(() => checkReuse(root), /CandidateNotice.*未登记/)
+})
+
 test('an unused import cannot prove component reuse', t => {
   const root = fixture(t)
   const file = path.join(root, 'repair-web/src/views/auth/LoginView.vue')
@@ -287,7 +311,8 @@ test('the frozen archive rejects modified reports, missing evidence, and ignored
 test('schema 2 and asset classifications retain live and frozen reuse checks', t => {
   const f = historicalFixture(t)
   const featureIndex = path.join(f.root, '.BearWhite/sdlc-workflow/feature-index.json')
-  fs.writeFileSync(featureIndex, JSON.stringify({ schemaVersion: 2, features: [], legacyUiBaseline: f.baseline }))
+  fs.writeFileSync(featureIndex, JSON.stringify({ schemaVersion: 2, features: [], legacyUiBaseline: f.baseline,
+    ui: { componentCandidates: 'docs/ui-component-candidates.md' } }))
   assert.throws(() => checkReuse(f.root), /同时存在/)
   fs.unlinkSync(f.index)
 

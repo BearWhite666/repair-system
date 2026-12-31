@@ -6,6 +6,10 @@ import { execFileSync } from 'node:child_process';
 const scopeFile = '.BearWhite/sdlc-workflow/ui/历史证据来源分类.json';
 const npm = 'repair-web/package.json';
 const toolFiles = new Set(['repair-web/playwright.config.ts', 'repair-web/e2e/emergency-browser.mjs', 'scripts/check-ui-reuse.test.mjs']);
+// V21 险情状态机调整涉及的两个历史浏览器用例依赖。只允许与本轮确认的现行测试字节匹配，
+// 不把测试结果替代用户 UI 体验，也不对其他测试或产品源码开放一般例外。
+const revalidatedTestFiles = new Set(['repair-web/e2e/production-emergency.spec.ts', 'repair-web/e2e/notification.spec.ts']);
+
 // 此工具是静态组件登记关系校验，不是浏览器体验源码；现行工程检查仍独立运行。
 const staticCheckerFiles = new Set(['scripts/check-ui-reuse.mjs']);
 const npmTestScripts = new Set(['test:unit', 'test:e2e', 'test:system', 'test:ui', 'test:ui:affected', 'test:ui:all', 'typecheck:system']);
@@ -67,13 +71,14 @@ export function validateHistoricToolSource({
   if (!declaration?.reports?.includes(reportPath) || !hashPattern.test(reportHash ?? '') ||
       digest(report) !== reportHash || declaration.sha256 !== source.sha256 ||
       !hashPattern.test(source.sha256)) return false;
-  const kind = source.path === npm ? 'npm-test-entry' : toolFiles.has(source.path) ? 'test-harness' :
+  const kind = source.path === npm ? 'npm-test-entry' : (toolFiles.has(source.path) || revalidatedTestFiles.has(source.path)) ? 'test-harness' :
     staticCheckerFiles.has(source.path) ? 'static-checker' :
     source.path === designMetadataPath ? designMetadataKind : undefined;
   if (!kind || declaration.kind !== kind) return false;
   const before = historical(source.path);
   if (digest(historical(reportPath)) !== reportHash || digest(before) !== source.sha256) return false;
   if (kind === designMetadataKind) return approvedDesignAppend({manifest, declaration, reportPath, before, current, source, report, historical});
+  if (revalidatedTestFiles.has(source.path)) return kind === 'test-harness' && hashPattern.test(declaration.currentSha256 ?? '') && digest(current) === declaration.currentSha256;
   return kind === 'test-harness' || kind === 'static-checker' ||
     npmRuntimeProjection(before) === npmRuntimeProjection(current);
 }

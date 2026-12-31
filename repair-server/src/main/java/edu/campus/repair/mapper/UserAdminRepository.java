@@ -181,10 +181,9 @@ public class UserAdminRepository {
     public void audit(Actor actor, String action, long id, String before, String after) {
         jdbc.sql("""
                 INSERT INTO audit_log(actor_user_id,action,resource_type,resource_id,result,before_data,after_data,
-                client_ip,user_agent,trace_id) VALUES (:actor,:action,'USER',:id,'SUCCESS',:before,:after,:ip,:ua,:trace)
+                trace_id) VALUES (:actor,:action,'USER',:id,'SUCCESS',:before,:after,:trace)
                 """).param("actor", actor.userId()).param("action", action).param("id", id)
-                .param("before", before).param("after", after).param("ip", actor.ip())
-                .param("ua", actor.userAgent()).param("trace", actor.traceId()).update();
+                .param("before", before).param("after", after).param("trace", actor.traceId()).update();
     }
 
     /** Consult live role and status, not event delivery, for dispatcher eligibility. */

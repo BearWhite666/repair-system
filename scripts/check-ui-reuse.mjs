@@ -4,6 +4,7 @@ import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { featureIndexPath, legacyIndexPath, readProjectIndex } from './project-resource-index.mjs'
+import { registryRows } from '../.agents/skills/sdlc-workflow/scripts/ui-resource-data.mjs'
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(path.join(project, 'repair-web/package.json'))
@@ -13,6 +14,7 @@ const { parse } = vueCompiler
 const vueTemplate = require('@vue/compiler-dom')
 const { parse: parseTemplate } = vueTemplate
 const inventory = 'docs/ui-assets.md'
+const candidateInventory = 'docs/ui-component-candidates.md'
 const routerFile = 'repair-web/src/router/index.ts'
 const frontend = 'repair-web/src/'
 const build = '.BearWhite/sdlc-workflow/build'
@@ -78,6 +80,27 @@ function readInventory(markdown) {
   }
   if (!found || !assets.size) throw Error('缺少 UI 资产登记')
   return assets
+}
+
+/** 将首用候选纳入真实渲染校验；正式规则仍只使用正式资产，不在这里晋升。 */
+function registerCandidates(root, source, assets) {
+  const index = readProjectIndex(root)
+  const legacyCandidate = index?.schemaVersion === 2 ? undefined : candidateInventory
+  const configured = index?.schemaVersion === 2 ? index.ui?.componentCandidates : index?.uiProject?.componentCandidates
+  const candidateFile = configured ?? (legacyCandidate && fs.existsSync(path.resolve(root, legacyCandidate)) ? legacyCandidate : undefined)
+  const columns = ['ID', '名称', '分类', '职责', '源码路径', '定位锚点', '实际使用位置', '规范引用']
+  const files = new Set([...assets.values()].map(asset => asset.file))
+  for (const { row } of registryRows({ read: source }, candidateFile, columns)) {
+    const name = row.ID
+    const file = row['源码路径']
+    const review = row['规范引用']
+    const usage = row['实际使用位置'].split(';').map(value => value.trim()).filter(Boolean)
+    if (!row['名称'] || !row['职责'] || !row['定位锚点'] || !file) throw Error(name + ' 候选组件缺少实现信息')
+    if (assets.has(name) || files.has(file)) throw Error(name + ' 候选组件 ID 或源码与既有登记冲突')
+    if (usage.length !== 1 || !usage[0].startsWith('template:')) throw Error(name + ' 候选组件必须且只登记一处真实模板用处')
+    assets.set(name, { file, usage, review })
+    files.add(file)
+  }
 }
 
 const uiLibraries = new Set(['element-plus', '@iconify/vue'])
@@ -470,6 +493,7 @@ export function checkReuse(root = project) {
   const getRoutes = () => routeIndex ??= routes()
   const markdown = source(inventory)
   const assets = readInventory(markdown)
+  registerCandidates(rootPath, source, assets)
   for (const [name, { file, usage }] of assets) {
     if (!usage.length) continue
     if (!file.startsWith(frontend) || !file.endsWith('.vue')) throw Error(name + ' 必须登记项目内 Vue 组件路径')

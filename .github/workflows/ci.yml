@@ -101,12 +101,6 @@ jobs:
       - name: Enforce design tokens in Vue with Stylelint
         run: node scripts/check-ui-token-styles.mjs
 
-      - name: SDLC checker regression tests # SDLC 检查回归测试（组件复用的检查器）
-        run: node --test .agents/skills/sdlc-workflow/scripts/*.test.mjs scripts/*.test.mjs
-
-      - name: Verify test inventory
-        run: node scripts/check-test-inventory.mjs
-
       - name: Fetch historical UI evidence baseline
         run: |
           if test "$(git rev-parse --is-shallow-repository)" = true; then
@@ -115,6 +109,12 @@ jobs:
           git cat-file -e ec18a540e2160213d4316e65d6d3ab051f1478f6^{commit}
           git cat-file -e 30ea1e64a62ee2f96bbd8d7f018a7e2b2a5ddeed^{commit}
           git merge-base --is-ancestor b9e71c04c9e709edaa92025178407ce184e80036 HEAD
+
+      - name: SDLC checker regression tests # SDLC 检查回归测试（组件复用的检查器）
+        run: node --test .agents/skills/sdlc-workflow/scripts/*.test.mjs scripts/*.test.mjs
+
+      - name: Verify test inventory
+        run: node scripts/check-test-inventory.mjs
 
       - name: Verify shared UI rendering relationships # 检查组件是否复用的脚本
         run: node scripts/check-ui-reuse.mjs

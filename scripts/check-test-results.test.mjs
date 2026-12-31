@@ -47,9 +47,26 @@ test('all integration risk identities and parameterized indexes are required, lo
   }
   assert.throws(()=>verifyJava('integration',reports.slice(1)))
 })
+test('V21 hazard state machine successor methods cannot be replaced by obsolete identities',()=>{
+  const name='edu.campus.repair.controller.ProductionEmergencyControllerTest'
+  const replacements={
+    confirmedHazardClosesWithRepairAndRetainsVerificationHistory:'confirmedHazardClosesOnlyForActualAssigneeAndCurrentVersion',
+    routingAndReviewCloseWithRepairAndLateCallbacksDoNotReviveThem:'routingReviewAndLegacyOptionsNeverCloseIncidents',
+    unverifiedAlertClosesRegardlessOfLegacyFlagAndAutomaticAcceptanceStillWorks:'unclearedHazardRemainsLinkedAfterRepair',
+    reworkAllowsNewIncidentWithoutReopeningHistory:'unrelatedMethod',
+  }
+  const reports=xmlGroup('backend')
+  const idx=reports.findIndex(report=>report.includes('name="'+name+'"'))
+  assert.ok(idx>=0)
+  for(const [current,obsolete] of Object.entries(replacements)){
+    const bad=reports.slice()
+    bad[idx]=xmlSuite(name,contract.backend[name].map(method=>method===current?obsolete:method))
+    assert.throws(()=>verifyJava('backend',bad),new RegExp('Missing required method .*#'+current))
+  }
+})
 test('all baseline backend method names pass in the real Surefire structure',()=>{
   const reports=xmlGroup('backend')
-  assert.equal(Object.values(verifyJava('backend',reports)).reduce((s,n)=>s+n,0),208)
+  assert.equal(Object.values(verifyJava('backend',reports)).reduce((s,n)=>s+n,0),209)
 })
 test('系统旅程必须逐条执行一次且真实通过', () => {
   const specs = Array.from({length:15},(_,i)=>({file:'system/a.spec.ts',title:'SYS-'+String(i+1).padStart(2,'0')+' 旅程',

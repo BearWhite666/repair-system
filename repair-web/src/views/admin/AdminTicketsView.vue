@@ -6,6 +6,8 @@ import AdminDirectoryLayout from '@/components/AdminDirectoryLayout.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import DirectorySelect from '@/components/DirectorySelect.vue'
 import TicketInformation from '@/components/TicketInformation.vue'
+import TicketRepairProgress from '@/components/TicketRepairProgress.vue'
+import PrivateTicketImage from '@/components/PrivateTicketImage.vue'
 import TicketTimeline from '@/components/TicketTimeline.vue'
 import TicketReviewRecord from '@/components/TicketReviewRecord.vue'
 import AdminReviewFollowups from './AdminReviewFollowups.vue'
@@ -79,6 +81,7 @@ function focusDispatchEntry() {
 }
 let returnId = ''
 let directoryRequest: AbortController | undefined
+let searchTimer: ReturnType<typeof setTimeout> | undefined
 let detailRequest: AbortController | undefined
 let detailNotice: NoticeOpenTarget | undefined
 
@@ -104,18 +107,39 @@ const slaOutcome = computed(() => {
 
 const directoryQuery = computed(() => ticketDirectoryQuery(route.query))
 const listKey = computed(() => JSON.stringify(directoryQuery.value))
-const completionPhotos = computed(() =>
-  detail.value?.timeline.some(
-    (event) => event.action === 'REPAIR_COMPLETED' && event.repairEvidence?.photographs.length,
-  ),
+const latestCompletion = computed(
+  () =>
+    [...(detail.value?.timeline ?? [])]
+      .reverse()
+      .filter((event) => event.action === 'REPAIR_COMPLETED')
+      .sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0))[0],
 )
+const currentCompletion = computed(() => ['PENDING_CONFIRM', 'COMPLETED'].includes(detail.value?.ticket.status ?? ''))
+const showProgress = computed(() =>
+  ['ASSIGNED', 'PROCESSING', 'IN_PROGRESS', 'PENDING_CONFIRM'].includes(detail.value?.ticket.status ?? ''),
+)
+const hasCompletionEvidence = computed(() => {
+  const event = latestCompletion.value
+  return Boolean(event?.repairEvidence?.note || event?.repairEvidence?.photographs.length || event?.materials?.length)
+})
 
-function replaceQuery(changes: Record<string, string | undefined>) {
-  return router.replace({ name: 'admin-tickets', query: { ...directoryQuery.value, ...changes } })
+async function replaceQuery(changes: Record<string, string | undefined>) {
+  const previous = listKey.value
+  await router.replace({ name: 'admin-tickets', query: { ...directoryQuery.value, ...changes } })
+  // 恢复到相同的 URL 不触发监听；若防抖开始时已中断旧请求则补载。
+  if (route.name === 'admin-tickets' && !searchTimer && previous === listKey.value && directoryRequest?.signal.aborted)
+    void loadDirectory()
+}
+
+function stopScheduledSearch() {
+  clearTimeout(searchTimer)
+  searchTimer = undefined
 }
 
 function chooseTab(tab: Tab) {
+  stopScheduledSearch()
   void replaceQuery({
+    keyword: search.value.trim() || undefined,
     page: undefined,
     bucket: tab === 'active' || tab === 'history' ? tab : undefined,
     exception: tab === 'exceptions' ? 'all' : undefined,
@@ -123,6 +147,7 @@ function chooseTab(tab: Tab) {
 }
 
 function applyFilters() {
+  stopScheduledSearch()
   void replaceQuery({
     page: undefined,
     keyword: search.value.trim() || undefined,
@@ -132,7 +157,28 @@ function applyFilters() {
   })
 }
 
+// 沿用目录页的 300 毫秒防抖；Element Plus 不会在输入法合成中触发 input。
+function scheduleSearch() {
+  clearTimeout(searchTimer)
+  directoryRequest?.abort()
+  searchTimer = setTimeout(() => void applyFilters(), 300)
+}
+
+function paginate(changes: Record<string, string | undefined>) {
+  if (search.value.trim() !== read('keyword') || searchTimer) {
+    stopScheduledSearch()
+    void replaceQuery({
+      ...changes,
+      keyword: search.value.trim() || undefined,
+      page: undefined,
+    })
+    return
+  }
+  void replaceQuery(changes)
+}
+
 function clearFilters() {
+  stopScheduledSearch()
   void router.replace({ name: 'admin-tickets' })
 }
 
@@ -145,13 +191,19 @@ async function loadDirectory() {
   results.value = undefined
   const sizeValue = Number(read('size'))
   size.value = sizes.some((option) => option.value === sizeValue) ? sizeValue : 10
-  search.value = read('keyword').slice(0, 100)
+  const routeKeyword = read('keyword').slice(0, 100)
+  if (!searchTimer) search.value = routeKeyword
   category.value = read('categoryId')
   status.value = read('status')
   exception.value = read('exception') || 'all'
+  if (searchTimer && search.value.trim() !== routeKeyword) {
+    // 路由切换期间用户仍可能继续打字；仅等待最新的筛选，不发旧请求。
+    request.abort()
+    return
+  }
   try {
     const response = await managementTickets(
-      { ...directoryQuery.value, keyword: search.value || undefined, page: page.value, size: size.value },
+      { ...directoryQuery.value, keyword: routeKeyword || undefined, page: page.value, size: size.value },
       request.signal,
     )
     if (request.signal.aborted) return
@@ -201,7 +253,19 @@ async function loadDetail() {
 
 function openDetail(ticket: string) {
   returnId = ticket
-  void router.push({ name: 'admin-tickets', params: { id: ticket }, query: directoryQuery.value })
+  const pending = searchTimer !== undefined
+  stopScheduledSearch()
+  void router
+    .push({
+      name: 'admin-tickets',
+      params: { id: ticket },
+      query: pending
+        ? { ...directoryQuery.value, keyword: search.value.trim() || undefined, page: undefined }
+        : directoryQuery.value,
+    })
+    .then(() => {
+      if (route.name === 'admin-tickets' && !searchTimer && directoryRequest?.signal.aborted) void loadDirectory()
+    })
 }
 
 function openFollowupTicket(ticket: string) {
@@ -254,6 +318,7 @@ watch(
   },
 )
 onBeforeUnmount(() => {
+  stopScheduledSearch()
   directoryRequest?.abort()
   detailRequest?.abort()
 })
@@ -271,8 +336,8 @@ onBeforeUnmount(() => {
     :page-sizes="sizes"
     :table-visible="!loading && !error"
     @update:page-size="size = $event"
-    @page-size-change="replaceQuery({ size: String(size), page: undefined })"
-    @page-change="replaceQuery({ page: String($event) })"
+    @page-size-change="paginate({ size: String(size), page: undefined })"
+    @page-change="paginate({ page: String($event) })"
   >
     <template #segments>
       <div class="mb-2 flex justify-end">
@@ -298,7 +363,7 @@ onBeforeUnmount(() => {
           placeholder="工单号、标题、地点或负责人"
           maxlength="100"
           clearable
-          @clear="applyFilters"
+          @input="scheduleSearch"
         >
           <template #prefix><Icon icon="ph:magnifying-glass" aria-hidden="true" /></template>
         </el-input>
@@ -311,7 +376,6 @@ onBeforeUnmount(() => {
           :options="exceptionOptions"
           @change="applyFilters"
         />
-        <el-button native-type="submit">搜索</el-button>
       </form>
     </template>
     <template #table-status>
@@ -325,7 +389,7 @@ onBeforeUnmount(() => {
         <table v-if="rows.length" aria-label="管理员工单列表">
           <thead>
             <tr>
-              <th scope="col">工单</th>
+              <th scope="col" class="!pl-4">工单</th>
               <th scope="col" class="task-directory-detail">地点</th>
               <th scope="col" class="task-directory-detail">分类</th>
               <th scope="col" class="task-directory-wide">负责人</th>
@@ -336,7 +400,7 @@ onBeforeUnmount(() => {
           </thead>
           <tbody>
             <tr v-for="row in rows" :key="row.id" :class="{ 'bg-row-selected': id === row.id }">
-              <td>
+              <td class="!pl-4">
                 <strong class="font-semibold">{{ titleOf(row) }}</strong><small>{{ row.ticketNo }}</small>
               </td>
               <td class="task-directory-detail">{{ row.building }} · {{ row.room }}</td>
@@ -392,27 +456,71 @@ onBeforeUnmount(() => {
         {{ detailError }} <el-button link type="primary" @click="loadDetail">重试</el-button>
       </p>
       <div v-else-if="detail" class="min-w-0 space-y-5">
-        <section aria-labelledby="task-summary-title">
-          <h3 id="task-summary-title" tabindex="-1" class="break-words text-title font-semibold">
-            {{ titleOf(detail.ticket) }}
-          </h3>
-          <p class="mt-1 break-words text-body-sm text-ink-caption">{{ detail.ticket.ticketNo }}</p>
-          <div class="my-3 flex flex-wrap items-center gap-2">
-            <el-tag round :type="tagType(detail.ticket.status)">{{
-              labels[detail.ticket.status] || detail.ticket.status
-            }}</el-tag>
-            <el-tag v-if="detail.rework" round type="warning">曾返工</el-tag>
-            <el-tag v-if="detail.overdue" round type="danger">维修超时</el-tag>
-            <span class="text-body-sm text-ink-secondary">负责人：{{ detail.ticket.assigneeName || '未分配' }}</span>
+        <section aria-labelledby="task-summary-title" class="space-y-4">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h3 id="task-summary-title" tabindex="-1" class="min-w-0 break-words text-title font-semibold">
+                {{ titleOf(detail.ticket) }}
+              </h3>
+              <el-tag round :type="tagType(detail.ticket.status)">
+                {{ labels[detail.ticket.status] || detail.ticket.status }}
+              </el-tag>
+            </div>
+            <p class="mt-1 break-all text-body-sm text-ink-caption">{{ detail.ticket.ticketNo }}</p>
           </div>
-          <p v-if="detail.slaEscalation" class="mb-3 text-body-sm text-ink-secondary">
-            {{ detail.overdue ? '超时处理' : '历史超时处理' }} · {{ slaOutcome }}
-            <span v-if="detail.ticket.slaDeadline"> · 维修期限 {{ formatTime(detail.ticket.slaDeadline) }}</span>
-          </p>
-          <p v-else-if="detail.overdue && detail.ticket.slaDeadline" class="mb-3 text-body-sm text-ink-secondary">
-            维修期限 {{ formatTime(detail.ticket.slaDeadline) }}
-          </p>
-          <TicketInformation :detail="detail.ticket" worker />
+          <div class="grid grid-cols-1 gap-4 rounded-control task-detail-neutral p-4 sm:grid-cols-2">
+            <div>
+              <p class="text-body-sm text-ink-caption">报修位置</p>
+              <p class="mt-1 break-words font-semibold">{{ detail.ticket.building }} · {{ detail.ticket.room }}</p>
+            </div>
+            <div>
+              <p class="text-body-sm text-ink-caption">当前负责人</p>
+              <p class="mt-1 break-words font-semibold">{{ detail.ticket.assigneeName || '未分配' }}</p>
+            </div>
+            <div v-if="detail.ticket.reporterName">
+              <p class="text-body-sm text-ink-caption">报修人</p>
+              <p class="mt-1 break-words">{{ detail.ticket.reporterName }}</p>
+            </div>
+            <div>
+              <p class="text-body-sm text-ink-caption">提交时间</p>
+              <time class="mt-1 block" :datetime="detail.ticket.createdAt">{{
+                formatTime(detail.ticket.createdAt)
+              }}</time>
+            </div>
+          </div>
+          <div v-if="detail.rework || detail.overdue || detail.ticket.priority === 'HIGH'" class="flex flex-wrap gap-2">
+            <el-tag v-if="detail.ticket.priority === 'HIGH'" round type="danger">紧急报修</el-tag>
+            <el-tag v-if="detail.rework" round type="warning">返工中</el-tag>
+            <el-tag v-if="detail.overdue" round type="danger">维修超时</el-tag>
+          </div>
+          <div v-if="showProgress" class="space-y-2">
+            <h4 class="text-title-sm font-semibold">维修进度</h4>
+            <TicketRepairProgress :status="detail.ticket.status" />
+          </div>
+          <div
+            v-if="detail.slaEscalation || (detail.overdue && detail.ticket.slaDeadline)"
+            class="rounded-control p-3"
+            :class="detail.overdue ? 'bg-warning-bg text-warning-fg' : 'task-detail-neutral text-ink-secondary'"
+          >
+            <p class="text-body font-semibold">{{ detail.overdue ? '超时处理' : '历史超时处理' }}</p>
+            <p v-if="slaOutcome" class="mt-1 text-body-sm">{{ slaOutcome }}</p>
+            <p v-if="detail.ticket.slaDeadline" class="mt-1 text-body-sm">
+              维修截止 {{ formatTime(detail.ticket.slaDeadline) }}
+            </p>
+          </div>
+          <div
+            v-if="detail.ticket.emergencyPhase"
+            class="flex flex-wrap items-center justify-between gap-2 rounded-control bg-warning-bg p-3 text-warning-fg"
+          >
+            <p class="font-semibold">{{ detail.ticket.emergencyPhase === 'ALERT' ? '险情尚未解除' : '险情待核查' }}</p>
+            <RouterLink
+              v-if="detail.ticket.emergencyCaseId"
+              :to="{ name: 'admin-emergencies', query: { event: detail.ticket.emergencyCaseId } }"
+              class="inline-flex min-h-touch items-center gap-1 rounded-control px-2 text-link no-underline hover:bg-primary-subtle focus-visible:shadow-focus"
+            >
+              查看险情 <Icon icon="ph:arrow-right" aria-hidden="true" />
+            </RouterLink>
+          </div>
           <RouterLink
             v-if="detail.dispatchable || detail.reassignable"
             id="task-dispatch-link"
@@ -426,29 +534,113 @@ onBeforeUnmount(() => {
                 view: detail.reassignable ? 'handling' : undefined,
               },
             }"
-            class="mt-3 inline-flex min-h-touch items-center gap-2 rounded-control px-2 text-link focus-visible:shadow-focus"
+            class="inline-flex min-h-touch items-center gap-2 rounded-control bg-primary-subtle px-3 font-semibold text-link no-underline focus-visible:shadow-focus"
           >
-            <Icon icon="ph:arrow-right" aria-hidden="true" />前往调度
+            {{ detail.reassignable ? '前往调度改派' : '前往调度派单' }}
+            <Icon icon="ph:arrow-right" aria-hidden="true" />
           </RouterLink>
         </section>
-        <section class="border-t border-line pt-4" aria-labelledby="task-acceptance-title">
-          <h3 id="task-acceptance-title" class="mb-2 font-semibold">验收与评价</h3>
-          <p v-if="detail.ticket.confirmedAt && detail.ticket.confirmationMethod" class="text-body-sm">
-            {{ detail.ticket.confirmationMethod === 'AUTO' ? '系统自动确认' : '报修人已确认' }} ·
-            {{ formatTime(detail.ticket.confirmedAt) }}
-          </p>
-          <p v-else class="text-body-sm text-ink-caption">暂无验收记录</p>
-          <p v-if="ratingLoading" role="status" class="text-body-sm text-ink-caption">正在读取评价…</p>
-          <p v-else-if="ratingError" role="alert" class="text-body-sm">
-            {{ ratingError }} <el-button link type="primary" @click="reloadRating">重试</el-button>
-          </p>
-          <TicketReviewRecord v-else-if="availability?.review" :review="availability.review" />
-          <p v-else class="text-body-sm text-ink-caption">暂无评价</p>
+
+        <section class="space-y-3 border-t border-line pt-4" aria-labelledby="task-report-title">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="task-report-title" class="text-title font-semibold">报修内容</h3>
+            <span
+              v-if="detail.ticket.categoryName"
+              class="rounded-control task-detail-neutral px-3 py-1 text-body-sm text-ink-secondary"
+            >
+              {{ detail.ticket.categoryName }}
+            </span>
+          </div>
+          <TicketInformation :detail="detail.ticket" content-only />
         </section>
-        <section class="border-t border-line pt-4" aria-labelledby="task-timeline-title">
-          <h3 id="task-timeline-title" class="mb-2 font-semibold">处理时间轴</h3>
-          <p v-if="!completionPhotos" class="text-body-sm text-ink-caption">暂无完工照片</p>
-          <TicketTimeline :events="detail.timeline" labelled-by="task-timeline-title" />
+
+        <section
+          v-if="currentCompletion || latestCompletion"
+          class="space-y-4 border-t border-line pt-4"
+          aria-labelledby="task-acceptance-title"
+        >
+          <h3 id="task-acceptance-title" class="text-title font-semibold">
+            {{ currentCompletion ? '维修结果与评价' : '上次完工记录' }}
+          </h3>
+          <div
+            v-if="latestCompletion && hasCompletionEvidence"
+            class="space-y-3 rounded-control border border-line p-4"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-title-sm font-semibold">{{ currentCompletion ? '完工结果' : '历史完工结果' }}</h4>
+              <time class="text-body-sm text-ink-caption" :datetime="latestCompletion.createdAt">{{
+                formatTime(latestCompletion.createdAt)
+              }}</time>
+            </div>
+            <p v-if="latestCompletion.actorName" class="text-body-sm text-ink-secondary">
+              维修工：{{ latestCompletion.actorName }}
+            </p>
+            <p v-if="latestCompletion.repairEvidence?.note" class="whitespace-pre-wrap break-words">
+              {{ latestCompletion.repairEvidence.note }}
+            </p>
+            <div v-if="latestCompletion.repairEvidence?.photographs.length" class="space-y-2">
+              <h5 class="font-semibold">完工照片</h5>
+              <div class="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
+                <PrivateTicketImage
+                  v-for="photo in latestCompletion.repairEvidence.photographs"
+                  :key="photo.id"
+                  :photo="photo"
+                />
+              </div>
+            </div>
+            <div v-if="latestCompletion.materials?.length" class="space-y-2">
+              <h5 class="font-semibold">实际领用备件</h5>
+              <ul
+                aria-label="实际领用备件"
+                class="divide-y divide-line rounded-control task-detail-neutral px-3 text-body"
+              >
+                <li
+                  v-for="(material, index) in latestCompletion.materials"
+                  :key="index"
+                  class="flex flex-wrap justify-between gap-2 py-2"
+                >
+                  <span class="break-words">{{ [material.name, material.spec].filter(Boolean).join(' · ') }}</span>
+                  <strong class="tabular-nums">{{ material.quantity }} {{ material.unit }}</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p v-else-if="latestCompletion" class="flex flex-wrap items-baseline gap-x-2 text-body-sm text-ink-secondary">
+            <span class="font-semibold text-ink">{{ currentCompletion ? '维修完成' : '上次维修完成' }}</span>
+            <time :datetime="latestCompletion.createdAt">{{ formatTime(latestCompletion.createdAt) }}</time>
+            <span v-if="latestCompletion.actorName && latestCompletion.actorName !== detail.ticket.assigneeName">
+              · {{ latestCompletion.actorName }}
+            </span>
+          </p>
+          <div v-if="currentCompletion" class="space-y-2 rounded-control task-detail-neutral p-4">
+            <h4 class="text-title-sm font-semibold">验收与评价</h4>
+            <p v-if="detail.ticket.confirmedAt && detail.ticket.confirmationMethod" class="text-body-sm">
+              {{ detail.ticket.confirmationMethod === 'AUTO' ? '系统自动确认' : '报修人确认' }} ·
+              {{ formatTime(detail.ticket.confirmedAt) }}
+            </p>
+            <p v-else-if="detail.ticket.status === 'PENDING_CONFIRM'" class="text-body-sm text-ink-secondary">
+              等待报修人确认
+            </p>
+            <p v-if="ratingLoading" role="status" class="text-body-sm text-ink-caption">正在读取评价…</p>
+            <p v-else-if="ratingError" role="alert" class="text-body-sm">
+              {{ ratingError }} <el-button link type="primary" @click="reloadRating">重试</el-button>
+            </p>
+            <TicketReviewRecord
+              v-else-if="availability?.review"
+              :review="availability.review"
+              :confirmation-time="detail.ticket.confirmationMethod ? (detail.ticket.confirmedAt ?? null) : null"
+            />
+            <p v-else-if="detail.ticket.status === 'COMPLETED'" class="text-body-sm text-ink-caption">暂无评价</p>
+          </div>
+        </section>
+
+        <section class="space-y-3 border-t border-line pt-4" aria-labelledby="task-timeline-title">
+          <h3 id="task-timeline-title" class="text-title font-semibold">处理记录</h3>
+          <TicketTimeline
+            :events="detail.timeline"
+            labelled-by="task-timeline-title"
+            :featured-event="hasCompletionEvidence ? latestCompletion : undefined"
+          />
         </section>
       </div>
     </el-drawer>
@@ -458,6 +650,10 @@ onBeforeUnmount(() => {
 <style scoped src="./directory.css"></style>
 <style scoped src="./admin-segments.css"></style>
 <style scoped>
+.task-detail-neutral {
+  background: var(--bx-color-th-bg);
+  border: 1px solid var(--bx-border-divider);
+}
 @media (width < 1024px) {
   .task-directory-wide {
     display: none;

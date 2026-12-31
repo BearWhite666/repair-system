@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -10,6 +10,14 @@ const matrixFile = ".BearWhite/sdlc-workflow/tests/测试迁移矩阵.json";
 const planFile = ".BearWhite/sdlc-workflow/tests/测试计划.md";
 const uiConfig = "playwright.ui.config.ts";
 const legacyFile = /^repair-web\/e2e\/[\w-]+\.spec\.ts$/;
+const v20Baseline = "b9e71c04c9e709edaa92025178407ce184e80036";
+const historicalCache = new Map();
+function frozenV20(file) {
+  if (file !== matrixFile && !legacyFile.test(file)) throw new Error("Invalid frozen test path");
+  if (!historicalCache.has(file)) historicalCache.set(file, execFileSync("git",
+    ["-C", root, "show", v20Baseline + ":" + file], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+  return historicalCache.get(file);
+}
 
 const originalBaseline = JSON.parse(readFileSync(new URL('./ui-migration-baseline.json',import.meta.url),'utf8'));
 const validFeatures = new Set(['auth','category','users','dispatch','progress','report','notification','task']);
@@ -113,11 +121,46 @@ export function validateInventory(matrix, listed, readRepoFile) {
       errors.push("旧用例源文件漂移 " + file);
   }
 
+  // 前序基线与旧断言不可被现行矩阵重写。变动的测试文件必须登记 Git 可核验的前后来源，
+  // 同一业务场景更名时允许一对一替换，但既不能省略以前的身份也不能同时保留两个计数。
+  const frozen = JSON.parse(frozenV20(matrixFile));
+  const prior = new Map(frozen.cases.map(row => [row.id, row]));
+  const revisions = matrix?.sourceRevisions ?? {};
+  for (const [file, oldDigest] of Object.entries(frozen.sourceDigests)) {
+    if (matrix.sourceDigests?.[file] !== oldDigest && !Object.hasOwn(revisions, file))
+      errors.push("Changed historical test source lacks revision evidence " + file);
+  }
+  const goodRevisions = new Map();
+  for (const [file, revision] of Object.entries(revisions)) {
+    const source = legacyFile.test(file) && load(file);
+    if (!source || !frozen.sourceDigests[file] || revision?.baseline !== v20Baseline ||
+        revision.beforeSha256 !== frozen.sourceDigests[file] ||
+        revision.afterSha256 !== matrix.sourceDigests?.[file] ||
+        digest(frozenV20(file)) !== revision.beforeSha256 || digest(source) !== revision.afterSha256 ||
+        revision.beforeSha256 === revision.afterSha256) {
+      errors.push("Invalid historical test source revision " + file);
+    } else goodRevisions.set(file, frozenV20(file).split(/\r?\n/));
+  }
   const sourceIds = new Map(listed.map((entry) => [entry.id, entry]));
   if (sourceIds.size !== listed.length)
     errors.push("Playwright 收集到重复实例");
   const seen = new Set();
   const evidence = matrix?.evidence ?? {};
+  const replacements = new Map(), superseded = new Set();
+  for (const link of matrix?.replacements ?? []) {
+    const old = prior.get(link?.historicalId);
+    const next = sourceIds.get(link?.replacementId);
+    if (!old || !originalBaseline[old.id] || !next || originalBaseline[next.id] ||
+        sourceIds.has(old.id) || superseded.has(old.id) || replacements.has(next.id) ||
+        JSON.stringify(link.original) !== JSON.stringify(old) ||
+        next.file !== old.file || next.project !== old.project ||
+        !goodRevisions.has(old.file) || !present(link.reason) || !Object.hasOwn(evidence, link.evidence)) {
+      errors.push("Invalid historical test replacement " + (link?.historicalId ?? "?"));
+      continue;
+    }
+    superseded.add(old.id);
+    replacements.set(next.id, link);
+  }
   const tests = matrix?.testTargets ?? {};
   const plan = new Set(
     (load(planFile) ?? "").match(/\bTC-[a-z][\w-]+-\d+\b/g) ?? [],
@@ -149,14 +192,33 @@ export function validateInventory(matrix, listed, readRepoFile) {
         fail("原始用例处于计划跳过/失败状态");
       const baselineRow = originalBaseline[id];
       if (baselineRow) {
-        if (row.fixture !== baselineRow.fixture || row.file !== baselineRow.file || row.origin === 'incremental')
+        if (row.fixture !== baselineRow.fixture || row.file !== baselineRow.file || row.origin === 'incremental' || row.origin === 'replacement')
           fail("\u539f\u59cb\u73af\u5883\u5206\u7c7b\u6f02\u79fb");
+      } else if (replacements.has(id)) {
+        const link = replacements.get(id);
+        if (row.origin !== 'replacement' || !validFeatures.has(row.feature) ||
+            row.fixture !== link.original.fixture || !row.evidence?.includes(link.evidence))
+          fail("Invalid replacement classification, fixture or evidence");
       } else if (row.origin !== 'incremental' || !validFeatures.has(row.feature) ||
         !['real','mock-or-mixed'].includes(row.fixture)) {
         fail('New UI instance requires explicit incremental origin, feature and fixture');
       }
     }
 
+    const historical = replacements.get(id)?.original ?? prior.get(id);
+    if (historical && goodRevisions.has(file)) {
+      const oldLines = goodRevisions.get(file);
+      const oldAssertions = row.historicalAssertions;
+      const anchors = historical.assertionLines.map(line => ({line, text: oldLines[line - 1]?.trim()}));
+      const expected = {
+        sourceSha256: frozen.sourceDigests[file], testLine: historical.line,
+        assertionLines: historical.assertionLines, anchorsSha256: digest(JSON.stringify(anchors)),
+        risk: historical.risk,
+      };
+      if (JSON.stringify(oldAssertions) !== JSON.stringify(expected) ||
+          anchors.some(x => !assertionAnchor.test(x.text ?? "")))
+        fail("Historical assertion or risk evidence changed");
+    }
     const sourceLines = load(file)?.split(/\r?\n/) ?? [];
     if (
       !Array.isArray(row.assertionLines) ||
@@ -215,7 +277,7 @@ export function validateInventory(matrix, listed, readRepoFile) {
   for (const id of sourceIds.keys())
     if (!seen.has(id)) errors.push(id + " 未登记的原用例");
   for (const id of Object.keys(originalBaseline))
-    if (!seen.has(id) || !sourceIds.has(id)) errors.push(id+" Missing historical baseline instance");
+    if ((!seen.has(id) || !sourceIds.has(id)) && !superseded.has(id)) errors.push(id+" Missing historical baseline instance");
 
 
   for (const [id, target] of Object.entries(tests)) {
@@ -298,7 +360,7 @@ if (
       return existsSync(path) ? readFileSync(path, "utf8") : undefined;
     });
     if (errors.length) throw new Error(errors.join("\n"));
-    console.log('Playwright inventory PASS: historical 293 + incremental '+(listed.length-293)+'; '+new Set(listed.map(c=>c.file)).size+' files');
+    console.log('Playwright inventory PASS: historical 293 ('+(matrix.replacements?.length ?? 0)+' explicit replacements) + incremental '+(listed.length-293)+'; '+new Set(listed.map(c=>c.file)).size+' files');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

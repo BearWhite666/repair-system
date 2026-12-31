@@ -4,3 +4,4 @@
 
 | ID | 名称 | 分类 | 职责 | 源码路径 | 定位锚点 | 实际使用位置 | 规范引用 |
 |---|---|---|---|---|---|---|---|
+| DiagnosticErrorNotice | 错误编号提示 | 反馈 | 显示可复制的诊断编号及关闭动作，不代替原页面反馈 | `repair-web/src/components/DiagnosticErrorNotice.vue` | `DiagnosticErrorNotice` | `template:repair-web/src/App.vue` | `docs/pending-specs/DiagnosticErrorNotice.md` |

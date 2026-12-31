@@ -58,7 +58,7 @@ test('SYS-08 紧急登记进入主岗人工核查，排除后进入普通派单'
   await expect.poll(() => order(page, ticketId)).toMatchObject({ status: 'ASSIGNED', assigneeName: workerName })
 })
 
-test('SYS-09 主岗超时转备岗，备岗接管并确认，维修工解除现场险情', async ({ page, actor }) => {
+test('SYS-09 主岗超时转备岗，备岗接管并确认，维修完工自动关闭险情', async ({ page, actor }) => {
   await signIn(page, 'reporter')
   const admin = await actor('admin')
   const backup = await actor('backup')
@@ -68,15 +68,20 @@ test('SYS-09 主岗超时转备岗，备岗接管并确认，维修工解除现�
   await claim(backup, id, backupName)
   expect(await review(backup, id, true)).toMatchObject({ phase: 'ALERT', confirmed: true })
   await expect.poll(() => order(page, ticketId)).toMatchObject({ status: 'ASSIGNED', assigneeName: workerName })
-  expect(await finishRepair(primary, ticketId, true)).toMatchObject({ status: 'PENDING_CONFIRM' })
+  expect(await finishRepair(primary, ticketId)).toMatchObject({ status: 'PENDING_CONFIRM' })
   const current = await incident(admin, id)
-  expect(current.incident).toMatchObject({ phase: 'RESOLVED', dutyState: 'CLOSED' })
+  expect(current.incident).toMatchObject({ phase: 'CLOSED_BY_REPAIR', dutyState: 'CLOSED' })
   expect(current.history.map(({ action }) => action)).toEqual(
-    expect.arrayContaining(['ESCALATE', 'CLAIM', 'CONFIRM', 'REPAIR_RESOLVE']),
+    expect.arrayContaining(['ESCALATE', 'CLAIM', 'CONFIRM', 'CLOSE_WITH_REPAIR']),
   )
+  await admin.goto('/admin/emergencies?event=' + id)
+  const closed = admin.getByRole('region', { name: '险情详情' })
+  await expect(closed.getByText('随工单完工关闭', { exact: true }).first()).toBeVisible()
+  await expect(closed.getByRole('button', { name: '接管事件' })).toHaveCount(0)
+  await expect(closed.getByRole('button', { name: '确认险情', exact: true })).toHaveCount(0)
 })
 
-test('SYS-10 双岗超时无人接管，迟到接管；完工但未解除则继续跟踪', async ({ page, actor }) => {
+test('SYS-10 双岗超时无人接管，迟到接管；完工自动关闭，待确认不允许补报', async ({ page, actor }) => {
   await signIn(page, 'reporter')
   const admin = await actor('admin')
   const primary = await actor('worker')
@@ -85,26 +90,21 @@ test('SYS-10 双岗超时无人接管，迟到接管；完工但未解除则继�
   await claim(primary, id, workerName)
   await review(primary, id, true)
   await expect.poll(() => order(page, ticketId)).toMatchObject({ status: 'ASSIGNED', assigneeName: workerName })
-  expect(await finishRepair(primary, ticketId, false)).toMatchObject({ status: 'PENDING_CONFIRM' })
+  expect(await finishRepair(primary, ticketId)).toMatchObject({ status: 'PENDING_CONFIRM' })
   const current = await incident(admin, id)
-  expect(current.incident).toMatchObject({ phase: 'ALERT', dutyState: 'CLAIMED', confirmed: true })
+  // 完工关闭不冒充当前仍在确认的险情；原人工核查事实仍在下面的 CONFIRM 历史中。
+  expect(current.incident).toMatchObject({ phase: 'CLOSED_BY_REPAIR', dutyState: 'CLOSED', confirmed: false })
   expect(current.history.map(({ action }) => action)).toEqual(
-    expect.arrayContaining(['ESCALATE', 'UNCLAIMED', 'CLAIM', 'CONFIRM', 'REPAIR_FOLLOWUP']),
+    expect.arrayContaining(['ESCALATE', 'UNCLAIMED', 'CLAIM', 'CONFIRM', 'CLOSE_WITH_REPAIR']),
   )
-  // 尚未解除的险情和工单确认独立：工单继续 360 小时计时，原险情仍可补报。
+  // 完工关闭险情，工单正常继续 360 小时确认计时。
   const pending = await order(page, ticketId)
-  expect(pending).toMatchObject({ status: 'PENDING_CONFIRM', emergencyPhase: 'ALERT', confirmationPaused: false })
+  expect(pending).toMatchObject({ status: 'PENDING_CONFIRM', confirmationPaused: false })
   expect(Date.parse(pending.confirmationDueAt!) - Date.parse(pending.repairCompletedAt!)).toBe(360 * 60 * 60 * 1000)
   const details = await openOrder(page, ticketId)
   await expect(details.getByText('自动确认时间', { exact: true })).toBeVisible()
   await expect(details.getByText(/剩余/)).toBeVisible()
-  await details.getByRole('button', { name: '补充现场情况' }).click()
-  const supplement = page.getByRole('dialog', { name: '报告紧急情况' })
-  const text = '合成复查记录，灯具已维修但原位置还有积水。'
-  await supplement.getByRole('textbox', { name: '现场描述' }).fill(text)
-  const receipt = await action<{ id: string; ticketId: string }>(page, 'POST', '/emergencies', () =>
-    supplement.getByRole('button', { name: '确认紧急并登记' }).click(),
-  )
-  expect(receipt).toMatchObject({ id, ticketId })
-  expect(await incident(admin, id)).toMatchObject({ descriptions: expect.arrayContaining([text]) })
+  expect(pending.emergencyPhase).toBeFalsy()
+  await expect(details.getByRole('button', { name: '补充现场情况' })).toHaveCount(0)
+  await expect(details.getByRole('button', { name: '报告紧急情况' })).toHaveCount(0)
 })

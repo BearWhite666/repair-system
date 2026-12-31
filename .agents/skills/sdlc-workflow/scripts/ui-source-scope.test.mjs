@@ -117,3 +117,19 @@ test('the appendix exception rejects active, unlisted or modified reports, forei
     reports: { ...f.manifest.reports, [f.reportPath]: sha256(forgedReport) } } }), false);
   assert.equal(validateHistoricToolSource({ ...f, historical: ref => ref === design ? Buffer.from('altered original') : f.report }), false);
 });
+
+test('V21 历史浏览器用例只接受来源和当前测试版本准确登记的两份文件', () => {
+  for (const file of ['repair-web/e2e/production-emergency.spec.ts', 'repair-web/e2e/notification.spec.ts']) {
+    const f = fixture(file, 'test-harness');
+    assert.equal(validateHistoricToolSource(f), false);
+    f.manifest.sources[file].currentSha256 = sha256(f.current);
+    assert.equal(validateHistoricToolSource(f), true);
+    assert.equal(validateHistoricToolSource({ ...f, current: Buffer.from('changed test source') }), false);
+    assert.equal(validateHistoricToolSource({ ...f, archived: false }), false);
+    assert.equal(validateHistoricToolSource({ ...f, report: Buffer.from('{}') }), false);
+    assert.equal(validateHistoricToolSource({ ...f, historical: () => Buffer.from('changed origin') }), false);
+  }
+  const other = fixture('repair-web/e2e/unrelated.spec.ts', 'test-harness');
+  other.manifest.sources[other.source.path].currentSha256 = sha256(other.current);
+  assert.equal(validateHistoricToolSource(other), false);
+});

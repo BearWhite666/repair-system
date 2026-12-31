@@ -4,7 +4,12 @@ import { ElMessage } from 'element-plus'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { readSlaPolicy, saveSlaPolicy, type SlaPolicy } from '@/api/dispatch'
 import type { ApiError } from '@/api/http'
-import { formatTime } from '@/api/progress'
+
+const repairLimits = [
+  { label: '高优先级', hours: 4 },
+  { label: '普通', hours: 24 },
+  { label: '低优先级', hours: 72 },
+] as const
 
 const available = ref(false)
 const open = ref(false)
@@ -107,26 +112,34 @@ onBeforeUnmount(() => {
     @update:model-value="!$event && !saving && (open = false)"
   >
     <div class="space-y-3">
-      <p class="text-body-sm text-ink-secondary">维修时限：高优先级 4 小时，普通 24 小时，低优先级 72 小时。</p>
-      <p class="text-body-sm text-ink-secondary">到期仍未完成维修时，提醒管理员和已分配的维修工，每人只收到一次。</p>
+      <div>
+        <h3 class="mb-2 font-semibold text-ink">维修时限</h3>
+        <dl class="grid grid-cols-3 divide-x divide-line rounded-control bg-surface-sunken py-3 text-center">
+          <div v-for="limit in repairLimits" :key="limit.label" class="px-2">
+            <dt class="text-ink-secondary">{{ limit.label }}</dt>
+            <dd class="mt-1 font-semibold text-ink">{{ limit.hours }} 小时</dd>
+          </div>
+        </dl>
+      </div>
       <p v-if="loading" role="status" class="text-body-sm text-ink-caption">正在读取超时策略…</p>
       <p v-else-if="loadError" role="alert" class="text-body-sm text-danger-fg">
         {{ loadError }} <el-button link type="primary" @click="load">重试</el-button>
       </p>
       <template v-else-if="policy">
         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
-          <span class="font-semibold text-ink">超时自动改派</span>
-          <el-switch v-model="selected" aria-label="超时自动改派" :disabled="saving" />
+          <label for="sla-auto-reassign" class="cursor-pointer text-title-sm font-semibold text-ink"
+            >超时自动改派</label
+          >
+          <el-switch
+            id="sla-auto-reassign"
+            v-model="selected"
+            size="large"
+            aria-label="超时自动改派"
+            :disabled="saving"
+          />
         </div>
-        <p v-if="policy.autoReassign && policy.effectiveFrom" class="text-body-sm text-ink-caption">
-          已启用 · 生效时间
-          <time :datetime="policy.effectiveFrom">{{ formatTime(policy.effectiveFrom) }}</time>
-        </p>
-        <p class="text-body-sm text-ink-secondary">
-          启用后仅处理之后到期的「已派单」工单。「维修中」只提醒；没有合适人选时保留原负责人，由管理员协调。
-        </p>
-        <p v-if="selected && !policy.autoReassign" class="text-body-sm text-warning-fg">
-          「已派单」不代表师傅尚未开始维修。开启后，符合条件的超时工单可能更换负责人。
+        <p v-if="selected && !policy.autoReassign" class="text-body text-ink-secondary">
+          仅对启用后到期的已派单工单自动改派；无合适人选时保留原负责人。
         </p>
       </template>
       <p v-if="saveError" role="alert" class="text-body-sm text-danger-fg">{{ saveError }}</p>

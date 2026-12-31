@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
 import AdminDirectoryLayout from '@/components/AdminDirectoryLayout.vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
@@ -24,7 +24,21 @@ import { useAuthStore } from '@/stores/auth'
 const auth = useAuthStore()
 const query = ref('')
 const appliedQuery = ref('')
-const filter = ref<'all' | 'enabled' | 'disabled' | 'low'>('all')
+const filters = [
+  { value: 'all', label: '全部库存' },
+  { value: 'low', label: '低库存' },
+  { value: 'enabled', label: '已启用' },
+  { value: 'disabled', label: '已停用' },
+] as const
+type InventoryFilter = (typeof filters)[number]['value']
+const filter = ref<InventoryFilter>('all')
+const emptyTitle = computed(() => {
+  if (appliedQuery.value) return '未找到匹配的备件'
+  if (filter.value === 'low') return '暂无低库存备件'
+  if (filter.value === 'disabled') return '暂无已停用备件'
+  if (filter.value === 'enabled') return '暂无已启用备件'
+  return '暂无备件'
+})
 const rows = ref<InventoryItem[]>([])
 const page = ref(1)
 const size = ref(20)
@@ -34,8 +48,14 @@ const listError = ref('')
 const message = ref('')
 const pageSizes = [10, 20, 50].map((value) => ({ value, label: value + ' 条/页' }))
 let request = 0
+let searchTimer: ReturnType<typeof setTimeout> | undefined
 
 async function load(next = page.value) {
+  clearTimeout(searchTimer)
+  searchTimer = undefined
+  const currentQuery = query.value.trim()
+  if (currentQuery !== appliedQuery.value) next = 1
+  appliedQuery.value = currentQuery
   const seq = ++request
   loading.value = true
   listError.value = ''
@@ -66,9 +86,22 @@ async function load(next = page.value) {
   }
 }
 
+function changeFilter(next: InventoryFilter) {
+  if (filter.value === next) return
+  filter.value = next
+  search()
+}
+
 function search() {
-  appliedQuery.value = query.value.trim()
   void load(1)
+}
+
+// Element Plus 在中文输入法合成结束后才触发 input。
+function scheduleSearch() {
+  clearTimeout(searchTimer)
+  request++
+  loading.value = true
+  searchTimer = setTimeout(search, 300)
 }
 
 const editOpen = ref(false)
@@ -76,22 +109,20 @@ const editItem = ref<InventoryItem>()
 const saving = ref(false)
 const formError = ref('')
 const catalogForm = reactive({
-  skuCode: '',
   name: '',
   spec: '',
   unit: '',
-  lowThreshold: 0 as number | undefined,
+  lowThreshold: undefined as number | undefined,
   enabled: true,
 })
 
 function openCatalog(item?: InventoryItem) {
   editItem.value = item
   Object.assign(catalogForm, {
-    skuCode: item?.skuCode ?? '',
     name: item?.name ?? '',
     spec: item?.spec ?? '',
     unit: item?.unit ?? '',
-    lowThreshold: item?.lowThreshold ?? 0,
+    lowThreshold: item?.lowThreshold,
     enabled: item?.enabled ?? true,
   })
   formError.value = ''
@@ -100,18 +131,12 @@ function openCatalog(item?: InventoryItem) {
 
 async function saveCatalog() {
   if (saving.value || pending.value) return
-  const sku = catalogForm.skuCode.trim().toUpperCase()
   const name = catalogForm.name.trim()
   const spec = catalogForm.spec.trim()
   const unit = catalogForm.unit.trim()
   const threshold = catalogForm.lowThreshold
-  if (
-    !name ||
-    !unit ||
-    !inventoryQuantity(threshold, 0) ||
-    (!editItem.value && !/^[A-Z0-9][A-Z0-9._-]{0,63}$/.test(sku))
-  ) {
-    formError.value = '请输入物品名称、单位、有效编码和非负整数阈值。'
+  if (!name || !unit || !inventoryQuantity(threshold, 0)) {
+    formError.value = '请输入备件名称、单位及有效的非负库存预警阈值。'
     return
   }
   saving.value = true
@@ -126,7 +151,7 @@ async function saveCatalog() {
           lowThreshold: threshold,
           enabled: catalogForm.enabled,
         })
-      : await createInventoryItem({ skuCode: sku, name, spec, unit, lowThreshold: threshold })
+      : await createInventoryItem({ name, spec, unit, lowThreshold: threshold })
     if (selected.value?.id === result.id) selected.value = result
     message.value = target ? '规格已更新。' : '规格已新建，初始库存为 0，可登记入库。'
     editOpen.value = false
@@ -338,6 +363,10 @@ onMounted(() => {
   pending.value = readPending()
   void load()
 })
+onBeforeUnmount(() => {
+  clearTimeout(searchTimer)
+  request++
+})
 </script>
 
 <template>
@@ -370,8 +399,22 @@ onMounted(() => {
       </div>
       <p v-if="message" role="status" class="mb-3 text-body-sm text-ink-secondary">{{ message }}</p>
     </template>
+    <template #segments>
+      <div class="segments mb-3" role="group" aria-label="按库存状态筛选">
+        <button
+          v-for="entry in filters"
+          :key="entry.value"
+          type="button"
+          class="inline-flex items-center justify-center gap-1"
+          :aria-pressed="filter === entry.value"
+          @click="changeFilter(entry.value)"
+        >
+          {{ entry.label }}
+        </button>
+      </div>
+    </template>
     <template #filters>
-      <form class="mb-3 flex flex-wrap items-center gap-2" @submit.prevent="search">
+      <form class="mb-3 flex flex-wrap items-center gap-2" aria-label="搜索库存备件" @submit.prevent="search">
         <el-input
           v-model="query"
           class="w-full sm:max-w-72"
@@ -379,18 +422,10 @@ onMounted(() => {
           placeholder="搜索名称、规格或编码"
           maxlength="100"
           clearable
-          @clear="search"
-        />
-        <el-select v-model="filter" class="max-w-36" aria-label="库存状态" @change="load(1)">
-          <el-option value="all" label="全部库存" />
-          <el-option value="low" label="低库存" />
-          <el-option value="enabled" label="已启用" />
-          <el-option value="disabled" label="已停用" />
-        </el-select>
-        <el-button native-type="submit" :loading="loading">
-          <Icon icon="ph:magnifying-glass" aria-hidden="true" />查询
-        </el-button>
-        <span v-if="filter === 'low'" class="text-caption text-ink-caption">只显示当前库存低于阈值的启用备件。</span>
+          @input="scheduleSearch"
+        >
+          <template #prefix><Icon icon="ph:magnifying-glass" aria-hidden="true" /></template>
+        </el-input>
       </form>
     </template>
     <template #table-status>
@@ -401,54 +436,55 @@ onMounted(() => {
       <p v-else role="status" class="py-4 text-body-sm text-ink-caption">正在读取库存…</p>
     </template>
     <template #table>
-      <AdminEmptyState
-        v-if="!rows.length"
-        icon="ph:toolbox"
-        :title="appliedQuery ? '未找到匹配的备件' : filter === 'low' ? '暂无低库存备件' : '暂无备件'"
-      />
+      <AdminEmptyState v-if="!rows.length" icon="ph:toolbox" :title="emptyTitle" />
       <div v-else class="overflow-x-auto" :aria-busy="loading">
-        <table class="w-full text-left text-body-sm">
+        <table>
           <caption class="sr-only">
             库存备件台账
           </caption>
-          <thead class="border-b border-line text-ink-caption">
+          <thead>
             <tr>
-              <th scope="col" class="p-3">物品规格</th>
-              <th scope="col" class="p-3">当前库存</th>
-              <th scope="col" class="p-3">状态</th>
-              <th scope="col" class="p-3">操作</th>
+              <th scope="col" class="!pl-4">备件</th>
+              <th scope="col">当前库存</th>
+              <th scope="col">库存状态</th>
+              <th scope="col" class="text-right">操作</th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="item in rows" :key="item.id" class="border-b border-line last:border-b-0">
-              <th scope="row" class="p-3 font-normal">
-                <button
-                  type="button"
-                  class="break-words rounded-control text-left font-semibold text-link hover:underline focus-visible:shadow-focus"
-                  @click="openJournal(item)"
-                >
-                  {{ item.name }}
-                </button>
-                <p class="mt-1 break-words text-caption text-ink-caption">
-                  {{ [item.skuCode, item.spec].filter(Boolean).join(' · ') }}
-                </p>
-              </th>
-              <td class="p-3">
-                <strong class="whitespace-nowrap">{{ item.onHand }} {{ item.unit }}</strong>
-                <p class="mt-1 whitespace-nowrap text-caption text-ink-caption">预警阈值 {{ item.lowThreshold }}</p>
+            <tr v-for="item in rows" :key="item.id">
+              <td class="!pl-4">
+                <div class="flex items-center gap-3 py-2">
+                  <Icon
+                    icon="ph:toolbox"
+                    aria-hidden="true"
+                    class="h-10 w-10 shrink-0 rounded-xl bg-primary-subtle p-2 text-link"
+                  />
+                  <div class="min-w-0">
+                    <strong class="block font-semibold">{{ item.name }}</strong>
+                    <small>{{ [item.skuCode, item.spec].filter(Boolean).join(' · ') }}</small>
+                  </div>
+                </div>
               </td>
-              <td class="whitespace-nowrap p-3">
-                <el-tag v-if="!item.enabled" type="info" effect="plain">已停用</el-tag>
-                <el-tag v-else-if="item.lowStock" type="warning" effect="plain">低库存</el-tag>
-                <span v-else class="text-caption text-ink-caption">正常</span>
+              <td>
+                <strong class="tabular-nums">{{ item.onHand }} {{ item.unit }}</strong>
+                <small>预警阈值 {{ item.lowThreshold }} {{ item.unit }}</small>
               </td>
-              <td class="p-3">
-                <div class="flex flex-wrap items-center gap-2">
-                  <el-button size="small" :disabled="!item.enabled || retryingPending" @click="openMovement(item)"
-                    >出入库</el-button
-                  >
-                  <el-button size="small" :disabled="retryingPending" @click="openCatalog(item)">编辑</el-button>
-                  <el-button text size="small" @click="openJournal(item)">查看流水</el-button>
+              <td>
+                <span class="status" :class="{ off: !item.enabled, low: item.enabled && item.lowStock }">
+                  {{ !item.enabled ? '已停用' : item.lowStock ? '低库存' : '正常' }}
+                </span>
+              </td>
+              <td>
+                <div class="row-tools">
+                  <button type="button" :disabled="retryingPending" @click="openCatalog(item)">
+                    <Icon icon="ph:pencil-simple" aria-hidden="true" />编辑
+                  </button>
+                  <button type="button" @click="openJournal(item)">
+                    <Icon icon="ph:list" aria-hidden="true" />查看流水
+                  </button>
+                  <button type="button" :disabled="!item.enabled || retryingPending" @click="openMovement(item)">
+                    <Icon icon="ph:tray" aria-hidden="true" />出入库
+                  </button>
                 </div>
               </td>
             </tr>
@@ -456,20 +492,19 @@ onMounted(() => {
         </table>
       </div>
     </template>
-    <el-drawer
-      v-model="journalOpen"
-      :title="selected ? selected.name + ' · 库存流水' : '库存流水'"
-      size="min(560px,100vw)"
-    >
-      <div v-if="selected" class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <p class="break-words text-body-sm text-ink-caption">
-            {{ [selected.skuCode, selected.spec, selected.unit].filter(Boolean).join(' · ') }}
-          </p>
-          <el-button :disabled="!selected.enabled || retryingPending" @click="openMovement(selected)"
-            >登记出入库</el-button
-          >
-        </div>
+    <el-drawer v-model="journalOpen" append-to-body direction="rtl" title="库存流水" size="min(100%, 40rem)">
+      <div v-if="selected" class="min-w-0 space-y-5">
+        <section aria-labelledby="inventory-journal-title" class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h3 id="inventory-journal-title" class="break-words text-title font-semibold">{{ selected.name }}</h3>
+            <p class="mt-1 break-words text-body-sm text-ink-caption">
+              {{ [selected.skuCode, selected.spec].filter(Boolean).join(' · ') }}
+            </p>
+          </div>
+          <el-button type="primary" :disabled="!selected.enabled || retryingPending" @click="openMovement(selected)">
+            登记出入库
+          </el-button>
+        </section>
         <p v-if="journalBusy" role="status" class="text-body-sm text-ink-caption">正在读取流水…</p>
         <div v-else-if="journalError" class="flex flex-wrap items-center gap-2">
           <p role="alert" class="text-body-sm text-danger-fg">{{ journalError }}</p>
@@ -477,39 +512,53 @@ onMounted(() => {
         </div>
         <AdminEmptyState v-else-if="!journal.length" icon="ph:list" title="暂无库存流水" />
         <ol v-else class="space-y-3">
-          <li v-for="row in journal" :key="row.id" class="space-y-2 rounded-control border border-line p-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-semibold">{{ movementNames[row.type] }}</h3>
-              <time :datetime="row.happenedAt" class="text-caption text-ink-caption">{{
+          <li v-for="row in journal" :key="row.id" class="space-y-3 rounded-control border border-line p-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-body-sm font-semibold text-ink-secondary">{{ movementNames[row.type] }}</h3>
+                <strong
+                  class="block text-display tabular-nums"
+                  :class="row.direction === 'IN' ? 'text-success-fg' : 'text-danger-fg'"
+                >
+                  {{ row.direction === 'IN' ? '+' : '−' }}{{ row.quantity }} {{ row.unit }}
+                </strong>
+              </div>
+              <time :datetime="row.happenedAt" class="text-body-sm text-ink-caption">{{
                 formatTime(row.happenedAt)
               }}</time>
             </div>
-            <p class="text-body-sm">
-              <strong :class="row.direction === 'IN' ? 'text-success-fg' : 'text-ink'">
-                {{ row.direction === 'IN' ? '+' : '−' }}{{ row.quantity }} {{ row.unit }}
-              </strong>
-              <span class="ml-2 text-ink-secondary">库存 {{ row.beforeQty }} → {{ row.afterQty }}</span>
-            </p>
-            <p v-if="row.actorName || row.reason" class="break-words text-caption text-ink-secondary">
-              {{ [row.actorName, row.reason].filter(Boolean).join(' · ') }}
-            </p>
-            <p v-if="row.originalMovementId" class="text-caption text-ink-caption">
-              原出库流水 #{{ row.originalMovementId }}
-            </p>
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-body-sm text-ink-secondary">
+              <span>库存变化</span>
+              <span class="tabular-nums">{{ row.beforeQty }}</span>
+              <Icon icon="ph:arrow-right" aria-hidden="true" />
+              <strong class="tabular-nums text-ink">{{ row.afterQty }} {{ row.unit }}</strong>
+            </div>
+            <div v-if="row.actorName || row.reason || row.originalMovementId" class="space-y-1 text-body-sm">
+              <p v-if="row.actorName" class="break-words text-ink-secondary">操作人：{{ row.actorName }}</p>
+              <p v-if="row.reason" class="break-words text-ink-secondary">原因：{{ row.reason }}</p>
+              <p v-if="row.originalMovementId" class="text-ink-caption">原出库流水 #{{ row.originalMovementId }}</p>
+            </div>
+            <div
+              v-if="
+                (row.ticketId && /^\d+$/.test(row.ticketId) && auth.user?.roles.includes('ADMIN')) || canReturn(row)
+              "
+              class="flex flex-wrap items-center justify-end gap-2 border-t border-line pt-3"
+            >
               <RouterLink
                 v-if="row.ticketId && /^\d+$/.test(row.ticketId) && auth.user?.roles.includes('ADMIN')"
                 :to="{ name: 'admin-tickets', params: { id: row.ticketId } }"
-                class="rounded-control text-body-sm text-link hover:underline focus-visible:shadow-focus"
-                >查看工单 {{ row.ticketNo || row.ticketId }}</RouterLink
+                class="mr-auto inline-flex min-h-touch items-center gap-2 rounded-control px-2 text-body-sm text-link no-underline hover:bg-primary-subtle hover:no-underline focus-visible:no-underline focus-visible:shadow-focus"
               >
+                查看工单 {{ row.ticketNo || row.ticketId }}
+                <Icon icon="ph:arrow-right" aria-hidden="true" />
+              </RouterLink>
               <el-button
                 v-if="canReturn(row)"
-                text
                 :disabled="!selected.enabled || retryingPending"
                 @click="openMovement(selected, row)"
-                >登记实物退料</el-button
               >
+                登记实物退料
+              </el-button>
             </div>
           </li>
         </ol>
@@ -528,8 +577,8 @@ onMounted(() => {
 
     <el-dialog
       v-model="editOpen"
-      class="reference-dialog"
-      width="min(500px,92vw)"
+      class="reference-dialog !max-h-[calc(100dvh-64px)] overflow-y-auto"
+      width="min(640px,92vw)"
       align-center
       :show-close="!saving"
       :close-on-click-modal="false"
@@ -539,22 +588,27 @@ onMounted(() => {
         <AdminDialogHeading
           :id="titleId"
           :title="editItem ? '编辑备件规格' : '新建备件规格'"
-          :subtitle="editItem ? '库存数量请通过出入库单独登记。' : '新规格初始库存为 0，保存后可登记入库。'"
+          :subtitle="editItem ? '库存数量请通过出入库单独登记。' : '备件编码自动生成，保存后可登记入库。'"
           icon="ph:toolbox"
         />
       </template>
-      <el-form label-position="top" :disabled="saving" @submit.prevent="saveCatalog">
-        <el-form-item label="备件编码" required>
-          <el-input v-model="catalogForm.skuCode" maxlength="64" :disabled="!!editItem" placeholder="例如 LAMP-T8" />
+      <el-form
+        class="grid grid-cols-1 gap-x-4 sm:grid-cols-2"
+        label-position="top"
+        :disabled="saving"
+        @submit.prevent="saveCatalog"
+      >
+        <el-form-item v-if="editItem" label="备件编码" class="sm:col-span-2">
+          <el-input :model-value="editItem.skuCode" readonly />
         </el-form-item>
         <el-form-item label="备件名称" required>
-          <el-input v-model="catalogForm.name" maxlength="100" />
+          <el-input v-model="catalogForm.name" maxlength="100" placeholder="输入备件名称" />
         </el-form-item>
         <el-form-item label="规格">
-          <el-input v-model="catalogForm.spec" maxlength="120" placeholder="例如 T8 · 18W" />
+          <el-input v-model="catalogForm.spec" maxlength="120" placeholder="如 12 W、直径 260 mm" />
         </el-form-item>
         <el-form-item label="单位" required>
-          <el-input v-model="catalogForm.unit" maxlength="16" :disabled="!!editItem" placeholder="例如 支" />
+          <el-input v-model="catalogForm.unit" maxlength="16" :disabled="!!editItem" placeholder="输入计量单位" />
         </el-form-item>
         <el-form-item label="低库存阈值" required>
           <el-input-number v-model="catalogForm.lowThreshold" :min="0" :max="INVENTORY_MAX_QUANTITY" :precision="0" />
@@ -562,11 +616,11 @@ onMounted(() => {
         </el-form-item>
         <el-form-item v-if="editItem" label="启用状态">
           <el-switch v-model="catalogForm.enabled" :disabled="editItem.onHand > 0 && editItem.enabled" />
-          <p v-if="editItem.onHand > 0 && editItem.enabled" class="ml-2 text-caption text-ink-caption">
+          <p v-if="editItem.onHand > 0 && editItem.enabled" class="w-full text-caption text-ink-caption">
             仍有库存，暂不能停用。
           </p>
         </el-form-item>
-        <p v-if="formError" role="alert" class="text-body-sm text-danger-fg">{{ formError }}</p>
+        <p v-if="formError" role="alert" class="text-body-sm text-danger-fg sm:col-span-2">{{ formError }}</p>
       </el-form>
       <template #footer>
         <el-button :disabled="saving" @click="editOpen = false">取消</el-button>
@@ -635,3 +689,14 @@ onMounted(() => {
     </el-dialog>
   </AdminDirectoryLayout>
 </template>
+
+<style scoped src="./directory.css"></style>
+<style scoped src="./admin-segments.css"></style>
+<style scoped>
+.status.low {
+  color: var(--bx-color-warning-fg);
+}
+.status.low:before {
+  background: var(--bx-color-warning);
+}
+</style>

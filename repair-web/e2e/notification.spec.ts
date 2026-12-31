@@ -137,7 +137,7 @@ async function fakeNotificationService(
       : row
 
   let rev = 2
-  let changes: NoticeChange[] = []
+  const changes: NoticeChange[] = []
   let socket: WebSocketRoute | undefined
   let sockets = 0
   let importCalls = 0
@@ -148,7 +148,7 @@ async function fakeNotificationService(
   let reopenDuringRead = false
   let heldTarget: Promise<void> | undefined
   let releaseTarget: (() => void) | undefined
-  let direct: string[] = []
+  const direct: string[] = []
   let feedFails = false
   let firstIsTarget = false
   let finished = false
@@ -445,8 +445,18 @@ async function fakeNotificationService(
               : {}),
           })
         }
-        workerRows = workerRows?.map((row) => (row.id === id ? { ...row, status: 'PENDING_CONFIRM' } : row))
-        return ok({ status: 'PENDING_CONFIRM', version: 2 })
+        workerRows = workerRows?.map((row) =>
+          row.id === id
+            ? {
+                ...row,
+                status: 'PENDING_CONFIRM',
+                emergencyPhase: undefined,
+                emergencyCaseId: undefined,
+                emergencyCaseVersion: undefined,
+              }
+            : row,
+        )
+        return ok({ status: 'PENDING_CONFIRM', version: 2, emergencyPhase: 'NONE' })
       }
       if (path === '/api/worker/tasks/19') {
         const row = workerRows?.find((item) => item.id === '19') ?? unrelated
@@ -1496,9 +1506,8 @@ test('共享维修控制台 普通及险情完成保持原接口语义、失败�
   await expect(workerDetail(page)).not.toContainText('险情仍未解除')
   await workerDetail(page).getByRole('button', { name: '完成维修' }).click()
   dialog = page.getByRole('dialog', { name: '完成维修' })
-  await expect(dialog.getByRole('button', { name: '确认完成' })).toBeDisabled()
-  await dialog.getByText('未消除', { exact: true }).click()
-  await expect(dialog.getByRole('radio', { name: '未消除', exact: true })).toBeChecked()
+  await expect(dialog.getByText('现场危险是否已消除？')).toHaveCount(0)
+  await expect(dialog.getByRole('button', { name: '确认完成' })).toBeEnabled()
   service.failComplete(true)
   await dialog.getByRole('button', { name: '确认完成' }).click()
   await expect(dialog.getByRole('alert')).toContainText('版本冲突')
@@ -1507,8 +1516,8 @@ test('共享维修控制台 普通及险情完成保持原接口语义、失败�
   await expect(dialog).toBeHidden()
   await expect(workerDetail(page).getByRole('button', { name: '完成维修' })).toHaveCount(0)
   expect(service.completions().slice(1)).toEqual([
-    { id: '77', body: { version: 1, dangerCleared: false, caseId: fixtureCase, caseVersion: 1 } },
-    { id: '77', body: { version: 1, dangerCleared: false, caseId: fixtureCase, caseVersion: 1 } },
+    { id: '77', body: { version: 1 } },
+    { id: '77', body: { version: 1 } },
   ])
   expect(service.markRequests()).toHaveLength(0)
 })
@@ -1804,12 +1813,11 @@ for (const width of [1440, 768, 390, 320])
       await expect(dialog).not.toContainText('只有确认已消除')
       await expect(dialog.getByRole('textbox', { name: /维修说明/ })).toBeVisible()
       await expect(dialog.getByRole('button', { name: '添加照片' })).toBeVisible()
-      await expect(dialog.getByRole('button', { name: '确认完成' })).toBeDisabled()
+      await expect(dialog.getByRole('button', { name: '确认完成' })).toBeEnabled()
       await dialog.getByRole('textbox', { name: /维修说明/ }).fill('更换接头，试水无漏。')
       await dialog.locator('input[type=file]').setInputFiles(repairPng)
       await expect(dialog.getByText('已上传', { exact: true })).toBeVisible()
-      await dialog.getByText('未消除', { exact: true }).click()
-      await expect(dialog.getByRole('radio', { name: '未消除', exact: true })).toBeChecked()
+      await expect(dialog.getByText('现场危险是否已消除？')).toHaveCount(0)
       await expect(dialog.getByRole('button', { name: '确认完成' })).toBeEnabled()
       const footer = await dialog.getByRole('button', { name: '确认完成' }).boundingBox()
       expect(footer && footer.y >= 0 && footer.y + footer.height <= (width >= 768 ? 940 : 844)).toBeTruthy()
@@ -1821,9 +1829,6 @@ for (const width of [1440, 768, 390, 320])
           id: '77',
           body: {
             version: 1,
-            dangerCleared: false,
-            caseId: fixtureCase,
-            caseVersion: 1,
             repairNote: '更换接头，试水无漏。',
             photoIds: ['201'],
           },
@@ -1837,7 +1842,7 @@ test('V14 普通无资料直接完成及旧V13无假入口', async ({ page }) =>
   const service = await fakeNotificationService(page, 'WORKER')
   service.workerData()
   await page.goto('/worker/tasks?ticket=19')
-  let dialog = page.getByRole('dialog', { name: '完成维修' })
+  const dialog = page.getByRole('dialog', { name: '完成维修' })
   await workerDetail(page).getByRole('button', { name: '完成维修' }).click()
   await expect(dialog.getByRole('textbox', { name: /维修说明/ })).toHaveCount(0)
   await expect(dialog.getByRole('button', { name: '添加照片' })).toHaveCount(0)
@@ -1868,8 +1873,7 @@ test('V14 上传失败草稿保留、重试及版本冲突必须重传本轮', a
   await expect(dialog.getByRole('button', { name: '确认完成' })).toBeDisabled()
   await dialog.getByRole('button', { name: '重试上传' }).click()
   await expect(dialog.getByText('已上传', { exact: true })).toBeVisible()
-  await dialog.getByText('已消除', { exact: true }).click()
-  await expect(dialog.getByRole('radio', { name: '已消除', exact: true })).toBeChecked()
+  await expect(dialog.getByText('现场危险是否已消除？')).toHaveCount(0)
   service.failComplete(true)
   await dialog.getByRole('button', { name: '确认完成' }).click()
   await expect(dialog.getByText('版本冲突，请刷新后重试')).toBeVisible()
@@ -1879,11 +1883,10 @@ test('V14 上传失败草稿保留、重试及版本冲突必须重传本轮', a
   await dialog.getByRole('button', { name: '重新加载工单' }).click()
   await expect(dialog.getByText('工单版本已变化，请重新上传。')).toBeVisible()
   await expect(note).toHaveValue('第一次处理说明')
-  await expect(dialog.getByRole('radio', { name: '已消除', exact: true })).not.toBeChecked()
+  await expect(dialog.getByText('现场危险是否已消除？')).toHaveCount(0)
   await dialog.getByRole('button', { name: '重试上传' }).click()
   await expect(dialog.getByText('已上传', { exact: true })).toBeVisible()
-  await dialog.getByText('未消除', { exact: true }).click()
-  await expect(dialog.getByRole('radio', { name: '未消除', exact: true })).toBeChecked()
+  await expect(dialog.getByText('现场危险是否已消除？')).toHaveCount(0)
   await dialog.getByRole('button', { name: '确认完成' }).click()
   await expect(dialog).toBeHidden()
   expect(service.repairUploads().map((x) => x.version)).toEqual(['1', '1', '2'])
@@ -1891,9 +1894,6 @@ test('V14 上传失败草稿保留、重试及版本冲突必须重传本轮', a
     id: '77',
     body: {
       version: 2,
-      dangerCleared: false,
-      caseId: fixtureCase,
-      caseVersion: 1,
       repairNote: '第一次处理说明',
       photoIds: ['203'],
     },

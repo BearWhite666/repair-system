@@ -265,9 +265,8 @@ async function reloadCompletion() {
       return
     }
     completion.value = { ...latest }
-    dangerChoice.value = undefined
     repairConflict.value = false
-    completionError.value = '工单已更新，请重新核对险情以及本轮资料。'
+    completionError.value = '工单已更新，请重新核对本轮资料。'
     for (const photo of repairPhotos.value) {
       photo.id = undefined
       photo.uploading = false
@@ -284,7 +283,6 @@ async function reloadCompletion() {
     if (generation === completionGeneration) rechecking.value = false
   }
 }
-const dangerChoice = ref<'cleared' | 'open'>()
 const completing = ref(false)
 const completionError = ref('')
 const completionOpen = ref(false)
@@ -303,7 +301,6 @@ function canComplete(row: Order) {
 function openCompletion(row: Order & Partial<Detail>) {
   clearRepairDraft()
   completion.value = { ...row }
-  dangerChoice.value = undefined
   completionError.value = ''
   completionOpen.value = true
 }
@@ -320,21 +317,11 @@ async function finishTask() {
     !canSubmitMaterials.value
   )
     return
-  if (row.emergencyPhase === 'ALERT' && !dangerChoice.value) return
   completing.value = true
   completionError.value = ''
   try {
-    const command =
-      row.emergencyPhase === 'ALERT'
-        ? {
-            version: row.version,
-            dangerCleared: dangerChoice.value === 'cleared',
-            caseId: row.emergencyCaseId,
-            caseVersion: row.emergencyCaseVersion,
-          }
-        : { version: row.version }
     await completeTask(row.id, {
-      ...command,
+      version: row.version,
       ...(evidenceEnabled.value
         ? {
             repairNote: repairNote.value.trim(),
@@ -829,7 +816,7 @@ onUnmounted(() => {
       :close-on-press-escape="!completing"
     >
       <div class="space-y-4 max-h-[calc(100dvh-240px)] overflow-y-auto p-1">
-        <p v-if="!evidenceEnabled && completion?.emergencyPhase !== 'ALERT'" class="text-body-sm">
+        <p v-if="!evidenceEnabled" class="text-body-sm">
           确认已完成「{{ completion && titleOf(completion) }}」的维修？
         </p>
         <template v-if="evidenceEnabled">
@@ -907,18 +894,6 @@ onUnmounted(() => {
           :ticket-id="completion.id"
           :disabled="completing || repairConflict"
         />
-        <div v-if="completion?.emergencyPhase === 'ALERT'" class="space-y-2">
-          <p class="font-semibold" id="danger-cleared-question">现场危险是否已消除？</p>
-          <el-radio-group
-            v-model="dangerChoice"
-            aria-labelledby="danger-cleared-question"
-            :disabled="completing"
-            class="flex flex-wrap gap-2"
-          >
-            <el-radio value="cleared">已消除</el-radio>
-            <el-radio value="open">未消除</el-radio>
-          </el-radio-group>
-        </div>
         <p v-if="completionError" role="alert" class="mt-3 text-danger-fg">{{ completionError }}</p>
         <el-button v-if="repairConflict" text :loading="rechecking" @click="reloadCompletion">重新加载工单</el-button>
       </div>
@@ -927,12 +902,7 @@ onUnmounted(() => {
         <el-button
           type="primary"
           :loading="completing"
-          :disabled="
-            repairConflict ||
-            !canSubmitEvidence ||
-            !canSubmitMaterials ||
-            (completion?.emergencyPhase === 'ALERT' && !dangerChoice)
-          "
+          :disabled="repairConflict || !canSubmitEvidence || !canSubmitMaterials"
           @click="finishTask"
           >确认完成</el-button
         >

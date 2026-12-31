@@ -11,6 +11,7 @@ import java.time.Instant;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** 在真实 MySQL 上独立复查 V16→V17→V18→V19 各次迁移及存量数据。 */
+/** 在真实 MySQL 上独立复查 V16 至 V21 各次迁移及存量数据。 */
 @Tag("mysql")
 class TaskV17MigrationTest {
     /** 只增调度申请表，保留历史迁移和合成业务记录，重复迁移为空操作。 */
@@ -71,6 +72,7 @@ class TaskV17MigrationTest {
         verifyV18Migration(source, jdbc);
         verifyV19Migration(source, jdbc);
         verifyV20Migration(source, jdbc);
+        verifyV21Migration(source, jdbc);
     }
 
     /** 在同一个 CI 隔离库继续升级 V18，保留 V17 验收后的真实结构和测试数据。 */
@@ -225,6 +227,105 @@ class TaskV17MigrationTest {
                 .containsExactly("original_movement_id");
         verifyInventoryTransaction(source, jdbc);
         beforeRows.forEach((table, rows) -> assertThat(migrationRows(jdbc, table)).isEqualTo(rows));
+    }
+
+    /** 单步核验 V21 保留旧审计和库存业务事实以及历史列、索引与迁移。 */
+    private static void verifyV21Migration(DriverManagerDataSource source, JdbcTemplate jdbc) {
+        var oldAuditSql = """
+                SELECT id,actor_user_id,action,resource_type,resource_id,result,before_data,after_data,
+                       client_ip,user_agent,trace_id,created_at FROM audit_log ORDER BY id
+                """;
+        var historySql = "SELECT * FROM flyway_schema_history ORDER BY installed_rank";
+        long item = jdbc.queryForObject("SELECT id FROM inventory_item WHERE sku_code='MIGRATION20'", Long.class);
+        var inventory = new InventoryMapper(jdbc);
+        inventory.audit(601, "INVENTORY_ITEM_CREATED", item, "{}", "{}");
+        var oldAudit = jdbc.queryForList(oldAuditSql);
+        assertThat(oldAudit).isNotEmpty();
+        var previousTables = new HashSet<>(tables(jdbc));
+        var previousColumns = auditComparableColumns(jdbc);
+        var previousIndexes = indexes(jdbc);
+        var previousHistory = jdbc.queryForList(historySql);
+        var previousRows = new java.util.LinkedHashMap<String, List<Map<String, Object>>>();
+        for (String table : List.of("user_account", "ticket", "ticket_log", "notification", "task_request",
+                "ticket_review", "review_followup", "emergency_case", "dispatch_record", "dispatch_event",
+                "ticket_sla_policy", "ticket_sla_escalation", "inventory_item", "inventory_movement")) {
+            previousRows.put(table, migrationRows(jdbc, table));
+        }
+        var next = Flyway.configure().dataSource(source).target("21").load();
+        assertThat(next.migrate().migrationsExecuted).isOne();
+        assertThat(next.info().current().getVersion().getVersion()).isEqualTo("21");
+        assertThat(next.migrate().migrationsExecuted).isZero();
+        assertThat(previousTables.add("diagnostic_error")).isTrue();
+        assertThat(tables(jdbc)).containsExactlyInAnyOrderElementsOf(previousTables);
+        assertThat(auditComparableColumns(jdbc)).containsExactlyElementsOf(previousColumns);
+        var newAuditIndexes = Set.of("idx_audit_created_id", "idx_audit_action_created_id", "uk_audit_operation_key");
+        assertThat(indexes(jdbc).stream().filter(i -> !"diagnostic_error".equals(i.get("TABLE_NAME"))
+                && !("audit_log".equals(i.get("TABLE_NAME")) && newAuditIndexes.contains(i.get("INDEX_NAME")))))
+                .containsExactlyElementsOf(previousIndexes);
+        var history = jdbc.queryForList(historySql);
+        assertThat(history).hasSize(previousHistory.size() + 1);
+        assertThat(history.subList(0, previousHistory.size())).isEqualTo(previousHistory);
+        assertThat(jdbc.queryForList(oldAuditSql)).isEqualTo(oldAudit);
+        assertThat(jdbc.queryForObject("""
+                SELECT COUNT(*) FROM audit_log WHERE actor_kind IS NOT NULL OR actor_roles IS NOT NULL
+                        OR reason_code IS NOT NULL OR operation_key IS NOT NULL
+                """, Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM diagnostic_error", Integer.class)).isZero();
+        assertThat(indexColumns(jdbc, "audit_log", "idx_audit_created_id")).containsExactly("created_at", "id");
+        assertThat(indexColumns(jdbc, "audit_log", "idx_audit_action_created_id"))
+                .containsExactly("action", "created_at", "id");
+        assertThat(indexColumns(jdbc, "diagnostic_error", "idx_diagnostic_trace_time"))
+                .containsExactly("trace_id", "occurred_at", "id");
+        assertThat(indexColumns(jdbc, "diagnostic_error", "idx_diagnostic_expiry"))
+                .containsExactly("expires_at", "id");
+        verifyAuditConstraints(source, jdbc, inventory, item);
+        previousRows.forEach((table, rows) -> assertThat(migrationRows(jdbc, table)).isEqualTo(rows));
+    }
+
+    /** 旧写入兼容，新唯一键、诊断枚举约束以及库存与审计的同事务失败回滚。 */
+    private static void verifyAuditConstraints(DriverManagerDataSource source, JdbcTemplate jdbc,
+                                                InventoryMapper inventory, long item) {
+        inventory.audit(601, "INVENTORY_ITEM_UPDATED", item, "{}", "{}");
+        var auditSql = """
+                INSERT INTO audit_log(action,resource_type,result,trace_id,actor_kind,operation_key)
+                VALUES ('LOGIN','USER_ACCOUNT','FAILURE','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','ANONYMOUS',?)
+                """;
+        String operation = "a".repeat(64);
+        assertThat(jdbc.update(auditSql, operation)).isOne();
+        var tx = new TransactionTemplate(new DataSourceTransactionManager(source));
+        assertThatThrownBy(() -> tx.executeWithoutResult(status -> {
+            var current = inventory.item(item, true);
+            assertThat(inventory.updateBalance(current, 1, 2, Timestamp.from(Instant.now()))).isTrue();
+            jdbc.update(auditSql, operation);
+        })).isInstanceOf(DuplicateKeyException.class);
+        assertThat(inventory.item(item, false).onHand()).isEqualTo(3);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM audit_log WHERE operation_key=?",
+                Integer.class, operation)).isOne();
+        var diagnosticSql = """
+                INSERT INTO diagnostic_error(code,trace_id,source_kind,error_kind,route_code,occurred_at,expires_at)
+                VALUES ('D-0123456789ABCDEF','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',?,'VUE_ERROR','HOME',
+                        '2026-01-01','2026-01-31')
+                """;
+        assertThatThrownBy(() -> jdbc.update(diagnosticSql, "UNKNOWN")).isInstanceOf(DataAccessException.class);
+        assertThat(jdbc.update(diagnosticSql, "CLIENT")).isOne();
+        assertThatThrownBy(() -> jdbc.update(diagnosticSql, "CLIENT")).isInstanceOf(DuplicateKeyException.class);
+    }
+
+    /** 忽略 V21 新列与审计旧列唯一允许的可空性、索引汇总变化。 */
+    private static List<Map<String, Object>> auditComparableColumns(JdbcTemplate jdbc) {
+        var newColumns = Set.of("actor_kind", "actor_roles", "reason_code", "operation_key");
+        var columns = columns(jdbc).stream().filter(column -> !"diagnostic_error".equals(column.get("TABLE_NAME"))
+                && !("audit_log".equals(column.get("TABLE_NAME")) && newColumns.contains(column.get("COLUMN_NAME"))))
+                .toList();
+        for (var column : columns) {
+            if ("audit_log".equals(column.get("TABLE_NAME"))) {
+                column.remove("COLUMN_KEY");
+                if ("actor_user_id".equals(column.get("COLUMN_NAME")) || "resource_id".equals(column.get("COLUMN_NAME"))) {
+                    column.remove("IS_NULLABLE");
+                }
+            }
+        }
+        return columns;
     }
 
     /** 用真实 InnoDB 履行余额和完工流水的同事务原子性、外键与唯一性。 */

@@ -27,7 +27,8 @@ export interface InventoryItem extends InventoryOption {
   metadataVersion: number
 }
 
-export type InventoryItemCreate = Pick<InventoryItem, 'skuCode' | 'name' | 'spec' | 'unit' | 'lowThreshold'>
+export type InventoryItemCreate = Pick<InventoryItem, 'name' | 'spec' | 'unit' | 'lowThreshold'> &
+  Partial<Pick<InventoryItem, 'skuCode'>>
 export type InventoryItemPatch = Pick<InventoryItem, 'metadataVersion' | 'name' | 'spec' | 'lowThreshold' | 'enabled'>
 export type ManualMovementType = 'RECEIPT' | 'MANUAL_OUT' | 'ADJUST_IN' | 'ADJUST_OUT' | 'RETURN'
 export type InventoryMovementType = ManualMovementType | 'COMPLETION_USE'

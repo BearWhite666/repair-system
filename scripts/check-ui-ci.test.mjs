@@ -23,7 +23,7 @@ test('actual parsed CI contract passes from current repository', () => {
   assert.equal(result.status, 0, result.stderr)
 })
 
-test('historical baseline must be fetched before checking shared UI rendering', () => {
+test('historical baseline must be fetched before checking test inventory, regressions and shared UI rendering', () => {
   fails(workflow => {
     const steps = workflow.jobs['frontend-lint'].steps
     const fetch = steps.findIndex(item => item.name === 'Fetch historical UI evidence baseline')
@@ -158,4 +158,13 @@ test('project frontend roots cannot be disabled or selectively hidden',()=>{
       assert.match(checkProjectUiScope({schemaVersion,[key]:scope}).join(' '),/real frontend source roots/)
     }
   }
+})
+
+test('historical baseline must precede the Git-backed test inventory regression', () => {
+  fails(workflow => {
+    const steps = workflow.jobs['frontend-lint'].steps
+    const fetch = steps.findIndex(item => item.name === 'Fetch historical UI evidence baseline')
+    const regression = steps.findIndex(item => item.name === 'SDLC checker regression tests')
+    ;[steps[fetch], steps[regression]] = [steps[regression], steps[fetch]]
+  }, /order/)
 })

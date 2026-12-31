@@ -23,3 +23,7 @@
 ### 复用资源
 
 策略表单是 `AdminDispatchView` 的页面专属组件，沿用 Element Plus 按钮、弹窗、开关和现有 Iconify 计时图标。超时详情沿用通知列表、`NotificationCenter`、`TicketTimeline` 和 `AdminTicketsView`。
+
+### V21 外观修正
+
+放大自动改派开关和标签，常态不重复说明关闭开关的效果。仅当选择开启且尚未保存时提示必要规则，未保存不改变现行策略。时限及已生效的提醒和改派条件以业务详细设计为准。

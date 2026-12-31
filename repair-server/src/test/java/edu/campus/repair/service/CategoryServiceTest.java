@@ -26,7 +26,7 @@ class CategoryServiceTest {
     @Mock
     private CategoryMapper mapper;
     @Mock
-    private AuditLogService audit;
+    private CriticalAuditWriter audit;
     private CategoryService service;
     private Category row;
 
@@ -60,7 +60,7 @@ class CategoryServiceTest {
         when(mapper.edit(any())).thenReturn(0);
         assertThatThrownBy(() -> service.update(10, new CategoryUpdateRequest("灯", null, null, 10, 0L), 1))
                 .hasMessageContaining("记录已被修改");
-        verify(audit, never()).record(any(), any(), any(), any());
+        verify(audit, never()).appendInTransaction(any());
     }
 
     /** 版本耗尽只阻止需要递增的写，仍允许删除。 */

@@ -57,7 +57,7 @@ export async function saveDutyShift(id: string | undefined, command: DutyCommand
   ).data.data
 }
 
-export type Phase = 'ROUTING' | 'ALERT' | 'REVIEW' | 'NORMAL' | 'RESOLVED'
+export type Phase = 'ROUTING' | 'ALERT' | 'REVIEW' | 'NORMAL' | 'RESOLVED' | 'CLOSED_BY_REPAIR'
 export type DutyState = 'ROUTING' | 'PRIMARY' | 'BACKUP' | 'CLAIMED' | 'UNCLAIMED' | 'HANDOVER' | 'CLOSED'
 export type Action = 'claim' | 'review' | 'correct' | 'handover'
 export type ProductionIncident = {
@@ -157,6 +157,7 @@ export const phaseNames: Record<Phase, string> = {
   REVIEW: '待人工核查',
   NORMAL: '已恢复普通排队',
   RESOLVED: '已结案',
+  CLOSED_BY_REPAIR: '随工单完工关闭',
 }
 export const dutyNames: Record<DutyState, string> = {
   ROUTING: '等待分流',

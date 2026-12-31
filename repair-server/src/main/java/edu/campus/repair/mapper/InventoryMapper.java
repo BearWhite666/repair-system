@@ -145,6 +145,12 @@ public class InventoryMapper {
         return key.getKey().longValue();
     }
 
+    /** 创建事务内替换临时编码，不修改已发布编码。 */
+    public boolean finalizeItemCode(long id, String provisionalCode, String code) {
+        return db.update("UPDATE inventory_item SET sku_code=? WHERE id=? AND sku_code=?", code, id, provisionalCode)
+                == 1;
+    }
+
     /** 只检查元数据版本，不覆盖并发出入库的余额。 */
     public boolean updateMetadata(long id, int version, String name, String spec, int threshold, boolean enabled, Timestamp now) {
         return db.update("""

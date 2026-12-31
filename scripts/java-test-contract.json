@@ -173,7 +173,7 @@
       "concurrentCompletionAndHistoricalIsolation",
       "concurrentRegistrationAndCompletionDoNotDeadlock",
       "confirmationManualFallbackAndQuota",
-      "confirmedHazardClosesOnlyForActualAssigneeAndCurrentVersion",
+      "confirmedHazardClosesWithRepairAndRetainsVerificationHistory",
       "dutyEscalationHandoverAndUnclaimed",
       "dutyScopeFiltersBeforePaging",
       "emergencyPhotosBindPerReportAndUseLiveScope",
@@ -187,12 +187,13 @@
       "ordinaryCompletionReleasesCapacityAndIsIdempotent",
       "photosRequireExistingAttachmentPermission",
       "rejectsInvalidEmergencyPhotosWithoutPartialBinding",
-      "routingReviewAndLegacyOptionsNeverCloseIncidents",
+      "reworkAllowsNewIncidentWithoutReopeningHistory",
+      "routingAndReviewCloseWithRepairAndLateCallbacksDoNotReviveThem",
       "shiftAndHandoverBoundariesKeepOnlyAuthorizedDutyWorkers",
       "supplementFloodCoalescesNoticesButKeepsAllEvidence",
       "suspectedAlertsCanBeVerifiedAndShowActualDispatch",
       "unavailablePrimaryAndBackupTimeout",
-      "unclearedHazardRemainsLinkedAfterRepair"
+      "unverifiedAlertClosesRegardlessOfLegacyFlagAndAutomaticAcceptanceStillWorks"
     ],
     "edu.campus.repair.controller.ProfileControllerTest": [
       "avatarIsNormalizedReplacedAndPrivate",
