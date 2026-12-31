@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -24,11 +24,55 @@ title 员工工单、在岗签到、转派/协办：业务流程图
 
 start
 :FLW-task-business-01\n维修工签到并切换在岗;
+if (维修工未在岗) then ([是])
+  :FLW-task-boundary-01\n不进入自动派单候选；已接工单仍可处理;
+  stop
+else ([否])
+endif
 :FLW-task-business-02\n查看我的任务;
 :FLW-task-business-03\n查看工单详情（无需接单）;
+if (操作非本人工单) then ([是])
+  :FLW-task-boundary-02\n返回 40301，前端提示无权操作;
+  stop
+else ([否])
+endif
+if (工单状态与操作不匹配) then ([是])
+  :FLW-task-boundary-03\n返回 40901，前端提示刷新后重试;
+  stop
+else ([否])
+endif
+
+if (维修工无法处理？) then ([是])
+  :FLW-task-exception-03\n子流程：退回\n工单回到待分配并通知管理员；维修工任务移除\n→ 终止;
+  stop
+else ([否])
+endif
 :FLW-task-business-04\n处理并在工单内沟通;
 :FLW-task-business-05\n需要时提交转派/协办申请（目标人 + 原因）;
+if (目标人不可派单（本人/离岗/停用/技能不匹配）) then ([是])
+  :FLW-task-boundary-04\n前端提示：目标人不可选；返回 40001;
+  stop
+else ([否])
+endif
+if (同一工单已有待审批申请) then ([是])
+  :FLW-task-boundary-05\n前端提示：申请已提交，请等待审批；返回 40901;
+  stop
+else ([否])
+endif
 :FLW-task-business-06\n管理员在调度安排中审批通过;
+if (审批时工单已被完成或改派) then ([是])
+  :FLW-task-boundary-06\n调度审批页提示刷新；返回 40901;
+  stop
+else ([否])
+endif
+
+switch (按实际异常或正常结果分支)
+case (管理员审批驳回)
+  :FLW-task-exception-01\n子流程：驳回处理\n保持原负责人与原状态，前端提示驳回原因；维修工继续处理\n→ 回到主流程;
+case (审批通过后改派写入失败)
+  :FLW-task-exception-02\n子流程：重试\n保持原工单状态，前端提示改派未生效并重试；Loki 记录错误与堆栈\n→ 回到主流程;
+case (无对应异常)
+endswitch
 :FLW-task-business-07\n系统改派给 B 并进入 B 的任务列表；或 B 加入协办人;
 :FLW-task-business-08\n处理人完成并上传处理照片;
 stop
@@ -37,7 +81,8 @@ legend bottom
   <b>REQ-task-01</b> · 需求规格 §3.12
   开始：维修工登录管理端
   结束：工单待确认；转派生效的已从我的任务移除
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-task-01、AC-task-02、AC-task-03、AC-task-04、AC-task-05、AC-task-06、AC-task-07、AC-task-08、AC-task-09、AC-task-10
 endlegend
 
 @enduml

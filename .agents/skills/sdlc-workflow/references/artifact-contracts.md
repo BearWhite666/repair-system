@@ -4,11 +4,13 @@
 
 | 回答的问题 | 当前权威 |
 |---|---|
-| 做什么、满足哪些用户条件？ | `requirements/需求规格.md`：角色、REQ/AC/NFR、业务/边界/异常；正式流程图保留在 `requirements/flows/<feature>/`。调研结论及来源在 `research/调研报告.md`。 |
+| 做什么、满足哪些用户条件？ | `requirements/需求规格.md`：角色、REQ/AC/NFR、业务/边界/异常；在 `requirements/flows/<feature>/业务流程图.svg` 同图表达主线、边界和异常，保留同名可编辑源。产品调研见 `research/调研报告.md`，访谈和竞品资料按需归入 `research/interviews/` 和 `research/competitors/`。 |
+| 为何选择这些技术？ | `architecture/技术调研.md` 维护跨功能技术比较、核心算法可行性、证据与 ARC 决策，局部算法归详细设计。 |
+| 工程约束和 CI 如何执行？ | `standards/工程规范.md` 定义八类规则和工具映射，`ci/CI设计.md` 维护任务、触发、成本和失败策略。真正执行的配置和脚本保留在目标项目原生位置。 |
 | 系统如何分层、依赖与部署？ | `architecture/架构设计.md` 当前快照及 `architecture/diagrams/`；仅修改真正变化的跨功能边界。 |
 | 哪份材料代表这个功能现状？ | `feature-index.json` 是机器入口；`architecture/功能实现索引.md` 是人读定位视图。两个入口都应指向同一来源，不另写两份事实。 |
 | 业务怎样实现？ | `design/<feature>/详细设计.md` 按功能维护业务规则、权限、状态、接口、数据、算法和内部协作。 |
-| 用户怎样完成页面任务？ | `design/<feature>/UI设计.md` 按功能维护页面概要、操作路径、信息层级、结构、交互与资源选用，引用业务详细设计和全局 UI 规范。 |
+| 用户怎样完成页面任务？ | `design/<feature>/UI设计.md` 按功能维护页面概要、操作路径、信息层级、结构、交互与资源选用，引用业务详细设计和全局 UI 规范。目标效果图放在同一功能的 `mockups/` 下，嵌入对应页面章节。 |
 | 公共 API 与共享数据如何约定？ | `architecture/接口文档.md`、`architecture/数据库表.md` 中已确立的公共契约、通用约定和跨功能锚点；功能详细设计引用契约并解释实现，不复制整张表。旧功能的现有定义继续生效，直至明确迁移。 |
 | 如何设计及执行验证？ | `tests/测试计划.md` 维护 TC 和验收映射；详细设计记录关键测试义务、场景和 TC 引用，结果在 `design/<feature>/测试报告.md`。没有全局测试报告。 |
 | 通用 UI 规则、可复用资源及用户体验证据在哪里？ | `ui/design.md` 维护全局布局、交互惯例、组件规范、正式 Token 语义及结构化 [UI 规则](ui-engineering/ui-validation.md)。正式与候选登记维护资源用途、源码和实际使用关系，见[资产规范](ui-engineering/asset-sop.md)。用户体验记录在 `design/<feature>/验收记录.json`，见[UI 记录](ui-engineering/ui-evidence.md)。 |
@@ -16,11 +18,26 @@
 
 ## 项目资源索引
 
-`feature-index.json` 是导航文件，不复制正文或元数据全集。路径均相对仓库根（含功能 `path` 与 `history`）。`businessResources` 登记真实存在的 `requirements/architecture/api/data/tests/state` 文档；`ui` 登记有无界面、设计规范、正式组件资产 `assets`、源码、路由和 Token 入口；启用正式/候选生命周期时增加可选的 `componentCandidates/tokenAssets/tokenCandidates`，指向实际登记表（见[资产规范](ui-engineering/asset-sop.md)），不复制条目或 Token 数值。正式 Token 语义表可直接位于全局 `ui.design` 文档，`tokenAssets` 指向同一路径；候选表保持独立。`features` 保持现行与历史映射、依赖和验收范围，可加简短 `summary`、`keywords`。schema 2 的可选 `features[].uiDesignPath` 只登记 UI 设计文档的仓库根相对路径 `.BearWhite/sdlc-workflow/design/<id>/UI设计.md`，目录名沿用功能 ID。`path` 继续定位业务详细设计（包括原有业务路径），`ui.stage` 与 `ui.sources` 继续登记验收状态和源码范围。按同名 schema 校对和索引一起提交真实文档；尚未创建的文档不填假路径。
+`feature-index.json` 是导航文件，不复制正文或元数据全集。路径均相对仓库根（含功能 `path` 与 `history`）。`businessResources` 只登记已经存在的资料，使用下面的资源键；`ui` 登记有无界面、设计规范、正式组件资产 `assets`、源码、路由和 Token 入口；启用正式/候选生命周期时增加可选的 `componentCandidates/tokenAssets/tokenCandidates`，指向实际登记表（见[资产规范](ui-engineering/asset-sop.md)），不复制条目或 Token 数值。正式 Token 语义表可直接位于全局 `ui.design` 文档，`tokenAssets` 指向同一路径；候选表保持独立。`features` 保持现行与历史映射、依赖和验收范围，可加简短 `summary`、`keywords`。schema 2 的可选 `features[].uiDesignPath` 只登记 UI 设计文档的仓库根相对路径 `.BearWhite/sdlc-workflow/design/<id>/UI设计.md`，目录名沿用功能 ID。`path` 继续定位业务详细设计（包括原有业务路径），`ui.stage` 与 `ui.sources` 继续登记验收状态和源码范围。按同名 schema 校对和索引一起提交真实文档；尚未创建的文档不填假路径。
 
 资源一致性门禁（`resource-consistency-check.mjs`）仅核对 UI 设计文件是否已登记、无 UI 声明是否与设计文档冲突、以及可静态定位的实际路由源码是否与页面声明一致；确定冲突时输出文件、位置和修复原因并阻断既有 SDLC CI 门禁。声明的 UI 规则由同一 SDLC 入口校验，定义、范围与适配器见[规则契约](ui-engineering/ui-validation.md)。未实现、无静态路由或框架解析能力不足的页面不冒充已验证冲突。AI 仍负责页面功能归属和分类判断，不增加语义推断。
 
 按功能定位时，`resource-catalog.mjs --domain business --feature <id>` 将已配置的 UI 设计路径返回在 `ui.uiDesignPath`，`resources` 继续列业务详细设计及历史位置。
+
+| businessResources 键 | 新项目默认相对工作流目录的位置 |
+| --- | --- |
+| `state` | `state.md` |
+| `research` | `research/调研报告.md` |
+| `requirements` | `requirements/需求规格.md` |
+| `technology` | `architecture/技术调研.md` |
+| `architecture` | `architecture/架构设计.md` |
+| `api` | `architecture/接口文档.md` |
+| `data` | `architecture/数据库表.md` |
+| `standards` | `standards/工程规范.md` |
+| `tests` | `tests/测试计划.md` |
+| `ci` | `ci/CI设计.md` |
+
+登记时加上仓库根相对前缀，例如 `"standards": ".BearWhite/sdlc-workflow/standards/工程规范.md"`。已有项目可注册真实原路径。按需登记 UI 表，例如 `ui/组件资产.md`、`ui/候选组件.md`、`ui/候选Token.md`，不强制搬迁。项目采用的 Skill 版本只读 `state.md` 顶部的工作流版本，索引的 `schemaVersion` 只服务于 JSON 解析。
 
 同一工作区只留一个权威索引。旧 `design/index.json`（schema 1）只读兼容；迁移时转换相对路径、保留旧记录原始字节，在同一改动中用 `feature-index.json`（schema 2）替换它。两文件同时存在、索引缺失或损坏都要核对，不能自动降级。旧 `sdlc-context.mjs` 可继续用，新调用用 `business-resource-search.mjs`，两者共用实现。
 
@@ -32,7 +49,7 @@
 2. **结构与调用**：文件、类/组件/函数职责；关键方法签名、参数/返回、敏感字段、调用关系、失败契约。没有类的代码用实际函数、模块与数据结构，不硬造类。
 3. **业务规则与时序**：示例或伪代码讲清关键算法、顺序、条件分支、边界；并发/异步流程给时序；状态列「旧状态＋触发＋前置 → 新状态＋副作用」，包括重复、撤销和非法转换。
 4. **数据与安全**：事务边界、读写集合、唯一性、锁顺序/版本校验、幂等、补偿；哪个角色可看/可改哪条数据、拒绝时如何反馈。有迁移时写兼容顺序、失败恢复和验证；接口/表指向权威条目。
-5. **验证**：按每项风险给出可执行的验证输入、期望、不应产生的副作用、测试层与 TC。明确受影响的另一端和原来依赖的行为。涉及页面时引用对应 UI 设计章节，业务权限和失败契约继续在本功能详细设计明确。
+5. **验证**：按风险写明要保证的行为、不应产生的副作用和 TC 引用，输入、步骤及断言只在测试计划定义。明确受影响的另一端和原来依赖的行为。涉及页面时引用对应 UI 设计章节，业务权限和失败契约继续在本功能详细设计明确。
 
 例如「查看消息即已读」不能只写「前后端联调」：应明确目标加载成功才调用、服务端如何校验归属、重复请求的结果、同一工单后续新通知是否保持未读，以及失败时怎样验证未清除。缺失会改变实现选择的内容不能用模板标题充数；不适用的事务或页面不硬填。
 
@@ -42,7 +59,9 @@
 
 设计内注明计划复用的组件或 Token。实际路由、权限与消费关系由真实源码和资产核验提供。页面验收以可唯一对应到该页面和体验角色的原有用户记录为准。同名、同角色且共用源码的页面仍需可区分的实际验收证据，证据不足时保持未确认。按[界面协议](../commands/sdlc-ui.md)用目录查询页面简介，按选定 ID 查询对应页面章节与实现关系。独立 UI 设计的页面详情用 `summaryEvidence` 定位概要声明，用 `designSource` 定位 `##` 页面标题，用 `designSections` 返回该页 `###` 小节的来源路径、行号、标题和正文。概要声明后、首个 `###` 前有非空正文时，该正文作为首节返回。`omittedDesignSections` 表示因结果数量限制省略的小节数。
 
-## 既有项目不大搬家
+## 既有项目的接入与迁移
+
+遵循[版本迁移协议](../commands/sdlc-upgrade.md)。下列规则适用于首次接入和懒迁移。用户明确要求整体升级时检查全部现行功能，不改写历史证据。
 
 - 首次登记来源，保留所有历史位置和原编号。索引根 `schemaVersion: 2`、`features`；每项列 `id/title/status/path/history/dependsOn`。所有路径相对项目根。旧 schema 1 按原相对路径规则兼容。新项目无冻结证据不虚构历史基线；已有旧 UI 证据按其原提交登记 `legacyUiBaseline`。
 - `legacy` 指向原有功能设计；`planned` 的 `path` 为 null，表示尚无此功能独立业务详细设计，不推断系统里一行实现都没有。`design` 指向 `design/<id>/详细设计.md`；`ui: null` 表示核实本次无界面影响，否则按 UI 协议登记影响源码与状态。

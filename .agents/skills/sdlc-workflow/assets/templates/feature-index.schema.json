@@ -16,6 +16,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "research": {
+          "$ref": "#/$defs/ref"
+        },
+        "technology": {
+          "$ref": "#/$defs/ref"
+        },
         "requirements": {
           "$ref": "#/$defs/ref"
         },
@@ -26,6 +32,12 @@
           "$ref": "#/$defs/ref"
         },
         "data": {
+          "$ref": "#/$defs/ref"
+        },
+        "standards": {
+          "$ref": "#/$defs/ref"
+        },
+        "ci": {
           "$ref": "#/$defs/ref"
         },
         "tests": {

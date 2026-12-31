@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -25,8 +25,29 @@ title 文件上传：业务流程图
 start
 :FLW-file-business-01\n选择图片或视频;
 :FLW-file-business-02\n前端校验类型与大小;
+if (格式不在白名单) then ([是])
+  :FLW-file-boundary-01\n前端拦截，后端返回 40001;
+  stop
+else ([否])
+endif
+if (单文件超过 5MB 或单工单超过 3 个) then ([是])
+  :FLW-file-boundary-02\n返回 40001;
+  stop
+else ([否])
+endif
 :FLW-file-business-03\n上传;
+if (未登录上传) then ([是])
+  :FLW-file-boundary-03\n返回 40101;
+  stop
+else ([否])
+endif
 :FLW-file-business-04\n后端校验并保存;
+
+if (磁盘写入失败？) then ([是])
+  :FLW-file-exception-01\n返回 50000，不写附件记录;
+  stop
+else ([否])
+endif
 :FLW-file-business-05\n返回附件 ID 与 URL;
 :FLW-file-business-06\n创建或完成工单时绑定;
 stop
@@ -35,7 +56,8 @@ legend bottom
   <b>REQ-file-01</b> · 需求规格 §3.16
   开始：用户发起文件上传
   结束：返回附件 ID 与 URL
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-file-01、AC-file-02、AC-file-03
 endlegend
 
 @enduml

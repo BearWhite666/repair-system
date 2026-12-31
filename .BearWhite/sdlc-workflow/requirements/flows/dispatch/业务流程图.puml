@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -25,16 +25,44 @@ title 自动派单：业务流程图
 start
 :FLW-dispatch-business-01\n工单进入待派单;
 :FLW-dispatch-business-02\n计算在岗且技能匹配的候选维修工;
+if (无在岗维修工或无人匹配技能) then ([是])
+  :FLW-dispatch-boundary-01\n保持 PENDING，通知管理员人工处理;
+  stop
+else ([否])
+endif
+if (维修工已禁用) then ([是])
+  :FLW-dispatch-boundary-03\n不进入候选；人工指定时返回 40001;
+  stop
+else ([否])
+endif
 :FLW-dispatch-business-03\n按位置、负载、评分排序;
 :FLW-dispatch-business-04\n条件更新为 ASSIGNED 并写日志;
+if (工单状态已被其他管理员改变) then ([是])
+  :FLW-dispatch-boundary-02\n条件更新失败，返回 40901;
+  stop
+else ([否])
+endif
+
+if (两个管理员同时派单？) then ([是])
+  :FLW-dispatch-exception-01\n条件更新只有一条成功，其余 40901;
+  stop
+else ([否])
+endif
 :FLW-dispatch-business-05\n通知维修工;
+if (通知写入失败？) then ([是])
+  :FLW-dispatch-exception-02\n子流程：重试\n异常写入 Loki 错误日志（含 traceId/堆栈）；重试，不阻塞派单\n↳ 终止;
+  stop
+else ([否])
+endif
+
 stop
 
 legend bottom
   <b>REQ-dispatch-01</b> · 需求规格 §3.9
   开始：工单创建后进入派单队列
   结束：工单 ASSIGNED 且维修工已通知
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-dispatch-01、AC-dispatch-02、AC-dispatch-03、AC-dispatch-04
 endlegend
 
 @enduml

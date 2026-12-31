@@ -5,8 +5,10 @@ export const indexFile = 'feature-index.json';
 export const legacyIndexFile = 'design/index.json';
 export const resourceHome = '.BearWhite/sdlc-workflow';
 export const defaultBusinessResources = Object.freeze({
+  research:'research/调研报告.md', technology:'architecture/技术调研.md',
   requirements:'requirements/需求规格.md', architecture:'architecture/架构设计.md',
   api:'architecture/接口文档.md', data:'architecture/数据库表.md',
+  standards:'standards/工程规范.md', ci:'ci/CI设计.md',
   tests:'tests/测试计划.md', state:'state.md',
 });
 export const designPath = id => 'design/' + id + '/详细设计.md';
@@ -78,7 +80,8 @@ export function readIndexSource(base) {
 
 export function indexRequired(base) {
   const root=repoForBase(path.resolve(base)), prefix=prefixFor(root,path.resolve(base));
-  return /^- 工作流版本[:：]\s*2\s*$/m.test(readText(root,fromBase(prefix,'state.md'))) || containedDirs(root,fromBase(prefix,'design')).length>0
+  const card=readText(root,fromBase(prefix,'state.md')).split(/^##\s+/m,1)[0];
+  return /^- 工作流版本[:：][ \t]*(?:[2-9]|[1-9]\d+)(?:\.\d+){0,2}[ \t]*$/m.test(card) || containedDirs(root,fromBase(prefix,'design')).length>0
     || /(?:design\/index|feature-index)\.json/.test(readText(root,fromBase(prefix,'architecture/功能实现索引.md')));
 }
 function requirements(root,ref) {
@@ -88,7 +91,7 @@ function requirements(root,ref) {
   for(const m of doc.matchAll(/\bREQ-([a-z0-9-]+)-\d{2,3}\b/g)) if(!names.has(m[1])) names.set(m[1],m[1]);
   return names;
 }
-function readIndex(root,base) {
+function readIndex(root,base,{validateRequirements=true}={}) {
   const prefix=prefixFor(root,base), source=readIndexSource(base), {format,json,present}=source;
   const issues=[...source.issues], archive=containedDirs(root,fromBase(prefix,'build/archive'));
   const active=containedDirs(root,fromBase(prefix,'build')).filter(n=>n!=='archive');
@@ -108,7 +111,7 @@ function readIndex(root,base) {
 
   const ui=normalizeUi(root,prefix,format,json,issues);
   const result={...source,businessResources,ui,issues,requiresIndex,uiProject:format==='v2'?json?.ui:json?.uiProject,legacyUiBaseline:json?.legacyUiBaseline};
-  const planned=requirements(root,businessResources.requirements);
+  const planned=!present||format!=='v2'||validateRequirements?requirements(root,businessResources.requirements):new Map();
   if(!present) {
     if(requiresIndex) issues.push('索引缺少 design/index.json 或 feature-index.json；请恢复已登记索引，不得降级为旧版模式');
     const ids=new Set([...planned.keys(),...archive,...active]);
@@ -215,9 +218,9 @@ export function readDesignIndex(base) {
 }
 
 // All public resource locators use repository-relative paths.
-export function readResourceIndex(root) {
+export function readResourceIndex(root,options) {
   root=path.resolve(root);
-  const base=path.join(root,resourceHome), {json,...result}=readIndex(root,base);
+  const base=path.join(root,resourceHome), {json,...result}=readIndex(root,base,options);
   return {...result,indexFile:fromBase(resourceHome,result.indexFile),features:result.features.map(f=>({
     ...f,path:fromBase(resourceHome,f.path),history:f.history.map(ref=>fromBase(resourceHome,ref)),
   }))};

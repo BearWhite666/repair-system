@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -24,18 +24,40 @@ title 用户管理：业务流程图
 
 start
 :FLW-users-business-01\n管理员打开用户管理;
+if (非管理员访问) then ([是])
+  :FLW-users-boundary-03\n返回 40301;
+  stop
+else ([否])
+endif
 :FLW-users-business-02\n筛选或搜索;
 :FLW-users-business-03\n新建维修工或编辑用户;
 :FLW-users-business-04\n启用、禁用或重置密码;
+if (禁用有进行中工单的维修工) then ([是])
+  :FLW-users-boundary-02\n允许禁用，但需先转派其进行中工单;
+  stop
+else ([否])
+endif
+
+if (删除有工单记录的用户？) then ([是])
+  :FLW-users-exception-01\n禁止物理删除，改为禁用;
+  stop
+else ([否])
+endif
 :FLW-users-business-05\n分配角色;
 :FLW-users-business-06\n保存并生效;
+if (用户名重复) then ([是])
+  :FLW-users-boundary-01\n返回 40001;
+  stop
+else ([否])
+endif
 stop
 
 legend bottom
   <b>REQ-users-01</b> · 需求规格 §3.14
   开始：用户打开用户管理入口
   结束：用户变更已保存并生效
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-users-01、AC-users-02、AC-users-03、AC-users-04、AC-users-05、AC-users-06
 endlegend
 
 @enduml

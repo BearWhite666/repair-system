@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -24,8 +24,24 @@ title 数据看板与导出：业务流程图
 
 start
 :FLW-dashboard-business-01\n管理员打开看板;
+if (非管理员访问) then ([是])
+  :FLW-dashboard-boundary-02\n返回 40301;
+  stop
+else ([否])
+endif
 :FLW-dashboard-business-02\n选择时间范围与筛选;
 :FLW-dashboard-business-03\n查询聚合数据;
+if (所选范围无数据) then ([是])
+  :FLW-dashboard-boundary-01\n显示 0 与空状态图;
+  stop
+else ([否])
+endif
+
+if (聚合查询超时？) then ([是])
+  :FLW-dashboard-exception-01\n返回缓存或提示缩小时间范围;
+  stop
+else ([否])
+endif
 :FLW-dashboard-business-04\n展示卡片与图表;
 :FLW-dashboard-business-05\n导出当前筛选结果;
 stop
@@ -34,7 +50,8 @@ legend bottom
   <b>REQ-dashboard-01</b> · 需求规格 §3.8
   开始：用户进入看板入口
   结束：看板或导出结果已展示
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-dashboard-01、AC-dashboard-02、AC-dashboard-03
 endlegend
 
 @enduml

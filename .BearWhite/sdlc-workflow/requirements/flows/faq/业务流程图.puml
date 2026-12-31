@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -25,16 +25,53 @@ title FAQ 自助排查：业务流程图
 start
 :FLW-faq-business-01\n进入帮助中心;
 :FLW-faq-business-02\n选择分类或输入关键词;
+if (关键词为空且未选分类) then ([是])
+  :FLW-faq-boundary-01\n展示分类与热门 FAQ，不检索;
+  stop
+else ([否])
+endif
 :FLW-faq-business-03\n检索并浏览 FAQ 列表;
+if (无匹配 FAQ) then ([是])
+  :FLW-faq-boundary-02\n展示热门 FAQ 与直接报修入口;
+  stop
+else ([否])
+endif
+
+if (FAQ 检索超时？) then ([是])
+  :FLW-faq-exception-01\n子流程：降级\n前端提示检索超时；降级为关键词或分类检索，返回热门 FAQ\n↳ 回到主流程;
+else ([否])
+endif
 :FLW-faq-business-04\n打开 FAQ 条目;
+if (条目已停用或不存在) then ([是])
+  :FLW-faq-boundary-03\n返回 40401，提示已下线;
+  stop
+else ([否])
+endif
+
+if (FAQ 内容加载失败？) then ([是])
+  :FLW-faq-exception-02\n子流程：重试\n前端提示加载失败；重试 1 次后继续展示缓存或热门 FAQ\n↳ 回到主流程;
+else ([否])
+endif
 :FLW-faq-business-05\n按排查步骤操作;
+if (按步骤操作后未解决) then ([是])
+  :FLW-faq-boundary-04\n打开报修表单，预填分类/位置/标题/摘要;
+  stop
+else ([否])
+endif
+if (报修预填失败？) then ([是])
+  :FLW-faq-exception-03\n前端提示预填失败；打开空白报修表单，保留用户输入;
+  stop
+else ([否])
+endif
+
 stop
 
 legend bottom
   <b>REQ-faq-01</b> · 需求规格 §3.2
   开始：已登录用户进入 FAQ 帮助中心
   结束：问题已解决，未创建工单
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-faq-01、AC-faq-02、AC-faq-03、AC-faq-04、AC-faq-05、AC-faq-07
 endlegend
 
 @enduml

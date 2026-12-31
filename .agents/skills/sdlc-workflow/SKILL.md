@@ -1,28 +1,32 @@
 ---
 name: sdlc-workflow
-description: 按任务影响推进软件工程工作，包括既有项目维护、新功能、完整项目、分层测试与交付。也用于 sdlc 系列阶段命令和恢复已有项目进度。
+description: 按任务影响选择软件工程入口，适用于已有项目查询和维护、新需求与功能、完整工程、规范和测试设计、CI、验收交付及工作流升级。支持 sdlc 系列命令和自然语言。
+metadata:
+  version: "3.0.0"
 ---
 
 # 软件工程工作流
 
-**先判定要改变什么，再加载资料。** 报进度用「哪个功能、做完什么、下一步或阻塞」，不拿内部状态编号让用户猜。项目约束看项目自己的 AGENTS.md；以下路径相对工作流根 `.BearWhite/sdlc-workflow/`。
+先看项目约束和用户本次目标。以下项目资料相对 `.BearWhite/sdlc-workflow/`，本包链接相对 Skill 入口。**只读本次任务需要的协议和资料。** 进度用自然中文说明功能、实际结果、下一步或阻塞。
 
-| 任务 | 从哪里开始 |
+## 每次进入
+
+1. 看 `state.md` 首张短卡的「工作流版本」，与本入口的 `metadata.version` 按数字段比较（如 2 等于 2.0.0）。首次新建工程按当前版本初始化。已有项目缺少版本或版本较旧，只加载[适用迁移规则](commands/sdlc-upgrade.md)中与当前工作有关的部分。版本较高或无法判定时可只读核对，避免降级写入。查询不触发迁移，安装 Skill 不修改项目。
+2. 按下表进入。直接使用阶段命令也遵循同一入口。按影响和风险判断，不按行数。用户已有明确范围时直接沿用，缺证据时才回查上游。操作授权和确需协作时看[任务边界](references/state-and-gates.md)。
+
+| 本次目标 | 从哪里进入 |
 | --- | --- |
-| 查询 | 找到能回答的事实，说明来源；不改文件、不建计划。 |
-| 小修 | 边界明确、易回退且不改业务规则。按用户指示改局部，不另设设计评审。 |
-| 已有功能维护 | 定义原行为、新行为和不变项；从索引找现有合同，补受影响的设计与验证。 |
-| 新功能或重大重构 | 能力、权限、状态、数据边界或跨模块契约改变：先确认当前功能详细设计，再分工实施。 |
-| 完整软件工程 | 新建系统或整体重建：调研 → 需求 → 架构 → 各功能详细设计与实施 → 测试 → 用户验收 → 部署与维护。 |
+| 查询、恢复进度 | [状态](commands/sdlc-status.md)。查证所问事实，不写资料、不启动全局检查。 |
+| 局部小修 | 改动可回退、不改变业务约定时直接处理，验证受影响点。无需先初始化、重做设计或生成整套文档。 |
+| 已有功能维护 | 从[当前功能设计](commands/sdlc-build.md)和相关调用方确认原行为、新行为、不变项。只迁移和更新受影响的资料。 |
+| 新增需求、功能边界未定 | [需求分析](commands/sdlc-requirements.md)。仅在缺少关键证据时补[调研](commands/sdlc-research.md)。只要求需求时止于需求。 |
+| 需求明确的新功能或重大重构 | 直接进入[详细设计](commands/sdlc-build.md)。跨模块边界、共享数据或系统约束变化时才补[架构](commands/sdlc-architecture.md)。确认本轮设计后实施。 |
+| 全新项目或整个系统重建 | [初始化](commands/sdlc-init.md) → [产品调研](commands/sdlc-research.md) → [需求](commands/sdlc-requirements.md) → [架构与技术调研](commands/sdlc-architecture.md) → [工程规范](commands/sdlc-standards.md) → 适用的[全局 UI](commands/sdlc-ui.md) → [测试策略](commands/sdlc-test.md)与 [CI 设计](commands/sdlc-ci.md) → [按功能设计、实施与交付](commands/sdlc-build.md)。 |
+| 专项任务 | 直接使用[工程规范](commands/sdlc-standards.md)、[界面](commands/sdlc-ui.md)、[测试](commands/sdlc-test.md)或 [CI](commands/sdlc-ci.md)对应命令，范围由用户目标决定。 |
+| 主动整体迁移 | [升级](commands/sdlc-upgrade.md)。只迁移工程资料，不自行开发新功能或发布。 |
 
-按风险而非行数选；权限、数据迁移、并发一致性、不可逆操作或影响不明，先扩大分析范围。查询和小修默认单人。确需委派时，按任务向用户确认模型与推理强度；已指定的不再问，不擅自更换。边界、交接和审批见[状态与门禁](references/state-and-gates.md)。
+## 按需定位与交付
 
-**恢复时只读当前项。** 先读 `state.md` 顶部短卡、`feature-index.json` 的对应条目；按需运行 `node <skill>/scripts/business-resource-search.mjs --feature <id> --section <section> [--id <REQ/TC>]`。不知道功能编号时先用资源目录挑选；业务文档和 UI 资源独立检索。只读影响下一步的内容；未解析、跨功能或冲突时再扩大到相应原文。正式检查运行 `node <skill>/scripts/sdlc-check.mjs --summary`：只缩短展示，不缩小检查范围；逐项处理缺口及警告。CI 或定位原因用 `--json`。资源登记一致性由独立 `resource-consistency-check.mjs` 提供，仅校验确定性约束；已接入 `sdlc-check.mjs`，正式交付随原 CI 静态门禁执行，无需再单独重复运行。从目标项目根运行。
+已掌握相关原文时直接使用。需要定位时看 `feature-index.json` 的对应条目，或从目标项目根运行 `node <skill>/scripts/resource-catalog.mjs --domain business --list`。按功能、资源类型、章节或编号缩小范围，示例见[状态](commands/sdlc-status.md)。仅涉及界面时查页面、组件和 Token。冲突或未命中时核对相关原文。产物归属见[资料契约](references/artifact-contracts.md)，编号关系见[追踪](references/traceability.md)。
 
-只读当次所需协议：
-
-- 立项、恢复/进度：[初始化](commands/sdlc-init.md)、[状态](commands/sdlc-status.md)。
-- 确定系统或功能边界：[调研](commands/sdlc-research.md)、[需求](commands/sdlc-requirements.md)、[架构](commands/sdlc-architecture.md)。
-- 编写详细设计、实施、验证及交付：[功能实施](commands/sdlc-build.md)。现行详细设计一功能一份；架构只维护系统快照，旧档不动。[产物归属](references/artifact-contracts.md)；查 ID 关系时看[追踪](references/traceability.md)。
-- 改界面：[UI 协议](commands/sdlc-ui.md)。界面设计按功能维护在 `design/<feature>/UI设计.md`，按页面查询和更新。按任务检索页面、组件或 Token，不重复查询；组件和 Token 正式优先、未匹配才查候选，第二处真实匹配再晋升，消费减少时同步资产登记。按已确认设计进入实施，页面声明的 [UI 规则](references/ui-engineering/ui-validation.md)随原 SDLC 静态门禁检查，体验由用户在真实入口确认。
-- 设计用例、决定复用还是重跑：[测试准则](references/test-criteria.md)。小修不例行跑整套；本地证据不能替代远端必需 CI。确认设计、最终验收、发布授权分别记录。
+实现业务变更前先按风险选用例，复用已有验证。设计确认、技术通过、用户验收和集成发布授权分别处理。正式完整性检查运行 `node <skill>/scripts/sdlc-check.mjs --summary`，CI 用 `--json`。两者检查范围相同，已含资源一致性和 UI 规则检查，无需重复挂任务。Git 集成仅在用户要求的范围内交给独立的 `git-commit`。

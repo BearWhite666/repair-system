@@ -1,7 +1,7 @@
 @startuml
 <style>
 root {
-  FontName Helvetica
+  FontName Microsoft YaHei
   FontSize 12
   FontColor #000000
   BackGroundColor #FFFFFF
@@ -26,7 +26,28 @@ start
 :FLW-category-business-01\n管理员打开分类管理;
 :FLW-category-business-02\n新增或编辑分类;
 :FLW-category-business-03\n启用、停用或排序;
+if (分类停用) then ([是])
+  :FLW-category-boundary-03\n新报修不可选；历史工单仍显示分类名;
+  stop
+else ([否])
+endif
+
+if (删除失败？) then ([是])
+  :FLW-category-exception-01\n提示改为停用;
+  stop
+else ([否])
+endif
 :FLW-category-business-04\n保存;
+if (分类名称重复) then ([是])
+  :FLW-category-boundary-01\n返回 40001;
+  stop
+else ([否])
+endif
+if (分类已被工单引用) then ([是])
+  :FLW-category-boundary-02\n禁止删除，只允许停用;
+  stop
+else ([否])
+endif
 :FLW-category-business-05\n报修表单、AI 提示词与看板读取最新分类;
 stop
 
@@ -34,7 +55,8 @@ legend bottom
   <b>REQ-category-01</b> · 需求规格 §3.15
   开始：管理员进入管理端
   结束：分类变更已生效
-  标准 UML 活动图；FLW 节点 ID 与需求规格逐字对应
+  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  关联验收：AC-category-01、AC-category-02、AC-category-03
 endlegend
 
 @enduml

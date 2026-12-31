@@ -6,7 +6,7 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {runCatalog} from './resource-catalog.mjs'
 import {runUIResourceSearch} from './ui-resource-search.mjs'
-import {checkedPath, resourceContext} from './ui-resource-data.mjs'
+import {checkedPath, resourceContext, validateUiDesignMockups} from './ui-resource-data.mjs'
 import {tokenGroups} from './ui-token-resources.mjs'
 import {searchBusinessResources} from './business-resource-search.mjs'
 
@@ -76,6 +76,169 @@ test('global business locator returns design entrance and immediate dependency w
   assert.equal(detail.ui.pageCatalog.at(-1),'orders')
   assert.ok(!Object.hasOwn(detail.ui,'uiDesignPath'))
   assert.ok(!JSON.stringify(detail).includes('intentionally'))
+})
+
+test('registered global resources can be searched without a feature and only the selected document is read',t=>{
+  const f=fixture(t,{mode:'none'})
+  const entries={
+    requirements:home+'requirements/需求规格.md',
+    research:home+'research/调研报告.md',
+    technology:home+'architecture/技术调研.md',
+    standards:home+'standards/工程规范.md',
+    ci:home+'ci/CI设计.md',
+  }
+  for(const [type,ref] of Object.entries(entries))f.write(ref,'# '+type+'\n## 共同约束\nEvidence only in '+type+'.')
+  f.index.businessResources=entries
+  f.setIndex()
+  const read=fs.readFileSync
+  const bodies=new Set(Object.values(entries).map(ref=>path.join(f.root,ref)))
+  const accessed=[]
+  t.mock.method(fs,'readFileSync',(file,...args)=>{
+    if(bodies.has(file))accessed.push(file)
+    return read(file,...args)
+  })
+  const catalog=f.catalog('--domain','business','--list')
+  assert.equal(catalog.items.length,0)
+  assert.deepEqual(catalog.globalResources.map(v=>v.type),Object.keys(entries).sort())
+  assert.deepEqual(accessed,[])
+  for(const type of ['research','technology','standards','ci']) {
+    const {code,result}=searchBusinessResources(f.root,{resource:type,section:'共同约束'})
+    assert.equal(code,0)
+    assert.equal(result.feature,null)
+    assert.deepEqual(result.candidateFiles,[entries[type]])
+    assert.match(result.sources[0].fragments[0].text,new RegExp('only in '+type))
+    assert.deepEqual(accessed.splice(0),[path.join(f.root,entries[type])])
+  }
+  assert.equal(searchBusinessResources(f.root,{resource:'history'}).result.status,'invalid-query')
+  const missing=searchBusinessResources(f.root,{resource:'research',section:'没有此章节'}).result
+  assert.equal(missing.status,'no-match')
+  assert.deepEqual(missing.candidateFiles,[entries.research])
+  assert.deepEqual(accessed,[path.join(f.root,entries.research)])
+})
+
+test('a precise feature resource query preserves dependency links and never falls back to unrelated or unregistered bodies',t=>{
+  const f=fixture(t,{mode:'none'})
+  const design=home+'design/orders/详细设计.md'
+  f.write(design,'# Orders\n## API-orders-99 Here only')
+  f.write(home+'ci/CI设计.md','# CI\n## 流水线\nUndeclared document')
+  f.write('standards.md','# 工程规范\n## API-policy-01 共同约束\n实际依据。')
+  f.index.businessResources={standards:'standards.md'}
+  f.index.features.push({id:'orders',title:'Orders',status:'design',path:design,history:[],dependsOn:['review']},
+    {id:'review',title:'Review',status:'planned',path:null,history:[],dependsOn:[]})
+  f.setIndex()
+  const missing=searchBusinessResources(f.root,{feature:'orders',resource:'standards',id:'API-orders-99'}).result
+  assert.equal(missing.status,'no-match')
+  assert.deepEqual(missing.candidateFiles,['standards.md'])
+  assert.deepEqual(missing.dependencies,[{id:'review',path:null}])
+  assert.deepEqual(missing.globalConstraints,[])
+  assert.equal(searchBusinessResources(f.root,{resource:'standards',id:'API-policy-01'}).code,0)
+  const unregistered=searchBusinessResources(f.root,{resource:'ci'}).result
+  assert.equal(unregistered.status,'no-match')
+  assert.deepEqual(unregistered.candidateFiles,[])
+  f.index.businessResources.ci='../outside.md'
+  f.setIndex()
+  assert.equal(searchBusinessResources(f.root,{resource:'ci'}).result.status,'index-error')
+})
+
+test('lookup keeps the current state card isolated and matches exact source IDs and feature slugs',t=>{
+  const f=fixture(t,{mode:'none'})
+  f.index.businessResources={state:home+'state.md',technology:'tech.md',requirements:'req.md'}
+  f.write(home+'state.md','# 状态\n- 工作流版本: 3.0.0\n- 当前功能: login\n## 历史\n- 工作流版本: 2')
+  f.write('tech.md','# 技术调研\nARC-010 不同来源\nARC-01 已选方案')
+  f.write('req.md','# 需求\n## 全局约束\nAC-login-01 登录\nAC-login-web-01 其他验收')
+  f.index.features.push({id:'login',title:'登录',status:'planned',path:null,history:[],dependsOn:[]})
+  f.setIndex()
+  const search=opts=>searchBusinessResources(f.root,opts).result
+  const state=search({feature:'login',section:'state'})
+  assert.deepEqual(state.sources[0].fragments.map(v=>v.text),['- 工作流版本: 3.0.0','- 当前功能: login'])
+  assert.deepEqual(state.globalConstraints,[])
+  assert.deepEqual(search({resource:'technology',id:'ARC-01'}).trackingIds,['ARC-01'])
+  assert.deepEqual(search({resource:'requirements',feature:'login'}).trackingIds,['AC-login-01'])
+})
+
+test('mockups accept actual Markdown images in each declared page with relative paths and reference labels',t=>{
+  const f=fixture(t,{mode:'none'})
+  const dir=home+'design/orders/'
+  const design=dir+'UI设计.md'
+  f.write(dir+'mockups/订单 主状态.svg','<svg/>')
+  f.write(dir+'mockups/permissions(denied).png',Buffer.alloc(1024*1024+1))
+  f.write(design,[
+    '# 工单',
+    '## 工单清单',
+    '<!-- ui-page: {"id":"orders-list"} -->',
+    '### 目标界面效果图',
+    '![工单主状态](<./mockups/订单 主状态.svg> "主状态")',
+    '![工单主状态](./mockups/订单%20主状态.svg)',
+    '![竞品](https://example.invalid/sample.png)',
+    '## 工单审核',
+    '<!-- ui-page: {"id":"orders-review"} -->',
+    '![无权限][review]',
+    '',
+    '[review]: mockups/permissions(denied).png',
+  ].join('\n'))
+  assert.deepEqual(validateUiDesignMockups(f.root,design),[])
+})
+
+test('mockups reject examples, external screenshots, traversal, empty files, and images from other pages',t=>{
+  const f=fixture(t,{mode:'none'})
+  const dir=home+'design/orders/'
+  const design=dir+'UI设计.md'
+  f.write(dir+'mockups/ok.png','image')
+  f.write(dir+'mockups/empty.png','')
+  f.write(dir+'mockups/note.txt','page notes')
+  f.write(dir+'outside.png','image outside mocks')
+  f.write(home+'research/competitors/reference.png','competitor screenshot')
+  f.write(design,[
+    '# 工单',
+    '## 工单清单',
+    '<!-- ui-page: {"id":"orders-list"} -->',
+    '### 目标界面效果图',
+    '![工单清单](mockups/ok.png)',
+    '## 工单审核',
+    '<!-- ui-page: {"id":"orders-review"} -->',
+    '~~~md',
+    '![示例](mockups/ok.png)',
+    '~~~',
+    '在代码中 \x60![示例](mockups/ok.png)\x60',
+    '<!-- ![注释](mockups/ok.png) -->',
+    '    ![缩进代码](mockups/ok.png)',
+    '> ![引用示例](mockups/ok.png)',
+    '\\![转义语法](mockups/ok.png)',
+    '![外部](https://example.invalid/mockups/ok.png)',
+    '![竞品](../../research/competitors/reference.png)',
+    '[普通链接](mockups/ok.png)',
+    '![越界](mockups/%2E%2E/outside.png)',
+    '![空文件](mockups/empty.png)',
+    '![失效](mockups/missing.png)',
+    '![非图片](mockups/note.txt)',
+  ].join('\n'))
+  const issues=validateUiDesignMockups(f.root,design)
+  assert.deepEqual(issues.map(issue=>[issue.code,issue.line,issue.page]),[
+    ['invalid-mockup-image',19,'orders-review'],
+    ['invalid-mockup-image',20,'orders-review'],
+    ['invalid-mockup-image',21,'orders-review'],
+    ['invalid-mockup-image',22,'orders-review'],
+    ['missing-mockup-image',6,'orders-review'],
+  ])
+  assert.ok(issues.every(issue=>issue.path===design))
+  f.write(design,'# 工单\n## 无效页面\n~~~md\n<!-- ui-page: {"id":"sample"} -->\n~~~')
+  const invalid=validateUiDesignMockups(f.root,design)
+  assert.deepEqual(invalid.map(issue=>[issue.code,issue.line]),[['missing-ui-page',2]])
+})
+
+test('mockups reject a directory link redirected to a different feature',t=>{
+  const f=fixture(t,{mode:'none'})
+  const dir=home+'design/orders/'
+  const design=dir+'UI设计.md'
+  const other=home+'design/other/mockups'
+  f.write(other+'/actual.png','another feature image')
+  f.write(design,'# 工单\n## 清单\n<!-- ui-page: {"id":"orders-list"} -->\n![工单](mockups/actual.png)')
+  try { fs.symlinkSync(path.join(f.root,other),path.join(f.root,dir,'mockups'),process.platform==='win32'?'junction':'dir') }
+  catch(cause) { if (['EPERM','EACCES'].includes(cause.code)) return t.skip('目录链接权限不可用'); throw cause }
+  assert.deepEqual(validateUiDesignMockups(f.root,design).map(issue=>[issue.code,issue.line]),[
+    ['invalid-mockup-image',4],
+    ['missing-mockup-image',2],
+  ])
 })
 test('component catalog first emits group counts, expands only a selected group with pagination',t=>{
   const f=fixture(t)

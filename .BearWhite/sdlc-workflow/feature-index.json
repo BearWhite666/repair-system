@@ -7,7 +7,11 @@
     "api": ".BearWhite/sdlc-workflow/architecture/接口文档.md",
     "data": ".BearWhite/sdlc-workflow/architecture/数据库表.md",
     "tests": ".BearWhite/sdlc-workflow/tests/测试计划.md",
-    "state": ".BearWhite/sdlc-workflow/state.md"
+    "state": ".BearWhite/sdlc-workflow/state.md",
+    "research": ".BearWhite/sdlc-workflow/research/调研报告.md",
+    "technology": ".BearWhite/sdlc-workflow/architecture/技术调研.md",
+    "standards": ".BearWhite/sdlc-workflow/standards/工程规范.md",
+    "ci": ".BearWhite/sdlc-workflow/ci/CI设计.md"
   },
   "ui": {
     "mode": "present",
@@ -100,40 +104,62 @@
     {
       "id": "auth",
       "title": "登录与 RBAC",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/auth/功能设计.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/auth/详细设计.md",
       "uiDesignPath": ".BearWhite/sdlc-workflow/design/auth/UI设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/auth/功能设计.md",
         ".BearWhite/sdlc-workflow/build/archive/auth/功能归档.md",
         ".BearWhite/sdlc-workflow/build/archive/auth/测试报告.md"
       ],
-      "dependsOn": []
+      "dependsOn": [],
+      "ui": {
+        "stage": "implementation",
+        "sources": [
+          "repair-web/src/views/auth/ChangePasswordView.vue",
+          "repair-web/src/views/auth/LoginView.vue"
+        ]
+      }
     },
     {
       "id": "category",
       "title": "故障分类管理",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/category/功能设计.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/category/详细设计.md",
       "uiDesignPath": ".BearWhite/sdlc-workflow/design/category/UI设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/category/功能设计.md",
         ".BearWhite/sdlc-workflow/build/archive/category/功能归档.md",
         ".BearWhite/sdlc-workflow/build/archive/category/测试报告.md"
       ],
-      "dependsOn": []
+      "dependsOn": [],
+      "ui": {
+        "stage": "implementation",
+        "sources": [
+          "repair-web/src/views/admin/CategoryView.vue"
+        ]
+      }
     },
     {
       "id": "chat",
       "title": "工单内沟通",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/notification/P2增量合同-工单详情与双端沟通.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/chat/详细设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/notification/P2增量合同-工单详情与双端沟通.md",
         ".BearWhite/sdlc-workflow/build/archive/progress/功能设计.md"
       ],
       "dependsOn": [
         "auth",
         "notification",
         "task"
-      ]
+      ],
+      "ui": {
+        "stage": "implementation",
+        "sources": [
+          "repair-web/src/components/TicketChatPanel.vue"
+        ]
+      }
     },
     {
       "id": "dashboard",
@@ -146,10 +172,11 @@
     {
       "id": "dispatch",
       "title": "自动派单",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/dispatch/功能设计.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/dispatch/详细设计.md",
       "uiDesignPath": ".BearWhite/sdlc-workflow/design/dispatch/UI设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/dispatch/功能设计.md",
         ".BearWhite/sdlc-workflow/build/archive/dispatch/B1原始实施基线.md",
         ".BearWhite/sdlc-workflow/build/archive/dispatch/Python智能体架构改造计划.md",
         ".BearWhite/sdlc-workflow/build/archive/dispatch/功能归档.md",
@@ -162,7 +189,17 @@
       "dependsOn": [
         "users",
         "category"
-      ]
+      ],
+      "ui": {
+        "stage": "implementation",
+        "sources": [
+          "repair-web/src/views/EmergencyEntryView.vue",
+          "repair-web/src/views/ProductionEmergencyView.vue",
+          "repair-web/src/views/admin/AdminDispatchView.vue",
+          "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
+          "repair-web/src/views/admin/AdminEmergencyDutyView.vue"
+        ]
+      }
     },
     {
       "id": "faq",
@@ -316,9 +353,10 @@
     {
       "id": "notification",
       "title": "站内通知",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/notification/功能设计.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/notification/详细设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/notification/功能设计.md",
         ".BearWhite/sdlc-workflow/build/archive/notification/B1原始实施基线.md",
         ".BearWhite/sdlc-workflow/build/archive/notification/B2合同细化.md",
         ".BearWhite/sdlc-workflow/build/archive/notification/B2增量合同-查看后标读.md",
@@ -333,14 +371,21 @@
       ],
       "dependsOn": [
         "auth"
-      ]
+      ],
+      "ui": {
+        "stage": "implementation",
+        "sources": [
+          "repair-web/src/components/NotificationCenter.vue"
+        ]
+      }
     },
     {
       "id": "progress",
       "title": "进度可见",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/progress/功能设计.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/progress/详细设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/progress/功能设计.md",
         ".BearWhite/sdlc-workflow/build/archive/progress/B1实施基线.md",
         ".BearWhite/sdlc-workflow/build/archive/progress/功能归档.md",
         ".BearWhite/sdlc-workflow/build/archive/progress/测试报告.md",
@@ -351,15 +396,23 @@
       ],
       "dependsOn": [
         "report"
-      ]
+      ],
+      "ui": {
+        "stage": "implementation",
+        "sources": [
+          "repair-web/src/components/TicketTimeline.vue",
+          "repair-web/src/views/user/UserOrdersView.vue"
+        ]
+      }
     },
     {
       "id": "report",
       "title": "提交报修",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/report/详细设计.md",
       "uiDesignPath": ".BearWhite/sdlc-workflow/design/report/UI设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/report/功能设计.md",
         ".BearWhite/sdlc-workflow/build/archive/report/B1实施基线.md",
         ".BearWhite/sdlc-workflow/build/archive/report/功能归档.md",
         ".BearWhite/sdlc-workflow/build/archive/report/测试报告.md"
@@ -368,7 +421,14 @@
         "auth",
         "category",
         "file"
-      ]
+      ],
+      "ui": {
+        "stage": "implementation",
+        "sources": [
+          "repair-web/src/views/user/ReportView.vue",
+          "repair-web/src/views/user/UserHomeView.vue"
+        ]
+      }
     },
     {
       "id": "sdlc-workflow",
@@ -427,9 +487,10 @@
     {
       "id": "task",
       "title": "员工工单、在岗签到、转派/协办",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/task/详细设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/task/功能设计.md",
         ".BearWhite/sdlc-workflow/build/archive/task/B1原始实施方案.md",
         ".BearWhite/sdlc-workflow/build/archive/task/B2实施记录.md",
         ".BearWhite/sdlc-workflow/build/archive/task/B3-B4验证进度.md",
@@ -441,27 +502,37 @@
       ],
       "dependsOn": [
         "dispatch"
-      ]
+      ],
+      "ui": {
+        "stage": "implementation",
+        "sources": [
+          "repair-web/src/views/admin/AdminTicketsView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue"
+        ]
+      }
     },
     {
       "id": "test-pipeline",
       "title": "测试体系重构",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/test-pipeline/功能设计.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/test-pipeline/详细设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/test-pipeline/功能设计.md",
         ".BearWhite/sdlc-workflow/build/archive/test-pipeline/B2实施设计及审阅补充.md",
         ".BearWhite/sdlc-workflow/build/archive/test-pipeline/功能归档.md",
         ".BearWhite/sdlc-workflow/build/archive/test-pipeline/测试报告.md"
       ],
-      "dependsOn": []
+      "dependsOn": [],
+      "ui": null
     },
     {
       "id": "users",
       "title": "用户管理",
-      "status": "legacy",
-      "path": ".BearWhite/sdlc-workflow/build/archive/users/功能设计.md",
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/users/详细设计.md",
       "uiDesignPath": ".BearWhite/sdlc-workflow/design/users/UI设计.md",
       "history": [
+        ".BearWhite/sdlc-workflow/build/archive/users/功能设计.md",
         ".BearWhite/sdlc-workflow/build/archive/users/B1实施基线.md",
         ".BearWhite/sdlc-workflow/build/archive/users/功能归档.md",
         ".BearWhite/sdlc-workflow/build/archive/users/基准组件对照.md",
@@ -475,7 +546,14 @@
       ],
       "dependsOn": [
         "auth"
-      ]
+      ],
+      "ui": {
+        "stage": "implementation",
+        "sources": [
+          "repair-web/src/views/admin/UserAdminView.vue",
+          "repair-web/src/views/admin/UserImportView.vue"
+        ]
+      }
     }
   ]
 }
