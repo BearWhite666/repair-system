@@ -942,6 +942,16 @@ class ProductionEmergencyControllerTest {
         old.put("photoIds",List.of());
         complete(ticket,201,"WORKER",old).andExpect(status().isForbidden());
         submit("B","E1","补充现场信息");
+        assertThat(taskVersion(ticket)).isEqualTo(old.get("version"));
+        assertThat(version(id)).isNotEqualTo(old.get("caseVersion"));
+        var staleTask=new LinkedHashMap<>(old);
+        staleTask.put("version",taskVersion(ticket)-1);
+        complete(ticket,202,"WORKER",staleTask).andExpect(status().isConflict());
+        var invalidNote=new LinkedHashMap<>(old);
+        invalidNote.put("repairNote","x".repeat(501));
+        complete(ticket,202,"WORKER",invalidNote).andExpect(status().isBadRequest());
+        assertThat(taskState(ticket)).isEqualTo("ASSIGNED");
+        assertThat(phase(id)).isEqualTo("ALERT");
         mvc.perform(get("/api/worker/tasks").with(as(202,"WORKER"))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.result.items[0].emergencyCaseId").value(Long.toString(id)))
                 .andExpect(jsonPath("$.data.result.items[0].emergencyPhase").value("ALERT"));
