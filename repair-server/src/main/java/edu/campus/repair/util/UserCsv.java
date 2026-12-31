@@ -25,6 +25,11 @@ public final class UserCsv {
 
     /** Validate the whole CSV's encoding, header and grammar before returning its data records. */
     public static List<Record> parse(byte[] bytes) {
+        return parse(bytes, List.of(HEADER.split(",")), Integer.MAX_VALUE);
+    }
+
+    /** 复用严格 CSV 解析器，调用方提供不同表头与记录上限。 */
+    public static List<Record> parse(byte[] bytes, List<String> expectedHeader, int maxRecords) {
         if (bytes.length == 0 || bytes.length > MAX_BYTES) {
             throw invalid(bytes.length == 0 ? "EMPTY_FILE" : "FILE_TOO_LARGE");
         }
@@ -85,11 +90,14 @@ public final class UserCsv {
             }
         }
         if (records.isEmpty() || records.get(0).line() != 1
-                || !records.get(0).fields().equals(List.of(HEADER.split(",")))) {
+                || !records.get(0).fields().equals(expectedHeader)) {
             throw invalid("INVALID_HEADER");
         }
         if (records.size() == 1) {
             throw invalid("EMPTY_FILE");
+        }
+        if (records.size() - 1 > maxRecords) {
+            throw invalid("TOO_MANY_ROWS");
         }
         return records.subList(1, records.size());
     }

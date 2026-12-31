@@ -368,6 +368,14 @@
       "parsesIssuedClaims",
       "rejectsTamperedToken",
       "rejectsTokenAfterExpiry"
+    ],
+    "edu.campus.repair.service.KnowledgeContractTest": [
+      "importDraftsAndCsvSafety",
+      "indexAndFeedback",
+      "publicationAndWithdrawal",
+      "restoredAndDisabledVersionsNeverResurfaceFromStaleIndex",
+      "roleBoundary",
+      "rollbackWhenAuditFails"
     ]
   }
 }

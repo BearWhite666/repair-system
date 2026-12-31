@@ -1,0 +1,41 @@
+import { afterEach, describe, expect, it } from 'vitest'
+import {
+  acceptFaqReportConflicts,
+  consumeFaqReportDraft,
+  createFaqReportDraft,
+  planFaqReportDraft,
+  revokeFaqReportDraft,
+} from './faqReportDraft'
+const blank = { categoryId: '', buildingCode: '', room: '', title: '', description: '' }
+const options = { categories: [{ id: '1', name: '测试' }], buildings: [{ code: 'A', name: 'A', campus: '校区' }] }
+afterEach(revokeFaqReportDraft)
+
+describe('帮助中心草稿', () => {
+  it('只消费一次，过期与不同会话不可重放', () => {
+    const id = createFaqReportDraft(1, 'session-1', { title: '测试' }, undefined, 0)
+    expect(consumeFaqReportDraft(id, 1, 'session-1', 100)?.suggestion.title).toBe('测试')
+    expect(consumeFaqReportDraft(id, 1, 'session-1', 101)).toBeUndefined()
+    const old = createFaqReportDraft(1, 'session-1', { title: '测试' }, undefined, 0)
+    expect(consumeFaqReportDraft(old, 1, 'session-2', 100)).toBeUndefined()
+    const expired = createFaqReportDraft(1, 'session-1', {}, undefined, 0)
+    expect(consumeFaqReportDraft(expired, 1, 'session-1', 300001)).toBeUndefined()
+  })
+  it('只补空字段，过滤失效分类，已有标题需要显式选择', () => {
+    const existing = { ...blank, title: '用户填写' }
+    const plan = planFaqReportDraft({ categoryId: '9', title: '建议', description: '补充' }, existing, options)
+    expect(plan).toMatchObject({
+      fields: { description: '补充' },
+      conflicts: { title: '建议' },
+      skipped: ['categoryId'],
+    })
+    expect(acceptFaqReportConflicts({ ...existing, title: '刚刚修改' }, existing, plan.conflicts)).toEqual({})
+    expect(acceptFaqReportConflicts(existing, existing, plan.conflicts)).toEqual({ title: '建议' })
+  })
+  it('未验证的地点不预填，避免拆开已有房间和新楼栋', () => {
+    const unknown = planFaqReportDraft({ buildingCode: 'X', room: '101' }, blank, options)
+    expect(unknown.fields).toEqual({})
+    const occupied = planFaqReportDraft({ buildingCode: 'A' }, { ...blank, room: '旧房间' }, options)
+    expect(occupied.fields).toEqual({})
+    expect(occupied.conflicts).toEqual({})
+  })
+})

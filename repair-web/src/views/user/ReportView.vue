@@ -2,8 +2,8 @@
 import { simulation, registerEmergency, type Registration } from '@/api/emergencies'
 import { getEmergencyCapability } from '@/api/productionEmergencies'
 
-import { computed, nextTick, onBeforeUnmount, onDeactivated, reactive, ref, watch } from 'vue'
-import { onBeforeRouteLeave } from 'vue-router'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, reactive, ref, watch } from 'vue'
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import cameraPlus from '@iconify-icons/ph/camera-plus'
 import wand from '@iconify-icons/ph/magic-wand'
 import { Icon } from '@iconify/vue'
@@ -11,6 +11,8 @@ import { ElMessageBox, type FormInstance, type UploadFile } from 'element-plus'
 
 import * as api from '@/api/report'
 import type { ApiError } from '@/api/http'
+import { useAuthStore } from '@/stores/auth'
+import { acceptFaqReportConflicts, consumeFaqReportDraft, planFaqReportDraft } from '@/utils/faqReportDraft'
 
 onBeforeRouteLeave(() => !sending.value)
 const initial = (): api.Fields => ({
@@ -23,6 +25,9 @@ const initial = (): api.Fields => ({
 })
 const registered = ref<Registration>()
 const fields = reactive(initial())
+const route = useRoute()
+const router = useRouter()
+const auth = useAuthStore()
 const levels = Object.keys(api.priorities) as api.Priority[]
 let gesture: { id: number; x: number } | undefined
 function startSlide(event: PointerEvent) {
@@ -86,7 +91,15 @@ watch(
     accepted.value = false
   },
 )
-async function load() {
+let loadingOptions: Promise<void> | undefined
+function load() {
+  loadingOptions ??= fetchOptions().finally(() => {
+    loadingOptions = undefined
+  })
+  return loadingOptions
+}
+
+async function fetchOptions() {
   loading.value = true
   optionError.value = ''
   try {
@@ -94,6 +107,7 @@ async function load() {
     if (!choices.value.categories.length || !choices.value.buildings.length)
       optionError.value = '暂无可选分类或楼栋，请联系管理员维护目录。'
   } catch (e) {
+    choices.value = undefined
     optionError.value =
       (e as Error).message === 'INTERNAL_ERROR' ? '暂时无法加载分类和楼栋，请稍后重试。' : (e as Error).message
   } finally {
@@ -101,6 +115,80 @@ async function load() {
   }
 }
 void load()
+
+const faqApplied = ref(false)
+const faqNotice = ref('')
+const faqFeedbackFailed = ref(false)
+const faqConflict = ref<{ baseline: api.Fields; proposed: Partial<api.Fields> }>()
+let faqSequence = 0
+let handling = ''
+
+function clearFaqContext() {
+  faqSequence++
+  faqApplied.value = false
+  faqNotice.value = ''
+  faqConflict.value = undefined
+  faqFeedbackFailed.value = false
+}
+
+async function applyFaqDraft() {
+  const nonce = route.query.handoff
+  if (route.name !== 'user-report' || typeof nonce !== 'string' || !nonce || handling === nonce) return
+  handling = nonce
+  clearFaqContext()
+  const activation = faqSequence
+  const user = auth.user
+  const session = auth.token
+  const context = user?.roles.includes('REPORTER') ? consumeFaqReportDraft(nonce, user.id, session) : undefined
+  const query = { ...route.query }
+  delete query.handoff
+  void router.replace({ query }).finally(() => {
+    if (handling === nonce) handling = ''
+  })
+  if (!context) {
+    faqNotice.value = '帮助中心建议已过期，可手动填写；原有内容不会改变。'
+    return
+  }
+  const stillActive = () => faqSequence === activation && route.name === 'user-report' && auth.token === session
+  faqApplied.value = true
+  if (context.feedback)
+    void context.feedback.then((ok) => {
+      if (stillActive()) faqFeedbackFailed.value = !ok
+    })
+  await load()
+  if (!stillActive()) return
+  const plan = planFaqReportDraft(context.suggestion, fields, choices.value)
+  if (plan.skipped.length) faqNotice.value = '部分分类或位置当前无法验证，未预填这些字段，请手动核对。'
+  if (Object.keys(plan.fields).length > 0) {
+    Object.assign(fields, plan.fields)
+    suggestion.value = undefined
+    accepted.value = false
+    form.value?.clearValidate()
+  }
+  if (Object.keys(plan.conflicts).length > 0) faqConflict.value = { baseline: { ...fields }, proposed: plan.conflicts }
+}
+
+function acceptFaqDraft() {
+  const conflict = faqConflict.value
+  if (!conflict) return
+  Object.assign(fields, acceptFaqReportConflicts(fields, conflict.baseline, conflict.proposed))
+  suggestion.value = undefined
+  accepted.value = false
+  form.value?.clearValidate()
+  faqConflict.value = undefined
+}
+
+watch(() => auth.token, clearFaqContext)
+onActivated(() => void applyFaqDraft())
+onDeactivated(() => {
+  faqSequence++
+})
+watch(
+  () => route.query.handoff,
+  () => void applyFaqDraft(),
+  { immediate: true },
+)
+
 async function prefill() {
   if (!(await form.value?.validateField('description').catch(() => false))) return
   const current = ++version
@@ -237,6 +325,7 @@ async function submit() {
       release()
       previous = ''
       Object.assign(fields, initial())
+      clearFaqContext()
       suggestion.value = undefined
       accepted.value = false
       form.value?.clearValidate()
@@ -266,6 +355,7 @@ function resetSubmitted() {
   release()
   previous = ''
   form.value?.resetFields()
+  clearFaqContext()
   receipt.value = undefined
   fileError.value = ''
   dialog.value = false
@@ -290,6 +380,25 @@ function finishReceipt() {
         }}
       </p>
       <h1 class="mb-5 text-display font-semibold">提交报修</h1>
+      <section
+        v-if="faqApplied || faqNotice"
+        class="mb-4 grid gap-2 rounded-control border border-line bg-surface p-3"
+        aria-label="帮助中心建议"
+      >
+        <p v-if="faqApplied" class="text-body font-semibold">来自帮助中心</p>
+        <p v-if="faqApplied" class="text-body-sm text-ink-secondary">建议仅用于填写报修草稿，请核对、编辑后再提交。</p>
+        <p v-if="faqNotice" class="text-body-sm text-ink-secondary" role="status">{{ faqNotice }}</p>
+        <p v-if="faqFeedbackFailed" class="text-body-sm text-ink-secondary" role="status">
+          帮助反馈未保存，不影响填写或提交工单。
+        </p>
+        <div v-if="faqConflict" class="grid gap-2 text-body-sm">
+          <p>建议与部分已填写内容不同，默认保留你填的内容。</p>
+          <div class="flex flex-wrap gap-2">
+            <el-button round @click="faqConflict = undefined">保留我填写的内容</el-button>
+            <el-button round @click="acceptFaqDraft">使用帮助中心建议</el-button>
+          </div>
+        </div>
+      </section>
       <div v-if="simulation" class="mb-4 rounded-control bg-primary-subtle p-3 text-body-sm">
         模拟演练 · 不会发出真实求助。电路故障模拟告警，照明故障进入审核，漏水和门窗故障模拟无法判断。
       </div>

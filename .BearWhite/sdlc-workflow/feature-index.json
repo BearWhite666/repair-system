@@ -204,10 +204,44 @@
     {
       "id": "faq",
       "title": "FAQ 自助排查",
-      "status": "planned",
-      "path": null,
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/faq/详细设计.md",
       "history": [],
-      "dependsOn": []
+      "dependsOn": [
+        "auth",
+        "category",
+        "kb",
+        "report"
+      ],
+      "uiDesignPath": ".BearWhite/sdlc-workflow/design/faq/UI设计.md",
+      "ui": {
+        "stage": "accepted",
+        "sources": [
+          "docs/ui-assets.md",
+          "repair-server/src/main/java/edu/campus/repair/common/dto/KnowledgeModels.java",
+          "repair-server/src/main/java/edu/campus/repair/controller/FaqController.java",
+          "repair-server/src/main/java/edu/campus/repair/entity/KnowledgeRows.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeAdminMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeFeedbackMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeIndexMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeReadMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeRowMappers.java",
+          "repair-server/src/main/java/edu/campus/repair/service/FaqQueryService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/KnowledgeSafetyPolicy.java",
+          "repair-server/src/main/java/edu/campus/repair/service/PublishedKnowledgeReader.java",
+          "repair-server/src/main/java/edu/campus/repair/util/KnowledgeFeedbackToken.java",
+          "repair-server/src/main/resources/db/migration/V22__knowledge_faq.sql",
+          "repair-web/src/api/knowledge.ts",
+          "repair-web/src/icons.ts",
+          "repair-web/src/router/index.ts",
+          "repair-web/src/stores/auth.ts",
+          "repair-web/src/utils/faqReportDraft.ts",
+          "repair-web/src/views/user/FaqHelpView.vue",
+          "repair-web/src/views/user/ReportView.vue",
+          "repair-web/src/views/user/UserHomeView.vue"
+        ]
+      },
+      "deliveryStatus": "进行中"
     },
     {
       "id": "file",
@@ -262,10 +296,44 @@
     {
       "id": "kb",
       "title": "知识库维护（FAQ/自助动作库）",
-      "status": "planned",
-      "path": null,
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/kb/详细设计.md",
       "history": [],
-      "dependsOn": []
+      "dependsOn": [
+        "auth",
+        "category",
+        "log"
+      ],
+      "uiDesignPath": ".BearWhite/sdlc-workflow/design/kb/UI设计.md",
+      "ui": {
+        "stage": "accepted",
+        "sources": [
+          "docs/ui-assets.md",
+          "repair-server/src/main/java/edu/campus/repair/common/dto/KnowledgeModels.java",
+          "repair-server/src/main/java/edu/campus/repair/config/KnowledgeAmqpConfiguration.java",
+          "repair-server/src/main/java/edu/campus/repair/controller/KnowledgeAdminController.java",
+          "repair-server/src/main/java/edu/campus/repair/entity/KnowledgeRows.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeAdminMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeFeedbackMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeIndexMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeReadMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeRowMappers.java",
+          "repair-server/src/main/java/edu/campus/repair/service/KnowledgeAdminService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/KnowledgeImportService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/KnowledgeIndexService.java",
+          "repair-server/src/main/java/edu/campus/repair/service/KnowledgeSafetyPolicy.java",
+          "repair-server/src/main/java/edu/campus/repair/service/PublishedKnowledgeReader.java",
+          "repair-server/src/main/java/edu/campus/repair/transport/notification/KnowledgeIndexWorker.java",
+          "repair-server/src/main/java/edu/campus/repair/util/UserCsv.java",
+          "repair-server/src/main/resources/db/migration/V22__knowledge_faq.sql",
+          "repair-web/src/api/knowledge.ts",
+          "repair-web/src/icons.ts",
+          "repair-web/src/router/index.ts",
+          "repair-web/src/views/admin/AdminKnowledgeView.vue",
+          "repair-web/src/views/admin/AdminLayout.vue"
+        ]
+      },
+      "deliveryStatus": "进行中"
     },
     {
       "id": "log",

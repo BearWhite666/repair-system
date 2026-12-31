@@ -1,0 +1,357 @@
+{
+  "version": 3,
+  "feature": "kb",
+  "scope": [
+    {
+      "page": "知识库管理",
+      "role": "ADMIN",
+      "action": "知识库管理中的发布、停用和版本回滚"
+    },
+    {
+      "page": "管理员工作台菜单",
+      "role": "ADMIN",
+      "action": "原菜单及新增知识库入口的联动正常"
+    },
+    {
+      "page": "管理员·操作审计／错误编号定位",
+      "role": "ADMIN",
+      "action": "V21 基础审计与诊断整体功能验收"
+    },
+    {
+      "page": "管理员·库存管理／流水",
+      "role": "ADMIN",
+      "action": "V21 库存管理、维修领用及退料整体功能验收"
+    },
+    {
+      "page": "维修工·我的任务／完工领用",
+      "role": "WORKER",
+      "action": "V21 维修领用整体功能验收"
+    },
+    {
+      "page": "管理员·工单详情／五星评价及低分回访",
+      "role": "ADMIN",
+      "action": "V21 工单详情、五星评价和低分回访整体功能验收"
+    },
+    {
+      "page": "管理员·调度安排／超时策略",
+      "role": "ADMIN",
+      "action": "V21 超时策略整体功能验收"
+    },
+    {
+      "page": "工单与险情联动",
+      "role": "ADMIN／WORKER／REPORTER",
+      "action": "V21 险情处理和状态联动整体功能验收；原消息未提供分角色、逐项操作明细"
+    },
+    {
+      "page": "管理员·库存管理",
+      "role": "ADMIN",
+      "action": "V20物料规格、库存台账、入出库、盘点、低库存及真实退库功能整体确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "维修工·我的任务／完成维修",
+      "role": "WORKER",
+      "action": "V20在完工时选填实际使用的备件及库存扣减功能整体确认；运行台账观察到同次完工的三条实领流水（未提供逐项操作明细）"
+    },
+    {
+      "page": "报修人·我的工单／历史工单详情",
+      "role": "REPORTER",
+      "action": "V20本人实际用料历史展示的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·工单详情",
+      "role": "ADMIN",
+      "action": "V20工单用料快照与库存流水追溯的整体确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "维修工·任务详情与历史工单",
+      "role": "WORKER",
+      "action": "V20获授权工单用料历史的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "报修人·我的工单／历史工单",
+      "role": "REPORTER",
+      "action": "确认、评价及待评价三天归档这一交付功能整体确认"
+    },
+    {
+      "page": "管理员·工单管理／低分回访",
+      "role": "ADMIN",
+      "action": "补充说明实际入口及低分回访规则后，用户确认本功能验收（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·调度安排／超时策略",
+      "role": "ADMIN",
+      "action": "V19维修超时提醒、默认关闭自动改派及已确认策略的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·工单管理／异常跟踪与工单详情",
+      "role": "ADMIN",
+      "action": "V19工单维修时限和处置摘要、异常入口的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "站内铃铛与查看工单",
+      "role": "ADMIN",
+      "action": "V19超时提醒、对应工单入口及通知合同的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "站内铃铛与查看任务",
+      "role": "WORKER",
+      "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·操作审计／错误编号定位",
+      "role": "ADMIN",
+      "action": "本地图标补充验收：操作人输入、高级筛选、错误编号与复制图标显示正常。"
+    },
+    {
+      "page": "管理员·工单管理／低分回访",
+      "role": "ADMIN",
+      "action": "本地图标补充验收：低分回访空态图标显示正常。"
+    }
+  ],
+  "experience": {
+    "version": "V22-fad35052eab1-20261231",
+    "sources": [
+      {
+        "path": "docs/ui-assets.md",
+        "sha256": "3892473ed5881c0e95b346f3245c84d914c5495bd318173449048040b6910cef"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/dto/KnowledgeModels.java",
+        "sha256": "fc9854149efcd930c021a5dff57127c1b88f4d0bb4f85d8fed3c24dc50ae720b"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/config/KnowledgeAmqpConfiguration.java",
+        "sha256": "71c76391ae68a4d04eab570b116d64a6f3dd4ef3d7ceb2c894812390343673c6"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/controller/KnowledgeAdminController.java",
+        "sha256": "e6f48f263eeb793c089f5e06a78a2bf8ad474284b506e478cf3717c503400c26"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/entity/KnowledgeRows.java",
+        "sha256": "c3a0fb6ae1ba5b5cf3b159641e5500dd15b488e4683dff618de37c46e1f6b693"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeAdminMapper.java",
+        "sha256": "52029ecaca6f1e8be8a3a04927f99c0b01875038fa2c4eedbdc9e383f18030d7"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeFeedbackMapper.java",
+        "sha256": "c4127f19fd3a38b4d0a99364e55895741712e4a1e3e8f61aca69cde7dffe6648"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeIndexMapper.java",
+        "sha256": "9f2408bc61cde530d05a1c737267f4da355236199d79ef577b22d82bcd649af7"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeReadMapper.java",
+        "sha256": "c2b1091ffef087857666c602ab6a74e22e304bb3f061ef2a073975a18d1cbf00"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeRowMappers.java",
+        "sha256": "cf6e9412aaea349489395fdd92990ac2d649ea0c8a35e6cff04f0f3cab550128"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/KnowledgeAdminService.java",
+        "sha256": "929a10956dc92c694d818d6ff2267243c7c417e97cf87a41b03692a2d522a3dc"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/KnowledgeImportService.java",
+        "sha256": "9c28d8c9064788025e4800ffc70f593fae4f011afd03f14b17f1f5faa48fcdfe"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/KnowledgeIndexService.java",
+        "sha256": "b36ddd87cd493ea1a482ca421173c6aadc62547384333992f748774f4b22fd13"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/KnowledgeSafetyPolicy.java",
+        "sha256": "e474840091b3a47d3f66101e3f6a11ad52c8a54a87d864d0dac4beb899d2fb40"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/PublishedKnowledgeReader.java",
+        "sha256": "b4eeb17b33982c40060dcb1c4a2201d8886be3f320d5b3e463ece865360c22c8"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/transport/notification/KnowledgeIndexWorker.java",
+        "sha256": "ceca1785a0e4a892426a93165ed91942b14c18276949116b11147a732bca8149"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/util/UserCsv.java",
+        "sha256": "093a8845e14c3900588483b36b2aa1a4571798d242146c2eee081311ee5796e1"
+      },
+      {
+        "path": "repair-server/src/main/resources/db/migration/V22__knowledge_faq.sql",
+        "sha256": "1ab3c357c0076c40a0c307c479ac7af97f6228007cd3d1701a57ad913386b535"
+      },
+      {
+        "path": "repair-web/src/api/knowledge.ts",
+        "sha256": "2f1b6786e5932dcc08a6540defd8253e44af765ce00abf32d103bf1041b50815"
+      },
+      {
+        "path": "repair-web/src/icons.ts",
+        "sha256": "72d1b842e88cbc0b0fc7e2358dd11909501b2a67a63c79f68332437c262071f5"
+      },
+      {
+        "path": "repair-web/src/router/index.ts",
+        "sha256": "a32fda84400209c028c638f5768261ece6278c92a8996be3f50ab710d0cf0937"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminKnowledgeView.vue",
+        "sha256": "363ef32a363f867f01ceb224e92639561fdc9ed3dfb6bbaaa3a4e00e480d1c07"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminLayout.vue",
+        "sha256": "e5981ceeb0c47fb8a946e1caf51e7e43e609b70cc759358e93995b721cadbd48"
+      }
+    ]
+  },
+  "confirmation": {
+    "decision": "accepted",
+    "quote": "V22 功能及联动验收通过",
+    "at": "2026-12-31T22:32:01+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2026-12-31T22:32:01+08:00；原消息定位私下留存，SHA-256 f2b4648dba277463d8bf50efa99eb707fcc23847c0e94e3c24e7e0faaeed6ac4"
+  },
+  "unresolved": [],
+  "supersedes": [
+    {
+      "feature": "log",
+      "receiptSha256": "f9542b208795d4fa39aabe8a5f84c1a66d8f200ecd4f4973bfeff6af046d38cb",
+      "sources": [
+        "docs/ui-assets.md",
+        "repair-web/src/icons.ts",
+        "repair-web/src/router/index.ts",
+        "repair-web/src/views/admin/AdminLayout.vue"
+      ]
+    },
+    {
+      "feature": "inventory",
+      "receiptSha256": "7a132f81cd7ff8746751f680c82003d6e5eda7944b2b8483f9bb566faa42a683",
+      "sources": [
+        "docs/ui-assets.md",
+        "repair-web/src/router/index.ts",
+        "repair-web/src/views/admin/AdminLayout.vue"
+      ]
+    },
+    {
+      "feature": "sla",
+      "receiptSha256": "828daaf28196291c2906c89db0669f1c3857b96d4090cf2a472e0cd4bc24e61c",
+      "sources": [
+        "docs/ui-assets.md"
+      ]
+    },
+    {
+      "feature": "acceptance",
+      "receiptSha256": "dfa5b9820b182ee8a58604bd627201ca2b13ac7e7476bad18696af783dfef20f",
+      "sources": [
+        "docs/ui-assets.md"
+      ]
+    }
+  ],
+  "supplementaryConfirmations": [
+    {
+      "decision": "accepted",
+      "at": "2026-12-31T22:48:21+08:00",
+      "quote": "确认上述既有功能仍正常",
+      "messageRef": "项目负责人 ChatGPT 对话 2026-12-31T22:48:21+08:00；原消息定位私下留存，SHA-256 29c74cd0cf293700a7c37758ccab16231bfafe3a80b8c45af8ff8ac93b276a28",
+      "questionSha256": "5764fdbba83210351871c48b50d045ddbc3546c06ded1f943c666a0d070c6278",
+      "scopeDescription": "本次定向补充确认旧操作审计和错误编号定位；库存、领用退料及工单用料记录；五星评价、三天归档和低分回访；超时提醒、调度和通知跳转；工单与险情联动仍正常。原 V21 范围文字仅供精确追溯；补充确认是整体功能联动确认，不宣称历史具体操作、图标逐项检查或运行台账中的历史证据今日重现。仅续接四个已变化共享体验源，其余历史证据原样保留。",
+      "scope": [
+        {
+          "page": "管理员·操作审计／错误编号定位",
+          "role": "ADMIN",
+          "action": "V21 基础审计与诊断整体功能验收"
+        },
+        {
+          "page": "管理员·库存管理／流水",
+          "role": "ADMIN",
+          "action": "V21 库存管理、维修领用及退料整体功能验收"
+        },
+        {
+          "page": "维修工·我的任务／完工领用",
+          "role": "WORKER",
+          "action": "V21 维修领用整体功能验收"
+        },
+        {
+          "page": "管理员·工单详情／五星评价及低分回访",
+          "role": "ADMIN",
+          "action": "V21 工单详情、五星评价和低分回访整体功能验收"
+        },
+        {
+          "page": "管理员·调度安排／超时策略",
+          "role": "ADMIN",
+          "action": "V21 超时策略整体功能验收"
+        },
+        {
+          "page": "工单与险情联动",
+          "role": "ADMIN／WORKER／REPORTER",
+          "action": "V21 险情处理和状态联动整体功能验收；原消息未提供分角色、逐项操作明细"
+        },
+        {
+          "page": "管理员·库存管理",
+          "role": "ADMIN",
+          "action": "V20物料规格、库存台账、入出库、盘点、低库存及真实退库功能整体确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "维修工·我的任务／完成维修",
+          "role": "WORKER",
+          "action": "V20在完工时选填实际使用的备件及库存扣减功能整体确认；运行台账观察到同次完工的三条实领流水（未提供逐项操作明细）"
+        },
+        {
+          "page": "报修人·我的工单／历史工单详情",
+          "role": "REPORTER",
+          "action": "V20本人实际用料历史展示的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·工单详情",
+          "role": "ADMIN",
+          "action": "V20工单用料快照与库存流水追溯的整体确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "维修工·任务详情与历史工单",
+          "role": "WORKER",
+          "action": "V20获授权工单用料历史的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "报修人·我的工单／历史工单",
+          "role": "REPORTER",
+          "action": "确认、评价及待评价三天归档这一交付功能整体确认"
+        },
+        {
+          "page": "管理员·工单管理／低分回访",
+          "role": "ADMIN",
+          "action": "补充说明实际入口及低分回访规则后，用户确认本功能验收（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·调度安排／超时策略",
+          "role": "ADMIN",
+          "action": "V19维修超时提醒、默认关闭自动改派及已确认策略的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·工单管理／异常跟踪与工单详情",
+          "role": "ADMIN",
+          "action": "V19工单维修时限和处置摘要、异常入口的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "站内铃铛与查看工单",
+          "role": "ADMIN",
+          "action": "V19超时提醒、对应工单入口及通知合同的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "站内铃铛与查看任务",
+          "role": "WORKER",
+          "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·操作审计／错误编号定位",
+          "role": "ADMIN",
+          "action": "本地图标补充验收：操作人输入、高级筛选、错误编号与复制图标显示正常。"
+        },
+        {
+          "page": "管理员·工单管理／低分回访",
+          "role": "ADMIN",
+          "action": "本地图标补充验收：低分回访空态图标显示正常。"
+        }
+      ]
+    }
+  ]
+}
