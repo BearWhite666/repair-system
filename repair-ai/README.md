@@ -38,9 +38,11 @@ python3.12 -m venv .venv
 | `DEEPSEEK_API_URL` | 官方 HTTPS 请求地址，支持 `https://api.deepseek.com/chat/completions` 和 `https://api.deepseek.com/v1/chat/completions` |
 | `DEEPSEEK_MODEL` | 模型名，默认 `deepseek-flash` |
 | `DEEPSEEK_API_KEY` | DeepSeek 密钥，在本地填写或由环境注入 |
-| `REPAIR_AI_TIMEOUT_SECONDS` | 服务请求超时，默认 2.5 秒 |
+| `REPAIR_AI_TIMEOUT_SECONDS` | 既有险情分流请求超时，默认 2.5 秒 |
 | `REPAIR_AI_EVAL_TIMEOUT_SECONDS` | 真实评测超时，默认 8 秒 |
-| `REPAIR_AI_MODE` | 服务默认为 `offline`，显式设为 `deepseek` 才启用模型 |
+| `REPAIR_AI_MODE` | 既有险情分流默认 `offline`，显式设为 `deepseek` 才启用该模型链路 |
+| `REPAIR_ASSISTANT_MODE` | V23 诊断助手独立开关，默认 `offline`；仅此项设为 `deepseek` 不会启用险情分流 |
+| `REPAIR_ASSISTANT_TIMEOUT_SECONDS` | V23 最多两次模型调用的共同总预算，默认 6.5 秒，要求大于 0 且不超过 7 秒 |
 | `REPAIR_AGENT_TOKEN` | 本机服务令牌，Java 与 Python 配置相同值，与 DeepSeek 密钥分开 |
 
 ```powershell
@@ -51,7 +53,9 @@ python3.12 -m venv .venv
 - `GET /internal/v1/agent/smoke` 使用 Bearer 服务令牌，运行固定输入的离线模型自检，成功返回 `repair-ai-ready`。
 - `POST /v1/triage` 使用 Bearer 服务令牌和 JSON 内容类型，接收 `category`、`siteOptions` 和 `description`。结果保留 Java 客户端需要的 `status`、`prediction`、`actual`、`latencyMs` 和 `httpStatus` 字段。
 
-默认 `REPAIR_AI_MODE=offline`，自检使用本地模拟模型，分流回到待核查。设置 `REPAIR_AI_MODE=deepseek` 和独立的 `DEEPSEEK_API_KEY` 显式启用外部模型。模型调用时限以 `REPAIR_AI_TIMEOUT_SECONDS` 配置，默认 2.5 秒。
+- `POST /internal/v1/assistant/turn` 使用同一内网 Bearer 服务令牌，接收脱敏描述、有限历史、重编码 JPEG 和 Java 已验证的知识候选；规划仅选择无参只读工具，每轮至多两次模型调用，不创建工单。
+
+默认 `REPAIR_AI_MODE=offline`，自检使用本地模拟模型，险情分流回到待核查。V23 助手由 `REPAIR_ASSISTANT_MODE` 独立配置，默认离线降级；只有经明确授权的真实模型验证才设为 `deepseek`，并继续令 `REPAIR_AI_MODE=offline`，使用本机注入的 `DEEPSEEK_API_KEY`。不提交或打印真实凭据。
 
 ```powershell
 .venv/Scripts/python.exe -B -m repair_ai --port 18765

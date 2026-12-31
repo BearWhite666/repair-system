@@ -13,6 +13,7 @@
     "repair-web/e2e/profile-orders.spec.ts": "54ab4caeef4267b1ccafa40fb7a6fd8cc93de19b79e9ed7e44cf3e246d04e96b",
     "repair-web/e2e/progress.spec.ts": "7a7e264d77e8a5634bb91a3fa6b2a2ce3edc80b9b770b8d5e3faed7184fa7809",
     "repair-web/e2e/report.spec.ts": "27d7995ab34d528e01205096c80c2dfd0a969bfc90e1f0e465c9a6f77e6bf32e",
+    "repair-web/e2e/assistant.spec.ts": "02379b52f65869e089a3535cf392cb9cb424ecb60e2418312e0eb2c04b26860d",
     "repair-web/e2e/task-management.spec.ts": "1ef5c6562ad42ba2850183cb9d904fb9267a6b85e6c02f00f0ef38b4c53aa6da",
     "repair-web/e2e/users.spec.ts": "75218eedd0b52dc953760c3b1cc9a970c02484b0d5925ccdc1f46a735e4280e1"
   },
@@ -42,6 +43,11 @@
       "file": ".BearWhite/sdlc-workflow/design/log/详细设计.md",
       "scope": "V21 维修完工关闭活跃险情、待确认禁止再登记及既有通知/任务流转场景更新",
       "anchor": "V21 收尾与交付边界"
+    },
+    "v23-assistant-report-draft": {
+      "file": "repair-web/e2e/assistant.spec.ts",
+      "anchor": "AI 辅助草稿始终由报修人确认提交，险情不显示自助步骤",
+      "scope": "V23 仅新增一个独立助手 mock 浏览器用例，原报修用例及所有历史断言逐字保留；当前移动到 assistant.spec.ts，新增AI标题断言保留在同一新增用例，未删除风险覆盖；正式CI针对当前提交验证。"
     }
   },
   "testTargets": {
@@ -513,7 +519,8 @@
     {"id":"PW-257b5d231af681956902","title":"用户目录与工单开发预览共用真实布局 1440","titlePath":["用户目录与工单开发预览共用真实布局 1440"],"project":"desktop","file":"repair-web/e2e/users.spec.ts","line":1191,"parameters":{"width":1440},"expectedStatus":"passed","fixture":"mock-or-mixed","tc":["TC-users-S-90","TC-task-E-05"],"assertionLines":[1204,1206,1214,1215,1217,1218,1219,1223],"risk":"回归会破坏用户目录与工单开发预览共用真实布局所验证的行为；视口 1440px 另保留浏览器交互与布局核验","targets":["ui-manual"],"progress":"retained","evidence":["baseline-list","test-plan"]},
     {"id":"PW-bbb9f00545839d3c6dee","title":"用户目录与工单开发预览共用真实布局 390","titlePath":["用户目录与工单开发预览共用真实布局 390"],"project":"desktop","file":"repair-web/e2e/users.spec.ts","line":1191,"parameters":{"width":390},"expectedStatus":"passed","fixture":"mock-or-mixed","tc":["TC-users-S-90","TC-task-E-05"],"assertionLines":[1204,1206,1214,1215,1217,1218,1219,1223],"risk":"回归会破坏用户目录与工单开发预览共用真实布局所验证的行为；视口 390px 另保留浏览器交互与布局核验","targets":["ui-manual"],"progress":"retained","evidence":["baseline-list","test-plan"]},
     {"id":"PW-3c9b6675b570a2742122","title":"用户目录与工单开发预览共用真实布局 320","titlePath":["用户目录与工单开发预览共用真实布局 320"],"project":"desktop","file":"repair-web/e2e/users.spec.ts","line":1191,"parameters":{"width":320},"expectedStatus":"passed","fixture":"mock-or-mixed","tc":["TC-users-S-90","TC-task-E-05"],"assertionLines":[1204,1206,1214,1215,1217,1218,1219,1223],"risk":"回归会破坏用户目录与工单开发预览共用真实布局所验证的行为；视口 320px 另保留浏览器交互与布局核验","targets":["ui-manual"],"progress":"retained","evidence":["baseline-list","test-plan"]},
-    {"id":"PW-971040dfc8b48597510b","title":"keeps the directory width when column settings opens and closes","titlePath":["classic scrollbar","keeps the directory width when column settings opens and closes"],"project":"desktop","file":"repair-web/e2e/users.spec.ts","line":861,"parameters":{},"expectedStatus":"passed","fixture":"mock-or-mixed","tc":["TC-users-S-90"],"assertionLines":[880,881,884,893,894,895,897,898,899],"risk":"回归会破坏keeps the directory width when column settings opens and closes所验证的行为","targets":["ui-manual"],"progress":"retained","evidence":["baseline-list","test-plan"]}
+    {"id":"PW-971040dfc8b48597510b","title":"keeps the directory width when column settings opens and closes","titlePath":["classic scrollbar","keeps the directory width when column settings opens and closes"],"project":"desktop","file":"repair-web/e2e/users.spec.ts","line":861,"parameters":{},"expectedStatus":"passed","fixture":"mock-or-mixed","tc":["TC-users-S-90"],"assertionLines":[880,881,884,893,894,895,897,898,899],"risk":"回归会破坏keeps the directory width when column settings opens and closes所验证的行为","targets":["ui-manual"],"progress":"retained","evidence":["baseline-list","test-plan"]},
+    {"id":"PW-e535321afd4deb14c62e","title":"AI 辅助草稿始终由报修人确认提交，险情不显示自助步骤","titlePath":["AI 辅助草稿始终由报修人确认提交，险情不显示自助步骤"],"project":"desktop","file":"repair-web/e2e/assistant.spec.ts","line":3,"parameters":{},"expectedStatus":"passed","origin":"incremental","feature":"report","fixture":"mock-or-mixed","tc":["TC-assistant-E-01","TC-assistant-E-02","TC-report-E-01"],"assertionLines":[28,29,30,64,101,105,106,108,109,110,111,114,115,116,122,123,125,129,130],"risk":"未由本人明确确认就落库/上传附件，或险情仍展示自助步骤；仅保留一次新增 UI 用例。","targets":["ui-manual"],"progress":"retained","evidence":["test-plan","v23-assistant-report-draft"]}
   ],
   "sourceRevisions": {
     "repair-web/e2e/notification.spec.ts": {

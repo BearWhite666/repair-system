@@ -76,3 +76,46 @@ class DeepSeekModel:
             headers={"Authorization": "Bearer " + self._key, "Content-Type": "application/json"},
         )
         return self._transport(request, self._timeout)
+
+
+class DeepSeekAssistantModel:
+    """使用同一 DeepSeek 模型提供受限图文请求；不允许模型直接调用服务。"""
+
+    def __init__(
+        self,
+        key: str,
+        timeout: float,
+        transport: Transport,
+        *,
+        endpoint: str = ENDPOINT,
+        model: str = MODEL,
+    ) -> None:
+        """仅允许已校验的官方 HTTPS 目标和可注入传输。"""
+        validate_target(endpoint, model)
+        self._endpoint = endpoint
+        self._model = model
+        self._key = key
+        self._timeout = timeout
+        self._transport = transport
+
+    def invoke(self, policy: str, content: list[dict[str, object]], timeout: float) -> bytes:
+        """发送按工具计划顺序生成的文本与图像块，限制剩余调用时间。"""
+        payload = {
+            "model": self._model,
+            "thinking": {"type": "disabled"},
+            "temperature": 0,
+            "max_tokens": 1000,
+            "stream": False,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": policy},
+                {"role": "user", "content": content},
+            ],
+        }
+        request = urllib.request.Request(
+            self._endpoint,
+            data=json.dumps(payload, ensure_ascii=False).encode(),
+            method="POST",
+            headers={"Authorization": "Bearer " + self._key, "Content-Type": "application/json"},
+        )
+        return self._transport(request, min(self._timeout, timeout))

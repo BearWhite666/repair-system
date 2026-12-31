@@ -9,13 +9,17 @@ from starlette.responses import Response
 
 from repair_ai.config.settings import Settings
 from repair_ai.controller.internal import router
+from repair_ai.service.agent.assistant import DiagnosticAssistant
 from repair_ai.service.agent.foundation import build_offline_agent
 from repair_ai.service.agent.triage import EmergencyAgent
 from repair_ai.util.observability import trace_request
 
 
 def create_app(
-    settings: Settings | None = None, *, triage_agent: EmergencyAgent | None = None
+    settings: Settings | None = None,
+    *,
+    triage_agent: EmergencyAgent | None = None,
+    assistant_agent: DiagnosticAssistant | None = None,
 ) -> FastAPI:
     """组装 FastAPI 应用，并使用服务令牌保护内部 Agent 路由。"""
     settings = settings if settings is not None else Settings.from_env()
@@ -31,6 +35,13 @@ def create_app(
                 endpoint=settings.endpoint,
                 model=settings.model,
             )
+        app.state.assistant_agent = assistant_agent or DiagnosticAssistant(
+            settings.api_key,
+            timeout_seconds=settings.assistant_timeout_seconds,
+            endpoint=settings.endpoint,
+            model=settings.model,
+            offline=settings.assistant_mode != "deepseek",
+        )
         app.state.ready = True
         try:
             yield

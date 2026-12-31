@@ -62,7 +62,7 @@ const sending = ref(false)
 const receipt = ref<api.Receipt>()
 const dialog = ref(false)
 const fileError = ref('')
-type Attachment = { file: File; url: string; id?: string; busy: boolean; problem: string }
+type Attachment = { file: File; url: string; id?: string; busy: boolean; problem: string; deferred?: boolean }
 const files = ref<Attachment[]>([])
 const preview = ref<Attachment>()
 const selected = computed(() => choices.value?.buildings.find((b) => b.code === fields.buildingCode))
@@ -117,6 +117,8 @@ async function fetchOptions() {
 void load()
 
 const faqApplied = ref(false)
+const assistantApplied = ref(false)
+const offeredPriority = ref<{ baseline: api.Priority; value: api.Priority }>()
 const faqNotice = ref('')
 const faqFeedbackFailed = ref(false)
 const faqConflict = ref<{ baseline: api.Fields; proposed: Partial<api.Fields> }>()
@@ -126,6 +128,8 @@ let handling = ''
 function clearFaqContext() {
   faqSequence++
   faqApplied.value = false
+  assistantApplied.value = false
+  offeredPriority.value = undefined
   faqNotice.value = ''
   faqConflict.value = undefined
   faqFeedbackFailed.value = false
@@ -146,18 +150,53 @@ async function applyFaqDraft() {
     if (handling === nonce) handling = ''
   })
   if (!context) {
-    faqNotice.value = '帮助中心建议已过期，可手动填写；原有内容不会改变。'
+    faqNotice.value = '报修草稿建议已过期，可手动填写；原有内容不会改变。'
     return
   }
   const stillActive = () => faqSequence === activation && route.name === 'user-report' && auth.token === session
   faqApplied.value = true
+  assistantApplied.value = context.source === 'assistant'
   if (context.feedback)
     void context.feedback.then((ok) => {
       if (stillActive()) faqFeedbackFailed.value = !ok
     })
   await load()
   if (!stillActive()) return
+  const pristine =
+    fields.priority === 'NORMAL' &&
+    !fields.description &&
+    !fields.title &&
+    !fields.categoryId &&
+    !fields.buildingCode &&
+    !fields.room &&
+    !files.value.length
   const plan = planFaqReportDraft(context.suggestion, fields, choices.value)
+  if (assistantApplied.value) {
+    if (context.priority && fields.priority !== context.priority) {
+      if (pristine) fields.priority = context.priority
+      else offeredPriority.value = { baseline: fields.priority, value: context.priority }
+    }
+    // Only add originals that fit; never replace existing attachments or upload on handoff.
+    for (const photo of context.photos ?? []) {
+      const valid =
+        choices.value &&
+        files.value.length < choices.value.maxFiles &&
+        !api.validateAttachment(photo, choices.value.maxBytes)
+      if (!valid) {
+        faqNotice.value = '部分诊断照片无法带入，请手动核对附件。'
+        continue
+      }
+      if (
+        files.value.some(
+          ({ file }) =>
+            file === photo ||
+            (file.name === photo.name && file.size === photo.size && file.lastModified === photo.lastModified),
+        )
+      )
+        continue
+      files.value.push({ file: photo, url: URL.createObjectURL(photo), busy: false, problem: '', deferred: true })
+    }
+  }
   if (plan.skipped.length) faqNotice.value = '部分分类或位置当前无法验证，未预填这些字段，请手动核对。'
   if (Object.keys(plan.fields).length > 0) {
     Object.assign(fields, plan.fields)
@@ -168,17 +207,41 @@ async function applyFaqDraft() {
   if (Object.keys(plan.conflicts).length > 0) faqConflict.value = { baseline: { ...fields }, proposed: plan.conflicts }
 }
 
+function dismissFaqDraft() {
+  faqConflict.value = undefined
+  offeredPriority.value = undefined
+}
+
 function acceptFaqDraft() {
   const conflict = faqConflict.value
-  if (!conflict) return
-  Object.assign(fields, acceptFaqReportConflicts(fields, conflict.baseline, conflict.proposed))
+  if (!conflict && !offeredPriority.value) return
+  if (conflict) Object.assign(fields, acceptFaqReportConflicts(fields, conflict.baseline, conflict.proposed))
+  const priority = offeredPriority.value
+  if (priority && fields.priority === priority.baseline) fields.priority = priority.value
+  offeredPriority.value = undefined
   suggestion.value = undefined
   accepted.value = false
   form.value?.clearValidate()
   faqConflict.value = undefined
 }
 
-watch(() => auth.token, clearFaqContext)
+watch(
+  () => auth.token,
+  () => {
+    if (assistantApplied.value) {
+      Object.assign(fields, initial())
+      previous = ''
+      suggestion.value = undefined
+      accepted.value = false
+    }
+    clearFaqContext()
+    // ReportView is cached by the layout: do not keep any original diagnosis photos after account change.
+    if (preview.value?.deferred) preview.value = undefined
+    for (const item of files.value.filter((item) => item.deferred)) URL.revokeObjectURL(item.url)
+    files.value = files.value.filter((item) => !item.deferred)
+  },
+  { flush: 'sync' },
+)
 onActivated(() => void applyFaqDraft())
 onDeactivated(() => {
   faqSequence++
@@ -290,22 +353,13 @@ async function submit() {
     document.querySelector<HTMLElement>('.is-error textarea,.is-error input')?.focus()
     return
   }
-  if (sending.value || receipt.value || files.value.some((f) => !f.id || f.busy)) return
-  const payload = {
-    ...fields,
-    building: selected.value.name,
-    source: suggestion.value?.source ?? 'NONE',
-    accepted: accepted.value,
-    fileIds: files.value.map((f) => f.id!),
-  }
-  const fingerprint = JSON.stringify(payload)
-  if (previous !== fingerprint) {
-    key = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
-    previous = fingerprint
-  }
+  if (sending.value || receipt.value || files.value.some((f) => (!f.id && !f.deferred) || f.busy)) return
   sending.value = true
+  const priority = fields.priority
+  const session = auth.token
   try {
-    if (payload.priority === 'HIGH') {
+    // In particular, a HIGH diagnosis photo must not be sent until the second confirmation succeeds.
+    if (priority === 'HIGH') {
       if (!simulation && !(await getEmergencyCapability())?.canReport) {
         error.value = '紧急登记服务暂不可用，请立即联系校园安全值班渠道；本次未提交。'
         return
@@ -321,6 +375,29 @@ async function submit() {
         () => false,
       )
       if (!ok) return
+    }
+    if (auth.token !== session || !selected.value) return
+    for (const item of files.value.filter((f) => f.deferred && !f.id)) {
+      await sendFile(item)
+      if (auth.token !== session) return
+      if (!item.id) {
+        error.value = '诊断照片上传失败，请重试提交或移除该照片。'
+        return
+      }
+    }
+    const payload = {
+      ...fields,
+      building: selected.value.name,
+      source: suggestion.value?.source ?? 'NONE',
+      accepted: accepted.value,
+      fileIds: files.value.map((f) => f.id!),
+    }
+    const fingerprint = JSON.stringify(payload)
+    if (previous !== fingerprint) {
+      key = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+      previous = fingerprint
+    }
+    if (priority === 'HIGH') {
       registered.value = await registerEmergency(key, { form: payload })
       release()
       previous = ''
@@ -336,7 +413,7 @@ async function submit() {
   } catch (e) {
     const failure = e as ApiError
     error.value =
-      payload.priority === 'HIGH' && !simulation && failure.code === undefined
+      priority === 'HIGH' && !simulation && failure.code === undefined
         ? '暂无法确认紧急登记结果。已保留原请求，请原内容重试并立即联系校园安全值班渠道。'
         : failure.message
     if (['CATEGORY_DISABLED', 'CATEGORY_NOT_FOUND', 'BUILDING_INVALID'].includes(failure.reason ?? '')) {
@@ -383,19 +460,23 @@ function finishReceipt() {
       <section
         v-if="faqApplied || faqNotice"
         class="mb-4 grid gap-2 rounded-control border border-line bg-surface p-3"
-        aria-label="帮助中心建议"
+        :aria-label="assistantApplied ? 'AI 诊断建议' : '帮助中心建议'"
       >
-        <p v-if="faqApplied" class="text-body font-semibold">来自帮助中心</p>
+        <p v-if="faqApplied" class="text-body font-semibold">
+          {{ assistantApplied ? '来自 AI 故障诊断' : '来自帮助中心' }}
+        </p>
         <p v-if="faqApplied" class="text-body-sm text-ink-secondary">建议仅用于填写报修草稿，请核对、编辑后再提交。</p>
         <p v-if="faqNotice" class="text-body-sm text-ink-secondary" role="status">{{ faqNotice }}</p>
         <p v-if="faqFeedbackFailed" class="text-body-sm text-ink-secondary" role="status">
           帮助反馈未保存，不影响填写或提交工单。
         </p>
-        <div v-if="faqConflict" class="grid gap-2 text-body-sm">
+        <div v-if="faqConflict || offeredPriority" class="grid gap-2 text-body-sm">
           <p>建议与部分已填写内容不同，默认保留你填的内容。</p>
           <div class="flex flex-wrap gap-2">
-            <el-button round @click="faqConflict = undefined">保留我填写的内容</el-button>
-            <el-button round @click="acceptFaqDraft">使用帮助中心建议</el-button>
+            <el-button round @click="dismissFaqDraft">保留我填写的内容</el-button>
+            <el-button round @click="acceptFaqDraft">{{
+              assistantApplied ? '使用诊断建议' : '使用帮助中心建议'
+            }}</el-button>
           </div>
         </div>
       </section>
@@ -550,9 +631,17 @@ function finishReceipt() {
               <div class="flex flex-wrap items-center justify-between text-body-sm text-ink-secondary">
                 <span
                   >{{ Math.ceil(item.file.size / 1024) }} KB ·
-                  {{ item.busy ? '处理中' : item.problem ? '上传失败' : '已上传' }}</span
+                  {{
+                    item.busy
+                      ? '处理中'
+                      : item.problem
+                        ? '上传失败'
+                        : item.deferred && !item.id
+                          ? '提交时上传'
+                          : '已上传'
+                  }}</span
                 >
-                <el-button v-if="item.problem" link @click="sendFile(item)">重试</el-button>
+                <el-button v-if="item.problem && !item.deferred" link @click="sendFile(item)">重试</el-button>
                 <el-button link :disabled="item.busy" @click="remove(item)">移除</el-button>
               </div>
               <p v-if="item.problem" role="alert" class="text-danger-fg">{{ item.problem }}</p>
@@ -589,7 +678,7 @@ function finishReceipt() {
                 type="primary"
                 class="submit w-full"
                 :loading="sending"
-                :disabled="loading || !!optionError || files.some((f) => f.busy || !f.id)"
+                :disabled="loading || !!optionError || files.some((f) => f.busy || (!f.id && !f.deferred))"
                 >{{ fields.priority === 'HIGH' ? '提交紧急报修' : '提交报修' }}</el-button
               >
             </div>

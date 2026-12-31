@@ -88,18 +88,65 @@
     {
       "id": "assessment",
       "title": "维修工考核",
-      "status": "planned",
-      "path": null,
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/assessment/详细设计.md",
       "history": [],
-      "dependsOn": []
+      "dependsOn": [
+        "auth",
+        "dispatch",
+        "task",
+        "acceptance",
+        "sla"
+      ],
+      "uiDesignPath": ".BearWhite/sdlc-workflow/design/assessment/UI设计.md",
+      "deliveryStatus": "进行中",
+      "ui": {
+        "stage": "accepted",
+        "sources": [
+          "docs/ui-assets.md",
+          "repair-web/src/api/assessment.ts",
+          "repair-web/src/router/index.ts",
+          "repair-web/src/views/admin/AdminLayout.vue",
+          "repair-web/src/views/admin/AdminAssessmentView.vue"
+        ]
+      }
     },
     {
       "id": "assistant",
       "title": "AI 故障诊断助手（有界 Agent）",
-      "status": "planned",
-      "path": null,
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/assistant/详细设计.md",
       "history": [],
-      "dependsOn": []
+      "dependsOn": [
+        "auth",
+        "report",
+        "faq",
+        "kb"
+      ],
+      "uiDesignPath": ".BearWhite/sdlc-workflow/design/assistant/UI设计.md",
+      "ui": {
+        "stage": "accepted",
+        "sources": [
+          "docs/ui-assets.md",
+          "repair-ai/repair_ai/app.py",
+          "repair-ai/repair_ai/config/settings.py",
+          "repair-ai/repair_ai/controller/internal.py",
+          "repair-ai/repair_ai/service/agent/assistant.py",
+          "repair-ai/repair_ai/service/agent/llm/__init__.py",
+          "repair-server/src/main/java/edu/campus/repair/common/dto/AssistantModels.java",
+          "repair-server/src/main/java/edu/campus/repair/controller/AssistantController.java",
+          "repair-server/src/main/java/edu/campus/repair/service/AssistantAgentClient.java",
+          "repair-server/src/main/java/edu/campus/repair/service/AssistantService.java",
+          "repair-server/src/main/java/edu/campus/repair/util/AssistantImage.java",
+          "repair-web/src/api/assistant.ts",
+          "repair-web/src/router/index.ts",
+          "repair-web/src/utils/assistantImage.ts",
+          "repair-web/src/utils/faqReportDraft.ts",
+          "repair-web/src/views/user/AssistantView.vue",
+          "repair-web/src/views/user/ReportView.vue"
+        ]
+      },
+      "deliveryStatus": "进行中"
     },
     {
       "id": "auth",
@@ -164,10 +211,33 @@
     {
       "id": "dashboard",
       "title": "数据看板与导出",
-      "status": "planned",
-      "path": null,
+      "status": "design",
+      "path": ".BearWhite/sdlc-workflow/design/dashboard/详细设计.md",
       "history": [],
-      "dependsOn": []
+      "dependsOn": [
+        "task",
+        "acceptance",
+        "assessment"
+      ],
+      "uiDesignPath": ".BearWhite/sdlc-workflow/design/dashboard/UI设计.md",
+      "ui": {
+        "stage": "accepted",
+        "sources": [
+          "docs/ui-assets.md",
+          "repair-server/src/main/java/edu/campus/repair/common/dto/DashboardModels.java",
+          "repair-server/src/main/java/edu/campus/repair/controller/DashboardController.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/DashboardMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/service/DashboardService.java",
+          "repair-server/src/main/java/edu/campus/repair/util/DashboardWorkbook.java",
+          "repair-server/src/main/java/edu/campus/repair/util/SpreadsheetText.java",
+          "repair-web/src/api/assessment.ts",
+          "repair-web/src/api/dashboard.ts",
+          "repair-web/src/router/index.ts",
+          "repair-web/src/views/admin/AdminDashboardView.vue",
+          "repair-web/src/views/admin/AdminLayout.vue"
+        ]
+      },
+      "deliveryStatus": "进行中"
     },
     {
       "id": "dispatch",
@@ -241,7 +311,7 @@
           "repair-web/src/views/user/UserHomeView.vue"
         ]
       },
-      "deliveryStatus": "进行中"
+      "deliveryStatus": "已交付"
     },
     {
       "id": "file",
@@ -333,7 +403,7 @@
           "repair-web/src/views/admin/AdminLayout.vue"
         ]
       },
-      "deliveryStatus": "进行中"
+      "deliveryStatus": "已交付"
     },
     {
       "id": "log",

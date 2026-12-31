@@ -3,6 +3,7 @@ import {
   acceptFaqReportConflicts,
   consumeFaqReportDraft,
   createFaqReportDraft,
+  createAssistantReportDraft,
   planFaqReportDraft,
   revokeFaqReportDraft,
 } from './faqReportDraft'
@@ -37,5 +38,21 @@ describe('帮助中心草稿', () => {
     const occupied = planFaqReportDraft({ buildingCode: 'A' }, { ...blank, room: '旧房间' }, options)
     expect(occupied.fields).toEqual({})
     expect(occupied.conflicts).toEqual({})
+  })
+})
+
+describe('诊断草稿交接', () => {
+  it('仅消费本会话中原始照片和高优建议，不持久化、不重复消费', () => {
+    const file = new File(['x'], 'photo.jpg', { type: 'image/jpeg' })
+    const nonce = createAssistantReportDraft(1, 's', { title: '建议标题', priority: 'HIGH' }, [file], 0)
+    expect(consumeFaqReportDraft(nonce, 1, 's', 50)).toMatchObject({
+      source: 'assistant',
+      priority: 'HIGH',
+      photos: [file],
+      suggestion: { title: '建议标题' },
+    })
+    expect(consumeFaqReportDraft(nonce, 1, 's', 51)).toBeUndefined()
+    const wrong = createAssistantReportDraft(1, 's', {}, [file], 0)
+    expect(consumeFaqReportDraft(wrong, 2, 's', 50)).toBeUndefined()
   })
 })

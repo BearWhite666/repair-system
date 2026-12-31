@@ -376,6 +376,28 @@
       "restoredAndDisabledVersionsNeverResurfaceFromStaleIndex",
       "roleBoundary",
       "rollbackWhenAuditFails"
+    ],
+    "edu.campus.repair.service.AssistantServiceTest": [
+      "boundedFollowupAndDraft",
+      "identityAndLocationRedaction",
+      "imageValidationAndBudgetStatus",
+      "independentRiskShortCircuit",
+      "modelRiskSuppressesStepsWithoutAutomaticHighPriority",
+      "publishedActionsAndCategoryAreRechecked",
+      "sessionAuthorizationAndCancellation"
+    ],
+    "edu.campus.repair.controller.DashboardContractTest": [
+      "filteredDownloadsMatchAndAreInert",
+      "forbiddenOrInvalidNeverBroadensResults",
+      "tenTicketsMatchCohortAndNaturalDay"
+    ],
+    "edu.campus.repair.service.AssessmentContractTest": [
+      "bothEndpointsRequireCurrentAdminGrant",
+      "invalidFiltersFailClosed",
+      "monthBoundaryReworkAndScope",
+      "reworkBeforeDeadlineCannotSupplyTimelySample",
+      "tenAssignedTwoLateAndRepeatable",
+      "transferAfterDeadlineAndUnfinishedAreNotNewOwnerFault"
     ]
   }
 }

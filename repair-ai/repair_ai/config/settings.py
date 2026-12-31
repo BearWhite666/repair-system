@@ -107,6 +107,8 @@ class Settings:
     timeout_seconds: float = 2.5
     endpoint: str = ENDPOINT
     model: str = MODEL
+    assistant_mode: str = "offline"
+    assistant_timeout_seconds: float = 6.5
 
     def __post_init__(self) -> None:
         token = self.token.strip()
@@ -115,9 +117,16 @@ class Settings:
         object.__setattr__(self, "token", token)
         if self.mode not in {"offline", "deepseek"}:
             raise ValueError("REPAIR_AI_MODE must be offline or deepseek")
-        if self.mode == "deepseek":
+        if self.assistant_mode not in {"offline", "deepseek"}:
+            raise ValueError("REPAIR_ASSISTANT_MODE must be offline or deepseek")
+        if self.mode == "deepseek" or self.assistant_mode == "deepseek":
             validate_api_key(self.api_key)
         validate_timeout(self.timeout_seconds, "REPAIR_AI_TIMEOUT_SECONDS")
+        validate_timeout(self.assistant_timeout_seconds, "REPAIR_ASSISTANT_TIMEOUT_SECONDS")
+        if self.assistant_timeout_seconds > 7:
+            raise ValueError(
+                "REPAIR_ASSISTANT_TIMEOUT_SECONDS must be greater than 0 and at most 7"
+            )
         validate_target(self.endpoint, self.model)
 
     @classmethod
@@ -133,4 +142,8 @@ class Settings:
             timeout_seconds=deepseek.timeout_seconds,
             endpoint=deepseek.endpoint,
             model=deepseek.model,
+            assistant_mode=values.get("REPAIR_ASSISTANT_MODE") or "offline",
+            assistant_timeout_seconds=timeout_value(
+                values, "REPAIR_ASSISTANT_TIMEOUT_SECONDS", 6.5
+            ),
         )

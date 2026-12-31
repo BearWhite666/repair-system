@@ -1,0 +1,45 @@
+{
+  "version": 3,
+  "feature": "assessment",
+  "scope": [
+    {
+      "page": "管理员·维修工考核",
+      "role": "ADMIN",
+      "action": "考核统计与CSV导出；三项功能及联动整体验收"
+    }
+  ],
+  "experience": {
+    "version": "V25-integrated-010a4953891a-20270101",
+    "sources": [
+      {
+        "path": "docs/ui-assets.md",
+        "sha256": "f874e1646308a47883018ef11a332e891d9b61b98def9d4c82aedacf98587716"
+      },
+      {
+        "path": "repair-web/src/api/assessment.ts",
+        "sha256": "7b024ee11c6e6376d1c40c81081bee04a22dd70659e231f63a055aedd34cd521"
+      },
+      {
+        "path": "repair-web/src/router/index.ts",
+        "sha256": "3bb3a67dca63a4b4a353d3b2c5b0a24aad8d795dff4b3e6d5571515c1c4b6f84"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminLayout.vue",
+        "sha256": "b1e7d394c1f67b57d615867f9e00dfeab68d79c58c8d1891fa0d93131b7f3134"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminAssessmentView.vue",
+        "sha256": "2f1882f23809b89176ba9ddeb15093b6b3b80c2551f4d8bc509c50a73cddf86d"
+      }
+    ]
+  },
+  "confirmation": {
+    "decision": "accepted",
+    "quote": "三项功能及联动验收通过",
+    "at": "2027-01-01T00:57:24+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-01T00:57:24+08:00；原消息定位私下留存，SHA-256 478e07328c437ac80a4f7619137f8f58d31f73cd08e2e8f833add3f4b10be819",
+    "questionSha256": "b7c39320fcaa9fd9151adfcd6e5699703dba41121e1477ea5f638f3f58a74d77",
+    "scopeDescription": "针对整合版实际体验的三项功能与联动：AI生成可编辑草稿、维修工考核统计及CSV导出、数据看板筛选及CSV/Excel导出。为整体确认，不声称用户逐项操作或全部自动业务测试通过。"
+  },
+  "unresolved": []
+}

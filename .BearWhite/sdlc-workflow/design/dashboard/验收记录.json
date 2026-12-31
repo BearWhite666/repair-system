@@ -1,0 +1,343 @@
+{
+  "version": 3,
+  "feature": "dashboard",
+  "scope": [
+    {
+      "page": "管理员·工作台数据看板",
+      "role": "ADMIN",
+      "action": "看板筛选与CSV/Excel导出；三项功能及联动整体验收"
+    },
+    {
+      "page": "管理员·考核／工作台绩效",
+      "role": "ADMIN",
+      "action": "考核与看板同筛选的功能联动整体验收"
+    },
+    {
+      "page": "知识库管理",
+      "role": "ADMIN",
+      "action": "知识库管理中的发布、停用和版本回滚"
+    },
+    {
+      "page": "管理员工作台菜单",
+      "role": "ADMIN",
+      "action": "原菜单及新增知识库入口的联动正常"
+    },
+    {
+      "page": "管理员·操作审计／错误编号定位",
+      "role": "ADMIN",
+      "action": "V21 基础审计与诊断整体功能验收"
+    },
+    {
+      "page": "管理员·库存管理／流水",
+      "role": "ADMIN",
+      "action": "V21 库存管理、维修领用及退料整体功能验收"
+    },
+    {
+      "page": "维修工·我的任务／完工领用",
+      "role": "WORKER",
+      "action": "V21 维修领用整体功能验收"
+    },
+    {
+      "page": "管理员·工单详情／五星评价及低分回访",
+      "role": "ADMIN",
+      "action": "V21 工单详情、五星评价和低分回访整体功能验收"
+    },
+    {
+      "page": "管理员·调度安排／超时策略",
+      "role": "ADMIN",
+      "action": "V21 超时策略整体功能验收"
+    },
+    {
+      "page": "工单与险情联动",
+      "role": "ADMIN／WORKER／REPORTER",
+      "action": "V21 险情处理和状态联动整体功能验收；原消息未提供分角色、逐项操作明细"
+    },
+    {
+      "page": "管理员·库存管理",
+      "role": "ADMIN",
+      "action": "V20物料规格、库存台账、入出库、盘点、低库存及真实退库功能整体确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "维修工·我的任务／完成维修",
+      "role": "WORKER",
+      "action": "V20在完工时选填实际使用的备件及库存扣减功能整体确认；运行台账观察到同次完工的三条实领流水（未提供逐项操作明细）"
+    },
+    {
+      "page": "报修人·我的工单／历史工单详情",
+      "role": "REPORTER",
+      "action": "V20本人实际用料历史展示的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·工单详情",
+      "role": "ADMIN",
+      "action": "V20工单用料快照与库存流水追溯的整体确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "维修工·任务详情与历史工单",
+      "role": "WORKER",
+      "action": "V20获授权工单用料历史的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "报修人·我的工单／历史工单",
+      "role": "REPORTER",
+      "action": "确认、评价及待评价三天归档这一交付功能整体确认"
+    },
+    {
+      "page": "管理员·工单管理／低分回访",
+      "role": "ADMIN",
+      "action": "补充说明实际入口及低分回访规则后，用户确认本功能验收（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·调度安排／超时策略",
+      "role": "ADMIN",
+      "action": "V19维修超时提醒、默认关闭自动改派及已确认策略的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·工单管理／异常跟踪与工单详情",
+      "role": "ADMIN",
+      "action": "V19工单维修时限和处置摘要、异常入口的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "站内铃铛与查看工单",
+      "role": "ADMIN",
+      "action": "V19超时提醒、对应工单入口及通知合同的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "站内铃铛与查看任务",
+      "role": "WORKER",
+      "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·操作审计／错误编号定位",
+      "role": "ADMIN",
+      "action": "本地图标补充验收：操作人输入、高级筛选、错误编号与复制图标显示正常。"
+    },
+    {
+      "page": "管理员·工单管理／低分回访",
+      "role": "ADMIN",
+      "action": "本地图标补充验收：低分回访空态图标显示正常。"
+    }
+  ],
+  "experience": {
+    "version": "V25-integrated-010a4953891a-20270101",
+    "sources": [
+      {
+        "path": "docs/ui-assets.md",
+        "sha256": "f874e1646308a47883018ef11a332e891d9b61b98def9d4c82aedacf98587716"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/dto/DashboardModels.java",
+        "sha256": "34129f0672751bd77b79dbb2a32b15d7bc8cae51d662067714572c90574fde35"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/controller/DashboardController.java",
+        "sha256": "a28381fed4cd316899832f9926722a2599c01e278493e921ede96ede2c2d4730"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/DashboardMapper.java",
+        "sha256": "e8e9e215b097c2ba957ff34181bb03111845b8a17de9c4b3751ca8a77dbf6d3f"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/DashboardService.java",
+        "sha256": "7e135b23cf10785ddae03f001f81dbd26ad6efb90f04f52ede4e7f23ff63ec0c"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/util/DashboardWorkbook.java",
+        "sha256": "d1027514a78298f795e6b4b71884ffe0bb5e92b804e8d53c3beef7859cb08545"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/util/SpreadsheetText.java",
+        "sha256": "16fc9bb252b0f87b2c8d5c715771ac34c7f93823775434acdd23f7f659267061"
+      },
+      {
+        "path": "repair-web/src/api/assessment.ts",
+        "sha256": "7b024ee11c6e6376d1c40c81081bee04a22dd70659e231f63a055aedd34cd521"
+      },
+      {
+        "path": "repair-web/src/api/dashboard.ts",
+        "sha256": "88139b8054a6d7cfbb5df45c1ae21129839945093fcb9b2772c02184ee73a06c"
+      },
+      {
+        "path": "repair-web/src/router/index.ts",
+        "sha256": "3bb3a67dca63a4b4a353d3b2c5b0a24aad8d795dff4b3e6d5571515c1c4b6f84"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminDashboardView.vue",
+        "sha256": "37db7b77dd55510e0eee4545e30f49cae439a7122a43f6daf2a660c75bb55188"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminLayout.vue",
+        "sha256": "b1e7d394c1f67b57d615867f9e00dfeab68d79c58c8d1891fa0d93131b7f3134"
+      }
+    ]
+  },
+  "confirmation": {
+    "decision": "accepted",
+    "quote": "三项功能及联动验收通过",
+    "at": "2027-01-01T00:57:24+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-01T00:57:24+08:00；原消息定位私下留存，SHA-256 478e07328c437ac80a4f7619137f8f58d31f73cd08e2e8f833add3f4b10be819",
+    "questionSha256": "b7c39320fcaa9fd9151adfcd6e5699703dba41121e1477ea5f638f3f58a74d77",
+    "scopeDescription": "针对整合版实际体验的三项功能与联动：AI生成可编辑草稿、维修工考核统计及CSV导出、数据看板筛选及CSV/Excel导出。为整体确认，不声称用户逐项操作或全部自动业务测试通过。"
+  },
+  "unresolved": [],
+  "supersedes": [
+    {
+      "feature": "kb",
+      "receiptSha256": "f8c2652222b10725cebc77588810e77a638ca618b8b8f75fc8ecf90cadb1a862",
+      "sources": [
+        "docs/ui-assets.md",
+        "repair-web/src/router/index.ts",
+        "repair-web/src/views/admin/AdminLayout.vue"
+      ]
+    },
+    {
+      "feature": "log",
+      "receiptSha256": "f9542b208795d4fa39aabe8a5f84c1a66d8f200ecd4f4973bfeff6af046d38cb",
+      "sources": [
+        "docs/ui-assets.md",
+        "repair-web/src/router/index.ts",
+        "repair-web/src/views/admin/AdminLayout.vue"
+      ]
+    },
+    {
+      "feature": "inventory",
+      "receiptSha256": "7a132f81cd7ff8746751f680c82003d6e5eda7944b2b8483f9bb566faa42a683",
+      "sources": [
+        "docs/ui-assets.md",
+        "repair-web/src/router/index.ts",
+        "repair-web/src/views/admin/AdminLayout.vue"
+      ]
+    },
+    {
+      "feature": "sla",
+      "receiptSha256": "828daaf28196291c2906c89db0669f1c3857b96d4090cf2a472e0cd4bc24e61c",
+      "sources": [
+        "docs/ui-assets.md"
+      ]
+    },
+    {
+      "feature": "acceptance",
+      "receiptSha256": "dfa5b9820b182ee8a58604bd627201ca2b13ac7e7476bad18696af783dfef20f",
+      "sources": [
+        "docs/ui-assets.md"
+      ]
+    }
+  ],
+  "supplementaryConfirmations": [
+    {
+      "decision": "accepted",
+      "at": "2027-01-01T00:58:05+08:00",
+      "quote": "确认上述既有功能仍正常",
+      "messageRef": "项目负责人 ChatGPT 对话 2027-01-01T00:58:05+08:00；原消息定位私下留存，SHA-256 ff5b2dd12aa16262e24da98d72fea8f4f82da1fc254e209adef240eeccd01d33",
+      "questionSha256": "7ea3ab5a3a7c95e7f3ea3745fec9cce96e41c6d4a503ee057568d0ae8a410a43",
+      "scopeDescription": "项目负责人实际整体确认登录与侧栏导航、用户管理/故障分类、报修与维修任务、派单/险情/通知、评价及低分回访、库存、操作审计、知识库与FAQ仍正常。本条仅续接整合版变化的共享源；原历史 scope 文本逐字保留用于精确追溯，不宣称旧历史动作、台账或逐项图标核验证据今日再次发生。",
+      "scope": [
+        {
+          "page": "知识库管理",
+          "role": "ADMIN",
+          "action": "知识库管理中的发布、停用和版本回滚"
+        },
+        {
+          "page": "管理员工作台菜单",
+          "role": "ADMIN",
+          "action": "原菜单及新增知识库入口的联动正常"
+        },
+        {
+          "page": "管理员·操作审计／错误编号定位",
+          "role": "ADMIN",
+          "action": "V21 基础审计与诊断整体功能验收"
+        },
+        {
+          "page": "管理员·库存管理／流水",
+          "role": "ADMIN",
+          "action": "V21 库存管理、维修领用及退料整体功能验收"
+        },
+        {
+          "page": "维修工·我的任务／完工领用",
+          "role": "WORKER",
+          "action": "V21 维修领用整体功能验收"
+        },
+        {
+          "page": "管理员·工单详情／五星评价及低分回访",
+          "role": "ADMIN",
+          "action": "V21 工单详情、五星评价和低分回访整体功能验收"
+        },
+        {
+          "page": "管理员·调度安排／超时策略",
+          "role": "ADMIN",
+          "action": "V21 超时策略整体功能验收"
+        },
+        {
+          "page": "工单与险情联动",
+          "role": "ADMIN／WORKER／REPORTER",
+          "action": "V21 险情处理和状态联动整体功能验收；原消息未提供分角色、逐项操作明细"
+        },
+        {
+          "page": "管理员·库存管理",
+          "role": "ADMIN",
+          "action": "V20物料规格、库存台账、入出库、盘点、低库存及真实退库功能整体确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "维修工·我的任务／完成维修",
+          "role": "WORKER",
+          "action": "V20在完工时选填实际使用的备件及库存扣减功能整体确认；运行台账观察到同次完工的三条实领流水（未提供逐项操作明细）"
+        },
+        {
+          "page": "报修人·我的工单／历史工单详情",
+          "role": "REPORTER",
+          "action": "V20本人实际用料历史展示的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·工单详情",
+          "role": "ADMIN",
+          "action": "V20工单用料快照与库存流水追溯的整体确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "维修工·任务详情与历史工单",
+          "role": "WORKER",
+          "action": "V20获授权工单用料历史的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "报修人·我的工单／历史工单",
+          "role": "REPORTER",
+          "action": "确认、评价及待评价三天归档这一交付功能整体确认"
+        },
+        {
+          "page": "管理员·工单管理／低分回访",
+          "role": "ADMIN",
+          "action": "补充说明实际入口及低分回访规则后，用户确认本功能验收（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·调度安排／超时策略",
+          "role": "ADMIN",
+          "action": "V19维修超时提醒、默认关闭自动改派及已确认策略的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·工单管理／异常跟踪与工单详情",
+          "role": "ADMIN",
+          "action": "V19工单维修时限和处置摘要、异常入口的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "站内铃铛与查看工单",
+          "role": "ADMIN",
+          "action": "V19超时提醒、对应工单入口及通知合同的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "站内铃铛与查看任务",
+          "role": "WORKER",
+          "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·操作审计／错误编号定位",
+          "role": "ADMIN",
+          "action": "本地图标补充验收：操作人输入、高级筛选、错误编号与复制图标显示正常。"
+        },
+        {
+          "page": "管理员·工单管理／低分回访",
+          "role": "ADMIN",
+          "action": "本地图标补充验收：低分回访空态图标显示正常。"
+        }
+      ]
+    }
+  ]
+}
