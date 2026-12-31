@@ -92,7 +92,8 @@ test('SYS-10 双岗超时无人接管，迟到接管；完工自动关闭，待�
   await expect.poll(() => order(page, ticketId)).toMatchObject({ status: 'ASSIGNED', assigneeName: workerName })
   expect(await finishRepair(primary, ticketId)).toMatchObject({ status: 'PENDING_CONFIRM' })
   const current = await incident(admin, id)
-  expect(current.incident).toMatchObject({ phase: 'CLOSED_BY_REPAIR', dutyState: 'CLOSED', confirmed: true })
+  // 完工关闭不冒充当前仍在确认的险情；原人工核查事实仍在下面的 CONFIRM 历史中。
+  expect(current.incident).toMatchObject({ phase: 'CLOSED_BY_REPAIR', dutyState: 'CLOSED', confirmed: false })
   expect(current.history.map(({ action }) => action)).toEqual(
     expect.arrayContaining(['ESCALATE', 'UNCLAIMED', 'CLAIM', 'CONFIRM', 'CLOSE_WITH_REPAIR']),
   )

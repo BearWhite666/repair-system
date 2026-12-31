@@ -86,10 +86,20 @@
       "page": "站内铃铛与查看任务",
       "role": "WORKER",
       "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·操作审计／错误编号定位",
+      "role": "ADMIN",
+      "action": "本地图标补充验收：操作人输入、高级筛选、错误编号与复制图标显示正常。"
+    },
+    {
+      "page": "管理员·工单管理／低分回访",
+      "role": "ADMIN",
+      "action": "本地图标补充验收：低分回访空态图标显示正常。"
     }
   ],
   "experience": {
-    "version": "V21-cac76cc-d89d55bc3ae74ee2",
+    "version": "V21-3dafd0c-d89d55bc3ae74ee2-icons-supplement",
     "sources": [
       {
         "path": "docs/pending-specs/DiagnosticErrorNotice.md",
@@ -296,6 +306,10 @@
         "sha256": "a931d1c6bb7634fbcbd164090ed886328c0bc4a070ea30f61b57b534c371fa2d"
       },
       {
+        "path": "repair-web/src/icons.ts",
+        "sha256": "131442877cb44c4f88eae9cb263bbc50996a083692cdc2e2ad20a4c557a64d4d"
+      },
+      {
         "path": "repair-web/src/main.ts",
         "sha256": "7428e2fdfee2781f8b88ea2f32366f80f1710e060ba905e87a4663a871fffc06"
       },
@@ -464,6 +478,26 @@
           "page": "站内铃铛与查看任务",
           "role": "WORKER",
           "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+        }
+      ]
+    },
+    {
+      "decision": "accepted",
+      "at": "2026-12-31T13:59:52+08:00",
+      "quote": "两个页面图标显示正常",
+      "messageRef": "项目负责人 ChatGPT 对话 2026-12-31T13:59:52+08:00；原消息定位私下留存，SHA-256 222d49c1440b9b1ac97dd65ebd4f17de86326660f71a2ebf6703f375eeb86b2e",
+      "questionSha256": "0d9d15ddf14cc2a79cb25d8092e80e02e0268839f3732f4c4bb49eb7d499a2e4",
+      "scopeDescription": "V21 失败 CI 修正仅补齐当前已引用的五个本地 Phosphor 图标；用户复核操作审计和低分回访两页后确认显示正常。旧报告的同一共享图标登记文件有了当前体验来源，不扩大到其他历史页面的未变功能。",
+      "scope": [
+        {
+          "page": "管理员·操作审计／错误编号定位",
+          "role": "ADMIN",
+          "action": "本地图标补充验收：操作人输入、高级筛选、错误编号与复制图标显示正常。"
+        },
+        {
+          "page": "管理员·工单管理／低分回访",
+          "role": "ADMIN",
+          "action": "本地图标补充验收：低分回访空态图标显示正常。"
         }
       ]
     }

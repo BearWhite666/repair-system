@@ -957,6 +957,8 @@ class ProductionEmergencyControllerTest {
         assertThat(db.queryForObject("SELECT COUNT(*) FROM emergency_report WHERE case_id=?",Integer.class,id)).isEqualTo(2);
         mvc.perform(get(ADMIN + "/{id}",id).with(as(101,"ADMIN"))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.incident.phase").value("CLOSED_BY_REPAIR"))
+                .andExpect(jsonPath("$.data.incident.dutyState").value("CLOSED"))
+                .andExpect(jsonPath("$.data.incident.confirmed").value(false))
                 .andExpect(jsonPath("$.data.incident.actions.length()").value(0))
                 .andExpect(jsonPath("$.data.history[0].action").value("CLOSE_WITH_REPAIR"));
     }
