@@ -54,6 +54,7 @@ function requestLogout() {
 }
 const expanded = computed(() => !mobile.value && (preference.value ? preference.value === 'expanded' : wide.value))
 const workspaceOpen = ref(true)
+const systemOpen = ref(true)
 const personalOpen = ref(true)
 const workspaceItems = [{ label: '工作台', icon: 'ph:squares-four' }]
 const catalogReady = ref(false)
@@ -89,6 +90,7 @@ const items = computed(() =>
           : []),
         { name: 'admin-users', path: '/admin/users', label: '用户管理', icon: 'ph:users' },
         { name: 'admin-categories', path: '/admin/categories', label: '故障分类', icon: 'ph:squares-four' },
+        { name: 'admin-audit-logs', path: '/admin/audit-logs', label: '操作审计', icon: 'ph:clipboard-text' },
       ].filter((item) => canNavigate(item.name)),
 )
 const personal = computed(() =>
@@ -247,11 +249,11 @@ onBeforeUnmount(() => {
         >
       </div>
       <nav
-        class="mt-6 min-h-0 flex-1 space-y-1 overflow-y-auto"
+        class="mt-6 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto"
         :class="expanded ? 'px-4' : 'px-1 md:px-3'"
         :aria-label="workerWorkspace ? '维修导航' : '管理导航'"
       >
-        <div class="admin-workspace-nav">
+        <div class="admin-workspace-nav flex shrink-0 flex-col gap-1">
           <button
             v-if="expanded"
             type="button"
@@ -259,7 +261,7 @@ onBeforeUnmount(() => {
             :aria-expanded="workspaceOpen"
             @click="workspaceOpen = !workspaceOpen"
           >
-            工作空间<Icon icon="ph:caret-down" :class="{ '-rotate-90': !workspaceOpen }" />
+            工作空间<Icon icon="ph:caret-down" :class="{ '-rotate-90': !workspaceOpen }" aria-hidden="true" />
           </button>
           <div v-else class="admin-nav-divider" aria-hidden="true"></div>
           <ul v-if="!workerWorkspace && (workspaceOpen || !expanded)" aria-label="尚未开放的工作空间模块">
@@ -296,25 +298,44 @@ onBeforeUnmount(() => {
             </RouterLink>
           </template>
         </div>
-        <div v-if="expanded && !workerWorkspace" class="admin-nav-group">系统管理</div>
-        <el-tooltip v-for="item in items" :key="item.name" :content="item.label" :disabled="expanded" placement="right">
-          <RouterLink
-            :to="item.path"
-            :aria-label="item.label"
-            :aria-current="route.name === item.name ? 'page' : active(item.name) ? 'location' : undefined"
-            class="admin-nav-item flex items-center gap-3 rounded-control focus-visible:shadow-focus"
-            :class="[
-              expanded ? 'px-3' : 'justify-center',
-              active(item.name)
-                ? 'bg-primary-subtle font-semibold text-link'
-                : 'text-ink-secondary hover:bg-primary-subtle hover:text-link',
-            ]"
+        <div v-if="items.length" class="flex shrink-0 flex-col gap-1">
+          <button
+            v-if="expanded"
+            type="button"
+            class="admin-nav-group"
+            :aria-expanded="systemOpen"
+            @click="systemOpen = !systemOpen"
           >
-            <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span v-if="expanded" class="text-body">{{ item.label }}</span>
-          </RouterLink>
-        </el-tooltip>
-        <template v-if="personal.length">
+            系统管理<Icon icon="ph:caret-down" :class="{ '-rotate-90': !systemOpen }" aria-hidden="true" />
+          </button>
+          <div v-else class="admin-nav-divider" aria-hidden="true"></div>
+          <template v-if="systemOpen || !expanded">
+            <el-tooltip
+              v-for="item in items"
+              :key="item.name"
+              :content="item.label"
+              :disabled="expanded"
+              placement="right"
+            >
+              <RouterLink
+                :to="item.path"
+                :aria-label="item.label"
+                :aria-current="route.name === item.name ? 'page' : active(item.name) ? 'location' : undefined"
+                class="admin-nav-item flex items-center gap-3 rounded-control focus-visible:shadow-focus"
+                :class="[
+                  expanded ? 'px-3' : 'justify-center',
+                  active(item.name)
+                    ? 'bg-primary-subtle font-semibold text-link'
+                    : 'text-ink-secondary hover:bg-primary-subtle hover:text-link',
+                ]"
+              >
+                <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span v-if="expanded" class="text-body">{{ item.label }}</span>
+              </RouterLink>
+            </el-tooltip>
+          </template>
+        </div>
+        <div v-if="personal.length" class="flex shrink-0 flex-col gap-1">
           <button
             v-if="expanded"
             type="button"
@@ -349,7 +370,7 @@ onBeforeUnmount(() => {
               </RouterLink>
             </el-tooltip>
           </template>
-        </template>
+        </div>
       </nav>
       <div class="shrink-0 border-t border-line" :class="expanded ? 'p-3' : 'py-2'">
         <div v-if="expanded" class="flex min-w-0 items-center gap-2 p-2">

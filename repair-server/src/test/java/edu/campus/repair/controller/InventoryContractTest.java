@@ -7,6 +7,7 @@ import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
@@ -217,6 +218,63 @@ class InventoryContractTest {
     private String item(String sku, int threshold) throws Exception {
         var fields = Map.of("skuCode", sku, "name", "库存验收物品", "spec", "测试规格", "unit", "件", "lowThreshold", threshold);
         return id(postJson(ITEMS, fields, ADMIN, "ADMIN").andExpect(status().isOk()));
+    }
+
+    /** 新客户端省略编码；历史手工编码占用时不覆盖，流水只记录最终编码。 */
+    @Test
+    void generatedCodeAvoidsLegacyCollisionAndIsRecordedInMovements() throws Exception {
+        long legacyId = Long.parseLong(item("LEGACY-COLLISION-PROBE", 0));
+        String occupied = String.format(Locale.ROOT, "BJ-%06d", legacyId + 1);
+        db.update("UPDATE inventory_item SET sku_code=? WHERE id=?", occupied, legacyId);
+
+        JsonNode created = autoItem();
+        String id = created.path("id").asText();
+        String assigned = created.path("skuCode").asText();
+        assertThat(Long.parseLong(id)).isEqualTo(legacyId + 1);
+        assertThat(assigned).isEqualTo(occupied + "-1");
+        assertThat(db.queryForObject("SELECT sku_code FROM inventory_item WHERE id=?", String.class, legacyId))
+                .isEqualTo(occupied);
+        restock(id, "sku-receipt-01", 2);
+        assertThat(db.queryForObject("SELECT sku_snapshot FROM inventory_movement WHERE item_id=?", String.class, id))
+                .isEqualTo(assigned);
+    }
+
+    /** 多请求并发创建时，生成的数字段对应不同数据库 ID，不留临时值。 */
+    @Test
+    void concurrentlyGeneratedCodesAreUnique() throws Exception {
+        var executor = Executors.newFixedThreadPool(4);
+        var gate = new CountDownLatch(1);
+        var requests = new ArrayList<Future<JsonNode>>();
+        try {
+            for (int n = 0; n < 4; n++) {
+                requests.add(executor.submit(() -> {
+                    if (!gate.await(15, TimeUnit.SECONDS)) {
+                        throw new IllegalStateException("Inventory creation did not start");
+                    }
+                    return autoItem();
+                }));
+            }
+            gate.countDown();
+            var codes = new ArrayList<String>();
+            for (var request : requests) {
+                JsonNode result = request.get(30, TimeUnit.SECONDS);
+                long id = result.path("id").asLong();
+                String code = result.path("skuCode").asText();
+                assertThat(code).isEqualTo(String.format(Locale.ROOT, "BJ-%06d", id));
+                codes.add(code);
+            }
+            assertThat(codes).doesNotHaveDuplicates();
+        } finally {
+            executor.shutdownNow();
+        }
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM inventory_item WHERE sku_code LIKE 'TMP-BJ-%'",
+                Integer.class)).isZero();
+    }
+
+    private JsonNode autoItem() throws Exception {
+        var fields = Map.of("name", "自动编码备件", "spec", "测试规格", "unit", "件");
+        var result = postJson(ITEMS, fields, ADMIN, "ADMIN").andExpect(status().isOk()).andReturn();
+        return json.readTree(result.getResponse().getContentAsByteArray()).path("data");
     }
 
     /** 登记测试入库。 */

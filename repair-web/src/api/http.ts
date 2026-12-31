@@ -1,7 +1,10 @@
 import axios, { AxiosError } from 'axios'
 import type { ApiResponse } from '@/types/auth'
+import { showServerError } from '@/diagnostics/clientErrors'
+import { isSameOriginApi, makeTraceparent, normalizedTraceId } from '@/diagnostics/trace'
+import { TOKEN_KEY } from './sessionKey'
 
-export const TOKEN_KEY = 'bx_token'
+export { TOKEN_KEY }
 
 /** API 错误保留可读消息、机器原因与关联编号。 */
 export interface ApiError extends Error {
@@ -17,19 +20,36 @@ const http = axios.create({
 })
 
 http.interceptors.request.use((config) => {
-  const token = localStorage.getItem(TOKEN_KEY)
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`
+  if (isSameOriginApi(config.baseURL ?? '', config.url ?? '', window.location.origin)) {
+    const token = localStorage.getItem(TOKEN_KEY)
+    if (token) config.headers.Authorization = `Bearer ${token}`
+    if (typeof globalThis.crypto !== 'undefined') config.headers.set('traceparent', makeTraceparent())
   }
   return config
 })
 
 http.interceptors.response.use(
   (response) => response,
-  (error: AxiosError<ApiResponse<unknown>>) => {
+  async (error: AxiosError<ApiResponse<unknown> | Blob>) => {
     const status = error.response?.status
-    const code = error.response?.data?.code
-    const raw = error.response?.data?.message
+    let responseData = error.response?.data
+    if (responseData instanceof Blob) {
+      // CSV 下载失败时只读取有限大小的统一 JSON 错误回执，不读取或显示其他内容。
+      const blob = responseData
+      responseData = undefined
+      if (/^application\/json(?:;|$)/i.test(blob.type) && blob.size <= 8192) {
+        try {
+          const parsed = JSON.parse(await blob.text())
+          if (parsed && typeof parsed.code === 'number' && typeof parsed.message === 'string') {
+            responseData = parsed as ApiResponse<unknown>
+          }
+        } catch {
+          /* 保留通用错误提示。 */
+        }
+      }
+    }
+    const code = responseData?.code
+    const raw = responseData?.message
     // 错误的旧密码只代表本次验证未通过，不能注销仍有效的会话。
     const wrongOldPassword = error.config?.url === '/auth/change-password' && /^BAD_CREDENTIALS:/.test(raw ?? '')
     if (status === 401 && !wrongOldPassword) {
@@ -46,7 +66,9 @@ http.interceptors.response.use(
     rejected.status = status
     rejected.code = code
     rejected.reason = raw?.match(/^([A-Z0-9_]+):/)?.[1]
-    rejected.traceId = error.response?.data?.traceId
+    rejected.traceId =
+      normalizedTraceId(responseData?.traceId) ?? normalizedTraceId(error.response?.headers?.['x-request-id'])
+    if (status != null && status >= 500) showServerError(rejected, rejected.traceId)
     return Promise.reject(rejected)
   },
 )

@@ -1,5 +1,6 @@
 package edu.campus.repair.service;
 
+import edu.campus.repair.common.dto.AuditEvent;
 import edu.campus.repair.common.dto.CategoryCreateRequest;
 import edu.campus.repair.common.dto.CategoryUpdateRequest;
 import edu.campus.repair.common.dto.CategoryOption;
@@ -9,7 +10,6 @@ import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.common.response.PageResult;
 import edu.campus.repair.entity.Category;
 import edu.campus.repair.mapper.CategoryMapper;
-import edu.campus.repair.util.TraceIdUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 public class CategoryService {
     private static final long MAX_VERSION = 4294967295L;
     private final CategoryMapper mapper;
-    private final AuditLogService audit;
+    private final CriticalAuditWriter audit;
 
     /** @param page 页码 @param size 页大小 @param q 名称 @param status 状态 @return 分页视图 */
     @Transactional(readOnly = true)
@@ -101,7 +101,7 @@ public class CategoryService {
             throw invalid("请输入排序值");
         }
         Category row = versioned(id, request.version());
-        String before = summary(row);
+        Map<String, Object> before = summary(row);
         incrementable(row);
         row.setName(name);
         row.setDescription(description);
@@ -126,7 +126,7 @@ public class CategoryService {
             return;
         }
         incrementable(row);
-        String before = summary(row);
+        Map<String, Object> before = summary(row);
         affected(mapper.changeStatus(id, status, version));
         record("ENABLED".equals(status) ? "ENABLE" : "DISABLE", actor, mapper.selectById(id), before);
     }
@@ -229,15 +229,15 @@ public class CategoryService {
     }
 
     /** @param row 分类 @return 不含原文的审计摘要 */
-    private String summary(Category row) {
-        return "status=" + row.getStatus() + ",sort=" + row.getSortOrder() + ",version=" + row.getVersion();
+    private Map<String, Object> summary(Category row) {
+        return Map.of("status", row.getStatus(), "sortOrder", row.getSortOrder(), "version", row.getVersion());
     }
 
     /** @param action 动作 @param actor 操作人 @param row 当前数据 @param before 前值 */
-    private void record(String action, long actor, Category row, String before) {
-        audit.record("CATEGORY_" + action, actor, "SUCCESS", "id=" + row.getId() + ",before=" + before
-                + ",after=" + summary(row) + ",textChanged=" + ("CREATE".equals(action) || "UPDATE".equals(action))
-                + ",traceId=" + TraceIdUtil.current());
+    private void record(String action, long actor, Category row, Map<String, Object> before) {
+        audit.appendInTransaction(new AuditEvent("CATEGORY_" + action, "CATEGORY", row.getId(),
+                row.getId() + ":" + row.getVersion(), before,
+                "DELETE".equals(action) ? Map.of() : summary(row)));
     }
 
     /** 限制为本地预设，兼容旧客户端未传图标的情况。 */

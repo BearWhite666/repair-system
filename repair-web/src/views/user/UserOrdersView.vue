@@ -505,7 +505,7 @@ const canReportEmergency = computed(() => {
   return (
     row &&
     (simulation || formalEmergency.value) &&
-    (['PENDING', 'ASSIGNED', 'PROCESSING', 'IN_PROGRESS'].includes(row.status) || (!simulation && !!row.emergencyPhase))
+    ['PENDING', 'ASSIGNED', 'PROCESSING', 'IN_PROGRESS'].includes(row.status)
   )
 })
 if (!simulation)
@@ -832,7 +832,7 @@ async function escalate() {
             {{ feedback || '模拟演练 · 不会发送真实通知' }}
           </p>
           <p
-            v-if="!simulation && detail.emergencyPhase"
+            v-if="!simulation && canReportEmergency && detail.emergencyPhase"
             role="status"
             class="mt-3 text-body-sm"
             :class="detail.emergencyPhase === 'ALERT' ? 'text-danger-fg' : 'text-ink-secondary'"

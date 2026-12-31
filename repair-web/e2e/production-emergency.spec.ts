@@ -312,7 +312,7 @@ for (const width of [1672, 390]) {
     await expect(list.getByRole('heading', { name: /待我核查/ })).toBeVisible()
     await checkAdminLayout(page, width, '.emergency-workspace')
     await expect(page.locator('h1 .directory-count')).toHaveText(String(overview.length))
-    await expect(list.getByRole('heading', { name: /等待维修确认/ })).toBeVisible()
+    await expect(list.getByRole('heading', { name: /等待维修完成/ })).toBeVisible()
     const allRows = row('宿舍 B 栋').or(row('教学楼 A 栋')).or(row('图书馆')).or(row('学生公寓'))
     const other = width < 768 ? [/学生公寓/] : []
     if (width < 768) await expect(list.getByRole('heading', { name: /其他在办险情/ })).toBeVisible()
@@ -366,7 +366,7 @@ for (const width of [1672, 390]) {
     )
     if (width < 768) await page.getByRole('button', { name: '返回事件列表' }).click()
     await row('图书馆').click()
-    await expect(details.getByText('等待维修工确认现场安全')).toBeVisible()
+    await expect(details.getByText('等待维修完成')).toBeVisible()
     await expect(details.getByText(/陈志远/).first()).toBeVisible()
     await expect(details.locator('[aria-current="step"]')).toHaveText('维修中')
     await expect(details.getByRole('heading', { name: '处理记录' })).toBeVisible()
@@ -396,7 +396,7 @@ for (const width of [1672, 390]) {
     await workstationShot('empty-review')
     await expect(allRows).toHaveText([...other, /宿舍 B 栋/, /图书馆/])
     await row('宿舍 B 栋').click()
-    await expect(details.getByText('等待维修工确认现场安全')).toBeVisible()
+    await expect(details.getByText('等待维修完成')).toBeVisible()
     await expect(details.getByText('优先排队中', { exact: true })).toBeVisible()
     await expect(details.getByText(cases[0].description, { exact: true })).toHaveCount(0)
     await details.getByRole('button', { name: '查看报修原文' }).click()
@@ -607,7 +607,7 @@ test('跨页管理员通知按真实 caseId 打开险情且保留导入通知', 
   expect(requested).toBe('99')
   await expect(page.getByText('推进 90 秒')).toHaveCount(0)
   await expect(page.getByText('模拟释放容量')).toHaveCount(0)
-  await expect(page.getByText('暂无等待维修确认的险情')).toBeVisible()
+  await expect(page.getByText('暂无等待维修完成的险情')).toBeVisible()
   await shot(page, 'unclaimed', 1280)
   await captureReviewWidths(page, 'unclaimed', page.getByText('测试现场原文'))
   const confirmed = {
@@ -643,7 +643,7 @@ test('跨页管理员通知按真实 caseId 打开险情且保留导入通知', 
   )
   await page.getByRole('button', { name: '刷新', exact: true }).last().click()
   await expect(page.getByRole('region', { name: '险情列表' }).getByText('已确认险情', { exact: true })).toBeVisible()
-  await expect(page.getByText('等待维修工确认现场安全')).toBeVisible()
+  await expect(page.getByRole('region', { name: '险情详情' }).getByText('等待维修完成')).toBeVisible()
   await expect(page.getByRole('dialog', { name: '通知' })).toBeHidden()
   await expect(page.getByRole('region', { name: '险情列表' }).getByText('站内通知', { exact: true })).toHaveCount(0)
   await shot(page, 'confirmed', 1280)
@@ -840,7 +840,7 @@ test('正式紧急登记限流、确认及未知结果原请求重试', async ({
 })
 
 for (const width of [1440, 320]) {
-  test('完成维修：已消除/未消除与普通任务 ' + width, async ({ page }) => {
+  test('完成维修：确认险情、待核查险情与普通任务 ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 768 ? 640 : 960 })
     const me = await authenticate(page, 'WORKER')
     const base = {
@@ -858,7 +858,7 @@ for (const width of [1440, 320]) {
       {
         ...base,
         id: '40',
-        title: '危险已消除任务',
+        title: '已确认险情任务',
         emergencyPhase: 'ALERT',
         emergencyCaseId: '99',
         emergencyCaseVersion: 3,
@@ -866,8 +866,8 @@ for (const width of [1440, 320]) {
       {
         ...base,
         id: '41',
-        title: '危险未消除任务',
-        emergencyPhase: 'ALERT',
+        title: '待核查险情任务',
+        emergencyPhase: 'REVIEW',
         emergencyCaseId: '100',
         emergencyCaseVersion: 4,
       },
@@ -892,11 +892,9 @@ for (const width of [1440, 320]) {
           const task = rows.find((row) => row.id === id)!
           task.status = 'PENDING_CONFIRM'
           task.version = 2
-          if (body.dangerCleared) {
-            delete task.emergencyPhase
-            delete task.emergencyCaseId
-            delete task.emergencyCaseVersion
-          }
+          delete task.emergencyPhase
+          delete task.emergencyCaseId
+          delete task.emergencyCaseVersion
           return ok({ status: task.status, version: task.version, emergencyPhase: task.emergencyPhase || 'NONE' })
         }
         return route.abort()
@@ -915,24 +913,19 @@ for (const width of [1440, 320]) {
       await expect(detail.getByRole('heading', { name, exact: true })).toBeVisible()
       await detail.getByRole('button', { name: '完成维修' }).click()
     }
-    await chooseTask('危险已消除任务')
-    await expect(dialog.getByText('现场危险是否已消除？')).toBeVisible()
-    await expect(dialog.getByRole('button', { name: '确认完成' })).toBeDisabled()
-    await expect(dialog.getByRole('radio', { name: '已消除', exact: true })).not.toBeChecked()
-    await expect(dialog.getByRole('radio', { name: '未消除', exact: true })).not.toBeChecked()
+    await chooseTask('已确认险情任务')
+    await expect(dialog.getByText('现场危险是否已消除？')).toHaveCount(0)
+    await expect(dialog.getByRole('button', { name: '确认完成' })).toBeEnabled()
     await shot(page, 'repair-complete-selection', width)
-    await dialog.getByText('已消除', { exact: true }).click()
     await dialog.getByRole('button', { name: '确认完成' }).click()
     await expect(detail).toContainText('待确认')
     await expect(detail).not.toContainText('险情仍未解除')
-    await chooseTask('危险未消除任务')
-    await dialog.getByText('未消除', { exact: true }).click()
+    await chooseTask('待核查险情任务')
+    await expect(dialog.getByText('现场危险是否已消除？')).toHaveCount(0)
+    await expect(dialog.getByRole('button', { name: '确认完成' })).toBeEnabled()
     await dialog.getByRole('button', { name: '确认完成' }).click()
     await expect(detail).toContainText('待确认')
-    if (width >= 1024) {
-      await expect(task('危险未消除任务')).toContainText('险情仍未解除')
-      await expect(detail).not.toContainText('险情仍未解除')
-    } else await expect(detail).toContainText('险情仍未解除')
+    await expect(detail).not.toContainText('紧急情况待核查')
     await shot(page, 'repair-complete-linked', width)
     await chooseTask('普通维修任务')
     await expect(dialog.getByText('现场危险是否已消除？')).toHaveCount(0)
@@ -941,25 +934,21 @@ for (const width of [1440, 320]) {
     await expect(detail).toContainText('待确认')
     if (width < 1024) await detail.getByRole('button', { name: '返回任务列表' }).click()
     else await expect(detail.getByRole('button', { name: '返回任务列表' })).toHaveCount(0)
-    await expect(task('危险已消除任务')).not.toContainText('险情仍未解除')
-    await expect(task('危险未消除任务')).toContainText('险情仍未解除')
-    for (const name of ['危险已消除任务', '危险未消除任务', '普通维修任务']) {
+    await expect(task('已确认险情任务')).not.toContainText('险情仍未解除')
+    await expect(task('待核查险情任务')).not.toContainText('紧急情况待核查')
+    for (const name of ['已确认险情任务', '待核查险情任务', '普通维修任务']) {
       await expect(task(name)).toContainText('待确认')
     }
-    expect(bodies).toEqual([
-      { version: 1, dangerCleared: true, caseId: '99', caseVersion: 3 },
-      { version: 1, dangerCleared: false, caseId: '100', caseVersion: 4 },
-      { version: 1 },
-    ])
+    expect(bodies).toEqual([{ version: 1 }, { version: 1 }, { version: 1 }])
   })
 }
 
-test('报修人原工单待确认仍展示并允许补报未解除险情', async ({ page }) => {
+test('报修人只可在处理中登记和补报险情，待确认禁止补报', async ({ page }) => {
   const me = await authenticate(page, 'REPORTER')
   const row = {
     id: '41',
     ticketNo: 'RP-TEST',
-    title: '危险未消除任务',
+    title: '待核查险情任务',
     building: '图书馆',
     room: '201',
     categoryId: '10',
@@ -998,10 +987,10 @@ test('报修人原工单待确认仍展示并允许补报未解除险情', async
   await expect(prompt).toContainText('站内提醒不能保证离线送达')
   await prompt.getByRole('button', { name: '取消' }).click()
   Object.assign(row, {
-    status: 'PENDING_CONFIRM',
+    status: 'ASSIGNED',
     emergencyPhase: 'ALERT',
     ticketNo: 'RP-TEST',
-    title: '危险未消除任务',
+    title: '待核查险情任务',
   })
   await page.reload()
   await expect(page.getByRole('region', { name: '工单详情' })).toContainText('险情仍未解除，继续关联本工单跟踪。')
@@ -1015,6 +1004,11 @@ test('报修人原工单待确认仍展示并允许补报未解除险情', async
   await captureReviewWidths(page, 'supplement', submit)
   await supplement.getByRole('button', { name: '取消' }).click()
   await expect(supplement).toBeHidden()
+  row.status = 'PENDING_CONFIRM'
+  await page.reload()
+  await expect(page.getByRole('region', { name: '工单详情' })).not.toContainText('险情仍未解除')
+  await expect(page.getByRole('button', { name: '补充现场情况' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '报告紧急情况' })).toHaveCount(0)
 })
 
 test.describe('险情处理记录共同时间轴', () => {

@@ -2,7 +2,8 @@ package edu.campus.repair.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.campus.repair.common.dto.CurrentUser;
-import edu.campus.repair.service.AuditLogService;
+import edu.campus.repair.common.dto.AuditEvent;
+import edu.campus.repair.service.DatabaseAuditService;
 import edu.campus.repair.service.CategoryService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -54,7 +55,7 @@ class CategoryControllerTest {
     @Autowired
     private PlatformTransactionManager transactions;
     @MockBean
-    private AuditLogService audit;
+    private DatabaseAuditService audit;
 
     /** 每轮只重置本类隔离库中的分类及模拟引用。 */
     @BeforeEach
@@ -101,13 +102,14 @@ class CategoryControllerTest {
                 .content("{\"status\":\"ENABLED\",\"version\":2}")).andExpect(status().isNoContent());
         mvc.perform(as(delete("/api/admin/categories/" + id).param("version", "3"), "ADMIN"))
                 .andExpect(status().isNoContent());
-        var details = org.mockito.ArgumentCaptor.forClass(String.class);
+        var details = org.mockito.ArgumentCaptor.forClass(AuditEvent.class);
         org.mockito.Mockito.verify(audit, org.mockito.Mockito.times(5))
-                .record(org.mockito.ArgumentMatchers.startsWith("CATEGORY_"),
-                        org.mockito.ArgumentMatchers.eq(1L), org.mockito.ArgumentMatchers.eq("SUCCESS"), details.capture());
+                .appendInTransaction(details.capture());
         assertThat(details.getAllValues()).allSatisfy(detail -> {
-            assertThat(detail).contains("id=", "traceId=", "version=");
-            assertThat(detail).doesNotContain("门禁", "新门禁");
+            assertThat(detail.action()).startsWith("CATEGORY_");
+            assertThat(detail.resourceId()).isEqualTo(Long.parseLong(id));
+            assertThat(detail.operationId()).startsWith(id + ":");
+            assertThat(detail.toString()).doesNotContain("门禁", "新门禁");
         });
     }
 
@@ -187,7 +189,7 @@ class CategoryControllerTest {
     /** 审计异常导致事务回滚，响应体与头部共享追踪编号。 */
     @Test
     void auditFailureRollsBackAndTraceMatches() throws Exception {
-        doThrow(new IllegalStateException("audit unavailable")).when(audit).record(any(), any(), any(), any());
+        doThrow(new IllegalStateException("audit unavailable")).when(audit).appendInTransaction(any());
         var response = mvc.perform(as(patch("/api/admin/categories/10/status"), "ADMIN").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"status\":\"DISABLED\",\"version\":0}"))
                 .andExpect(status().isInternalServerError()).andReturn().getResponse();

@@ -3,10 +3,20 @@ import type { Detail, Order } from '@/api/progress'
 import { formatTime } from '@/api/progress'
 import { priorities } from '@/api/report'
 import PrivateTicketImage from './PrivateTicketImage.vue'
-defineProps<{ detail: Order & Partial<Detail>; worker?: boolean }>()
+defineProps<{ detail: Order & Partial<Detail>; worker?: boolean; contentOnly?: boolean }>()
 </script>
 <template>
+  <div v-if="contentOnly" class="space-y-4">
+    <p class="whitespace-pre-wrap break-words text-body">{{ detail.description || '暂无报修描述' }}</p>
+    <div v-if="detail.photographs?.length" class="space-y-2">
+      <h4 class="text-body-sm font-semibold text-ink-secondary">现场照片</h4>
+      <div class="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
+        <PrivateTicketImage v-for="photo in detail.photographs" :key="photo.id" :photo="photo" />
+      </div>
+    </div>
+  </div>
   <dl
+    v-else
     class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-y-3 text-body-sm"
     :class="worker ? 'gap-x-4' : 'gap-x-5'"
   >

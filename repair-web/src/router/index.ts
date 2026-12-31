@@ -68,6 +68,12 @@ const router = createRouter({
           name: 'admin-security',
           component: () => import('@/views/profile/PersonalCenterView.vue'),
         },
+        {
+          path: 'audit-logs',
+          name: 'admin-audit-logs',
+          meta: { requiresAdmin: true, requiredPermission: 'AUDIT_VIEW' },
+          component: () => import('@/views/admin/AdminAuditView.vue'),
+        },
         { path: 'categories', name: 'admin-categories', component: () => import('@/views/admin/CategoryView.vue') },
         { path: 'users', name: 'admin-users', component: () => import('@/views/admin/UserAdminView.vue') },
         {

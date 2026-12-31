@@ -35,6 +35,9 @@ import java.time.ZoneOffset;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.stream.Stream;
+import java.util.function.Consumer;
+import org.springframework.transaction.TransactionStatus;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -70,7 +73,11 @@ class AuthServiceTest {
     @Mock
     private TokenStore tokenStore;
     @Mock
-    private AuditLogService auditLogService;
+    private DatabaseAuditService audit;
+    @Mock
+    private SecurityAuditReporter failureAudit;
+    @Mock
+    private TransactionTemplate transactions;
 
     private AuthService authService;
     private UserAccount user;
@@ -90,9 +97,17 @@ class AuthServiceTest {
                 passwordEncoder,
                 jwtUtil,
                 tokenStore,
-                auditLogService,
+                audit,
+                failureAudit,
+                transactions,
                 Clock.fixed(NOW, ZoneOffset.UTC)
         );
+
+        org.mockito.Mockito.lenient().doAnswer(call -> {
+            Consumer<TransactionStatus> callback = call.getArgument(0);
+            callback.accept(org.mockito.Mockito.mock(TransactionStatus.class));
+            return null;
+        }).when(transactions).executeWithoutResult(any());
 
         reportCreate = new Permission();
         reportCreate.setId(1);
@@ -102,6 +117,23 @@ class AuthServiceTest {
         reporter.setCode(RoleCode.REPORTER);
 
         user = account(100L, "reporter1");
+    }
+
+    /** 真实角色缺少 AUDIT_VIEW 时不随管理员通用字典权限下发。 */
+    @Test
+    void auditViewRequiresActualAdminGrant() {
+        Role adminRole = new Role();
+        adminRole.setId((short) 3);
+        adminRole.setCode(RoleCode.ADMIN);
+        Permission auditView = new Permission();
+        auditView.setId(9);
+        auditView.setCode("AUDIT_VIEW");
+        when(userAccountMapper.selectById(100L)).thenReturn(user);
+        when(roleMapper.selectByUserId(100L)).thenReturn(List.of(adminRole));
+        when(permissionMapper.selectList(null)).thenReturn(List.of(reportCreate, auditView));
+        when(permissionMapper.selectByRoleId((short) 3)).thenReturn(List.of(), List.of(auditView));
+        assertThat(authService.currentUser(100L).permissions()).containsExactly("REPORT_CREATE");
+        assertThat(authService.currentUser(100L).permissions()).containsExactly("AUDIT_VIEW", "REPORT_CREATE");
     }
 
     /**
@@ -157,6 +189,7 @@ class AuthServiceTest {
     void loginSuccessIssuesTokenAndResetsFailures() {
         when(userAccountMapper.selectByEmployeeNo("reporter1")).thenReturn(user);
         when(passwordEncoder.matches(OLD_PASSWORD, PASSWORD_HASH)).thenReturn(true);
+        when(userAccountMapper.updateById(user)).thenReturn(1);
         stubAuthorities(100L);
         when(userProfileMapper.selectById(100L)).thenReturn(null);
 
@@ -167,7 +200,8 @@ class AuthServiceTest {
         assertThat(user.getFailedLoginCount()).isZero();
         assertThat(user.getLastLoginAt()).isEqualTo(NOW);
         verify(tokenStore).save("jti-1", 100L, Duration.ofSeconds(7200));
-        verify(auditLogService).record("LOGIN", 100L, "SUCCESS", "ip=127.0.0.1");
+        verify(audit).appendVerified(org.mockito.ArgumentMatchers.argThat(e -> e.action().equals("LOGIN") && e.resourceId() == 100L),
+                org.mockito.ArgumentMatchers.eq(100L), org.mockito.ArgumentMatchers.eq(List.of("REPORTER")));
     }
 
     /**
@@ -196,9 +230,9 @@ class AuthServiceTest {
         verify(passwordEncoder, never()).matches(any(), any());
         verify(userAccountMapper, never()).updateById(any(UserAccount.class));
         verify(jwtUtil, never()).generate(any(), anyList(), anyList());
-        if (exists) {
-            verify(auditLogService).record("LOGIN", 100L, "FAILURE", "account unavailable 127.0.0.1");
-        }
+        verify(failureAudit).recordFailure(org.mockito.ArgumentMatchers.argThat(e -> e.action().equals("LOGIN")
+                && e.reasonCode().equals(exists ? "ACCOUNT_UNAVAILABLE" : "BAD_CREDENTIALS")
+                && e.result().equals("DENIED") && e.resourceId() == null));
     }
 
     /**
@@ -224,7 +258,8 @@ class AuthServiceTest {
         assertThat(user.isLocked(NOW)).isEqualTo(locked);
         verify(userAccountMapper).updateById(user);
         verify(jwtUtil, never()).generate(any(), anyList(), anyList());
-        verify(auditLogService).record("LOGIN", 100L, "FAILURE", "bad credentials 127.0.0.1");
+        verify(failureAudit).recordFailure(org.mockito.ArgumentMatchers.argThat(e -> e.action().equals("LOGIN")
+                && e.reasonCode().equals("BAD_CREDENTIALS") && e.resourceId() == null));
     }
 
     /**
@@ -263,7 +298,8 @@ class AuthServiceTest {
             assertThat(account.isMustChangePassword()).isFalse();
             assertThat(account.getTokenVersion()).isEqualTo(4);
             verify(tokenStore).save("jti-1", userId, Duration.ofSeconds(7200));
-            verify(auditLogService).record("CHANGE_PASSWORD", userId, "SUCCESS", "self-service");
+            verify(audit).appendInTransaction(org.mockito.ArgumentMatchers.argThat(e -> e.action().equals("CHANGE_PASSWORD")
+                    && e.resourceId() == userId && e.operationId().equals("v:4")));
         } else {
             assertThatThrownBy(() -> authService.changePassword(userId, oldPassword, newPassword))
                     .isInstanceOf(BizException.class)
@@ -275,7 +311,7 @@ class AuthServiceTest {
             verify(passwordEncoder, never()).encode(any());
             verify(jwtUtil, never()).generate(any(), anyList(), anyList());
             verify(tokenStore, never()).save(any(), anyLong(), any());
-            verify(auditLogService, never()).record(any(), any(), any(), any());
+            verify(audit, never()).appendInTransaction(any());
         }
     }
 
@@ -298,7 +334,7 @@ class AuthServiceTest {
 
         verify(jwtUtil, never()).generate(any(), anyList(), anyList());
         verify(tokenStore, never()).save(any(), anyLong(), any());
-        verify(auditLogService, never()).record(any(), any(), any(), any());
+        verify(audit, never()).appendInTransaction(any());
     }
 
     /**

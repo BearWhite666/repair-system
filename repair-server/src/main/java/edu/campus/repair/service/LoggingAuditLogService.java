@@ -1,26 +1,23 @@
 package edu.campus.repair.service;
 
+import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-/**
- * 审计日志的临时实现：写结构化日志，审计表由 log 功能补齐。
- */
+/** 只供旧非事务路径使用的兼容日志适配器，不声称生成持久审计。 */
 @Service
 public class LoggingAuditLogService implements AuditLogService {
     private static final Logger log = LoggerFactory.getLogger(LoggingAuditLogService.class);
+    private static final Set<String> ACTIONS = Set.of("LOGIN", "LOGOUT", "CHANGE_PASSWORD", "CATEGORY_CREATE",
+            "CATEGORY_UPDATE", "CATEGORY_ENABLE", "CATEGORY_DISABLE", "CATEGORY_DELETE");
+    private static final Set<String> RESULTS = Set.of("SUCCESS", "FAILURE", "DENIED");
 
-    /**
-     * 写一条结构化审计日志。
-     *
-     * @param action 动作
-     * @param actorId 操作人 ID
-     * @param result 结果
-     * @param detail 详情
-     */
+    /** 兼容旧签名，不采集原始 detail 或不在白名单的内容。 */
     @Override
     public void record(String action, Long actorId, String result, String detail) {
-        log.info("audit action={} actorId={} result={} detail={}", action, actorId, result, detail);
+        if (action != null && result != null && ACTIONS.contains(action) && RESULTS.contains(result)) {
+            log.info("legacy audit action={} actorId={} result={}", action, actorId, result);
+        }
     }
 }

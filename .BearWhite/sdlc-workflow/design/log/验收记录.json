@@ -1,0 +1,471 @@
+{
+  "version": 3,
+  "feature": "log",
+  "scope": [
+    {
+      "page": "管理员·操作审计／错误编号定位",
+      "role": "ADMIN",
+      "action": "V21 基础审计与诊断整体功能验收"
+    },
+    {
+      "page": "管理员·库存管理／流水",
+      "role": "ADMIN",
+      "action": "V21 库存管理、维修领用及退料整体功能验收"
+    },
+    {
+      "page": "维修工·我的任务／完工领用",
+      "role": "WORKER",
+      "action": "V21 维修领用整体功能验收"
+    },
+    {
+      "page": "管理员·工单详情／五星评价及低分回访",
+      "role": "ADMIN",
+      "action": "V21 工单详情、五星评价和低分回访整体功能验收"
+    },
+    {
+      "page": "管理员·调度安排／超时策略",
+      "role": "ADMIN",
+      "action": "V21 超时策略整体功能验收"
+    },
+    {
+      "page": "工单与险情联动",
+      "role": "ADMIN／WORKER／REPORTER",
+      "action": "V21 险情处理和状态联动整体功能验收；原消息未提供分角色、逐项操作明细"
+    },
+    {
+      "page": "管理员·库存管理",
+      "role": "ADMIN",
+      "action": "V20物料规格、库存台账、入出库、盘点、低库存及真实退库功能整体确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "维修工·我的任务／完成维修",
+      "role": "WORKER",
+      "action": "V20在完工时选填实际使用的备件及库存扣减功能整体确认；运行台账观察到同次完工的三条实领流水（未提供逐项操作明细）"
+    },
+    {
+      "page": "报修人·我的工单／历史工单详情",
+      "role": "REPORTER",
+      "action": "V20本人实际用料历史展示的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·工单详情",
+      "role": "ADMIN",
+      "action": "V20工单用料快照与库存流水追溯的整体确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "维修工·任务详情与历史工单",
+      "role": "WORKER",
+      "action": "V20获授权工单用料历史的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "报修人·我的工单／历史工单",
+      "role": "REPORTER",
+      "action": "确认、评价及待评价三天归档这一交付功能整体确认"
+    },
+    {
+      "page": "管理员·工单管理／低分回访",
+      "role": "ADMIN",
+      "action": "补充说明实际入口及低分回访规则后，用户确认本功能验收（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·调度安排／超时策略",
+      "role": "ADMIN",
+      "action": "V19维修超时提醒、默认关闭自动改派及已确认策略的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "管理员·工单管理／异常跟踪与工单详情",
+      "role": "ADMIN",
+      "action": "V19工单维修时限和处置摘要、异常入口的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "站内铃铛与查看工单",
+      "role": "ADMIN",
+      "action": "V19超时提醒、对应工单入口及通知合同的整体功能确认（未提供逐项操作明细）"
+    },
+    {
+      "page": "站内铃铛与查看任务",
+      "role": "WORKER",
+      "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+    }
+  ],
+  "experience": {
+    "version": "V21-cac76cc-d89d55bc3ae74ee2",
+    "sources": [
+      {
+        "path": "docs/pending-specs/DiagnosticErrorNotice.md",
+        "sha256": "d16ef836c34490367167f9f9eb3639bbcb73e943dba5aadef86e8d44bba97156"
+      },
+      {
+        "path": "docs/ui-assets.md",
+        "sha256": "cd750a3af23708aa770728bd5f28a62348872a5d83366a5c007ce87725b92522"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/dto/AuditEvent.java",
+        "sha256": "b052759677df9b850053da3a7b603c8e74e12f0c26909a745234cd08674b275b"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/dto/AuditFailure.java",
+        "sha256": "9a67bd69e75a6624e7081f53084140a53fd5e60e247b24a12e52fdbc2025a13f"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/dto/AuditModels.java",
+        "sha256": "e9d9cb67091c414a8e2a105ff50496bcd3396958aedfcd717eb05ff7fc3fcadb"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/dto/DiagnosticsModels.java",
+        "sha256": "c2908d1fb975128d333fead3aa12ed30b8f6bb4442e39d3229a4d3c9fe64c5fc"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
+        "sha256": "c2e60fe3315ef9fe3d635247d164798e43e88211701e21daa694280b63ee84cf"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/common/error/GlobalExceptionHandler.java",
+        "sha256": "04b176a32fa5a40721ba654728f844f2f89c2fa413d55efab4febb9c6bfc3938"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/config/SecurityConfig.java",
+        "sha256": "34122e399db39e70b87f38ec7e9e4b55f97c4292681d58e6df5f77e2b8e03ee3"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/controller/AuditLogController.java",
+        "sha256": "6185456c61dc30d305e3519f606c6ebb32097a4e2b4de5f4f87c248493b53034"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/controller/DiagnosticsController.java",
+        "sha256": "c3688897461437240024261ca2891a75c1eaf92581d68f944ac72e52ed7880d7"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/filter/JwtAuthFilter.java",
+        "sha256": "71967fc410006a76b2e18e611067027cb01ffc052c25a6dfdf7de109496b2fb2"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/filter/RequestTraceFilter.java",
+        "sha256": "dd8f190f5bc4937aed87abceb98f8935c23f4c3496e927c4d0e4188bc53e1be8"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/AuditLogMapper.java",
+        "sha256": "82360e8cf7eeb380bb01612cf9008c08f48df0ae3838d4e716da7fd956ad38f6"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/DiagnosticErrorMapper.java",
+        "sha256": "69af8fb155d4b43a7de362e7ea207cff8185725419fc71426ed98af84eb563c4"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/InventoryMapper.java",
+        "sha256": "11fe74d64374c59006e1eac48691b454ae6b27ceb09582a380e46ce15e97e06d"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/ProductionEmergencyMapper.java",
+        "sha256": "d7d5c15a4f8f1b3cb873b652f6317705885b633248b6d23df3eabf009020cf0e"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/mapper/UserAdminRepository.java",
+        "sha256": "93631dbadadf0d2af0c6750592a0e680c1dafa6c965109eaa5e2d8db66a77958"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/AuditPolicy.java",
+        "sha256": "8b838706b19b42967b2ecab2596912a39797dec12c0ff6aca82543f0de00ef41"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/AuditQueryService.java",
+        "sha256": "71fd351d7886ec4cda35e6c99c5b0e75c580e0e8e6c994d85328afd28a23b39e"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/AuthService.java",
+        "sha256": "be32c1962a9402454692f82a0849c60531f15072ffd60150c09c8baa9ddfb115"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/CategoryService.java",
+        "sha256": "d886ae0021915250eb92e1708d3f86b85e1c1caae8dbbd7cbfdd42d820ec652f"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/CriticalAuditWriter.java",
+        "sha256": "eeecf798db4c848e2778862a742b2f9d867676337b86b124d67781c5a8bd00d4"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/DatabaseAuditService.java",
+        "sha256": "035233f6849028fa4acc0e0cc7f399b340db2a4056431d3700faf23c2dba72b3"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/DatabaseSecurityAuditReporter.java",
+        "sha256": "80d679a12f0b1ce9a7d8a308f4a4bfeb462292ce5f273f7e949bd57ff947f1d8"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/DiagnosticsService.java",
+        "sha256": "4ee86e28e305f400fd6dcb1d43187f67d3d537829fc768d4962279a57df87927"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/InventoryService.java",
+        "sha256": "ceb40c2da803b8c327555bb249c31597a9275e54ad4a85b1aac7326b39f2af10"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/LoggingAuditLogService.java",
+        "sha256": "e9228d5070b37114d6f14769ba248434ceaa51aac2cc8fcf9da3d3ebcb47957b"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/ProductionEmergencyService.java",
+        "sha256": "40d0001ee1ca141ca44ec00d91933d791a4915e724a7fdd167bcef1b022cf9ec"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/SecurityAuditReporter.java",
+        "sha256": "9908527aa83c05891411423497870c478828e83dd4e879c4001a577d8f42e514"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
+        "sha256": "1868be862c738bf72a8802ace5ca1dd29bd6e7919e51b79debfdf84237186dff"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/WorkerTaskCompletionService.java",
+        "sha256": "4c55f0edf200127108adcd67efb6424163c3511ae64c52cdaaec07c46cc33b0e"
+      },
+      {
+        "path": "repair-server/src/main/resources/db/migration/V21__audit_diagnostics.sql",
+        "sha256": "0c8fd6e46a0abed13a8e014cc1b8648972e170ad5cf20031232edc5ba15744bb"
+      },
+      {
+        "path": "repair-server/src/main/resources/logback-spring.xml",
+        "sha256": "1e0effb3c0e9c881152c8c6c839fd9c18869f0d133f5aa7620cc4f8f055559c4"
+      },
+      {
+        "path": "repair-server/src/main/resources/mapper/TicketQueryMapper.xml",
+        "sha256": "0635b8b4e57f691a749ac6c3c1398bc814fa84dc1e3b4d6f896e43a0f3d46e60"
+      },
+      {
+        "path": "repair-web/src/App.vue",
+        "sha256": "d5a15dd57786060e99a8d2858c3d0aa5b78b80b9dee7975c84eddc9374e1d675"
+      },
+      {
+        "path": "repair-web/src/api/auditDiagnostics.ts",
+        "sha256": "55cc61daec547caa8e8407e108fdbd601c28091cf701b65aed0d95dd988fec00"
+      },
+      {
+        "path": "repair-web/src/api/dispatch.ts",
+        "sha256": "c24b2dbe117eed2745d63059eb68e0185ef881f4130cae5d801fd8ee6451e15b"
+      },
+      {
+        "path": "repair-web/src/api/http.ts",
+        "sha256": "1962a69ba39eec16bdf02c549ff1bbe5154ba6270c867217c65733925924e087"
+      },
+      {
+        "path": "repair-web/src/api/inventory.ts",
+        "sha256": "f8f12cb86ab0ff05a2fe08aff100168061645ff4e73475d78aaa60b77c6e5c95"
+      },
+      {
+        "path": "repair-web/src/api/productionEmergencies.ts",
+        "sha256": "e7625655cfa0593f2c026a9c5b4a5b4d7a368d295cca1a6fcef0e07c6476a074"
+      },
+      {
+        "path": "repair-web/src/api/progress.ts",
+        "sha256": "95b49624cf8f3864d29e7c57d54da0592d36b11af762e6fda3363a98ebe68c84"
+      },
+      {
+        "path": "repair-web/src/api/sessionKey.ts",
+        "sha256": "8bd1c924315ee64e0e87d2ec8ebcbbef5be8670df35d2cfca9255559b9dac186"
+      },
+      {
+        "path": "repair-web/src/components/DiagnosticErrorNotice.vue",
+        "sha256": "eee76064c395a4f03e32f8b24485064a89c6ae91f52fc0891266aa98f1ba3a19"
+      },
+      {
+        "path": "repair-web/src/components/NotificationCenter.vue",
+        "sha256": "0ae26db768e6d8a4c47b5727e95c6bc7edd28cfd8366d81a5728ff04cf9435d3"
+      },
+      {
+        "path": "repair-web/src/components/TicketInformation.vue",
+        "sha256": "32156e5508768ffedc8770e05aadefcbdf765828c7040537afab395c021eb120"
+      },
+      {
+        "path": "repair-web/src/components/TicketReviewRecord.vue",
+        "sha256": "7655e05caf5b1a56c388800a1c2b088cb663e90ea91ce3d678d75fa3e37e0a7d"
+      },
+      {
+        "path": "repair-web/src/components/TicketTimeline.vue",
+        "sha256": "ad2010bfeb30d6e5370395b0dd6f979678033f93ff02c6a474e75f6451509266"
+      },
+      {
+        "path": "repair-web/src/diagnostics/auditPresentation.ts",
+        "sha256": "661ad8b54f50ae1f798f180deee287d04f6ad4965e3b64d073cfda1bf58f669e"
+      },
+      {
+        "path": "repair-web/src/diagnostics/clientErrors.ts",
+        "sha256": "23b08997e119d8db05e00d523dbe1f67ddcca97edbfb28cb9f8f6a378a8b3f94"
+      },
+      {
+        "path": "repair-web/src/diagnostics/trace.ts",
+        "sha256": "a931d1c6bb7634fbcbd164090ed886328c0bc4a070ea30f61b57b534c371fa2d"
+      },
+      {
+        "path": "repair-web/src/main.ts",
+        "sha256": "7428e2fdfee2781f8b88ea2f32366f80f1710e060ba905e87a4663a871fffc06"
+      },
+      {
+        "path": "repair-web/src/router/index.ts",
+        "sha256": "47455cf0db72d1f05e93c29b92449fbea66436fab497587121297de5fd40faf7"
+      },
+      {
+        "path": "repair-web/src/styles/tailwind.css",
+        "sha256": "fd7f83d8eeb9efc5d45e9208822e0920fe35ec27441989478b47749769d4a256"
+      },
+      {
+        "path": "repair-web/src/views/ProductionEmergencyView.vue",
+        "sha256": "80e1667baf572afbddeb2670edbc089283ace4703a286468aea24b8ccf7f4f60"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminAuditView.vue",
+        "sha256": "21d4ab82c6652365019588ed09f908dc57866a221839353a031e5444c844f0a2"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminInventoryView.vue",
+        "sha256": "51cf63e38c2ff663bc250eceea6427915958dd97ff9ae3d01c8eef40f09af83a"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminLayout.vue",
+        "sha256": "7c890f539d04c8a52c8b74e52cebfb4fa15797a28e6230a638573c43cadf6483"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminReviewFollowups.vue",
+        "sha256": "c0979e79561d40c4dff118589340dda9ed1948e189e7b66ffda6cfe374d12a54"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminTicketsView.vue",
+        "sha256": "1beb293e745dda4354bc8d007cd0d8e559c2b177b7b499d3c1428cb96e8feed7"
+      },
+      {
+        "path": "repair-web/src/views/admin/DispatchSlaPolicy.vue",
+        "sha256": "5722c51a51d67e9bda012342e7077c9e16f45639ee3ec74b013a21219f7dc68a"
+      },
+      {
+        "path": "repair-web/src/views/user/UserOrdersView.vue",
+        "sha256": "a75552087ac03b7896a3f18b92ecae2eb1b930bf0d1ed04109c636a006da54f9"
+      },
+      {
+        "path": "repair-web/src/views/worker/WorkerTasksView.vue",
+        "sha256": "a3fb6bc8b8cab2ab96ca106a520d700b45e88aa9ded97a8285bdd3e3765e58e4"
+      }
+    ]
+  },
+  "confirmation": {
+    "decision": "accepted",
+    "quote": "验收通过",
+    "at": "2026-12-31T13:13:28+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2026-12-31T13:13:28+08:00；原消息定位私下留存，SHA-256 85e99413d3c188306f4a2e99260dafa7245da71126e25bb7350ce52cb1f055df"
+  },
+  "unresolved": [],
+  "supersedes": [
+    {
+      "feature": "inventory",
+      "receiptSha256": "7a132f81cd7ff8746751f680c82003d6e5eda7944b2b8483f9bb566faa42a683",
+      "sources": [
+        "docs/ui-assets.md",
+        "repair-server/src/main/java/edu/campus/repair/mapper/InventoryMapper.java",
+        "repair-server/src/main/java/edu/campus/repair/service/InventoryService.java",
+        "repair-server/src/main/java/edu/campus/repair/service/WorkerTaskCompletionService.java",
+        "repair-web/src/api/dispatch.ts",
+        "repair-web/src/api/inventory.ts",
+        "repair-web/src/components/TicketTimeline.vue",
+        "repair-web/src/router/index.ts",
+        "repair-web/src/views/admin/AdminInventoryView.vue",
+        "repair-web/src/views/admin/AdminLayout.vue",
+        "repair-web/src/views/worker/WorkerTasksView.vue"
+      ]
+    },
+    {
+      "feature": "sla",
+      "receiptSha256": "828daaf28196291c2906c89db0669f1c3857b96d4090cf2a472e0cd4bc24e61c",
+      "sources": [
+        "docs/ui-assets.md",
+        "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
+        "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
+        "repair-web/src/api/dispatch.ts",
+        "repair-web/src/api/productionEmergencies.ts",
+        "repair-web/src/components/TicketTimeline.vue",
+        "repair-web/src/views/admin/AdminTicketsView.vue",
+        "repair-web/src/views/admin/DispatchSlaPolicy.vue"
+      ]
+    },
+    {
+      "feature": "acceptance",
+      "receiptSha256": "dfa5b9820b182ee8a58604bd627201ca2b13ac7e7476bad18696af783dfef20f",
+      "sources": [
+        "docs/ui-assets.md",
+        "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
+        "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
+        "repair-server/src/main/resources/mapper/TicketQueryMapper.xml",
+        "repair-web/src/api/progress.ts",
+        "repair-web/src/components/NotificationCenter.vue",
+        "repair-web/src/components/TicketReviewRecord.vue",
+        "repair-web/src/views/admin/AdminReviewFollowups.vue",
+        "repair-web/src/views/admin/AdminTicketsView.vue",
+        "repair-web/src/views/user/UserOrdersView.vue"
+      ]
+    }
+  ],
+  "supplementaryConfirmations": [
+    {
+      "decision": "accepted",
+      "at": "2026-12-31T13:19:47+08:00",
+      "quote": "已确认上述联动均通过",
+      "messageRef": "项目负责人 ChatGPT 对话 2026-12-31T13:19:47+08:00；原消息定位私下留存，SHA-256 304309cffcf013853d11b061dc0412a7d1b53e4d510ac9351bc604e906d4294a",
+      "questionSha256": "d52ec2fbd562c140de73e6ab4c93b072691dfc7fc8c7d9c80f7d7e2ff53577ff",
+      "scopeDescription": "补查报修人本人及历史工单耗材、确认、评价和三天归档；维修工任务详情及历史工单耗材；管理员工单详情库存追踪、异常跟踪和超时摘要；管理员与维修工通知授权跳转。与 13:13 的库存、评价回访、超时策略等本人整体功能验收合并覆盖以下旧范围；沿用旧范围文字仅为精确追溯，不宣称原记录中的历史动作或证据今日重新发生。",
+      "scope": [
+        {
+          "page": "管理员·库存管理",
+          "role": "ADMIN",
+          "action": "V20物料规格、库存台账、入出库、盘点、低库存及真实退库功能整体确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "维修工·我的任务／完成维修",
+          "role": "WORKER",
+          "action": "V20在完工时选填实际使用的备件及库存扣减功能整体确认；运行台账观察到同次完工的三条实领流水（未提供逐项操作明细）"
+        },
+        {
+          "page": "报修人·我的工单／历史工单详情",
+          "role": "REPORTER",
+          "action": "V20本人实际用料历史展示的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·工单详情",
+          "role": "ADMIN",
+          "action": "V20工单用料快照与库存流水追溯的整体确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "维修工·任务详情与历史工单",
+          "role": "WORKER",
+          "action": "V20获授权工单用料历史的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "报修人·我的工单／历史工单",
+          "role": "REPORTER",
+          "action": "确认、评价及待评价三天归档这一交付功能整体确认"
+        },
+        {
+          "page": "管理员·工单管理／低分回访",
+          "role": "ADMIN",
+          "action": "补充说明实际入口及低分回访规则后，用户确认本功能验收（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·调度安排／超时策略",
+          "role": "ADMIN",
+          "action": "V19维修超时提醒、默认关闭自动改派及已确认策略的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "管理员·工单管理／异常跟踪与工单详情",
+          "role": "ADMIN",
+          "action": "V19工单维修时限和处置摘要、异常入口的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "站内铃铛与查看工单",
+          "role": "ADMIN",
+          "action": "V19超时提醒、对应工单入口及通知合同的整体功能确认（未提供逐项操作明细）"
+        },
+        {
+          "page": "站内铃铛与查看任务",
+          "role": "WORKER",
+          "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+        }
+      ]
+    }
+  ]
+}

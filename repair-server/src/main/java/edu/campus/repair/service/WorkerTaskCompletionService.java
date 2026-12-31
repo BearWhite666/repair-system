@@ -38,10 +38,9 @@ public class WorkerTaskCompletionService {
     private final FileStorageService storage;
     private final ProductionEmergencyMapper incidents;
     private final DispatchService dispatch;
-    private final EmergencyNoticeQueue notices;
     private final ApplicationEventPublisher events;
 
-    /** 明确消除必须绑定交互展示过的同一事件与版本；未给选择时安全保留。 */
+    /** 旧客户端险情字段保留解析；险情由工单状态统一结束。 */
     public record Command(Integer version, Boolean dangerCleared, String caseId, Integer caseVersion,
             String repairNote, List<String> photoIds, List<MaterialCommand> materials) { }
 
@@ -67,7 +66,7 @@ public class WorkerTaskCompletionService {
         return storage.uploadRepair(user.id(),ticket,version,file);
     }
 
-    /** 本人完成实际维修；正式已确认险情仅在明确消除时关闭。 */
+    /** 受派维修工提交完工，关联险情随工单进入待确认同步结束。 */
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public Map<String,Object> complete(CurrentUser user,long ticket,Command command) {
         requireWorker(user);
@@ -93,16 +92,6 @@ public class WorkerTaskCompletionService {
         }
         if ("PENDING_CONFIRM".equals(task.status())
                 && (command.version() == task.version() || command.version() + 1 == task.version())) {
-            if (Boolean.TRUE.equals(command.dangerCleared())) {
-                if (current != null || command.caseId() == null || command.caseVersion() == null) {
-                    throw followupRequired();
-                }
-                Incident closed = incidents.get(DispatchWorkerService.id(command.caseId()),false);
-                if (closed == null || closed.ticket() != ticket || !"RESOLVED".equals(closed.state().phase())
-                        || closed.version() <= command.caseVersion()) {
-                    throw followupRequired();
-                }
-            }
             verifyReplay(ticket,actor,evidence);
             if (command.materials() != null) {
                 var original = tasks.latestCompletion(ticket);
@@ -116,20 +105,6 @@ public class WorkerTaskCompletionService {
         if (!WORKING.contains(task.status()) || command.version() != task.version()) {
             throw DispatchService.conflict();
         }
-        boolean alert = current != null && "ALERT".equals(current.state().phase());
-        boolean clear = Boolean.TRUE.equals(command.dangerCleared());
-        boolean materialsProvided = command.materials() != null && !command.materials().isEmpty();
-        if (alert && (evidence.explicit() || materialsProvided) && (command.dangerCleared() == null
-                || command.caseId() == null || command.caseVersion() == null)) {
-            throw new BizException(BizCode.VALIDATION,"DANGER_RESULT_REQUIRED","请选择现场危险是否解除，并使用本次险情版本");
-        }
-        if (clear || command.caseId() != null || command.caseVersion() != null) {
-            if (!alert || command.caseId() == null || command.caseVersion() == null
-                    || !Long.toString(current.id()).equals(command.caseId())
-                    || current.version() != command.caseVersion()) {
-                throw DispatchService.conflict();
-            }
-        }
         var preparedMaterials = inventory.lockAndValidate(user,command.materials());
         Timestamp now = dispatch.now();
         if (!tasks.complete(task,actor,now,TicketAcceptanceService.deadline(now))) {
@@ -139,21 +114,10 @@ public class WorkerTaskCompletionService {
             dispatch.audit(actor, "TASK_REQUEST_EXPIRED", "TICKET", ticket, "{\"reason\":\"REPAIR_COMPLETED\"}");
         }
         String remark = "维修已完成，等待报修人确认";
-        if (clear) {
-            var closed = current.state().toBuilder().phase("RESOLVED").dutyState("CLOSED")
-                    .owner(null).claimant(null).deadline(null).reminderAt(null).token(null).lease(null).build();
-            incidents.update(current,closed,actor,"REPAIR_RESOLVE","受派维修工完成维修并确认现场危险已消除",now);
-            incidents.cancelPendingNotices(current.id());
+        if (current != null) {
+            incidents.closeWithRepair(current,actor,now);
             current = null;
-            remark += "；现场险情已解除";
-        } else if (alert) {
-            // 同事件状态、负责人、超时和持续提醒原样保留；新增审计与非合并状态提醒。
-            current = incidents.update(current,current.state(),actor,"REPAIR_FOLLOWUP",
-                    "维修完成但未确认现场危险已消除，继续跟踪原工单",now);
-            notices.notifyAudience(current, false);
-            remark += "；险情仍未解除，继续关联原工单跟踪";
-        } else if (current != null) {
-            remark += "；紧急情况仍待核查";
+            remark += "；关联险情随工单维修完成而关闭";
         }
         long log = tasks.log(task,actor,now,remark,evidence.note());
         for (long photo : evidence.photos()) {
@@ -220,11 +184,6 @@ public class WorkerTaskCompletionService {
     private static Map<String,Object> response(int version,Incident current) {
         return Map.of("status","PENDING_CONFIRM","version",version,"emergencyPhase",
                 current == null ? "NONE" : current.state().phase());
-    }
-
-    /** 已完成的维修由事件入口继续跟踪独立险情。 */
-    private static BizException followupRequired() {
-        return new BizException(BizCode.CONFLICT,"TASK_ALREADY_COMPLETED","维修任务已完成；若险情仍未解除，请由授权人员在原事件中确认");
     }
 
     /** 返回维修任务归属错误。 */

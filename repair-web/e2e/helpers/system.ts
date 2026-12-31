@@ -131,11 +131,11 @@ export async function emergencyReport(page: Page, title: string, room: string) {
   return receipt
 }
 
-export async function finishRepair(page: Page, id: string, safe?: boolean) {
+export async function finishRepair(page: Page, id: string) {
   const details = await openTask(page, id)
   await details.getByRole('button', { name: '完成维修' }).click()
   const dialog = page.getByRole('dialog', { name: '完成维修' })
-  if (safe !== undefined) await dialog.getByText(safe ? '已消除' : '未消除', { exact: true }).click()
+  await expect(dialog.getByText('现场危险是否已消除？')).toHaveCount(0)
   return action<{ status: string }>(page, 'POST', '/worker/tasks/' + id + '/complete', () =>
     dialog.getByRole('button', { name: '确认完成' }).click(),
   )

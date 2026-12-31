@@ -56,15 +56,16 @@ body {
   align-items: center;
   justify-content: space-between;
   height: var(--bx-space-6);
-  margin-top: var(--bx-space-nav-group);
-  margin-bottom: var(--bx-space-2);
+  margin: 0;
   padding: 0 var(--bx-space-3);
   color: var(--bx-text-caption);
   font-size: var(--bx-text-12);
   font-weight: var(--bx-font-semibold);
 }
-.admin-workspace-nav {
-  margin-bottom: var(--bx-space-4);
+.admin-nav-group > svg {
+  width: var(--bx-icon-sm);
+  height: var(--bx-icon-sm);
+  flex: none;
 }
 .admin-upcoming-row {
   display: flex;

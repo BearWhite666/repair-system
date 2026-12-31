@@ -125,9 +125,6 @@ export async function completeTask(
   id: string,
   command: {
     version: number
-    dangerCleared?: boolean
-    caseId?: string
-    caseVersion?: number
     repairNote?: string
     photoIds?: string[]
     materials?: InventoryMaterial[]

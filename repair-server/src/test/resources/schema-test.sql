@@ -92,10 +92,14 @@ ALTER TABLE user_profile ADD CONSTRAINT fk_user_profile_issued_org FOREIGN KEY (
 
 CREATE TABLE audit_log (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    actor_user_id BIGINT NOT NULL,
+    actor_user_id BIGINT NULL,
+    actor_kind VARCHAR(12) NULL,
+    actor_roles VARCHAR(64) NULL,
+    reason_code VARCHAR(48) NULL,
+    operation_key CHAR(64) NULL UNIQUE,
     action VARCHAR(64) NOT NULL,
     resource_type VARCHAR(32) NOT NULL,
-    resource_id BIGINT NOT NULL,
+    resource_id BIGINT NULL,
     result VARCHAR(16) NOT NULL,
     before_data VARCHAR(1024) NULL,
     after_data VARCHAR(1024) NULL,
@@ -107,6 +111,21 @@ CREATE TABLE audit_log (
 CREATE INDEX idx_users_audit_trace ON audit_log(trace_id);
 CREATE INDEX idx_users_audit_actor ON audit_log(actor_user_id, created_at);
 CREATE INDEX idx_users_audit_resource ON audit_log(resource_type, resource_id, created_at);
+CREATE INDEX idx_audit_created_id ON audit_log(created_at,id);
+CREATE INDEX idx_audit_action_created_id ON audit_log(action,created_at,id);
+
+CREATE TABLE diagnostic_error (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(18) NULL UNIQUE,
+    trace_id CHAR(32) NOT NULL,
+    source_kind VARCHAR(8) NOT NULL CHECK (source_kind IN ('CLIENT','SERVER')),
+    error_kind VARCHAR(32) NOT NULL,
+    route_code VARCHAR(32) NOT NULL,
+    occurred_at TIMESTAMP(3) NOT NULL,
+    expires_at TIMESTAMP(3) NOT NULL
+);
+CREATE INDEX idx_diagnostic_trace_time ON diagnostic_error(trace_id,occurred_at,id);
+CREATE INDEX idx_diagnostic_expiry ON diagnostic_error(expires_at,id);
 
 CREATE TABLE user_import_job (
     id VARCHAR(36) PRIMARY KEY,

@@ -20,6 +20,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 @RequiredArgsConstructor
 public class ProductionEmergencyMapper {
+    public static final String CLOSED_BY_REPAIR = "CLOSED_BY_REPAIR";
+    private static final String ACTIVE_TICKET_STATES = "('PENDING','ASSIGNED','PROCESSING','IN_PROGRESS')";
     private static final String MODE = "workflow_mode='PRODUCTION'";
     private final JdbcTemplate db;
 
@@ -87,10 +89,14 @@ public class ProductionEmergencyMapper {
 
     /** 在与派单共用的工单锁中核验本人未结工单。 */
     public boolean eligibleTicket(long reporter, long ticket) {
-        return !db.queryForList("""
-                SELECT id FROM ticket WHERE id=? AND reporter_id=?
-                AND status IN ('PENDING','ASSIGNED','PROCESSING','IN_PROGRESS') FOR UPDATE
-                """, ticket, reporter).isEmpty();
+        return !db.queryForList("SELECT id FROM ticket WHERE id=? AND reporter_id=? AND status IN "
+                + ACTIVE_TICKET_STATES + " FOR UPDATE", ticket, reporter).isEmpty();
+    }
+
+    /** 事件已经加锁时，按工单阶段阻止迟到的路由、提醒和人工处置。 */
+    public boolean ticketAllowsEmergency(long ticket) {
+        return !db.queryForList("SELECT id FROM ticket WHERE id=? AND status IN "
+                + ACTIVE_TICKET_STATES, Long.class, ticket).isEmpty();
     }
 
     /** 同一事件编号只能补报原位置及分类；新地点使用新的事件编号。 */
@@ -186,7 +192,8 @@ public class ProductionEmergencyMapper {
 
     /** 状态、版本、终态唯一键释放及审计必须在同一事务。 */
     public Incident update(Incident incident, State next, Long actor, String action, String reason, Timestamp now) {
-        boolean closed = "NORMAL".equals(next.phase()) || "RESOLVED".equals(next.phase());
+        boolean closed = "NORMAL".equals(next.phase()) || "RESOLVED".equals(next.phase())
+                || CLOSED_BY_REPAIR.equals(next.phase());
         if (db.update("""
                 UPDATE emergency_case SET phase=?,summary=?,duty_state=?,primary_id=?,backup_id=?,owner_id=?,
                     claimed_by=?,escalation=?,deadline=?,shift_id=?,shift_version=?,shift_start=?,
@@ -203,6 +210,15 @@ public class ProductionEmergencyMapper {
         log(incident.id(),incident.version() + 1,actor,incident.state().phase(),next.phase(),action,reason,now);
         return new Incident(incident.id(),incident.ticket(),incident.reporter(),incident.version() + 1,
                 incident.createdAt(),next);
+    }
+
+    /** 保留核查史，不把随工单完工终止的记录写成现场安全确认。 */
+    public void closeWithRepair(Incident incident, long worker, Timestamp now) {
+        State closed = incident.state().toBuilder().phase(CLOSED_BY_REPAIR).dutyState("CLOSED")
+                .owner(null).claimant(null).level(0).deadline(null)
+                .reminderAt(null).token(null).lease(null).build();
+        update(incident,closed,worker,"CLOSE_WITH_REPAIR","随关联工单维修完成而关闭，未作额外现场核查",now);
+        cancelPendingNotices(incident.id());
     }
 
     /** 领取租约仅改变技术状态，不改变业务版本与通知轮次。 */
@@ -272,7 +288,9 @@ public class ProductionEmergencyMapper {
 
     /** 管理员或当前责任人专属在办队列；详情仍单独校验动态权限。 */
     public List<Long> list(Long worker, Roster roster, Timestamp now, int offset) {
-        String sql = "SELECT e.id FROM emergency_case e WHERE " + MODE + " AND active_ticket IS NOT NULL ";
+        String sql = "SELECT e.id FROM emergency_case e WHERE " + MODE + " AND active_ticket IS NOT NULL "
+                + "AND EXISTS (SELECT 1 FROM ticket t WHERE t.id=e.ticket_id AND t.status IN "
+                + ACTIVE_TICKET_STATES + ") ";
         String byPhase = """
                 CASE WHEN phase='ROUTING' THEN 2 WHEN phase='ALERT' AND
                     (SELECT l.action FROM emergency_log l WHERE l.case_id=e.id

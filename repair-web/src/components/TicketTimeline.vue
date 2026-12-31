@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import PrivateTicketImage from './PrivateTicketImage.vue'
 import { labels, formatTime, type Event } from '@/api/progress'
-const props = defineProps<{ events: Event[]; labelledBy: string }>()
+const props = defineProps<{ events: Event[]; labelledBy: string; featuredEvent?: Event }>()
 const actions: Record<string, string> = {
   CREATE: '提交报修',
   START: '开始维修',
@@ -55,7 +55,7 @@ const recentEvents = computed(() =>
         {{ [event.actorName, event.remark].filter(Boolean).join(' · ') }}
       </p>
       <div
-        v-if="event.repairEvidence || event.materials?.length"
+        v-if="event !== featuredEvent && (event.repairEvidence || event.materials?.length)"
         class="mt-2 space-y-2 rounded-control border border-line p-3 text-body-sm text-ink-secondary"
         :aria-label="
           event.action === 'TASK_COLLABORATION_PHOTO'

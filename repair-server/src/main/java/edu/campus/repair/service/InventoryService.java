@@ -23,6 +23,7 @@ import java.time.Instant;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
@@ -73,8 +74,8 @@ public class InventoryService {
         if (command == null) {
             throw badBody();
         }
-        String code = text(command.skuCode(), 64, true).toUpperCase(Locale.ROOT);
-        if (!code.matches("[A-Z0-9][A-Z0-9._-]{0,63}")) {
+        String requested = text(command.skuCode(), 64, false).toUpperCase(Locale.ROOT);
+        if (!requested.isEmpty() && !requested.matches("[A-Z0-9][A-Z0-9._-]{0,63}")) {
             throw invalid("INVENTORY_SKU_INVALID", "物品编码须由字母、数字、点、下划线或连字符组成");
         }
         String name = text(command.name(), 100, true);
@@ -83,12 +84,34 @@ public class InventoryService {
         int threshold = command.lowThreshold() == null ? 0 : quantity(command.lowThreshold(), true);
         long id;
         try {
+            String code = requested.isEmpty() ? "TMP-BJ-" + UUID.randomUUID() : requested;
             id = mapper.insertItem(code, name, spec, unit, threshold, now());
+            if (requested.isEmpty()) {
+                assignItemCode(id, code);
+            }
         } catch (DuplicateKeyException e) {
             throw conflict("INVENTORY_SKU_EXISTS", "物品编码已存在");
         }
         auditInventory(actor.id(), "INVENTORY_ITEM_CREATED", id, "{}", snapshot(name, spec, threshold, true, 0));
         return view(mapper.item(id, false));
+    }
+
+    /** 在同一事务内用自增编号生成编码；历史手工编码占用时保留原记录。 */
+    private void assignItemCode(long id, String provisional) {
+        String base = String.format(Locale.ROOT, "BJ-%06d", id);
+        for (int suffix = 0; suffix <= 32; suffix++) {
+            String candidate = suffix == 0 ? base : base + "-" + suffix;
+            try {
+                if (!mapper.finalizeItemCode(id, provisional, candidate)) {
+                    throw new IllegalStateException("Could not finalize inventory item code");
+                }
+                return;
+            } catch (DuplicateKeyException occupied) {
+                if (suffix == 32) {
+                    throw occupied;
+                }
+            }
+        }
     }
 
     /** 修改带版本的物品档案；余额非零的物品不能停用。 */

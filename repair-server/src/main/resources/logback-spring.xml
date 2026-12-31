@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+    <springProperty scope="context" name="DIAGNOSTIC_DIR" source="app.diagnostics.log-dir" defaultValue="logs/diagnostics"/>
+    <springProfile name="!test">
+    <appender name="DIAGNOSTIC_JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${DIAGNOSTIC_DIR}/diagnostics.jsonl</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${DIAGNOSTIC_DIR}/diagnostics.%d{yyyy-MM-dd,UTC}.%i.jsonl.gz</fileNamePattern>
+            <maxFileSize>8MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>64MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%msg%n</pattern>
+        </encoder>
+    </appender>
+        <logger name="repair.diagnostics" level="INFO" additivity="false">
+            <appender-ref ref="DIAGNOSTIC_JSON"/>
+        </logger>
+    </springProfile>
+    <springProfile name="test">
+        <logger name="repair.diagnostics" level="OFF" additivity="false"/>
+    </springProfile>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

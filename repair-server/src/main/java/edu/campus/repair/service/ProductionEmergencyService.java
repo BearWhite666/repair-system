@@ -71,7 +71,7 @@ public class ProductionEmergencyService {
             throw new BizException(BizCode.CONFLICT, "LEGACY_EVENT", "该工单关联历史测试事件，请管理员核查");
         }
         var active = db.active(reporter, eventKey, ticket);
-        if (active == null ? !db.eligibleTicket(reporter, ticket) : active.ticket() != ticket) {
+        if ((active != null && active.ticket() != ticket) || !db.eligibleTicket(reporter, ticket)) {
             throw new BizException(BizCode.FORBIDDEN, "TICKET_INVALID", "该工单不可追加");
         }
         return storage.uploadEmergency(reporter, ticket, file);
@@ -130,6 +130,9 @@ public class ProductionEmergencyService {
             db.log(incident.id(),0,reporter,null,"ROUTING","REGISTER","",time(0));
             append(reporter, key, incident, hash, text, attachmentIds);
         } else {
+            if (!db.eligibleTicket(reporter,incident.ticket())) {
+                throw new BizException(BizCode.FORBIDDEN,"TICKET_INVALID","工单已完工，不可补充险情");
+            }
             DispatchService.require(form == null || form.fileIds().isEmpty(),"EMERGENCY_SUPPLEMENT_FILES",
                     "已有事件补报不支持新增附件，请补充文字或提交新事件");
             // 新图片本身即是现场补充；纯文字重复仍遵循原先的去重规则。
@@ -199,7 +202,7 @@ public class ProductionEmergencyService {
     public RouteWork claimRoute(long id) {
         Incident c = get(id,true);
         State s = c.state();
-        if (!"ROUTING".equals(s.phase())) {
+        if (!"ROUTING".equals(s.phase()) || !db.ticketAllowsEmergency(c.ticket())) {
             return null;
         }
         if (due(s.deadline())) {
@@ -220,7 +223,8 @@ public class ProductionEmergencyService {
     public void consume(RouteWork work, Result result) {
         Incident c = get(work.id(),true);
         State s = c.state();
-        if (!"ROUTING".equals(s.phase()) || s.generation() != work.generation()
+        if (!"ROUTING".equals(s.phase()) || !db.ticketAllowsEmergency(c.ticket())
+                || s.generation() != work.generation()
                 || !Objects.equals(s.token(),work.token()) || s.lease() == null || due(s.lease())) {
             return;
         }
@@ -249,7 +253,7 @@ public class ProductionEmergencyService {
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public void expireRoute(long id) {
         Incident c = get(id,true);
-        if ("ROUTING".equals(c.state().phase()) && due(c.state().deadline())) {
+        if ("ROUTING".equals(c.state().phase()) && db.ticketAllowsEmergency(c.ticket()) && due(c.state().deadline())) {
             route(c,null);
         }
     }
@@ -264,7 +268,7 @@ public class ProductionEmergencyService {
     public void advanceDuty(long id) {
         Incident c = get(id,true);
         State s = c.state();
-        if (!activeDuty(s)) {
+        if (!activeDuty(s) || !db.ticketAllowsEmergency(c.ticket())) {
             return;
         }
         Roster roster = duty.current(clock.instant());
@@ -382,7 +386,8 @@ public class ProductionEmergencyService {
         var now = clock.instant();
         return db.list(admin ? null : user.id(),admin ? null : duty.current(now),Timestamp.from(now),
                 (page - 1) * 50).stream().map(id -> get(id,false))
-                .filter(c -> !"NORMAL".equals(c.state().phase()) && !"RESOLVED".equals(c.state().phase()))
+                .filter(c -> ("ROUTING".equals(c.state().phase()) || activeDuty(c.state()))
+                        && db.ticketAllowsEmergency(c.ticket()))
                 .filter(c -> admin || canReadWorker(c,user.id()))
                 .map(c -> view(c,user,admin,db.ticket(c.ticket()))).toList();
     }
@@ -435,7 +440,8 @@ public class ProductionEmergencyService {
             throw forbidden();
         }
         State s = c.state();
-        if (decision == null || decision.version() == null || decision.version() != c.version() || !activeDuty(s)) {
+        if (decision == null || decision.version() == null || decision.version() != c.version()
+                || !activeDuty(s) || !db.ticketAllowsEmergency(c.ticket())) {
             throw DispatchService.conflict();
         }
         long actor = user.id();
@@ -545,10 +551,14 @@ public class ProductionEmergencyService {
         dto.put("shiftStart",s.shiftStart());
         dto.put("notificationFailed",admin && db.notificationFailed(c.id()));
         // 仅已授权的事件投影返回实时可接管人数，不新增值班人员名单。
-        var claimable = s.claimant() == null ? noticeAccess.workerAudience(c) : java.util.Set.<Long>of();
+        boolean actionable = activeDuty(s) && switch (String.valueOf(ticket.get("status"))) {
+            case "PENDING", "ASSIGNED", "PROCESSING", "IN_PROGRESS" -> true;
+            default -> false;
+        };
+        var claimable = actionable && s.claimant() == null ? noticeAccess.workerAudience(c) : java.util.Set.<Long>of();
         dto.put("claimableCount",claimable.size());
         List<String> actions = new ArrayList<>();
-        if (activeDuty(s)) {
+        if (actionable) {
             if (isWorker(user) && claimable.contains(user.id())) {
                 actions.add("claim");
             }
