@@ -66,7 +66,7 @@ test('V21 hazard state machine successor methods cannot be replaced by obsolete 
 })
 test('all baseline backend method names pass in the real Surefire structure',()=>{
   const reports=xmlGroup('backend')
-  assert.equal(Object.values(verifyJava('backend',reports)).reduce((s,n)=>s+n,0),231)
+  assert.equal(Object.values(verifyJava('backend',reports)).reduce((s,n)=>s+n,0),233)
 })
 test('系统旅程必须逐条执行一次且真实通过', () => {
   const specs = Array.from({length:17},(_,i)=>({file:'system/a.spec.ts',title:'SYS-'+String(i+1).padStart(2,'0')+' 旅程',

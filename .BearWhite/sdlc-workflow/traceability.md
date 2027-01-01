@@ -1,5 +1,7 @@
 # sdlc-workflow 追踪链
 
+> 2027-01-01：REQ-log-01 原外部链路 AC-log-04 以及集中 Loki/Jaeger 专属断言退休；保留需求和测试历史编号以追溯，退休不等于通过。现行范围见需求规格 §3.18 和测试计划范围说明。
+
 ## ID 规则
 
 - `INS-<nn>`：调研洞察
@@ -449,3 +451,7 @@ REQ-assessment-01 / AC-assessment-01..03 → [业务设计](design/assessment/�
 ### V23–V25 联合候选
 
 REQ-assistant-01 → [独立助手设计](design/assistant/详细设计.md) → AssistantServiceTest、Python test_assistant.py；REQ-dashboard-01 → [独立看板设计](design/dashboard/详细设计.md) → DashboardContractTest、AdminDashboardView.test.ts、dashboardAssessment.test.ts。三功能合并不表示验收，原验收记录不改写。
+
+## 2027-01-01 · 文件上传独立归档
+
+REQ-file-01 / AC-file-01～03 → [独立详细设计](design/file/详细设计.md) → TC-file-I-01～05 及两条补测 → [实际测试报告与用户验收](design/file/测试报告.md)。TC-file-I-06 Range 未实现，不称全计划用例通过。

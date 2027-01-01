@@ -204,7 +204,9 @@ export function checkUi(root, { strict = true } = {}) {
       }
       const review = r.design;
       if (!review || !['baseline', 'design-change'].includes(review.mode)) throw Error('缺少设计对照类型');
-      evidence(review.baseline);
+      // Only a verified retirement from the unchanged v2 report is no longer required.
+      evidence(manual.modern && archived && Array.isArray(review.baseline)
+        ? review.baseline.filter(p=>!manual.retiredDrafts.has(p)) : review.baseline);
       evidence(review.evidence);
       if (review.mode === 'design-change') evidence(review.approval);
       const expected = ['style', 'unit', 'browser'];
