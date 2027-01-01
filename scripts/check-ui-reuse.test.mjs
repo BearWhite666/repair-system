@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -306,6 +307,39 @@ test('the frozen archive rejects modified reports, missing evidence, and ignored
   fs.writeFileSync(f.evidence, evidence)
   fs.writeFileSync(path.join(f.folder, 'ignored.json'), '{}')
   assert.throws(() => checkReuse(f.root), /历史 build 已冻结.*ignored\.json/)
+})
+
+test('retired HTML sketch is recognized by reuse without permitting staged edits or missing real evidence', t => {
+  const f = historicalFixture(t)
+  const home = '.BearWhite/sdlc-workflow'
+  const draft = home + '/build/archive/demo/temporary-preview.html'
+  const report = home + '/build/archive/demo/证据/UI验收.json'
+  const original = '<html>temporary sketch</html>'
+  const record = JSON.parse(fs.readFileSync(path.join(f.root, report), 'utf8'))
+  record.design = { baseline: [draft, path.relative(f.root, f.evidence).split(path.sep).join('/')] }
+  fs.writeFileSync(path.join(f.root, draft), original)
+  fs.writeFileSync(path.join(f.root, report), JSON.stringify(record))
+  f.git('add', '--', draft, report)
+  f.git('commit', '-qm', 'Historical sketch baseline')
+  f.setBaseline(f.git('rev-parse', 'HEAD').trim())
+  const manifest = path.join(f.root, home, 'ui/legacy-retired-drafts.json')
+  fs.mkdirSync(path.dirname(manifest), { recursive: true })
+  fs.writeFileSync(manifest, JSON.stringify({
+    version: 1,
+    decision: { at: '2025-02-01T09:00:00+08:00', messageRef: 'chatgpt://rooms/fixture-room/messages/fixture-owner-retirement',
+      quote: '删除旧草图，不作为证据', reason: 'The actual page replaced the temporary sketch.' },
+    drafts: [{ path: draft, report, sha256: createHash('sha256').update(original).digest('hex') }],
+  }))
+  fs.unlinkSync(path.join(f.root, draft))
+  assert.deepEqual(checkReuse(f.root).reports, [{ feature: 'archive/demo', components: 1, libraryUses: 5 }])
+  fs.writeFileSync(path.join(f.root, draft), '<html>unauthorized staged edit</html>')
+  f.git('add', '--', draft)
+  fs.unlinkSync(path.join(f.root, draft))
+  assert.throws(() => checkReuse(f.root), /历史 build 已冻结.*temporary-preview\.html/)
+  f.git('add', '--', draft)
+  assert.deepEqual(checkReuse(f.root).reports, [{ feature: 'archive/demo', components: 1, libraryUses: 5 }])
+  fs.unlinkSync(f.evidence)
+  assert.throws(() => checkReuse(f.root), /历史 build 已冻结.*原证据\.txt/)
 })
 
 test('schema 2 and asset classifications retain live and frozen reuse checks', t => {

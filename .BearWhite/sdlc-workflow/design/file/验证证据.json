@@ -1,0 +1,40 @@
+{
+  "baseline": "6147acebd4948d0af958d85a89f7f6de3cae7fa7",
+  "priorCI": {
+    "pr": 27,
+    "prRun": 53005350326,
+    "mainRun": 53006323307,
+    "mainPassed": 9,
+    "expectedSkip": 1
+  },
+  "scope": "H2 jdbc:h2:mem:report; MockMvc; target/file-archive-test; no production data writes",
+  "initialExecution": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 7.098,
+    "cases": [
+      {
+        "name": "fileUploadRejectsDisallowedTypes",
+        "seconds": 0.874
+      },
+      {
+        "name": "fileUploadAndOwnership",
+        "seconds": 0.175
+      }
+    ]
+  },
+  "targetedRepeat": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 6.437,
+    "case": "fileUploadAndOwnership",
+    "caseSeconds": 0.976,
+    "reason": "精确越权业务错误前缀断言"
+  },
+  "testSourceSha256": "ff3bcba58e166be5be13781aa8706bbfc77c2491f98b75621db8541614fb5c2f",
+  "residualTestFiles": 0
+}

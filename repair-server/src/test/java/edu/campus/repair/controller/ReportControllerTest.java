@@ -4,11 +4,16 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /** 在 H2 上执行报修合同和显式选择的性能、离线评测及 Python 回环专项。 */
@@ -22,6 +27,61 @@ class ReportControllerTest extends ReportControllerContract {
 
     @Autowired
     private edu.campus.repair.service.RulePrefillService rules;
+
+    /** 附件独立验收：1 MiB 上传、精确预览、他人不得绑定或删除、重复删除幂等。 */
+    @Test
+    void fileUploadAndOwnership() throws Exception {
+        db.update("INSERT INTO user_account(id,username,password_hash) VALUES(101,'file-other','unused')");
+        byte[] bytes = new byte[1024 * 1024];
+        bytes[0] = -1;
+        bytes[1] = -40;
+        bytes[2] = -1;
+        var part = new MockMultipartFile("file", "sample.jpg", "image/jpeg", bytes);
+        var response = mvc.perform(multipart("/api/files").file(part).with(as(100, "REPORTER")))
+                .andExpect(status().isCreated()).andReturn().getResponse();
+        long id = json.readTree(response.getContentAsByteArray()).at("/data/id").asLong();
+        assertThat(id).isPositive();
+        assertThat(json.readTree(response.getContentAsByteArray()).at("/data/url").asText())
+                .isEqualTo("/api/files/" + id);
+        var read = mvc.perform(get("/api/files/" + id).with(as(100, "REPORTER")))
+                .andExpect(status().isOk()).andReturn().getResponse();
+        assertThat(read.getContentAsByteArray()).isEqualTo(bytes);
+        assertThat(read.getHeader("ETag")).isNotBlank();
+        assertThat(read.getHeader("Cache-Control")).isEqualTo("private, no-store");
+        mvc.perform(get("/api/files/" + id).with(as(101, "REPORTER"))).andExpect(status().isForbidden());
+        mvc.perform(delete("/api/files/" + id).with(as(101, "REPORTER"))).andExpect(status().isForbidden());
+        var form = java.util.Map.of("description", "灯不亮", "categoryId", 10, "building", "图书馆",
+                "room", "201", "priority", "NORMAL", "fileIds", List.of(id));
+        mvc.perform(post("/api/reports").with(as(101, "REPORTER")).contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsBytes(form))).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value(40001))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.startsWith("ATTACHMENT_NOT_BINDABLE")));
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM ticket", Integer.class)).isZero();
+        assertThat(db.queryForObject("SELECT state FROM file_attachment WHERE id=?", String.class, id))
+                .isEqualTo("TEMP");
+        for (int i = 0; i < 2; i++) {
+            mvc.perform(delete("/api/files/" + id).with(as(100, "REPORTER"))).andExpect(status().isNoContent());
+        }
+        mvc.perform(get("/api/files/" + id).with(as(100, "REPORTER"))).andExpect(status().isNotFound());
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM file_attachment", Integer.class)).isZero();
+    }
+
+    /** 非白名单扩展名及 MIME/签名不匹配在写盘前拒绝。 */
+    @Test
+    void fileUploadRejectsDisallowedTypes() throws Exception {
+        var invalid = List.of(
+                new MockMultipartFile("file", "bad.exe",
+                        "application/octet-stream", new byte[] {'M', 'Z'}),
+                new MockMultipartFile("file", "bad.jpg",
+                        "image/jpeg", new byte[] {'M', 'Z'}),
+                new MockMultipartFile("file", "bad.jpg",
+                        "image/png", new byte[] {-1, -40, -1}));
+        for (var part : invalid) {
+            mvc.perform(multipart("/api/files").file(part).with(as("REPORTER"))).andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.code").value(40001));
+        }
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM file_attachment", Integer.class)).isZero();
+    }
 
     /** 受控本地模拟服务，逐次验证降级后仍能建单。 */
     @Test

@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { featureIndexPath, legacyIndexPath, readProjectIndex } from './project-resource-index.mjs'
 import { registryRows } from '../.agents/skills/sdlc-workflow/scripts/ui-resource-data.mjs'
+import { legacyRetiredDrafts } from '../.agents/skills/sdlc-workflow/scripts/ui-manual.mjs'
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(path.join(project, 'repair-web/package.json'))
@@ -339,8 +340,13 @@ function frozenComponentReports(root, resolveFile) {
   // 分别核验工作区与已暂存的改动，避免工作区恢复原状后掩盖已暂存的历史改动。
   // Git 按项目规则归一行尾；未跟踪文件不以 .gitignore 放行。
   const diff = ['--no-ext-diff', '--no-renames', '--name-only', '-z', baseline, '--', build]
-  const changes = splitPaths(git(['diff', ...diff]))
+  const reports = new Set([...tree].filter(file => file.startsWith(build + '/archive/') && file.endsWith('/证据/UI验收.json')))
+  const retired = legacyRetiredDrafts(root, baseline, reports)
+  const stagedDeleted = new Set(splitPaths(git(['diff', '--cached', '--no-ext-diff', '--no-renames',
+    '--diff-filter=D', '--name-only', '-z', baseline, '--', build])))
+  const changes = splitPaths(git(['diff', ...diff])).filter(file => !retired.has(file))
   const staged = splitPaths(git(['diff', '--cached', ...diff]))
+    .filter(file => !retired.has(file) || !stagedDeleted.has(file))
   const added = splitPaths(git(['ls-files', '--others', '-z', '--', build]))
   const changed = changes[0] ?? staged[0] ?? added[0]
   if (changed) throw Error('历史 build 已冻结：' + changed)

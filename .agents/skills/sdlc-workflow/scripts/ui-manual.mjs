@@ -224,13 +224,60 @@ const candidate=(root,p,project)=> qualifies(p) || (uiSource(p) && project.sourc
   // Recognize concrete UI language imports and DOM operations, not every server JS/TS file.
   (uiSource(p) && /\.(?:m?js|ts)$/.test(p) && /(?:^|\/)(?:src|app|public)\/|^[^/]+$/.test(p) &&
     (()=>{try{return /\b(?:document\.(?:querySelector|getElementById|createElement)|window\.customElements|createApp\s*\(|ReactDOM\.|from\s*['"](?:react|vue|svelte|@angular\/core)['"])/.test(read(root,p).toString('utf8'))}catch{return false}})())
+// A retired design sketch is not present-day acceptance evidence. Allow only an
+// explicitly recorded deletion of an original HTML baseline reference; preserve
+// all old acceptance reports, real source fingerprints and other evidence.
+export function legacyRetiredDrafts(root, baseline, historicalReports) {
+  const manifest=home+'/ui/legacy-retired-drafts.json'
+  if(!fs.existsSync(path.join(root,manifest))) return new Set()
+  const data=JSON.parse(read(root,manifest).toString('utf8'))
+  required(data?.version===1 && Array.isArray(data.drafts) && data.drafts.length,'invalid legacy draft retirement manifest')
+  const accepted=data.decision
+  required(time(accepted?.at) && messageReference(accepted?.messageRef,accepted.at)
+    && name(accepted?.quote) && name(accepted?.reason),'draft retirement requires explicit owner decision')
+  git(root,['merge-base','--is-ancestor',baseline,'HEAD'])
+  const deleted=new Set(paths(git(root,['diff','--no-renames','--diff-filter=D','--name-only','-z',baseline,'--',archive])))
+  const reports=new Map([...historicalReports].map(p=>[p,JSON.parse(git(root,['show',baseline+':'+p]).toString('utf8'))]))
+  const retired=new Set()
+  const contains=(value,p)=>typeof value==='string'?value===p:
+    Array.isArray(value)?value.some(v=>contains(v,p)):
+      value!==null && typeof value==='object'?Object.values(value).some(v=>contains(v,p)):false
+  for(const draft of data.drafts){
+    const p=draft?.path, report=draft?.report
+    required(safe(p) && p.startsWith(archive) && /\.html?$/i.test(p) && !retired.has(p),
+      'invalid retired legacy HTML sketch: '+p)
+    required(safe(report) && reports.has(report),'retired sketch lacks frozen report: '+p)
+    required(deleted.has(p) && !fs.existsSync(path.join(root,p)),'retirement is not an actual deletion: '+p)
+    required(/^[a-f0-9]{64}$/.test(draft.sha256) &&
+      hash(git(root,['show',baseline+':'+p]))===draft.sha256,'retired sketch original fingerprint mismatch: '+p)
+    for(const [rp,original] of reports){
+      const design=original?.design
+      const baselineRefs=design?.baseline
+      if(rp===report){
+        required(Array.isArray(baselineRefs) && baselineRefs.includes(p),'not an original design baseline: '+p)
+      }else{
+        required(!Array.isArray(baselineRefs) || !baselineRefs.includes(p),'retired sketch also belongs to another frozen report: '+p)
+      }
+      const withoutBaseline={...original,design:{...design,baseline:[]}}
+      required(!contains(withoutBaseline,p),'retired sketch is also actual source or acceptance evidence: '+p)
+    }
+    retired.add(p)
+  }
+  for(const original of reports.values()){
+    const b=original?.design?.baseline
+    if(Array.isArray(b) && b.some(p=>retired.has(p)))
+      required(b.some(p=>!retired.has(p)),'cannot retire every original design baseline')
+  }
+  return retired
+}
+
 // Migrate without trusting new v2 files. Old reports and history remain byte-identical;
 // new product changes must be covered by a current feature with known code fingerprints.
 export function manualUiContext(root) {
   const results = [], accepted = new Set(), claimed = new Set(), historicalReports = new Set()
   const base=path.join(root,home), source=readIndexSource(base)
   const emit = (level,msg)=>results.push({level,msg})
-  const state={results,accepted,claimed,historicalReports,changes:new Set(),modern:false,baseline:null}
+  const state={results,accepted,claimed,historicalReports,changes:new Set(),modern:false,baseline:null,retiredDrafts:new Set()}
   if(!source.present){
     // A migrated checkout must fail closed on accidental index deletion. Pre-v3 standalone
     // evidence fixtures/archives are still readable without modifying their old format.
@@ -293,7 +340,8 @@ export function manualUiContext(root) {
       const files=paths(git(root,['ls-tree','-r','--name-only','-z',baseline,'--',archive]))
       for(const p of files.filter(p=>p.endsWith('/证据/UI验收.json')))historicalReports.add(p)
       required(!historicalReports.size || project.mode==='present','existing historical UI requires uiProject:present and actual source roots')
-      const edits=paths(git(root,['diff','--no-renames','--diff-filter=ADMT','--name-only','-z',baseline,'--',build]))
+      state.retiredDrafts=legacyRetiredDrafts(root,baseline,historicalReports)
+      const edits=paths(git(root,['diff','--no-renames','--diff-filter=ADMT','--name-only','-z',baseline,'--',build])).filter(p=>!state.retiredDrafts.has(p))
       required(!edits.length,'frozen historical material changed: '+edits[0])
       const changed=paths(git(root,['diff','--no-renames','--name-only','-z',baseline]))
       const local=paths(git(root,['ls-files','--others','--exclude-standard','-z']))

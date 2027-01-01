@@ -77,6 +77,44 @@ test('new untracked or staged archive files cannot become pre-migration history'
   f.sh('add','--',p)
   assert(f.gaps().some(g=>g.msg.includes('frozen historical material')))
 })
+function retiredDraftFixture(t,{alsoEvidence=false}={}){
+  const f=fixture(t),draft=home+'/build/archive/demo/design-preview.html',
+    anchor=home+'/build/archive/demo/formal-reference.png',manifest=home+'/ui/legacy-retired-drafts.json'
+  f.put(draft,'<html>temporary prototype</html>');f.put(anchor,'formal image')
+  f.put(f.old,{version:2,design:{baseline:[draft,anchor],...(alsoEvidence?{evidence:[draft]}:{})}})
+  f.sh('add','--',draft,anchor,f.old);f.sh('commit','-qm','historical design baseline')
+  f.index.legacyUiBaseline=f.sh('rev-parse','HEAD').trim();f.save()
+  const record={version:1,decision:{at:'2025-02-01T09:00:00+08:00',messageRef:'chatgpt://rooms/fixture-room/messages/fixture-retirement',quote:'删除旧草图，不作证据',reason:'The actual page replaced this temporary HTML sketch.'},drafts:[{path:draft,report:f.old,sha256:f.sha('<html>temporary prototype</html>')}]}
+  return {...f,draft,anchor,manifest,record}
+}
+test('retired legacy HTML sketch can be deleted without changing the original report',t=>{
+  const f=retiredDraftFixture(t)
+  f.put(f.manifest,f.record);fs.unlinkSync(path.join(f.root,f.draft))
+  const ctx=manualUiContext(f.root)
+  assert.deepEqual(ctx.results.filter(x=>x.level==='GAP'),[])
+  assert(ctx.retiredDrafts.has(f.draft))
+  assert(originalReport(f.root,ctx,f.old,fs.readFileSync(path.join(f.root,f.old))))
+})
+test('unregistered deleted historical HTML sketch remains a frozen evidence failure',t=>{
+  const f=retiredDraftFixture(t);fs.unlinkSync(path.join(f.root,f.draft))
+  assert(f.gaps().some(x=>x.msg.includes('frozen historical material')))
+})
+test('bad fingerprint cannot retire a legacy HTML sketch',t=>{
+  const f=retiredDraftFixture(t);f.record.drafts[0].sha256='0'.repeat(64)
+  f.put(f.manifest,f.record);fs.unlinkSync(path.join(f.root,f.draft))
+  assert(f.gaps().some(x=>x.msg.includes('fingerprint mismatch')))
+})
+test('retired legacy HTML sketch cannot also be acceptance evidence',t=>{
+  const f=retiredDraftFixture(t,{alsoEvidence:true});f.put(f.manifest,f.record)
+  fs.unlinkSync(path.join(f.root,f.draft))
+  assert(f.gaps().some(x=>x.msg.includes('actual source or acceptance evidence')))
+})
+test('retirement never permits deletion of formal image evidence',t=>{
+  const f=retiredDraftFixture(t);f.put(f.manifest,f.record)
+  fs.unlinkSync(path.join(f.root,f.draft));fs.unlinkSync(path.join(f.root,f.anchor))
+  assert(f.gaps().some(x=>x.msg.includes('frozen historical material')))
+})
+
 test('removing index from an installed current skill cannot downgrade to v2',t=>{
   const f=fixture(t);fs.unlinkSync(path.join(f.root,home,'design/index.json'));f.put('.agents/skills/sdlc-workflow/scripts/ui-manual.mjs','// installed')
   assert(f.gaps().some(g=>g.msg.includes('cannot downgrade')))
