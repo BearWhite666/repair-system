@@ -66,7 +66,7 @@ class TaskCapacityConcurrencyTest {
             throw new IllegalStateException("并发开始超时");
         }
         try {
-            service.decide(user(actor, "ADMIN"), request, new Decision(1, true, null));
+            service.decide(user(actor, "ADMIN"), request, new Decision(1, true, null, null));
             return "SUCCESS";
         } catch (BizException ex) {
             // 实际库竞态应返回业务错误而不是 500，由数据库最终投影进一步断言。

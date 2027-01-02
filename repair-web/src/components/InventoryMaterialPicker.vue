@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
+import cube from '@iconify-icons/ph/cube'
 import {
   inventoryOptions,
   INVENTORY_MAX_MATERIALS,
@@ -108,7 +110,10 @@ watch(
       :aria-expanded="expanded"
       @click="toggle"
     >
-      <span><strong>领用备件</strong> <span class="text-ink-caption">（选填）</span></span>
+      <span class="mobile-material-title"
+        ><Icon :icon="cube" class="mobile-material-icon hidden" aria-hidden="true" /><strong>领用备件</strong>
+        <span class="text-ink-caption">（选填）</span></span
+      >
       <span class="flex shrink-0 items-center gap-2 text-caption text-ink-caption">
         <span v-if="modelValue.length">已选 {{ modelValue.length }} 项</span>
         <Icon :icon="expanded ? 'ph:caret-up' : 'ph:caret-down'" aria-hidden="true" />
@@ -156,7 +161,7 @@ watch(
         />
         <el-button native-type="submit" :disabled="disabled" :loading="busy">查询</el-button>
       </form>
-      <p v-if="busy" role="status" class="text-caption text-ink-caption">正在查询备件…</p>
+      <AppSkeleton v-if="busy" variant="list" :rows="2" label="正在查询备件…" />
       <div v-else-if="error" class="flex flex-wrap items-center gap-2">
         <p role="alert" class="text-caption text-danger-fg">{{ error }}</p>
         <el-button text :disabled="disabled" @click="load()">重试查询</el-button>

@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
+import AppCollapse from '@/components/AppCollapse.vue'
 import { simulation } from '@/api/emergencies'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
+import toolboxImage from '@/assets/mobile-toolbox.svg'
 import warning from '@iconify-icons/ph/warning'
 import clipboard from '@iconify-icons/ph/clipboard-text'
 import archive from '@iconify-icons/ph/archive'
@@ -99,6 +102,13 @@ async function readTimeline(id: string, run: number) {
 const detailError = ref('')
 const desktop = window.matchMedia('(min-width: 1024px)')
 const wide = ref(desktop.matches)
+const phoneMedia = window.matchMedia('(max-width: 767px)')
+const phone = ref(phoneMedia.matches)
+const timelineExpanded = ref(false)
+watch(selectedTask, () => {
+  timelineExpanded.value = false
+})
+const compactDuty = computed(() => phone.value && profile.supported && !selectedTask.value && !props.history)
 const mobileDetail = computed(() => !wide.value && !!selectedTask.value)
 const displayRows = computed(() =>
   detail.value && selectedTask.value && !rows.value.some((row) => String(row.id) === selectedTask.value)
@@ -124,6 +134,20 @@ const groupedTasks = computed(() =>
       props.history ? group.id === 'history' : group.id !== 'history' || (!profile.supported && group.rows.length > 0),
     ),
 )
+const mobileTab = ref<'active' | 'confirmation' | 'emergency'>('active')
+const mobileGroups = computed(() =>
+  (['active', 'confirmation', 'emergency'] as const).map((key) => ({
+    id: key,
+    label: key === 'active' ? '我要处理' : key === 'confirmation' ? '待确认' : '险情',
+    count: groupedTasks.value.find((group) => group.id === key)?.rows.length ?? 0,
+  })),
+)
+const hour = new Date().getHours()
+const greeting = hour < 6 || hour >= 18 ? '晚上好' : hour < 12 ? '上午好' : '下午好'
+const taskMonth = (row: Order) =>
+  new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long' }).format(
+    new Date(row.confirmedAt || row.createdAt),
+  )
 const defaultTask = computed(
   () =>
     rows.value.find((row) => taskGroup(row) === 'emergency') ??
@@ -138,6 +162,7 @@ const taskHeading = ref<HTMLElement>()
 let listReturnScroll = 0
 function syncViewport() {
   wide.value = desktop.matches
+  phone.value = phoneMedia.matches
   if (!selectedTask.value) {
     if (notices.chatSupported) void refresh(true)
     else detail.value = wide.value ? defaultTask.value : undefined
@@ -539,6 +564,7 @@ function paginate(next: number) {
 }
 onMounted(() => {
   desktop.addEventListener('change', syncViewport)
+  phoneMedia.addEventListener('change', syncViewport)
   if (!props.history) {
     void readDuty()
     if (!simulation) void taskOperationsAvailable('worker').then((enabled) => (taskOps.value = enabled))
@@ -552,6 +578,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   desktop.removeEventListener('change', syncViewport)
+  phoneMedia.removeEventListener('change', syncViewport)
   ++taskRequest
   window.clearInterval(timer)
 })
@@ -564,14 +591,36 @@ onUnmounted(() => {
     :title="history ? '历史工单' : '我的任务'"
     :embedded="mobileChat"
     class="worker-page"
-    :class="mobileChat ? 'p-2' : ''"
+    :class="[mobileChat ? 'p-2' : '', { 'mobile-task-detail': mobileDetail, 'mobile-task-history': history }]"
   >
     <template v-if="!history" #actions>
-      <div class="flex flex-wrap items-center gap-2" aria-label="在岗状态">
+      <div v-if="compactDuty" class="mobile-duty-header-control">
+        <el-dropdown v-if="current" trigger="click" @command="setDuty">
+          <button
+            type="button"
+            class="mobile-duty-toggle"
+            :disabled="updating || !!dutyError || (!current.configured && !current.onDuty)"
+            :aria-label="current.onDuty ? '在岗，点击更改状态' : '离岗，点击更改状态'"
+          >
+            <span
+              class="worker-dot"
+              :class="current.onDuty ? 'text-success-fg' : 'text-ink-caption'"
+              aria-hidden="true"
+            ></span>
+            {{ current.onDuty ? '在岗' : '离岗' }}<Icon icon="ph:caret-down" aria-hidden="true" />
+          </button>
+          <template #dropdown
+            ><el-dropdown-menu
+              ><el-dropdown-item>{{ current.onDuty ? '设为离岗' : '签到上岗' }}</el-dropdown-item></el-dropdown-menu
+            ></template
+          >
+        </el-dropdown>
+      </div>
+      <div v-else class="mobile-duty-control flex flex-wrap items-center gap-2" aria-label="在岗状态">
         <span v-if="current" class="worker-badge" :class="{ 'worker-duty-active': current.onDuty }">
           <span class="worker-dot" aria-hidden="true"></span>{{ current.onDuty ? '在岗' : '离岗' }}
         </span>
-        <span v-else-if="!dutyError" role="status" class="text-body-sm text-ink-secondary">正在读取在岗状态…</span>
+        <AppSkeleton v-else-if="!dutyError" variant="inline" :rows="1" label="正在读取在岗状态…" />
         <el-button
           v-if="current"
           plain
@@ -616,10 +665,36 @@ onUnmounted(() => {
         class="text-link text-body-sm"
         >值班接管</RouterLink
       >
+      <div v-if="!history && !mobileDetail" class="mobile-task-hero hidden">
+        <div>
+          <h2>{{ auth.user?.displayName }}，{{ greeting }}</h2>
+          <p>
+            有 <strong>{{ mobileGroups[0]?.count ?? 0 }}</strong> 项任务待处理
+          </p>
+        </div>
+        <img :src="toolboxImage" alt="" />
+      </div>
+      <div
+        v-if="!history && !mobileDetail"
+        class="mobile-task-tabs hidden"
+        v-sliding-selection="'orders'"
+        role="group"
+        aria-label="任务状态"
+      >
+        <button
+          v-for="tab in mobileGroups"
+          :key="tab.id"
+          type="button"
+          :aria-pressed="mobileTab === tab.id"
+          @click="mobileTab = tab.id"
+        >
+          {{ tab.label }} {{ tab.count }}
+        </button>
+      </div>
       <div class="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.94fr)]">
         <section
           v-show="!mobileDetail"
-          class="min-w-0 overflow-hidden rounded-table border border-line bg-surface"
+          class="mobile-task-list min-w-0 overflow-hidden rounded-table border border-line bg-surface"
           :aria-label="history ? '历史工单记录' : '分配给我的工单'"
         >
           <p v-if="linkedOutsidePage" class="px-4 pt-4 text-body-sm text-ink-caption">已定位到其他页工单</p>
@@ -631,7 +706,8 @@ onUnmounted(() => {
               v-for="group in groupedTasks"
               :key="group.id"
               :aria-labelledby="'worker-task-group-' + group.id"
-              class="py-3"
+              class="mobile-task-group py-3"
+              :class="{ 'mobile-task-group-inactive': !history && group.id !== mobileTab && group.id !== 'history' }"
             >
               <header class="flex min-w-0 flex-wrap items-center gap-3 px-3 py-2">
                 <Icon :icon="group.icon" :class="group.tone" class="size-6 shrink-0" aria-hidden="true" />
@@ -641,10 +717,17 @@ onUnmounted(() => {
                 </span>
               </header>
               <ul v-if="group.rows.length" class="mt-1 min-w-0 divide-y divide-line">
-                <li v-for="row in group.rows" :key="row.id">
+                <li v-for="(row, index) in group.rows" :key="row.id">
+                  <h3
+                    v-if="history && (index === 0 || taskMonth(row) !== taskMonth(group.rows[index - 1]!))"
+                    class="mobile-task-month hidden"
+                  >
+                    {{ taskMonth(row) }}
+                  </h3>
                   <OrderRow
                     :row="row"
                     worker
+                    :history="history"
                     :selected="String(detail?.id) === String(row.id)"
                     :unread="unreadTickets.includes(row.id)"
                     :chat-unread="chat.unreadFor(row.id)"
@@ -653,11 +736,10 @@ onUnmounted(() => {
                   />
                 </li>
               </ul>
+              <p v-else class="mobile-task-group-empty hidden">暂无{{ group.title }}工单</p>
             </section>
           </div>
-          <p v-else-if="loading && !listError" role="status" class="p-8 text-center text-ink-secondary">
-            正在读取任务…
-          </p>
+          <AppSkeleton v-else-if="loading && !listError" variant="list" :rows="4" label="正在读取任务…" />
           <AdminEmptyState v-else-if="listError" error icon="ph:cloud-slash" :title="listError" class="p-4">
             <el-button round @click="refresh()">重试</el-button>
           </AdminEmptyState>
@@ -680,12 +762,12 @@ onUnmounted(() => {
         </section>
         <section
           :class="!selectedTask ? 'hidden lg:block' : ''"
-          class="min-w-0 overflow-hidden rounded-table border border-line bg-surface"
+          class="mobile-worker-detail min-w-0 overflow-hidden rounded-table border border-line bg-surface"
           aria-label="工单详情"
         >
           <header
             v-if="!chatOpen"
-            class="flex flex-col gap-2 border-b border-line p-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between"
+            class="mobile-worker-detail-heading flex flex-col gap-2 border-b border-line p-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between"
           >
             <div class="w-full min-w-0 sm:w-auto sm:flex-1">
               <p class="text-body-sm text-ink-caption">工单详情</p>
@@ -707,7 +789,9 @@ onUnmounted(() => {
               </p>
             </div>
             <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-              <el-tag v-if="detail" round type="info">{{ labels[detail.status] || detail.status }}</el-tag>
+              <el-tag v-if="detail" class="mobile-detail-status-repeat" round type="info">{{
+                labels[detail.status] || detail.status
+              }}</el-tag>
               <el-tag v-if="detail?.collaborator" round type="info">协办</el-tag>
               <el-button v-if="selectedTask && !wide" text @click="returnToTasks">{{
                 history ? '返回历史工单' : '返回任务列表'
@@ -724,15 +808,27 @@ onUnmounted(() => {
             :ticket-id="detail.id"
             :title="titleOf(detail)"
             :person="detail.reporterName"
+            :location="[detail.building, detail.room].filter(Boolean).join(' · ')"
+            :category="detail.categoryName"
+            :mobile="phone"
             role="worker"
             @back="closeChat"
             @loaded="loadedChat"
           />
           <template v-else-if="detail">
-            <div v-if="upgraded" class="space-y-4 p-4">
-              <TicketInformation :detail="detail" worker />
-              <section class="border-t border-line pt-4" aria-label="维修进度">
-                <h3 class="mb-2 font-semibold">维修进度</h3>
+            <div v-if="upgraded" class="mobile-worker-detail-body space-y-4 p-4">
+              <TicketInformation
+                :detail="detail"
+                worker
+                :compact="phone && profile.supported"
+                :contact-shown="chat.enabled && detail.chatAvailable"
+                class="mobile-worker-information"
+              />
+              <section class="mobile-worker-progress border-t border-line pt-4" aria-label="维修进度">
+                <h3 class="mb-2 font-semibold">
+                  <span class="mobile-progress-desktop">维修进度</span
+                  ><span class="mobile-progress-title hidden">{{ labels[detail.status] || detail.status }}</span>
+                </h3>
                 <TicketRepairProgress :status="detail.status">
                   <p class="rounded-control bg-primary-subtle p-3 font-semibold">
                     {{ labels[detail.status] || detail.status }}
@@ -744,7 +840,7 @@ onUnmounted(() => {
                 >
                   完成于 {{ formatTime(detail.repairCompletedAt) }}
                 </p>
-                <div class="mt-3 flex flex-wrap justify-end gap-2">
+                <div class="mobile-worker-actions mt-3 flex flex-wrap justify-end gap-2">
                   <WorkerTaskOperations
                     v-if="
                       taskOps &&
@@ -769,13 +865,25 @@ onUnmounted(() => {
                 :unread="chat.unreadFor(detail.id)"
                 @open="openChat"
               />
-              <section class="border-t border-line pt-4" aria-labelledby="worker-history-title">
-                <h3 id="worker-history-title" class="mb-2 font-semibold">处理记录</h3>
-                <p v-if="timelineError" role="alert" class="text-body-sm">
-                  {{ timelineError }} <el-button text @click="readTimeline(detail.id, taskRequest)">重试</el-button>
-                </p>
-                <TicketTimeline v-else-if="timelineReady" :events="events" labelled-by="worker-history-title" />
-                <p v-else class="text-body-sm text-ink-caption" role="status">正在读取处理记录…</p>
+              <section class="mobile-worker-timeline border-t border-line pt-4" aria-labelledby="worker-history-title">
+                <h3 id="worker-history-title" class="mobile-timeline-heading mb-2 font-semibold">
+                  <span class="mobile-timeline-desktop">处理记录</span>
+                  <button
+                    class="mobile-timeline-toggle hidden"
+                    type="button"
+                    :aria-expanded="timelineExpanded"
+                    @click="timelineExpanded = !timelineExpanded"
+                  >
+                    处理记录<Icon :icon="timelineExpanded ? 'ph:caret-down' : 'ph:caret-right'" aria-hidden="true" />
+                  </button>
+                </h3>
+                <AppCollapse :open="!phone || timelineExpanded">
+                  <p v-if="timelineError" role="alert" class="text-body-sm">
+                    {{ timelineError }} <el-button text @click="readTimeline(detail.id, taskRequest)">重试</el-button>
+                  </p>
+                  <TicketTimeline v-else-if="timelineReady" :events="events" labelled-by="worker-history-title" />
+                  <AppSkeleton v-else variant="list" :rows="3" label="正在读取处理记录…" />
+                </AppCollapse>
               </section>
             </div>
             <div v-else class="space-y-4 p-4">
@@ -799,7 +907,7 @@ onUnmounted(() => {
               >
             </footer>
           </template>
-          <p v-else-if="loading" role="status" class="p-8 text-center text-ink-secondary">正在读取工单详情…</p>
+          <AppSkeleton v-else-if="loading" variant="detail" :rows="4" label="正在读取工单详情…" class="p-4" />
           <AdminEmptyState
             v-else
             icon="ph:clipboard-text"
@@ -814,7 +922,7 @@ onUnmounted(() => {
       title="完成维修"
       align-center
       width="min(460px,92vw)"
-      class="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="mobile-operation-sheet mobile-completion-sheet [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       :show-close="!completing"
       :close-on-click-modal="false"
       :close-on-press-escape="!completing"
@@ -827,7 +935,7 @@ onUnmounted(() => {
         </p>
         <template v-if="evidenceEnabled">
           <div>
-            <label for="repair-note" class="mb-2 block text-body-sm font-semibold"
+            <label for="repair-note" class="mobile-sheet-label mb-2 block text-body-sm font-semibold"
               >维修说明 <span class="font-normal text-ink-caption">（选填）</span></label
             >
             <el-input
@@ -841,8 +949,8 @@ onUnmounted(() => {
               :disabled="completing"
             />
           </div>
-          <div class="space-y-2">
-            <p class="text-body-sm font-semibold">
+          <div class="mobile-complete-evidence space-y-2">
+            <p class="mobile-sheet-label text-body-sm font-semibold">
               完工现场照片 <span class="font-normal text-ink-caption">（选填，最多3张）</span>
             </p>
             <input
@@ -855,16 +963,22 @@ onUnmounted(() => {
             />
             <el-button
               v-if="repairPhotos.length < 3"
+              class="mobile-add-repair-photo"
+              aria-label="添加照片"
               :disabled="completing || repairConflict"
               @click="fileInput?.click()"
-              >添加照片</el-button
+              ><Icon icon="ph:plus" class="mobile-add-photo-icon hidden" aria-hidden="true" /><span
+                class="mobile-add-photo-label"
+                >添加照片</span
+              ></el-button
             >
             <p v-if="uploadError" role="alert" class="text-caption text-danger-fg">{{ uploadError }}</p>
-            <ul v-if="repairPhotos.length" class="space-y-2" aria-label="待提交完工照片">
+            <ul v-if="repairPhotos.length" class="mobile-repair-photo-list space-y-2" aria-label="待提交完工照片">
               <li
                 v-for="photo in repairPhotos"
                 :key="photo.url"
-                class="flex min-w-0 items-center gap-2 rounded-control border border-line p-2"
+                class="mobile-repair-photo-card flex min-w-0 items-center gap-2 rounded-control border border-line p-2"
+                :data-uploaded="!!photo.id && !photo.error && !photo.uploading"
               >
                 <img
                   :src="photo.url"
@@ -886,9 +1000,15 @@ onUnmounted(() => {
                     :disabled="completing || repairConflict"
                     @click="uploadRepairPhoto(photo)"
                     >重试上传</el-button
-                  ><el-button text :disabled="completing || photo.uploading" @click="removeRepairPhoto(photo)"
-                    >移除</el-button
-                  >
+                  ><el-button
+                    class="mobile-repair-photo-remove"
+                    text
+                    :aria-label="'移除 ' + photo.file.name"
+                    :disabled="completing || photo.uploading"
+                    @click="removeRepairPhoto(photo)"
+                    ><span>移除</span
+                    ><Icon icon="ph:x-circle" aria-hidden="true" class="mobile-repair-remove-icon hidden"
+                  /></el-button>
                 </div>
               </li>
             </ul>
@@ -904,7 +1024,9 @@ onUnmounted(() => {
         <el-button v-if="repairConflict" text :loading="rechecking" @click="reloadCompletion">重新加载工单</el-button>
       </div>
       <template #footer>
-        <el-button :disabled="completing" @click="completionOpen = false">取消</el-button>
+        <el-button class="mobile-completion-cancel" :disabled="completing" @click="completionOpen = false"
+          >取消</el-button
+        >
         <el-button
           type="primary"
           :loading="completing"

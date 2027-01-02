@@ -8,7 +8,7 @@ const npm = 'repair-web/package.json';
 const toolFiles = new Set(['repair-web/playwright.config.ts', 'repair-web/e2e/emergency-browser.mjs', 'scripts/check-ui-reuse.test.mjs']);
 // 已逐例登记并验证的历史浏览器用例调整。只允许与本轮确认的现行测试字节匹配，
 // 不把测试结果替代用户 UI 体验，也不对其他测试或产品源码开放一般例外。
-const revalidatedTestFiles = new Set(['repair-web/e2e/production-emergency.spec.ts', 'repair-web/e2e/notification.spec.ts', 'repair-web/e2e/report.spec.ts']);
+const revalidatedTestFiles = new Set(['repair-web/e2e/production-emergency.spec.ts', 'repair-web/e2e/notification.spec.ts', 'repair-web/e2e/report.spec.ts', 'repair-web/e2e/dispatch.spec.ts']);
 
 // 此工具是静态组件登记关系校验，不是浏览器体验源码；现行工程检查仍独立运行。
 const staticCheckerFiles = new Set(['scripts/check-ui-reuse.mjs']);

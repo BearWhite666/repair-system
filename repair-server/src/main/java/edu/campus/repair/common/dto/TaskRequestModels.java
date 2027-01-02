@@ -31,11 +31,14 @@ public final class TaskRequestModels {
     /** 当前负责人发起人员变更。 */
     public record Submit(Integer version, String type, String targetId, String reason) { }
 
+    /** 管理员确认超限时看到的目标在办数和自动派单上限。 */
+    public record LoadConfirmation(Integer load, Integer maxLoad) { }
+
     /** 管理员通过或驳回时必须携带看过的工单版本。 */
-    public record Decision(Integer version, Boolean approved, String reason) { }
+    public record Decision(Integer version, Boolean approved, String reason, LoadConfirmation confirmedLoad) { }
 
     /** 管理员直接改派，原因与目标均必须填写。 */
-    public record Reassign(Integer version, String targetId, String reason) { }
+    public record Reassign(Integer version, String targetId, String reason, LoadConfirmation confirmedLoad) { }
 
     /** 当前负责人把任务退回待派。 */
     public record ReturnTask(Integer version, String reason) { }

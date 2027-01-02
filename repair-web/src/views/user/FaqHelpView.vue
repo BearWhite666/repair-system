@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import '@/styles/mobile-portal-refinement.css'
+import AppSkeleton from '@/components/AppSkeleton.vue'
+import DirectorySelect from '@/components/DirectorySelect.vue'
+import KnowledgeQuestionRow from '@/components/KnowledgeQuestionRow.vue'
+import { Icon } from '@iconify/vue'
+import guideBook from '@/assets/mobile-help-book.svg'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { categoryApi } from '@/api/category'
@@ -22,6 +28,10 @@ const auth = useAuthStore()
 const canReport = computed(() => auth.user?.roles.includes('REPORTER') === true)
 const selectedId = computed(() => (typeof route.params.id === 'string' ? route.params.id : ''))
 const categories = ref<CategoryOption[]>([])
+const categoryOptions = computed(() => [
+  { value: '', label: '全部分类' },
+  ...categories.value.map((item) => ({ value: item.id, label: item.name })),
+])
 const categoryFailure = ref(false)
 const category = ref('')
 const word = ref('')
@@ -295,52 +305,61 @@ void loadSearch()
 </script>
 
 <template>
-  <main class="mx-auto w-[92%] max-w-[1080px] space-y-5 py-6">
-    <header class="flex flex-wrap items-start justify-between gap-3">
-      <h1 class="text-display font-semibold">帮助中心</h1>
-      <el-button v-if="canReport" round :disabled="moving" @click="report()">直接报修</el-button>
+  <main class="mobile-help mx-auto w-[92%] max-w-[1080px] space-y-4 py-6">
+    <header class="mobile-help-heading flex flex-wrap items-center justify-between gap-3">
+      <RouterLink
+        :to="selectedId ? { name: 'user-help', params: { id: '' } } : '/user/home'"
+        class="mobile-help-back hidden"
+        aria-label="返回"
+        ><Icon icon="ph:arrow-left"
+      /></RouterLink>
+      <h1 class="text-display font-bold">帮助中心</h1>
+      <el-button v-if="canReport" type="primary" round class="!h-10 !px-4" :disabled="moving" @click="report()">
+        <Icon icon="ph:plus" aria-hidden="true" class="mr-1" />直接报修
+      </el-button>
     </header>
 
+    <div v-if="!selectedId" class="mobile-help-hero min-[821px]:hidden">
+      <h2>遇到什么问题？</h2>
+      <img :src="guideBook" alt="" class="mobile-help-book" />
+    </div>
     <form
-      class="grid gap-3 rounded-xl border border-line bg-surface p-4 sm:grid-cols-6 sm:items-end lg:grid"
-      :class="{ hidden: selectedId }"
+      class="mobile-help-search flex-wrap items-center gap-3"
+      :class="selectedId ? 'hidden lg:flex' : 'flex'"
+      aria-label="搜索帮助问题"
       @submit.prevent="search"
     >
-      <div class="grid gap-1 sm:col-span-2">
-        <label id="faq-category-label" for="faq-category" class="text-body-sm text-ink-secondary">故障分类</label>
-        <el-select
-          id="faq-category"
-          v-model="category"
-          aria-labelledby="faq-category-label"
-          placeholder="全部分类"
-          @change="search"
-        >
-          <el-option label="全部分类" value="" />
-          <el-option v-for="item in categories" :key="item.id" :label="item.name" :value="item.id" />
-        </el-select>
-        <button v-if="categoryFailure" type="button" class="text-left text-body-sm text-link" @click="loadCategories">
-          重新加载分类
-        </button>
-      </div>
-      <div class="grid gap-1 sm:col-span-3">
-        <label for="faq-search" class="text-body-sm text-ink-secondary">搜索关键词</label>
-        <el-input id="faq-search" v-model="word" clearable placeholder="例如：照明、网络" @clear="search" />
+      <div class="grid w-full gap-1 sm:w-80">
+        <label for="faq-search" class="sr-only">搜索关键词</label>
+        <el-input id="faq-search" v-model="word" clearable placeholder="搜索问题关键词" @clear="search">
+          <template #prefix><Icon icon="ph:magnifying-glass" aria-hidden="true" /></template>
+        </el-input>
         <p v-if="inputError" class="text-body-sm text-danger-fg" role="alert">{{ inputError }}</p>
       </div>
-      <el-button type="primary" native-type="submit" round class="w-full">搜索</el-button>
+      <DirectorySelect
+        v-model="category"
+        class="min-w-32"
+        label="故障分类"
+        :options="categoryOptions"
+        @change="search"
+      />
+      <el-button native-type="submit" round class="!h-control !px-4">
+        <Icon icon="ph:magnifying-glass" aria-hidden="true" class="mr-1" />搜索
+      </el-button>
+      <el-button v-if="categoryFailure" type="primary" link @click="loadCategories">重新加载分类</el-button>
     </form>
 
-    <div class="grid min-w-0 gap-4 lg:grid-cols-5">
+    <div class="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)]">
       <section
-        class="min-w-0 rounded-xl border border-line bg-surface p-4 lg:col-span-2 lg:block"
-        :class="{ hidden: selectedId }"
+        class="mobile-help-results min-w-0 rounded-table border border-line bg-surface p-4"
+        :class="selectedId ? 'hidden lg:block' : 'block'"
         :aria-busy="searchLoading"
         aria-labelledby="faq-results-heading"
       >
         <h2 id="faq-results-heading" ref="resultsHeading" tabindex="-1" class="mb-3 text-title font-semibold">
           {{ searched ? '查找结果' : '热门问题' }}
         </h2>
-        <p v-if="searchLoading" role="status" class="text-body text-ink-secondary">正在查找问题…</p>
+        <AppSkeleton v-if="searchLoading" variant="list" :rows="4" label="正在查找问题…" />
         <AdminEmptyState v-else-if="searchError" error icon="ph:cloud-slash" :title="searchError">
           <p v-if="trace" class="break-all text-caption text-ink-secondary">追踪号：{{ trace }}</p>
           <el-button round @click="loadSearch">重试</el-button>
@@ -367,16 +386,13 @@ void loadSearch()
           </p>
           <ul v-if="visibleList.length" class="divide-y divide-line">
             <li v-for="item in visibleList" :key="item.id">
-              <button
-                type="button"
-                class="grid min-h-touch w-full min-w-0 gap-1 rounded-control px-3 py-2 text-left hover:bg-row-hover focus-visible:shadow-focus"
-                :class="selectedId === item.id ? 'bg-row-selected' : ''"
-                :aria-current="selectedId === item.id ? 'true' : undefined"
-                @click="select(item)"
-              >
-                <span class="break-words font-semibold">{{ item.question }}</span>
-                <span class="text-caption text-ink-secondary">{{ categoryName(item.categoryId) }}</span>
-              </button>
+              <KnowledgeQuestionRow
+                :title="item.question"
+                :meta="categoryName(item.categoryId)"
+                mobile-icon
+                :selected="selectedId === item.id"
+                @select="select(item)"
+              />
             </li>
           </ul>
           <AdminEmptyState
@@ -405,13 +421,12 @@ void loadSearch()
             </h3>
             <ul class="mt-2">
               <li v-for="item in recommendations" :key="item.id">
-                <button
-                  type="button"
-                  class="min-h-touch break-words text-left text-link focus-visible:shadow-focus"
-                  @click="select(item)"
-                >
-                  {{ item.question }}
-                </button>
+                <KnowledgeQuestionRow
+                  :title="item.question"
+                  :meta="categoryName(item.categoryId)"
+                  :selected="selectedId === item.id"
+                  @select="select(item)"
+                />
               </li>
             </ul>
           </div>
@@ -419,13 +434,13 @@ void loadSearch()
       </section>
 
       <section
-        class="min-w-0 rounded-xl border border-line bg-surface p-4 lg:col-span-3 lg:block lg:p-6"
-        :class="{ hidden: !selectedId }"
+        class="min-w-0 rounded-table border border-line bg-surface p-4 lg:p-6"
+        :class="selectedId ? 'block' : 'hidden lg:block'"
         :aria-busy="detailLoading"
         aria-label="问题详情"
       >
         <el-button v-if="selectedId" round class="mb-4 lg:hidden" @click="backToList">返回问题列表</el-button>
-        <p v-if="detailLoading" role="status" class="text-body text-ink-secondary">正在核验问题详情…</p>
+        <AppSkeleton v-if="detailLoading" variant="text" :rows="4" label="正在核验问题详情…" />
         <div v-else-if="detailError" class="grid gap-3">
           <AdminEmptyState error icon="ph:cloud-slash" :title="detailError">
             <p v-if="detailTrace" class="break-all text-caption text-ink-secondary">追踪号：{{ detailTrace }}</p>
@@ -438,21 +453,22 @@ void loadSearch()
             <h3 class="font-semibold">其他已核验的热门问题</h3>
             <ul>
               <li v-for="item in detailFallback" :key="item.id">
-                <button
-                  type="button"
-                  class="min-h-touch text-left text-link focus-visible:shadow-focus"
-                  @click="select(item)"
-                >
-                  {{ item.question }}
-                </button>
+                <KnowledgeQuestionRow
+                  :title="item.question"
+                  :meta="categoryName(item.categoryId)"
+                  :selected="selectedId === item.id"
+                  @select="select(item)"
+                />
               </li>
             </ul>
           </div>
         </div>
         <article v-else-if="detail" class="grid gap-4">
           <header>
-            <p class="mb-1 text-caption text-ink-secondary">来源：FAQ · {{ categoryName(detail.categoryId) }}</p>
-            <h2 ref="heading" tabindex="-1" class="break-words text-display font-semibold">{{ detail.question }}</h2>
+            <el-tag size="small" type="info" effect="light" class="mb-2">{{ categoryName(detail.categoryId) }}</el-tag>
+            <h2 ref="heading" tabindex="-1" class="break-words text-display font-semibold focus:outline-none">
+              {{ detail.question }}
+            </h2>
           </header>
           <p v-if="detailNotice" class="rounded-control bg-warning-bg p-3 text-body text-warning-fg">
             {{ detailNotice }}
@@ -471,7 +487,7 @@ void loadSearch()
               重试反馈
             </button>
           </div>
-          <div v-if="canReport" class="border-t border-line pt-4">
+          <div v-if="canReport" class="flex justify-end border-t border-line pt-4">
             <el-button type="primary" round :loading="moving" @click="report(true)">未解决，去报修</el-button>
           </div>
         </article>

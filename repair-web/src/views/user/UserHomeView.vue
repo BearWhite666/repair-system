@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import '@/styles/mobile-portal-refinement.css'
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
 import { useRoute } from 'vue-router'
@@ -66,14 +68,19 @@ const greeting = hour < 6 || hour >= 18 ? '晚上好' : hour < 12 ? '上午好' 
 const service = computed(() => shortcuts.find(([path]) => route.name === 'user-' + path))
 </script>
 <template>
-  <main class="mx-auto w-[92%] max-w-[1080px] py-4 min-[821px]:py-6">
+  <main class="mobile-home mx-auto w-[92%] max-w-[1080px] py-4 min-[821px]:py-6">
     <p v-if="route.query.denied" role="alert" class="mb-3 text-danger-fg">无权访问该工作区，已返回服务首页。</p>
     <template v-if="home">
-      <div class="campus rounded-table px-5 py-6 min-[821px]:px-11 min-[821px]:py-10">
+      <div class="campus mobile-home-hero rounded-table px-5 py-6 min-[821px]:px-11 min-[821px]:py-10">
         <h1 class="max-w-[65%] break-words text-display font-bold min-[821px]:text-metric-lg">
-          {{ greeting }}，{{ auth.user?.displayName }}
+          <span class="mobile-home-greeting hidden min-[821px]:inline"
+            >{{ greeting }}，{{ auth.user?.displayName }}</span
+          ><span class="mobile-home-greeting-part min-[821px]:hidden">{{ greeting }}，</span
+          ><span class="mobile-home-greeting-part min-[821px]:hidden">{{ auth.user?.displayName }}</span>
         </h1>
-        <p class="mt-1.5 mb-4 max-w-36 text-body-sm min-[821px]:mb-6 min-[821px]:max-w-none min-[821px]:text-title-sm">
+        <p
+          class="mobile-home-caption mt-1.5 mb-4 max-w-36 text-body-sm min-[821px]:mb-6 min-[821px]:max-w-none min-[821px]:text-title-sm"
+        >
           校园里的小问题，我们一起解决。
         </p>
         <RouterLink
@@ -83,14 +90,22 @@ const service = computed(() => shortcuts.find(([path]) => route.name === 'user-'
         >
       </div>
       <div
-        class="my-4 grid grid-cols-3 rounded-xl border border-line bg-surface py-4 min-[821px]:my-6 min-[821px]:divide-x min-[821px]:divide-line min-[821px]:py-5"
+        class="mobile-home-shortcuts my-4 grid grid-cols-3 rounded-xl border border-line bg-surface py-4 min-[821px]:my-6 min-[821px]:divide-x min-[821px]:divide-line min-[821px]:py-5"
       >
         <RouterLink
           v-for="[path, label, caption, icon] in shortcuts"
           :key="path"
           :to="'/user/' + path"
-          class="flex flex-col items-center gap-2 hover:text-primary min-[821px]:flex-row min-[821px]:px-4 lg:gap-4 lg:px-6"
-          ><Icon :icon="icon" class="h-7 w-7 lg:h-8 lg:w-8" />
+          class="mobile-shortcut flex flex-col items-center gap-2 hover:text-primary min-[821px]:flex-row min-[821px]:px-4 lg:gap-4 lg:px-6"
+          ><Icon
+            :icon="icon"
+            class="mobile-shortcut-icon h-7 w-7 lg:h-8 lg:w-8"
+            :class="path === 'help' ? 'mobile-help-desktop-icon' : ''" />
+          <Icon
+            v-if="path === 'help'"
+            icon="ph:book-open-text"
+            class="mobile-shortcut-icon mobile-help-shortcut-icon h-7 w-7 min-[821px]:hidden"
+            aria-hidden="true" />
           <div>
             <h2
               class="text-caption font-medium min-[390px]:text-body-sm min-[821px]:text-title-sm min-[821px]:font-semibold"
@@ -101,28 +116,35 @@ const service = computed(() => shortcuts.find(([path]) => route.name === 'user-'
           </div>
           <Icon icon="ph:caret-right" class="ml-auto hidden text-ink-caption lg:block"
         /></RouterLink>
+        <RouterLink
+          :to="{ name: 'user-home', query: { assistant: 'open' } }"
+          class="mobile-shortcut mobile-ai-shortcut flex flex-col items-center gap-2 min-[821px]:hidden"
+        >
+          <Icon icon="ph:sparkle-fill" class="mobile-shortcut-icon h-7 w-7" aria-hidden="true" />
+          <span class="text-caption font-medium min-[390px]:text-body-sm">维修助手</span>
+        </RouterLink>
       </div>
     </template>
     <div :class="home ? 'grid gap-4 min-[821px]:grid-cols-[1.65fr_1fr]' : ''">
-      <section v-if="home" class="rounded-xl border border-line bg-surface p-4 md:p-6">
+      <section v-if="home" class="mobile-home-recent rounded-xl border border-line bg-surface p-4 md:p-6">
         <div class="flex items-center justify-between">
           <h2 class="text-title font-semibold">最近报修</h2>
           <RouterLink v-if="home" to="/user/orders" class="flex items-center gap-1 text-body-sm text-ink-caption"
             >查看全部<Icon icon="ph:caret-right"
           /></RouterLink>
         </div>
-        <div class="mt-4" v-if="recent?.length"><OrderRow v-for="row in recent" :key="row.id" :row="row" /></div>
+        <div class="mt-4" v-if="recent?.length"><OrderRow v-for="row in recent" :key="row.id" :row="row" home /></div>
         <AdminEmptyState v-else-if="failed" error icon="ph:cloud-slash" title="最近报修加载失败">
           <el-button round @click="loadRecent">重试</el-button>
         </AdminEmptyState>
-        <el-skeleton v-else-if="!recent" class="mt-4" :rows="2" animated />
+        <AppSkeleton v-else-if="!recent" variant="list" class="mt-4" :rows="2" label="正在加载近期工单…" />
         <div v-else class="grid justify-items-center gap-3 py-9 text-body text-ink-secondary">
           <Icon icon="ph:clipboard-text" class="h-10 w-10 text-ink-caption" />
           <p>{{ profile.supported ? '暂无当前工单' : '还没有报修记录' }}</p>
           <RouterLink class="text-primary" to="/user/report">去报修</RouterLink>
         </div>
       </section>
-      <section v-if="home" class="rounded-xl border border-line bg-surface p-4 md:p-6">
+      <section v-if="home" class="mobile-home-faq rounded-xl border border-line bg-surface p-4 md:p-6">
         <div class="mb-3 flex items-center justify-between">
           <h2 class="text-title font-semibold">常见问题</h2>
           <RouterLink to="/user/help" class="flex items-center gap-1 text-body-sm text-ink-caption"
@@ -133,7 +155,7 @@ const service = computed(() => shortcuts.find(([path]) => route.name === 'user-'
           <button type="button" class="text-link" @click="loadQuestions">重试</button>
           <RouterLink class="text-link" to="/user/help">去帮助中心</RouterLink>
         </AdminEmptyState>
-        <el-skeleton v-else-if="!questions" :rows="3" animated />
+        <AppSkeleton v-else-if="!questions" variant="list" :rows="3" label="正在加载常见问题…" />
         <ul v-else-if="questions.length" class="divide-y divide-line">
           <li v-for="item in questions" :key="item.id">
             <RouterLink

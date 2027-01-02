@@ -58,12 +58,7 @@ public class DispatchRepository {
                 """).param("id", ticket).query(Long.class).optional().orElse(null);
     }
 
-    /** 原自动与首次人工分配按原容量规则，不改变已有行为。 */
-    List<Input> candidates(Order order) {
-        return candidates(order, true, false);
-    }
-
-    /** 新申请可单独校验协办资格；协办不占负责人接单额度。 */
+    /** 自动选人检查容量，人工候选仍校验在岗、角色和技能。 */
     List<Input> candidates(Order order, boolean capacity, boolean pureWorker) {
         return jdbc.sql("""
                 SELECT w.worker_id, p.display_name, w.max_load, w.historical_rating,

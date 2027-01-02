@@ -11,18 +11,35 @@
       "page": "维修工·我的任务",
       "role": "WORKER",
       "action": "当前工作台、维修操作和完工弹窗整体体验（本人整体确认，未提供逐项操作明细）"
+    },
+    {
+      "page": "移动任务／详情／完成维修／个人中心／历史；管理端工单及审批",
+      "role": "WORKER／ADMIN",
+      "action": "本轮移动端交互、候选资格、负载与人工派单确认（项目负责人整体确认，未提供逐项操作明细）"
     }
   ],
   "experience": {
-    "version": "本地 V25 投递恢复版 2027-01-02 13:49，前端当前源码热更新；13:55 本人明确现有新版 UI 全部验收通过；14:02 纠正图标复核误选，确认刷新后体验正常。当前记录只代表界面整体体验，不代替独立业务测试或部署授权。",
+    "version": "2027-01-02 21:16 用户明确确认全部现有更新验收通过；本轮含15屏移动端纠偏及 Logo、工单筛选对齐、工作台跳转、统一动效、帮助中心、派单/转派和工单查询。本人整体确认，不等同逐项手工操作或重新部署授权。",
     "sources": [
       {
         "path": "repair-web/src/views/admin/AdminTicketsView.vue",
-        "sha256": "bf10de5ce474638445c11479895cd850f787e1a2baf59cd3289dcf4ebb5eccba"
+        "sha256": "7d7e56b791e07afeeb24fd263b895fbf5f2c2a1f6c7d5380afb4aa27541e1b8a"
       },
       {
         "path": "repair-web/src/views/worker/WorkerTasksView.vue",
-        "sha256": "49fa0d9ec13527714d36a4a097d650c05c077764e20ffb9f51bb7e7a3f7351d4"
+        "sha256": "b2fd6367db11a91f9c3e5a3ecf9f1c636145a0e8edb3648d495b0ac357aa20d9"
+      },
+      {
+        "path": "repair-web/src/views/worker/WorkerTaskOperations.vue",
+        "sha256": "919737eaa303962ff5719e632878f190b4514c0964b96341c96570e8339083b7"
+      },
+      {
+        "path": "repair-web/src/api/taskOperations.ts",
+        "sha256": "21f0ff0948a51beceed6e042d67e46ff11f8c1fc40d1c4d40072ccabc0d42123"
+      },
+      {
+        "path": "repair-web/src/utils/dispatchLoad.ts",
+        "sha256": "f86eba8feee77dccba2397fcd59b140548e4803b687847e2bdcef1511e71fd59"
       },
       {
         "path": "repair-web/src/components/AdminEmptyState.vue",
@@ -42,7 +59,7 @@
       },
       {
         "path": ".BearWhite/sdlc-workflow/ui/design.md",
-        "sha256": "ad552cde343647d0887a313dd16760c8b92344a3ab5d1b9bc008c51f102a913f"
+        "sha256": "3c260d826224dc1ca369bf19f661cc3c4f3246581dacf192017ca5f9daef2508"
       },
       {
         "path": "repair-web/src/styles/element-overrides.css",
@@ -51,14 +68,98 @@
       {
         "path": "repair-web/src/icons.ts",
         "sha256": "6b5f5dd7cd815236f5f2ee8e73769e078d916fbe38e218ff342a520fd2130b2b"
+      },
+      {
+        "path": "repair-web/src/assets/mobile-toolbox.svg",
+        "sha256": "81a3646b4073d04704d8fc6c7e54905dd342b8bb1ea64c2b248ebc3bbb545664"
+      },
+      {
+        "path": "repair-web/src/assets/mobile-worker-portrait.webp",
+        "sha256": "334459f7b297a52f745032e0e479ccf3cf0666f4305b57aa4b4770a225d0af83"
+      },
+      {
+        "path": "repair-web/src/components/AdminHeader.vue",
+        "sha256": "923627e30adce2f5316abacf59b48fec2943afab7e00670e57c3399dbce82af2"
+      },
+      {
+        "path": "repair-web/src/components/PrivateTicketImage.vue",
+        "sha256": "60370c864d9186096e1dc58805867edb1c570f6b6e7d448a3d3bc028ae9ed75a"
+      },
+      {
+        "path": "repair-web/src/components/TicketChatEntry.vue",
+        "sha256": "622179f485559be1e2ef6dcfdb696334e077f40f6956ab478082bfe90c875a3f"
+      },
+      {
+        "path": "repair-web/src/components/TicketInformation.vue",
+        "sha256": "5a811f0db99727281056c057dc8d4fbeaf32097916bb006a3287ef7950f318a3"
+      },
+      {
+        "path": "repair-web/src/views/profile/PersonalCenterView.vue",
+        "sha256": "b9ea35369c05747414d17f44d394107db226cf8918d4ce1fdfa3219f402ae17d"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminLayout.vue",
+        "sha256": "68037cf7a9971cb3835d84b638583412cc5820e34d71e32bf0b77da95b1e606c"
+      },
+      {
+        "path": "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+        "sha256": "385230528c864f197f5d1e89c5ff36127ab339fbd697a3e45e6ebb00d732370d"
+      },
+      {
+        "path": "repair-web/src/router/adminTicketDirectory.ts",
+        "sha256": "e2dc3f6c801dac4500965d923162bc4ae477ae0362ddbfafc737275ff4f78219"
+      },
+      {
+        "path": "repair-web/src/styles/mobile-workspace.css",
+        "sha256": "7033644e21f4ddcf8d6e684084309b85cb2100751b592c112ccc4428e739296f"
+      },
+      {
+        "path": "repair-web/src/utils/mobileTicket.ts",
+        "sha256": "0e3597a459ae05c04c21940f944108e112358a22923623b55ac8fe1294d255e9"
+      },
+      {
+        "path": "repair-web/src/components/AppCollapse.vue",
+        "sha256": "0b7cb037997a7ce259947614a1dd2ea4d375338e0ae9341fa60b95b08b68edde"
+      },
+      {
+        "path": "repair-web/src/components/app-collapse.css",
+        "sha256": "16dc0661e786f2280beb52c7f73043bfa12dd2c529b9a3422efec66b78d3fc24"
+      },
+      {
+        "path": "repair-web/src/components/AppSkeleton.vue",
+        "sha256": "06870bea61bed021a890e119e1ab9450a4fa07da5738e3c7178278079ea06d0c"
+      },
+      {
+        "path": "repair-web/src/components/app-skeleton.css",
+        "sha256": "2ca563d78a0ebf33661fc0379e8dbb73514e0621babd9949674e6a6c902cb4db"
+      },
+      {
+        "path": "docs/pending-specs/MobileWorkspaceTabs.md",
+        "sha256": "d16446eaa7be6172f398e3d1462a40babe4aac2bd89308448900efb7fcaed22a"
+      },
+      {
+        "path": "docs/pending-specs/TicketRepairProgress.md",
+        "sha256": "47eee8b296ef4967c49338d6d5ea3f14f44810e3a10449735e89bcd9fe13fc2c"
+      },
+      {
+        "path": "repair-web/src/styles/tokens.css",
+        "sha256": "aad4150040c818f784fb518f789c10b5f637d11b28b5e740c3be40876c77cb1a"
+      },
+      {
+        "path": "repair-web/src/main.ts",
+        "sha256": "3158d2185e42a5f70c280ac4c9e85f364335d5fc327e74e1ece09a8dd490173e"
+      },
+      {
+        "path": "repair-web/src/styles/tailwind.css",
+        "sha256": "a7b4aa62eb8b8696bdaec51037d1959f3f8019b7e8d5b7a75a672bc5d4216bea"
       }
     ]
   },
   "confirmation": {
     "decision": "accepted",
-    "quote": "点错了（本人纠正上一条二选一误选；另一选项为“刷新后正常，验收通过”。此前原话：“现有新版 UI 全部验收通过”）",
-    "at": "2027-01-02T14:02:32+08:00",
-    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T14:02:32+08:00；原消息定位私下留存，SHA-256 369388254a075745fd9d2fb26b207febd3d702ac4d835c9265f853348478316d"
+    "quote": "全部现有更新验收通过，提交并合并",
+    "at": "2027-01-02T21:16:41+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T21:16:41+08:00；原消息定位私下留存，SHA-256 a5c47bc5d6512d35728df6b75babf3b9213aefd7f2d2e6c7b63217d5aad59bcc"
   },
   "unresolved": []
 }

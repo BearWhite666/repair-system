@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
+import AppCollapse from '@/components/AppCollapse.vue'
 import { Icon } from '@iconify/vue'
 import star from '@iconify-icons/ph/star-fill'
 import phone from '@iconify-icons/ph/phone'
@@ -113,7 +115,7 @@ async function submit() {
 <template>
   <div class="followup-workspace">
     <header class="flex flex-wrap items-center justify-between gap-3">
-      <div class="segments" role="group" aria-label="筛选回访状态">
+      <div v-sliding-selection class="segments" role="group" aria-label="筛选回访状态">
         <button type="button" :aria-pressed="status === 'OPEN'" :disabled="saving" @click="select('OPEN')">
           待处理
         </button>
@@ -132,7 +134,7 @@ async function submit() {
     </header>
 
     <div v-if="loading" class="followup-state">
-      <AdminEmptyState icon="ph:clock" title="正在读取回访" />
+      <AppSkeleton variant="list" label="正在读取回访" />
     </div>
     <div v-else-if="error" class="followup-state">
       <AdminEmptyState icon="ph:warning-circle" :title="error">
@@ -179,7 +181,7 @@ async function submit() {
               :type="task.status === 'OPEN' ? 'primary' : 'default'"
               :disabled="saving"
               :aria-expanded="current?.id === task.id"
-              :aria-controls="current?.id === task.id ? 'followup-detail' : undefined"
+              :aria-controls="'followup-detail-' + task.id"
               @click="toggle(task)"
             >
               <Icon
@@ -191,43 +193,40 @@ async function submit() {
             </el-button>
           </div>
         </div>
-        <section
-          v-if="current?.id === task.id"
-          id="followup-detail"
-          class="mt-3 rounded-control bg-row-hover p-3"
-          aria-label="回访详情"
-        >
-          <div v-if="task.status === 'CLOSED'">
-            <h3 class="text-body font-semibold text-ink">回访结果</h3>
-            <p class="mt-1 whitespace-pre-wrap break-words text-body text-ink-secondary">
-              {{ task.result || '未记录' }}
-            </p>
-            <p v-if="task.handledAt" class="mt-2 text-body-sm text-ink-secondary">
-              {{ formatTime(task.handledAt) }}
-            </p>
-          </div>
-          <form v-else class="space-y-3" @submit.prevent="submit">
-            <label for="followup-result" class="block text-body font-semibold text-ink">回访结果</label>
-            <el-input
-              id="followup-result"
-              v-model="result"
-              type="textarea"
-              :rows="3"
-              maxlength="1000"
-              show-word-limit
-              :disabled="saving"
-              aria-required="true"
-              placeholder="填写回访情况及处理结果"
-            />
-            <p v-if="saveError" role="alert" class="text-body-sm text-danger-fg">{{ saveError }}</p>
-            <div class="flex justify-end gap-2">
-              <el-button :disabled="saving" @click="current = undefined">取消</el-button>
-              <el-button type="primary" native-type="submit" :disabled="!result.trim()" :loading="saving">
-                保存并完成回访
-              </el-button>
+        <AppCollapse :id="'followup-detail-' + task.id" :open="current?.id === task.id">
+          <section class="mt-3 rounded-control bg-row-hover p-3" aria-label="回访详情">
+            <div v-if="task.status === 'CLOSED'">
+              <h3 class="text-body font-semibold text-ink">回访结果</h3>
+              <p class="mt-1 whitespace-pre-wrap break-words text-body text-ink-secondary">
+                {{ task.result || '未记录' }}
+              </p>
+              <p v-if="task.handledAt" class="mt-2 text-body-sm text-ink-secondary">
+                {{ formatTime(task.handledAt) }}
+              </p>
             </div>
-          </form>
-        </section>
+            <form v-else class="space-y-3" @submit.prevent="current?.id === task.id && submit()">
+              <label :for="'followup-result-' + task.id" class="block text-body font-semibold text-ink">回访结果</label>
+              <el-input
+                :id="'followup-result-' + task.id"
+                v-model="result"
+                type="textarea"
+                :rows="3"
+                maxlength="1000"
+                show-word-limit
+                :disabled="saving || current?.id !== task.id"
+                aria-required="true"
+                placeholder="填写回访情况及处理结果"
+              />
+              <p v-if="saveError" role="alert" class="text-body-sm text-danger-fg">{{ saveError }}</p>
+              <div class="flex justify-end gap-2">
+                <el-button :disabled="saving" @click="current = undefined">取消</el-button>
+                <el-button type="primary" native-type="submit" :disabled="!result.trim()" :loading="saving">
+                  保存并完成回访
+                </el-button>
+              </div>
+            </form>
+          </section>
+        </AppCollapse>
       </li>
     </ul>
 

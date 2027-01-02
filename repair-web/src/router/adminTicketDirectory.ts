@@ -1,6 +1,20 @@
 import type { LocationQuery, LocationQueryRaw } from 'vue-router'
 
-const directoryKeys = ['bucket', 'keyword', 'categoryId', 'status', 'exception', 'page', 'size'] as const
+const directoryKeys = [
+  'from',
+  'to',
+  'buildingCode',
+  'workerId',
+  'categoryName',
+  'metric',
+  'bucket',
+  'keyword',
+  'categoryId',
+  'status',
+  'exception',
+  'page',
+  'size',
+] as const
 
 /** 跨页只转交目录筛选键，不接受任意返回地址。 */
 export function ticketDirectoryQuery(query: LocationQuery): LocationQueryRaw {

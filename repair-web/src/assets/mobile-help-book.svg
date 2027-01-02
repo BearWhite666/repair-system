@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 134" fill="none">
+  <defs>
+    <linearGradient id="cover" x1="52" y1="31" x2="142" y2="121" gradientUnits="userSpaceOnUse"><stop stop-color="#55adff"/><stop offset=".45" stop-color="#2484fc"/><stop offset="1" stop-color="#1452c6"/></linearGradient>
+    <linearGradient id="left" x1="31" y1="27" x2="114" y2="53" gradientUnits="userSpaceOnUse"><stop stop-color="#f6fbff"/><stop offset=".22" stop-color="#d4eaff"/><stop offset=".8" stop-color="#acd2fc"/><stop offset="1" stop-color="#81b5ee"/></linearGradient>
+    <linearGradient id="right" x1="99" y1="65" x2="183" y2="61" gradientUnits="userSpaceOnUse"><stop stop-color="#d1e8ff"/><stop offset=".54" stop-color="#e9f6ff"/><stop offset="1" stop-color="#abd0f8"/></linearGradient>
+    <linearGradient id="spine" x1="50" y1="93" x2="129" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#edf5ff"/><stop offset=".56" stop-color="#b1d3fb"/><stop offset="1" stop-color="#6da4e8"/></linearGradient>
+    <linearGradient id="question" x1="124" y1="34" x2="144" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#2e9cff"/><stop offset="1" stop-color="#0759de"/></linearGradient>
+    <radialGradient id="shade"><stop stop-color="#3684d6" stop-opacity=".38"/><stop offset="1" stop-color="#6ba6dc" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="105" cy="118" rx="90" ry="12" fill="url(#shade)"/>
+  <path d="m43 30 56 4q13-9 26 3l51 6q6 1 5 7l-15 64q-1 5-6 5l-56-6q-13 6-21-3l-58-6q-6-1-4-7l16-62q1-5 6-5Z" fill="#135bc9"/>
+  <path d="m43 27 57 5q12-9 25 3l54 6q6 0 5 6l-16 63q-1 6-6 5l-57-6q-12 7-21-3l-58-6q-6-1-4-6l16-62q2-6 5-5Z" fill="url(#cover)"/>
+  <path d="M51 25q30-11 56 9 28-13 65 6l-16 64q-35-16-59-3-27-15-63-10z" fill="#98c1ef"/>
+  <path d="M50 20q31-10 58 9 29-12 65 7l-16 65q-34-16-60-4-27-15-61-9z" fill="url(#spine)" stroke="#d6eaff" stroke-width="2"/>
+  <path d="M51 17q34-10 60 13L97 95q-22-20-61-11z" fill="url(#left)"/>
+  <path d="M111 30q28-13 62 5l-16 62q-34-16-60-2z" fill="url(#right)"/>
+  <path d="M51 18q32-10 58 11m3 1q29-11 60 5M36 84q38-11 61 11 27-12 60 2" stroke="#f4faff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+  <g transform="translate(128 39) rotate(9) skewX(-6)"><path d="M0 11C1 4 6 1 13 1c8 0 13 4 13 11 0 5-3 8-8 11-4 3-5 4-5 8H6c0-7 1-10 7-14 4-2 5-4 5-6 0-3-2-4-5-4s-5 2-6 5Z" fill="url(#question)"/><circle cx="9" cy="39" r="4.5" fill="#0970ec"/></g>
+  <path d="m166 17 3-10m8 15 8-7m-1 16 9-2" stroke="#5fa8ff" stroke-width="4" stroke-linecap="round"/>
+</svg>

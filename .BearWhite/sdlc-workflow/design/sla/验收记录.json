@@ -14,7 +14,7 @@
     }
   ],
   "experience": {
-    "version": "本地 V25 投递恢复版 2027-01-02 13:49，前端当前源码热更新；13:55 本人明确现有新版 UI 全部验收通过；14:02 纠正图标复核误选，确认刷新后体验正常。当前记录只代表界面整体体验，不代替独立业务测试或部署授权。",
+    "version": "2027-01-02 21:16 用户明确确认全部现有更新验收通过；本轮含15屏移动端纠偏及 Logo、工单筛选对齐、工作台跳转、统一动效、帮助中心、派单/转派和工单查询。本人整体确认，不等同逐项手工操作或重新部署授权。",
     "sources": [
       {
         "path": "docs/pending-specs/DispatchSlaPolicy.md",
@@ -22,11 +22,11 @@
       },
       {
         "path": "docs/ui-assets.md",
-        "sha256": "07fbc1543bfc1a77cb718d25c74882f7501c142728aaf395f5c5a52fa61adaba"
+        "sha256": "ba8eb8c1b25587d78b663a3cccb8018a45f258229a54ffb9ddc0d71f5869e0df"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
-        "sha256": "c2e60fe3315ef9fe3d635247d164798e43e88211701e21daa694280b63ee84cf"
+        "sha256": "6946c7fd37ab495a42e1b4939419e1fb893f442d8a88a9a0037e8b9b726358a3"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/controller/SlaPolicyController.java",
@@ -38,7 +38,7 @@
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/DispatchService.java",
-        "sha256": "ecc30d8bf6da5b02e35025feeef48886b385a69b8909c9f29ecc4e2ea428278d"
+        "sha256": "f95416a317261ffa8aef0c390cdc7954bf9a81a4c41abdcdc46b8f16d1bc6793"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/NotificationFeedService.java",
@@ -54,7 +54,7 @@
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
-        "sha256": "1868be862c738bf72a8802ace5ca1dd29bd6e7919e51b79debfdf84237186dff"
+        "sha256": "540a1f683b6d9bb111c2c48ea2d2792e15e3a0eb8b95fb13a3b600107866ff66"
       },
       {
         "path": "repair-server/src/main/resources/application.yml",
@@ -66,11 +66,11 @@
       },
       {
         "path": "repair-server/src/main/resources/mapper/TicketQueryMapper.xml",
-        "sha256": "0635b8b4e57f691a749ac6c3c1398bc814fa84dc1e3b4d6f896e43a0f3d46e60"
+        "sha256": "3e3a5c29eba3954279be7c1dfadb7901696a4775dcd2bb14f7abbe47f51686a1"
       },
       {
         "path": "repair-web/src/api/dispatch.ts",
-        "sha256": "c24b2dbe117eed2745d63059eb68e0185ef881f4130cae5d801fd8ee6451e15b"
+        "sha256": "d1aa1d0940b3b152e0443862c991f59ea3bac9460f6ee12e04fb7fe62fbc13e2"
       },
       {
         "path": "repair-web/src/api/notification.ts",
@@ -86,7 +86,7 @@
       },
       {
         "path": "repair-web/src/components/NoticeList.vue",
-        "sha256": "aa4f934a027bd15ed76fc2b8f492f8035cfb2d81d66c73bf09f6e935f1bd1f2e"
+        "sha256": "0bddc885b49bc913e2260aa2d2459730e9294092824bc7c9df11bfa9c77230c8"
       },
       {
         "path": "repair-web/src/components/NotificationCenter.vue",
@@ -106,15 +106,15 @@
       },
       {
         "path": "repair-web/src/views/admin/AdminDispatchView.vue",
-        "sha256": "e9709a6c2c105aa14833d0514914b8cb5ad9b84b5ec835e8a6060219c2a7026a"
+        "sha256": "20ffb4a4f61531ece541219822a5021abc550e30cfa09a6d313c1caf0fe8e938"
       },
       {
         "path": "repair-web/src/views/admin/AdminTicketsView.vue",
-        "sha256": "bf10de5ce474638445c11479895cd850f787e1a2baf59cd3289dcf4ebb5eccba"
+        "sha256": "7d7e56b791e07afeeb24fd263b895fbf5f2c2a1f6c7d5380afb4aa27541e1b8a"
       },
       {
         "path": "repair-web/src/views/admin/DispatchSlaPolicy.vue",
-        "sha256": "261d076e51714905cce3b5d7d26260cbe5c87adf0b1a0308dc8ec0e0d11e8581"
+        "sha256": "4fceef7fb30cb24d373cdc4620a41c8698cee5a3af2d46b1a1e8e671c889867e"
       },
       {
         "path": "repair-web/src/components/AdminEmptyState.vue",
@@ -126,7 +126,7 @@
       },
       {
         "path": ".BearWhite/sdlc-workflow/ui/design.md",
-        "sha256": "ad552cde343647d0887a313dd16760c8b92344a3ab5d1b9bc008c51f102a913f"
+        "sha256": "3c260d826224dc1ca369bf19f661cc3c4f3246581dacf192017ca5f9daef2508"
       },
       {
         "path": "repair-web/src/styles/element-overrides.css",
@@ -135,14 +135,38 @@
       {
         "path": "repair-web/src/icons.ts",
         "sha256": "6b5f5dd7cd815236f5f2ee8e73769e078d916fbe38e218ff342a520fd2130b2b"
+      },
+      {
+        "path": "repair-web/src/styles/sliding-selection.css",
+        "sha256": "537258db10d4e026f3ec653581ec2bf9bd1d78348fc801aac2eca9f3fe681444"
+      },
+      {
+        "path": "repair-web/src/directives/slidingSelection.ts",
+        "sha256": "879436a3c7f100c5176726b2b869f3b122bec9fc8207d420c86eb447b9c7a983"
+      },
+      {
+        "path": "repair-web/src/views/admin/admin-segments.css",
+        "sha256": "26bc6c7d39d49c440c0781f71e87054bd76cb58fb83008d6133fab75c487f6da"
+      },
+      {
+        "path": "repair-web/src/styles/tokens.css",
+        "sha256": "aad4150040c818f784fb518f789c10b5f637d11b28b5e740c3be40876c77cb1a"
+      },
+      {
+        "path": "repair-web/src/main.ts",
+        "sha256": "3158d2185e42a5f70c280ac4c9e85f364335d5fc327e74e1ece09a8dd490173e"
+      },
+      {
+        "path": "repair-web/src/styles/tailwind.css",
+        "sha256": "a7b4aa62eb8b8696bdaec51037d1959f3f8019b7e8d5b7a75a672bc5d4216bea"
       }
     ]
   },
   "confirmation": {
     "decision": "accepted",
-    "quote": "点错了（本人纠正上一条二选一误选；另一选项为“刷新后正常，验收通过”。此前原话：“现有新版 UI 全部验收通过”）",
-    "at": "2027-01-02T14:02:32+08:00",
-    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T14:02:32+08:00；原消息定位私下留存，SHA-256 369388254a075745fd9d2fb26b207febd3d702ac4d835c9265f853348478316d"
+    "quote": "全部现有更新验收通过，提交并合并",
+    "at": "2027-01-02T21:16:41+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T21:16:41+08:00；原消息定位私下留存，SHA-256 a5c47bc5d6512d35728df6b75babf3b9213aefd7f2d2e6c7b63217d5aad59bcc"
   },
   "unresolved": []
 }

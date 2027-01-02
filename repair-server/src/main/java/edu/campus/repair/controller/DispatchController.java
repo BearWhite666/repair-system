@@ -1,6 +1,7 @@
 package edu.campus.repair.controller;
 
 import edu.campus.repair.common.dto.CurrentUser;
+import edu.campus.repair.common.dto.TaskRequestModels.LoadConfirmation;
 import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.response.ApiResponse;
 import edu.campus.repair.common.response.BizCode;
@@ -28,8 +29,8 @@ public class DispatchController {
     private final DispatchDelivery delivery;
     private final TicketQueryService tickets;
 
-    /** A null worker requests a fresh automatic selection. */
-    public record Assignment(Integer version, String workerId) { }
+    /** 未指定维修工时仅重试自动派单，已确认的负载仅适用于点名派单。 */
+    public record Assignment(Integer version, String workerId, LoadConfirmation confirmedLoad) { }
 
     /** Worker self-service command; identity is never supplied by the request body. */
     public record Duty(Boolean onDuty) { }
@@ -69,7 +70,8 @@ public class DispatchController {
             throw new BizException(BizCode.VALIDATION, "VERSION_REQUIRED", "请刷新工单后再派单");
         }
         return ApiResponse.ok(dispatch.manual(DispatchWorkerService.id(id), command.version(),
-                command.workerId() == null ? null : DispatchWorkerService.id(command.workerId()), user.id()));
+                command.workerId() == null ? null : DispatchWorkerService.id(command.workerId()), user.id(),
+                command.confirmedLoad()));
     }
 
     /** List worker account projections for dispatch configuration. */

@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T extends string | number">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { Icon } from '@iconify/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue'
 
@@ -132,7 +133,7 @@ onBeforeUnmount(() => {
           "
         />
         <div :id="listId" class="ds-list" role="listbox" :aria-label="label" :aria-busy="busy">
-          <p v-if="busy" role="status" class="ds-empty">\u6b63\u5728\u52a0\u8f7d\u2026</p>
+          <AppSkeleton v-if="busy" variant="text" :rows="3" class="ds-empty" label="正在加载…" />
           <p v-else-if="!matches.length" role="status" class="ds-empty">\u672a\u627e\u5230\u5339\u914d\u9009\u9879</p>
           <button
             v-for="item in matches"

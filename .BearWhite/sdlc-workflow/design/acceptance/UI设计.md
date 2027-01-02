@@ -22,6 +22,10 @@
 
 沿用当前工单详情、弹窗和反馈，星级控件支持键盘操作。[TicketReviewRecord](../../../../docs/pending-specs/TicketReviewRecord.md) 负责评价展示，`useTicketReview` 取消旧读取请求，避免切换工单后串单。
 
+### 手机端参考方案（2027-01-02，待确认）
+
+[报修人参考图右屏](../report/mockups/reporter-mobile-0102.png)保留状态、分类和时间筛选。维修中的卡片拟复用 TicketRepairProgress，按权限展示 TicketChatEntry。待确认卡片通过「查看结果」进入详情，沿用确认与返工流程。返回列表时保留筛选和滚动位置。
+
 ## 工单管理（admin-tickets）
 
 <!-- ui-page: {"id":"admin-tickets","title":"工单管理","role":"管理员","summary":"筛选并查看工单与处理进度，查看真实评价和处理低分回访。","category":"列表与详情","path":"repair-web/src/views/admin/AdminTicketsView.vue"} -->

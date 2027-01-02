@@ -19,7 +19,8 @@ public final class TicketQueryModels {
     public record Filter(int page, int size, long offset, String status, Long categoryId, Instant from, Instant to, String bucket) { }
 
     /** 管理员目录使用独立筛选，不改变报修人或维修工的查询约定。 */
-    public record ManagementFilter(Filter paging, String keyword, String exception, Instant now) { }
+    public record ManagementFilter(Filter paging, String keyword, String exception, Instant now,
+                                   String metric, String buildingCode, Long workerId, String categoryName) { }
 
     /** 管理员目录仅返回摘要与有记录依据的异常标识。 */
     public record ManagementRow(String id, String ticketNo, String title, String building, String room,

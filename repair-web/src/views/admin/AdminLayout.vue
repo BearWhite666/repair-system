@@ -4,8 +4,9 @@ import { hasManagementDirectory } from '@/api/taskManagement'
 import { getEmergencyCapability } from '@/api/productionEmergencies'
 import UserAvatar from '@/components/UserAvatar.vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
+import AppCollapse from '@/components/AppCollapse.vue'
 import { Icon } from '@iconify/vue'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, provide, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { routeRoleDenial } from '@/router/guard'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
@@ -14,7 +15,10 @@ import { useChatStore } from '@/stores/chat'
 import { personalLinks } from '@/router/profileRoutes'
 import MobileWorkspaceTabs from '@/components/MobileWorkspaceTabs.vue'
 
-import logo from '@/assets/logo.png'
+import '@/styles/mobile-workspace.css'
+import ThemeToggle from '@/components/ThemeToggle.vue'
+import NotificationCenter from '@/components/NotificationCenter.vue'
+import logo from '@/assets/brand-logo.svg'
 import AdminHeader from '@/components/AdminHeader.vue'
 
 const route = useRoute()
@@ -57,6 +61,7 @@ const workspaceOpen = ref(true)
 const systemOpen = ref(true)
 const personalOpen = ref(true)
 const catalogReady = ref(false)
+provide('adminTicketDirectoryReady', catalogReady)
 const formalEmergency = ref(false)
 const formalDuty = ref(false)
 const canNavigate = (name: string) => !!auth.user && !routeRoleDenial(router.resolve({ name }).meta, auth.user)
@@ -105,13 +110,13 @@ const mobileTabs = computed(() => [
   ...workspaceLinks.value.map((item) => ({
     to: item.path,
     label: item.label,
-    icon: item.icon,
+    icon: item.name === 'duty-emergencies' ? 'ph:shield-check' : item.icon,
     current: item.name === route.name,
   })),
   {
     to: '/worker/me',
     label: '我',
-    icon: 'ph:user-circle',
+    icon: 'ph:user',
     current: route.path === '/worker/me' || route.path.startsWith('/worker/me/'),
   },
 ])
@@ -243,7 +248,7 @@ onBeforeUnmount(() => {
       :data-expanded="expanded"
     >
       <div class="mt-6 flex h-header shrink-0 items-center gap-3" :class="expanded ? 'px-6' : 'justify-center'">
-        <img :src="logo" alt="" class="h-8 w-8 shrink-0 md:h-field md:w-field rounded-control shadow-card" />
+        <img :src="logo" data-brand-logo alt="" class="h-8 w-8 shrink-0 md:h-field md:w-field" />
         <span v-if="expanded" class="whitespace-nowrap text-title font-semibold"
           >校园报修<small class="block text-caption font-normal tracking-widest text-ink-caption"
             >管理控制台</small
@@ -251,11 +256,12 @@ onBeforeUnmount(() => {
         >
       </div>
       <nav
+        v-sliding-selection="'nav'"
         class="mt-6 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         :class="expanded ? 'px-4' : 'px-1 md:px-3'"
         :aria-label="workerWorkspace ? '维修导航' : '管理导航'"
       >
-        <div class="admin-workspace-nav flex shrink-0 flex-col gap-1">
+        <div class="admin-workspace-nav flex shrink-0 flex-col">
           <button
             v-if="expanded"
             type="button"
@@ -266,49 +272,11 @@ onBeforeUnmount(() => {
             工作空间<Icon icon="ph:caret-down" :class="{ '-rotate-90': !workspaceOpen }" aria-hidden="true" />
           </button>
           <div v-else class="admin-nav-divider" aria-hidden="true"></div>
-          <template v-if="workspaceOpen || !expanded">
-            <RouterLink
-              v-for="item in workspaceLinks"
-              :key="item.name"
-              :to="item.path"
-              :aria-label="item.label"
-              :aria-current="route.name === item.name ? 'page' : active(item.name) ? 'location' : undefined"
-              class="admin-nav-item flex items-center gap-3 rounded-control focus-visible:shadow-focus"
-              :class="[
-                expanded ? 'px-3' : 'justify-center',
-                active(item.name)
-                  ? 'bg-primary-subtle font-semibold text-link'
-                  : 'text-ink-secondary hover:bg-primary-subtle hover:text-link',
-              ]"
-            >
-              <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" /><span
-                v-if="expanded"
-                class="text-body"
-                >{{ item.label }}</span
-              >
-            </RouterLink>
-          </template>
-        </div>
-        <div v-if="items.length" class="flex shrink-0 flex-col gap-1">
-          <button
-            v-if="expanded"
-            type="button"
-            class="admin-nav-group"
-            :aria-expanded="systemOpen"
-            @click="systemOpen = !systemOpen"
-          >
-            系统管理<Icon icon="ph:caret-down" :class="{ '-rotate-90': !systemOpen }" aria-hidden="true" />
-          </button>
-          <div v-else class="admin-nav-divider" aria-hidden="true"></div>
-          <template v-if="systemOpen || !expanded">
-            <el-tooltip
-              v-for="item in items"
-              :key="item.name"
-              :content="item.label"
-              :disabled="expanded"
-              placement="right"
-            >
+          <AppCollapse class="admin-nav-group-body" :open="workspaceOpen || !expanded">
+            <div class="admin-nav-group-links flex flex-col gap-1">
               <RouterLink
+                v-for="item in workspaceLinks"
+                :key="item.name"
                 :to="item.path"
                 :aria-label="item.label"
                 :aria-current="route.name === item.name ? 'page' : active(item.name) ? 'location' : undefined"
@@ -320,13 +288,55 @@ onBeforeUnmount(() => {
                     : 'text-ink-secondary hover:bg-primary-subtle hover:text-link',
                 ]"
               >
-                <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span v-if="expanded" class="text-body">{{ item.label }}</span>
+                <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" /><span
+                  v-if="expanded"
+                  class="text-body"
+                  >{{ item.label }}</span
+                >
               </RouterLink>
-            </el-tooltip>
-          </template>
+            </div>
+          </AppCollapse>
         </div>
-        <div v-if="personal.length" class="flex shrink-0 flex-col gap-1">
+        <div v-if="items.length" class="flex shrink-0 flex-col">
+          <button
+            v-if="expanded"
+            type="button"
+            class="admin-nav-group"
+            :aria-expanded="systemOpen"
+            @click="systemOpen = !systemOpen"
+          >
+            系统管理<Icon icon="ph:caret-down" :class="{ '-rotate-90': !systemOpen }" aria-hidden="true" />
+          </button>
+          <div v-else class="admin-nav-divider" aria-hidden="true"></div>
+          <AppCollapse class="admin-nav-group-body" :open="systemOpen || !expanded">
+            <div class="admin-nav-group-links flex flex-col gap-1">
+              <el-tooltip
+                v-for="item in items"
+                :key="item.name"
+                :content="item.label"
+                :disabled="expanded"
+                placement="right"
+              >
+                <RouterLink
+                  :to="item.path"
+                  :aria-label="item.label"
+                  :aria-current="route.name === item.name ? 'page' : active(item.name) ? 'location' : undefined"
+                  class="admin-nav-item flex items-center gap-3 rounded-control focus-visible:shadow-focus"
+                  :class="[
+                    expanded ? 'px-3' : 'justify-center',
+                    active(item.name)
+                      ? 'bg-primary-subtle font-semibold text-link'
+                      : 'text-ink-secondary hover:bg-primary-subtle hover:text-link',
+                  ]"
+                >
+                  <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span v-if="expanded" class="text-body">{{ item.label }}</span>
+                </RouterLink>
+              </el-tooltip>
+            </div>
+          </AppCollapse>
+        </div>
+        <div v-if="personal.length" class="flex shrink-0 flex-col">
           <button
             v-if="expanded"
             type="button"
@@ -337,30 +347,33 @@ onBeforeUnmount(() => {
             个人中心<Icon icon="ph:caret-down" :class="{ '-rotate-90': !personalOpen }" aria-hidden="true" />
           </button>
           <div v-else class="admin-nav-divider" aria-hidden="true"></div>
-          <template v-if="personalOpen || !expanded">
-            <el-tooltip
-              v-for="item in personal"
-              :key="item.name"
-              :content="item.label"
-              :disabled="expanded"
-              placement="right"
-            >
-              <RouterLink
-                :to="{ name: item.name }"
-                :aria-label="item.label"
-                class="admin-nav-item flex items-center gap-3 rounded-control focus-visible:shadow-focus"
-                :class="[
-                  expanded ? 'px-3' : 'justify-center',
-                  active(item.name)
-                    ? 'bg-primary-subtle font-semibold text-link'
-                    : 'text-ink-secondary hover:bg-primary-subtle hover:text-link',
-                ]"
+          <AppCollapse class="admin-nav-group-body" :open="personalOpen || !expanded">
+            <div class="admin-nav-group-links flex flex-col gap-1">
+              <el-tooltip
+                v-for="item in personal"
+                :key="item.name"
+                :content="item.label"
+                :disabled="expanded"
+                placement="right"
               >
-                <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span v-if="expanded" class="text-body">{{ item.label }}</span>
-              </RouterLink>
-            </el-tooltip>
-          </template>
+                <RouterLink
+                  :to="{ name: item.name }"
+                  :aria-label="item.label"
+                  :aria-current="route.name === item.name ? 'page' : active(item.name) ? 'location' : undefined"
+                  class="admin-nav-item flex items-center gap-3 rounded-control focus-visible:shadow-focus"
+                  :class="[
+                    expanded ? 'px-3' : 'justify-center',
+                    active(item.name)
+                      ? 'bg-primary-subtle font-semibold text-link'
+                      : 'text-ink-secondary hover:bg-primary-subtle hover:text-link',
+                  ]"
+                >
+                  <Icon :icon="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span v-if="expanded" class="text-body">{{ item.label }}</span>
+                </RouterLink>
+              </el-tooltip>
+            </div>
+          </AppCollapse>
         </div>
       </nav>
       <div class="shrink-0 border-t border-line" :class="expanded ? 'p-3' : 'py-2'">
@@ -421,11 +434,13 @@ onBeforeUnmount(() => {
       :class="[
         dispatchMobileDetail || workerMobile ? '' : expanded ? 'pl-sidebar' : 'pl-12 md:pl-mini',
         workerMobile && !mobileChat && 'pb-24',
+        workerMobile && 'mobile-worker-workspace',
+        workerMobile && route.name === 'worker-me' && 'mobile-worker-me-route',
         !(route.name === 'admin-dispatch' && !wide) && 'transition-[padding] duration-medium',
       ]"
     >
       <AdminHeader
-        v-if="!dispatchMobileDetail"
+        v-if="!dispatchMobileDetail && !workerMobile"
         :mobile="mobile"
         :expanded="expanded"
         :drawer-open="drawerOpen"
@@ -437,10 +452,41 @@ onBeforeUnmount(() => {
         :personal="!!personalPage"
         @toggle="toggle"
       />
+      <header
+        v-if="workerMobile && !mobileChat"
+        class="mobile-worker-top"
+        :class="{ 'mobile-back-header': route.query.ticket || route.name === 'worker-history' }"
+      >
+        <RouterLink
+          v-if="route.query.ticket || route.name === 'worker-history'"
+          :to="
+            route.query.ticket
+              ? { name: String(route.name), query: { ...route.query, ticket: undefined, chat: undefined } }
+              : { name: 'worker-me' }
+          "
+          aria-label="返回"
+          class="mobile-back"
+          ><Icon icon="ph:arrow-left"
+        /></RouterLink>
+        <h1>{{ route.query.ticket ? '任务详情' : route.name === 'worker-me' ? '个人中心' : breadcrumb }}</h1>
+        <div class="flex shrink-0 items-center" id="mobile-worker-actions">
+          <ThemeToggle
+            v-if="
+              route.name !== 'worker-tasks' &&
+              route.name !== 'duty-emergencies' &&
+              route.name !== 'worker-history' &&
+              !route.query.ticket
+            "
+          />
+          <span v-show="!route.query.ticket && route.name !== 'worker-history' && route.name !== 'duty-emergencies'"
+            ><NotificationCenter role="worker"
+          /></span>
+        </div>
+      </header>
       <RouterView v-slot="{ Component }">
         <component :is="Component" :key="String($route.name)" />
       </RouterView>
-      <MobileWorkspaceTabs v-if="workerMobile && !mobileChat" :items="mobileTabs" />
+      <MobileWorkspaceTabs v-if="workerMobile && !mobileChat && !route.query.ticket" :items="mobileTabs" />
       <el-dialog v-model="profile" title="个人资料" class="reference-dialog" align-center>
         <template #header="{ titleId }"
           ><AdminDialogHeading

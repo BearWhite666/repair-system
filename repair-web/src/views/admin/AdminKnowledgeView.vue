@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
+import KnowledgeQuestionRow from '@/components/KnowledgeQuestionRow.vue'
 import { computed, h, nextTick, onBeforeUnmount, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { categoryApi } from '@/api/category'
@@ -744,7 +746,7 @@ void loadList()
             </div>
             <span v-if="listing && !loading" class="text-body-sm text-ink-caption">共 {{ listing.total }} 项</span>
           </header>
-          <p v-if="loading" role="status" class="px-2 py-4 text-center text-ink-secondary">正在加载…</p>
+          <AppSkeleton v-if="loading" variant="list" :rows="4" label="正在加载…" />
           <AdminEmptyState v-else-if="listError" error icon="ph:cloud-slash" :title="listError">
             <el-button round @click="loadList">重试</el-button>
           </AdminEmptyState>
@@ -761,33 +763,23 @@ void loadList()
                 :disabled="busy || editing"
                 @change="(value: boolean | string | number) => toggleSelected(row, value)"
               />
-              <button
-                type="button"
-                class="grid min-h-touch w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-3 rounded-control border-l-4 px-3 py-3 text-left focus-visible:shadow-focus"
-                :class="
-                  selectedRow?.id === row.id
-                    ? 'border-l-primary bg-primary-subtle'
-                    : 'border-transparent hover:bg-row-hover'
+              <KnowledgeQuestionRow
+                :title="row.title"
+                :meta="
+                  categoryName(row.primaryCategoryId) +
+                  (row.activeVersion
+                    ? ' · 发布 v' + row.activeVersion
+                    : row.draftVersion
+                      ? ' · 草稿 v' + row.draftVersion
+                      : '')
                 "
-                :aria-pressed="selectedRow?.id === row.id"
+                :selected="selectedRow?.id === row.id"
                 :disabled="busy"
-                @click="select(row, $event)"
+                selection-mode="pressed"
+                @select="select(row, $event)"
               >
-                <span class="min-w-0">
-                  <strong class="block break-words font-semibold">{{ row.title }}</strong>
-                  <span class="mt-1 block break-words text-body-sm text-ink-caption">
-                    {{ categoryName(row.primaryCategoryId)
-                    }}{{
-                      row.activeVersion
-                        ? ' · 发布 v' + row.activeVersion
-                        : row.draftVersion
-                          ? ' · 草稿 v' + row.draftVersion
-                          : ''
-                    }}
-                  </span>
-                </span>
                 <el-tag size="small" :type="statusType(row.status)">{{ statusName(row.status) }}</el-tag>
-              </button>
+              </KnowledgeQuestionRow>
             </li>
           </ul>
           <AdminEmptyState v-else icon="ph:book-open-text" title="暂无问题" />
@@ -805,7 +797,7 @@ void loadList()
               <Icon icon="ph:arrow-left" aria-hidden="true" />返回列表
             </el-button>
           </div>
-          <p v-if="detailLoading" role="status" class="py-4 text-center text-ink-caption">正在加载详情…</p>
+          <AppSkeleton v-if="detailLoading" variant="detail" :rows="4" label="正在加载详情…" class="p-4" />
           <AdminEmptyState v-if="detailError && !editing && !detail" error icon="ph:cloud-slash" :title="detailError">
             <el-button v-if="selectedRow" round @click="select(selectedRow)">重试</el-button>
           </AdminEmptyState>
@@ -924,7 +916,7 @@ void loadList()
               </div>
             </header>
             <section v-if="detail.published" aria-label="当前解决说明" class="border-t border-line pt-4">
-              <p v-if="publicLoading" role="status" class="text-ink-secondary">正在读取解决说明…</p>
+              <AppSkeleton v-if="publicLoading" variant="text" :rows="3" label="正在读取解决说明…" />
               <div v-else-if="publicContentError" role="alert" class="flex flex-wrap items-center gap-2 text-danger-fg">
                 暂无法读取当前解决说明 <el-button round size="small" @click="loadPublicContent">重试</el-button>
               </div>
@@ -963,7 +955,7 @@ void loadList()
               >
                 版本历史 <Icon icon="ph:caret-down" aria-hidden="true" class="group-open:rotate-180" />
               </summary>
-              <p v-if="historyLoading" role="status" class="text-ink-secondary">正在加载版本…</p>
+              <AppSkeleton v-if="historyLoading" variant="list" :rows="2" label="正在加载版本…" />
               <div v-else-if="historyError" role="alert" class="flex flex-wrap items-center gap-2 text-danger-fg">
                 {{ historyError }} <el-button round size="small" @click="loadHistory">重试</el-button>
               </div>
@@ -1025,7 +1017,7 @@ void loadList()
         </template>
         <div v-if="previewData" class="grid gap-3">
           <h3 class="break-words text-title font-semibold">{{ previewData.title }}</h3>
-          <p v-if="previewLoading" role="status">正在读取解决说明…</p>
+          <AppSkeleton v-if="previewLoading" variant="text" :rows="3" label="正在读取解决说明…" />
           <p v-else-if="previewError" role="alert" class="text-danger-fg">暂无法读取解决说明。</p>
           <template v-else>
             <p v-if="previewWarning" class="text-warning-fg">{{ previewWarning }}</p>

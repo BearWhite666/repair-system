@@ -29,3 +29,7 @@ V14：仅维修工行在真实 `emergencyPhase=ALERT` 时用独立 danger-fg 紧
 ## 维修工分组列表增量
 
 维修工行内边距为 12px，含位置及报修时间，窄屏可换行。选中行沿用 row-selected 和 primary 内侧线，control 圆角及键盘焦点环；组内分隔线由调用页提供。险情标识在右侧，ALERT 使用 danger-bg / danger-fg，ROUTING / REVIEW 使用 soft / text-secondary，原工单状态标签同时可见。非险情状态使用既有 Element Plus 标签类型，已派单使用 info。
+
+### 2027-01-02 手机端联动
+
+手机模式复用同一工单行及原详情路由，真实状态、定位、时间、分类图标、移动动作并存；历史评价仅在原资格接口明确许可后展示。桌面原摘要行继续保留。 本轮手机视觉待用户最终验收。

@@ -21,6 +21,8 @@ import edu.campus.repair.mapper.FileAttachmentMapper;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -149,16 +151,33 @@ public class TicketQueryService {
             if (page < 1 || size < 1 || size > 50 || keyword.length() > 100
                     || (status != null && !STATES.contains(status))
                     || (bucket != null && !Set.of("active", "history").contains(bucket))
-                    || (exception != null && !Set.of("all", "rework", "overdue").contains(exception))) {
+                    || (exception != null && !Set.of("all", "rework", "overdue", "overdue_all").contains(exception))) {
                 throw invalid();
             }
-            var paging = new Filter(page, size, (page - 1L) * size, status, category, null, null, bucket);
+            String metric = query.get("metric");
+            if (metric != null && !Set.of("pending", "processing", "confirming", "overdue").contains(metric)) {
+                throw invalid();
+            }
+            // 管理目录的“待派单”与工作台同口径，包含旧待处理状态；不改变其他端查询。
+            if ("NEEDS_DISPATCH".equals(status) && metric == null) {
+                metric = "pending";
+                status = null;
+            }
+            ZoneId campus = ZoneId.of("Asia/Shanghai");
+            Instant from = query.containsKey("from") ? LocalDate.parse(query.get("from")).atStartOfDay(campus).toInstant() : null;
+            Instant to = query.containsKey("to") ? LocalDate.parse(query.get("to")).plusDays(1).atStartOfDay(campus).toInstant() : null;
+            if (from != null && to != null && !from.isBefore(to)) {
+                throw invalid();
+            }
+            Long worker = query.containsKey("workerId") ? positive(query.get("workerId")) : null;
+            var paging = new Filter(page, size, (page - 1L) * size, status, category, from, to, bucket);
             var filter = new ManagementFilter(paging, literalPattern(keyword), exception,
-                    clock.instant().truncatedTo(ChronoUnit.MILLIS));
+                    clock.instant().truncatedTo(ChronoUnit.MILLIS), metric, query.get("buildingCode"), worker,
+                    query.get("categoryName"));
             return Map.of("result", new PageResult<>(mapper.managementRows(scope, filter, paging),
                     mapper.managementCount(scope, filter, paging), page, size),
                     "categories", mapper.options(scope, paging));
-        } catch (NumberFormatException ex) {
+        } catch (NumberFormatException | java.time.DateTimeException ex) {
             throw invalid();
         }
     }
@@ -178,7 +197,7 @@ public class TicketQueryService {
             throw new BizException(BizCode.NOT_FOUND, "TICKET_MISSING", "工单不存在");
         }
         var now = clock.instant().truncatedTo(ChronoUnit.MILLIS);
-        var flags = mapper.managementRow(scope, new ManagementFilter(null, null, null, now), id);
+        var flags = mapper.managementRow(scope, new ManagementFilter(null, null, null, now, null, null, null, null), id);
         var detail = new Detail(row, mapper.reporterName(scope, id), mapper.photographs(scope, id), false, false);
         var timeline = timeline(scope,id);
         return new ManagementDetail(detail, timeline, flags.rework(), flags.overdue(),

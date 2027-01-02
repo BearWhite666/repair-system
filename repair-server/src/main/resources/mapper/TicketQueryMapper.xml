@@ -178,6 +178,15 @@
   </sql>
   <sql id="managementFilter">
     <include refid="filters"/> AND #{s.admin}=TRUE
+    <if test="q.buildingCode != null">AND t.building_code=#{q.buildingCode}</if>
+    <if test="q.workerId != null">AND t.assignee_id=#{q.workerId}</if>
+    <if test="q.categoryName != null">AND c.name=#{q.categoryName}</if>
+    <choose>
+      <when test="q.metric == 'pending'">AND t.status IN ('PENDING','NEEDS_DISPATCH')</when>
+      <when test="q.metric == 'processing'">AND t.status IN ('ASSIGNED','PROCESSING','IN_PROGRESS')</when>
+      <when test="q.metric == 'confirming'">AND t.status='PENDING_CONFIRM'</when>
+      <when test="q.metric == 'overdue'">AND t.overdue=TRUE</when>
+    </choose>
     <if test="q.keyword != null">
       AND (LOWER(t.ticket_no) LIKE #{q.keyword} ESCAPE '!'
         OR LOWER(t.title) LIKE #{q.keyword} ESCAPE '!'
@@ -185,10 +194,11 @@
         OR LOWER(t.room) LIKE #{q.keyword} ESCAPE '!'
         OR LOWER(p.display_name) LIKE #{q.keyword} ESCAPE '!')
     </if>
-    <if test="q.exception != null">AND <include refid="activeBucketPredicate"/></if>
+    <if test="q.exception != null and q.exception != 'overdue_all'">AND <include refid="activeBucketPredicate"/></if>
     <choose>
       <when test="q.exception == 'rework'">AND <include refid="managementRework"/></when>
       <when test="q.exception == 'overdue'">AND <include refid="managementOverdue"/></when>
+      <when test="q.exception == 'overdue_all'">AND t.overdue=TRUE</when>
       <when test="q.exception == 'all'">AND (<include refid="managementRework"/> OR <include refid="managementOverdue"/>)</when>
     </choose>
   </sql>
@@ -196,7 +206,7 @@
     <include refid="summary"/>,
     COALESCE(p.display_name, CASE WHEN t.assignee_id IS NOT NULL THEN '维修工' END) AS assignee_name,
     CASE WHEN <include refid="managementRework"/> THEN TRUE ELSE FALSE END AS rework,
-    CASE WHEN <include refid="managementOverdue"/> THEN TRUE ELSE FALSE END AS overdue
+    CASE WHEN <include refid="managementOverdue"/> OR (#{q.exception}='overdue_all' AND t.overdue=TRUE) THEN TRUE ELSE FALSE END AS overdue
   </sql>
   <select id="managementRows" resultType="edu.campus.repair.common.dto.TicketQueryModels$ManagementRow">
     SELECT <include refid="managementSummary"/>
@@ -205,7 +215,7 @@
     ORDER BY t.created_at DESC,t.id DESC LIMIT #{f.size} OFFSET #{f.offset}
   </select>
   <select id="managementCount" resultType="long">
-    SELECT COUNT(*) FROM ticket t LEFT JOIN user_profile p ON p.user_id=t.assignee_id
+    SELECT COUNT(*) FROM ticket t JOIN category c ON c.id=t.category_id LEFT JOIN user_profile p ON p.user_id=t.assignee_id
     <include refid="managementFilter"/>
   </select>
   <select id="managementRow" resultType="edu.campus.repair.common.dto.TicketQueryModels$ManagementRow">

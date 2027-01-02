@@ -32,7 +32,7 @@ test('Surefire architecture names must be the actual eight methods, not eight du
 })
 test('all integration risk identities and parameterized indexes are required, log/comment tags never count',()=>{
   const reports=xmlGroup('integration')
-  assert.equal(Object.values(verifyJava('integration',reports)).reduce((s,n)=>s+n,0),76)
+  assert.equal(Object.values(verifyJava('integration',reports)).reduce((s,n)=>s+n,0),78)
   const category=reports.findIndex(x=>x.includes('.CategoryMySqlIntegrationTest'))
   const report=reports[category]
   for(const replacement of [
@@ -66,8 +66,8 @@ test('V21 hazard state machine successor methods cannot be replaced by obsolete 
 })
 test('all baseline backend method names pass in the real Surefire structure',()=>{
   const reports=xmlGroup('backend')
-  // 233 旧必需实例；四项 Agent 职责迁移与新增风险回归登记后为 254。
-  assert.equal(Object.values(verifyJava('backend',reports)).reduce((s,n)=>s+n,0),254)
+  // 233 旧必需实例；Agent 风险回归及两项人工派单容量/资格契约登记后为 256。
+  assert.equal(Object.values(verifyJava('backend',reports)).reduce((s,n)=>s+n,0),256)
 })
 test('Agent 职责更新后的真实风险契约不能用废弃名称冒充', () => {
   const name='edu.campus.repair.service.AssistantServiceTest'

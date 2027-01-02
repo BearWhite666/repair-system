@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "feature": "dashboard",
+  "task": "drilldown-0102",
+  "scope": "工作台统计、超时、趋势、分类聚焦并跳转筛选工单",
+  "startedAt": "2027-01-02T06:26:22.143Z",
+  "status": "implemented",
+  "sources": {
+    "repair-web/src/views/admin/AdminDashboardView.vue": "0ec2117ce2aefff0ecd0be3c73939b0e3b21b466fd52b18ff3e60f6221636030",
+    "repair-web/src/views/admin/AdminTicketsView.vue": "bf10de5ce474638445c11479895cd850f787e1a2baf59cd3289dcf4ebb5eccba",
+    "repair-web/src/router/adminTicketDirectory.ts": "c12c79c838c01b33368327e35542ce0ba146db8d2f6919a016eb24b2fe598c5e"
+  },
+  "previousImages": {
+    ".BearWhite/sdlc-workflow/design/dashboard/mockups/dashboard-preview.png": "9829c575d7575ed917bd1f66299b085e7be40e4b67eb35b435c13886c5b12fa0",
+    ".BearWhite/sdlc-workflow/design/dashboard/mockups/dashboard.svg": "18ae022385e4187bac9e175388487cb70327957f363f6ec1fd3173ceebc6b987"
+  },
+  "proposedAt": "2027-01-02T06:26:53.443Z",
+  "designHash": "66cf8574f789e64e2810f3847d142046976a62fc2347971fdef70b995fdd7a6f",
+  "images": [
+    {
+      "path": ".BearWhite/sdlc-workflow/design/dashboard/mockups/drilldown-0102.svg",
+      "sha256": "d6564c29033e6cd7c7e3f72a352359534ee3f63651125634591169721be9076f"
+    }
+  ],
+  "approval": {
+    "at": "2027-01-02T06:28:16.394Z",
+    "reference": "codex://threads/01a2d50d-d02c-7962-b011-bf7ace2c5f07#message-msg_01a2d515-a98a-72a0-8df7-412589764016",
+    "quote": "可以"
+  },
+  "implementedAt": "2027-01-02T06:34:39.586Z"
+}

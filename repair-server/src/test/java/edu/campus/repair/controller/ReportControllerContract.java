@@ -232,7 +232,7 @@ abstract class ReportControllerContract {
     @Test
     void dispatchDifferentTicketsCannotOverbookLastSlot() throws Exception {
         prepareWorker(200, true, true, 1);
-        assertThat(concurrent(List.of(createDispatchTicket(), createDispatchTicket()))).containsExactlyInAnyOrder(200, 400);
+        assertThat(concurrent(List.of(createDispatchTicket(), createDispatchTicket()))).containsExactlyInAnyOrder(200, 409);
         assertThat(db.queryForObject("SELECT COUNT(*) FROM ticket WHERE assignee_id=200", Integer.class)).isEqualTo(1);
     }
 

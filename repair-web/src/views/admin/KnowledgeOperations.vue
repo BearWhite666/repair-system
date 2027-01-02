@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { Icon } from '@iconify/vue'
 import { ElMessage } from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
@@ -168,7 +169,7 @@ async function rebuild(row: KbIndexItem) {
           </div>
         </li>
       </ul>
-      <p v-else-if="indexLoading" class="p-card text-body-sm text-ink-secondary" role="status">正在加载索引任务…</p>
+      <AppSkeleton v-else-if="indexLoading" variant="list" :rows="3" label="正在加载索引任务…" />
       <AdminEmptyState v-else icon="ph:clipboard-text" title="暂无索引同步任务" />
     </div>
     <footer class="grid shrink-0 grid-cols-2 items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">

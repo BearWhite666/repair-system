@@ -6,18 +6,23 @@
       "page": "报修人·服务首页／提交报修",
       "role": "REPORTER",
       "action": "报修表单、草稿、附件和首页导航整体体验（本人整体确认，未提供逐项操作明细）"
+    },
+    {
+      "page": "移动首页／报修表单／个人中心",
+      "role": "REPORTER",
+      "action": "本轮参考图、纠偏截图及品牌标识（项目负责人整体确认，未提供逐项操作明细）"
     }
   ],
   "experience": {
-    "version": "本地 V25 投递恢复版 2027-01-02 13:49，前端当前源码热更新；13:55 本人明确现有新版 UI 全部验收通过；14:02 纠正图标复核误选，确认刷新后体验正常。当前记录只代表界面整体体验，不代替独立业务测试或部署授权。",
+    "version": "2027-01-02 21:16 用户明确确认全部现有更新验收通过；本轮含15屏移动端纠偏及 Logo、工单筛选对齐、工作台跳转、统一动效、帮助中心、派单/转派和工单查询。本人整体确认，不等同逐项手工操作或重新部署授权。",
     "sources": [
       {
         "path": "repair-web/src/views/user/ReportView.vue",
-        "sha256": "468d0d78d64e2f9fa865dcc737a1206d283a07bcf1c8dcac7272ae3ddf4c3a27"
+        "sha256": "84611e3e5c26b9a375295c98a50d85b778cfac1ed379347522808c6a2b5a3e94"
       },
       {
         "path": "repair-web/src/views/user/UserHomeView.vue",
-        "sha256": "eaee86d07093e3271d49dad91424517fe78632bf78d6bfefac10053d1d9a9f73"
+        "sha256": "44196a35884a17f68714f4b20f9ad97e12c44b9907a0ed398de3e6c72acfbd0a"
       },
       {
         "path": "repair-web/src/components/AdminEmptyState.vue",
@@ -29,7 +34,7 @@
       },
       {
         "path": ".BearWhite/sdlc-workflow/ui/design.md",
-        "sha256": "ad552cde343647d0887a313dd16760c8b92344a3ab5d1b9bc008c51f102a913f"
+        "sha256": "3c260d826224dc1ca369bf19f661cc3c4f3246581dacf192017ca5f9daef2508"
       },
       {
         "path": "repair-web/src/styles/element-overrides.css",
@@ -38,14 +43,66 @@
       {
         "path": "repair-web/src/icons.ts",
         "sha256": "6b5f5dd7cd815236f5f2ee8e73769e078d916fbe38e218ff342a520fd2130b2b"
+      },
+      {
+        "path": "repair-web/src/assets/brand-logo.svg",
+        "sha256": "e1fb9e04dc24e63c96f3e6aa593b88651136bc281492b7fea1e9e0815c7cefb4"
+      },
+      {
+        "path": "repair-web/src/views/user/UserLayout.vue",
+        "sha256": "54fa94d3d2acfc8e31cdcb3b45613b9c7a343c11b26859de338cfe576a765b71"
+      },
+      {
+        "path": "repair-web/src/views/profile/PersonalCenterView.vue",
+        "sha256": "b9ea35369c05747414d17f44d394107db226cf8918d4ce1fdfa3219f402ae17d"
+      },
+      {
+        "path": "repair-web/src/styles/mobile-portal-refinement.css",
+        "sha256": "1111f50c985bfb99c2e78a8c58dd1e3b2a7b723fc2206b6e3ce09b442651aa59"
+      },
+      {
+        "path": "repair-web/src/styles/mobile-workspace.css",
+        "sha256": "7033644e21f4ddcf8d6e684084309b85cb2100751b592c112ccc4428e739296f"
+      },
+      {
+        "path": "repair-web/src/components/AppSkeleton.vue",
+        "sha256": "06870bea61bed021a890e119e1ab9450a4fa07da5738e3c7178278079ea06d0c"
+      },
+      {
+        "path": "repair-web/src/components/app-skeleton.css",
+        "sha256": "2ca563d78a0ebf33661fc0379e8dbb73514e0621babd9949674e6a6c902cb4db"
+      },
+      {
+        "path": "repair-web/src/components/DirectorySelect.vue",
+        "sha256": "3184615e14f4be9eafd367d83e1c3e24360b10ab13c7e5c4d33993e7538866a7"
+      },
+      {
+        "path": "repair-web/src/components/BuildingTreeSelect.vue",
+        "sha256": "766380401dad6c6eaf624c0ea64cc6f55819098866605679a5d97a33e1812452"
+      },
+      {
+        "path": "repair-web/index.html",
+        "sha256": "20a91e9f7d792632e1d251408c71d66df559098bf2b2bd0e335d3d3d71b036dd"
+      },
+      {
+        "path": "repair-web/src/styles/tokens.css",
+        "sha256": "aad4150040c818f784fb518f789c10b5f637d11b28b5e740c3be40876c77cb1a"
+      },
+      {
+        "path": "repair-web/src/main.ts",
+        "sha256": "3158d2185e42a5f70c280ac4c9e85f364335d5fc327e74e1ece09a8dd490173e"
+      },
+      {
+        "path": "repair-web/src/styles/tailwind.css",
+        "sha256": "a7b4aa62eb8b8696bdaec51037d1959f3f8019b7e8d5b7a75a672bc5d4216bea"
       }
     ]
   },
   "confirmation": {
     "decision": "accepted",
-    "quote": "点错了（本人纠正上一条二选一误选；另一选项为“刷新后正常，验收通过”。此前原话：“现有新版 UI 全部验收通过”）",
-    "at": "2027-01-02T14:02:32+08:00",
-    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T14:02:32+08:00；原消息定位私下留存，SHA-256 369388254a075745fd9d2fb26b207febd3d702ac4d835c9265f853348478316d"
+    "quote": "全部现有更新验收通过，提交并合并",
+    "at": "2027-01-02T21:16:41+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T21:16:41+08:00；原消息定位私下留存，SHA-256 a5c47bc5d6512d35728df6b75babf3b9213aefd7f2d2e6c7b63217d5aad59bcc"
   },
   "unresolved": []
 }

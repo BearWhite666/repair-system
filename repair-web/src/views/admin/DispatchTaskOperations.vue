@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import shield from '@iconify-icons/ph/shield-check'
 import plus from '@iconify-icons/ph/plus'
 import UserAvatar from '@/components/UserAvatar.vue'
@@ -7,6 +8,7 @@ import { ElMessage } from 'element-plus'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import DirectorySelect from '@/components/DirectorySelect.vue'
+import { candidateLabel, loadColor, loadConfirmation, overloadWarning, type DispatchLoad } from '@/utils/dispatchLoad'
 import type { ApiError } from '@/api/http'
 import {
   approvalTarget,
@@ -63,6 +65,7 @@ type ConfirmIntent = {
   version: number
   targetId?: string
   targetName?: string
+  confirmedLoad?: DispatchLoad
   collaboration: boolean
   hasPending: boolean
 }
@@ -126,7 +129,6 @@ const unavailableReason = computed(() => {
   const worker = detail.value?.requestedWorker
   if (worker && !worker.onDuty) return '目标维修工已离岗，暂不能通过。'
   if (worker && !worker.skillMatch) return '目标维修工技能不匹配，暂不能通过。'
-  if (transfer.value && worker && worker.load >= worker.maxLoad) return '目标维修工已达接单上限，暂不能通过。'
   return '目标维修工已不满足当前办理条件，不能通过。'
 })
 const canReview = computed(() =>
@@ -141,7 +143,7 @@ const canReview = computed(() =>
 const available = computed(() =>
   (detail.value?.candidates ?? []).map((person) => ({
     value: person.id,
-    label: person.name + ' · 在办 ' + person.load + '/' + person.maxLoad,
+    label: candidateLabel(person),
   })),
 )
 
@@ -270,6 +272,8 @@ function openDialog(action: Action) {
     version: current.ticket.version,
     targetId: action === 'reassign' ? candidate.value : current.request?.targetId,
     targetName: person?.name || current.request?.targetName || undefined,
+    confirmedLoad:
+      action === 'reassign' || (action === 'approve' && transfer.value) ? loadConfirmation(person) : undefined,
     collaboration: current.request?.type === 'COLLABORATE',
     hasPending: Boolean(pendingRequest.value),
   }
@@ -289,7 +293,13 @@ async function submit() {
   try {
     if (confirmed.action === 'reassign') {
       if (!confirmed.targetId) return
-      await reassignTicket(confirmed.ticketId, confirmed.version, confirmed.targetId, submittedReason)
+      await reassignTicket(
+        confirmed.ticketId,
+        confirmed.version,
+        confirmed.targetId,
+        submittedReason,
+        confirmed.confirmedLoad,
+      )
     } else {
       if (!confirmed.requestId) return
       await decideRequest(
@@ -297,6 +307,7 @@ async function submit() {
         confirmed.version,
         confirmed.action === 'approve',
         submittedReason || undefined,
+        confirmed.confirmedLoad,
       )
     }
     ElMessage.success(confirmed.action === 'reassign' ? '工单已改派' : '申请已处理')
@@ -359,7 +370,7 @@ onBeforeUnmount(() => {
         <h2 ref="listHeading" tabindex="-1" class="text-title font-semibold">{{ topic }}</h2>
         <DirectorySelect v-if="approval" v-model="type" label="申请类型" :options="options" :disabled="saving" />
       </header>
-      <p v-if="loading" role="status" class="p-4 text-ink-caption">正在读取…</p>
+      <AppSkeleton v-if="loading" variant="list" :rows="4" label="正在读取…" />
       <AdminEmptyState v-else-if="listError" error icon="ph:cloud-slash" :title="listError" class="p-4">
         <el-button round @click="loadList">重试</el-button>
       </AdminEmptyState>
@@ -422,7 +433,7 @@ onBeforeUnmount(() => {
           <span v-if="approval"> · {{ labels[detail.ticket.status] || detail.ticket.status }}</span>
         </p>
       </header>
-      <p v-if="loadingDetail" class="p-4 text-ink-caption" role="status">正在读取办理资料…</p>
+      <AppSkeleton v-if="loadingDetail" variant="detail" :rows="4" label="正在读取办理资料…" class="p-4" />
       <AdminEmptyState v-else-if="detailError" error icon="ph:cloud-slash" :title="detailError" class="p-4">
         <el-button round @click="retryDetail">重试</el-button>
       </AdminEmptyState>
@@ -492,12 +503,12 @@ onBeforeUnmount(() => {
                     aria-hidden="true"
                   />{{ person.worker.skillMatch ? '技能匹配' : '技能不匹配' }}</span
                 >
-                <span class="inline-flex items-center gap-1 tabular-nums">
+                <span class="inline-flex items-center gap-1 tabular-nums" :class="loadColor(person.worker)">
                   <svg
                     v-if="person.worker.maxLoad > 0"
                     viewBox="0 0 100 1"
                     preserveAspectRatio="none"
-                    class="h-2 w-12 rounded-pill bg-soft text-warning"
+                    class="h-2 w-12 rounded-pill bg-soft"
                     aria-hidden="true"
                   >
                     <rect
@@ -576,6 +587,13 @@ onBeforeUnmount(() => {
     >
       <p v-if="intent" class="mb-3 text-body-sm text-ink-secondary">
         工单 {{ intent.ticketNo }}<span v-if="intent.targetName"> · {{ intent.targetName }}</span>
+      </p>
+      <p v-if="intent?.confirmedLoad" class="mb-3 text-body-sm text-warning-fg" role="status">
+        <template v-if="detail?.currentWorker && detail.currentWorker.load > 0">
+          {{ detail.ticket.workerName || '原负责人' }}的在办工单将从 {{ detail.currentWorker.load }} 单减至
+          {{ detail.currentWorker.load - 1 }} 单。
+        </template>
+        {{ intent.targetName }}的{{ overloadWarning(intent.confirmedLoad) }}
       </p>
       <p v-if="dialog === 'approve'" class="text-body-sm">
         {{ intent?.collaboration ? '通过后加入协办，当前负责人不变。' : '通过后更换负责人，并收回原工作组权限。' }}

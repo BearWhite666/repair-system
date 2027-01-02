@@ -1,4 +1,5 @@
 import http from './http'
+import type { DispatchLoad } from '@/utils/dispatchLoad'
 import type { ApiResponse } from '@/types/auth'
 
 export type RequestType = 'TRANSFER' | 'COLLABORATE'
@@ -85,10 +86,20 @@ export const reassignments = (page: number, signal?: AbortSignal) =>
   get<TaskPage<DispatchTicket>>(reassignPath, { page }, signal)
 export const reassignTarget = (id: string, signal?: AbortSignal) =>
   get<TaskAssignment>(reassignPath + '/' + encodeURIComponent(id), undefined, signal)
-export const decideRequest = (id: string, version: number, approved: boolean, reason?: string) =>
-  post(requestPath + '/' + encodeURIComponent(id) + '/decision', { version, approved, reason })
-export const reassignTicket = (id: string, version: number, targetId: string, reason: string) =>
-  post(reassignPath + '/' + encodeURIComponent(id), { version, targetId, reason })
+export const decideRequest = (
+  id: string,
+  version: number,
+  approved: boolean,
+  reason?: string,
+  confirmedLoad?: DispatchLoad,
+) => post(requestPath + '/' + encodeURIComponent(id) + '/decision', { version, approved, reason, confirmedLoad })
+export const reassignTicket = (
+  id: string,
+  version: number,
+  targetId: string,
+  reason: string,
+  confirmedLoad?: DispatchLoad,
+) => post(reassignPath + '/' + encodeURIComponent(id), { version, targetId, reason, confirmedLoad })
 export const workerAssignment = (id: string, signal?: AbortSignal) =>
   get<TaskAssignment>(workerPath(id) + '/assignment', undefined, signal)
 export const requestAssignment = (id: string, version: number, type: RequestType, targetId: string, reason: string) =>

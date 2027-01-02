@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { Icon } from '@iconify/vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { importProgress, importRows, type ImportRow, type Job } from '@/api/users'
@@ -161,7 +162,10 @@ onUnmounted(() => {
             <td>{{ row.code ? reasons[row.code] || '请核对该行数据' : row.employeeNo || '—' }}</td>
           </tr>
           <tr v-if="loadingRows || (!rows.length && !rowsError)">
-            <td colspan="3">{{ loadingRows ? '正在加载逐行结果…' : '暂无记录' }}</td>
+            <td colspan="3">
+              <AppSkeleton v-if="loadingRows" variant="table" :columns="3" :rows="3" label="正在加载逐行结果…" />
+              <span v-else>暂无记录</span>
+            </td>
           </tr>
         </tbody>
       </table>

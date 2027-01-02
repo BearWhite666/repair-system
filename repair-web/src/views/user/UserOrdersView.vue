@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
+import AppCollapse from '@/components/AppCollapse.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { registerEmergency, simulation, uploadEmergencyPhoto } from '@/api/emergencies'
 import { getEmergencyCapability } from '@/api/productionEmergencies'
@@ -29,7 +31,7 @@ import { useNotificationStore, type NoticeOpenTarget } from '@/stores/notificati
 import OrderRow from './OrderRow.vue'
 import TicketReviewRecord from '@/components/TicketReviewRecord.vue'
 import { useTicketReview } from '@/composables/useTicketReview'
-import { submitTicketReview } from '@/api/ticketReviews'
+import { getTicketReview, submitTicketReview } from '@/api/ticketReviews'
 import TicketInformation from '@/components/TicketInformation.vue'
 import TicketTimeline from '@/components/TicketTimeline.vue'
 import TicketRepairProgress from '@/components/TicketRepairProgress.vue'
@@ -44,9 +46,23 @@ const route = useRoute(),
   router = useRouter()
 const profile = useProfileStore()
 const listName = computed(() => userOrderRoute(!!props.history))
-const listQuery = computed(() => ({ ...route.query, chat: undefined }))
+const listQuery = computed(() => ({ ...route.query, chat: undefined, review: undefined }))
 const media = window.matchMedia('(min-width:901px)')
 const wide = ref(media.matches)
+const phoneMedia = window.matchMedia('(max-width: 820px)')
+const phone = ref(phoneMedia.matches)
+const timelineExpanded = ref(false)
+watch(
+  () => route.params.id,
+  () => {
+    timelineExpanded.value = false
+  },
+)
+const syncPhone = () => {
+  phone.value = phoneMedia.matches
+}
+phoneMedia.addEventListener('change', syncPhone)
+onUnmounted(() => phoneMedia.removeEventListener('change', syncPhone))
 function resize() {
   wide.value = media.matches
 }
@@ -68,6 +84,28 @@ const date = computed(() => String(route.query.date || ''))
 const page = computed(() => Number(route.query.page || 1))
 const filtered = computed(() => !!(status.value || category.value || date.value || page.value !== 1))
 const data = ref<Page>()
+const historyReviewable = ref<string[]>([])
+watch(
+  [data, phone, () => props.history],
+  ([loaded, mobile, history], _, cleanup) => {
+    historyReviewable.value = []
+    if (!loaded || !mobile || !history) return
+    const controller = new AbortController()
+    cleanup(() => controller.abort())
+    // Only the server may grant late-review eligibility after the 72-hour window.
+    void Promise.allSettled(
+      loaded.result.items
+        .filter((row) => row.status === 'COMPLETED')
+        .map(async (row) => {
+          const value = await getTicketReview(row.id, controller.signal)
+          if (!controller.signal.aborted && value.canReview && !value.review)
+            historyReviewable.value = [...historyReviewable.value, row.id]
+        }),
+    )
+  },
+  { immediate: true },
+)
+
 const failed = ref(false)
 const reviewFilterUnavailable = ref(false)
 const retry = ref(0)
@@ -299,6 +337,13 @@ const reviewReason = ref('')
 const stars = ref(0)
 const ratingComment = ref('')
 const ratingReady = computed(() => availability.value?.canReview === true)
+watch([ratingReady, () => route.query.review, detail], ([eligible, requested, row]) => {
+  if (requested !== '1' || !eligible || !row || row.status !== 'COMPLETED') return
+  openReview('rate')
+  const query = { ...route.query, review: undefined }
+  void router.replace({ query })
+})
+
 const ratingDisabled = computed(() =>
   reviewAction.value === 'rate'
     ? !ratingReady.value || !stars.value
@@ -636,15 +681,15 @@ async function escalate() {
 }
 </script>
 <template>
-  <main :class="history ? 'min-w-0' : 'mx-auto w-[92%] max-w-[1080px] py-6'">
+  <main class="mobile-orders" :class="history ? 'min-w-0' : 'mx-auto w-[92%] max-w-[1080px] py-6'">
     <RouterLink
       v-if="history && !id"
       :to="{ name: 'user-me' }"
-      class="mb-3 flex min-h-touch w-fit items-center gap-2 text-body-sm text-link min-[821px]:hidden"
+      class="mobile-history-back mb-3 flex min-h-touch w-fit items-center gap-2 text-body-sm text-link min-[821px]:hidden"
     >
-      <Icon icon="ph:arrow-left" aria-hidden="true" />返回个人中心
+      <Icon icon="ph:arrow-left" aria-hidden="true" /><span class="sr-only">返回个人中心</span>
     </RouterLink>
-    <div v-if="wide || !id" class="mb-5 flex items-start justify-between">
+    <div v-if="wide || !id" class="mobile-orders-heading mb-5 flex items-start justify-between">
       <h1 class="font-semibold" :class="history ? 'text-title md:text-display' : 'text-display'">
         {{ history ? '历史工单' : '我的工单' }}
       </h1>
@@ -657,10 +702,13 @@ async function escalate() {
     </div>
     <RouterLink
       v-else-if="!chatOpen"
-      class="mb-4 flex items-center gap-1 text-link"
+      class="mobile-order-detail-back mb-4 flex items-center gap-1 text-link"
       :to="{ name: listName, params: { id: undefined }, query: listQuery }"
       replace
-      ><Icon class="rotate-180" icon="ph:caret-right" />{{ history ? '返回历史工单' : '返回我的工单' }}</RouterLink
+      ><Icon class="rotate-180" icon="ph:caret-right" /><span class="mobile-detail-back-label">{{
+        history ? '返回历史工单' : '返回我的工单'
+      }}</span
+      ><strong class="mobile-detail-page-title hidden">工单详情</strong></RouterLink
     >
     <p v-if="history && !profile.supported" role="status" class="rounded-table border border-line bg-surface p-4">
       当前版本暂未开放历史工单。
@@ -672,10 +720,11 @@ async function escalate() {
     >
       <section
         v-show="wide || !id"
-        class="min-w-0 overflow-hidden rounded-xl border border-line bg-surface shadow-card"
+        class="mobile-order-list min-w-0 overflow-hidden rounded-xl border border-line bg-surface shadow-card"
       >
         <div class="px-3 pt-3 md:px-5 md:pt-4">
           <div
+            v-sliding-selection="'orders'"
             class="order-status-tabs"
             :class="{ 'order-status-tabs-compact': tabs.length === 4 }"
             role="group"
@@ -692,7 +741,7 @@ async function escalate() {
             </button>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 px-3 py-3 md:px-5">
+        <div class="mobile-order-filters flex flex-wrap items-center gap-2 px-3 py-3 md:px-5">
           <div class="flex min-w-0 flex-1 items-center">
             <el-select
               aria-label="故障分类"
@@ -703,7 +752,7 @@ async function escalate() {
               ><el-option v-for="cat in data?.categories" :key="cat.id" :value="cat.id" :label="cat.name"
             /></el-select>
           </div>
-          <div class="flex min-w-0 flex-1 items-center">
+          <div class="mobile-order-date flex min-w-0 flex-1 items-center">
             <el-config-provider :locale="zhCn">
               <el-date-picker
                 style="width: 100%"
@@ -716,6 +765,7 @@ async function escalate() {
                 @update:model-value="change('date', typeof $event === 'string' ? $event : undefined)"
               />
             </el-config-provider>
+            <Icon icon="ph:caret-down" class="mobile-date-chevron hidden" aria-hidden="true" />
           </div>
           <span v-if="data" aria-live="polite" class="text-caption text-ink-caption max-[480px]:basis-full"
             >共 {{ data.result.total }} 条</span
@@ -732,7 +782,7 @@ async function escalate() {
             >清空筛选</RouterLink
           >
         </AdminEmptyState>
-        <el-skeleton v-else-if="!data" class="p-6" animated :rows="6" />
+        <AppSkeleton v-else-if="!data" variant="list" :rows="6" label="正在加载工单…" />
         <template v-else-if="data.result.items.length">
           <OrderRow
             v-for="row in data.result.items"
@@ -741,8 +791,13 @@ async function escalate() {
             :destination="{ name: listName, params: { id: row.id }, query: listQuery }"
             :selected="wide && row.id === id"
             :chat-unread="chat.unreadFor(row.id)"
+            :can-review="historyReviewable.includes(row.id)"
+            :history="history"
           />
-          <div class="flex items-center justify-center gap-4 border-t border-line py-4 text-body-sm text-ink-caption">
+          <div
+            class="flex items-center justify-center gap-4 border-t border-line py-4 text-body-sm text-ink-caption"
+            :class="{ 'mobile-pagination-complete': data.result.total <= data.result.size }"
+          >
             <template v-if="data.result.total > data.result.size">
               <el-button :disabled="page === 1" @click="change('page', String(page - 1))">上一页</el-button>
               {{ page }} / {{ Math.ceil(data.result.total / data.result.size) }}
@@ -782,7 +837,7 @@ async function escalate() {
         ref="panel"
         tabindex="-1"
         aria-label="工单详情"
-        class="min-w-0 break-words rounded-xl border border-line bg-surface p-4 shadow-card outline-none md:p-6"
+        class="mobile-user-order-detail min-w-0 break-words rounded-xl border border-line bg-surface p-4 shadow-card outline-none md:p-6"
       >
         <AdminEmptyState v-if="error" error icon="ph:cloud-slash" :title="error">
           <el-button round @click="reload++">重试</el-button>
@@ -793,151 +848,194 @@ async function escalate() {
             >返回列表</RouterLink
           >
         </AdminEmptyState>
-        <el-skeleton v-else-if="!detail" animated :rows="8" />
+        <AppSkeleton v-else-if="!detail" variant="detail" :rows="6" label="正在加载工单详情…" />
         <TicketChatPanel
           v-else-if="chatOpen"
           :key="detail.id"
           :ticket-id="detail.id"
           :title="titleOf(detail)"
           :person="detail.assigneeName"
+          :location="[detail.building, detail.room].filter(Boolean).join(' · ')"
+          :category="detail.categoryName"
+          :mobile="phone"
           role="reporter"
           @back="closeChat"
           @loaded="loadedChat"
         />
         <template v-else>
-          <div class="flex items-start justify-between gap-3">
-            <h2 class="min-w-0 text-title font-semibold">{{ titleOf(detail) }}</h2>
-            <el-tag disable-transitions round :type="tagType(reporterOrderStatus(detail))">{{
-              labels[reporterOrderStatus(detail)] || detail.status
-            }}</el-tag>
-          </div>
-          <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3">
-            <p class="min-w-0 break-all text-caption text-ink-caption">
-              <span class="max-[359px]:sr-only">工单号 </span>{{ detail.ticketNo }}
-            </p>
-            <el-button
-              v-if="canReportEmergency"
-              link
-              class="min-h-11 shrink-0 sm:min-h-8"
-              @click="emergencyOpen = true"
-            >
-              <span class="inline-flex items-center gap-1 text-body-sm font-medium text-danger-fg">
-                <Icon icon="ph:warning" class="size-4" aria-hidden="true" />
-                {{ feedback || detail.emergencyPhase ? '补充现场情况' : '报告紧急情况' }}
-              </span>
-            </el-button>
-          </div>
-          <p
-            v-if="canReportEmergency && (feedback || simulation)"
-            role="status"
-            class="mt-1 text-body-sm text-ink-secondary"
-          >
-            {{ feedback || '模拟演练 · 不会发送真实通知' }}
-          </p>
-          <p
-            v-if="!simulation && canReportEmergency && detail.emergencyPhase"
-            role="status"
-            class="mt-3 text-body-sm"
-            :class="detail.emergencyPhase === 'ALERT' ? 'text-danger-fg' : 'text-ink-secondary'"
-          >
-            {{ detail.emergencyPhase === 'ALERT' ? '险情仍未解除，继续关联本工单跟踪。' : '紧急情况仍待核查。' }}
-          </p>
-          <TicketInformation :detail="detail" class="mt-4" />
-          <section class="mt-6 border-t border-line pt-5" aria-labelledby="repair-progress-title">
-            <h3 id="repair-progress-title" class="mb-3 font-semibold">维修进度</h3>
-            <TicketRepairProgress :status="detail.status">
-              <div class="flex flex-wrap gap-x-3 gap-y-1 rounded-control bg-primary-subtle p-3 text-body-sm">
-                <span class="text-ink-secondary">当前状态</span>
-                <span class="font-semibold">{{ currentProgress.title }}</span>
-              </div>
-            </TicketRepairProgress>
-            <div class="mt-3 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 text-body-sm">
-              <span v-if="detail.status === 'COMPLETED' && currentProgress.title" class="font-semibold text-success-fg">
-                {{ currentProgress.title }}
-              </span>
-              <span class="break-words text-ink-secondary">
-                {{ detail.assigneeName ? '维修工 · ' + detail.assigneeName : currentProgress.description }}
-              </span>
-            </div>
-            <div
-              v-if="
-                detail.status === 'PENDING_CONFIRM' &&
-                (detail.repairCompletedAt || detail.canConfirm || detail.confirmationPaused || detail.confirmationDueAt)
-              "
-              class="mt-4"
-            >
-              <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-body-sm">
-                <template v-if="detail.repairCompletedAt">
-                  <dt class="text-ink-caption">维修完成时间</dt>
-                  <dd>
-                    <time :datetime="detail.repairCompletedAt">{{ reviewTime(detail.repairCompletedAt) }}</time>
-                  </dd>
-                </template>
-                <template v-if="!detail.confirmationPaused && detail.confirmationDueAt">
-                  <dt class="text-ink-caption">自动确认时间</dt>
-                  <dd>
-                    <time :datetime="detail.confirmationDueAt">{{ reviewTime(detail.confirmationDueAt) }}</time>
-                  </dd>
-                </template>
-              </dl>
-              <p
-                v-if="detail.confirmationPaused || Number.isFinite(confirmationDue)"
-                class="mt-3 flex items-start gap-2 rounded-control px-3 py-2 text-body-sm"
-                :class="
-                  detail.confirmationPaused || nearDeadline
-                    ? 'bg-warning-bg text-warning-fg'
-                    : 'bg-primary-subtle text-ink-secondary'
-                "
+          <div class="mobile-user-detail-content">
+            <div class="flex items-start justify-between gap-3">
+              <h2 class="min-w-0 text-title font-semibold">{{ titleOf(detail) }}</h2>
+              <el-tag
+                class="mobile-detail-status-repeat"
+                disable-transitions
+                round
+                :type="tagType(reporterOrderStatus(detail))"
+                >{{ labels[reporterOrderStatus(detail)] || detail.status }}</el-tag
               >
-                <Icon icon="ph:clock" class="h-4 w-4 shrink-0 self-center" aria-hidden="true" />
-                <span>{{ detail.confirmationPaused ? '险情尚未解除，自动确认已暂停' : countdown }}</span>
-              </p>
-              <div v-if="detail.canConfirm" class="mt-3 flex flex-wrap gap-2">
-                <el-button
-                  class="!ml-0 max-md:min-h-[var(--bx-size-touch)]"
-                  type="primary"
-                  :disabled="reviewSubmitting"
-                  @click="openReview('confirm')"
-                >
-                  确认完成
-                </el-button>
-                <el-button
-                  class="!ml-0 max-md:min-h-[var(--bx-size-touch)]"
-                  :disabled="reviewSubmitting"
-                  @click="openReview('rework')"
-                >
-                  维修未解决
-                </el-button>
-              </div>
             </div>
-            <p v-if="detail.status === 'COMPLETED' && detail.confirmedAt" class="mt-3 text-body-sm text-success-fg">
-              确认时间 <time :datetime="detail.confirmedAt">{{ reviewTime(detail.confirmedAt) }}</time>
-            </p>
-            <section v-if="detail.status === 'COMPLETED'" class="mt-4 border-t border-line pt-3" aria-label="维修评价">
-              <h4 class="mb-2 text-body-sm font-semibold">维修评价</h4>
-              <p v-if="ratingLoading" role="status" class="text-body-sm text-ink-caption">正在读取评价…</p>
-              <p v-else-if="ratingError" role="alert" class="text-body-sm">
-                {{ ratingError }} <el-button link type="primary" @click="reloadRating">重试</el-button>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3">
+              <p class="min-w-0 break-all text-caption text-ink-caption">
+                <span class="max-[359px]:sr-only">工单号 </span>{{ detail.ticketNo }}
               </p>
-              <TicketReviewRecord v-else-if="availability?.review" :review="availability.review" />
-              <template v-else-if="ratingReady">
-                <el-button :disabled="reviewSubmitting" @click="openReview('rate')">去评价</el-button>
-                <p v-if="detail.pendingReview" class="mt-2 text-body-sm text-ink-caption">
-                  评价后会归入历史。确认满 72 小时后也会自动归入历史，仍可补评。
+              <el-button
+                v-if="canReportEmergency"
+                link
+                class="min-h-11 shrink-0 sm:min-h-8"
+                @click="emergencyOpen = true"
+              >
+                <span class="inline-flex items-center gap-1 text-body-sm font-medium text-danger-fg">
+                  <Icon icon="ph:warning" class="size-4" aria-hidden="true" />
+                  {{ feedback || detail.emergencyPhase ? '补充现场情况' : '报告紧急情况' }}
+                </span>
+              </el-button>
+            </div>
+            <p
+              v-if="canReportEmergency && (feedback || simulation)"
+              role="status"
+              class="mt-1 text-body-sm text-ink-secondary"
+            >
+              {{ feedback || '模拟演练 · 不会发送真实通知' }}
+            </p>
+            <p
+              v-if="!simulation && canReportEmergency && detail.emergencyPhase"
+              role="status"
+              class="mt-3 text-body-sm"
+              :class="detail.emergencyPhase === 'ALERT' ? 'text-danger-fg' : 'text-ink-secondary'"
+            >
+              {{ detail.emergencyPhase === 'ALERT' ? '险情仍未解除，继续关联本工单跟踪。' : '紧急情况仍待核查。' }}
+            </p>
+            <TicketInformation :detail="detail" :compact="phone" class="mobile-user-detail-info mt-4" />
+          </div>
+          <section class="mobile-user-progress mt-6 border-t border-line pt-5" aria-labelledby="repair-progress-title">
+            <div class="mobile-user-progress-card">
+              <h3 id="repair-progress-title" class="mb-3 font-semibold">
+                <span class="mobile-progress-desktop">维修进度</span
+                ><span class="mobile-user-progress-status hidden">{{
+                  currentProgress.title || labels[detail.status]
+                }}</span>
+              </h3>
+              <TicketRepairProgress :status="detail.status">
+                <div class="flex flex-wrap gap-x-3 gap-y-1 rounded-control bg-primary-subtle p-3 text-body-sm">
+                  <span class="text-ink-secondary">当前状态</span>
+                  <span class="font-semibold">{{ currentProgress.title }}</span>
+                </div>
+              </TicketRepairProgress>
+            </div>
+            <div class="mobile-user-progress-related">
+              <div class="mt-3 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 text-body-sm">
+                <span
+                  v-if="detail.status === 'COMPLETED' && currentProgress.title"
+                  class="font-semibold text-success-fg"
+                >
+                  {{ currentProgress.title }}
+                </span>
+                <span class="break-words text-ink-secondary">
+                  {{ detail.assigneeName ? '维修工 · ' + detail.assigneeName : currentProgress.description }}
+                </span>
+              </div>
+              <div
+                v-if="
+                  detail.status === 'PENDING_CONFIRM' &&
+                  (detail.repairCompletedAt ||
+                    detail.canConfirm ||
+                    detail.confirmationPaused ||
+                    detail.confirmationDueAt)
+                "
+                class="mt-4"
+              >
+                <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-body-sm">
+                  <template v-if="detail.repairCompletedAt">
+                    <dt class="text-ink-caption">维修完成时间</dt>
+                    <dd>
+                      <time :datetime="detail.repairCompletedAt">{{ reviewTime(detail.repairCompletedAt) }}</time>
+                    </dd>
+                  </template>
+                  <template v-if="!detail.confirmationPaused && detail.confirmationDueAt">
+                    <dt class="text-ink-caption">自动确认时间</dt>
+                    <dd>
+                      <time :datetime="detail.confirmationDueAt">{{ reviewTime(detail.confirmationDueAt) }}</time>
+                    </dd>
+                  </template>
+                </dl>
+                <p
+                  v-if="detail.confirmationPaused || Number.isFinite(confirmationDue)"
+                  class="mt-3 flex items-start gap-2 rounded-control px-3 py-2 text-body-sm"
+                  :class="
+                    detail.confirmationPaused || nearDeadline
+                      ? 'bg-warning-bg text-warning-fg'
+                      : 'bg-primary-subtle text-ink-secondary'
+                  "
+                >
+                  <Icon icon="ph:clock" class="h-4 w-4 shrink-0 self-center" aria-hidden="true" />
+                  <span>{{ detail.confirmationPaused ? '险情尚未解除，自动确认已暂停' : countdown }}</span>
                 </p>
-              </template>
-              <p v-else class="text-body-sm text-ink-caption">{{ availability?.reason || '暂无评价' }}</p>
-            </section>
-            <TicketChatEntry
-              v-if="chat.enabled && detail.chatAvailable"
-              class="mt-4"
-              label="联系维修工"
-              :person="detail.assigneeName"
-              :unread="chat.unreadFor(detail.id)"
-              @open="openChat"
-            />
-            <h4 id="repair-history-title" class="mb-1 mt-4 text-body-sm font-semibold text-ink-secondary">处理记录</h4>
-            <TicketTimeline :events="events" labelled-by="repair-history-title" />
+                <div v-if="detail.canConfirm" class="mt-3 flex flex-wrap gap-2">
+                  <el-button
+                    class="!ml-0 max-md:min-h-[var(--bx-size-touch)]"
+                    type="primary"
+                    :disabled="reviewSubmitting"
+                    @click="openReview('confirm')"
+                  >
+                    确认完成
+                  </el-button>
+                  <el-button
+                    class="!ml-0 max-md:min-h-[var(--bx-size-touch)]"
+                    :disabled="reviewSubmitting"
+                    @click="openReview('rework')"
+                  >
+                    维修未解决
+                  </el-button>
+                </div>
+              </div>
+              <p v-if="detail.status === 'COMPLETED' && detail.confirmedAt" class="mt-3 text-body-sm text-success-fg">
+                确认时间 <time :datetime="detail.confirmedAt">{{ reviewTime(detail.confirmedAt) }}</time>
+              </p>
+              <section
+                v-if="detail.status === 'COMPLETED'"
+                class="mt-4 border-t border-line pt-3"
+                aria-label="维修评价"
+              >
+                <h4 class="mb-2 text-body-sm font-semibold">维修评价</h4>
+                <AppSkeleton v-if="ratingLoading" variant="text" :rows="2" label="正在读取评价…" />
+                <p v-else-if="ratingError" role="alert" class="text-body-sm">
+                  {{ ratingError }} <el-button link type="primary" @click="reloadRating">重试</el-button>
+                </p>
+                <TicketReviewRecord v-else-if="availability?.review" :review="availability.review" />
+                <template v-else-if="ratingReady">
+                  <el-button :disabled="reviewSubmitting" @click="openReview('rate')">去评价</el-button>
+                  <p v-if="detail.pendingReview" class="mt-2 text-body-sm text-ink-caption">
+                    评价后会归入历史。确认满 72 小时后也会自动归入历史，仍可补评。
+                  </p>
+                </template>
+                <p v-else class="text-body-sm text-ink-caption">{{ availability?.reason || '暂无评价' }}</p>
+              </section>
+              <TicketChatEntry
+                v-if="chat.enabled && detail.chatAvailable"
+                class="mt-4"
+                label="联系维修工"
+                :person="detail.assigneeName"
+                :unread="chat.unreadFor(detail.id)"
+                @open="openChat"
+              />
+              <h4
+                id="repair-history-title"
+                class="mobile-user-timeline-heading mb-1 mt-4 text-body-sm font-semibold text-ink-secondary"
+              >
+                <span class="mobile-timeline-desktop">处理记录</span>
+                <button
+                  class="mobile-timeline-toggle hidden"
+                  type="button"
+                  :aria-expanded="timelineExpanded"
+                  @click="timelineExpanded = !timelineExpanded"
+                >
+                  处理记录<Icon :icon="timelineExpanded ? 'ph:caret-down' : 'ph:caret-right'" aria-hidden="true" />
+                </button>
+              </h4>
+              <AppCollapse :open="!phone || timelineExpanded"
+                ><TicketTimeline :events="events" labelled-by="repair-history-title"
+              /></AppCollapse>
+            </div>
           </section>
         </template>
       </section>
@@ -1001,7 +1099,7 @@ async function escalate() {
       </div>
       <div v-else class="space-y-3">
         <p v-if="reviewAction === 'confirm'" class="text-body-sm">请确认故障已解决。确认后，这张工单将标记为已完成。</p>
-        <p v-if="ratingLoading" role="status" class="text-body-sm text-ink-caption">正在读取评价资格…</p>
+        <AppSkeleton v-if="ratingLoading" variant="text" :rows="2" label="正在读取评价资格…" />
         <p v-else-if="ratingError" role="alert" class="text-body-sm">
           {{ ratingError }} <el-button link type="primary" @click="reloadRating">重试</el-button>
         </p>
@@ -1174,6 +1272,10 @@ async function escalate() {
   color: var(--bx-color-link);
   box-shadow: var(--bx-shadow-sm);
   font-weight: var(--bx-font-semibold);
+}
+.order-status-tabs[data-sliding-ready] button[aria-pressed='true'] {
+  background: transparent;
+  box-shadow: none;
 }
 .order-status-tabs button:focus-visible {
   outline: 2px solid var(--bx-border-focus);

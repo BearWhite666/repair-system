@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import phone from '@iconify-icons/ph/phone'
 import cube from '@iconify-icons/ph/cube'
 import { Icon } from '@iconify/vue'
@@ -38,6 +39,7 @@ const exceptionOptions = [
   { value: 'all', label: '所有异常' },
   { value: 'rework', label: '返工' },
   { value: 'overdue', label: '超时' },
+  { value: 'overdue_all', label: '全部超时（含历史）' },
 ]
 const read = (key: string) => (typeof route.query[key] === 'string' ? route.query[key] : '') as string
 const activeTab = computed<Tab>(() =>
@@ -145,6 +147,9 @@ function chooseTab(tab: Tab) {
     page: undefined,
     bucket: tab === 'active' || tab === 'history' ? tab : undefined,
     exception: tab === 'exceptions' ? 'all' : undefined,
+    // 离开状态分组后不保留曾经点击的状态，避免历史与进行中互相抵消。
+    status: undefined,
+    metric: undefined,
   })
 }
 
@@ -154,6 +159,8 @@ function applyFilters() {
     page: undefined,
     keyword: search.value.trim() || undefined,
     categoryId: category.value || undefined,
+    categoryName: undefined,
+    metric: undefined,
     status: status.value || undefined,
     exception: activeTab.value === 'exceptions' ? exception.value : undefined,
   })
@@ -185,6 +192,24 @@ function clearFilters() {
 }
 
 async function loadDirectory() {
+  const legacyMetric = read('metric')
+  if (legacyMetric) {
+    const legacyStatuses: Record<string, string> = {
+      pending: 'NEEDS_DISPATCH',
+      processing: 'PROCESSING',
+      confirming: 'PENDING_CONFIRM',
+    }
+    const legacyStatus = legacyStatuses[legacyMetric]
+    if (legacyStatus || legacyMetric === 'overdue') {
+      void replaceQuery({
+        metric: undefined,
+        bucket: legacyStatus ? 'active' : undefined,
+        status: legacyStatus || undefined,
+        exception: legacyMetric === 'overdue' ? 'overdue_all' : undefined,
+      })
+      return
+    }
+  }
   directoryRequest?.abort()
   const request = new AbortController()
   directoryRequest = request
@@ -219,6 +244,13 @@ async function loadDirectory() {
       { value: '', label: '全部分类' },
       ...response.categories.map(({ id: value, name: label }) => ({ value, label })),
     ]
+    const categoryName = read('categoryName')
+    if (categoryName) {
+      const match = categoryOptions.value.find((option) => option.label === categoryName)
+      if (match?.value) {
+        void replaceQuery({ categoryId: match.value, categoryName: undefined })
+      }
+    }
   } catch (e) {
     if (!request.signal.aborted) error.value = (e as Error).message
   } finally {
@@ -346,7 +378,7 @@ onBeforeUnmount(() => {
         ><Icon :icon="phone" aria-hidden="true" />低分回访</el-button
       ></template
     ><template #segments>
-      <div class="segments task-directory-tabs" role="group" aria-label="工单目录分类">
+      <div v-sliding-selection class="segments task-directory-tabs" role="group" aria-label="工单目录分类">
         <button
           v-for="tab in tabs"
           :key="tab.value"
@@ -379,10 +411,17 @@ onBeforeUnmount(() => {
           :options="exceptionOptions"
           @change="applyFilters"
         />
+        <el-button
+          v-if="read('from') || read('to') || read('buildingCode') || read('workerId')"
+          text
+          @click="clearFilters"
+        >
+          重置筛选
+        </el-button>
       </form>
     </template>
     <template #table-status>
-      <p v-if="loading" class="p-6 text-center text-ink-caption" role="status">正在读取工单…</p>
+      <AppSkeleton v-if="loading" variant="table" :rows="4" label="正在读取工单…" :columns="7" framed />
       <AdminEmptyState v-else error icon="ph:cloud-slash" :title="error" class="p-4">
         <el-button round @click="loadDirectory">重试</el-button>
       </AdminEmptyState>
@@ -469,7 +508,7 @@ onBeforeUnmount(() => {
       @opened="focusDispatchEntry"
     >
       <template #header="{ titleId }"><h2 :id="titleId" class="text-title font-bold text-ink">工单详情</h2></template>
-      <p v-if="detailLoading" class="py-4 text-ink-caption" role="status">正在读取工单详情…</p>
+      <AppSkeleton v-if="detailLoading" variant="detail" :rows="4" label="正在读取工单详情…" />
       <AdminEmptyState v-else-if="detailError" error icon="ph:cloud-slash" :title="detailError">
         <el-button round @click="loadDetail">重试</el-button>
       </AdminEmptyState>
@@ -636,7 +675,7 @@ onBeforeUnmount(() => {
             <p v-else-if="detail.ticket.status === 'PENDING_CONFIRM'" class="text-body-sm text-ink-secondary">
               等待报修人确认
             </p>
-            <p v-if="ratingLoading" role="status" class="text-body-sm text-ink-caption">正在读取评价…</p>
+            <AppSkeleton v-if="ratingLoading" variant="text" :rows="2" label="正在读取评价…" />
             <p v-else-if="ratingError" role="alert" class="text-body-sm">
               {{ ratingError }} <el-button link type="primary" @click="reloadRating">重试</el-button>
             </p>

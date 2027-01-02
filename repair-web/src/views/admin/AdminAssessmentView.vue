@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import starFill from '@iconify-icons/ph/star-fill'
 import UserAvatar from '@/components/UserAvatar.vue'
@@ -154,7 +155,7 @@ onBeforeUnmount(() => {
       <AdminEmptyState v-if="error" icon="ph:warning-circle" :title="error"
         ><el-button @click="load()">重试</el-button></AdminEmptyState
       >
-      <p v-else role="status" class="py-4 text-ink-caption">正在读取考核数据…</p>
+      <AppSkeleton v-else variant="table" :rows="4" label="正在读取考核数据…" :columns="7" framed />
     </template>
     <template #table>
       <AdminEmptyState v-if="!rows.length" icon="ph:users" title="没有匹配的维修工" />

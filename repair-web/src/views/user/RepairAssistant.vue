@@ -315,10 +315,10 @@ function onEnter(event: KeyboardEvent) {
       class="panel flex flex-col overflow-hidden rounded-dialog border border-line bg-surface shadow-modal"
     >
       <header class="flex shrink-0 items-center gap-2 border-b border-line px-3 py-3 sm:gap-3 sm:px-4">
-        <img :src="pet" class="size-12 shrink-0 rounded-group bg-primary-subtle p-1" alt="" />
+        <img :src="pet" class="assistant-header-avatar size-12 shrink-0 rounded-group bg-primary-subtle p-1" alt="" />
         <div class="mr-auto min-w-0">
           <h2 class="whitespace-nowrap text-title font-semibold">维修小助手</h2>
-          <p class="text-body-sm text-ink-caption">校园报修</p>
+          <p class="assistant-header-subtitle text-body-sm text-ink-caption">校园报修</p>
         </div>
         <button
           type="button"
@@ -360,8 +360,10 @@ function onEnter(event: KeyboardEvent) {
         <p class="text-center text-caption text-ink-caption">{{ chatTime }}</p>
         <div class="flex items-start gap-2">
           <img :src="pet" class="mt-1 size-7 shrink-0 rounded-control bg-primary-subtle p-0.5" alt="" />
-          <div class="min-w-0 max-w-[88%] space-y-2">
-            <p class="w-fit rounded-group rounded-tl-sm bg-soft px-3 py-2.5 text-body text-ink-secondary">
+          <div class="assistant-reply-group min-w-0 max-w-[88%] space-y-2">
+            <p
+              class="assistant-reply-bubble w-fit rounded-group rounded-tl-sm bg-soft px-3 py-2.5 text-body text-ink-secondary"
+            >
               {{ welcome }}
             </p>
             <el-button v-if="!transcript.length" type="primary" round :loading="moving" @click="report">
@@ -392,8 +394,10 @@ function onEnter(event: KeyboardEvent) {
             class="flex items-start gap-2"
           >
             <img :src="pet" class="mt-1 size-7 shrink-0 rounded-control bg-primary-subtle p-0.5" alt="" />
-            <div class="min-w-0 max-w-[88%] space-y-2">
-              <div class="w-fit space-y-2 rounded-group rounded-tl-sm bg-soft px-3 py-2.5 text-body text-ink-secondary">
+            <div class="assistant-reply-group min-w-0 max-w-[88%] space-y-2">
+              <div
+                class="assistant-reply-bubble w-fit space-y-2 rounded-group rounded-tl-sm bg-soft px-3 py-2.5 text-body text-ink-secondary"
+              >
                 <p v-if="!turn.result && !turn.localReply" role="status" class="text-ink-caption">正在输入…</p>
                 <p
                   v-else
@@ -449,7 +453,7 @@ function onEnter(event: KeyboardEvent) {
         <p v-if="issue" role="alert" class="break-words text-body-sm text-danger-fg">{{ issue }}</p>
 
         <div
-          class="flex items-center gap-2 rounded-group border border-line bg-surface p-2 focus-within:border-primary"
+          class="assistant-compose flex items-center gap-2 rounded-group border border-line bg-surface p-2 focus-within:border-primary"
         >
           <button
             type="button"
@@ -499,12 +503,41 @@ function onEnter(event: KeyboardEvent) {
 
 @media (width <= 820px) {
   .assistant {
-    right: var(--bx-space-4);
-    bottom: calc(5rem + env(safe-area-inset-bottom));
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: var(--bx-z-modal);
   }
 
+  .assistant > button {
+    display: none;
+  }
+  .panel > header,
+  .panel > form {
+    background: var(--bx-color-surface);
+  }
+  .panel > [role='log'] {
+    background: var(--bx-color-row-hover);
+  }
+  .assistant-reply-bubble {
+    background: var(--bx-color-surface);
+    color: var(--bx-text-primary);
+  }
+  .panel > form {
+    padding-bottom: var(--bx-space-4);
+  }
+  .panel > header button,
+  .panel > form button {
+    min-width: var(--bx-size-touch);
+    min-height: var(--bx-size-touch);
+  }
   .panel {
-    height: min(720px, calc(100dvh - 6rem - env(safe-area-inset-bottom)));
+    height: 100dvh;
+    width: 100vw;
+    border: none;
+    border-radius: 0;
+    pointer-events: auto;
+    background: var(--bx-color-surface);
   }
 }
 </style>

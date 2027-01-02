@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import logo from '@/assets/logo.png'
+import logo from '@/assets/brand-logo.svg'
 
 const props = withDefaults(defineProps<{ brandSubtitle?: string; variant?: 'login' | 'change' }>(), {
   brandSubtitle: '让校园报修更简单',
@@ -23,7 +23,7 @@ const isLogin = computed(() => props.variant === 'login')
     >
       <div v-if="isLogin" class="campus-scene pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <div class="flex h-12 items-center gap-3 px-4 md:h-auto md:px-0" :class="{ 'mt-3 md:mt-0': isLogin }">
-        <img :src="logo" alt="" class="h-8 w-8 rounded-control shadow-card md:h-field md:w-field" />
+        <img :src="logo" data-brand-logo alt="" class="h-8 w-8 md:h-field md:w-field" />
         <p
           class="text-title-sm font-semibold"
           :class="isLogin ? 'md:text-title lg:text-display' : 'md:text-page-title lg:text-display lg:font-bold'"
