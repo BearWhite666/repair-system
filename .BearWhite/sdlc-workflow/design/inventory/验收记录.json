@@ -5,61 +5,16 @@
     {
       "page": "管理员·库存管理",
       "role": "ADMIN",
-      "action": "V20物料规格、库存台账、入出库、盘点、低库存及真实退库功能整体确认（未提供逐项操作明细）"
+      "action": "物料、库存流水及列表整体体验（本人整体确认，未提供逐项操作明细）"
     },
     {
       "page": "维修工·我的任务／完成维修",
       "role": "WORKER",
-      "action": "V20在完工时选填实际使用的备件及库存扣减功能整体确认；运行台账观察到同次完工的三条实领流水（未提供逐项操作明细）"
-    },
-    {
-      "page": "报修人·我的工单／历史工单详情",
-      "role": "REPORTER",
-      "action": "V20本人实际用料历史展示的整体功能确认（未提供逐项操作明细）"
-    },
-    {
-      "page": "管理员·工单详情",
-      "role": "ADMIN",
-      "action": "V20工单用料快照与库存流水追溯的整体确认（未提供逐项操作明细）"
-    },
-    {
-      "page": "维修工·任务详情与历史工单",
-      "role": "WORKER",
-      "action": "V20获授权工单用料历史的整体功能确认（未提供逐项操作明细）"
-    },
-    {
-      "page": "报修人·我的工单／历史工单",
-      "role": "REPORTER",
-      "action": "确认、评价及待评价三天归档这一交付功能整体确认"
-    },
-    {
-      "page": "管理员·工单管理／低分回访",
-      "role": "ADMIN",
-      "action": "补充说明实际入口及低分回访规则后，用户确认本功能验收（未提供逐项操作明细）"
-    },
-    {
-      "page": "管理员·调度安排／超时策略",
-      "role": "ADMIN",
-      "action": "V19维修超时提醒、默认关闭自动改派及已确认策略的整体功能确认（未提供逐项操作明细）"
-    },
-    {
-      "page": "管理员·工单管理／异常跟踪与工单详情",
-      "role": "ADMIN",
-      "action": "V19工单维修时限和处置摘要、异常入口的整体功能确认（未提供逐项操作明细）"
-    },
-    {
-      "page": "站内铃铛与查看工单",
-      "role": "ADMIN",
-      "action": "V19超时提醒、对应工单入口及通知合同的整体功能确认（未提供逐项操作明细）"
-    },
-    {
-      "page": "站内铃铛与查看任务",
-      "role": "WORKER",
-      "action": "V19在修任务超时通知与授权跳转的整体功能确认（未提供逐项操作明细）"
+      "action": "完工领用、照片、弹窗及滚动整体体验（本人整体确认，未提供逐项操作明细）"
     }
   ],
   "experience": {
-    "version": "V20-61e6d55180c5",
+    "version": "本地 V25 投递恢复版 2027-01-02 13:49，前端当前源码热更新；13:55 本人明确现有新版 UI 全部验收通过；14:02 纠正图标复核误选，确认刷新后体验正常。当前记录只代表界面整体体验，不代替独立业务测试或部署授权。",
     "sources": [
       {
         "path": "docs/pending-specs/InventoryMaterialPicker.md",
@@ -71,7 +26,7 @@
       },
       {
         "path": "docs/ui-assets.md",
-        "sha256": "0927cdc468464af5ba1adb4a79f0690725432d4f9074a3d043afdba75511e9da"
+        "sha256": "07fbc1543bfc1a77cb718d25c74882f7501c142728aaf395f5c5a52fa61adaba"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/common/dto/InventoryModels.java",
@@ -91,7 +46,7 @@
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/mapper/InventoryMapper.java",
-        "sha256": "88369a987650b5a3873ee6bfec73a34f59fdc93b502694cd6b5f6f6010ec7137"
+        "sha256": "11fe74d64374c59006e1eac48691b454ae6b27ceb09582a380e46ce15e97e06d"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/CompletionInventoryService.java",
@@ -99,7 +54,7 @@
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/InventoryService.java",
-        "sha256": "cf0c7491f84e5726b31b8fdd7723a025f4c22441ed81b617dd3eb7bbd419d539"
+        "sha256": "ceb40c2da803b8c327555bb249c31597a9275e54ad4a85b1aac7326b39f2af10"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
@@ -107,7 +62,7 @@
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/WorkerTaskCompletionService.java",
-        "sha256": "4b0595ebe82659a66b211801deeca2979d202e228494ac7cb2633cb4fc70ebfb"
+        "sha256": "4c55f0edf200127108adcd67efb6424163c3511ae64c52cdaaec07c46cc33b0e"
       },
       {
         "path": "repair-server/src/main/resources/db/migration/V20__inventory_usage.sql",
@@ -115,11 +70,11 @@
       },
       {
         "path": "repair-web/src/api/dispatch.ts",
-        "sha256": "5731250f4c655a1b259bdfc7e15db1b6169d6f14fc41daee45ea1430310de611"
+        "sha256": "c24b2dbe117eed2745d63059eb68e0185ef881f4130cae5d801fd8ee6451e15b"
       },
       {
         "path": "repair-web/src/api/inventory.ts",
-        "sha256": "e763599bff5ec861905c28264a3d021e4fd5bb881fecfdfea00ff0a12e8f7217"
+        "sha256": "f8f12cb86ab0ff05a2fe08aff100168061645ff4e73475d78aaa60b77c6e5c95"
       },
       {
         "path": "repair-web/src/api/progress.ts",
@@ -131,7 +86,7 @@
       },
       {
         "path": "repair-web/src/components/TicketTimeline.vue",
-        "sha256": "7fa7753cdaaf0dfc12ef7bfbf139a9194f773751e21849ec88c0be9d1b4fc1b3"
+        "sha256": "ad2010bfeb30d6e5370395b0dd6f979678033f93ff02c6a474e75f6451509266"
       },
       {
         "path": "repair-web/src/router/guard.ts",
@@ -139,50 +94,55 @@
       },
       {
         "path": "repair-web/src/router/index.ts",
-        "sha256": "30809a9e8bdef4c16e58e8a2d8bd0cbfa1a290424b2f1cc661a465739f9f433f"
+        "sha256": "cdbff9af5cd9615fbc2d3e139e69699b1dd2bf36aa0ce72d94833797c8485b32"
       },
       {
         "path": "repair-web/src/views/admin/AdminInventoryView.vue",
-        "sha256": "44dd9746ba062e9d1d6eb46aa69c0a222da461c24cb53ba349c7955dd753d4dc"
+        "sha256": "25dc8dc3bb436f466be70d778b8ebee2e984e8b2e3786407d5f128ade8a137b6"
       },
       {
         "path": "repair-web/src/views/admin/AdminLayout.vue",
-        "sha256": "61751d8284b06e2dd3565324ed9068b2443211ec6a19ff9154d5ac7f88381360"
+        "sha256": "d89f37c3db4d039f11fe9b8799c0bccfacb00353fe3712df65a02da62c8b40f0"
       },
       {
         "path": "repair-web/src/views/worker/WorkerTasksView.vue",
-        "sha256": "2cc1a5f8e9641753f6f5aa64fd6c54d66f324872b7c26594a3de17c4737a462b"
+        "sha256": "49fa0d9ec13527714d36a4a097d650c05c077764e20ffb9f51bb7e7a3f7351d4"
+      },
+      {
+        "path": "repair-web/src/components/AdminEmptyState.vue",
+        "sha256": "5b7fd35a8d0fc4612107aa25320e76b6ec6a856a49722e3d47dd550d1cb02d32"
+      },
+      {
+        "path": "docs/pending-specs/AdminEmptyState.md",
+        "sha256": "4a8c0e6fd33bd3a7878eb488cf962fbd12cd91742509e9b359a885975f69c242"
+      },
+      {
+        "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+        "sha256": "97fc23f9e4e9b55fe9e42a9080e92ca1013acbb43acd23d3f365b1a301ba0967"
+      },
+      {
+        "path": "docs/pending-specs/AdminDirectoryLayout.md",
+        "sha256": "944d09ed0e60612fd634cb2589b9ba31f161136a8ae0d4e9979cebddfab2f3aa"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/ui/design.md",
+        "sha256": "ad552cde343647d0887a313dd16760c8b92344a3ab5d1b9bc008c51f102a913f"
+      },
+      {
+        "path": "repair-web/src/styles/element-overrides.css",
+        "sha256": "224572d97ff0c9fc1a00bc6a0be92ae708bf3991b2735adf9fa1658e9081024c"
+      },
+      {
+        "path": "repair-web/src/icons.ts",
+        "sha256": "6b5f5dd7cd815236f5f2ee8e73769e078d916fbe38e218ff342a520fd2130b2b"
       }
     ]
   },
   "confirmation": {
     "decision": "accepted",
-    "quote": "确认验收",
-    "at": "2026-12-29T17:18:39+08:00",
-    "messageRef": "项目负责人 ChatGPT 对话 2026-12-29T17:18:39+08:00；原消息定位私下留存，SHA-256 aa510d4918fae5b8d334b1bbea4381769d19ebf20b4e22601927a95cd9162286"
+    "quote": "点错了（本人纠正上一条二选一误选；另一选项为“刷新后正常，验收通过”。此前原话：“现有新版 UI 全部验收通过”）",
+    "at": "2027-01-02T14:02:32+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T14:02:32+08:00；原消息定位私下留存，SHA-256 369388254a075745fd9d2fb26b207febd3d702ac4d835c9265f853348478316d"
   },
-  "unresolved": [],
-  "supersedes": [
-    {
-      "feature": "acceptance",
-      "receiptSha256": "dfa5b9820b182ee8a58604bd627201ca2b13ac7e7476bad18696af783dfef20f",
-      "sources": [
-        "docs/ui-assets.md",
-        "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
-        "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
-        "repair-web/src/api/progress.ts"
-      ]
-    },
-    {
-      "feature": "sla",
-      "receiptSha256": "828daaf28196291c2906c89db0669f1c3857b96d4090cf2a472e0cd4bc24e61c",
-      "sources": [
-        "docs/ui-assets.md",
-        "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
-        "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
-        "repair-web/src/api/dispatch.ts",
-        "repair-web/src/components/TicketTimeline.vue"
-      ]
-    }
-  ]
+  "unresolved": []
 }

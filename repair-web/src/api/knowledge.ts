@@ -40,12 +40,16 @@ export interface ReportSuggestion {
   description?: string
 }
 export interface FaqDetail extends FaqItem {
+  answer?: string | null
   source: string
   selfHelpAllowed: boolean
   steps: { actionId: string; version: number; title: string; instruction: string }[]
   notice: string | null
   reportSuggestion: ReportSuggestion
   feedbackContext: string
+}
+export function faqRiskNotice(notice?: string | null) {
+  return notice === '暂无解决说明，可直接报修。' ? '' : (notice ?? '')
 }
 export interface SearchRequest {
   categoryId?: string
@@ -75,19 +79,23 @@ export interface ActionRef {
   actionId: string
   version: number
 }
+export type FaqStep = { kind: 'INLINE'; template: ActionTemplate } | ({ kind: 'LEGACY' } & ActionRef)
+
 export interface DraftInput {
+  answer?: string | null
   title: string
   primaryCategoryId: string
-  categoryIds: string[]
+  categoryIds?: string[]
   sortOrder: number
   keywords: string[]
-  actions: ActionRef[]
+  actions?: ActionRef[]
+  steps?: FaqStep[]
   sourceReference: string
   verificationNote: string
   actionTemplate?: ActionTemplate
   actionRisk?: ActionRisk
-  tools: string[]
-  userDoable: boolean
+  tools?: string[]
+  userDoable?: boolean
   approved: boolean
 }
 export interface KbItem {
@@ -103,6 +111,7 @@ export interface KbItem {
   updatedAt: string
 }
 export interface KbVersion extends DraftInput {
+  actions: ActionRef[]
   version: number
   createdAt: string
   publishedAt: string | null

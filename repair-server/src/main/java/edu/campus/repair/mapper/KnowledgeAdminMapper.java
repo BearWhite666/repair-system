@@ -2,6 +2,7 @@ package edu.campus.repair.mapper;
 
 import edu.campus.repair.entity.KnowledgeRows.Entry;
 import edu.campus.repair.entity.KnowledgeRows.Reference;
+import edu.campus.repair.entity.KnowledgeRows.SnapshotStep;
 import edu.campus.repair.entity.KnowledgeRows.Version;
 import java.time.Instant;
 import java.util.List;
@@ -148,7 +149,13 @@ public class KnowledgeAdminMapper {
     /** FAQ 步骤以绑定顺序读取。 */
     public List<Reference> references(long id, int version) {
         return base("SELECT action_id,action_version FROM kb_version_action WHERE entry_id=:id AND version=:version"
-                + " ORDER BY step_order", id, version).query(Reference.class).list();
+                + " AND action_id IS NOT NULL ORDER BY step_order", id, version).query(Reference.class).list();
+    }
+
+    /** 完整有序快照，内联不作为引用。 */
+    public List<SnapshotStep> steps(long id, int version) {
+        return base("SELECT action_id,action_version,inline_template FROM kb_version_action WHERE entry_id=:id AND version=:version"
+                + " ORDER BY step_order", id, version).query(SnapshotStep.class).list();
     }
 
     /** 管理关键词去重且不混入原始用户查询文本。 */
@@ -158,20 +165,21 @@ public class KnowledgeAdminMapper {
     }
 
     /** 新增只读快照及其子记录，失败与入口指针一起回滚。 */
-    public void addVersion(Version v, List<Long> categories, List<String> terms, List<Reference> actions) {
+    public void addVersion(Version v, List<Long> categories, List<String> terms, List<SnapshotStep> actions) {
         base("""
                 INSERT INTO kb_entry_version(entry_id,version,title,normalized_title,primary_category_id,
                     sort_order,source_reference,verification_note,action_template,action_risk,tools_used,user_doable,
-                    approved,author_id,created_at,published_at)
+                    approved,author_id,created_at,published_at,answer_text)
                 VALUES(:id,:version,:title,:normal,:category,:sort,:source,:verification,:template,:risk,:tools,:doable,
-                    :approved,:author,:created,:published)
+                    :approved,:author,:created,:published,:answer)
                 """, v.entryId(), v.version()).param("title", v.title()).param("normal", v.normalizedTitle())
                 .param("category", v.primaryCategoryId()).param("sort", v.sortOrder())
                 .param("source", v.sourceReference()).param("verification", v.verificationNote())
                 .param("template", v.actionTemplate()).param("risk", v.actionRisk()).param("tools", v.toolsUsed())
                 .param("doable", v.userDoable()).param("approved", v.approved()).param("author", v.authorId())
                 .param("created", KnowledgeRowMappers.utc(v.createdAt()))
-                .param("published", v.publishedAt() == null ? null : KnowledgeRowMappers.utc(v.publishedAt())).update();
+                .param("published", v.publishedAt() == null ? null : KnowledgeRowMappers.utc(v.publishedAt()))
+                .param("answer", v.answer()).update();
         for (long category : categories) {
             base("INSERT INTO kb_version_category(entry_id,version,category_id) VALUES(:id,:version,:category)",
                     v.entryId(), v.version()).param("category", category).update();
@@ -181,12 +189,12 @@ public class KnowledgeAdminMapper {
                     v.entryId(), v.version()).param("term", term).update();
         }
         for (int idx = 0; idx < actions.size(); idx++) {
-            Reference action = actions.get(idx);
+            SnapshotStep action = actions.get(idx);
             base("""
-                    INSERT INTO kb_version_action(entry_id,version,step_order,action_id,action_version)
-                    VALUES(:id,:version,:step,:action,:actionVersion)
+                    INSERT INTO kb_version_action(entry_id,version,step_order,action_id,action_version,inline_template)
+                    VALUES(:id,:version,:step,:action,:actionVersion,:inlineTemplate)
                     """, v.entryId(), v.version()).param("step", idx + 1).param("action", action.actionId())
-                    .param("actionVersion", action.actionVersion()).update();
+                    .param("actionVersion", action.actionVersion()).param("inlineTemplate", action.inlineTemplate()).update();
         }
     }
 

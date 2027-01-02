@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import DirectorySelect from '@/components/DirectorySelect.vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
 import trash from '@iconify-icons/ph/trash'
@@ -123,6 +124,8 @@ const rules: FormRules = {
 /** 显示服务端追踪编号或明确的本地编号。 */
 function errorText(error: unknown) {
   const e = error as ApiError
+  // 后端不可达没有服务端诊断编号，不为纯加载失败展示伪编号。
+  if (!e.traceId && e.code == null) return e.message || '服务暂不可用'
   return `${e.message || '操作失败'}（${e.traceId ? '编号 ' + e.traceId : '本地编号 ' + (e.code ?? 'NETWORK')}）`
 }
 
@@ -310,9 +313,9 @@ onMounted(load)
         ></el-input>
       </form>
       <div
-        v-if="loadError"
+        v-if="loadError && rows.length"
         role="alert"
-        class="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-line-danger bg-danger-bg p-4 text-body-sm text-danger-fg"
+        class="mb-2 flex flex-wrap items-center gap-2 text-body-sm text-ink-secondary"
       >
         <span>{{ rows.length ? '数据未刷新。' : '' }}{{ loadError }}</span>
         <el-button :loading="loading" @click="load">重试</el-button>
@@ -380,9 +383,15 @@ onMounted(load)
         <el-skeleton v-if="loading && !rows.length" animated class="p-6"
           ><template #template><el-skeleton-item v-for="n in 5" :key="n" variant="text" /></template
         ></el-skeleton>
-        <p v-else-if="!rows.length" class="py-8 text-center text-ink-caption">
-          {{ loadError ? '分类加载失败' : query || filter ? '没有匹配的分类' : '暂无分类' }}
-        </p>
+        <AdminEmptyState v-else-if="loadError" error icon="ph:cloud-slash" :title="loadError" class="p-4">
+          <el-button round :loading="loading" @click="load">重试</el-button>
+        </AdminEmptyState>
+        <AdminEmptyState
+          v-else-if="!rows.length"
+          icon="ph:folder-open"
+          :title="query || filter ? '没有匹配的分类' : '暂无分类'"
+          class="p-4"
+        />
       </section>
       <footer class="mt-4 flex flex-wrap items-center gap-2 text-body-sm text-ink-caption">
         <span class="mr-auto">共 {{ total }} 个分类</span>

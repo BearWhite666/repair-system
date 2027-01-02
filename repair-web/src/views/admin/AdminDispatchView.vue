@@ -535,7 +535,9 @@ onUnmounted(() => {
               >{{ rows.filter(urgent).length }} 单需处理</el-tag
             >
           </header>
-          <p v-if="error" role="alert" class="p-4">{{ error }} <el-button text @click="refresh()">重试</el-button></p>
+          <p v-if="error && rows.length" role="alert" class="p-3 text-body-sm text-ink-secondary">
+            {{ error }} <el-button text @click="refresh()">重试</el-button>
+          </p>
           <ul v-if="rows.length" class="divide-y divide-line" aria-label="待派工单">
             <li v-for="row in rows" :key="row.id">
               <button
@@ -563,8 +565,11 @@ onUnmounted(() => {
             </li>
           </ul>
           <p v-else-if="loading" role="status" class="p-8 text-center">正在读取工单…</p>
+          <AdminEmptyState v-else-if="error" error icon="ph:cloud-slash" :title="error" class="p-4">
+            <el-button round @click="refresh()">重试</el-button>
+          </AdminEmptyState>
           <AdminEmptyState
-            v-else-if="!error"
+            v-else
             class="p-4"
             icon="ph:tray"
             :title="reason || category ? '没有符合条件的工单' : '暂无待派单工单'"
@@ -678,11 +683,7 @@ onUnmounted(() => {
                   </ul>
                 </details>
               </template>
-              <div v-else class="space-y-2">
-                <h3 class="text-title font-semibold">暂无合适维修工</h3>
-                <p class="text-ink-secondary">工单仍为待处理。检查维修技能、在岗或负载，再重试自动派单。</p>
-                <RouterLink class="text-link" to="/admin/dispatch/workers">前往维修工配置</RouterLink>
-              </div>
+              <AdminEmptyState v-else icon="ph:users" title="暂无合适维修工" />
             </div>
             <footer
               v-if="!checking && !candidateError"
@@ -707,10 +708,15 @@ onUnmounted(() => {
           </template>
           <p v-else-if="loading" role="status" class="p-6 text-center text-ink-secondary">正在读取工单…</p>
           <p v-else-if="targetError" role="alert" class="p-6 text-center text-ink-secondary">{{ targetError }}</p>
-          <div v-else-if="error" class="space-y-2 p-6 text-center text-ink-secondary">
-            <p role="status">{{ mobileDetail ? error : '待派工单暂无法读取' }}</p>
-            <el-button v-if="mobileDetail" text @click="refresh()">重试</el-button>
-          </div>
+          <AdminEmptyState
+            v-else-if="error"
+            error
+            icon="ph:cloud-slash"
+            :title="mobileDetail ? error : '待派工单暂无法读取'"
+            class="p-4"
+          >
+            <el-button v-if="mobileDetail" round @click="refresh()">重试</el-button>
+          </AdminEmptyState>
           <AdminEmptyState
             v-else
             class="p-4"

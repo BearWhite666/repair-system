@@ -473,6 +473,57 @@ class ProductionEmergencyControllerTest {
                 .isEqualTo(before+1);
     }
 
+    /** 历史失败不被删除；只有同一接收人和通知类型的后续真实落箱才解除异常。 */
+    @Test
+    void notificationFailureClearsOnlyAfterMatchingLaterDelivery() throws Exception {
+        roster("07:00","09:00",201,202);
+        long id = submit("A","E1","待核查");
+        poller.runRoutes();
+        time.advance(121); poller.runDuty();
+        time.advance(181); poller.runDuty();
+        assertThat(state(id)).isEqualTo("UNCLAIMED");
+        delivery.runBatch();
+        assertNotificationFailure(id,false);
+        // 保留一个管理员真实历史失败；其他接收人已投递并不能替它解除。
+        db.update("""
+                UPDATE dispatch_event SET state='FAILED',attempts=4,failure_code='UNAVAILABLE'
+                WHERE emergency_case_id=? AND receiver_user_id=101 AND event_type='EMERGENCY_UNCLAIMED'
+                """,id);
+        assertNotificationFailure(id,true);
+        Timestamp later = Timestamp.from(time.instant().plusSeconds(1));
+        // 另一种通知已成功也不能覆盖无人接管提醒失败。
+        db.update("""
+                INSERT INTO dispatch_event(event_key,receiver_user_id,ticket_id,event_type,state,
+                  available_at,created_at,emergency_case_id)
+                VALUES ('test-unrelated-success',101,?,'EMERGENCY_SUPPLEMENT','DELIVERED',?,?,?)
+                """,ticket(id),later,later,id);
+        assertNotificationFailure(id,true);
+        time.advance(121); poller.runDuty();
+        // 新提醒已创建，但尚未真正送达：旧异常仍有效。
+        assertNotificationFailure(id,true);
+        delivery.runBatch();
+        assertNotificationFailure(id,false);
+        assertThat(db.queryForObject("""
+                SELECT COUNT(*) FROM dispatch_event WHERE emergency_case_id=? AND receiver_user_id=101
+                    AND state='FAILED' AND failure_code='UNAVAILABLE'
+                """,Integer.class,id)).isEqualTo(1);
+        time.advance(121); poller.runDuty();
+        db.update("""
+                UPDATE dispatch_event SET state='FAILED',attempts=4,failure_code='UNAVAILABLE'
+                WHERE emergency_case_id=? AND receiver_user_id=101 AND event_type='EMERGENCY_UNCLAIMED'
+                    AND state='READY'
+                """,id);
+        assertNotificationFailure(id,true);
+    }
+
+    /** 同时核对管理员列表与详情的当前投递异常投影。 */
+    private void assertNotificationFailure(long id, boolean expected) throws Exception {
+        mvc.perform(get(ADMIN).with(as(101,"ADMIN"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].notificationFailed").value(expected));
+        mvc.perform(get(ADMIN + "/{id}",id).with(as(101,"ADMIN"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.incident.notificationFailed").value(expected));
+    }
+
     /** 无人接管分支：主岗失效直转备岗，备岗超时后才到管理员提醒。 */
     @Test
     void unavailablePrimaryAndBackupTimeout() throws Exception {

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { validateHistoricToolSource, npmRuntimeProjection } from './ui-source-scope.mjs';
 
@@ -68,9 +69,10 @@ const designArchiveNames = ["auth","category","dispatch","notification","progres
 const designArchivePath = name => '.BearWhite/sdlc-workflow/build/archive/' + name + '/证据/UI验收.json';
 const readRepo = name => fs.readFileSync(new URL('../../../../' + name, import.meta.url));
 function designFixture(feature = 'auth') {
-  // Real approved inputs, no network or Git-history fetch required in the test job.
+  // 旧例外仅测试已冻结的原批准版本，现行规范允许经真实用户验收而变化，不能用它冒充旧例外输入。
   const manifest = JSON.parse(readRepo('.BearWhite/sdlc-workflow/ui/历史证据来源分类.json').toString('utf8'));
-  const reportPath = designArchivePath(feature), report = readRepo(reportPath), current = readRepo(design);
+  const reportPath = designArchivePath(feature), report = readRepo(reportPath);
+  const current = execFileSync('git', ['show', 'd5b96ffce5fb9211c9ec03ea9d51a39463df262e:' + design], {cwd: new URL('../../../../', import.meta.url)});
   const before = current.subarray(0, 20752), source = JSON.parse(report.toString('utf8')).sources.find(s => s.path === design);
   return { manifest, archived: true, reportPath, report, source, current, before,
     historical: (ref, revision) => ref !== design ? report : revision ? current.subarray(0, 85507) : before };
@@ -118,8 +120,8 @@ test('the appendix exception rejects active, unlisted or modified reports, forei
   assert.equal(validateHistoricToolSource({ ...f, historical: ref => ref === design ? Buffer.from('altered original') : f.report }), false);
 });
 
-test('V21 历史浏览器用例只接受来源和当前测试版本准确登记的两份文件', () => {
-  for (const file of ['repair-web/e2e/production-emergency.spec.ts', 'repair-web/e2e/notification.spec.ts']) {
+test('历史浏览器用例只接受来源和当前测试版本准确登记的三份文件', () => {
+  for (const file of ['repair-web/e2e/production-emergency.spec.ts', 'repair-web/e2e/notification.spec.ts', 'repair-web/e2e/report.spec.ts']) {
     const f = fixture(file, 'test-harness');
     assert.equal(validateHistoricToolSource(f), false);
     f.manifest.sources[file].currentSha256 = sha256(f.current);

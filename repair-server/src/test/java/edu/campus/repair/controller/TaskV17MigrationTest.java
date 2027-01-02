@@ -73,6 +73,70 @@ class TaskV17MigrationTest {
         verifyV19Migration(source, jdbc);
         verifyV20Migration(source, jdbc);
         verifyV21Migration(source, jdbc);
+        verifyKnowledgeMigration(source, jdbc);
+    }
+
+    /** V22 旧引用与 V23 内联步骤共存；不变更历史业务行。 */
+    private static void verifyKnowledgeMigration(DriverManagerDataSource source, JdbcTemplate jdbc) {
+        var before = Flyway.configure().dataSource(source).target("22").load();
+        assertThat(before.migrate().migrationsExecuted).isOne();
+        jdbc.update("""
+                INSERT INTO kb_entry(id,kind,lifecycle,revision,latest_version,active_version,primary_category_id,
+                    normalized_name,created_at,updated_at)
+                SELECT 8001,'ACTION','PUBLISHED',1,1,1,MIN(id),'legacy action','2026-01-03','2026-01-03' FROM category
+                """);
+        jdbc.update("""
+                INSERT INTO kb_entry(id,kind,lifecycle,revision,latest_version,active_version,primary_category_id,
+                    normalized_name,created_at,updated_at)
+                SELECT 8002,'FAQ','PUBLISHED',1,1,1,MIN(id),'legacy faq','2026-01-03','2026-01-03' FROM category
+                """);
+        jdbc.update("""
+                INSERT INTO kb_entry_version(entry_id,version,title,normalized_title,primary_category_id,
+                    source_reference,verification_note,author_id,created_at,published_at,approved)
+                SELECT id,1,normalized_name,normalized_name,primary_category_id,'fixture','fixture',601,
+                    '2026-01-03','2026-01-03',1 FROM kb_entry WHERE id IN (8001,8002)
+                """);
+        jdbc.update("INSERT INTO kb_version_action(entry_id,version,step_order,action_id,action_version) VALUES(8002,1,1,8001,1)");
+        String legacyProjection = "SELECT entry_id,version,step_order,action_id,action_version FROM kb_version_action ORDER BY step_order";
+        var previous = jdbc.queryForList(legacyProjection);
+        var oldEntries = jdbc.queryForList("SELECT * FROM kb_entry ORDER BY id");
+        var oldVersions = jdbc.queryForList("SELECT * FROM kb_entry_version ORDER BY entry_id,version");
+        var after = Flyway.configure().dataSource(source).target("23").load();
+        assertThat(after.migrate().migrationsExecuted).isOne();
+        assertThat(after.migrate().migrationsExecuted).isZero();
+        assertThat(jdbc.queryForList(legacyProjection)).isEqualTo(previous);
+        assertThat(jdbc.queryForList("SELECT * FROM kb_entry ORDER BY id")).isEqualTo(oldEntries);
+        assertThat(jdbc.queryForList("SELECT * FROM kb_entry_version ORDER BY entry_id,version")).isEqualTo(oldVersions);
+        assertThat(jdbc.queryForObject("""
+                SELECT COUNT(*) FROM information_schema.referential_constraints
+                WHERE constraint_schema=DATABASE() AND table_name='kb_version_action'
+                """, Integer.class)).isEqualTo(2);
+        String insert = "INSERT INTO kb_version_action(entry_id,version,step_order,action_id,action_version,inline_template)"
+                + " VALUES(8002,1,2,?,?,?)";
+        assertThatThrownBy(() -> jdbc.update(insert, null, null, null)).isInstanceOf(DataAccessException.class);
+        assertThatThrownBy(() -> jdbc.update(insert, 8001, null, null)).isInstanceOf(DataAccessException.class);
+        assertThatThrownBy(() -> jdbc.update(insert, 8001, 1, "OBSERVE_LOCATION")).isInstanceOf(DataAccessException.class);
+        assertThatThrownBy(() -> jdbc.update(insert, null, null, "unknown")).isInstanceOf(DataAccessException.class);
+        assertThatThrownBy(() -> jdbc.update(insert, null, null, "observe_location")).isInstanceOf(DataAccessException.class);
+        assertThatThrownBy(() -> jdbc.update(insert, 999999, 1, null)).isInstanceOf(DataAccessException.class);
+        assertThat(jdbc.update(insert, null, null, "OBSERVE_LOCATION")).isOne();
+        assertThat(jdbc.queryForList("SELECT inline_template FROM kb_version_action ORDER BY step_order", String.class))
+                .containsExactly(null, "OBSERVE_LOCATION");
+        var beforeV24 = jdbc.queryForList("SELECT * FROM kb_entry_version ORDER BY entry_id,version");
+        var beforeSteps = jdbc.queryForList("SELECT * FROM kb_version_action ORDER BY entry_id,version,step_order");
+        var v24 = Flyway.configure().dataSource(source).target("24").load();
+        assertThat(v24.migrate().migrationsExecuted).isOne();
+        assertThat(v24.migrate().migrationsExecuted).isZero();
+        var restoredRows = jdbc.queryForList("SELECT * FROM kb_entry_version ORDER BY entry_id,version");
+        assertThat(restoredRows).allSatisfy(row -> assertThat(row.remove("answer_text")).isNull());
+        assertThat(restoredRows).isEqualTo(beforeV24);
+        assertThat(jdbc.queryForList("SELECT * FROM kb_version_action ORDER BY entry_id,version,step_order"))
+                .isEqualTo(beforeSteps);
+        assertThat(jdbc.update("UPDATE kb_entry_version SET answer_text=? WHERE entry_id=8002 AND version=1",
+                "重新连接校园网。\n必要时直接报修。")).isOne();
+        assertThat(jdbc.queryForObject("SELECT answer_text FROM kb_entry_version WHERE entry_id=8002 AND version=1",
+                String.class)).isEqualTo("重新连接校园网。\n必要时直接报修。");
+
     }
 
     /** 在同一个 CI 隔离库继续升级 V18，保留 V17 验收后的真实结构和测试数据。 */

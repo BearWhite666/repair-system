@@ -12,13 +12,14 @@ import edu.campus.repair.common.dto.KnowledgeModels.IndexItem;
 import edu.campus.repair.common.dto.KnowledgeModels.Kind;
 import edu.campus.repair.common.dto.KnowledgeModels.StatGroup;
 import edu.campus.repair.common.dto.KnowledgeModels.Stats;
+import edu.campus.repair.common.dto.KnowledgeModels.StepInput;
 import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.common.response.PageResult;
 import edu.campus.repair.entity.KnowledgeRows.Entry;
 import edu.campus.repair.entity.KnowledgeRows.IndexJob;
-import edu.campus.repair.entity.KnowledgeRows.PublicAction;
 import edu.campus.repair.entity.KnowledgeRows.Reference;
+import edu.campus.repair.entity.KnowledgeRows.SnapshotStep;
 import edu.campus.repair.entity.KnowledgeRows.Version;
 import edu.campus.repair.mapper.KnowledgeAdminMapper;
 import edu.campus.repair.mapper.KnowledgeFeedbackMapper;
@@ -27,11 +28,9 @@ import edu.campus.repair.util.TraceIdUtil;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
@@ -48,8 +47,6 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Slf4j
 public class KnowledgeAdminService {
     private static final Set<String> STATES = Set.of("DRAFT", "PUBLISHED", "DISABLED");
-    private static final Set<String> TEMPLATES = Set.of("OBSERVE_LOCATION", "OBSERVE_VISIBLE_STATUS", "READ_VISIBLE_LABEL");
-    private static final Set<String> RISKS = Set.of("LOW", "PROFESSIONAL");
     private final KnowledgeAdminMapper mapper;
     private final KnowledgeIndexMapper index;
     private final KnowledgeFeedbackMapper feedback;
@@ -78,6 +75,13 @@ public class KnowledgeAdminService {
     public void requireAdmin(CurrentUser user) {
         if (user == null || !user.hasRole("ADMIN") || !user.hasPermission("KB_MANAGE")) {
             throw new BizException(BizCode.FORBIDDEN, "KB_FORBIDDEN", "无权管理知识库");
+        }
+    }
+
+    /** 旧动作仅可读取，禁止新增、修改、发布、停用、删除、重建和恢复。 */
+    private void requireFaqWrite(Kind kind) {
+        if (kind != Kind.FAQ) {
+            throw invalid("旧自查动作仅可读取历史，不再支持维护");
         }
     }
 
@@ -112,10 +116,9 @@ public class KnowledgeAdminService {
     /** 创建新的草稿和名称占位。 */
     public AdminDetail create(CurrentUser user, Kind kind, DraftRequest request) {
         return write(user, "KB_CREATE_DRAFT", resource(kind), null, () -> {
+            requireFaqWrite(kind);
             Input input = validate(kind, request);
             categories(input.categories());
-            lockedRefs(null, input.refs());
-            draftRefs(input.refs());
             reserve(kind, input.category(), input.normal(), 0);
             Instant now = clock.instant();
             long id = mapper.create(kind.name(), input.category(), input.normal(), input.sort(), now);
@@ -129,10 +132,10 @@ public class KnowledgeAdminService {
     /** 草稿仅追加快照，不改变原发布名、活跃指针与索引。 */
     public AdminDetail saveDraft(CurrentUser user, Kind kind, long id, DraftRequest request) {
         return write(user, "KB_UPDATE_DRAFT", resource(kind), id, () -> {
+            requireFaqWrite(kind);
             Input in = validate(kind, request);
             categories(in.categories());
-            Entry prior = checked(lockedRefs(id, in.refs()), kind, requireRevision(request.expectedRevision()));
-            draftRefs(in.refs());
+            Entry prior = checked(lockedRefs(id, List.of()), kind, requireRevision(request.expectedRevision()));
             reserve(kind, in.category(), in.normal(), id);
             Instant now = clock.instant();
             Version v = insert(in, id, prior.latestVersion() + 1, user.id(), now);
@@ -156,6 +159,7 @@ public class KnowledgeAdminService {
     /** 下线优先，不要求已停用分类恢复。 */
     public AdminDetail disable(CurrentUser user, Kind kind, long id, Integer expected) {
         return write(user, "KB_DISABLE", resource(kind), id, () -> {
+            requireFaqWrite(kind);
             Entry prior = checked(lockedRefs(id, List.of()), kind, requireRevision(expected));
             if (prior.activeVersion() == null) {
                 throw invalid("条目当前未发布");
@@ -172,6 +176,7 @@ public class KnowledgeAdminService {
     /** 只允许逻辑删除未公开、未引用的草稿。 */
     public void deleteDraft(CurrentUser user, Kind kind, long id, Integer expected) {
         write(user, "KB_DELETE_DRAFT", resource(kind), id, () -> {
+            requireFaqWrite(kind);
             Entry prior = checked(lockedRefs(id, List.of()), kind, requireRevision(expected));
             if (!"DRAFT".equals(prior.lifecycle()) || mapper.deletionProtected(id)) {
                 throw new BizException(BizCode.VALIDATION, "KB_IN_USE", "条目曾被使用，请停用而不是删除");
@@ -195,6 +200,7 @@ public class KnowledgeAdminService {
         return write(user, "KB_INDEX_REBUILD", "KB_INDEX", null, () -> {
             long id = id(entryId);
             Entry e = lockedRefs(id, List.of());
+            requireFaqWrite(Kind.valueOf(e.kind()));
             if (e.projectionRevision() == null) {
                 throw invalid("尚未发布，无索引目标");
             }
@@ -226,6 +232,7 @@ public class KnowledgeAdminService {
     private AdminDetail publishFrom(CurrentUser user, Kind kind, long id, Integer expected, Integer history, boolean restore) {
         String action = restore ? "KB_RESTORE" : "KB_PUBLISH";
         return write(user, action, resource(kind), id, () -> {
+            requireFaqWrite(kind);
             Entry observed = checked(load(kind, id), kind, requireRevision(expected));
             Integer source = restore ? history : observed.draftVersion();
             if (source == null || source <= 0) {
@@ -236,27 +243,21 @@ public class KnowledgeAdminService {
                 throw notFound();
             }
             List<Long> cats = mapper.categories(id, source);
-            List<Reference> refs = mapper.references(id, source);
-            TreeSet<Long> lockCats = new TreeSet<>(cats);
-            for (Reference ref : refs) {
-                lockCats.add(version(ref.actionId(), ref.actionVersion()).primaryCategoryId());
+            List<SnapshotStep> steps = mapper.steps(id, source);
+            if (!restore && !steps.isEmpty()) {
+                throw invalid("旧自查步骤已停用，请重新编辑草稿并填写解决说明");
             }
-            categories(List.copyOf(lockCats));
-            Entry prior = checked(lockedRefs(id, refs), kind, requireRevision(expected));
+            categories(cats);
+            Entry prior = checked(lockedRefs(id, List.of()), kind, requireRevision(expected));
             reserve(kind, old.primaryCategoryId(), old.normalizedTitle(), id);
             safety.authorizePublication(kind.name(), old);
-            if (kind == Kind.FAQ && !refs.isEmpty() && !safety.allowsSelfHelp(old.title())) {
-                throw safety.unsafe("明确险情仅允许直接报修提示");
-            }
-            for (Reference ref : refs) {
-                verifyRef(old, ref);
-            }
+            safety.authorizeAnswer(old.title(), old.answer(), restore);
             Instant now = clock.instant();
             Version v = new Version(id, prior.latestVersion() + 1, old.title(), old.normalizedTitle(),
                     old.primaryCategoryId(), old.sortOrder(), old.sourceReference(), old.verificationNote(),
                     old.actionTemplate(), old.actionRisk(), old.toolsUsed(), old.userDoable(), old.approved(),
-                    user.id(), now, now);
-            mapper.addVersion(v, cats, mapper.terms(id, source), refs);
+                    user.id(), now, now, old.answer());
+            mapper.addVersion(v, cats, mapper.terms(id, source), steps);
             affected(mapper.publish(prior, v, !restore, now));
             Entry current = load(kind, id);
             enqueue(current, "UPSERT", now);
@@ -279,28 +280,6 @@ public class KnowledgeAdminService {
         return target == null ? null : locked.stream().filter(e -> e.id() == target).findFirst().orElseThrow(this::notFound);
     }
 
-    /** 草稿仅引用存在并曾发布的动作版本。 */
-    private void draftRefs(List<Reference> refs) {
-        for (Reference ref : refs) {
-            load(Kind.ACTION, ref.actionId());
-            if (version(ref.actionId(), ref.actionVersion()).publishedAt() == null) {
-                throw invalid("草稿不能引用未发布动作");
-            }
-        }
-    }
-
-    /** 已下线、未批准或不适用于该分类的动作一律拒绝发布。 */
-    private void verifyRef(Version faq, Reference ref) {
-        Entry current = load(Kind.ACTION, ref.actionId());
-        Version action = version(ref.actionId(), ref.actionVersion());
-        if (!Objects.equals(current.activeVersion(), ref.actionVersion())
-                || !mapper.categories(action.entryId(), action.version()).contains(faq.primaryCategoryId())
-                || safety.step(new PublicAction(action.entryId(), action.version(), action.actionTemplate(), action.actionRisk(),
-                        action.toolsUsed(), action.userDoable(), action.approved())).isEmpty()) {
-            throw safety.unsafe("引用动作已变化或不允许自助");
-        }
-    }
-
     /** 标准化有限的版本字段，禁止自行提供步骤指令。 */
     private Input validate(Kind kind, DraftRequest r) {
         if (r == null) {
@@ -321,27 +300,27 @@ public class KnowledgeAdminService {
             throw invalid("排序或分类无效");
         }
         List<String> tools = words(r.tools(), 10, 40, false);
-        List<Reference> refs = references(r.actions());
+        List<SnapshotStep> steps = List.of();
+        if ((r.actions() != null && !r.actions().isEmpty()) || (r.steps() != null && !r.steps().isEmpty())) {
+            throw invalid("自查步骤已停用，请填写解决说明");
+        }
         String template = nullable(r.actionTemplate());
         String risk = nullable(r.actionRisk());
         boolean doable = Boolean.TRUE.equals(r.userDoable());
         if (kind == Kind.FAQ && (template != null || risk != null || !tools.isEmpty() || doable)) {
-            throw invalid("FAQ 只能引用审核动作");
-        }
-        if (kind == Kind.ACTION && (!refs.isEmpty() || (template != null && !TEMPLATES.contains(template))
-                || (risk != null && !RISKS.contains(risk)) || r.userDoable() == null)) {
-            throw invalid("动作类型、风险或自助权限不合法");
+            throw invalid("FAQ 不支持自查动作字段，请填写解决说明");
         }
         return new Input(title, normal, category, List.copyOf(cats), sort, words(r.keywords(), 20, 50, true),
-                refs, text(r.sourceReference(), 255), text(r.verificationNote(), 500), template, risk,
-                String.join("|", tools), doable, Boolean.TRUE.equals(r.approved()));
+                steps, text(r.sourceReference(), 255), text(r.verificationNote(), 500), template, risk,
+                String.join("|", tools), doable, Boolean.TRUE.equals(r.approved()),
+                nullable(text(r.answer() == null ? null : r.answer().replace("\r\n", "\n").replace('\r', '\n'), 2000)));
     }
 
     /** 追加整份草稿快照。 */
     private Version insert(Input in, long id, int number, long author, Instant now) {
         Version v = new Version(id, number, in.title(), in.normal(), in.category(), in.sort(), in.source(),
-                in.verification(), in.template(), in.risk(), in.tools(), in.doable(), in.approved(), author, now, null);
-        mapper.addVersion(v, in.categories(), in.words(), in.refs());
+                in.verification(), in.template(), in.risk(), in.tools(), in.doable(), in.approved(), author, now, null, in.answer());
+        mapper.addVersion(v, in.categories(), in.words(), in.steps());
         return v;
     }
 
@@ -476,7 +455,8 @@ public class KnowledgeAdminService {
                 mapper.references(id, ver).stream().map(r -> new ActionRef(Long.toString(r.actionId()), r.actionVersion())).toList(),
                 v.sourceReference(), v.verificationNote(), v.actionTemplate(), v.actionRisk(),
                 v.toolsUsed().isEmpty() ? List.of() : List.of(v.toolsUsed().split("\\|")),
-                v.userDoable(), v.approved(), v.createdAt(), v.publishedAt());
+                v.userDoable(), v.approved(), v.createdAt(), v.publishedAt(),
+                mapper.steps(id, ver).stream().map(this::stepView).toList(), v.answer());
     }
 
     /** 索引 DTO。 */
@@ -485,27 +465,10 @@ public class KnowledgeAdminService {
                 job.operation(), job.status(), job.attempts(), job.errorCode(), job.updatedAt());
     }
 
-    /** 引用顺序保留且不允许重复。 */
-    private List<Reference> references(List<ActionRef> refs) {
-        if (refs == null) {
-            return List.of();
-        }
-        if (refs.size() > 12) {
-            throw invalid("动作数量过多");
-        }
-        List<Reference> result = new ArrayList<>();
-        Set<Long> seen = new TreeSet<>();
-        for (ActionRef ref : refs) {
-            if (ref == null || ref.version() <= 0) {
-                throw invalid("引用版本无效");
-            }
-            long id = id(ref.actionId());
-            if (!seen.add(id)) {
-                throw invalid("不得重复引用动作");
-            }
-            result.add(new Reference(id, ref.version()));
-        }
-        return List.copyOf(result);
+    /** 只向旧客户端投影动作引用；完整步骤按快照顺序返回。 */
+    private StepInput stepView(SnapshotStep step) {
+        return step.inlineTemplate() != null ? new StepInput("INLINE", step.inlineTemplate(), null, null)
+                : new StepInput("LEGACY", null, Long.toString(step.actionId()), step.actionVersion());
     }
 
     /** 校验列表和文本字段。 */
@@ -593,7 +556,8 @@ public class KnowledgeAdminService {
 
     /** 标准化的草稿数据。 */
     private record Input(String title, String normal, long category, List<Long> categories, int sort,
-            List<String> words, List<Reference> refs, String source, String verification, String template,
-            String risk, String tools, boolean doable, boolean approved) {
+            List<String> words, List<SnapshotStep> steps, String source, String verification, String template,
+            String risk, String tools, boolean doable, boolean approved, String answer) {
+
     }
 }

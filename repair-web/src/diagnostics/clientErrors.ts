@@ -14,6 +14,23 @@ const recognized = new WeakSet<object>()
 /** 页面只消费错误编号及是否已送达，不接触异常对象。 */
 export const errorNotice = notices
 
+type BusinessErrorNotice = { title: string; detail: string }
+const businessNotices = shallowRef<BusinessErrorNotice>()
+export const businessErrorNotice = businessNotices
+
+/** 已知业务异常复用错误处理浮层；不伪造追踪号或上报为客户端崩溃。 */
+export function showBusinessErrorNotice(title: string, detail: string) {
+  const notice = { title, detail }
+  businessNotices.value = notice
+  return () => {
+    if (businessNotices.value === notice) businessNotices.value = undefined
+  }
+}
+
+export function dismissBusinessErrorNotice() {
+  businessNotices.value = undefined
+}
+
 /** 根据首段路由生成有限类别，绝不发送完整 URL、查询或编号。 */
 export function diagnosticRoute(pathname: string): RouteCode {
   const section = pathname.split('/')[1]

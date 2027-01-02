@@ -20,76 +20,69 @@ activityDiagram {
   arrow    { LineColor #000000; LineThickness 0.75 }
 }
 </style>
-title AI 故障诊断助手：业务流程图
+title AI 故障诊断助手：聊天与工单补全业务流程图
 
 start
-:FLW-assistant-business-01\n打开 AI 故障诊断助手;
-:FLW-assistant-business-02\n描述问题或上传故障照片;
-if (图片格式或大小不合规) then ([是])
-  :FLW-assistant-boundary-01\n提示重新上传，不进入诊断;
-  stop
+:FLW-assistant-business-01\n点击桌宠，打开聊天助手;
+repeat
+  :FLW-assistant-business-02\n发送文字和/或现场照片;
+  if (输入或照片不合规?) then ([是])
+    :FLW-assistant-boundary-01\n提示更正，保留输入与报修入口;
+  else ([否])
+    if (确有现实险情?) then ([是])
+      :FLW-assistant-boundary-02\n提示人工应急渠道，保留原报修确认;
+    else ([否])
+      :FLW-assistant-business-03\n单 Agent 选择关键词与真实 FAQ Tool\n必要时识图、最多两次检索/请求;
+      switch (本轮实际结果)
+      case (模型/视觉不可用)
+        :FLW-assistant-exception-01\n说明暂不可确认，保留现有图文信息;
+      case (FAQ 检索失败)
+        :FLW-assistant-exception-02\n提示知识不可用，不编造方法;
+      case (时限或工具预算耗尽)
+        :FLW-assistant-exception-03\n自然回复并保留可立即转单入口;
+      case (模型结构异常)
+        :FLW-assistant-exception-04\n降级为报修提示，保留当前草稿;
+      case (命中/未命中)
+        if (命中当前已发布 FAQ?) then ([是])
+          :FLW-assistant-business-04\n聊天中给出权威答案与来源;
+        else ([否])
+          :FLW-assistant-boundary-03\n无法确定原因，需维修工现场确认;
+        endif
+      endswitch
+    endif
+  endif
+  if (问题已解决或用户结束?) then ([是])
+    :FLW-assistant-boundary-05\n结束聊天，不创建工单;
+    stop
+  else ([否])
+  endif
+  :FLW-assistant-business-05\n回复下方始终保留提交工单入口;
+  if (用户选择提交工单?) then ([是])
+    break
+  else ([否])
+  endif
+  if (仍需补充且已追问少于两次?) then ([是])
+    :补充询问具体地点、现象或可选照片;
+  else ([否])
+    :FLW-assistant-boundary-04\n不再主动追问，已知信息可继续编辑;
+  endif
+repeat while (尚未点击提交工单且保持会话?) is ([继续/等待]) not ([已选择提交])
+:FLW-assistant-business-06\n立即交接真实草稿、输入文本与原图;
+if (草稿交接异常?) then ([是])
+  :FLW-assistant-exception-05\n提示并允许重试/直接原报修页面;
 else ([否])
 endif
-:FLW-assistant-business-03\n子流程：Agent 诊断循环\n模型自主追问 / 检索 FAQ / 看图 / 匹配动作库;
-if (检测到漏电/冒烟/燃气/爆管风险) then ([是])
-  :FLW-assistant-boundary-02\n不给 DIY 步骤，给安全提示与高优草稿;
-  stop
+:FLW-assistant-business-07\n原创建工单页核对后由本人提交;
+if (用户取消?) then ([是])
+  :FLW-assistant-boundary-06\n不创建工单或持久附件;
 else ([否])
-endif
-if (诊断置信度低于阈值) then ([是])
-  :FLW-assistant-boundary-03\n不给方案，展示 FAQ 候选与报修入口;
-  stop
-else ([否])
-endif
-
-switch (按实际异常或正常结果分支)
-case (视觉模型超时或不可用)
-  :FLW-assistant-exception-01\n子流程：降级\n前端提示视觉服务不可用；降级为文本 + FAQ 诊断，继续会话\n↳ 回到主流程;
-case (FAQ 检索失败)
-  :FLW-assistant-exception-02\n子流程：降级\n前端提示 FAQ 检索失败；降级为动作库诊断，继续会话但不引用 FAQ\n↳ 回到主流程;
-case (预算或时限耗尽)
-  :FLW-assistant-exception-03\n前端提示诊断超时；展示 FAQ 候选与报修入口;
-  stop
-case (无对应异常)
-endswitch
-:FLW-assistant-business-04\n输出诊断结果与用户可执行的自助方案;
-if (无白名单可执行动作) then ([是])
-  :FLW-assistant-boundary-04\n不编造步骤，生成报修草稿;
-  stop
-else ([否])
-endif
-
-if (模型输出非法或结构校验失败？) then ([是])
-  :FLW-assistant-exception-04\n前端提示模型输出异常；重试 1 次，仍失败转报修草稿;
-  stop
-else ([否])
-endif
-:FLW-assistant-business-05\n用户按方案操作;
-if (问题已解决) then ([是])
-  :FLW-assistant-boundary-05\n结束，不创建工单;
-  stop
-else ([否])
-endif
-:FLW-assistant-business-06\n未解决则生成报修草稿（摘要/分类/位置/优先级/照片）;
-
-if (报修草稿生成失败？) then ([是])
-  :FLW-assistant-exception-05\n前端提示草稿生成失败；打开空白表单，保留摘要与照片;
-  stop
-else ([否])
-endif
-:FLW-assistant-business-07\n跳转工单页，用户确认并提交;
-if (用户取消提交) then ([是])
-  :FLW-assistant-boundary-06\n保留草稿，不创建工单;
-  stop
-else ([否])
+  :原报修服务创建工单;
 endif
 stop
 
 legend bottom
   <b>REQ-assistant-01</b> · 需求规格 §3.3
-  开始：已登录用户进入 AI 故障诊断助手
-  结束：已解决或已提交报修
-  保留原节点 ID、边界处理及异常恢复；验收条件详见需求规格
+  用户随时选择提交；两次主动追问由程序限制。
   关联验收：AC-assistant-01、AC-assistant-02、AC-assistant-03、AC-assistant-04、AC-assistant-05、AC-assistant-06、AC-assistant-07、AC-assistant-08、AC-assistant-09
 endlegend
 

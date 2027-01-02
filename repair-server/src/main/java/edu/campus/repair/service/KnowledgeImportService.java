@@ -1,7 +1,9 @@
 package edu.campus.repair.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.campus.repair.common.dto.CurrentUser;
-import edu.campus.repair.common.dto.KnowledgeModels.ActionRef;
 import edu.campus.repair.common.dto.KnowledgeModels.AdminDetail;
 import edu.campus.repair.common.dto.KnowledgeModels.AdminVersion;
 import edu.campus.repair.common.dto.KnowledgeModels.DraftRequest;
@@ -28,31 +30,43 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class KnowledgeImportService {
-    private static final List<String> HEADER = List.of("id", "expectedRevision", "title", "primaryCategoryId", "categoryIds",
+    private static final List<String> LEGACY_HEADER = List.of("id", "expectedRevision", "title", "primaryCategoryId", "categoryIds",
             "sortOrder", "keywords", "actions", "sourceReference", "verificationNote", "actionTemplate", "actionRisk", "tools", "userDoable");
+    private static final List<String> HEADER = List.of("id", "expectedRevision", "title", "answer", "primaryCategoryId",
+            "sortOrder", "keywords", "sourceReference", "verificationNote");
     private static final int MAX_ROWS = 1000;
     private final KnowledgeAdminService admin;
+    private final ObjectMapper json;
 
     /** 支持统一 CSV 表头或单条具名字段 Markdown。 */
     public ImportResult importDrafts(CurrentUser actor, Kind kind, byte[] bytes, boolean markdown) {
         admin.requireAdmin(actor);
-        List<UserCsv.Record> rows = markdown ? markdown(bytes) : UserCsv.parse(bytes, HEADER, MAX_ROWS);
+        if (kind != Kind.FAQ) {
+            throw invalid("旧自查动作仅可读取历史，不再支持导入");
+        }
+        List<ImportRow> rows = markdown ? markdown(bytes) : csv(bytes);
         int saved = 0;
         List<ImportIssue> issues = new ArrayList<>();
-        for (UserCsv.Record row : rows) {
+        for (ImportRow row : rows) {
             try {
-                if (row.fields().size() != HEADER.size()) {
-                    throw invalid("列数不匹配");
+                if (row.error() != null) {
+                    throw invalid(row.error());
                 }
-                List<String> f = row.fields();
-                Integer revision = number(f.get(1));
-                DraftRequest draft = new DraftRequest(revision, f.get(2), f.get(3), parts(f.get(4)), number(f.get(5)),
-                        parts(f.get(6)), refs(f.get(7)), f.get(8), f.get(9), f.get(10), f.get(11),
-                        parts(f.get(12)), bool(f.get(13)), false);
-                if (f.get(0).isBlank()) {
+                Map<String, String> f = row.values();
+                if (!value(f, "actions").isBlank() || !value(f, "actionTemplate").isBlank()
+                        || !value(f, "actionRisk").isBlank() || !value(f, "tools").isBlank()
+                        || bool(value(f, "userDoable"))) {
+                    throw invalid("旧自查步骤已停用，请使用新版模板填写解决说明");
+                }
+                DraftRequest draft = new DraftRequest(number(value(f, "expectedRevision")), value(f, "title"),
+                        value(f, "primaryCategoryId"), parts(value(f, "categoryIds")), number(value(f, "sortOrder")),
+                        parts(value(f, "keywords")), null, value(f, "sourceReference"), value(f, "verificationNote"),
+                        null, null, List.of(), false, false, null, value(f, "answer"));
+                String id = value(f, "id");
+                if (id.isBlank()) {
                     admin.create(actor, kind, draft);
                 } else {
-                    admin.saveDraft(actor, kind, Long.parseLong(f.get(0)), draft);
+                    admin.saveDraft(actor, kind, Long.parseLong(id), draft);
                 }
                 saved++;
             } catch (BizException ex) {
@@ -74,7 +88,7 @@ public class KnowledgeImportService {
                 row(result, Arrays.asList(group.eventType(), group.categoryId(), group.topicCode(), group.count()));
             }
         } else {
-            row(result, HEADER);
+            row(result, kind == Kind.FAQ ? HEADER : LEGACY_HEADER);
             int page = 1;
             int exported = 0;
             while (exported < MAX_ROWS) {
@@ -93,11 +107,15 @@ public class KnowledgeImportService {
                         v = admin.versions(user, kind, Long.parseLong(item.id())).stream().findFirst().orElse(null);
                     }
                     if (v != null) {
-                        row(result, Arrays.asList(item.id(), item.revision(), v.title(), v.primaryCategoryId(),
-                                String.join("|", v.categoryIds()), v.sortOrder(), String.join("|", v.keywords()),
-                                String.join("|", v.actions().stream().map(a -> a.actionId() + ":" + a.version()).toList()),
-                                v.sourceReference(), v.verificationNote(), v.actionTemplate(), v.actionRisk(),
-                                String.join("|", v.tools()), v.userDoable()));
+                        if (kind == Kind.FAQ) {
+                            row(result, Arrays.asList(item.id(), item.revision(), v.title(), v.answer(), v.primaryCategoryId(),
+                                    v.sortOrder(), String.join("|", v.keywords()), v.sourceReference(), v.verificationNote()), true);
+                        } else {
+                            row(result, Arrays.asList(item.id(), item.revision(), v.title(), v.primaryCategoryId(),
+                                    String.join("|", v.categoryIds()), v.sortOrder(), String.join("|", v.keywords()),
+                                    "", v.sourceReference(), v.verificationNote(), v.actionTemplate(), v.actionRisk(),
+                                    String.join("|", v.tools()), v.userDoable()));
+                        }
                     }
                     exported++;
                 }
@@ -107,7 +125,7 @@ public class KnowledgeImportService {
     }
 
     /** Markdown 模板为具名键值，不解释 HTML、指令、代码块或外部引用。 */
-    private List<UserCsv.Record> markdown(byte[] bytes) {
+    private List<ImportRow> markdown(byte[] bytes) {
         if (bytes.length == 0 || bytes.length > UserCsv.MAX_BYTES) {
             throw invalid("文件大小无效");
         }
@@ -122,30 +140,71 @@ public class KnowledgeImportService {
                 }
                 int separator = line.indexOf(':');
                 String key = separator < 0 ? "" : line.substring(0, separator).strip();
-                if (!HEADER.contains(key) || values.putIfAbsent(key, line.substring(separator + 1).strip()) != null) {
+                if ((!HEADER.contains(key) && !LEGACY_HEADER.contains(key)) || values.containsKey(key)) {
                     throw invalid("Markdown 字段不符合模板");
                 }
+                String field = line.substring(separator + 1).strip();
+                if ("answer".equals(key) && field.startsWith("\"")) {
+                    field = json.readerFor(String.class).with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS).readValue(field);
+                }
+                values.put(key, field);
             }
-            return List.of(new UserCsv.Record(1, HEADER.stream().map(k -> values.getOrDefault(k, "")).toList()));
+            return List.of(new ImportRow(1, values, null));
         } catch (CharacterCodingException ex) {
             throw invalid("文件须为 UTF-8");
+        } catch (JsonProcessingException ex) {
+            throw invalid("Markdown 多行正文须为有效 JSON 字符串");
         }
     }
+
+    /** 新版 CSV 兼容旧14列表头，不静默丢弃旧步骤。 */
+    private List<ImportRow> csv(byte[] bytes) {
+        List<String> columns = HEADER;
+        List<UserCsv.Record> rows;
+        try {
+            rows = UserCsv.parse(bytes, HEADER, MAX_ROWS);
+        } catch (BizException ex) {
+            if (!"INVALID_HEADER".equals(ex.reason())) {
+                throw ex;
+            }
+            columns = LEGACY_HEADER;
+            rows = UserCsv.parse(bytes, LEGACY_HEADER, MAX_ROWS);
+        }
+        List<ImportRow> result = new ArrayList<>();
+        for (UserCsv.Record row : rows) {
+            if (row.fields().size() != columns.size()) {
+                result.add(new ImportRow(row.line(), Map.of(), "列数不匹配"));
+                continue;
+            }
+            Map<String, String> values = new HashMap<>();
+            for (int i = 0; i < columns.size(); i++) {
+                String cell = row.fields().get(i);
+                values.put(columns.get(i), columns == HEADER ? decodeCell(cell) : cell);
+            }
+            result.add(new ImportRow(row.line(), values, null));
+        }
+        return List.copyOf(result);
+    }
+
+    /** 兼容空字段；不将旧动作内容转换成正文。 */
+    private String value(Map<String, String> values, String key) {
+        return values.getOrDefault(key, "");
+    }
+
+    /** 新版导出保留公式防护，同时可逆保留正文中的真实引号或公式样字符。 */
+    private String decodeCell(String value) {
+        if (value.startsWith("'") && (value.substring(1).startsWith("'") || needsEscape(value.substring(1)))) {
+            return value.substring(1);
+        }
+        return value;
+    }
+
+    /** 导入数据行及原始行号。 */
+    private record ImportRow(int line, Map<String, String> values, String error) { }
 
     /** 按写入顺序拆分数组。 */
     private List<String> parts(String field) {
         return field.isBlank() ? List.of() : Arrays.asList(field.split("\\|", -1));
-    }
-
-    /** 解析动作版本配对。 */
-    private List<ActionRef> refs(String field) {
-        return parts(field).stream().map(value -> {
-            String[] pair = value.split(":", -1);
-            if (pair.length != 2) {
-                throw invalid("动作格式应为 ID:版本");
-            }
-            return new ActionRef(pair[0], Integer.parseInt(pair[1]));
-        }).toList();
     }
 
     /** 可空整数。 */
@@ -166,16 +225,26 @@ public class KnowledgeImportService {
 
     /** 标准 CSV 转义，防公式、控制前缀和计算值。 */
     private void row(StringBuilder out, List<?> values) {
+        row(out, values, false);
+    }
+
+    /** 新版 FAQ 文件可逆且继续防止电子表格解释公式。 */
+    private void row(StringBuilder out, List<?> values, boolean reversible) {
         List<String> quoted = values.stream().map(value -> {
             String cell = value == null ? "" : value.toString();
-            String stripped = cell.stripLeading();
-            if (!stripped.isEmpty() && "=+-@".indexOf(stripped.charAt(0)) >= 0
-                    || !cell.isEmpty() && Character.isISOControl(cell.charAt(0))) {
+            if (needsEscape(cell) || (reversible && cell.startsWith("'"))) {
                 cell = "'" + cell;
             }
             return "\"" + cell.replace("\"", "\"\"") + "\"";
         }).toList();
         out.append(String.join(",", quoted)).append("\r\n");
+    }
+
+    /** 即使公式前存在空白也需要安全前缀。 */
+    private boolean needsEscape(String cell) {
+        String stripped = cell.stripLeading();
+        return (!stripped.isEmpty() && "=+-@".indexOf(stripped.charAt(0)) >= 0)
+                || (!cell.isEmpty() && Character.isISOControl(cell.charAt(0)));
     }
 
     /** 固定导入错误不回显文件内容。 */

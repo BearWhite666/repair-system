@@ -81,7 +81,14 @@
           "repair-web/src/views/admin/AdminReviewFollowups.vue",
           "repair-web/src/views/admin/AdminTicketsView.vue",
           "repair-web/src/views/user/OrderRow.vue",
-          "repair-web/src/views/user/UserOrdersView.vue"
+          "repair-web/src/views/user/UserOrdersView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "docs/pending-specs/AdminDirectoryLayout.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -107,7 +114,14 @@
           "repair-web/src/api/assessment.ts",
           "repair-web/src/router/index.ts",
           "repair-web/src/views/admin/AdminLayout.vue",
-          "repair-web/src/views/admin/AdminAssessmentView.vue"
+          "repair-web/src/views/admin/AdminAssessmentView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "docs/pending-specs/AdminDirectoryLayout.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -135,6 +149,8 @@
           "repair-ai/repair_ai/service/agent/llm/__init__.py",
           "repair-server/src/main/java/edu/campus/repair/common/dto/AssistantModels.java",
           "repair-server/src/main/java/edu/campus/repair/controller/AssistantController.java",
+          "repair-server/src/main/java/edu/campus/repair/config/SecurityConfig.java",
+          "repair-server/src/main/java/edu/campus/repair/service/PublishedKnowledgeReader.java",
           "repair-server/src/main/java/edu/campus/repair/service/AssistantAgentClient.java",
           "repair-server/src/main/java/edu/campus/repair/service/AssistantService.java",
           "repair-server/src/main/java/edu/campus/repair/util/AssistantImage.java",
@@ -142,8 +158,15 @@
           "repair-web/src/router/index.ts",
           "repair-web/src/utils/assistantImage.ts",
           "repair-web/src/utils/faqReportDraft.ts",
+          "repair-web/src/views/user/UserLayout.vue",
+          "repair-web/src/views/user/UserHomeView.vue",
+          "repair-web/src/assets/repair-pet.svg",
+          "repair-web/src/views/user/RepairAssistant.vue",
+          "repair-web/src/views/user/ReportView.vue",
           "repair-web/src/views/user/AssistantView.vue",
-          "repair-web/src/views/user/ReportView.vue"
+          "repair-web/src/icons.ts",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css"
         ]
       },
       "deliveryStatus": "进行中"
@@ -161,10 +184,13 @@
       ],
       "dependsOn": [],
       "ui": {
-        "stage": "implementation",
+        "stage": "accepted",
         "sources": [
           "repair-web/src/views/auth/ChangePasswordView.vue",
-          "repair-web/src/views/auth/LoginView.vue"
+          "repair-web/src/views/auth/LoginView.vue",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -181,9 +207,14 @@
       ],
       "dependsOn": [],
       "ui": {
-        "stage": "implementation",
+        "stage": "accepted",
         "sources": [
-          "repair-web/src/views/admin/CategoryView.vue"
+          "repair-web/src/views/admin/CategoryView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -202,9 +233,12 @@
         "task"
       ],
       "ui": {
-        "stage": "implementation",
+        "stage": "accepted",
         "sources": [
-          "repair-web/src/components/TicketChatPanel.vue"
+          "repair-web/src/components/TicketChatPanel.vue",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -234,7 +268,12 @@
           "repair-web/src/api/dashboard.ts",
           "repair-web/src/router/index.ts",
           "repair-web/src/views/admin/AdminDashboardView.vue",
-          "repair-web/src/views/admin/AdminLayout.vue"
+          "repair-web/src/views/admin/AdminLayout.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       },
       "deliveryStatus": "进行中"
@@ -261,13 +300,27 @@
         "category"
       ],
       "ui": {
-        "stage": "implementation",
+        "stage": "accepted",
         "sources": [
           "repair-web/src/views/EmergencyEntryView.vue",
           "repair-web/src/views/ProductionEmergencyView.vue",
           "repair-web/src/views/admin/AdminDispatchView.vue",
           "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
-          "repair-web/src/views/admin/AdminEmergencyDutyView.vue"
+          "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
+          "repair-web/src/views/admin/DispatchTaskOperations.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "docs/pending-specs/AdminDirectoryLayout.md",
+          "repair-web/src/views/EmergencyView.vue",
+          "repair-server/src/main/java/edu/campus/repair/mapper/ProductionEmergencyMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/mapper/NotificationFeedMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/service/NotificationFeedService.java",
+          "repair-web/src/components/DiagnosticErrorNotice.vue",
+          "repair-web/src/diagnostics/clientErrors.ts",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -308,7 +361,11 @@
           "repair-web/src/utils/faqReportDraft.ts",
           "repair-web/src/views/user/FaqHelpView.vue",
           "repair-web/src/views/user/ReportView.vue",
-          "repair-web/src/views/user/UserHomeView.vue"
+          "repair-web/src/views/user/UserHomeView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css"
         ]
       },
       "deliveryStatus": "已交付"
@@ -361,7 +418,14 @@
           "repair-web/src/router/index.ts",
           "repair-web/src/views/admin/AdminInventoryView.vue",
           "repair-web/src/views/admin/AdminLayout.vue",
-          "repair-web/src/views/worker/WorkerTasksView.vue"
+          "repair-web/src/views/worker/WorkerTasksView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "docs/pending-specs/AdminDirectoryLayout.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -402,7 +466,19 @@
           "repair-web/src/icons.ts",
           "repair-web/src/router/index.ts",
           "repair-web/src/views/admin/AdminKnowledgeView.vue",
-          "repair-web/src/views/admin/AdminLayout.vue"
+          "repair-web/src/views/admin/AdminLayout.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "docs/pending-specs/AdminDirectoryLayout.md",
+          "repair-web/src/components/AdminFileUpload.vue",
+          "repair-web/src/components/AdminImportDialog.vue",
+          "repair-web/src/views/admin/KnowledgeOperations.vue",
+          "repair-web/src/views/admin/KnowledgeTransferDialog.vue",
+          "repair-server/src/main/resources/db/migration/V23__faq_inline_steps.sql",
+          "repair-server/src/main/resources/db/migration/V24__faq_answer.sql",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css"
         ]
       },
       "deliveryStatus": "已交付"
@@ -486,7 +562,13 @@
           "repair-web/src/views/admin/AdminTicketsView.vue",
           "repair-web/src/views/admin/DispatchSlaPolicy.vue",
           "repair-web/src/views/user/UserOrdersView.vue",
-          "repair-web/src/views/worker/WorkerTasksView.vue"
+          "repair-web/src/views/worker/WorkerTasksView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "docs/pending-specs/AdminDirectoryLayout.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css"
         ]
       }
     },
@@ -513,9 +595,18 @@
         "auth"
       ],
       "ui": {
-        "stage": "implementation",
+        "stage": "accepted",
         "sources": [
-          "repair-web/src/components/NotificationCenter.vue"
+          "repair-web/src/components/NotificationCenter.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          "repair-web/src/components/NoticeList.vue",
+          "repair-server/src/main/java/edu/campus/repair/mapper/NotificationFeedMapper.java",
+          "repair-server/src/main/java/edu/campus/repair/service/NotificationFeedService.java",
+          "repair-server/src/main/resources/db/migration/V25__coalesce_emergency_unclaimed_notification.sql",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -538,10 +629,15 @@
         "report"
       ],
       "ui": {
-        "stage": "implementation",
+        "stage": "accepted",
         "sources": [
           "repair-web/src/components/TicketTimeline.vue",
-          "repair-web/src/views/user/UserOrdersView.vue"
+          "repair-web/src/views/user/UserOrdersView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -563,10 +659,15 @@
         "file"
       ],
       "ui": {
-        "stage": "implementation",
+        "stage": "accepted",
         "sources": [
           "repair-web/src/views/user/ReportView.vue",
-          "repair-web/src/views/user/UserHomeView.vue"
+          "repair-web/src/views/user/UserHomeView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -574,6 +675,7 @@
       "id": "sdlc-workflow",
       "title": "开发工作流升级",
       "status": "design",
+      "deliveryStatus": "已交付",
       "path": ".BearWhite/sdlc-workflow/design/sdlc-workflow/详细设计.md",
       "history": [],
       "dependsOn": [
@@ -620,7 +722,12 @@
           "repair-web/src/stores/notifications.ts",
           "repair-web/src/views/admin/AdminDispatchView.vue",
           "repair-web/src/views/admin/AdminTicketsView.vue",
-          "repair-web/src/views/admin/DispatchSlaPolicy.vue"
+          "repair-web/src/views/admin/DispatchSlaPolicy.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -644,10 +751,17 @@
         "dispatch"
       ],
       "ui": {
-        "stage": "implementation",
+        "stage": "accepted",
         "sources": [
           "repair-web/src/views/admin/AdminTicketsView.vue",
-          "repair-web/src/views/worker/WorkerTasksView.vue"
+          "repair-web/src/views/worker/WorkerTasksView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "docs/pending-specs/AdminDirectoryLayout.md",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     },
@@ -688,10 +802,21 @@
         "auth"
       ],
       "ui": {
-        "stage": "implementation",
+        "stage": "accepted",
         "sources": [
           "repair-web/src/views/admin/UserAdminView.vue",
-          "repair-web/src/views/admin/UserImportView.vue"
+          "repair-web/src/views/admin/UserImportView.vue",
+          "repair-web/src/components/AdminEmptyState.vue",
+          "docs/pending-specs/AdminEmptyState.md",
+          "repair-web/src/components/AdminDirectoryLayout.vue",
+          "docs/pending-specs/AdminDirectoryLayout.md",
+          "repair-web/src/components/AdminFileUpload.vue",
+          "repair-web/src/components/AdminImportDialog.vue",
+          "repair-web/src/views/admin/UserImportDialog.vue",
+          "repair-web/src/views/admin/UserImportForm.vue",
+          ".BearWhite/sdlc-workflow/ui/design.md",
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/icons.ts"
         ]
       }
     }

@@ -22,7 +22,7 @@
 
 ### 复用资源与设计依据
 
-目录外壳、工具栏与分页直接复用 `AdminDirectoryLayout`（规则 `admin-directory-layout`）。布局内部使用 `DirectorySelect` 和 `el-pagination`，页面通过插槽提供筛选内容与批量操作。筛选下拉与弹窗标题分别直接复用 `DirectorySelect` 和 `AdminDialogHeading`。批量导入与独立导入页共用 `UserImportDialog`。现有设计依据为[用户管理界面增量](../../build/archive/users/功能设计.md#31-前端-ui-增量)、[新建用户弹窗实施基线](../../build/archive/users/新建用户弹窗-宽屏实施基线.md)和[导入记录入口改版方案](../../build/archive/users/批量导入-记录入口改版方案.md)。
+目录外壳、工具栏与分页直接复用 `AdminDirectoryLayout`（规则 `admin-directory-layout`）。布局内部使用 `DirectorySelect` 和 `el-pagination`，页面通过插槽提供筛选内容与批量操作。筛选下拉与弹窗标题分别直接复用 `DirectorySelect` 和 `AdminDialogHeading`。批量导入与独立导入页共用 `UserImportDialog`；导入弹窗外壳与选取文件区域进一步使用 `AdminImportDialog` 和 `AdminFileUpload`，与知识库导入共用视觉和交互；用户 CSV、异步 Job 与结果逻辑保持原业务组件。现有设计依据为[用户管理界面增量](../../build/archive/users/功能设计.md#31-前端-ui-增量)、[新建用户弹窗实施基线](../../build/archive/users/新建用户弹窗-宽屏实施基线.md)和[导入记录入口改版方案](../../build/archive/users/批量导入-记录入口改版方案.md)。
 
 ## 导入用户（admin-users-import）
 

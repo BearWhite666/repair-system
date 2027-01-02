@@ -17,16 +17,24 @@ async function ticketCount(page: Page) {
 test('SYS-17 诊断降级及风险短路不建立工单，只有本人提交草稿才新增一单', async ({ page }) => {
   await signIn(page, 'reporter')
   const before = await ticketCount(page)
-  await page.goto('/user/ai')
-  await expect(page.getByRole('heading', { name: 'AI 故障诊断助手' })).toBeVisible()
+  await page.goto('/user/report')
+  await page.getByRole('button', { name: '打开维修小助手' }).click()
+  await expect(page.getByRole('heading', { name: '维修小助手' })).toBeVisible()
   // CI 不启用真实外部模型，以真实 Java 安全降级验证跨页面的业务边界。
   await page.getByRole('textbox', { name: '故障描述或补充信息' }).fill('隔离系统测试普通门锁异常')
-  await page.getByRole('button', { name: '开始诊断' }).click()
-  await expect(page.getByRole('button', { name: '生成报修草稿' })).toBeEnabled()
+  await Promise.all([
+    page.waitForResponse((r) => r.request().method() === 'POST' && new URL(r.url()).pathname === '/api/assistant/turn'),
+    page.getByRole('button', { name: '发送消息' }).click(),
+  ])
+  await expect(page.getByRole('dialog', { name: '维修小助手' }).getByText('正在输入…')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '提交工单' })).toBeEnabled()
   expect(await ticketCount(page)).toBe(before)
-  await page.getByRole('button', { name: '生成报修草稿' }).click()
+  await page.getByRole('button', { name: '提交工单' }).click()
   await expect(page).toHaveURL(/\/user\/report(?:\?.*)?$/)
-  await expect(page.getByText('来自 AI 故障诊断', { exact: true })).toBeVisible()
+  await expect(page.getByPlaceholder('简要概括故障')).toHaveValue('')
+  await expect(page.getByPlaceholder('例如：图书馆三楼西侧的灯管一直闪烁')).toHaveValue('隔离系统测试普通门锁异常')
+  await expect(page.getByText(/智能体尚未生成草稿/)).toBeVisible()
+  await expect(page.getByText('来自 AI 故障诊断', { exact: true })).toHaveCount(0)
   expect(await ticketCount(page)).toBe(before)
   const edited = '隔离系统测试已核对普通门锁报修'
   await page.getByPlaceholder('简要概括故障').fill(edited)
@@ -45,12 +53,17 @@ test('SYS-17 诊断降级及风险短路不建立工单，只有本人提交草�
   expect((await order(page, receipt.id)).title).toBe(edited)
   expect(await ticketCount(page)).toBe(before + 1)
 
-  await page.goto('/user/ai')
+  await page.goto('/user/report')
+  await page.getByRole('button', { name: '打开维修小助手' }).click()
   await page.getByRole('textbox', { name: '故障描述或补充信息' }).fill('隔离系统测试：插座冒烟')
-  await page.getByRole('button', { name: '开始诊断' }).click()
-  await expect(page.getByText('存在安全风险，请停止自行处理')).toBeVisible()
-  await expect(page.getByRole('heading', { name: '已核验的安全观察步骤' })).toHaveCount(0)
-  await page.getByRole('button', { name: '生成报修草稿' }).click()
+  await Promise.all([
+    page.waitForResponse((r) => r.request().method() === 'POST' && new URL(r.url()).pathname === '/api/assistant/turn'),
+    page.getByRole('button', { name: '发送消息' }).click(),
+  ])
+  await expect(page.getByRole('dialog', { name: '维修小助手' }).getByText('正在输入…')).toHaveCount(0)
+  await expect(page.getByRole('dialog', { name: '维修小助手' }).getByText(/风险|危险/)).toBeVisible()
+  await expect(page.getByText(/参考常见问题：/)).toHaveCount(0)
+  await page.getByRole('button', { name: '提交工单' }).click()
   await expect(page).toHaveURL(/\/user\/report(?:\?.*)?$/)
   await expect(page.locator('.priority .el-radio-group')).toHaveAttribute('data-level', 'HIGH')
   expect(await ticketCount(page)).toBe(before + 1)

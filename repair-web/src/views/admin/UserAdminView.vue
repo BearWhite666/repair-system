@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import AdminDirectoryLayout from '@/components/AdminDirectoryLayout.vue'
 import UserAvatar from '@/components/UserAvatar.vue'
 import DirectorySelect from '@/components/DirectorySelect.vue'
@@ -674,9 +675,9 @@ onMounted(() => {
       </form>
     </template>
     <template #table-status>
-      <div v-if="loadError" role="alert" class="empty text-danger-fg">
-        {{ loadError }}<el-button @click="load">重试</el-button>
-      </div>
+      <AdminEmptyState v-if="loadError" error icon="ph:cloud-slash" :title="loadError">
+        <el-button round @click="load">重试</el-button>
+      </AdminEmptyState>
       <div v-else-if="loading" role="status" class="empty">正在加载用户列表…</div>
     </template>
     <template #table>

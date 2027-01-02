@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { ElMessage } from 'element-plus'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -217,7 +218,7 @@ onUnmounted(() => {
       <el-button round :disabled="busy" @click="openInbox">模拟收件箱</el-button>
       <el-button round type="primary" :disabled="busy" @click="refresh">刷新</el-button>
     </template>
-    <p v-if="error" role="alert" class="mb-4 text-danger-fg">{{ error }}</p>
+    <p v-if="error && rows.length" role="alert" class="mb-2 text-body-sm text-danger-fg">{{ error }}</p>
     <p v-if="notice" role="status" class="mb-4 rounded-control bg-primary-subtle p-3">{{ notice }}</p>
     <div class="grid items-start gap-5 lg:grid-cols-[minmax(280px,34%)_minmax(0,1fr)]">
       <section
@@ -253,7 +254,10 @@ onUnmounted(() => {
             >工单 {{ x.ticket }}　·　{{ owner(x) }}{{ x.claimant ? '已接管' : '待接管' }}</span
           >
         </button>
-        <p v-if="!filtered.length" class="p-6 text-center text-ink-caption">
+        <AdminEmptyState v-if="error && !rows.length" error icon="ph:cloud-slash" :title="error" class="p-4">
+          <el-button round @click="refresh">重试</el-button>
+        </AdminEmptyState>
+        <p v-else-if="!filtered.length" class="p-6 text-center text-ink-caption">
           {{ loading ? '正在加载…' : '暂无符合条件的事件' }}
         </p>
         <div v-if="page > 1 || rows.length === 50" class="flex items-center justify-between border-t border-line p-3">

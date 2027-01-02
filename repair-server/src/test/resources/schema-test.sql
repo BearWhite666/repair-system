@@ -725,6 +725,7 @@ CREATE TABLE kb_entry_version (
     author_id BIGINT NOT NULL,
     created_at DATETIME(3) NOT NULL,
     published_at DATETIME(3) NULL,
+    answer_text TEXT NULL,
     PRIMARY KEY (entry_id, version),
     CONSTRAINT fk_kb_version_entry FOREIGN KEY (entry_id) REFERENCES kb_entry (id),
     CONSTRAINT fk_kb_version_category FOREIGN KEY (primary_category_id) REFERENCES category (id),
@@ -744,12 +745,18 @@ CREATE TABLE kb_version_action (
     entry_id BIGINT NOT NULL,
     version INT NOT NULL,
     step_order INT NOT NULL,
-    action_id BIGINT NOT NULL,
-    action_version INT NOT NULL,
+    action_id BIGINT NULL,
+    action_version INT NULL,
+    inline_template VARCHAR(32) NULL,
     PRIMARY KEY (entry_id, version, step_order),
     CONSTRAINT uk_kb_version_action UNIQUE (entry_id, version, action_id),
     CONSTRAINT fk_kb_ref_faq FOREIGN KEY (entry_id, version) REFERENCES kb_entry_version (entry_id, version),
-    CONSTRAINT fk_kb_ref_action FOREIGN KEY (action_id, action_version) REFERENCES kb_entry_version (entry_id, version)
+    CONSTRAINT fk_kb_ref_action FOREIGN KEY (action_id, action_version) REFERENCES kb_entry_version (entry_id, version),
+    CONSTRAINT chk_kb_step_kind CHECK (
+        (inline_template IS NULL AND action_id IS NOT NULL AND action_version IS NOT NULL)
+        OR (inline_template IS NOT NULL AND inline_template IN ('OBSERVE_LOCATION', 'OBSERVE_VISIBLE_STATUS', 'READ_VISIBLE_LABEL')
+            AND action_id IS NULL AND action_version IS NULL)
+    )
 );
 
 CREATE TABLE kb_version_term (

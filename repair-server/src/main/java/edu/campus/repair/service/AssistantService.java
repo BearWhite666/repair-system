@@ -1,9 +1,15 @@
 package edu.campus.repair.service;
 
-import edu.campus.repair.common.dto.AssistantModels.Action;
+import edu.campus.repair.common.dto.AssistantModels.FaqGuidance;
 import edu.campus.repair.common.dto.AssistantModels.AgentRequest;
 import edu.campus.repair.common.dto.AssistantModels.AgentResult;
 import edu.campus.repair.common.dto.AssistantModels.Draft;
+import edu.campus.repair.common.dto.AssistantModels.DraftInput;
+import edu.campus.repair.common.dto.AssistantModels.DraftReceipt;
+import edu.campus.repair.common.dto.AssistantModels.LocationOption;
+import edu.campus.repair.common.dto.AssistantModels.ReportOptions;
+import edu.campus.repair.common.dto.ReportModels.Building;
+import edu.campus.repair.common.dto.ReportModels.Choice;
 import edu.campus.repair.common.dto.AssistantModels.History;
 import edu.campus.repair.common.dto.AssistantModels.Knowledge;
 import edu.campus.repair.common.dto.AssistantModels.TurnRequest;
@@ -11,23 +17,26 @@ import edu.campus.repair.common.dto.AssistantModels.TurnResult;
 import edu.campus.repair.common.dto.CurrentUser;
 import edu.campus.repair.common.dto.KnowledgeModels.FaqDetail;
 import edu.campus.repair.common.dto.KnowledgeModels.FaqItem;
-import edu.campus.repair.common.dto.KnowledgeModels.SafeStep;
 import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.mapper.CategoryMapper;
+import edu.campus.repair.mapper.TicketMapper;
 import edu.campus.repair.util.AssistantImage;
 import edu.campus.repair.util.TraceIdUtil;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.text.Normalizer;
+import java.util.Locale;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -42,28 +51,48 @@ public class AssistantService {
     private static final int MAX_TURNS = 5;
     private static final int MAX_SESSIONS = 128;
     private static final long TTL_SECONDS = 300;
-    private static final Set<String> STATES = Set.of("ASK_USER", "SELF_SERVICE", "NEEDS_DISPATCH", "EMERGENCY",
+    private static final Set<String> STATES = Set.of("ASK_USER", "FAQ_GUIDANCE", "NEEDS_DISPATCH", "EMERGENCY",
             "USER_REQUESTED_REPORT", "BUDGET_EXHAUSTED");
-    private static final Pattern DANGER = Pattern.compile("漏电|触电|冒烟|燃气|煤气|爆管|爆裂|起火|火灾|电弧|高压|"
-            + "配电|危险|紧急|烧焦|焦糊|火花|电池鼓包|强烈异味|燃烧|爆炸|有明火|水淹|gas leak|smoke|electric shock|fire",
-            Pattern.CASE_INSENSITIVE);
-    private static final Pattern UNSAFE_OUTPUT = Pattern.compile("[<>\\p{Cntrl}]|https?://|(?:请|可以|尝试|建议|应当|必须|自行|先|再|去|直接).{0,20}"
-            + "(?:拆卸|拆开|接线|断电|通电|登高|爬高|开阀|关阀|点火|短接|触碰|维修|撬开|打开|接触|操作|检查|测试|靠近|启动|使用)|"
-            + "拆卸|拆开|接线|登高|爬高|短接|点火|撬开|触碰|开阀|关阀");
-    private static final Pattern CAUSE_OPERATION = Pattern.compile("请|尝试|建议|应当|必须|自行|首先|然后|打开|关闭|切断|接触|接线|"
-            + "通电|断电|操作|检查|测试|靠近|启动|使用|拆|爬|拔出|插入|旋转|按压|拉动|抬起|移开|冲洗|清理|拧|[。；;！？!?：:]|\\d+[、.)]");
-    private static final Pattern PRIVATE_TEXT = Pattern.compile("(?i)https?://\\S+|[\\w.+-]+@[\\w.-]+\\.[a-z]{2,}|"
-            + "(?:\\+?86[- ]?)?1[3-9]\\d{9}|\\b\\d{6,}\\b|(?:姓名|学号|工号|地址|电话|房间号|宿舍号)[:： ]*[^，。；\\s]{1,30}|"
-            + "[\\p{IsHan}A-Za-z0-9]{0,15}(?:楼栋|宿舍楼|教学楼|公寓|房间|寝室)(?:-?[A-Za-z0-9]{1,5})?|[A-Za-z0-9]{1,8}(?:栋|幢|室|房|号楼|层)");
+    private static final int MAX_FOLLOWUPS = 2;
+    private static final int MAX_CALLBACKS = 2;
+    private static final SecureRandom RANDOM = new SecureRandom();
+    private static final String UNCERTAIN = "暂时无法确认故障原因，需要维修工现场检查。";
+    private static final String REPORT_READY = "已整理目前的信息，可以提交工单给维修工。";
+    private static final String EMERGENCY_NOTICE = "请勿自行处理，请远离危险区域并联系校园安全值班人员。";
+    private static final Pattern FALSE_DRAFT = Pattern.compile("(?:已(?:创建|提交|派单|修复|确认安全)|保证.{0,5}安全|绝对安全)");
     private final PublishedKnowledgeReader reader;
     private final CategoryMapper categories;
+    private final TicketMapper reportDirectory;
     private final KnowledgeSafetyPolicy safety;
     private final AssistantAgentClient agent;
     private final Clock clock;
     private final Map<String, Session> sessions = new HashMap<>();
     private final Map<Long, List<Instant>> accountCalls = new HashMap<>();
+    private final Map<String, Grant> grants = new ConcurrentHashMap<>();
 
-    /** 会话限时保留脱敏文字，图片和凭证明文不保留。 */
+    /** 每次推理独立签发短期只读能力，记录真实检索证据与次数。 */
+    private static final class Grant {
+        private final Session session;
+        private final CurrentUser user;
+        private final Instant expires;
+        private final String input;
+        private final Map<String, FaqDetail> evidence = new HashMap<>();
+        private int searches;
+        private int optionCalls;
+        private int draftCalls;
+        private final Map<String, String> locations = new HashMap<>();
+        private Set<String> offeredCategories = Set.of();
+
+        /** 绑定本次活动会话和独立过期时间。 */
+        private Grant(Session session, CurrentUser user, Instant expires, String input) {
+            this.session = session;
+            this.user = user;
+            this.expires = expires;
+            this.input = input;
+        }
+    }
+
+    /** 会话限时保留脱敏文字、明确地点和实际工具草稿，图片和凭证明文不保留。 */
     private static final class Session {
         private final long owner;
         private final String binding;
@@ -72,15 +101,16 @@ public class AssistantService {
         private final AtomicBoolean busy = new AtomicBoolean();
         private volatile boolean cancelled;
         private int turns;
-        private long category;
-        private boolean dangerous;
-        private boolean suspectedDanger;
-        private String lastTitle;
-        private String lastDescription;
-        private String observations = "";
-        private String lastSource = "OFFLINE";
+        private volatile int followups;
+        private volatile Draft agentDraft;
+        private volatile long category;
+        private volatile boolean dangerous;
+        private volatile boolean suspectedDanger;
+        private volatile String lastTitle;
+        private volatile String lastDescription;
+        private volatile String observations = "";
+        private volatile String lastSource = "OFFLINE";
         private String previousInput;
-        private final Set<String> asked = new HashSet<>();
 
         /** 固定所有者、登录凭证摘要和硬过期时间。 */
         private Session(long owner, String binding, Instant expires) {
@@ -100,8 +130,13 @@ public class AssistantService {
         }
     }
 
-    /** 单次诊断最多一次有界模型调用；请求由当前会话串行处理。 */
+    /** 本地单元测试和旧内部调用沿用默认运行端口。 */
     public TurnResult turn(CurrentUser user, String authorization, TurnRequest request) {
+        return turn(user, authorization, request, 8080);
+    }
+
+    /** 当前用户请求由本会话串行处理；主动转报修无需等待模型。 */
+    public TurnResult turn(CurrentUser user, String authorization, TurnRequest request, int callbackPort) {
         authorize(user);
         if (request == null) {
             throw invalid("请输入故障描述");
@@ -117,14 +152,23 @@ public class AssistantService {
         }
         String id = request.sessionId() == null ? UUID.randomUUID().toString() : request.sessionId();
         Session session = acquire(user.id(), binding(authorization), id, request.sessionId() == null);
+        if (report) {
+            if (request.categoryId() != null) {
+                session.category = validateCategory(request.categoryId());
+            }
+            remember(session, sanitize(input, user));
+            String status = session.dangerous || session.suspectedDanger ? "EMERGENCY" : "USER_REQUESTED_REPORT";
+            String reply = "EMERGENCY".equals(status) ? EMERGENCY_NOTICE : REPORT_READY;
+            TurnResult result = result(id, session, status, null, session.lastSource, reply, null, false);
+            closeSession(id, session);
+            return result;
+        }
         if (!session.busy.compareAndSet(false, true)) {
             throw new BizException(BizCode.CONFLICT, "ASSISTANT_BUSY", "正在诊断，请稍后或取消");
         }
         try {
-            if (!report) {
-                consumeQuota(user.id());
-            }
-            TurnResult result = diagnose(user, id, session, request, input, report);
+            consumeQuota(user.id());
+            TurnResult result = converse(user, id, session, request, input, callbackPort);
             ensureActive(session);
             return result;
         } finally {
@@ -136,10 +180,16 @@ public class AssistantService {
     public void cancel(CurrentUser user, String authorization, String id) {
         authorize(user);
         Session session = acquire(user.id(), binding(authorization), id, false);
+        closeSession(id, session);
+    }
+
+    /** 立即作废会话与仍在活动的工具能力，迟到模型结果不得覆盖新状态。 */
+    private void closeSession(String id, Session session) {
         synchronized (sessions) {
             session.cancelled = true;
             sessions.remove(id, session);
         }
+        grants.entrySet().removeIf(entry -> entry.getValue().session == session);
     }
 
     /** 严格限制全局和单账号会话数量，异账号无法查询存在性。 */
@@ -205,230 +255,352 @@ public class AssistantService {
         }
     }
 
-    /** 风险与预算检查位于模型之前，发布知识与结果校验位于模型之后。 */
-    private TurnResult diagnose(CurrentUser user, String id, Session session, TurnRequest request, String input,
-            boolean report) {
+    /** 保留已收到的脱敏原始事实，支持模型处理中随时交接。 */
+    private void remember(Session session, String description) {
+        synchronized (session) {
+            if (!description.isBlank() && !description.equals(session.previousInput)) {
+                session.observations = limit((session.observations.isBlank() ? ""
+                        : session.observations + "；") + description, 500);
+                session.lastDescription = session.observations;
+                session.previousInput = description;
+            }
+        }
+    }
+
+    /** Java 仅做会话和业务数据校验，将所有对话、故障理解和检索决策交给 Python。 */
+    private TurnResult converse(CurrentUser user, String id, Session session, TurnRequest request, String input,
+            int callbackPort) {
+        // 保留故障地点原话交由 Agent 理解，不再由 Java 推断或遮蔽楼栋、房间。
         String description = sanitize(input, user);
+        Draft oldDraft = session.agentDraft;
         List<String> images = AssistantImage.sanitize(request.images());
         if (request.categoryId() != null) {
             session.category = validateCategory(request.categoryId());
         }
-        if (danger(input) || danger(description)) {
-            session.dangerous = true;
-        }
-        if (!description.isBlank() && !description.equals(session.previousInput)) {
-            session.observations = limit((session.observations.isBlank() ? "" : session.observations + "；") + description, 500);
-            session.lastDescription = session.observations;
-        }
-        if (report || session.dangerous || session.suspectedDanger) {
-            return result(id, session, session.dangerous || session.suspectedDanger ? "EMERGENCY" : "USER_REQUESTED_REPORT", null,
-                    List.of(), List.of(), session.dangerous ? "OFFLINE" : session.lastSource,
-                    session.dangerous || session.suspectedDanger
-                            ? emergencyNotice(session.dangerous) : "已准备草稿，请自行核对并提交");
+        remember(session, description);
+        if (session.dangerous || session.suspectedDanger) {
+            return result(id, session, "EMERGENCY", null, session.lastSource, EMERGENCY_NOTICE, null, false);
         }
         if (session.turns >= MAX_TURNS) {
-            return result(id, session, "BUDGET_EXHAUSTED", null, List.of(), List.of(), "OFFLINE",
-                    "本次诊断轮次已用完，请检查帮助中心或继续报修");
+            return result(id, session, "BUDGET_EXHAUSTED", null, "OFFLINE", REPORT_READY, null, false);
         }
-        if (images.isEmpty() && !description.isBlank() && description.equals(session.previousInput)) {
-            return result(id, session, "NEEDS_DISPATCH", null, List.of(), List.of(), "OFFLINE",
-                    "未收到新的故障信息，可继续报修");
-        }
-        session.previousInput = description;
         session.turns++;
-        List<FaqDetail> candidates = candidates(session.category, description, user);
-        if (session.category == 0) {
-            session.category = suggestCategory(candidates, description);
-        }
         String modelInput = description.isBlank() ? "仅根据所选图片诊断" : description;
-        List<Knowledge> knowledge = candidates.stream().map(f -> new Knowledge(f.id(), sanitize(f.question(), user),
-                f.steps().stream().limit(8).filter(s -> safeLength(s.instruction(), 500))
-                        .map(s -> new Action(s.actionId(), s.version(), s.instruction())).toList())).toList();
         ensureActive(session);
-        AgentResult response = agent.infer(new AgentRequest(modelInput, List.copyOf(session.history), images, knowledge));
-        ensureActive(session);
-        if (!valid(response)) {
-            return fallback(id, session, candidates, modelInput);
+        if (callbackPort < 1 || callbackPort > 65535) {
+            return fallback(id, session, modelInput);
         }
-        // 模型中的危险信号也应阻止步骤，但不伪装成已完成物理核验。
-        if (danger(response.question()) || danger(response.description()) || danger(response.title())
-                || response.causes().stream().anyMatch(this::danger)
-                || "EMERGENCY".equals(response.status())) {
-            // 模型发现可能风险即停止自助，不能仅凭模型标签自动提高报修优先级。
+        byte[] random = new byte[32];
+        RANDOM.nextBytes(random);
+        String capability = HexFormat.of().formatHex(random);
+        Grant grant = new Grant(session, user, clock.instant().plusSeconds(10), modelInput);
+        grants.put(capability, grant);
+        AgentResult response;
+        try {
+            response = agent.infer(new AgentRequest(modelInput, List.copyOf(session.history), images,
+                    session.followups, callbackPort, capability, oldDraft != null && oldDraft.buildingCode() != null
+                             && oldDraft.room() != null));
+        } finally {
+            grants.remove(capability, grant);
+        }
+        ensureActive(session);
+        if (!valid(response, session)) {
+            return fallback(id, session, modelInput);
+        }
+        if ("EMERGENCY".equals(response.status())) {
+            // 确定文字险情由 Python 独立检查；模型视觉疑似险情不自动提升优先级。
+            session.dangerous |= "SAFETY".equals(response.source());
             session.suspectedDanger = true;
-            return result(id, session, "EMERGENCY", null, List.of(), List.of(), "AI", emergencyNotice(false));
+            appendHistory(session, modelInput, EMERGENCY_NOTICE);
+            return result(id, session, "EMERGENCY", null, response.source(), EMERGENCY_NOTICE, null, false);
         }
-        if (!"AI".equals(response.source())) {
-            if ("BUDGET_EXHAUSTED".equals(response.status())) {
-                appendHistory(session, modelInput, "诊断时间或资源已达上限");
-                return result(id, session, "BUDGET_EXHAUSTED", null, List.of(), List.of(), "OFFLINE",
-                        "诊断时间或资源已达上限，可查看帮助中心或继续报修");
+        if ("OFFLINE".equals(response.source()) || "SAFETY".equals(response.source())) {
+            String status = "BUDGET_EXHAUSTED".equals(response.status()) ? "BUDGET_EXHAUSTED" : "NEEDS_DISPATCH";
+            String reply = "BUDGET_EXHAUSTED".equals(status) ? REPORT_READY : UNCERTAIN;
+            appendHistory(session, modelInput, reply);
+            return result(id, session, status, null, response.source(), reply, null, false);
+        }
+        if ("FAQ_GUIDANCE".equals(response.status())) {
+            FaqDetail faq = confirmed(grant, response.faqId(), response.faqVersion());
+            if (faq == null) {
+                return fallback(id, session, modelInput);
             }
-            return fallback(id, session, candidates, modelInput);
+            FaqGuidance guidance = new FaqGuidance(faq.id(), faq.version(), faq.question(), faq.answer());
+            appendHistory(session, modelInput, "已提供常见问题：" + faq.question() + "。" + faq.answer());
+            return result(id, session, "FAQ_GUIDANCE", null, "FAQ", faq.answer(), guidance, response.canAsk());
         }
-        if (safeText(response.title(), 100)) {
-            session.lastTitle = sanitize(response.title(), user);
-        }
-        if (safeText(response.description(), 500) && !"仅根据所选图片诊断".equals(response.description())) {
-            session.lastDescription = sanitize(response.description(), user);
-        }
-        List<String> causes = response.causes().stream().filter(value -> safeText(value, 80) && !CAUSE_OPERATION.matcher(value).find())
-                .map(value -> sanitize(value, user)).limit(3).toList();
-        if (session.category == 0) {
-            // 仅用候选知识或实际启用分类匹配，不接受模型杜撰分类。
-            session.category = suggestCategory(candidates, String.join(" ", causes));
-        }
-        if ("ASK_USER".equals(response.status()) && session.turns < MAX_TURNS) {
-            String question = chooseQuestion(session, response.question());
-            if (question != null) {
-                appendHistory(session, modelInput, question);
-                return result(id, session, "ASK_USER", question, List.of(), List.of(), "AI", "可补充说明或直接报修");
+        if ("ASK_USER".equals(response.status())) {
+            // 独立防护核验计数，而不替模型决定问什么。
+            session.followups++;
+            String question = safeAgentText(response.question(), user, 200);
+            String reply = safeAgentText(response.reply(), user, 500);
+            if (question.isBlank() || reply.isBlank()) {
+                return fallback(id, session, modelInput);
             }
+            appendHistory(session, modelInput, reply);
+            return result(id, session, "ASK_USER", question, "AI", reply, null, session.followups < MAX_FOLLOWUPS);
         }
-        if ("SELF_SERVICE".equals(response.status()) && response.confidence() >= 0.75 && !causes.isEmpty()) {
-            List<SafeStep> steps = confirmed(candidates, response.actionIds());
-            if (!steps.isEmpty()) {
-                if (session.category == 0) {
-                    session.category = inferCategory(candidates, steps);
-                }
-                appendHistory(session, modelInput, "已提供核验的安全观察步骤");
-                return result(id, session, "SELF_SERVICE", null, causes, steps, "AI", "仅供参考，不代表故障已排除");
-            }
+        String reply = safeAgentText(response.reply(), user, 500);
+        if (reply.isBlank()) {
+            reply = UNCERTAIN;
         }
-        String status = session.turns >= MAX_TURNS || "BUDGET_EXHAUSTED".equals(response.status())
-                ? "BUDGET_EXHAUSTED" : "NEEDS_DISPATCH";
-        appendHistory(session, modelInput, "建议联系维修人员");
-        return result(id, session, status, null, causes, List.of(), "AI", "未找到可靠的自助步骤，可继续报修");
+        appendHistory(session, modelInput, reply);
+        return result(id, session, response.status(), null, "AI", reply, null,
+                response.canAsk() && session.followups < MAX_FOLLOWUPS);
     }
 
-    /** 模型选择追问方向；实际问题仅从安全观察词表选择，已问问题不重复。 */
-    private String chooseQuestion(Session session, String hint) {
-        String normalized = safety.normalize(hint);
-        List<String> questions = List.of("请描述你已经看到或听到的具体故障现象，无需接触设备。",
-                "故障大概从什么时间开始？", "故障持续发生，还是偶尔出现？",
-                "故障是否伴随已经注意到的其他异常现象？");
-        int preferred = normalized.contains("频率") || normalized.contains("持续") || normalized.contains("偶尔") ? 2
-                : normalized.contains("时间") || normalized.contains("多久") ? 1
-                : normalized.contains("其他") || normalized.contains("伴随") ? 3 : 0;
-        for (int i = 0; i < questions.size(); i++) {
-            String question = questions.get((preferred + i) % questions.size());
-            if (session.asked.add(question)) {
-                return question;
+    /** 读取已经授权的同次短期回调能力。 */
+    private Grant activeGrant(String capability) {
+        if (capability == null || !capability.matches("[a-f0-9]{64}")) {
+            throw callbackDenied();
+        }
+        Grant grant = grants.get(capability);
+        if (grant == null || !grant.expires.isAfter(clock.instant())) {
+            throw callbackDenied();
+        }
+        ensureActive(grant.session);
+        return grant;
+    }
+
+    /** 与报修表单同一当前目录，返回可用分类与不含原始地点数据的引用。 */
+    public ReportOptions getReportOptions(String capability) {
+        Grant grant = activeGrant(capability);
+        synchronized (grant) {
+            if (++grant.optionCalls > 1) {
+                throw new BizException(BizCode.TOO_MANY_REQUESTS, "ASSISTANT_OPTIONS_LIMIT", "选项查询次数已用完");
             }
+            List<Choice> options = reportDirectory.categories().stream()
+                    .filter(item -> item.id() != null && item.id().matches("[1-9][0-9]{0,18}")
+                            && item.name() != null && !item.name().isBlank()).limit(100).toList();
+            grant.offeredCategories = options.stream().map(Choice::id).collect(java.util.stream.Collectors.toSet());
+            Session session = grant.session;
+            List<LocationOption> locations = new ArrayList<>();
+            String previousRef = null;
+            Draft previous = session.agentDraft;
+            List<Building> buildings = reportDirectory.buildings();
+            if (buildings.size() > 500) {
+                throw invalid("楼栋目录过大，暂不能获取完整选项");
+            }
+            for (Building building : buildings) {
+                if (building.code() == null || building.name() == null || building.name().isBlank()) {
+                    continue;
+                }
+                String ref = UUID.randomUUID().toString();
+                grant.locations.put(ref, building.code());
+                String label = String.join(" / ", java.util.stream.Stream.of(building.campus(), building.zone(), building.name())
+                        .filter(value -> value != null && !value.isBlank()).toList());
+                locations.add(new LocationOption(ref, limit(label, 200)));
+                if (previous != null && building.code().equals(previous.buildingCode())) {
+                    previousRef = ref;
+                }
+            }
+            DraftReceipt receipt = previous == null ? null : new DraftReceipt(previous.title(), previous.description(),
+                    grant.offeredCategories.contains(previous.categoryId()) ? previous.categoryId() : null,
+                    previousRef, previous.priority(), previous.room(), true);
+            activeGrant(capability);
+            return new ReportOptions(options, locations, receipt);
+        }
+    }
+
+    /** Agent 工具生成可编辑草稿，仅保存认证短期会话内存，不写入工单或附件。 */
+    public DraftReceipt createReportDraft(String capability, DraftInput input) {
+        Grant grant = activeGrant(capability);
+        synchronized (grant) {
+            if (++grant.draftCalls > 2) {
+                throw new BizException(BizCode.TOO_MANY_REQUESTS, "ASSISTANT_DRAFT_LIMIT", "草稿生成次数已用完");
+            }
+            if (input == null || !safeLength(input.title(), 100) || !safeLength(input.description(), 1000)) {
+                throw invalid("草稿标题或描述无效");
+            }
+            String title = draftText(input.title(), grant.user, 100);
+            String description = draftText(input.description(), grant.user, 1000);
+            if (title.isBlank() || description.isBlank() || FALSE_DRAFT.matcher(title + description).find()) {
+                throw invalid("草稿须为已有故障事实");
+            }
+            Session session = grant.session;
+            Draft previous = session.agentDraft;
+            String category = input.categoryId();
+            if (category != null && (!grant.offeredCategories.contains(category) || validateCategory(category) == 0)) {
+                throw invalid("请选择工具当前返回的分类");
+            }
+            if (category == null && previous != null && validateCategory(previous.categoryId()) != 0) {
+                category = previous.categoryId();
+            }
+            String ref = input.locationRef();
+            String code = ref == null ? null : grant.locations.get(ref);
+            if (ref != null && (code == null
+                    || reportDirectory.buildings().stream().noneMatch(item -> code.equals(item.code())))) {
+                throw invalid("请选择工具当前返回的楼栋引用");
+            }
+            String room = input.room() == null ? null : safeAgentText(input.room(), grant.user, 100).strip();
+            if (room != null && (room.isBlank() || !safeLength(input.room(), 100)
+                    || !hasRoomEvidence(grant, room))) {
+                throw invalid("房间或位置必须来自用户已提供的原话");
+            }
+            String priority = input.priority();
+            if (priority == null) {
+                priority = previous == null ? "NORMAL" : previous.priority();
+            }
+            if (!List.of("NORMAL", "LOW", "HIGH").contains(priority)
+                    || ("HIGH".equals(priority) && !session.dangerous)) {
+                throw invalid("优先级建议无效");
+            }
+            activeGrant(capability);
+            session.agentDraft = new Draft(title, description, category, priority, code, room, true);
+            return new DraftReceipt(title, description, category, ref, priority, room, true);
+        }
+    }
+
+    private boolean hasRoomEvidence(Grant grant, String room) {
+        String needle = normalizeEvidence(room);
+        return normalizeEvidence(grant.input).contains(needle)
+                || grant.session.history.stream().anyMatch(item -> "user".equals(item.role())
+                    && normalizeEvidence(item.content()).contains(needle))
+                || (grant.session.agentDraft != null && room.equals(grant.session.agentDraft.room()));
+    }
+
+    /** 仅校验模型填写的房间能在用户文字中找到，不替模型提取地点。 */
+    private String normalizeEvidence(String text) {
+        return Normalizer.normalize(text == null ? "" : text, Normalizer.Form.NFKC)
+                .toLowerCase(Locale.ROOT).replaceAll("\\s+", "");
+    }
+
+    /** 草稿保留故障地点，仅去除无关身份及技术占位符。 */
+    private String draftText(String text, CurrentUser user, int max) {
+        return limit(safeAgentText(text, user, max).replace("[已隐藏]", "").replace("[编号已隐藏]", "")
+                .replaceAll("\\s+", " ").strip(), max);
+    }
+
+    /** 只允许持有活动短期能力的回调执行当轮最多两次只读关键词检索。 */
+    public List<Knowledge> searchFaq(String capability, String queryText) {
+        Grant grant = activeGrant(capability);
+        String query = safety.normalize(queryText);
+        if (query.isBlank() || query.codePointCount(0, query.length()) > 50
+                || query.codePoints().anyMatch(Character::isISOControl)) {
+            throw invalid("检索词限 1 至 50 字");
+        }
+        synchronized (grant) {
+            if (grant.searches >= MAX_CALLBACKS) {
+                throw new BizException(BizCode.TOO_MANY_REQUESTS, "ASSISTANT_SEARCH_LIMIT", "检索次数已用完");
+            }
+            grant.searches++;
+        }
+        List<Knowledge> result = new ArrayList<>();
+        try {
+            // 不使用零命中推荐、不写真人反馈、不添加故障关键词或操作规则。
+            var found = reader.search(0, query, 1, 5);
+            for (FaqItem item : found.items()) {
+                FaqDetail faq;
+                try {
+                    faq = reader.assistantFaqDetail(Long.parseLong(item.id()));
+                } catch (BizException failure) {
+                    if (failure.code() == BizCode.NOT_FOUND) {
+                        continue;
+                    }
+                    throw failure;
+                }
+                if (faq.version() == item.version() && faq.id().equals(item.id())
+                        && faq.answer() != null && !faq.answer().isBlank()) {
+                    synchronized (grant) {
+                        grant.evidence.put(faq.id(), faq);
+                    }
+                    result.add(new Knowledge(faq.id(), faq.version(), faq.question(), faq.answer(), faq.categoryId()));
+                }
+            }
+        } catch (RuntimeException ex) {
+            // 权威知识暂不可用不是检索零命中；让 Python 区分失败与真实空结果。
+            throw new BizException(BizCode.INTERNAL, "ASSISTANT_SEARCH_UNAVAILABLE", "知识检索暂不可用");
+        }
+        ensureActive(grant.session);
+        if (grants.get(capability) != grant || !grant.expires.isAfter(clock.instant())) {
+            throw callbackDenied();
+        }
+        return List.copyOf(result);
+    }
+
+    /** 确认选中条目在当轮真实命中，并再次读取当前同版本权威正文。 */
+    private FaqDetail confirmed(Grant grant, String selected, Integer version) {
+        if (selected == null || version == null || !selected.matches("[1-9][0-9]{0,18}")) {
+            return null;
+        }
+        FaqDetail candidate;
+        synchronized (grant) {
+            candidate = grant.evidence.get(selected);
+        }
+        if (candidate == null || candidate.version() != version) {
+            return null;
+        }
+        try {
+            FaqDetail fresh = reader.assistantFaqDetail(Long.parseLong(selected));
+            if (fresh.id().equals(candidate.id()) && fresh.version() == candidate.version()
+                    && fresh.categoryId().equals(candidate.categoryId()) && fresh.question().equals(candidate.question())
+                    && candidate.answer().equals(fresh.answer())) {
+                return fresh;
+            }
+        } catch (RuntimeException ex) {
+            return null;
         }
         return null;
     }
 
-    /** 查询只读知识；不调用真人反馈服务、不使用零命中推荐来推断故障。 */
-    private List<FaqDetail> candidates(long category, String description, CurrentUser user) {
-        if (description.isBlank()) {
-            return List.of();
-        }
-        try {
-            String query = safety.normalize(description);
-            String keyword = List.of("灯不亮", "断网", "漏水", "照明", "水管", "网络", "门锁", "桌椅", "插座", "空调")
-                    .stream().filter(query::contains).findFirst().orElseGet(() -> limit(query, 50));
-            var found = reader.search(category, keyword, 1, 5);
-            List<FaqDetail> result = new ArrayList<>();
-            for (FaqItem item : found.items()) {
-                if (result.size() >= 3) {
-                    break;
-                }
-                FaqDetail detail = reader.faqDetail(Long.parseLong(item.id()));
-                if (detail.version() == item.version() && !danger(detail.question())
-                        && (category == 0 || Long.toString(category).equals(detail.categoryId()))
-                        && sanitize(detail.question(), user).equals(detail.question())) {
-                    result.add(detail);
-                }
-            }
-            return List.copyOf(result);
-        } catch (RuntimeException ex) {
-            return List.of();
-        }
+    /** 固定拒绝响应，不透露能力是否曾存在。 */
+    private BizException callbackDenied() {
+        return new BizException(BizCode.UNAUTHORIZED, "ASSISTANT_CALLBACK_DENIED", "只读检索不可用");
     }
 
-    /** 重新验证每个确切动作版本、FAQ 发布版本及全套步骤，拒绝混入未知项。 */
-    private List<SafeStep> confirmed(List<FaqDetail> candidates, List<String> ids) {
-        if (ids == null || ids.isEmpty() || ids.size() > 8 || new HashSet<>(ids).size() != ids.size()) {
-            return List.of();
-        }
-        try {
-            for (FaqDetail candidate : candidates) {
-                List<String> expected = candidate.steps().stream().map(SafeStep::actionId).toList();
-                if (expected.size() != ids.size() || !new HashSet<>(expected).equals(new HashSet<>(ids))) {
-                    continue;
-                }
-                FaqDetail fresh = reader.faqDetail(Long.parseLong(candidate.id()));
-                List<SafeStep> allowed = reader.allowedActions(ids.stream().map(Long::valueOf).toList(),
-                        Long.parseLong(candidate.categoryId()));
-                if (fresh.selfHelpAllowed() && fresh.version() == candidate.version()
-                        && fresh.steps().equals(candidate.steps()) && new HashSet<>(allowed).equals(new HashSet<>(fresh.steps()))) {
-                    return fresh.steps();
-                }
-            }
-        } catch (RuntimeException ex) {
-            return List.of();
-        }
-        return List.of();
+    /** 不可用时保留原文建议并诚实说明需要维修工。 */
+    private TurnResult fallback(String id, Session session, String description) {
+        appendHistory(session, description, UNCERTAIN);
+        return result(id, session, "NEEDS_DISPATCH", null, "OFFLINE", UNCERTAIN, null, false);
     }
 
-    /** 不可用时仅降级至权威 FAQ 或空草稿，不伪造生成推断。 */
-    private TurnResult fallback(String id, Session session, List<FaqDetail> candidates, String description) {
-        if (!candidates.isEmpty()) {
-            FaqDetail candidate = candidates.get(0);
-            List<SafeStep> steps = confirmed(candidates,
-                    candidate.steps().stream().map(SafeStep::actionId).toList());
-            if (!steps.isEmpty()) {
-                appendHistory(session, description, "已提供帮助中心安全观察步骤");
-                if (session.category == 0) {
-                    session.category = validateCategory(candidate.categoryId());
-                }
-                session.lastTitle = limit(candidate.question(), 100);
-                return result(id, session, "SELF_SERVICE", null, List.of(), steps, "FAQ", "模型暂不可用，已显示帮助中心内容");
-            }
-        }
-        appendHistory(session, description, "模型暂不可用");
-        return result(id, session, "NEEDS_DISPATCH", null, List.of(), List.of(), "OFFLINE", "诊断暂不可用，请直接报修");
-    }
-
-    /** 保存最多三轮脱敏上下文；不保存模型任意追问或图片。 */
+    /** Java 仅维护认证会话中有限脱敏消息，Python 负责理解其内容及决定追问。 */
     private void appendHistory(Session session, String input, String answer) {
-        session.history.add(new History("user", input));
-        session.history.add(new History("assistant", answer));
-        while (session.history.size() > 6) {
+        session.history.add(new History("user", limit(input, 500)));
+        session.history.add(new History("assistant", limit(answer, 500)));
+        while (session.history.size() > 12) {
             session.history.remove(0);
         }
     }
 
-    /** 模型响应必须具有完整的有限结构。 */
-    private boolean valid(AgentResult response) {
-        return response != null && response.status() != null && STATES.contains(response.status()) && response.causes() != null
-                && response.causes().size() <= 3 && response.causes().stream().allMatch(c -> c != null && c.length() <= 100)
-                && response.actionIds() != null && response.actionIds().size() <= 8
-                && response.actionIds().stream().allMatch(v -> v != null && v.matches("[1-9][0-9]{0,18}"))
-                && response.confidence() != null && Double.isFinite(response.confidence()) && response.confidence() >= 0
-                && response.confidence() <= 1 && response.source() != null && safeLength(response.title(), 100)
-                && safeLength(response.description(), 500) && safeLength(response.question(), 500)
-                && safeLength(response.notice(), 500);
+    /** 验证内网契约、引用与独立追问上限，不接受自由操作或写命令。 */
+    private boolean valid(AgentResult response, Session session) {
+        if (response == null || response.status() == null || !STATES.contains(response.status())
+                || response.causes() == null || !response.causes().isEmpty()
+                || (response.actionIds() != null && !response.actionIds().isEmpty())
+                || response.confidence() == null || !Double.isFinite(response.confidence()) || response.confidence() < 0
+                || response.confidence() > 1 || response.source() == null
+                || !Set.of("AI", "FAQ", "OFFLINE", "SAFETY").contains(response.source())
+                || !safeLength(response.title(), 100) || !safeLength(response.description(), 500)
+                || !safeLength(response.notice(), 2500) || !safeLength(response.reply(), 2500)
+                || response.reply() == null || response.reply().isBlank()
+                || response.followupCount() == null || response.canAsk() == null) {
+            return false;
+        }
+        boolean asking = "ASK_USER".equals(response.status());
+        boolean faq = "FAQ_GUIDANCE".equals(response.status());
+        return response.followupCount() == session.followups + (asking ? 1 : 0)
+                && response.followupCount() <= MAX_FOLLOWUPS
+                && (!asking || ("AI".equals(response.source()) && response.question() != null
+                        && !response.question().isBlank() && safeLength(response.question(), 200)))
+                && (asking || response.question() == null)
+                && (!faq || ("FAQ".equals(response.source()) && response.faqId() != null
+                        && response.faqVersion() != null && response.faqVersion() > 0))
+                && (faq || (response.faqId() == null && response.faqVersion() == null));
     }
 
-    /** 拒绝越界文字并过滤操作指令；步骤文本绝不取自模型。 */
-    private boolean safeText(String value, int max) {
-        return value != null && !value.isBlank() && safeLength(value, max) && !UNSAFE_OUTPUT.matcher(value).find();
-    }
-
-    /** 验证文字字段长度。 */
+    /** 验证内网文字字段长度。 */
     private boolean safeLength(String value, int max) {
         return value == null || value.codePointCount(0, value.length()) <= max;
     }
 
-    /** 独立风险策略保守阻断，不能将无危险关键词视为安全证明。 */
-    private boolean danger(String value) {
-        return DANGER.matcher(safety.normalize(value)).find();
-    }
-
     /** 对外发文字先移除已知身份、地点、联系方式及控制字符。 */
     private String sanitize(String text, CurrentUser user) {
+        return safeAgentText(text, user, 500);
+    }
+
+    /** 模型回复保留通用地点问法，只抹除已知身份与明显联系方式。 */
+    private String safeAgentText(String text, CurrentUser user, int max) {
         String value = text == null ? "" : text;
         if (user.displayName() != null && !user.displayName().isBlank()) {
             value = value.replace(user.displayName(), "[已隐藏]");
@@ -436,34 +608,9 @@ public class AssistantService {
         if (user.username() != null && !user.username().isBlank()) {
             value = value.replace(user.username(), "[已隐藏]");
         }
-        value = PRIVATE_TEXT.matcher(value).replaceAll("[已隐藏]");
-        return limit(value.replaceAll("\\p{Cntrl}", " ").strip(), 500);
-    }
-
-    /** 从唯一现行 FAQ 分类或实际启用分类名称匹配建议，歧义交给用户选择。 */
-    private long suggestCategory(List<FaqDetail> candidates, String input) {
-        List<String> matched = candidates.stream().map(FaqDetail::categoryId).distinct().toList();
-        if (matched.size() == 1) {
-            return validateCategory(matched.get(0));
-        }
-        if (!matched.isEmpty() || input == null || input.isBlank()) {
-            return 0;
-        }
-        try {
-            String text = safety.normalize(input);
-            var selected = categories.enabled().stream().filter(c -> c.getName() != null && !c.getName().isBlank()
-                    && text.contains(safety.normalize(c.getName()))).toList();
-            return selected.size() == 1 ? selected.get(0).getId() : 0;
-        } catch (RuntimeException ex) {
-            return 0;
-        }
-    }
-
-    /** 仅从实际选中的 FAQ 关联分类，多个分类或停用时由用户选择。 */
-    private long inferCategory(List<FaqDetail> candidates, List<SafeStep> steps) {
-        List<String> ids = candidates.stream().filter(candidate -> candidate.steps().equals(steps))
-                .map(FaqDetail::categoryId).distinct().toList();
-        return ids.size() == 1 ? validateCategory(ids.get(0)) : 0;
+        value = value.replaceAll("(?i)https?://\\S+|[\\w.+-]+@[\\w.-]+\\.[a-z]{2,}|"
+                + "(?:\\+?86[- ]?)?1[3-9]\\d{9}|\\b\\d{6,}\\b", "[已隐藏]");
+        return limit(value.replaceAll("\\p{Cntrl}", " ").strip(), max);
     }
 
     /** 只复用实际启用分类；识别失败保留空分类待用户选择。 */
@@ -482,22 +629,23 @@ public class AssistantService {
         return 0;
     }
 
-    /** 返回固定危险安全提示，不生成现场操作指令或派单。 */
-    private String emergencyNotice(boolean independentlyDetected) {
-        return "现场可能有危险，请远离危险区域并联系校园安全值班渠道；系统不能确认现场安全。"
-                + (independentlyDetected ? "可核对高优报修草稿。" : "请核对现场描述，并按实际情况选择报修优先级。");
-    }
-
-    /** 输出临时草稿与授权知识步骤，无工单创建副作用。 */
-    private TurnResult result(String id, Session session, String status, String question, List<String> causes,
-            List<SafeStep> steps, String source, String notice) {
+    /** 输出可编辑草稿、自然回复及原文引用，不创建工单或永久附件。 */
+    private TurnResult result(String id, Session session, String status, String question, String source,
+            String reply, FaqGuidance guidance, boolean canAsk) {
         String description = session.lastDescription == null || session.lastDescription.isBlank()
                 ? "请补充实际故障现象" : session.lastDescription;
         String title = session.lastTitle == null || session.lastTitle.isBlank() ? limit(description, 100) : session.lastTitle;
         String categoryId = session.category > 0 ? Long.toString(session.category) : null;
+        Draft draft = session.agentDraft;
+        if (draft == null) {
+            draft = new Draft(title, description, categoryId, session.dangerous ? "HIGH" : "NORMAL", null, null, false);
+        } else if (session.dangerous) {
+            draft = new Draft(draft.title(), draft.description(), draft.categoryId(), "HIGH",
+                    draft.buildingCode(), draft.room(), true);
+        }
         session.lastSource = source;
-        return new TurnResult(id, status, question, causes, steps, new Draft(title, description, categoryId,
-                session.dangerous ? "HIGH" : "NORMAL"), source, notice, TraceIdUtil.current());
+        return new TurnResult(id, status, question, List.of(), List.of(), draft, source, reply, TraceIdUtil.current(),
+                guidance, reply, session.followups, canAsk);
     }
 
     /** 按 Unicode 字符限制文本，避免截断代理项。 */

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
 import { ref } from 'vue'
+import AdminFileUpload from '@/components/AdminFileUpload.vue'
 import { submitImport, type Job } from '@/api/users'
 import UserImportTaskResult from './UserImportTaskResult.vue'
 
@@ -20,25 +21,12 @@ const csvColumns: Record<string, string> = {
 const template = Object.keys(csvColumns).join(',')
 const maxBytes = 2 * 1024 * 1024
 const selected = ref<File>()
-const dragging = ref(false)
-const fileInput = ref<HTMLInputElement>()
 const active = ref<Job>()
 const sending = ref(false)
 const error = ref('')
 let retryKey: string | undefined
 function message(issue: unknown) {
   return issue instanceof Error ? issue.message : '操作失败，请重试'
-}
-
-function selectFile(event: Event) {
-  const target = event.target as HTMLInputElement
-  const file = target.files?.[0]
-  if (file) void setFile(file)
-}
-
-function onDrop(event: DragEvent) {
-  dragging.value = false
-  if (!sending.value) setFile(event.dataTransfer?.files[0])
 }
 
 const rowCount = ref<number>()
@@ -80,11 +68,9 @@ async function setFile(file?: File) {
   if (!file) return
   if (!file.name.toLowerCase().endsWith('.csv') || !file.size || file.size > maxBytes) {
     error.value = '请选择非空、大小不超过 2 MiB 的 CSV 文件'
-    if (fileInput.value) fileInput.value.value = ''
     return
   }
   selected.value = file
-  if (fileInput.value) fileInput.value.value = ''
   try {
     const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())
     if (selected.value !== file) return
@@ -130,7 +116,6 @@ async function submit() {
     selected.value = undefined
     checked.value = false
     rowCount.value = undefined
-    if (fileInput.value) fileInput.value.value = ''
     retryKey = undefined
     active.value = job
     emit('submitted', job)
@@ -147,37 +132,17 @@ async function submit() {
   <div class="embedded flex w-full min-w-0 flex-col gap-4">
     <el-card v-if="!active" shadow="never" class="upload-card !rounded-table !border-line">
       <form class="grid gap-3" @submit.prevent="submit">
-        <label
-          class="csv-upload"
-          :class="{ 'has-file': selected, 'is-dragging': dragging, 'is-invalid': error, 'is-disabled': sending }"
-          @dragover.prevent="dragging = !sending"
-          @dragleave="dragging = false"
-          @drop.prevent="onDrop"
-        >
-          <input
-            ref="fileInput"
-            type="file"
-            accept=".csv,text/csv"
-            aria-label="选择 CSV"
-            :aria-describedby="error ? 'csv-help csv-error' : 'csv-help'"
-            :aria-invalid="Boolean(error)"
-            :disabled="sending"
-            @change="selectFile"
-          />
-          <Icon :icon="selected ? 'ph:file-csv' : 'ph:upload-simple'" class="text-link" aria-hidden="true" />
-          <strong>{{ selected?.name || '拖放文件到这里，或点击上传' }}</strong>
-          <span id="csv-help">{{
-            selected
-              ? selected.size < 1024
-                ? selected.size + ' 字节'
-                : (selected.size / 1024).toFixed(1) + ' KB'
-              : 'CSV 格式 · UTF-8 编码 · 最大 2 MiB'
-          }}</span>
-          <span v-if="selected" class="text-link">更换文件</span>
-        </label>
-        <p v-if="error" id="csv-error" class="csv-error" role="alert">{{ error }}</p>
+        <AdminFileUpload
+          :file="selected"
+          accept=".csv,text/csv"
+          input-label="选择 CSV"
+          help="CSV 格式 · UTF-8 编码 · 最大 2 MiB"
+          :disabled="sending"
+          :error="error"
+          @select="setFile"
+        />
         <div
-          v-else-if="selected && checked"
+          v-if="!error && selected && checked"
           role="status"
           class="rounded-control bg-success-bg p-3 text-body-sm text-success-fg"
         >
@@ -214,89 +179,5 @@ async function submit() {
 }
 .embedded .upload-card :deep(.el-card__body) {
   padding: 0;
-}
-.embedded .import-cancel {
-  --el-button-bg-color: transparent;
-  --el-button-border-color: var(--bx-border-input);
-  --el-button-text-color: var(--bx-text-secondary);
-  --el-button-hover-bg-color: var(--bx-color-soft);
-  --el-button-hover-border-color: var(--bx-border-input-hover);
-  --el-button-hover-text-color: var(--bx-text-primary);
-  --el-button-active-bg-color: var(--bx-color-soft);
-  --el-button-active-border-color: var(--bx-border-input-hover);
-  --el-button-active-text-color: var(--bx-text-primary);
-
-  font-weight: var(--bx-font-semibold);
-}
-.csv-upload.has-file {
-  min-height: 76px;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  align-items: center;
-  justify-items: start;
-  background: var(--bx-color-field);
-  border-style: solid;
-  text-align: left;
-}
-.has-file svg {
-  grid-row: 1/3;
-}
-.has-file span:last-child {
-  grid-column: 3;
-  grid-row: 1/3;
-}
-.csv-upload {
-  position: relative;
-  display: grid;
-  min-height: 186px;
-  place-content: center;
-  justify-items: center;
-  gap: var(--bx-space-2);
-  padding: var(--bx-space-3);
-  border: 1px dashed var(--bx-color-link);
-  border-radius: var(--bx-radius-upload);
-  background: var(--bx-color-upload-idle);
-  color: var(--bx-text-secondary);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-.csv-upload :deep(svg.iconify) {
-  width: 34px;
-  height: 34px;
-}
-.csv-upload span {
-  font-size: var(--bx-text-12);
-}
-.csv-upload input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-.csv-upload:focus-within {
-  outline: 2px solid var(--bx-border-focus);
-  outline-offset: 2px;
-}
-.csv-upload:hover {
-  border-color: var(--bx-border-input-hover);
-}
-.csv-upload.is-dragging {
-  border-color: var(--bx-border-focus);
-  background: var(--bx-color-primary-subtle);
-}
-.csv-upload.is-disabled {
-  border-color: var(--bx-border-default);
-  background: var(--bx-color-surface-sunken);
-  color: var(--bx-text-disabled);
-}
-.csv-upload.is-disabled input {
-  cursor: not-allowed;
-}
-.csv-upload.is-invalid {
-  border-color: var(--bx-border-danger);
-}
-.csv-error {
-  color: var(--bx-color-danger-fg);
 }
 </style>

@@ -103,6 +103,25 @@ public class NotificationFeedMapper {
                 .param("who", receiver).param("key", eventKey).query(Long.class).optional();
     }
 
+    /** 同一收件人同一险情保留一个无人接管通知，已隐去的最新代际仍可重开。 */
+    public Optional<Long> latestUnclaimed(long receiver, long caseId) {
+        return jdbc.sql("""
+                SELECT id FROM notification
+                WHERE receiver_user_id=:who AND emergency_case_id=:case AND event_type='EMERGENCY_UNCLAIMED'
+                ORDER BY created_seq DESC,id DESC LIMIT 1 FOR UPDATE
+                """).param("who", receiver).param("case", caseId).query(Long.class).optional();
+    }
+
+    /** 后续事件更新原通知的最新提醒时间及代际；迟到重放不刷新该行。 */
+    public int refreshUnclaimed(long receiver, long id, long caseId, Timestamp eventAt, long seq) {
+        return jdbc.sql("""
+                UPDATE notification SET created_at=:at,created_seq=:seq,read_at=NULL,read_seq=NULL
+                WHERE receiver_user_id=:who AND id=:id AND emergency_case_id=:case
+                    AND event_type='EMERGENCY_UNCLAIMED' AND created_at<:at
+                """).param("who", receiver).param("id", id).param("case", caseId)
+                .param("at", eventAt).param("seq", seq).update();
+    }
+
     /** 生成本人通知，但不在这里提交；Outbox 交付标记与版本更新必须同事务成功。 */
     public void insert(long receiver, long ticket, String eventKey, String type, Timestamp eventAt,
             Long caseId, long seq) {

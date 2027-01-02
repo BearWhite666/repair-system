@@ -61,7 +61,8 @@ describe('管理员工作台的真实页面交互', () => {
     await flushPromises()
     expect(view.get('dl').text()).toContain('3')
     expect(view.get('dl').text()).not.toContain('99')
-    expect(dashboardPerformance).not.toHaveBeenCalled()
+    expect(vi.mocked(dashboardPerformance).mock.calls.at(-1)?.[0].categoryId).toBe('9')
+    expect(view.get('[aria-label="每日新增工单"]').find('polyline').exists()).toBe(true)
     view.unmount()
   })
   it('没有考核权限不发绩效请求；空数据不显示捏造的平均值', async () => {
@@ -69,12 +70,8 @@ describe('管理员工作台的真实页面交互', () => {
     vi.mocked(dashboardOverview).mockResolvedValue(summary(0))
     const view = open()
     await flushPromises()
-    expect(view.get('dl').text()).toContain('—')
+    expect(view.text()).toContain('—')
     expect(view.text()).toContain('当前条件下暂无工单')
-    await view
-      .findAll('button')
-      .find((b) => b.text() === '维修工绩效')!
-      .trigger('click')
     expect(view.text()).toContain('没有查看维修工考核的权限')
     expect(dashboardPerformance).not.toHaveBeenCalled()
     view.unmount()
@@ -84,13 +81,52 @@ describe('管理员工作台的真实页面交互', () => {
     vi.mocked(dashboardPerformance).mockRejectedValue(Object.assign(new Error('missing'), { status: 404 }))
     const view = open()
     await flushPromises()
-    await view
-      .findAll('button')
-      .find((b) => b.text() === '维修工绩效')!
-      .trigger('click')
-    await flushPromises()
     expect(view.text()).toContain('维修工考核尚未接入')
     expect(view.text()).not.toContain('当前条件下暂无绩效记录')
+    view.unmount()
+  })
+  it('按日查看趋势，展开和收起绩效，保留真实零分与缺失值', async () => {
+    vi.mocked(dashboardOverview).mockResolvedValue({
+      ...summary(3),
+      satisfaction: 4,
+      ratings: [{ label: '4', count: 2 }],
+      trend: [
+        { label: '2027-01-01', count: 1 },
+        { label: '2027-01-02', count: 2 },
+      ],
+    })
+    const items = Array.from({ length: 5 }, (_, i) => ({
+      workerId: String(i),
+      workerName: '维修员' + i,
+      employeeNo: String(i),
+      assignedCount: 1,
+      completedCount: 0,
+      satisfaction: null,
+      reviewCount: 0,
+      slaSampleCount: 0,
+      score: i === 0 ? 0 : null,
+      overdueCount: 0,
+      overdueRate: null,
+      reworkCount: 0,
+      reworkRate: null,
+      timedRounds: 0,
+      avgProcessingHours: null,
+    }))
+    vi.mocked(dashboardPerformance).mockResolvedValue({ items, total: 5, page: 1, pageSize: 10 })
+    const view = open()
+    await flushPromises()
+    const trend = view.get('[role="slider"]')
+    await trend.trigger('keydown', { key: 'ArrowLeft' })
+    expect(trend.text()).toContain('2027-01-01 · 1 张')
+    expect(view.text()).toContain('2 条评价')
+    expect(view.findAll('tbody tr')).toHaveLength(4)
+    expect(view.get('tbody tr td:last-child').text()).toBe('0')
+    const toggle = view.findAll('button').find((b) => b.text() === '查看全部')!
+    await toggle.trigger('click')
+    expect(view.findAll('tbody tr')).toHaveLength(5)
+    expect(view.get('tbody tr:last-child td:last-child').text()).toBe('—')
+    await toggle.trigger('click')
+    expect(view.findAll('tbody tr')).toHaveLength(4)
     view.unmount()
   })
 })

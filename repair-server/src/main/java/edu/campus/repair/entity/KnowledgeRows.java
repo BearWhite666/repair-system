@@ -19,15 +19,25 @@ public final class KnowledgeRows {
     public record Version(long entryId, int version, String title, String normalizedTitle, long primaryCategoryId,
             int sortOrder, String sourceReference, String verificationNote, String actionTemplate, String actionRisk,
             String toolsUsed, boolean userDoable, boolean approved, long authorId, Instant createdAt,
-            Instant publishedAt) {
+            Instant publishedAt, String answer) {
     }
 
     /** FAQ 的有序动作绑定。 */
     public record Reference(long actionId, int actionVersion) {
     }
 
+    /** FAQ 版本的有序步骤：内联模板或旧引用。 */
+    public record SnapshotStep(Long actionId, Integer actionVersion, String inlineTemplate) {
+    }
+
+    /** 可见且满足当前权限的步骤行，步骤位置来自版本快照。 */
+    public record PublicStep(int stepOrder, String inlineTemplate, Long actionId, Integer actionVersion,
+            String actionTemplate, String actionRisk, String toolsUsed, boolean userDoable, boolean approved) {
+    }
+
     /** 回源后才可作为公开搜索项。 */
-    public record FaqRow(long id, int version, String question, long categoryId) {
+    public record FaqRow(long id, int version, String question, long categoryId, String answer,
+            boolean approved, String sourceReference, String verificationNote) {
     }
 
     /** 公开详情单语句内同时读取的当前动作与绑定。 */

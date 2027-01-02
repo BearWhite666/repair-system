@@ -31,7 +31,6 @@ watch(
 )
 const shortcuts = [
   ['orders', '我的工单', '查看维修进度', 'ph:clipboard-text'],
-  ['ai', 'AI 故障诊断', '智能分析故障', 'ph:pulse'],
   ['help', '自助排查', '查找解决方法', 'ph:toolbox'],
   ['messages', '消息中心', '查看最新通知', 'ph:bell'],
 ]
@@ -84,7 +83,7 @@ const service = computed(() => shortcuts.find(([path]) => route.name === 'user-'
         >
       </div>
       <div
-        class="my-4 grid grid-cols-4 rounded-xl border border-line bg-surface py-4 min-[821px]:my-6 min-[821px]:divide-x min-[821px]:divide-line min-[821px]:py-5"
+        class="my-4 grid grid-cols-3 rounded-xl border border-line bg-surface py-4 min-[821px]:my-6 min-[821px]:divide-x min-[821px]:divide-line min-[821px]:py-5"
       >
         <RouterLink
           v-for="[path, label, caption, icon] in shortcuts"
@@ -113,7 +112,9 @@ const service = computed(() => shortcuts.find(([path]) => route.name === 'user-'
           /></RouterLink>
         </div>
         <div class="mt-4" v-if="recent?.length"><OrderRow v-for="row in recent" :key="row.id" :row="row" /></div>
-        <button v-else-if="failed" class="py-6 text-link" @click="loadRecent">最近报修加载失败，点击重试</button>
+        <AdminEmptyState v-else-if="failed" error icon="ph:cloud-slash" title="最近报修加载失败">
+          <el-button round @click="loadRecent">重试</el-button>
+        </AdminEmptyState>
         <el-skeleton v-else-if="!recent" class="mt-4" :rows="2" animated />
         <div v-else class="grid justify-items-center gap-3 py-9 text-body text-ink-secondary">
           <Icon icon="ph:clipboard-text" class="h-10 w-10 text-ink-caption" />
@@ -128,7 +129,7 @@ const service = computed(() => shortcuts.find(([path]) => route.name === 'user-'
             >更多<Icon icon="ph:caret-right"
           /></RouterLink>
         </div>
-        <AdminEmptyState v-if="questionsFailed" icon="ph:book-open-text" title="常见问题暂时无法加载">
+        <AdminEmptyState v-if="questionsFailed" error icon="ph:cloud-slash" title="常见问题暂时无法加载">
           <button type="button" class="text-link" @click="loadQuestions">重试</button>
           <RouterLink class="text-link" to="/user/help">去帮助中心</RouterLink>
         </AdminEmptyState>
@@ -152,9 +153,7 @@ const service = computed(() => shortcuts.find(([path]) => route.name === 'user-'
       <section v-else-if="!home" class="rounded-xl border border-line bg-surface p-6">
         <template
           ><h1 class="text-display font-semibold">{{ service?.[1] }}</h1>
-          <p class="my-5">
-            此服务暂未开放。{{ route.name === 'user-ai' ? '可在报修页填写故障描述，使用智能预填。' : '' }}
-          </p>
+          <p class="my-5">此服务暂未开放。</p>
           <RouterLink class="text-primary" to="/user/report">我要报修</RouterLink></template
         >
       </section>

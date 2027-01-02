@@ -1,5 +1,7 @@
 package edu.campus.repair.common.dto;
 
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.Instant;
 import java.util.List;
 
@@ -20,10 +22,36 @@ public final class KnowledgeModels {
     }
 
     /** FAQ 与动作草稿；不同类别只接收相应字段。 */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record StepInput(String kind, String template, String actionId, Integer version) {
+        /** 拒绝自定义操作说明和未知步骤字段。 */
+        @JsonAnySetter
+        public void unknown(String key, Object value) {
+            throw new IllegalArgumentException("未知步骤字段");
+        }
+    }
+
+    /** FAQ 及旧动作草稿。 */
     public record DraftRequest(Integer expectedRevision, String title, String primaryCategoryId,
             List<String> categoryIds, Integer sortOrder, List<String> keywords, List<ActionRef> actions,
             String sourceReference, String verificationNote, String actionTemplate, String actionRisk,
-            List<String> tools, Boolean userDoable, Boolean approved) {
+            List<String> tools, Boolean userDoable, Boolean approved, List<StepInput> steps, String answer) {
+        /** 保留旧调用者的构造形式。 */
+        public DraftRequest(Integer expectedRevision, String title, String primaryCategoryId,
+                List<String> categoryIds, Integer sortOrder, List<String> keywords, List<ActionRef> actions,
+                String sourceReference, String verificationNote, String actionTemplate, String actionRisk,
+                List<String> tools, Boolean userDoable, Boolean approved) {
+            this(expectedRevision, title, primaryCategoryId, categoryIds, sortOrder, keywords, actions,
+                    sourceReference, verificationNote, actionTemplate, actionRisk, tools, userDoable, approved, null, null);
+        }
+        /** 保留 V23 调用形式；写服务仍拒绝非空旧步骤。 */
+        public DraftRequest(Integer expectedRevision, String title, String primaryCategoryId,
+                List<String> categoryIds, Integer sortOrder, List<String> keywords, List<ActionRef> actions,
+                String sourceReference, String verificationNote, String actionTemplate, String actionRisk,
+                List<String> tools, Boolean userDoable, Boolean approved, List<StepInput> steps) {
+            this(expectedRevision, title, primaryCategoryId, categoryIds, sortOrder, keywords, actions,
+                    sourceReference, verificationNote, actionTemplate, actionRisk, tools, userDoable, approved, steps, null);
+        }
     }
 
     /** 发布与停用的并发参数。 */
@@ -43,7 +71,7 @@ public final class KnowledgeModels {
     public record AdminVersion(int version, String title, String primaryCategoryId, List<String> categoryIds,
             int sortOrder, List<String> keywords, List<ActionRef> actions, String sourceReference,
             String verificationNote, String actionTemplate, String actionRisk, List<String> tools,
-            boolean userDoable, boolean approved, Instant createdAt, Instant publishedAt) {
+            boolean userDoable, boolean approved, Instant createdAt, Instant publishedAt, List<StepInput> steps, String answer) {
     }
 
     /** 管理详情含独立的当前发布版和草稿。 */
@@ -75,7 +103,13 @@ public final class KnowledgeModels {
     /** 公开详情，隐藏内部来源、草稿和历史版本。 */
     public record FaqDetail(String id, int version, String question, String categoryId, String source,
             boolean selfHelpAllowed, List<SafeStep> steps, String notice, ReportSuggestion reportSuggestion,
-            String feedbackContext) {
+            String feedbackContext, String answer) {
+        /** 旧只读调用没有正文。 */
+        public FaqDetail(String id, int version, String question, String categoryId, String source,
+                boolean selfHelpAllowed, List<SafeStep> steps, String notice, ReportSuggestion reportSuggestion,
+                String feedbackContext) {
+            this(id, version, question, categoryId, source, selfHelpAllowed, steps, notice, reportSuggestion, feedbackContext, null);
+        }
     }
 
     /** 客户端只提交服务器签发凭据，不能自行声明归属。 */

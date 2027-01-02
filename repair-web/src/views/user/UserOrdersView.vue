@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { registerEmergency, simulation, uploadEmergencyPhoto } from '@/api/emergencies'
 import { getEmergencyCapability } from '@/api/productionEmergencies'
 import { computed, ref, watch, onUnmounted, nextTick } from 'vue'
@@ -635,7 +636,7 @@ async function escalate() {
 }
 </script>
 <template>
-  <main :class="history ? 'min-w-0' : 'mx-auto w-[92%] max-w-[1080px] py-5 md:py-7'">
+  <main :class="history ? 'min-w-0' : 'mx-auto w-[92%] max-w-[1080px] py-6'">
     <RouterLink
       v-if="history && !id"
       :to="{ name: 'user-me' }"
@@ -643,8 +644,10 @@ async function escalate() {
     >
       <Icon icon="ph:arrow-left" aria-hidden="true" />返回个人中心
     </RouterLink>
-    <div v-if="wide || !id" class="mb-5 flex items-center justify-between">
-      <h1 class="text-title font-semibold md:text-display">{{ history ? '历史工单' : '我的工单' }}</h1>
+    <div v-if="wide || !id" class="mb-5 flex items-start justify-between">
+      <h1 class="font-semibold" :class="history ? 'text-title md:text-display' : 'text-display'">
+        {{ history ? '历史工单' : '我的工单' }}
+      </h1>
       <RouterLink
         v-if="!history"
         to="/user/report"
@@ -723,12 +726,12 @@ async function escalate() {
           <button class="text-link" @click="retry++">重试</button>
           <RouterLink class="ml-3 text-link" :to="{ name: 'user-history' }">历史工单</RouterLink>
         </div>
-        <div v-else-if="failed" role="alert" class="p-8 text-center">
-          工单加载失败 <button class="text-link" @click="retry++">重试</button
-          ><RouterLink v-if="filtered" class="ml-3 text-link" :to="{ name: listName, params: { id: undefined } }"
+        <AdminEmptyState v-else-if="failed" error icon="ph:cloud-slash" title="工单加载失败" class="p-4">
+          <el-button round @click="retry++">重试</el-button>
+          <RouterLink v-if="filtered" class="text-link" :to="{ name: listName, params: { id: undefined } }"
             >清空筛选</RouterLink
           >
-        </div>
+        </AdminEmptyState>
         <el-skeleton v-else-if="!data" class="p-6" animated :rows="6" />
         <template v-else-if="data.result.items.length">
           <OrderRow
@@ -781,15 +784,15 @@ async function escalate() {
         aria-label="工单详情"
         class="min-w-0 break-words rounded-xl border border-line bg-surface p-4 shadow-card outline-none md:p-6"
       >
-        <div v-if="error" role="alert" class="py-6 text-center">
-          {{ error }} <button class="text-link" @click="reload++">重试</button>
+        <AdminEmptyState v-if="error" error icon="ph:cloud-slash" :title="error">
+          <el-button round @click="reload++">重试</el-button>
           <RouterLink
             v-if="wide && route.params.id"
-            class="ml-3 text-link"
+            class="text-link"
             :to="{ name: listName, params: { id: undefined }, query: listQuery }"
             >返回列表</RouterLink
           >
-        </div>
+        </AdminEmptyState>
         <el-skeleton v-else-if="!detail" animated :rows="8" />
         <TicketChatPanel
           v-else-if="chatOpen"

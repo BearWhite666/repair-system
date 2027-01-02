@@ -42,7 +42,7 @@ final class KnowledgeRowMappers {
                 row.getString("source_reference"), row.getString("verification_note"), row.getString("action_template"),
                 row.getString("action_risk"), row.getString("tools_used"), row.getBoolean("user_doable"),
                 row.getBoolean("approved"), row.getLong("author_id"), instant(row, "created_at"),
-                instant(row, "published_at"));
+                instant(row, "published_at"), row.getString("answer_text"));
     }
 
     /** 真实索引任务及可空租约时间。 */

@@ -6,6 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {defaultBusinessResources, resourceHome} from './design-index.mjs';
+import {designGate} from './ui-design-gate.mjs';
 
 const checker = fileURLToPath(new URL('./sdlc-check.mjs', import.meta.url));
 const skill = path.resolve(path.dirname(checker), '..');
@@ -47,7 +48,7 @@ function fixture(t) {
   }
   function run({version='3.0.0',task='新功能或重大重构',stage='build',id='login',delivery='进行中'}={}) {
     doc('state',read('assets/templates/state.md')
-      .replace('3.0.0',version).replace('<本次任务类别>',task)
+      .replace(/工作流版本: [^\n]+/,'工作流版本: '+version).replace('<本次任务类别>',task)
       .replace('交付状态: 进行中','交付状态: '+delivery)
       .replace('阶段键: init','阶段键: '+stage).replace('当前功能: 无','当前功能: '+id));
     write('feature-index.json',JSON.stringify(index));
@@ -193,4 +194,18 @@ test('单图可使用 PlantUML 图源，含边界时需具备实际判断节点'
   assert.ok(w.run().gaps.some(g=>g.includes('缺少带条件的判断分支')));
   w.write(ref,'@startuml\nstart\n:FLW-login-business-01;\nif (允许?) then (是)\n:继续;\nelse (否)\n:FLW-login-boundary-01;\nendif\nif (失败?) then (是)\n:FLW-login-exception-01;\nendif\nstop\n@enduml');
   assert.deepEqual(w.run().gaps,[]);
+});
+
+test('3.0.1 兼容旧项目且集成检查拦截已登记重大UI任务在确认前改代码',t=>{
+  const w=fixture(t);
+  const root=path.resolve(w.base,'../..');
+  const run=()=>w.run({version:'3.0.1',task:'小修',stage:'build',id:'无'});
+  assert.deepEqual(run().gaps,[]);
+  w.login();
+  const file='frontend/src/new-page.vue';
+  designGate(root,'begin',{feature:'login',task:'new-page',scope:'新增页面',sources:[file]});
+  assert.deepEqual(run().gaps,[]);
+  fs.mkdirSync(path.dirname(path.join(root,file)),{recursive:true});
+  fs.writeFileSync(path.join(root,file),'new UI');
+  assert.ok(run().gaps.some(x=>x.includes('UI设计前置门禁')&&x.includes(file)));
 });

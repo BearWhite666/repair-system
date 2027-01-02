@@ -51,6 +51,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/login", "/actuator/health", "/actuator/info", "/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/ws").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/telemetry/client-errors").permitAll()
+                        // 仅这三个回环工具回调由控制器校验短期活动能力，不允许其他内部路径匿名。
+                        .requestMatchers(HttpMethod.POST, "/api/assistant/internal/faq-search",
+                                "/api/assistant/internal/report-options", "/api/assistant/internal/report-draft").permitAll()
                         .requestMatchers("/api/admin/emergencies", "/api/admin/emergencies/**").authenticated()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()

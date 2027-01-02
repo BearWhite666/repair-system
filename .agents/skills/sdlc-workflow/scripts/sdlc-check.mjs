@@ -18,6 +18,7 @@ import { tableCells, validateUiDesignMockups } from './ui-resource-data.mjs';
 import { taskTypes, designGaps, deliveryGaps } from './delivery-check.mjs';
 import { checkUIRules } from './ui-rule-check.mjs';
 import { checkResourceConsistency } from './resource-consistency-check.mjs';
+import { designGateIssues } from './ui-design-gate.mjs';
 
 const STAGE_ORDER = ['init', 'research', 'requirements', 'architecture', 'standards', 'ui', 'test', 'ci', 'build'];
 const LEGACY_STAGES = new Set(['init', 'research', 'requirements', 'architecture', 'ui', 'build']);
@@ -425,10 +426,11 @@ function run(root) {
     }
     if (!consistency.issues.length) ok('资源一致性：UI 设计登记、项目 UI 声明、可静态定位的页面源码无冲突');
   }
+  for (const issue of designGateIssues(root)) gap('UI设计前置门禁：'+issue);
   const liveDesigns = registry.features.filter(f => f.status === 'design' && under(base,f.path));
   const card = stateText.split(/^##\s+/m,1)[0];
   const workflowVersion = getField(card, '工作流版本')?.trim();
-  const currentFormat = modern && /^3(?:\.0){0,2}$/.test(workflowVersion);
+  const currentFormat = modern && /^3(?:\.0(?:\.\d+)?)?$/.test(workflowVersion);
   const defaultRefs = {...defaultBusinessResources, ui:'ui/design.md', implementationIndex:'architecture/功能实现索引.md'};
   const resourcePath = key => {
     const ref = key === 'ui' ? registry.ui.design : registry.businessResources[key];
@@ -805,6 +807,7 @@ async function main() {
       ? { base: root, results: checkUi(root, { strict: true }) }
       : run(root);
     if (!args.uiOnly) result.results.push(...checkUi(root, { strict: true }));
+    else for (const issue of designGateIssues(root)) result.results.push({level:'GAP',msg:'UI设计前置门禁：'+issue});
     if (exists(path.join(root, '.BearWhite', 'sdlc-workflow'))) {
       const uiRules = await checkUIRules(root);
       for (const [level, entries] of [['GAP', uiRules.issues], ['WARN', uiRules.warnings]]) {

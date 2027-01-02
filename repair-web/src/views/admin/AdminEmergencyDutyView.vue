@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { ElMessage } from 'element-plus'
 import { Icon } from '@iconify/vue'
 import { computed, nextTick, onMounted, ref } from 'vue'
@@ -192,9 +193,9 @@ onMounted(() => void refresh())
       <el-button :tag="RouterLink" to="/admin/dispatch" round><Icon icon="ph:arrow-left" />返回调度安排</el-button>
       <el-button type="primary" round @click="open()"><Icon icon="ph:plus" />新增班次</el-button>
     </template>
-    <p v-if="error" role="alert" class="text-danger-fg">
-      {{ error }} <el-button text @click="refresh">重试</el-button>
-    </p>
+    <AdminEmptyState v-if="error" error icon="ph:cloud-slash" :title="error">
+      <el-button round @click="refresh">重试</el-button>
+    </AdminEmptyState>
     <p v-else-if="loading" role="status">正在读取值班安排…</p>
     <template v-else>
       <details v-if="gaps.length" class="mt-3 rounded-control border border-line bg-surface p-3">

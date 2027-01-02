@@ -9,6 +9,7 @@ import MobileWorkspaceTabs from '@/components/MobileWorkspaceTabs.vue'
 import UserAvatar from '@/components/UserAvatar.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import NotificationCenter from '@/components/NotificationCenter.vue'
+import RepairAssistant from './RepairAssistant.vue'
 import logo from '@/assets/logo.png'
 const auth = useAuthStore()
 const router = useRouter()
@@ -32,14 +33,12 @@ const desktop = [
   ['home', '首页'],
   ['report', '我要报修'],
   ['orders', '我的工单'],
-  ['ai', 'AI 助手'],
   ['help', '帮助中心'],
 ]
 const mobile = [
   ['home', '首页', 'ph:house'],
   ['orders', '工单', 'ph:clipboard-text'],
   ['report', '报修', 'ph:plus'],
-  ['ai', 'AI 助手', 'ph:chat-circle-dots'],
   ['me', '我的', 'ph:user-circle'],
 ]
 const profileTabs = computed(() =>
@@ -47,7 +46,6 @@ const profileTabs = computed(() =>
     { path: 'home', label: '首页', icon: 'ph:house' },
     { path: 'report', label: '报修', icon: 'ph:plus' },
     { path: 'orders', label: '工单', icon: 'ph:clipboard-text' },
-    { path: 'ai', label: 'AI 助手', icon: 'ph:chat-circle-dots' },
     { path: 'me', label: '我', icon: 'ph:user-circle' },
   ].map(({ path, label, icon }) => ({
     to: '/user/' + path,
@@ -128,6 +126,7 @@ async function accountCommand(command: string) {
       ><KeepAlive include="ReportView"
         ><component :is="Component" :key="String(auth.user?.id) + String($route.name)" /></KeepAlive
     ></RouterView>
+    <RepairAssistant v-if="auth.user?.roles.includes('REPORTER')" :key="auth.user.id" />
     <MobileWorkspaceTabs v-if="!chatView && profile.supported" class="min-[821px]:hidden" :items="profileTabs" />
     <nav
       v-else-if="!chatView"

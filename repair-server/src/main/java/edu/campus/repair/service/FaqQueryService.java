@@ -62,7 +62,7 @@ public class FaqQueryService {
         FaqDetail faq = reader.faqDetail(id);
         String token = tokens.issue(userId, contextKey, id, faq.version(), parseId(faq.categoryId()), null);
         return new FaqDetail(faq.id(), faq.version(), faq.question(), faq.categoryId(), faq.source(),
-                faq.selfHelpAllowed(), faq.steps(), faq.notice(), faq.reportSuggestion(), token);
+                false, java.util.List.of(), faq.notice(), faq.reportSuggestion(), token, faq.answer());
     }
 
     /** 响应幂等：同一上下文最多算一次阅读、一次未解决。 */

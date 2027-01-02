@@ -2,7 +2,7 @@
 name: sdlc-workflow
 description: 按任务影响选择软件工程入口，适用于已有项目查询和维护、新需求与功能、完整工程、规范和测试设计、CI、验收交付及工作流升级。支持 sdlc 系列命令和自然语言。
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 ---
 
 # 软件工程工作流
@@ -24,6 +24,8 @@ metadata:
 | 全新项目或整个系统重建 | [初始化](commands/sdlc-init.md) → [产品调研](commands/sdlc-research.md) → [需求](commands/sdlc-requirements.md) → [架构与技术调研](commands/sdlc-architecture.md) → [工程规范](commands/sdlc-standards.md) → 适用的[全局 UI](commands/sdlc-ui.md) → [测试策略](commands/sdlc-test.md)与 [CI 设计](commands/sdlc-ci.md) → [按功能设计、实施与交付](commands/sdlc-build.md)。 |
 | 专项任务 | 直接使用[工程规范](commands/sdlc-standards.md)、[界面](commands/sdlc-ui.md)、[测试](commands/sdlc-test.md)或 [CI](commands/sdlc-ci.md)对应命令，范围由用户目标决定。 |
 | 主动整体迁移 | [升级](commands/sdlc-upgrade.md)。只迁移工程资料，不自行开发新功能或发布。 |
+
+**UI 设计前置硬门禁（优先于小修例外）：** 新页面、整页重构、弹窗/抽屉整体布局重构或改变主要交互方向，哪怕用户明确说“直接改”或附截图，也必须先完整读取 [界面协议](commands/sdlc-ui.md)，执行本轮目标效果图→展示给用户→明确确认→脚本门禁通过→才允许编辑实现代码或分派编码。用户给的旧截图、口头方向同意、已有旧稿、实现后截图均不替代本轮效果图确认。仅明确且不改布局/交互的单点修复（颜色、字号、按钮宽度、间距、隐藏滚动条等）可直接改；与整体重构并列提出时不能借小修跳过门禁。
 
 ## 按需定位与交付
 

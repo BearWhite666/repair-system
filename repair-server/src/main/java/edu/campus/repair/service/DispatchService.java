@@ -36,7 +36,7 @@ public class DispatchService {
     void enqueue(long ticketId, Instant createdAt, boolean held) {
         db.sql("INSERT INTO dispatch_job(ticket_id,state,available_at) VALUES (:id,:state,:now)")
                 .param("id", ticketId).param("state", held ? "HOLD" : "READY")
-                .param("now", Timestamp.from(createdAt)).update();
+                .param("now", new Timestamp(createdAt.toEpochMilli())).update();
     }
 
     /** Show explainable candidates to the administrator. */
@@ -228,8 +228,9 @@ public class DispatchService {
                 "ratingPoints", rank.ratingPoints());
     }
 
+    /** 与数据库 TIMESTAMP(3) 精度一致，避免新入队时间被舍入到扫描截止之后。 */
     Timestamp now() {
-        return Timestamp.from(clock.instant());
+        return new Timestamp(clock.instant().toEpochMilli());
     }
 
     private static void ensurePending(DispatchRepository.Order order, int version) {

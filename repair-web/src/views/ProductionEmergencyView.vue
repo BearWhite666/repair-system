@@ -24,6 +24,7 @@ import {
 } from '@/api/productionEmergencies'
 import { formatTime } from '@/api/progress'
 import type { ApiError } from '@/api/http'
+import { errorNotice, showBusinessErrorNotice } from '@/diagnostics/clientErrors'
 
 const route = useRoute(),
   router = useRouter(),
@@ -35,16 +36,31 @@ const page = ref(1),
   data = ref<ProductionReview>()
 const selected = computed(() => (typeof route.query.event === 'string' ? route.query.event : ''))
 const current = computed(() => data.value?.incident)
-// 仅维修工的无人接管详情收起冗余协调说明；管理员与其他状态保持原布局。
+const adminUnclaimed = computed(() => {
+  const row = current.value
+  return admin.value && row?.dutyState === 'UNCLAIMED' && activeIncident(row)
+})
 const workerUnclaimed = computed(
   () => !admin.value && auth.user?.roles.includes('WORKER') === true && current.value?.dutyState === 'UNCLAIMED',
 )
+const backupWaiting = computed(() => {
+  const row = current.value
+  return row?.dutyState === 'BACKUP' && activeIncident(row)
+})
 const error = ref(''),
-  feedback = ref(''),
   listReady = ref(false),
   loading = ref(false),
   busy = ref(false)
 const activeIncident = (row: ProductionIncident) => ['ROUTING', 'REVIEW', 'ALERT'].includes(row.phase)
+// 同一事件在持续轮询中不重复弹出；切换事件、恢复或离开时关闭旧提醒。
+const notificationFailure = computed(() => {
+  const row = current.value
+  return row && activeIncident(row) && row.notificationFailed ? row.id : undefined
+})
+watch(notificationFailure, (id, _, onCleanup) => {
+  if (!id) return
+  onCleanup(showBusinessErrorNotice('通知投递异常', `险情 #${id}，请直接联系值班人员。`))
+})
 const canReview = (row: ProductionIncident) =>
   (row.phase === 'REVIEW' || (row.phase === 'ALERT' && !row.confirmed)) && row.actions.includes('review')
 const waiting = (row: ProductionIncident) => row.phase === 'ALERT' && row.confirmed === true
@@ -161,7 +177,7 @@ const actionLabels: Record<string, string> = {
 const records = computed(() => {
   const result = data.value
   if (!result) return []
-  const list = result.history.map((entry) => ({ ...entry, key: String(entry.version), actorName: '' }))
+  const list = result.history.map((entry) => ({ ...entry, key: String(entry.version), actorName: '', repeatCount: 1 }))
   if (waiting(result.incident) && result.ticket.assignedAt) {
     list.push({
       key: 'assigned',
@@ -171,9 +187,25 @@ const records = computed(() => {
       reason: '',
       actor: null,
       actorName: result.ticket.assigneeName ? '维修工 ' + result.ticket.assigneeName : '',
+      repeatCount: 1,
     })
   }
-  return list.sort((a, b) => Date.parse(b.at) - Date.parse(a.at) || b.version - a.version)
+  list.sort((a, b) => Date.parse(b.at) - Date.parse(a.at) || b.version - a.version)
+  // 同一段自动提醒仅展示最近一条及总次数；不改变后台审计或实际通知。
+  return list.reduce<typeof list>((merged, entry) => {
+    const previous = merged[merged.length - 1]
+    if (
+      entry.action === 'REMIND' &&
+      previous?.action === 'REMIND' &&
+      entry.reason === previous.reason &&
+      entry.actor === previous.actor
+    ) {
+      previous.repeatCount++
+    } else {
+      merged.push(entry)
+    }
+    return merged
+  }, [])
 })
 const choices = {
   NORMAL: ['排除险情', '排除后，工单将按原提交时间进入普通派单队列，并从险情列表移除。'],
@@ -304,7 +336,6 @@ async function select(id?: string) {
   try {
     ++request
     data.value = undefined
-    feedback.value = ''
     await router.replace({ query: id ? { event: id } : {} })
     await refresh()
   } finally {
@@ -367,7 +398,6 @@ async function perform(claim = false) {
     return
   busy.value = true
   dialogError.value = ''
-  feedback.value = ''
   let navigated = false
   try {
     if (claim) {
@@ -392,12 +422,12 @@ async function perform(claim = false) {
     if ((e as ApiError).code === 40901 || (e as ApiError).code === 40301) {
       closeDecision()
       data.value = undefined
-      feedback.value = '事件已变化或责任已转移，操作未提交。请核对最新状态。'
+      showBusinessErrorNotice('操作未提交', '事件已变化或责任已转移，请核对最新状态。')
     } else if (task) {
       dialogError.value = (e as Error).message
       await nextTick()
       dialogAlert.value?.focus()
-    } else feedback.value = (e as Error).message
+    } else if (!errorNotice.value) showBusinessErrorNotice('操作未完成', (e as Error).message)
   } finally {
     if (!navigated) await refresh()
     busy.value = false
@@ -432,7 +462,6 @@ onUnmounted(() => {
         <Icon icon="ph:arrow-counter-clockwise" aria-hidden="true" />刷新
       </el-button>
     </template>
-    <p v-if="feedback" role="alert" class="mb-4 rounded-control bg-danger-bg p-3 text-danger-fg">{{ feedback }}</p>
     <div class="emergency-workspace grid gap-4 lg:grid-cols-[minmax(0,35.5%)_minmax(0,1fr)] lg:gap-5">
       <section
         aria-label="险情列表"
@@ -501,7 +530,7 @@ onUnmounted(() => {
               </time>
             </button>
             <AdminEmptyState
-              v-if="!group.rows.length && listReady"
+              v-if="!group.rows.length && listReady && !error"
               :icon="index === 0 ? 'ph:clipboard-text' : 'ph:tray'"
               :title="index === 0 ? '暂无待核查险情' : '暂无等待维修完成的险情'"
             />
@@ -510,7 +539,16 @@ onUnmounted(() => {
             </p>
           </div>
         </template>
-        <p v-if="error && !selected" role="alert" class="p-3 text-danger-fg">
+        <AdminEmptyState
+          v-if="error && !selected && !rows.length"
+          error
+          icon="ph:cloud-slash"
+          :title="error"
+          class="p-4"
+        >
+          <el-button round @click="refresh()">重试</el-button>
+        </AdminEmptyState>
+        <p v-else-if="error && !selected" role="alert" class="p-3 text-body-sm text-ink-secondary">
           {{ error }} <el-button text @click="refresh()">重试</el-button>
         </p>
         <div v-if="page > 1 || rows.length === 50" class="flex items-center justify-between border-t border-line py-3">
@@ -533,9 +571,10 @@ onUnmounted(() => {
         >
           返回事件列表
         </button>
-        <p v-if="error" role="alert" class="text-danger-fg">
-          {{ error }} <el-button text @click="select()">返回列表</el-button>
-        </p>
+        <AdminEmptyState v-if="error" error icon="ph:cloud-slash" :title="error">
+          <el-button round @click="refresh()">重试</el-button>
+          <el-button v-if="selected" text @click="select()">返回列表</el-button>
+        </AdminEmptyState>
         <template v-else-if="data && current">
           <div class="mb-4 lg:mb-5">
             <div class="flex flex-wrap items-center gap-3">
@@ -555,8 +594,23 @@ onUnmounted(() => {
                 <Icon v-if="waiting(current)" icon="ph:check-circle" aria-hidden="true" class="size-5" />
                 {{ verdict(current) }}
               </span>
+              <el-tooltip v-if="adminUnclaimed" :trigger="['hover', 'focus']" placement="bottom-start">
+                <template #content>
+                  <p>
+                    当前提醒对象：{{ owner(current) }}<span v-if="current.deadline"> · {{ remaining(current) }}</span>
+                  </p>
+                  <p>{{ claimableLabel(current) }} · 持续提醒管理员</p>
+                  <p v-if="current.actions.includes('claim')">接管告警不等于维修接单，不占用派单容量。</p>
+                </template>
+                <span
+                  tabindex="0"
+                  class="inline-flex items-center gap-1 rounded-lg bg-danger-bg px-2 py-1 text-body-sm font-semibold text-danger-fg focus-visible:shadow-focus"
+                >
+                  {{ claimStateLabel(current) }}<Icon icon="ph:info" aria-hidden="true" />
+                </span>
+              </el-tooltip>
               <el-button
-                v-if="workerUnclaimed && current.actions.includes('claim')"
+                v-if="(adminUnclaimed || workerUnclaimed || backupWaiting) && current.actions.includes('claim')"
                 class="ml-auto shrink-0"
                 round
                 type="primary"
@@ -612,14 +666,22 @@ onUnmounted(() => {
               </li>
             </ol>
           </div>
-          <div v-else class="mb-4 rounded-xl bg-primary-subtle p-4 lg:mb-5 lg:p-5">
+          <div
+            v-else
+            class="mb-4 rounded-xl bg-primary-subtle p-4 lg:mb-5 lg:p-5"
+            :class="{ 'border-l-4 border-primary': admin }"
+          >
             <h3 class="flex flex-wrap items-center gap-2 text-title font-semibold text-link">
               <Icon icon="ph:sparkle-fill" aria-hidden="true" class="size-5" />AI 概述
               <span v-if="current.aiSummary && current.aiSummaryStale" class="text-body-sm font-medium text-warning-fg">
                 生成后有补报，请核对最新现场信息
               </span>
             </h3>
-            <p v-if="current.aiSummary" class="mt-2 whitespace-pre-wrap break-words text-title-sm font-semibold">
+            <p
+              v-if="current.aiSummary"
+              class="mt-2 whitespace-pre-wrap break-words font-semibold"
+              :class="admin ? 'text-title' : 'text-title-sm'"
+            >
               {{ current.aiSummary }}
             </p>
             <p v-else class="mt-1 text-body text-ink-secondary">暂无 AI 概述，请核对报修原文。</p>
@@ -629,27 +691,21 @@ onUnmounted(() => {
             v-if="
               activeIncident(current) &&
               !workerUnclaimed &&
+              !adminUnclaimed &&
+              !backupWaiting &&
               (current.actions.includes('claim') ||
                 current.dutyState === 'UNCLAIMED' ||
                 current.dutyState === 'BACKUP' ||
-                current.notificationFailed ||
                 (!canReview(current) && !waiting(current)))
             "
             class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg p-3"
-            :class="
-              current.dutyState === 'UNCLAIMED' || current.notificationFailed
-                ? 'bg-danger-bg text-danger-fg'
-                : 'bg-warning-bg text-warning-fg'
-            "
+            :class="current.dutyState === 'UNCLAIMED' ? 'bg-danger-bg text-danger-fg' : 'bg-warning-bg text-warning-fg'"
           >
             <div>
               <strong>{{ claimStateLabel(current) }}</strong>
               <p class="text-body-sm">
                 {{ current.claimant ? '接管人' : '当前提醒对象' }}：{{ owner(current)
                 }}<span v-if="current.deadline"> · {{ remaining(current) }} </span>
-              </p>
-              <p v-if="current.notificationFailed" role="alert" class="text-body-sm">
-                通知投递异常，请直接联系值班人员。
               </p>
               <p v-if="current.dutyState === 'UNCLAIMED' || current.dutyState === 'BACKUP'" class="text-body-sm">
                 {{ claimableLabel(current) }}<span v-if="current.dutyState === 'UNCLAIMED'"> · 持续提醒管理员</span>
@@ -668,13 +724,6 @@ onUnmounted(() => {
               接管事件
             </el-button>
           </div>
-          <p
-            v-if="workerUnclaimed && current.notificationFailed"
-            role="alert"
-            class="mb-4 rounded-control bg-danger-bg p-3 text-danger-fg"
-          >
-            通知投递异常，请直接联系值班人员。
-          </p>
           <div v-if="waiting(current)" class="mb-3">
             <div class="flex flex-wrap items-center justify-between gap-1">
               <h3 class="text-title font-semibold">险情概述</h3>
@@ -695,7 +744,7 @@ onUnmounted(() => {
           <div v-if="!waiting(current) || showOriginal" class="mb-4 grid gap-3 lg:mb-5 lg:gap-5">
             <div>
               <h3 class="mb-1 text-body font-semibold text-ink-secondary">报修原文</h3>
-              <p class="whitespace-pre-wrap break-words text-body">
+              <p class="whitespace-pre-wrap break-words" :class="admin ? 'text-title-sm leading-relaxed' : 'text-body'">
                 {{ original || '暂无报修原文' }}
               </p>
             </div>
@@ -771,7 +820,7 @@ onUnmounted(() => {
                 <span class="history-dot" :class="{ 'bg-success': h.action === 'CONFIRM' }" aria-hidden="true"></span>
                 <div class="history-content min-w-0 break-words">
                   <strong :class="{ 'text-success-fg': h.action === 'CONFIRM' }">{{
-                    actionLabels[h.action] || h.action
+                    (actionLabels[h.action] || h.action) + (h.repeatCount > 1 ? '（' + h.repeatCount + '次）' : '')
                   }}</strong>
                   <span class="ml-3 text-ink-secondary">{{
                     h.actorName ||

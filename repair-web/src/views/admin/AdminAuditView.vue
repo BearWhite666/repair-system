@@ -2,8 +2,8 @@
 import { Icon } from '@iconify/vue'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { exportAudit, loadAudit, loadAuditDetail, lookupDiagnostic } from '@/api/auditDiagnostics'
-import type { AuditDetail, AuditFilters, AuditPage, AuditRow, DiagnosticResult } from '@/api/auditDiagnostics'
+import { exportAudit, loadAudit, loadAuditDetail } from '@/api/auditDiagnostics'
+import type { AuditDetail, AuditFilters, AuditPage, AuditRow } from '@/api/auditDiagnostics'
 import type { ApiError } from '@/api/http'
 import AdminDirectoryLayout from '@/components/AdminDirectoryLayout.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
@@ -13,7 +13,6 @@ import {
   actionOptions,
   actionTitle,
   actorTitle,
-  errorTitle,
   formatDate,
   formatDatePart,
   formatFilterDate,
@@ -27,13 +26,9 @@ import {
   resultTitle,
   resultTone,
   roleTitle,
-  routeTitle,
 } from '@/diagnostics/auditPresentation'
-import { normalizedShortCode, normalizedTraceId } from '@/diagnostics/trace'
 
-type Mode = 'audit' | 'diagnostics'
 type Range = 'day' | 'week' | 'month' | 'custom'
-type LookupState = 'idle' | 'loading' | 'missing' | 'forbidden' | 'failed' | 'ready'
 
 const DAY = 86_400_000
 const EXPORT_LIMIT = 10_000
@@ -42,10 +37,6 @@ const ranges: { value: Range; label: string }[] = [
   { value: 'week', label: '近 7 天' },
   { value: 'month', label: '近 30 天' },
   { value: 'custom', label: '自定义时间' },
-]
-const modes: { value: Mode; label: string }[] = [
-  { value: 'audit', label: '操作记录' },
-  { value: 'diagnostics', label: '按错误编号定位' },
 ]
 const pageSizes = [20, 50, 100].map((value) => ({ value, label: value + ' 条/页' }))
 const emptyForm = () => ({
@@ -59,10 +50,8 @@ const emptyForm = () => ({
   resourceType: '',
   customResource: '',
   resourceId: '',
-  traceId: '',
 })
 
-const mode = ref<Mode>('audit')
 const form = reactive(emptyForm())
 const advanced = ref(false)
 const size = ref(20)
@@ -79,39 +68,17 @@ const drawer = ref(false)
 const detail = ref<AuditDetail>()
 const detailLoading = ref(false)
 const detailError = ref('')
-const detailCopy = ref('')
-const code = ref('')
-const found = ref<DiagnosticResult>()
-const lookupState = ref<LookupState>('idle')
-const lookupReference = computed(() => normalizedShortCode(code.value.trim()))
-const lookupTrace = computed(() => normalizedTraceId(code.value.trim()))
-const lookupValid = computed(() => !!(lookupReference.value || lookupTrace.value))
-const lookupHint = computed(() =>
-  code.value.trim() && !lookupValid.value
-    ? '编号不完整，请粘贴完整短码或 32 位追踪编号。'
-    : '从错误提示复制短码或 32 位追踪编号。',
-)
-const lookupCopy = ref('')
-const matchedCode = ref('')
 let opener: HTMLElement | undefined
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 let listRequest: AbortController | undefined
 let detailRequest: AbortController | undefined
-let lookupRequest: AbortController | undefined
 let exportRequest: AbortController | undefined
 
 const fingerprint = computed(() => JSON.stringify(form))
-const advancedCount = computed(
-  () => [form.resourceType, form.resourceId.trim(), form.traceId.trim()].filter(Boolean).length,
-)
+const advancedCount = computed(() => [form.resourceType, form.resourceId.trim()].filter(Boolean).length)
 const changes = computed(() => projectedFields(detail.value))
 const showBefore = computed(() => Object.values(detail.value?.before ?? {}).some((value) => value != null))
 const showAfter = computed(() => Object.values(detail.value?.after ?? {}).some((value) => value != null))
-const events = computed(() =>
-  [...(found.value?.serverErrors ?? []), ...(found.value?.clientErrors ?? [])].sort(
-    (a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt),
-  ),
-)
 const exportAvailable = computed(
   () =>
     !!criteria.value &&
@@ -127,27 +94,6 @@ const exportHint = computed(() => {
   if (!loading.value && !listError.value && rows.value.total > EXPORT_LIMIT) return '超过 10,000 条，请缩短时间范围'
   if (!loading.value && !listError.value && rows.value.total === 0) return '当前没有可导出的记录'
   return '导出当前查询，最多 31 天、10,000 条'
-})
-
-const lookupEmpty = computed(() => {
-  if (lookupState.value === 'missing') {
-    return {
-      icon: 'ph:tray',
-      title: '未找到与此编号关联的记录',
-      description: '请检查编号是否完整，或确认编号是否已过期。',
-    }
-  }
-  if (lookupState.value === 'forbidden') {
-    return { icon: 'ph:lock-key', title: '没有查看诊断摘要的权限', description: '请联系有操作审计权限的管理员。' }
-  }
-  if (lookupState.value === 'failed') {
-    return { icon: 'ph:warning-circle', title: '暂时无法读取诊断摘要', description: '请稍后重试。' }
-  }
-  return {
-    icon: 'ph:magnifying-glass',
-    title: '输入错误编号开始定位',
-    description: '可使用提示中复制的短码，或完整的 32 位追踪编号。',
-  }
 })
 
 function invalid(message: string) {
@@ -192,11 +138,6 @@ function filtersFromForm(): AuditFilters | undefined {
   if (form.resourceType && !/^[A-Z][A-Z0-9_]{0,31}$/.test(resource)) return invalid('请输入有效的资源类型代码')
   if (resource) value.resourceType = resource
   if (form.result) value.result = form.result
-  if (form.traceId.trim()) {
-    const traceId = normalizedTraceId(form.traceId.trim())
-    if (!traceId) return invalid('请输入完整的 32 位追踪编号')
-    value.traceId = traceId
-  }
   return value
 }
 
@@ -279,7 +220,6 @@ async function openDetail(row: AuditRow, trigger?: EventTarget | null) {
   drawer.value = true
   detail.value = undefined
   detailError.value = ''
-  detailCopy.value = ''
   detailLoading.value = true
   try {
     const record = await loadAuditDetail(row.id, request.signal)
@@ -343,48 +283,6 @@ async function downloadCsv() {
   }
 }
 
-function resetLookup() {
-  lookupRequest?.abort()
-  found.value = undefined
-  lookupState.value = 'idle'
-  lookupCopy.value = ''
-  matchedCode.value = ''
-}
-async function locate() {
-  if (!lookupValid.value || lookupState.value === 'loading') return
-  const traceId = lookupTrace.value
-  const reference = lookupReference.value
-  resetLookup()
-  const request = new AbortController()
-  lookupRequest = request
-  lookupState.value = 'loading'
-  try {
-    const result = await lookupDiagnostic(traceId ? { traceId } : { code: reference ?? '' }, request.signal)
-    if (request.signal.aborted) return
-    if (!(result.clientErrors.length || result.serverErrors.length || result.auditRows.length)) {
-      lookupState.value = 'missing'
-      return
-    }
-    matchedCode.value = reference ?? ''
-    found.value = result
-    lookupState.value = 'ready'
-  } catch (error) {
-    if (!request.signal.aborted)
-      lookupState.value = restricted(error) ? 'forbidden' : (error as ApiError).status === 404 ? 'missing' : 'failed'
-  }
-}
-
-async function copyTrace(trace: string, area: 'detail' | 'lookup') {
-  const feedback = area === 'detail' ? detailCopy : lookupCopy
-  try {
-    await navigator.clipboard.writeText(trace)
-    feedback.value = '追踪编号已复制'
-  } catch {
-    feedback.value = '未能自动复制，请选中编号手动复制'
-  }
-}
-
-watch(code, resetLookup)
 watch(drawer, (open) => {
   if (!open) detailRequest?.abort()
 })
@@ -393,13 +291,11 @@ onBeforeUnmount(() => {
   clearTimeout(searchTimer)
   listRequest?.abort()
   detailRequest?.abort()
-  lookupRequest?.abort()
   exportRequest?.abort()
 })
 </script>
 <template>
   <AdminDirectoryLayout
-    :class="{ 'audit-diagnostic-mode': mode === 'diagnostics' }"
     title="操作审计"
     count-label="条操作记录"
     selection-unit="条"
@@ -408,12 +304,12 @@ onBeforeUnmount(() => {
     :page="rows.page"
     :page-size="size"
     :page-sizes="pageSizes"
-    :table-visible="mode === 'audit' && !listError && !formError && (!loading || rows.rows.length > 0)"
+    :table-visible="!listError && !formError && (!loading || rows.rows.length > 0)"
     @update:page-size="size = $event"
     @page-size-change="refreshPage(1)"
     @page-change="refreshPage"
   >
-    <template v-if="mode === 'audit'" #actions>
+    <template #actions>
       <span :title="exportHint">
         <el-button
           :disabled="!exportAvailable"
@@ -427,21 +323,7 @@ onBeforeUnmount(() => {
       </span>
     </template>
 
-    <template #segments>
-      <nav class="segments audit-segments" aria-label="操作审计视图">
-        <button
-          v-for="choice in modes"
-          :key="choice.value"
-          type="button"
-          :aria-pressed="mode === choice.value"
-          @click="mode = choice.value"
-        >
-          {{ choice.label }}
-        </button>
-      </nav>
-    </template>
-
-    <template v-if="mode === 'audit'" #filters>
+    <template #filters>
       <form aria-label="筛选操作记录" @submit.prevent="search">
         <div class="audit-filters">
           <DirectorySelect
@@ -556,16 +438,6 @@ onBeforeUnmount(() => {
               @input="scheduleSearch"
             />
           </div>
-          <div class="audit-trace-filter">
-            <label for="audit-trace">追踪编号</label>
-            <el-input
-              id="audit-trace"
-              v-model="form.traceId"
-              maxlength="32"
-              placeholder="输入完整的 32 位追踪编号"
-              @input="scheduleSearch"
-            />
-          </div>
         </div>
         <div class="audit-filter-summary">
           <p v-if="criteria?.from && criteria.to">
@@ -579,7 +451,7 @@ onBeforeUnmount(() => {
     </template>
 
     <template #table-status>
-      <div v-if="mode === 'audit'" class="audit-surface">
+      <div class="audit-surface">
         <p v-if="loading" role="status" class="p-6 text-center text-ink-caption">正在查询操作记录…</p>
         <AdminEmptyState v-else-if="formError" icon="ph:faders-horizontal" title="完善筛选条件后显示记录" />
         <AdminEmptyState v-else icon="ph:warning-circle" :title="listError">
@@ -648,94 +520,6 @@ onBeforeUnmount(() => {
         </AdminEmptyState>
       </div>
     </template>
-
-    <section v-if="mode === 'diagnostics'" class="audit-diagnostics" aria-label="按错误编号定位">
-      <form class="audit-lookup-form" aria-label="错误编号查询" @submit.prevent="locate">
-        <label for="audit-error-number">错误编号</label>
-        <div class="audit-lookup-controls">
-          <el-input
-            id="audit-error-number"
-            v-model="code"
-            maxlength="40"
-            placeholder="请输入错误编号"
-            aria-describedby="audit-lookup-input-feedback"
-            clearable
-          >
-            <template #prefix><Icon icon="ph:hash" aria-hidden="true" /></template>
-          </el-input>
-          <el-button type="primary" native-type="submit" :disabled="!lookupValid" :loading="lookupState === 'loading'">
-            <Icon icon="ph:magnifying-glass" aria-hidden="true" />定位
-          </el-button>
-        </div>
-        <p id="audit-lookup-input-feedback" class="text-body-sm text-ink-caption" aria-live="polite">
-          {{ lookupHint }}
-        </p>
-      </form>
-
-      <div class="audit-lookup-result" :aria-busy="lookupState === 'loading'">
-        <AdminEmptyState v-if="lookupState === 'idle'" icon="ph:magnifying-glass" title="请输入错误编号进行定位" />
-        <p v-else-if="lookupState === 'loading'" role="status" class="text-body-sm text-ink-caption">
-          正在定位故障记录…
-        </p>
-        <AdminEmptyState v-else-if="!found" :icon="lookupEmpty.icon" :title="lookupEmpty.title">
-          <el-button v-if="lookupState === 'failed'" @click="locate">重试</el-button>
-        </AdminEmptyState>
-        <section v-else class="audit-diagnostic-content" aria-labelledby="audit-lookup-result-title">
-          <div class="audit-heading">
-            <h2 id="audit-lookup-result-title">定位结果</h2>
-            <span v-if="matchedCode" class="text-body-sm text-ink-caption">错误短码 {{ matchedCode }}</span>
-          </div>
-          <div class="audit-trace-card">
-            <div>
-              <p class="text-caption text-ink-caption">追踪编号</p>
-              <code>{{ found.traceId }}</code>
-            </div>
-            <el-button size="small" @click="copyTrace(found.traceId, 'lookup')">
-              <Icon icon="ph:copy" aria-hidden="true" />复制追踪编号
-            </el-button>
-          </div>
-          <p v-if="lookupCopy" role="status" class="text-body-sm text-ink-secondary">{{ lookupCopy }}</p>
-
-          <div v-if="events.length" class="audit-diagnostic-section">
-            <h3>故障记录</h3>
-            <ul>
-              <li v-for="(entry, index) in events" :key="index">
-                <div>
-                  <strong>{{ errorTitle(entry) }}</strong>
-                  <small>{{ routeTitle(entry) }}</small>
-                </div>
-                <time :datetime="entry.occurredAt" class="text-ink-caption">{{ formatDate(entry.occurredAt) }}</time>
-              </li>
-            </ul>
-          </div>
-          <div v-if="found.auditRows.length" class="audit-diagnostic-section">
-            <h3>关联操作</h3>
-            <ul>
-              <li v-for="row in found.auditRows" :key="row.id">
-                <div>
-                  <strong>{{ actionTitle(row.action) }}</strong>
-                  <small>{{ actorTitle(row) }} · {{ formatDate(row.occurredAt) }}</small>
-                </div>
-                <el-tag round :type="resultTone(row.result)">{{ resultTitle(row.result) }}</el-tag>
-                <el-button
-                  size="small"
-                  :aria-label="'查看详情：' + actionTitle(row.action) + '，' + formatDate(row.occurredAt)"
-                  @click="openDetail(row, $event.currentTarget)"
-                >
-                  查看详情
-                </el-button>
-              </li>
-            </ul>
-          </div>
-          <p
-            v-if="found.logStatus === 'NOT_CONFIGURED' || found.traceStatus === 'NOT_CONFIGURED'"
-            class="text-caption text-ink-caption"
-          >
-            仅显示本系统诊断记录。
-          </p>
-        </section>
-      </div>
-    </section>
 
     <el-drawer
       v-model="drawer"
@@ -812,71 +596,17 @@ onBeforeUnmount(() => {
             </table>
           </div>
         </section>
-        <details
-          v-if="
-            detail.traceId ||
-            detail.reasonCode ||
-            actionCode(detail.action) ||
-            resourceCode(detail.resourceType) ||
-            (detail.actorDisplayName && detail.actorId)
-          "
-          class="audit-technical"
-        >
-          <summary>追溯信息</summary>
-          <dl>
-            <div v-if="detail.actorDisplayName && detail.actorId">
-              <dt>用户编号</dt>
-              <dd>{{ detail.actorId }}</dd>
-            </div>
-            <div v-if="actionCode(detail.action)">
-              <dt>操作代码</dt>
-              <dd>
-                <code>{{ actionCode(detail.action) }}</code>
-              </dd>
-            </div>
-            <div v-if="resourceCode(detail.resourceType)">
-              <dt>资源代码</dt>
-              <dd>
-                <code>{{ resourceCode(detail.resourceType) }}</code>
-              </dd>
-            </div>
-            <div v-if="detail.reasonCode">
-              <dt>原因代码</dt>
-              <dd>
-                <code>{{ detail.reasonCode }}</code>
-              </dd>
-            </div>
-          </dl>
-          <div v-if="detail.traceId" class="audit-trace-card">
-            <div>
-              <p class="text-body text-ink-secondary">追踪编号</p>
-              <code>{{ detail.traceId }}</code>
-            </div>
-            <el-button size="small" @click="copyTrace(detail.traceId, 'detail')">
-              <Icon icon="ph:copy" aria-hidden="true" />复制编号
-            </el-button>
-          </div>
-          <p v-if="detailCopy" role="status" class="text-body-sm text-ink-secondary">{{ detailCopy }}</p>
-        </details>
       </div>
     </el-drawer>
   </AdminDirectoryLayout>
 </template>
 <style scoped src="./directory.css"></style>
-<style scoped src="./admin-segments.css"></style>
 
 <style scoped>
-.audit-segments button:focus-visible {
-  outline: 2px solid var(--bx-border-focus);
-  outline-offset: -2px;
-}
-
 .audit-filters,
 .audit-extra,
 .audit-filter-summary,
-.audit-lookup-controls,
-.audit-heading,
-.audit-trace-card {
+.audit-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -904,13 +634,10 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   gap: var(--bx-space-2);
 }
-.audit-buttons :deep(.el-button + .el-button),
-.audit-lookup-controls :deep(.el-button + .el-button) {
+.audit-buttons :deep(.el-button + .el-button) {
   margin-inline-start: 0;
 }
-.audit-buttons :deep(.el-button > span),
-.audit-lookup-controls :deep(.el-button > span),
-.audit-trace-card :deep(.el-button > span) {
+.audit-buttons :deep(.el-button > span) {
   gap: var(--bx-space-1);
 }
 .audit-extra {
@@ -927,13 +654,8 @@ onBeforeUnmount(() => {
   flex: 1 1 10rem;
   max-width: 15rem;
 }
-.audit-extra .audit-trace-filter {
-  flex-basis: 16rem;
-  max-width: 21rem;
-}
 .audit-extra label,
-.audit-extra :where(span.block),
-.audit-lookup-form label {
+.audit-extra :where(span.block) {
   display: block;
   margin-bottom: var(--bx-space-1);
   color: var(--bx-text-secondary);
@@ -993,38 +715,6 @@ onBeforeUnmount(() => {
   background: var(--bx-color-surface);
   box-shadow: var(--bx-shadow-sm);
 }
-.audit-diagnostic-mode :deep(.directory-count) {
-  display: none;
-}
-.audit-diagnostics {
-  width: 100%;
-  margin-top: var(--bx-space-4);
-  border: 1px solid var(--bx-border-divider);
-  border-radius: var(--bx-radius-table);
-  background: var(--bx-color-surface);
-  box-shadow: var(--bx-shadow-sm);
-}
-.audit-lookup-form,
-.audit-lookup-result {
-  padding: var(--bx-space-5);
-}
-.audit-lookup-result {
-  border-top: 1px solid var(--bx-border-divider);
-}
-.audit-lookup-controls {
-  gap: var(--bx-space-2);
-  margin-bottom: var(--bx-space-2);
-}
-.audit-lookup-controls :deep(.el-input) {
-  flex: 1 1 13rem;
-  max-width: 30rem;
-}
-.audit-lookup-controls :deep(.el-button) {
-  height: var(--bx-space-10);
-  padding-inline: var(--bx-space-4);
-}
-
-.audit-diagnostic-content,
 .audit-detail,
 .audit-detail-section {
   display: grid;
@@ -1050,8 +740,7 @@ onBeforeUnmount(() => {
 .audit-detail .audit-heading :deep(.el-tag) {
   font-size: var(--bx-text-14);
 }
-.audit-detail-section h3,
-.audit-technical summary {
+.audit-detail-section h3 {
   font-size: var(--bx-text-16);
   line-height: var(--bx-leading-normal);
 }
@@ -1060,7 +749,6 @@ onBeforeUnmount(() => {
   justify-content: space-between;
 }
 .audit-heading h2,
-.audit-diagnostic-section h3,
 .audit-detail-section h3 {
   color: var(--bx-text-primary);
   font-weight: var(--bx-font-semibold);
@@ -1068,85 +756,37 @@ onBeforeUnmount(() => {
 .audit-heading h2 {
   font-size: var(--bx-text-18);
 }
-.audit-diagnostic-section ul {
-  padding-inline: var(--bx-space-3);
-  border: 1px solid var(--bx-border-divider);
-  border-radius: var(--bx-radius-control);
-  margin-top: var(--bx-space-2);
-}
-.audit-diagnostic-section li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--bx-space-2);
-  padding-block: var(--bx-space-3);
-}
-.audit-diagnostic-section li + li {
-  border-top: 1px solid var(--bx-border-divider);
-}
-.audit-diagnostic-section li > div:first-child {
-  margin-inline-end: auto;
-}
-.audit-detail-summary,
-.audit-trace-card {
+.audit-detail-summary {
   padding: var(--bx-space-3);
   border-radius: var(--bx-radius-control);
   background: var(--bx-color-th-bg);
   border: 1px solid var(--bx-border-divider);
 }
-.audit-detail-summary dl,
-.audit-technical dl {
+.audit-detail-summary dl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: start;
   gap: var(--bx-space-3) var(--bx-space-5);
   margin-top: var(--bx-space-4);
 }
-.audit-detail-summary dl > div,
-.audit-technical dl > div {
+.audit-detail-summary dl > div {
   display: contents;
 }
 .audit-detail-summary dd {
   font-size: var(--bx-text-16);
   line-height: var(--bx-leading-normal);
 }
-.audit-detail-summary dt,
-.audit-technical dt {
+.audit-detail-summary dt {
   color: var(--bx-text-secondary);
   font-size: var(--bx-text-14);
   line-height: var(--bx-leading-normal);
 }
-.audit-detail-summary dd,
-.audit-technical dd {
+.audit-detail-summary dd {
   overflow-wrap: anywhere;
 }
 .audit-detail-section {
   border-top: 1px solid var(--bx-border-divider);
   padding-top: var(--bx-space-3);
-}
-.audit-technical {
-  min-width: 0;
-  border-top: 1px solid var(--bx-border-divider);
-  padding-top: var(--bx-space-3);
-}
-.audit-technical summary {
-  cursor: pointer;
-  font-weight: var(--bx-font-semibold);
-  color: var(--bx-text-primary);
-}
-.audit-technical .audit-trace-card {
-  margin-top: var(--bx-space-3);
-}
-.audit-trace-card {
-  justify-content: space-between;
-  gap: var(--bx-space-2) var(--bx-space-4);
-}
-.audit-trace-card > div {
-  min-width: 0;
-}
-.audit-trace-card code {
-  overflow-wrap: anywhere;
-  user-select: text;
 }
 .audit-change-table {
   overflow: auto;
@@ -1176,9 +816,6 @@ onBeforeUnmount(() => {
   .audit-extra > div:not(.audit-date-controls),
   .audit-date-controls > div {
     max-width: none;
-  }
-  .audit-segments button {
-    min-height: var(--bx-size-touch);
   }
 }
 

@@ -432,10 +432,20 @@ public class ProductionEmergencyMapper {
                 """,id);
     }
 
-    /** 可在管理员列表突出通知技术故障。 */
+    /** 同事件、同接收人、同通知类型的后续成功落箱可解除此前投递异常；原失败记录不变。 */
     public boolean notificationFailed(long id) {
-        return db.queryForObject("SELECT COUNT(*) FROM dispatch_event WHERE emergency_case_id=? AND state='FAILED'",
-                Integer.class,id) > 0;
+        return db.queryForObject("""
+                SELECT COUNT(*) FROM dispatch_event failed
+                WHERE failed.emergency_case_id=? AND failed.state='FAILED'
+                AND NOT EXISTS (
+                    SELECT 1 FROM dispatch_event recovered
+                    WHERE recovered.emergency_case_id=failed.emergency_case_id
+                      AND recovered.receiver_user_id=failed.receiver_user_id
+                      AND recovered.event_type=failed.event_type
+                      AND recovered.state='DELIVERED'
+                      AND recovered.created_at>failed.created_at
+                )
+                """, Integer.class,id) > 0;
     }
 
     private Incident read(ResultSet r) throws SQLException {

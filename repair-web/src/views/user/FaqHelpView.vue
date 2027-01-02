@@ -3,7 +3,14 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { categoryApi } from '@/api/category'
 import type { ApiError } from '@/api/http'
-import { faqApi, type FaqDetail, type FaqItem, type FaqSearch, type ReportSuggestion } from '@/api/knowledge'
+import {
+  faqApi,
+  faqRiskNotice,
+  type FaqDetail,
+  type FaqItem,
+  type FaqSearch,
+  type ReportSuggestion,
+} from '@/api/knowledge'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { useAuthStore } from '@/stores/auth'
 import type { CategoryOption } from '@/types/category'
@@ -29,6 +36,7 @@ const searchError = ref('')
 const inputError = ref('')
 const searchLoading = ref(true)
 const detail = ref<FaqDetail>()
+const detailNotice = computed(() => faqRiskNotice(detail.value?.notice))
 const detailError = ref('')
 const detailTrace = ref('')
 const detailFallback = ref<FaqItem[]>([])
@@ -289,10 +297,7 @@ void loadSearch()
 <template>
   <main class="mx-auto w-[92%] max-w-[1080px] space-y-5 py-6">
     <header class="flex flex-wrap items-start justify-between gap-3">
-      <div>
-        <h1 class="text-display font-semibold">帮助中心</h1>
-        <p class="mt-1 text-body text-ink-secondary">按故障分类或关键词，查找适合你情况的说明。</p>
-      </div>
+      <h1 class="text-display font-semibold">帮助中心</h1>
       <el-button v-if="canReport" round :disabled="moving" @click="report()">直接报修</el-button>
     </header>
 
@@ -336,11 +341,10 @@ void loadSearch()
           {{ searched ? '查找结果' : '热门问题' }}
         </h2>
         <p v-if="searchLoading" role="status" class="text-body text-ink-secondary">正在查找问题…</p>
-        <div v-else-if="searchError" role="alert" class="grid gap-2 rounded-control bg-warning-bg p-3 text-warning-fg">
-          <p>{{ searchError }}</p>
-          <p v-if="trace" class="break-all text-caption">追踪号：{{ trace }}</p>
-          <div><el-button round @click="loadSearch">重试</el-button></div>
-        </div>
+        <AdminEmptyState v-else-if="searchError" error icon="ph:cloud-slash" :title="searchError">
+          <p v-if="trace" class="break-all text-caption text-ink-secondary">追踪号：{{ trace }}</p>
+          <el-button round @click="loadSearch">重试</el-button>
+        </AdminEmptyState>
         <template v-else>
           <p v-if="missFeedbackError" role="status" class="mb-2 text-body-sm text-ink-secondary">
             反馈未保存，不影响浏览。<button type="button" class="text-link" @click="recordMiss">重试反馈</button>
@@ -422,14 +426,14 @@ void loadSearch()
       >
         <el-button v-if="selectedId" round class="mb-4 lg:hidden" @click="backToList">返回问题列表</el-button>
         <p v-if="detailLoading" role="status" class="text-body text-ink-secondary">正在核验问题详情…</p>
-        <div v-else-if="detailError" role="alert" class="grid gap-3">
-          <h2 class="text-title font-semibold">暂时不能查看这个问题</h2>
-          <p class="text-body text-ink-secondary">{{ detailError }}</p>
-          <p v-if="detailTrace" class="break-all text-caption text-ink-secondary">追踪号：{{ detailTrace }}</p>
-          <div class="flex flex-wrap gap-2">
-            <el-button round @click="loadDetail(selectedId)">重试</el-button>
-            <el-button v-if="canReport" round :disabled="moving" @click="report()">直接报修</el-button>
-          </div>
+        <div v-else-if="detailError" class="grid gap-3">
+          <AdminEmptyState error icon="ph:cloud-slash" :title="detailError">
+            <p v-if="detailTrace" class="break-all text-caption text-ink-secondary">追踪号：{{ detailTrace }}</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <el-button round @click="loadDetail(selectedId)">重试</el-button>
+              <el-button v-if="canReport" round :disabled="moving" @click="report()">直接报修</el-button>
+            </div>
+          </AdminEmptyState>
           <div v-if="detailFallback.length">
             <h3 class="font-semibold">其他已核验的热门问题</h3>
             <ul>
@@ -450,19 +454,13 @@ void loadSearch()
             <p class="mb-1 text-caption text-ink-secondary">来源：FAQ · {{ categoryName(detail.categoryId) }}</p>
             <h2 ref="heading" tabindex="-1" class="break-words text-display font-semibold">{{ detail.question }}</h2>
           </header>
-          <p v-if="detail.notice" class="rounded-control bg-warning-bg p-3 text-body text-warning-fg">
-            {{ detail.notice }}
+          <p v-if="detailNotice" class="rounded-control bg-warning-bg p-3 text-body text-warning-fg">
+            {{ detailNotice }}
           </p>
-          <template v-if="detail.selfHelpAllowed && detail.steps.length">
-            <h3 class="text-title-sm font-semibold">可以安全确认的信息</h3>
-            <ol class="grid list-decimal gap-3 pl-5">
-              <li v-for="step in detail.steps" :key="step.actionId" class="pl-2">
-                <p class="font-medium">{{ step.title }}</p>
-                <p class="mt-1 text-body text-ink-secondary">{{ step.instruction }}</p>
-              </li>
-            </ol>
-          </template>
-          <p v-else-if="!detail.notice" class="text-body text-ink-secondary">不建议自行处理，可转人工报修。</p>
+          <p v-if="detail.answer && !detailNotice" class="whitespace-pre-wrap break-words text-body">
+            {{ detail.answer }}
+          </p>
+          <p v-else-if="!detailNotice" class="text-body text-ink-secondary">暂无解决说明，可提交报修。</p>
           <div v-if="feedbackError" class="text-body-sm text-ink-secondary" role="status">
             反馈未保存，不影响报修。
             <button

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { ElMessage } from 'element-plus'
 import { Icon } from '@iconify/vue'
 import arrowLeft from '@iconify-icons/ph/arrow-left'
@@ -340,7 +341,6 @@ onBeforeUnmount(() => {
     :page-size="size"
     :page-sizes="pageSizes"
     :table-visible="!error"
-    stable-toolbar
     @update:page-size="size = $event"
     @page-size-change="changePageSize"
     @page-change="next"
@@ -352,9 +352,6 @@ onBeforeUnmount(() => {
       </el-button>
     </template>
     <template #notices> </template>
-    <template #filters>
-      <p class="text-body-sm text-ink-secondary">设置维修技能、优先负责楼栋与接单上限，不改变账号权限。</p>
-    </template>
     <template #selection>
       <button type="button" :disabled="loading || !bulkEligible.length" @click="editBatch">
         <Icon icon="ph:pencil-simple" aria-hidden="true" />批量编辑
@@ -367,7 +364,9 @@ onBeforeUnmount(() => {
       >
     </template>
     <template #table-status>
-      <p role="alert" class="empty p-4">{{ error }} <el-button text @click="refresh">重试</el-button></p>
+      <AdminEmptyState error icon="ph:cloud-slash" :title="error" class="p-4">
+        <el-button round @click="refresh">重试</el-button>
+      </AdminEmptyState>
     </template>
     <template #table>
       <p v-if="loading && !list.length" role="status" class="p-4">正在读取维修工…</p>

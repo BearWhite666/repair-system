@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import shield from '@iconify-icons/ph/shield-check'
+import plus from '@iconify-icons/ph/plus'
+import UserAvatar from '@/components/UserAvatar.vue'
 import { Icon } from '@iconify/vue'
 import { ElMessage } from 'element-plus'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
@@ -98,7 +101,34 @@ const narrowDetail = computed(() => !props.wide && Boolean(selected.value || pro
 const pendingRequest = computed(() =>
   detail.value?.request?.status === 'PENDING_APPROVAL' ? detail.value.request : null,
 )
+const transfer = computed(() => detail.value?.request?.type === 'TRANSFER')
+const people = computed(() => {
+  const item = detail.value
+  if (!item?.request) return []
+  const { ticket, request, currentWorker, requestedWorker } = item
+  return [
+    {
+      id: ticket.workerId,
+      name: currentWorker?.name || ticket.workerName || '维修工',
+      role: '当前负责人',
+      worker: currentWorker,
+    },
+    {
+      id: request.targetId,
+      name: requestedWorker?.name || request.targetName || '维修工',
+      role: request.status !== 'PENDING_APPROVAL' ? '申请目标' : transfer.value ? '拟接手' : '拟协办',
+      worker: requestedWorker,
+    },
+  ]
+})
 const target = computed(() => detail.value?.candidates.find((person) => person.id === pendingRequest.value?.targetId))
+const unavailableReason = computed(() => {
+  const worker = detail.value?.requestedWorker
+  if (worker && !worker.onDuty) return '目标维修工已离岗，暂不能通过。'
+  if (worker && !worker.skillMatch) return '目标维修工技能不匹配，暂不能通过。'
+  if (transfer.value && worker && worker.load >= worker.maxLoad) return '目标维修工已达接单上限，暂不能通过。'
+  return '目标维修工已不满足当前办理条件，不能通过。'
+})
 const canReview = computed(() =>
   Boolean(
     pendingRequest.value &&
@@ -320,16 +350,19 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
+  <div
+    class="grid min-w-0 items-start gap-4"
+    :class="approval ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]' : 'lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]'"
+  >
     <section v-show="!narrowDetail" class="min-w-0 overflow-hidden rounded-table border border-line bg-surface">
       <header class="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4">
         <h2 ref="listHeading" tabindex="-1" class="text-title font-semibold">{{ topic }}</h2>
         <DirectorySelect v-if="approval" v-model="type" label="申请类型" :options="options" :disabled="saving" />
       </header>
       <p v-if="loading" role="status" class="p-4 text-ink-caption">正在读取…</p>
-      <p v-else-if="listError" role="alert" class="p-4">
-        {{ listError }} <el-button text @click="loadList">重试</el-button>
-      </p>
+      <AdminEmptyState v-else-if="listError" error icon="ph:cloud-slash" :title="listError" class="p-4">
+        <el-button round @click="loadList">重试</el-button>
+      </AdminEmptyState>
       <AdminEmptyState
         v-else-if="!rows.length"
         class="p-4"
@@ -341,15 +374,15 @@ onBeforeUnmount(() => {
           <button
             :data-operation-row="row.id"
             type="button"
-            class="flex min-h-touch w-full items-center justify-between gap-3 p-4 text-left hover:bg-primary-subtle focus-visible:shadow-focus"
-            :class="{ 'bg-primary-subtle': row.id === selected }"
+            class="flex min-h-touch w-full items-center justify-between gap-3 border-s-4 p-4 text-left focus-visible:shadow-focus"
+            :class="row.id === selected ? 'border-primary bg-row-selected' : 'border-transparent hover:bg-row-hover'"
             :aria-current="row.id === selected ? 'true' : undefined"
             :disabled="saving"
             @click="choose(row.id)"
           >
             <span class="min-w-0 break-words"
-              ><strong class="block">{{ row.title }}</strong
-              ><small class="block text-ink-caption">{{ row.summary }}</small></span
+              ><strong class="block text-title-sm font-semibold">{{ row.title }}</strong
+              ><small class="mt-1 block text-body text-ink-caption">{{ row.summary }}</small></span
             >
             <Icon icon="ph:caret-right" class="shrink-0" aria-hidden="true" />
           </button>
@@ -368,70 +401,153 @@ onBeforeUnmount(() => {
       </footer>
     </section>
     <section v-if="wide || narrowDetail" class="min-w-0 rounded-table border border-line bg-surface">
-      <header class="space-y-2 border-b border-line p-4">
+      <header class="p-4" :class="approval ? 'space-y-1 pb-0' : 'space-y-2 border-b border-line'">
         <el-button v-if="narrowDetail" text :disabled="saving" @click="back"
           ><Icon icon="ph:arrow-left" aria-hidden="true" />返回{{ topic }}</el-button
         >
-        <h2 ref="detailHeading" tabindex="-1" class="break-words text-title font-semibold">
+        <h2
+          ref="detailHeading"
+          tabindex="-1"
+          class="flex flex-wrap items-center gap-x-3 gap-y-1 break-words text-title font-semibold"
+        >
           {{ detail?.ticket.title || topic + '详情' }}
+          <span
+            v-if="approval && detail?.request"
+            class="inline-block rounded-pill bg-primary-subtle px-3 py-1 text-caption text-link"
+            >{{ transfer ? '转派' : '协办' }}申请</span
+          >
         </h2>
         <p v-if="detail" class="break-words text-body-sm text-ink-caption">
           {{ detail.ticket.ticketNo }} · {{ detail.ticket.building }} · {{ detail.ticket.categoryName }}
+          <span v-if="approval"> · {{ labels[detail.ticket.status] || detail.ticket.status }}</span>
         </p>
       </header>
       <p v-if="loadingDetail" class="p-4 text-ink-caption" role="status">正在读取办理资料…</p>
-      <p v-else-if="detailError" class="p-4" role="alert">
-        {{ detailError }} <el-button text @click="retryDetail">重试</el-button>
-      </p>
+      <AdminEmptyState v-else-if="detailError" error icon="ph:cloud-slash" :title="detailError" class="p-4">
+        <el-button round @click="retryDetail">重试</el-button>
+      </AdminEmptyState>
       <div v-else-if="detail" class="space-y-3 p-4">
-        <p class="text-body-sm text-ink-secondary">
+        <p v-if="!approval || !detail.request" class="text-body-sm text-ink-secondary">
           当前负责人：{{ detail.ticket.workerName || '维修工' }} ·
           {{ labels[detail.ticket.status] || detail.ticket.status }}
         </p>
         <template v-if="approval && detail.request">
-          <p class="text-body-sm">申请类型：{{ detail.request.type === 'TRANSFER' ? '转派' : '协办' }}</p>
-          <p class="text-body-sm">
-            申请人：{{ detail.request.requesterName || '维修工' }} · 目标：{{ detail.request.targetName || '维修工' }}
-          </p>
-          <div class="grid gap-2 sm:grid-cols-2" aria-label="人员资格对照">
-            <dl class="rounded-control border border-line p-3 text-body-sm">
-              <dt class="font-semibold">当前负责人</dt>
-              <dd v-if="detail.currentWorker" class="mt-1 break-words text-ink-secondary">
-                {{ detail.currentWorker.name || detail.ticket.workerName || '维修工' }} ·
-                {{ detail.currentWorker.onDuty ? '在岗' : '离岗' }}<br />
-                {{ detail.currentWorker.skillMatch ? '技能匹配' : '技能不匹配' }} · 在办
-                {{ detail.currentWorker.load }}/{{ detail.currentWorker.maxLoad }}
-              </dd>
-            </dl>
-            <dl class="rounded-control border border-line p-3 text-body-sm">
-              <dt class="font-semibold">目标维修工</dt>
-              <dd v-if="detail.requestedWorker" class="mt-1 break-words text-ink-secondary">
-                {{ detail.requestedWorker.name || detail.request.targetName || '维修工' }} ·
-                {{ detail.requestedWorker.onDuty ? '在岗' : '离岗' }}<br />
-                {{ detail.requestedWorker.skillMatch ? '技能匹配' : '技能不匹配' }} · 在办
-                {{ detail.requestedWorker.load }}/{{ detail.requestedWorker.maxLoad }}
-              </dd>
-            </dl>
+          <div
+            class="relative grid grid-cols-2 rounded-table border border-line bg-gradient-to-r from-primary-subtle via-surface to-success-bg py-4"
+            role="group"
+            aria-label="人员资格对照"
+          >
+            <div
+              class="pointer-events-none absolute left-1/4 top-4 flex h-16 w-1/2 items-center justify-center md:h-20"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 400 20" preserveAspectRatio="none" class="absolute h-4 w-full text-primary">
+                <path
+                  class="relation-wave"
+                  d="M0 10 q50 -10 100 0 t100 0 100 0 100 0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-dasharray="5 6"
+                  stroke-linecap="round"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <span
+                class="relative grid size-8 place-items-center rounded-full border border-line bg-surface text-title text-primary md:size-10"
+              >
+                <Icon :icon="transfer ? 'ph:arrow-right' : plus" />
+              </span>
+            </div>
+            <div
+              v-for="(person, index) in people"
+              :key="index"
+              class="relative flex min-w-0 flex-col items-center px-1 text-center"
+            >
+              <div class="relative flex">
+                <UserAvatar :identity="person.id" :name="person.name" large />
+                <span
+                  v-if="person.worker?.onDuty"
+                  aria-hidden="true"
+                  class="absolute right-0 top-1 size-3 rounded-full border-2 border-surface bg-success"
+                />
+              </div>
+              <span
+                class="relative -mt-2 inline-flex items-center gap-1 rounded-pill px-3 py-1 text-caption font-semibold"
+                :class="index ? 'bg-success-fg text-surface' : 'bg-primary text-primary-on'"
+                ><Icon :icon="index ? 'ph:user-plus' : shield" aria-hidden="true" />{{ person.role }}</span
+              >
+              <strong class="mt-2 max-w-full break-all text-title-sm">{{ person.name }}</strong>
+              <div
+                v-if="person.worker"
+                class="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-caption text-ink-secondary"
+              >
+                <span :class="person.worker.onDuty ? 'text-success-fg' : 'text-danger-fg'">{{
+                  person.worker.onDuty ? '在岗' : '离岗'
+                }}</span>
+                <span class="inline-flex items-center gap-1"
+                  ><Icon
+                    :icon="person.worker.skillMatch ? 'ph:check-circle' : 'ph:x-circle'"
+                    :class="person.worker.skillMatch ? 'text-success' : 'text-danger'"
+                    aria-hidden="true"
+                  />{{ person.worker.skillMatch ? '技能匹配' : '技能不匹配' }}</span
+                >
+                <span class="inline-flex items-center gap-1 tabular-nums">
+                  <svg
+                    v-if="person.worker.maxLoad > 0"
+                    viewBox="0 0 100 1"
+                    preserveAspectRatio="none"
+                    class="h-2 w-12 rounded-pill bg-soft text-warning"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      height="1"
+                      :width="Math.min(100, (100 * person.worker.load) / person.worker.maxLoad)"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  在办 {{ person.worker.load }}/{{ person.worker.maxLoad }}</span
+                >
+              </div>
+              <p v-else class="mt-2 text-caption text-ink-caption">暂无资格信息</p>
+            </div>
           </div>
-          <p v-if="!target && canReview" class="text-body-sm text-danger-fg">
-            目标维修工已不满足当前办理条件，不能通过。
+          <p v-if="detail.request.requesterId !== detail.ticket.workerId" class="text-body-sm text-ink-secondary">
+            申请人：{{ detail.request.requesterName || '维修工' }}
           </p>
-          <p class="whitespace-pre-wrap break-words rounded-control bg-surface-sunken p-3 text-body-sm">
-            {{ detail.request.reason }}
+          <div class="flex items-start gap-3 rounded-control bg-surface-sunken px-4 py-3 text-body-sm">
+            <strong class="shrink-0 border-r border-line pr-3">申请原因</strong>
+            <span class="min-w-0 whitespace-pre-wrap break-words">{{ detail.request.reason }}</span>
+          </div>
+          <p
+            v-if="!target && canReview"
+            role="status"
+            class="flex items-center gap-2 rounded-control bg-warning-bg px-4 py-3 text-body-sm font-medium text-warning-fg"
+          >
+            <Icon icon="ph:warning" class="size-5 shrink-0" aria-hidden="true" />{{ unavailableReason }}
           </p>
           <p v-if="!canReview" class="text-body-sm text-ink-caption">
             {{ detail.request.decisionReason || '申请已处理或工单已变化。' }}
           </p>
-          <div v-if="canReview" class="flex flex-wrap justify-end gap-2">
-            <el-button :disabled="saving" @click="openDialog('reject')">驳回</el-button>
-            <el-button type="primary" :disabled="!target || saving" @click="openDialog('approve')">通过</el-button>
+          <div v-if="canReview" class="flex flex-wrap justify-end gap-3 pt-1">
+            <el-button round class="!border-0 !bg-soft !px-5" :disabled="saving" @click="openDialog('reject')"
+              >驳回</el-button
+            >
+            <el-button
+              round
+              class="!ml-0 !px-5"
+              type="primary"
+              :disabled="!target || saving"
+              @click="openDialog('approve')"
+              >通过</el-button
+            >
           </div>
         </template>
         <template v-else>
           <p v-if="pendingRequest" class="rounded-control bg-primary-subtle p-3 text-body-sm">
             该工单有待审批申请，直接改派将使原申请失效。
           </p>
-          <p v-if="!available.length" class="text-body-sm text-ink-caption">暂无合规候选维修工</p>
+          <AdminEmptyState v-if="!available.length" icon="ph:users" title="暂无合规候选维修工" />
           <DirectorySelect v-else v-model="candidate" label="选择新负责人" :options="available" :disabled="saving" />
           <div class="flex justify-end">
             <el-button type="primary" :disabled="!candidate || saving" @click="openDialog('reassign')"
@@ -487,3 +603,21 @@ onBeforeUnmount(() => {
     </el-dialog>
   </div>
 </template>
+
+<style scoped>
+/* 两端位置固定，仅改变虚线的曲率。 */
+@media (prefers-reduced-motion: no-preference) {
+  .relation-wave {
+    animation: dispatch-wave 4s ease-in-out infinite;
+  }
+}
+@keyframes dispatch-wave {
+  0%,
+  100% {
+    d: path('M0 10 Q50 0 100 10 Q150 20 200 10 Q250 0 300 10 Q350 20 400 10');
+  }
+  50% {
+    d: path('M0 10 Q50 20 100 10 Q150 0 200 10 Q250 20 300 10 Q350 0 400 10');
+  }
+}
+</style>

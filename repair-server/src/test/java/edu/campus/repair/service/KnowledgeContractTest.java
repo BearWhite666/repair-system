@@ -9,6 +9,7 @@ import edu.campus.repair.common.dto.KnowledgeModels.EventType;
 import edu.campus.repair.common.dto.KnowledgeModels.FeedbackRequest;
 import edu.campus.repair.common.dto.KnowledgeModels.Kind;
 import edu.campus.repair.common.dto.KnowledgeModels.SearchRequest;
+import edu.campus.repair.common.dto.KnowledgeModels.StepInput;
 import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.mapper.AuditLogMapper;
 import edu.campus.repair.mapper.KnowledgeAdminMapper;
@@ -129,17 +130,18 @@ class KnowledgeContractTest {
     /** 草稿隔离；安全引用撤回后立刻屏蔽整组动作；停用后直链不可读。 */
     @Test
     void publicationAndWithdrawal() {
-        AdminDetail a = publish(Kind.ACTION, action());
-        AdminDetail f = admin.create(ADMIN, Kind.FAQ, faqDraft("灯不亮", List.of(ref(a)), null));
+        AdminDetail f = admin.create(ADMIN, Kind.FAQ, faqDraft("灯不亮", List.of(), null));
         assertThatThrownBy(() -> faq.detail(REPORTER.id(), f.entry().id(), "read1")).isInstanceOf(BizException.class);
         AdminDetail published = admin.publish(ADMIN, Kind.FAQ, id(f), f.entry().revision());
-        assertThat(faq.detail(REPORTER.id(), f.entry().id(), "read1").steps()).hasSize(1);
-        AdminDetail draft = admin.saveDraft(ADMIN, Kind.FAQ, id(published), faqDraft("另一个问题", List.of(ref(a)), published.entry().revision()));
-        assertThat(faq.detail(REPORTER.id(), f.entry().id(), "read2").question()).isEqualTo("灯不亮");
+        var publicFaq = faq.detail(REPORTER.id(), f.entry().id(), "read1");
+        assertThat(publicFaq.answer()).isEqualTo("请通过校园报修系统提交故障。");
+        assertThat(publicFaq.steps()).isEmpty();
+        assertThat(publicFaq.notice()).isNull();
+        AdminDetail draft = admin.saveDraft(ADMIN, Kind.FAQ, id(published),
+                answerDraft("另一个问题", "重新连接校园网。", published.entry().revision(), true));
+        assertThat(faq.detail(REPORTER.id(), f.entry().id(), "read2").answer()).isEqualTo(publicFaq.answer());
         assertThatThrownBy(() -> admin.create(ADMIN, Kind.FAQ, faqDraft("灯不亮", List.of(), null))).isInstanceOf(BizException.class);
         assertThatThrownBy(() -> admin.create(ADMIN, Kind.FAQ, faqDraft("另一个问题", List.of(), null))).isInstanceOf(BizException.class);
-        admin.disable(ADMIN, Kind.ACTION, id(a), a.entry().revision());
-        assertThat(faq.detail(REPORTER.id(), f.entry().id(), "read2").steps()).isEmpty();
         admin.disable(ADMIN, Kind.FAQ, id(draft), draft.entry().revision());
         assertThatThrownBy(() -> faq.detail(REPORTER.id(), f.entry().id(), "read3")).isInstanceOf(BizException.class);
     }
@@ -150,9 +152,11 @@ class KnowledgeContractTest {
         AdminDetail f = publish(Kind.FAQ, faqDraft("灯不亮", List.of(), null));
         assertThat(faq.search(REPORTER.id(), new SearchRequest("10", "灯", 1, 20, "search1")).items()).hasSize(1);
         assertThat(faq.search(REPORTER.id(), new SearchRequest("10", "灯", 1, 20, "search1")).degraded()).isTrue();
+        assertThat(faq.search(REPORTER.id(), new SearchRequest("10", "我的灯不亮了", 1, 20, "natural1")).items()).hasSize(1);
         var claim = index.claim().get(0);
         index.consume(index.envelope(claim));
         assertThat(faq.search(REPORTER.id(), new SearchRequest("10", "灯", 1, 20, "search2")).degraded()).isFalse();
+        assertThat(faq.search(REPORTER.id(), new SearchRequest("10", "我的灯不亮了", 1, 20, "natural2")).items()).hasSize(1);
         var detail = faq.detail(REPORTER.id(), f.entry().id(), "context");
         var event = new FeedbackRequest("event-1", EventType.VIEW, detail.feedbackContext());
         assertThat(faq.feedback(REPORTER.id(), event).recorded()).isTrue();
@@ -168,8 +172,7 @@ class KnowledgeContractTest {
     /** Restore creates a new revision; old index messages cannot expose a withdrawn version. */
     @Test
     void restoredAndDisabledVersionsNeverResurfaceFromStaleIndex() {
-        AdminDetail action = publish(Kind.ACTION, action());
-        AdminDetail first = publish(Kind.FAQ, faqDraft("测试照明问题", List.of(ref(action)), null));
+        AdminDetail first = publish(Kind.FAQ, faqDraft("灯具状态异常", List.of(), null));
         var old = index.claim().stream().filter(c -> c.job().entryId() == id(first)).findFirst().orElseThrow();
         index.consume(index.envelope(old));
         int historical = first.entry().activeVersion();
@@ -178,13 +181,10 @@ class KnowledgeContractTest {
         assertThatThrownBy(() -> faq.detail(REPORTER.id(), first.entry().id(), "disabled")).isInstanceOf(BizException.class);
         AdminDetail restored = admin.restore(ADMIN, Kind.FAQ, id(first), disabled.entry().revision(), historical);
         assertThat(restored.entry().activeVersion()).isGreaterThan(historical);
-        assertThat(faq.detail(REPORTER.id(), first.entry().id(), "restored").steps()).hasSize(1);
-        admin.disable(ADMIN, Kind.ACTION, id(action), action.entry().revision());
-        AdminDetail disabledAgain = admin.disable(ADMIN, Kind.FAQ, id(first), restored.entry().revision());
-        assertThatThrownBy(() -> admin.restore(ADMIN, Kind.FAQ, id(first), disabledAgain.entry().revision(), historical))
-                .isInstanceOf(BizException.class);
+        assertThat(faq.detail(REPORTER.id(), first.entry().id(), "restored").answer()).isEqualTo(first.published().answer());
+        admin.disable(ADMIN, Kind.FAQ, id(first), restored.entry().revision());
         index.consume(index.envelope(old));
-        assertThat(faq.search(REPORTER.id(), new SearchRequest("10", "测试", 1, 20, "late")).items()).isEmpty();
+        assertThat(faq.search(REPORTER.id(), new SearchRequest("10", "灯具", 1, 20, "late")).items()).isEmpty();
         assertThatThrownBy(() -> faq.detail(REPORTER.id(), first.entry().id(), "late")).isInstanceOf(BizException.class);
     }
 
@@ -228,7 +228,129 @@ class KnowledgeContractTest {
         assertThat(new String(imports.export(ADMIN, Kind.FAQ, null, null), StandardCharsets.UTF_8)).contains("'=formula");
     }
 
-    /** 发布合成主题。 */
+    /** V23 历史引用保留内部顺序，停用动作不阻止无正文历史恢复。 */
+    @Test
+    void oldStepsRemainReadOnlyAndNeverPublic() {
+        db.update("""
+                INSERT INTO kb_entry(id,kind,lifecycle,revision,latest_version,primary_category_id,normalized_name,created_at,updated_at)
+                VALUES(901,'ACTION','DISABLED',1,1,10,'旧动作','2026-01-01','2026-01-01')
+                """);
+        db.update("""
+                INSERT INTO kb_entry(id,kind,lifecycle,revision,latest_version,active_version,primary_category_id,normalized_name,
+                    created_at,updated_at)
+                VALUES(902,'FAQ','PUBLISHED',1,1,1,10,'旧问题','2026-01-01','2026-01-01')
+                """);
+        db.update("""
+                INSERT INTO kb_entry_version(entry_id,version,title,normalized_title,primary_category_id,source_reference,
+                    verification_note,approved,author_id,created_at,published_at)
+                VALUES(901,1,'旧动作','旧动作',10,'source','verify',1,101,'2026-01-01','2026-01-01'),
+                      (902,1,'旧问题','旧问题',10,'source','verify',1,101,'2026-01-01','2026-01-01')
+                """);
+        db.update("INSERT INTO kb_version_category(entry_id,version,category_id) VALUES(902,1,10)");
+        db.update("INSERT INTO kb_version_action(entry_id,version,step_order,action_id,action_version) VALUES(902,1,1,901,1)");
+        db.update("""
+                INSERT INTO kb_version_action(entry_id,version,step_order,inline_template) VALUES(902,1,2,'OBSERVE_LOCATION')
+                """);
+        var initial = admin.detail(ADMIN, Kind.FAQ, 902);
+        assertThat(initial.published().steps()).hasSize(2);
+        assertThat(admin.detail(ADMIN, Kind.ACTION, 901).entry().status()).isEqualTo("DISABLED");
+        var publicFaq = faq.detail(REPORTER.id(), "902", "old");
+        assertThat(publicFaq.answer()).isNull();
+        assertThat(publicFaq.steps()).isEmpty();
+        assertThat(publicFaq.selfHelpAllowed()).isFalse();
+        assertThat(publicFaq.notice()).isEqualTo("暂无解决说明，可直接报修。");
+        assertThatThrownBy(() -> admin.restore(ADMIN, Kind.ACTION, 901, 1, 1)).isInstanceOf(BizException.class);
+        var disabled = admin.disable(ADMIN, Kind.FAQ, 902, 1);
+        var restored = admin.restore(ADMIN, Kind.FAQ, 902, disabled.entry().revision(), 1);
+        assertThat(restored.published().steps()).containsExactlyElementsOf(initial.published().steps());
+        assertThat(faq.detail(REPORTER.id(), "902", "old-restored").answer()).isNull();
+        var draft = admin.saveDraft(ADMIN, Kind.FAQ, 902,
+                answerDraft("旧问题", "重新连接校园网。", restored.entry().revision(), true));
+        var current = admin.publish(ADMIN, Kind.FAQ, 902, draft.entry().revision());
+        assertThat(current.published().steps()).isEmpty();
+        assertThat(faq.detail(REPORTER.id(), "902", "new").answer()).isEqualTo("重新连接校园网。");
+        assertThat(admin.versions(ADMIN, Kind.FAQ, 902)).anySatisfy(v ->
+                assertThat(v.steps()).containsExactlyElementsOf(initial.published().steps()));
+    }
+
+    /** 普通正文与危险场景、旧步骤和未批准草稿的校验。 */
+    @Test
+    void ordinaryAnswerAndPublicationSafety() {
+        var blank = admin.create(ADMIN, Kind.FAQ, answerDraft("待补正文", null, null, true));
+        assertThatThrownBy(() -> admin.publish(ADMIN, Kind.FAQ, id(blank), blank.entry().revision()))
+                .isInstanceOf(BizException.class);
+        var unsafe = admin.create(ADMIN, Kind.FAQ, answerDraft("灯具异常", "拆开开关，重新接线。", null, true));
+        assertThatThrownBy(() -> admin.publish(ADMIN, Kind.FAQ, id(unsafe), unsafe.entry().revision()))
+                .isInstanceOf(BizException.class);
+        assertThatThrownBy(() -> admin.create(ADMIN, Kind.FAQ, answerDraft("HTML", "<script>alert(1)</script>", null, true)))
+                .isInstanceOf(BizException.class);
+        assertThatThrownBy(() -> admin.create(ADMIN, Kind.FAQ, answerDraft("超长", "字".repeat(2001), null, true)))
+                .isInstanceOf(BizException.class);
+        var unapproved = admin.create(ADMIN, Kind.FAQ, answerDraft("未核验", "打开WiFi设置。", null, false));
+        assertThatThrownBy(() -> admin.publish(ADMIN, Kind.FAQ, id(unapproved), unapproved.entry().revision()))
+                .isInstanceOf(BizException.class);
+        var dangerousBody = admin.create(ADMIN, Kind.FAQ, answerDraft("设备异常", "如发现设备冒烟，请靠近设备检查现场。", null, true));
+        assertThatThrownBy(() -> admin.publish(ADMIN, Kind.FAQ, id(dangerousBody), dangerousBody.entry().revision()))
+                .isInstanceOf(BizException.class);
+        var safeCable = publish(Kind.FAQ, answerDraft("校园网络连接", "重新连接线缆，打开WiFi设置。", null, true));
+        assertThat(safeCable.published().answer()).contains("连接线缆");
+        var normal = publish(Kind.FAQ, answerDraft("校园网络异常", "打开WiFi设置，重新连接校园网。\n不要自行拆卸设备。", null, true));
+        assertThat(faq.detail(REPORTER.id(), normal.entry().id(), "normal").answer())
+                .isEqualTo("打开WiFi设置，重新连接校园网。\n不要自行拆卸设备。");
+        var danger = publish(Kind.FAQ, answerDraft("漏电", "请远离危险区域并立即报修。", null, true));
+        var dangerDetail = faq.detail(REPORTER.id(), danger.entry().id(), "danger");
+        assertThat(dangerDetail.answer()).isNull();
+        assertThat(dangerDetail.notice()).isEqualTo("请远离危险区域并立即报修。");
+        var oldAction = new DraftRequest(null, "旧动作", "10", null, 0, List.of(), List.of(), "source", "verify",
+                "OBSERVE_LOCATION", "LOW", List.of(), true, true);
+        assertThatThrownBy(() -> admin.create(ADMIN, Kind.ACTION, oldAction)).isInstanceOf(BizException.class);
+        var oldStep = new DraftRequest(null, "旧步骤", "10", null, 0, List.of(), null, "source", "verify", null,
+                null, List.of(), false, true, List.of(new StepInput("INLINE", "OBSERVE_LOCATION", null, null)), "正文");
+        assertThatThrownBy(() -> admin.create(ADMIN, Kind.FAQ, oldStep)).isInstanceOf(BizException.class);
+        assertThatThrownBy(() -> admin.create(ADMIN, Kind.FAQ, faqDraft("旧引用", List.of(new ActionRef("901", 1)), null)))
+                .isInstanceOf(BizException.class);
+    }
+
+    /** 新版正文支持多行及公式防护可逆，旧含动作输入逐行拒绝。 */
+    @Test
+    void answerImportExportRoundTripAndLegacyRejection() {
+        String md = "# Knowledge\ntitle: 网络问题\nprimaryCategoryId: 10\n"
+                + "answer: \"打开WiFi设置。\\n重新连接校园网。\"\n";
+        var imported = imports.importDrafts(ADMIN, Kind.FAQ, md.getBytes(StandardCharsets.UTF_8), true);
+        assertThat(imported.saved()).isEqualTo(1);
+        var rows = admin.page(ADMIN, Kind.FAQ, "DRAFT", "", null, 1, 20).items();
+        var detail = admin.detail(ADMIN, Kind.FAQ, Long.parseLong(rows.get(0).id()));
+        assertThat(detail.draft().approved()).isFalse();
+        assertThat(detail.draft().answer()).isEqualTo("打开WiFi设置。\n重新连接校园网。");
+        String csv = new String(imports.export(ADMIN, Kind.FAQ, null, null), StandardCharsets.UTF_8);
+        assertThat(csv.lines().findFirst().orElseThrow()).contains("\"answer\"").doesNotContain("actions");
+        var roundTrip = imports.importDrafts(ADMIN, Kind.FAQ, csv.getBytes(StandardCharsets.UTF_8), false);
+        assertThat(roundTrip.saved()).isEqualTo(1);
+        var reloaded = admin.detail(ADMIN, Kind.FAQ, Long.parseLong(detail.entry().id()));
+        assertThat(reloaded.entry().revision()).isGreaterThan(detail.entry().revision());
+        assertThat(reloaded.entry().activeVersion()).isNull();
+        assertThat(reloaded.draft().approved()).isFalse();
+        assertThat(reloaded.draft().answer()).isEqualTo(detail.draft().answer());
+        String legacy = "id,expectedRevision,title,primaryCategoryId,categoryIds,sortOrder,keywords,actions,"
+                + "sourceReference,verificationNote,actionTemplate,actionRisk,tools,userDoable\n"
+                + ",,旧动作记录,10,10,1,,1:2,source,verify,,,,false\n"
+                + ",,旧无正文记录,10,10,1,,,source,verify,,,,false\n";
+        var old = imports.importDrafts(ADMIN, Kind.FAQ, legacy.getBytes(StandardCharsets.UTF_8), false);
+        assertThat(old.saved()).isEqualTo(1);
+        assertThat(old.issues()).hasSize(1);
+        assertThat(old.issues().get(0).row()).isEqualTo(2);
+        assertThat(imports.importDrafts(ADMIN, Kind.FAQ,
+                "# Knowledge\ntitle: 旧自查\nprimaryCategoryId: 10\nactions: INLINE:OBSERVE_LOCATION\n".getBytes(StandardCharsets.UTF_8),
+                true).saved()).isZero();
+    }
+
+    /** 普通 FAQ 合成草稿。 */
+    private DraftRequest answerDraft(String title, String answer, Integer expected, boolean approved) {
+        return new DraftRequest(expected, title, "10", List.of("10"), 2, List.of("灯"), null,
+                "合成来源", "合成核验", null, null, List.of(), false, approved, null, answer);
+    }
+
+    /** 发布合成数据。 */
     private AdminDetail publish(Kind kind, DraftRequest request) {
         AdminDetail draft = admin.create(ADMIN, kind, request);
         return admin.publish(ADMIN, kind, id(draft), draft.entry().revision());
@@ -239,20 +361,9 @@ class KnowledgeContractTest {
         return Long.parseLong(detail.entry().id());
     }
 
-    /** 安全观察动作草稿。 */
-    private DraftRequest action() {
-        return new DraftRequest(null, "内部观察", "10", List.of("10"), 1, List.of(), List.of(),
-                "合成来源", "合成核验", "OBSERVE_VISIBLE_STATUS", "LOW", List.of(), true, true);
-    }
-
-    /** 仅合成 FAQ 存根。 */
+    /** 兼容旧构造，但新正文不包含旧动作。 */
     private DraftRequest faqDraft(String title, List<ActionRef> refs, Integer expected) {
         return new DraftRequest(expected, title, "10", List.of("10"), 2, List.of("灯"), refs,
-                "合成来源", "合成核验", null, null, List.of(), false, true);
-    }
-
-    /** 固定动作版本。 */
-    private ActionRef ref(AdminDetail detail) {
-        return new ActionRef(detail.entry().id(), detail.entry().activeVersion());
+                "合成来源", "合成核验", null, null, List.of(), false, true, null, "请通过校园报修系统提交故障。");
     }
 }
