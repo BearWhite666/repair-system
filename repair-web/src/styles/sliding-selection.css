@@ -1,0 +1,73 @@
+/* The measured selection is decorative; the button/link retains semantics and focus. */
+[data-sliding-selection] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-sliding-selection]::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 0;
+  width: var(--bx-selection-width, 0px);
+  height: var(--bx-selection-height, 0px);
+  border-radius: var(--bx-radius-md);
+  background: var(--bx-color-surface);
+  box-shadow: var(--bx-shadow-sm);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(var(--bx-selection-x, 0px), var(--bx-selection-y, 0px));
+  content: '';
+}
+
+[data-sliding-selection][data-sliding-ready]::before {
+  opacity: 1;
+}
+
+[data-sliding-animate='true']::before {
+  transition:
+    transform var(--bx-duration-medium) var(--bx-ease-standard),
+    width var(--bx-duration-medium) var(--bx-ease-standard),
+    height var(--bx-duration-medium) var(--bx-ease-standard);
+}
+
+[data-sliding-selection]:is([data-sliding-selection='segments'], [data-sliding-selection='orders']) > button {
+  position: relative;
+  z-index: 1;
+}
+
+[data-sliding-selection='orders']::before {
+  border-radius: var(--bx-radius-picker-option);
+}
+
+[data-sliding-selection='nav']::before {
+  border-radius: var(--bx-radius-nav);
+  background: var(--bx-color-nav-active-bg);
+  box-shadow: none;
+}
+
+[data-sliding-selection='nav'] > div {
+  position: relative;
+  z-index: 1;
+}
+
+[data-sliding-selection='nav'][data-sliding-ready] .admin-nav-item[aria-current] {
+  background: transparent;
+}
+
+.admin-nav-group-links {
+  padding-top: var(--bx-space-1);
+}
+
+.admin-nav-group > svg {
+  transition: transform var(--bx-duration-medium) var(--bx-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-nav-group > svg {
+    transition: none;
+  }
+
+  [data-sliding-animate='true']::before {
+    transition: none;
+  }
+}

@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { ElMessage } from 'element-plus'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import DirectorySelect from '@/components/DirectorySelect.vue'
+import { candidateLabel } from '@/utils/dispatchLoad'
 import type { ApiError } from '@/api/http'
 import type { Order } from '@/api/progress'
 import {
@@ -35,7 +37,7 @@ const pending = computed(() => assignment.value?.request?.status === 'PENDING_AP
 const candidates = computed(() =>
   (assignment.value?.candidates ?? [])
     .filter((item) => (type.value === 'TRANSFER' ? item.canTransfer : item.canCollaborate))
-    .map((item) => ({ value: item.id, label: item.name + ' · 在办 ' + item.load + '/' + item.maxLoad })),
+    .map((item) => ({ value: item.id, label: candidateLabel(item) })),
 )
 const canSubmit = computed(() => {
   if (loading.value || saving.value || props.ticket.version === undefined) return false
@@ -160,6 +162,7 @@ onBeforeUnmount(() => {
 <template>
   <el-button round @click="show">{{ ticket.collaborator ? '上传协办照片' : '调整任务' }}</el-button>
   <el-dialog
+    class="mobile-operation-sheet"
     :model-value="open"
     :title="ticket.collaborator ? '上传协办现场照片' : '调整维修任务'"
     width="min(92vw, 32rem)"
@@ -169,7 +172,7 @@ onBeforeUnmount(() => {
     :close-on-press-escape="!saving"
     @update:model-value="!$event && close()"
   >
-    <p v-if="loading" role="status">正在核对工单与候选维修工…</p>
+    <AppSkeleton v-if="loading" variant="detail" :rows="3" label="正在核对工单与候选维修工…" />
     <div v-else class="space-y-3">
       <template v-if="ticket.collaborator">
         <p class="text-body-sm text-ink-caption">仅补充本工单的处理资料，不会完成或退回工单。</p>

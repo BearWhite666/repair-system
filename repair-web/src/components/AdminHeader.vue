@@ -4,7 +4,7 @@ import { Icon } from '@iconify/vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import NotificationCenter from '@/components/NotificationCenter.vue'
-import logo from '@/assets/logo.png'
+import logo from '@/assets/brand-logo.svg'
 
 const props = defineProps<{
   mobile: boolean
@@ -31,7 +31,7 @@ const help = ref(false)
       to="/worker/tasks"
       class="ml-2 flex min-w-0 items-center gap-2.5 text-title font-bold"
     >
-      <img :src="logo" class="h-8 w-8 rounded-control" alt="" />校园报修
+      <img :src="logo" data-brand-logo class="h-8 w-8" alt="" />校园报修
     </RouterLink>
     <div v-else class="flex min-w-0 items-center gap-2 max-[359px]:gap-1">
       <el-button

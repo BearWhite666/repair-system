@@ -78,7 +78,9 @@ const assignment = (id: string, openRequest: boolean) => ({
 })
 const pageRows = <T>(items: T[]) => ({ items, total: items.length, page: 1, size: 20 })
 
-async function fixture(page: Page, theme: 'light' | 'dark') {
+async function fixture(page: Page, theme: 'light' | 'dark', full = false) {
+  const load = { load: 3, maxLoad: 3 }
+  const fullCandidates = candidates.map((c) => ({ ...c, ...load }))
   let role: 'ADMIN' | 'WORKER' = 'ADMIN'
   let openRequest = true
   let collaborator = false
@@ -247,6 +249,7 @@ async function fixture(page: Page, theme: 'light' | 'dark') {
               capacityPoints: 16,
               ratingPoints: 9,
               manualOnly: true,
+              ...(full ? { ...load, returned: false } : { returned: true }),
             },
           ],
           reason: 'NO_CANDIDATE',
@@ -305,6 +308,13 @@ async function fixture(page: Page, theme: 'light' | 'dark') {
         return ok({
           ...assignment('12', openRequest),
           candidates: targetAvailable ? candidates : candidates.filter((c) => c.id !== '202'),
+          ...(full
+            ? {
+                candidates: fullCandidates,
+                request: { ...request, type: 'TRANSFER' },
+                requestedWorker: { ...person('合成维修乙'), ...load },
+              }
+            : {}),
         }).catch(() => undefined)
       }
       if (path === '/api/admin/task-requests/51/decision' && method === 'POST') {
@@ -323,7 +333,7 @@ async function fixture(page: Page, theme: 'light' | 'dark') {
           writes.push({ path, payload: route.request().postDataJSON() })
           return ok({ status: 'ASSIGNED', version: 2 })
         }
-        return ok(assignment(id, openRequest))
+        return ok({ ...assignment(id, openRequest), ...(full ? { candidates: fullCandidates } : {}) })
       }
       if (path === '/api/worker/me/duty') return ok({ onDuty: true, configured: true, version: 1, maxLoad: 5 })
       if (path === '/api/worker/me/emergencies') return ok([])
@@ -607,13 +617,61 @@ for (const width of [1440, 768, 390, 320]) {
   })
 }
 
+test('满载时点名派单、审批转派和改派均需确认实际负载', async ({ page }) => {
+  const f = await fixture(page, 'light', true)
+  f.enableQueueList()
+  const confirmedLoad = { load: 3, maxLoad: 3 }
+  await page.goto('/admin/dispatch?view=approval&request=51&ticket=12')
+  await expect(page.getByRole('button', { name: '通过', exact: true })).toBeEnabled()
+  await expect(page.getByText(/超出自动派单上限/)).toHaveCount(0)
+  await page.getByRole('button', { name: '通过', exact: true }).click()
+  const approve = page.getByRole('dialog', { name: '通过调度申请' })
+  await expect(approve.getByText(/超出自动派单上限 1 单/)).toBeVisible()
+  await approve.getByRole('button', { name: '确认' }).click()
+  await expect
+    .poll(() => f.writes[0])
+    .toEqual({ path: '/api/admin/task-requests/51/decision', payload: { version: 1, approved: true, confirmedLoad } })
+  await page.goto('/admin/dispatch')
+  await page.getByRole('tab', { name: '工单改派' }).click()
+  await page.getByRole('button', { name: /合成维修超时/ }).click()
+  await page.getByRole('button', { name: /选择新负责人/ }).click()
+  await page.getByRole('option', { name: /合成维修乙.*已满载/ }).click()
+  await page.getByRole('button', { name: '确认改派' }).click()
+  const modal = page.getByRole('dialog', { name: '确认改派工单' })
+  await expect(modal.getByText(/超出自动派单上限 1 单/)).toBeVisible()
+  await modal.getByRole('textbox', { name: '办理原因' }).fill('同楼支援')
+  await modal.getByRole('button', { name: '确认' }).click()
+  await expect
+    .poll(() => f.writes[1])
+    .toEqual({
+      path: '/api/admin/task-reassignments/14',
+      payload: { version: 1, targetId: '202', reason: '同楼支援', confirmedLoad },
+    })
+  await page.goto('/admin/dispatch?ticket=11')
+  const radio = page.getByRole('radio', { name: /已满载/ })
+  await expect(radio).not.toBeChecked()
+  await radio.check()
+  const assign = page.getByRole('button', { name: '派给合成退回维修工' })
+  await assign.click()
+  const box = page.getByRole('dialog', { name: '确认超限派单' })
+  await expect(box.getByText(/超出自动派单上限 1 单/)).toBeVisible()
+  await box.getByRole('button', { name: '取消' }).click()
+  await expect(box).toBeHidden()
+  expect(f.writes).toHaveLength(2)
+  await assign.click()
+  await box.getByRole('button', { name: '确认派单' }).click()
+  await expect
+    .poll(() => f.writes[2])
+    .toEqual({ path: '/api/admin/tickets/11/dispatch', payload: { version: 1, workerId: '201', confirmedLoad } })
+})
+
 test('精确待派深链、本轮已退回人员不可自动推荐', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 940 })
   const f = await fixture(page, 'light')
   await page.goto('/admin/tickets/11')
   await page.getByRole('dialog', { name: '工单详情' }).getByRole('link', { name: '前往调度' }).click()
   await expect(page.getByText('本轮已退回，仅可手动指定')).toBeVisible()
-  await expect(page.getByText('暂无自动推荐人选；可明确手动指定。')).toBeVisible()
+  await expect(page.getByText(/暂无自动推荐人选/)).toHaveCount(0)
   await expect(page.getByRole('radio', { name: /合成退回维修工/ })).not.toBeChecked()
   await shot(page, 'task-queue-manual-only', 'light', 1440)
   await page.getByRole('button', { name: '重试自动派单' }).click()

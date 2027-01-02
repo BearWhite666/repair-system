@@ -20,3 +20,8 @@
   box-shadow: var(--bx-shadow-sm);
   font-weight: var(--bx-font-bold);
 }
+
+.segments[data-sliding-ready] button:is([aria-pressed='true'], [aria-selected='true']) {
+  background: transparent;
+  box-shadow: none;
+}

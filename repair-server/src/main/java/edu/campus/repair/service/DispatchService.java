@@ -1,5 +1,6 @@
 package edu.campus.repair.service;
 
+import edu.campus.repair.common.dto.TaskRequestModels.LoadConfirmation;
 import edu.campus.repair.common.error.BizException;
 import edu.campus.repair.common.response.BizCode;
 import edu.campus.repair.util.TraceIdUtil;
@@ -47,18 +48,21 @@ public class DispatchService {
             throw conflict();
         }
         Long returned = repository.returnedBy(ticket.id());
-        var ranks = ranked(ticket);
-        // 保持原打分排序。刚退回的人员只供人工明确选择，不进入自动推荐。
         var list = new java.util.ArrayList<Map<String, Object>>();
-        ranks.stream().filter(rank -> !java.util.Objects.equals(rank.worker().id(), returned))
-                .map(DispatchService::dto).forEach(list::add);
+        var manual = new java.util.ArrayList<Map<String, Object>>();
+        for (var rank : ranked(ticket, false)) {
+            boolean previous = java.util.Objects.equals(rank.worker().id(), returned);
+            if (previous || rank.worker().full()) {
+                var item = new java.util.LinkedHashMap<>(dto(rank));
+                item.put("manualOnly", true);
+                item.put("returned", previous);
+                manual.add(item);
+            } else {
+                list.add(dto(rank));
+            }
+        }
         boolean automaticAvailable = !list.isEmpty();
-        ranks.stream().filter(rank -> java.util.Objects.equals(rank.worker().id(), returned))
-                .forEach(rank -> {
-                    var manual = new java.util.LinkedHashMap<>(dto(rank));
-                    manual.put("manualOnly", true);
-                    list.add(manual);
-                });
+        list.addAll(manual);
         return Map.of("version", ticket.version(), "items", list,
                 "reason", automaticAvailable ? "CANDIDATES_AVAILABLE" : NO_CANDIDATE);
     }
@@ -97,15 +101,16 @@ public class DispatchService {
                 new BizException(BizCode.NOT_FOUND, "DISPATCH_TARGET_MISSING", "该工单已不在待派单队列"));
     }
 
-    /** Submit an administrator operation using the same eligibility rules as automatic dispatch. */
+    /** 管理员点名时允许确认超限，重试自动派单仍严格限额。 */
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public Map<String, Object> manual(long id, int version, Long workerId, long administrator) {
+    public Map<String, Object> manual(long id, int version, Long workerId, long administrator,
+            LoadConfirmation confirmedLoad) {
         var ticket = order(id, true);
         ensurePending(ticket, version);
         if (repository.held(id)) {
             throw conflict();
         }
-        return assign(ticket, workerId, administrator);
+        return assign(ticket, workerId, administrator, confirmedLoad);
     }
 
     /** A replay or stale batch entry is skipped under the same lock as manual dispatch. */
@@ -121,20 +126,31 @@ public class DispatchService {
                 """).param("id", id).param("now", now()).query(Integer.class).single() != 1) {
             return;
         }
-        assign(ticket, null, null);
+        assign(ticket, null, null, null);
     }
 
-    private Map<String, Object> assign(DispatchRepository.Order ticket, Long selected, Long administrator) {
+    /** 在账号锁内按当前负载复核，不能用先前的确认放行新的超限幅度。 */
+    static void verifyLoad(DispatchCandidateScorer.Input worker, LoadConfirmation confirmed) {
+        if (worker.full() && (confirmed == null || !Integer.valueOf(worker.load()).equals(confirmed.load())
+                || !Integer.valueOf(worker.maxLoad()).equals(confirmed.maxLoad()))) {
+            throw new BizException(BizCode.CONFLICT, "LOAD_CONFIRMATION_REQUIRED",
+                    "目标维修工已达自动派单上限，请刷新后重新确认在办数量");
+        }
+    }
+
+    /** 按固定顺序锁定账号并复核最终人选，仅点名时接受负载确认。 */
+    private Map<String, Object> assign(DispatchRepository.Order ticket, Long selected, Long administrator,
+            LoadConfirmation confirmedLoad) {
         // Lock candidate accounts in stable order across different tickets. Config and duty use the same lock.
         // 自动尝试（包括管理员请求自动推荐）不把刚退回的同一轮工单派回原负责人。
         // 管理员明确选择该维修工仍走原资格校验；下一次真实派单/返工后历史退回不再影响。
         Long returned = selected == null ? repository.returnedBy(ticket.id()) : null;
-        var ids = selected == null ? ranked(ticket).stream().map(row -> row.worker().id())
+        var ids = selected == null ? ranked(ticket, true).stream().map(row -> row.worker().id())
                 .filter(id -> !java.util.Objects.equals(id, returned)).sorted().toList() : List.of(selected);
         for (long id : ids) {
             repository.lockAccount(id);
         }
-        var winner = ranked(ticket).stream().filter(row -> ids.contains(row.worker().id())).findFirst();
+        var winner = ranked(ticket, selected == null).stream().filter(row -> ids.contains(row.worker().id())).findFirst();
         if (winner.isEmpty()) {
             require(selected == null, "WORKER_NOT_ELIGIBLE", "该维修工已不符合派单条件，请重新选择");
             finishJob(ticket.id(), "WAITING", NO_CANDIDATE);
@@ -144,10 +160,14 @@ public class DispatchService {
             return Map.of("status", "PENDING", "reason", NO_CANDIDATE, "version", ticket.version());
         }
         var rank = winner.orElseThrow();
+        if (selected != null) {
+            verifyLoad(rank.worker(), confirmedLoad);
+        }
         long worker = rank.worker().id();
         String detail = "技能匹配；" + (rank.worker().buildingMatch() ? "负责楼栋匹配" : "跨楼栋支援")
                 + "；负载 " + rank.worker().load() + "/" + rank.worker().maxLoad()
-                + (rank.worker().rating() == null ? "；暂无评分" : "；历史评分 " + rank.worker().rating());
+                + (rank.worker().rating() == null ? "；暂无评分" : "；历史评分 " + rank.worker().rating())
+                + rank.worker().overloadDetail();
         if (db.sql("""
                 UPDATE ticket SET assignee_id=:worker,status='ASSIGNED',version=version+1
                 WHERE id=:id AND version=:version AND status='PENDING' AND assignee_id IS NULL
@@ -213,9 +233,10 @@ public class DispatchService {
         return found;
     }
 
-    private List<DispatchCandidateScorer.Ranked> ranked(DispatchRepository.Order order) {
-        return repository.candidates(order).stream().map(DispatchCandidateScorer::score)
-                .sorted(DispatchCandidateScorer.order()).toList();
+    /** 自动选人只给未满载人员评分，人工选人将满载人员排在后面。 */
+    private List<DispatchCandidateScorer.Ranked> ranked(DispatchRepository.Order order, boolean automatic) {
+        return repository.candidates(order, automatic, false).stream().map(DispatchCandidateScorer::score)
+                .sorted(automatic ? DispatchCandidateScorer.order() : DispatchCandidateScorer.manualOrder()).toList();
     }
 
     private static Map<String, Object> dto(DispatchCandidateScorer.Ranked rank) {

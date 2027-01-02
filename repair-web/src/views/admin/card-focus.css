@@ -1,0 +1,5 @@
+@media (prefers-reduced-motion: no-preference) {
+  .journal-card:is(:hover, :focus-within) {
+    transform: translateY(-3px);
+  }
+}

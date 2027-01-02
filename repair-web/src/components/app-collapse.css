@@ -1,0 +1,25 @@
+.app-collapse {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--bx-duration-medium) var(--bx-ease-standard),
+    opacity var(--bx-duration-medium) var(--bx-ease-out);
+}
+
+.app-collapse[data-open='false'] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.app-collapse__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-collapse {
+    transition: none;
+  }
+}

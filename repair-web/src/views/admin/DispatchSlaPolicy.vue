@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { Icon } from '@iconify/vue'
 import { ElMessage } from 'element-plus'
@@ -122,7 +123,7 @@ onBeforeUnmount(() => {
           </div>
         </dl>
       </div>
-      <p v-if="loading" role="status" class="text-body-sm text-ink-caption">正在读取超时策略…</p>
+      <AppSkeleton v-if="loading" variant="detail" :rows="3" label="正在读取超时策略…" />
       <AdminEmptyState v-else-if="loadError" error icon="ph:cloud-slash" :title="loadError">
         <el-button round @click="load">重试</el-button>
       </AdminEmptyState>

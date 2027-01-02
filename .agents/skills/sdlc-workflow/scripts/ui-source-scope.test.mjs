@@ -135,3 +135,20 @@ test('历史浏览器用例只接受来源和当前测试版本准确登记的�
   other.manifest.sources[other.source.path].currentSha256 = sha256(other.current);
   assert.equal(validateHistoricToolSource(other), false);
 });
+
+// 调度验收测试脚本的三份冻结报告仍须原 Git 源、报告和本轮精确测试指纹同时匹配。
+test('dispatch harness is pinned to the exact revalidated bytes and three frozen reports', () => {
+  const file = 'repair-web/e2e/dispatch.spec.ts';
+  const manifest = JSON.parse(readRepo('.BearWhite/sdlc-workflow/ui/历史证据来源分类.json').toString('utf8'));
+  const declaration = manifest.sources[file];
+  assert.deepEqual(declaration.reports.map(p => p.split('/')[4]).sort(), ['category','dispatch','users']);
+  const current = readRepo(file);
+  const historical = p => execFileSync('git', ['show', manifest.baseline + ':' + p], {cwd:new URL('../../../../', import.meta.url)});
+  for (const reportPath of declaration.reports) {
+    const report = readRepo(reportPath);
+    const source = JSON.parse(report).sources.find(s=>s.path===file);
+    const input = {manifest, archived:true, reportPath, report, source, current, historical};
+    assert.equal(validateHistoricToolSource(input),true);
+    assert.equal(validateHistoricToolSource({...input,current:Buffer.concat([current,Buffer.from('\n')])}),false);
+  }
+});

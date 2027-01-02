@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import AdminDirectoryLayout from '@/components/AdminDirectoryLayout.vue'
 import UserAvatar from '@/components/UserAvatar.vue'
@@ -604,7 +605,7 @@ onMounted(() => {
       </div>
     </template>
     <template #segments>
-      <div class="segments" role="group" aria-label="用户分类" @keydown="moveTab">
+      <div v-sliding-selection class="segments" role="group" aria-label="用户分类" @keydown="moveTab">
         <button
           v-for="({ label: name }, index) in tabs"
           :key="name"
@@ -678,7 +679,7 @@ onMounted(() => {
       <AdminEmptyState v-if="loadError" error icon="ph:cloud-slash" :title="loadError">
         <el-button round @click="load">重试</el-button>
       </AdminEmptyState>
-      <div v-else-if="loading" role="status" class="empty">正在加载用户列表…</div>
+      <AppSkeleton v-else-if="loading" variant="table" :rows="4" label="正在加载用户列表…" :columns="6" framed />
     </template>
     <template #table>
       <table>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import AdminPage from '@/components/AdminPage.vue'
 import { Icon } from '@iconify/vue'
 import { onMounted, onUnmounted, ref, watchPostEffect } from 'vue'
@@ -83,7 +84,7 @@ onUnmounted(() => generation++)
         </button>
       </header>
       <div :aria-busy="loading">
-        <p v-if="loading && !history.length" class="history-message" role="status">正在加载导入记录…</p>
+        <AppSkeleton v-if="loading && !history.length" variant="list" :rows="4" label="正在加载导入记录…" />
         <div v-if="historyError" class="history-message" role="alert">
           <p>导入记录加载失败。{{ history.length ? '以下保留上次加载的记录。' : '' }}</p>
           <button type="button" class="history-action" @click="loadHistory">重试</button>

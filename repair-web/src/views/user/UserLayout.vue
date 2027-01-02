@@ -10,7 +10,8 @@ import UserAvatar from '@/components/UserAvatar.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import NotificationCenter from '@/components/NotificationCenter.vue'
 import RepairAssistant from './RepairAssistant.vue'
-import logo from '@/assets/logo.png'
+import '@/styles/mobile-workspace.css'
+import logo from '@/assets/brand-logo.svg'
 const auth = useAuthStore()
 const router = useRouter()
 const route = useRoute()
@@ -29,6 +30,13 @@ function clearNoticeQuery() {
   delete query.notifications
   void router.replace({ query })
 }
+const mobileReport = computed(() => route.name === 'user-report')
+const mobileTitle = computed(() => {
+  if (route.name === 'user-home') return ''
+  if (route.name === 'user-me') return '个人中心'
+  if (route.name === 'user-orders' && !route.params.id) return '我的工单'
+  return ''
+})
 const desktop = [
   ['home', '首页'],
   ['report', '我要报修'],
@@ -44,9 +52,9 @@ const mobile = [
 const profileTabs = computed(() =>
   [
     { path: 'home', label: '首页', icon: 'ph:house' },
-    { path: 'report', label: '报修', icon: 'ph:plus' },
+    { path: 'report', label: '报修', icon: 'ph:wrench' },
     { path: 'orders', label: '工单', icon: 'ph:clipboard-text' },
-    { path: 'me', label: '我', icon: 'ph:user-circle' },
+    { path: 'me', label: '我', icon: 'ph:user' },
   ].map(({ path, label, icon }) => ({
     to: '/user/' + path,
     label,
@@ -68,16 +76,32 @@ async function accountCommand(command: string) {
 }
 </script>
 <template>
-  <div class="min-h-screen bg-page text-ink" :class="chatView ? '' : 'max-[820px]:pb-24'">
-    <header class="border-b border-line bg-surface">
+  <div
+    class="min-h-screen bg-page text-ink mobile-user-workspace"
+    :class="[
+      chatView ? '' : 'max-[820px]:pb-24',
+      {
+        'mobile-report-route': mobileReport,
+        'mobile-home-route': route.name === 'user-home',
+        'mobile-me-route': route.name === 'user-me',
+        'mobile-help-route': route.name === 'user-help',
+        'mobile-history-route': route.name === 'user-history',
+        'mobile-order-detail-route': ['user-orders', 'user-history'].includes(String(route.name)) && !!route.params.id,
+        'mobile-orders-route': route.name === 'user-orders' && !route.params.id,
+      },
+    ]"
+  >
+    <header class="mobile-user-top border-b border-line bg-surface">
       <div class="mx-auto flex h-14 w-[92%] max-w-[1080px] items-center justify-between min-[821px]:h-[72px]">
-        <RouterLink to="/user/home" class="flex items-center gap-2.5 text-title font-bold"
+        <RouterLink to="/user/home" class="mobile-brand flex items-center gap-2.5 text-title font-bold"
           ><img
             :src="logo"
-            class="h-8 w-8 rounded-control min-[821px]:h-10 min-[821px]:w-10"
+            data-brand-logo
+            class="h-8 w-8 min-[821px]:h-10 min-[821px]:w-10"
             alt=""
           />校园报修</RouterLink
         >
+        <h1 v-if="mobileTitle" class="mobile-route-title min-[821px]:hidden">{{ mobileTitle }}</h1>
         <nav class="hidden h-full items-center gap-5 min-[821px]:flex lg:gap-9">
           <RouterLink
             v-for="[path, label] in desktop"
@@ -127,10 +151,14 @@ async function accountCommand(command: string) {
         ><component :is="Component" :key="String(auth.user?.id) + String($route.name)" /></KeepAlive
     ></RouterView>
     <RepairAssistant v-if="auth.user?.roles.includes('REPORTER')" :key="auth.user.id" />
-    <MobileWorkspaceTabs v-if="!chatView && profile.supported" class="min-[821px]:hidden" :items="profileTabs" />
+    <MobileWorkspaceTabs
+      v-if="!chatView && profile.supported"
+      class="mobile-user-nav min-[821px]:hidden"
+      :items="profileTabs"
+    />
     <nav
       v-else-if="!chatView"
-      class="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t border-line bg-surface pt-2 pb-[calc(10px+env(safe-area-inset-bottom))] min-[821px]:hidden"
+      class="mobile-user-nav fixed inset-x-0 bottom-0 z-10 flex justify-around border-t border-line bg-surface pt-2 pb-[calc(10px+env(safe-area-inset-bottom))] min-[821px]:hidden"
     >
       <RouterLink
         v-for="[path, label, icon] in mobile"

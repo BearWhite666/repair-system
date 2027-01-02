@@ -6,14 +6,19 @@
       "page": "报修人·维修小助手／提交报修",
       "role": "REPORTER",
       "action": "聊天式FAQ帮助、补充信息、草稿工具和原报修页面联动整体体验（本人整体确认，未提供逐项操作明细）"
+    },
+    {
+      "page": "移动维修助手",
+      "role": "REPORTER",
+      "action": "对话布局与可编辑草稿交接（项目负责人整体确认，未提供逐项操作明细）"
     }
   ],
   "experience": {
-    "version": "本地 V25 投递恢复版 2027-01-02 13:49，前端当前源码热更新；13:55 本人明确现有新版 UI 全部验收通过；14:02 纠正图标复核误选，确认刷新后体验正常。当前记录只代表界面整体体验，不代替独立业务测试或部署授权。",
+    "version": "2027-01-02 21:16 用户明确确认全部现有更新验收通过；本轮含15屏移动端纠偏及 Logo、工单筛选对齐、工作台跳转、统一动效、帮助中心、派单/转派和工单查询。本人整体确认，不等同逐项手工操作或重新部署授权。",
     "sources": [
       {
         "path": "docs/ui-assets.md",
-        "sha256": "07fbc1543bfc1a77cb718d25c74882f7501c142728aaf395f5c5a52fa61adaba"
+        "sha256": "ba8eb8c1b25587d78b663a3cccb8018a45f258229a54ffb9ddc0d71f5869e0df"
       },
       {
         "path": "repair-ai/repair_ai/app.py",
@@ -81,11 +86,11 @@
       },
       {
         "path": "repair-web/src/views/user/UserLayout.vue",
-        "sha256": "d8694688eaa7d27ab8b720c6f40272c33ce75dfb254e31e5cc30f06de6626748"
+        "sha256": "54fa94d3d2acfc8e31cdcb3b45613b9c7a343c11b26859de338cfe576a765b71"
       },
       {
         "path": "repair-web/src/views/user/UserHomeView.vue",
-        "sha256": "eaee86d07093e3271d49dad91424517fe78632bf78d6bfefac10053d1d9a9f73"
+        "sha256": "44196a35884a17f68714f4b20f9ad97e12c44b9907a0ed398de3e6c72acfbd0a"
       },
       {
         "path": "repair-web/src/assets/repair-pet.svg",
@@ -93,11 +98,11 @@
       },
       {
         "path": "repair-web/src/views/user/RepairAssistant.vue",
-        "sha256": "a3bb2cf7177cd966be113f6404f1591bcd88d8f36d90087e377807ff64433c6c"
+        "sha256": "41e57a3be86698884630a51b1415eceebc556bf525783ef61869d7c534c421ec"
       },
       {
         "path": "repair-web/src/views/user/ReportView.vue",
-        "sha256": "468d0d78d64e2f9fa865dcc737a1206d283a07bcf1c8dcac7272ae3ddf4c3a27"
+        "sha256": "84611e3e5c26b9a375295c98a50d85b778cfac1ed379347522808c6a2b5a3e94"
       },
       {
         "path": "repair-web/src/views/user/AssistantView.vue",
@@ -110,19 +115,43 @@
       },
       {
         "path": ".BearWhite/sdlc-workflow/ui/design.md",
-        "sha256": "ad552cde343647d0887a313dd16760c8b92344a3ab5d1b9bc008c51f102a913f"
+        "sha256": "3c260d826224dc1ca369bf19f661cc3c4f3246581dacf192017ca5f9daef2508"
       },
       {
         "path": "repair-web/src/styles/element-overrides.css",
         "sha256": "224572d97ff0c9fc1a00bc6a0be92ae708bf3991b2735adf9fa1658e9081024c"
+      },
+      {
+        "path": "repair-web/src/styles/mobile-workspace.css",
+        "sha256": "7033644e21f4ddcf8d6e684084309b85cb2100751b592c112ccc4428e739296f"
+      },
+      {
+        "path": "repair-web/src/styles/mobile-portal-refinement.css",
+        "sha256": "1111f50c985bfb99c2e78a8c58dd1e3b2a7b723fc2206b6e3ce09b442651aa59"
+      },
+      {
+        "path": "repair-web/src/assets/brand-logo.svg",
+        "sha256": "e1fb9e04dc24e63c96f3e6aa593b88651136bc281492b7fea1e9e0815c7cefb4"
+      },
+      {
+        "path": "repair-web/src/styles/tokens.css",
+        "sha256": "aad4150040c818f784fb518f789c10b5f637d11b28b5e740c3be40876c77cb1a"
+      },
+      {
+        "path": "repair-web/src/main.ts",
+        "sha256": "3158d2185e42a5f70c280ac4c9e85f364335d5fc327e74e1ece09a8dd490173e"
+      },
+      {
+        "path": "repair-web/src/styles/tailwind.css",
+        "sha256": "a7b4aa62eb8b8696bdaec51037d1959f3f8019b7e8d5b7a75a672bc5d4216bea"
       }
     ]
   },
   "confirmation": {
     "decision": "accepted",
-    "quote": "点错了（本人纠正上一条二选一误选；另一选项为“刷新后正常，验收通过”。此前原话：“现有新版 UI 全部验收通过”）",
-    "at": "2027-01-02T14:02:32+08:00",
-    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T14:02:32+08:00；原消息定位私下留存，SHA-256 369388254a075745fd9d2fb26b207febd3d702ac4d835c9265f853348478316d"
+    "quote": "全部现有更新验收通过，提交并合并",
+    "at": "2027-01-02T21:16:41+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T21:16:41+08:00；原消息定位私下留存，SHA-256 a5c47bc5d6512d35728df6b75babf3b9213aefd7f2d2e6c7b63217d5aad59bcc"
   },
   "unresolved": []
 }

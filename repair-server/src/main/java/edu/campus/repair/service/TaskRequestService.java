@@ -62,7 +62,7 @@ public class TaskRequestService {
         }
         Ticket ticket = own(ticketId, user.id());
         var latest = requests.latest(ticketId, user.id());
-        return assignment(ticket, latest, WORKING.contains(ticket.status()) ? candidates(ticket, false) : List.of());
+        return assignment(ticket, latest, WORKING.contains(ticket.status()) ? candidates(ticket) : List.of());
     }
 
     /** 按类型读取审核队列；没有权限无法查询其它申请。 */
@@ -92,7 +92,7 @@ public class TaskRequestService {
         Ticket ticket = find(id(request.ticketId()));
         return assignment(ticket, request,
                 PENDING.equals(request.status()) && WORKING.contains(ticket.status())
-                        ? candidates(ticket, "TRANSFER".equals(request.type())).stream()
+                        ? candidates(ticket).stream()
                             .filter(candidate -> "TRANSFER".equals(request.type()) || candidate.canCollaborate()).toList()
                         : List.of());
     }
@@ -102,7 +102,7 @@ public class TaskRequestService {
         requireAdmin(user);
         Ticket ticket = find(id);
         requireWorking(ticket);
-        return assignment(ticket, requests.latest(id, null), candidates(ticket, true));
+        return assignment(ticket, requests.latest(id, null), candidates(ticket));
     }
 
     /** 只在已授权办理详情里附加双方当前工作信息。 */
@@ -177,12 +177,15 @@ public class TaskRequestService {
         boolean approved = Boolean.TRUE.equals(command.approved());
         String reason = approved ? null : reason(command.reason(), "请填写驳回原因");
         int next = ticket.version();
+        boolean transfer = "TRANSFER".equals(request.type());
+        var chosen = approved ? target(ticket, candidate, transfer) : null;
+        if (approved && transfer) {
+            DispatchService.verifyLoad(chosen.worker(), command.confirmedLoad());
+        }
         if (!requests.decide(requestId, approved ? "APPROVED" : "REJECTED", reason, user.id(), now)) {
             throw DispatchService.conflict();
         }
         if (approved) {
-            boolean transfer = "TRANSFER".equals(request.type());
-            var chosen = target(ticket, candidate, transfer);
             if (transfer) {
                 next = changeOwner(ticket, candidate, user.id(), chosen, now);
             } else {
@@ -222,6 +225,7 @@ public class TaskRequestService {
         lockAccounts(user.id(), owner, targetId);
         requireAdmin(user);
         var chosen = target(ticket, targetId, true);
+        DispatchService.verifyLoad(chosen.worker(), command.confirmedLoad());
         Timestamp now = dispatch.now();
         int next = changeOwner(ticket, targetId, user.id(), chosen, now);
         requests.expire(ticketId, "管理员已直接改派", now);
@@ -330,27 +334,27 @@ public class TaskRequestService {
     }
 
     /** 重新检查人员可办理资格；审批和直接改派在账号与工单锁内进行。 */
-    private DispatchCandidateScorer.Ranked target(Ticket ticket, long candidate, boolean capacity) {
+    private DispatchCandidateScorer.Ranked target(Ticket ticket, long candidate, boolean transfer) {
         if (Objects.equals(ticket.workerId(), Long.toString(candidate))) {
             throw invalid("不能选择当前负责人");
         }
-        if (!capacity && requests.collaborator(id(ticket.id()), candidate)) {
+        if (!transfer && requests.collaborator(id(ticket.id()), candidate)) {
             throw invalid("该维修工已是本工单协办人");
         }
-        return repository.candidates(repository.order(id(ticket.id()), false), capacity, true).stream()
+        return repository.candidates(repository.order(id(ticket.id()), false), false, true).stream()
                 .filter(worker -> worker.id() == candidate).map(DispatchCandidateScorer::score).findFirst()
-                .orElseThrow(() -> invalid("目标维修工不符合在岗、技能或接单条件"));
+                .orElseThrow(() -> invalid("目标维修工不符合当前在岗、技能或账号条件"));
     }
 
     /** 显示合规候选，真正通过时仍要重验。 */
-    private List<Candidate> candidates(Ticket ticket, boolean capacity) {
+    private List<Candidate> candidates(Ticket ticket) {
         var collaborators = Set.copyOf(requests.collaborators(id(ticket.id())));
-        return repository.candidates(repository.order(id(ticket.id()), false), capacity, true).stream()
+        return repository.candidates(repository.order(id(ticket.id()), false), false, true).stream()
                 .filter(worker -> !Objects.equals(ticket.workerId(), Long.toString(worker.id())))
-                .map(DispatchCandidateScorer::score).sorted(DispatchCandidateScorer.order()).map(row -> {
+                .map(DispatchCandidateScorer::score).sorted(DispatchCandidateScorer.manualOrder()).map(row -> {
                     var worker = row.worker();
                     return new Candidate(Long.toString(worker.id()), worker.name(), worker.load(),
-                            worker.maxLoad(), worker.load() < worker.maxLoad(), !collaborators.contains(worker.id()));
+                            worker.maxLoad(), true, !collaborators.contains(worker.id()));
                 }).toList();
     }
 
@@ -376,7 +380,8 @@ public class TaskRequestService {
                 throw DispatchService.conflict();
             }
             requests.revokeCollaborators(ticketId);
-            requests.recordReassignment(ticketId, ticket.version() + 1, target, admin, chosen.total(), now);
+            requests.recordReassignment(ticketId, ticket.version() + 1, target, admin, chosen.total(),
+                    "管理员调整负责人" + chosen.worker().overloadDetail(), now);
         } catch (org.springframework.dao.DataAccessException ex) {
             log.error("工单改派写入失败 ticket={} traceId={}", ticketId, edu.campus.repair.util.TraceIdUtil.current(), ex);
             throw new BizException(BizCode.CONFLICT, "TASK_WRITE_FAILED", "改派未生效，请刷新后重试");

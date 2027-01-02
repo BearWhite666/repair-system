@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import DirectorySelect from '@/components/DirectorySelect.vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
@@ -294,7 +295,7 @@ onMounted(load)
           <Icon icon="ph:plus" class="h-4 w-4" aria-hidden="true" />新增分类
         </el-button>
       </template>
-      <div class="segments" role="group" aria-label="分类状态">
+      <div v-sliding-selection class="segments" role="group" aria-label="分类状态">
         <button v-for="tab in tabs" :key="tab.value" :aria-pressed="filter === tab.value" @click="switchTab(tab.value)">
           {{ tab.label }}
         </button>
@@ -380,9 +381,7 @@ onMounted(load)
             </tr>
           </tbody>
         </table>
-        <el-skeleton v-if="loading && !rows.length" animated class="p-6"
-          ><template #template><el-skeleton-item v-for="n in 5" :key="n" variant="text" /></template
-        ></el-skeleton>
+        <AppSkeleton v-if="loading && !rows.length" variant="table" :columns="5" :rows="5" label="正在加载分类列表…" />
         <AdminEmptyState v-else-if="loadError" error icon="ph:cloud-slash" :title="loadError" class="p-4">
           <el-button round :loading="loading" @click="load">重试</el-button>
         </AdminEmptyState>

@@ -88,7 +88,19 @@
           "docs/pending-specs/AdminDirectoryLayout.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/components/AppCollapse.vue",
+          "repair-web/src/components/app-collapse.css",
+          "repair-web/src/views/admin/admin-segments.css",
+          "repair-web/src/directives/slidingSelection.ts",
+          "repair-web/src/styles/sliding-selection.css",
+          "repair-web/src/router/adminTicketDirectory.ts",
+          "repair-web/src/styles/mobile-workspace.css",
+          "repair-web/src/utils/mobileTicket.ts",
+          "docs/pending-specs/OrderRow.md",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -121,7 +133,12 @@
           "docs/pending-specs/AdminDirectoryLayout.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -166,7 +183,13 @@
           "repair-web/src/views/user/AssistantView.vue",
           "repair-web/src/icons.ts",
           ".BearWhite/sdlc-workflow/ui/design.md",
-          "repair-web/src/styles/element-overrides.css"
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/styles/mobile-workspace.css",
+          "repair-web/src/styles/mobile-portal-refinement.css",
+          "repair-web/src/assets/brand-logo.svg",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       },
       "deliveryStatus": "进行中"
@@ -190,7 +213,13 @@
           "repair-web/src/views/auth/LoginView.vue",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/assets/brand-logo.svg",
+          "repair-web/src/components/auth/AuthShell.vue",
+          "repair-web/index.html",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -214,7 +243,12 @@
           "docs/pending-specs/AdminEmptyState.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -238,7 +272,16 @@
           "repair-web/src/components/TicketChatPanel.vue",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/components/TicketChatEntry.vue",
+          "repair-web/src/components/PrivateTicketImage.vue",
+          "repair-web/src/styles/mobile-workspace.css",
+          "repair-web/src/views/user/UserOrdersView.vue",
+          "repair-web/src/views/worker/WorkerTasksView.vue",
+          "docs/pending-specs/TicketChatPanel.md",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -273,7 +316,17 @@
           "docs/pending-specs/AdminEmptyState.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/router/adminTicketDirectory.ts",
+          "repair-web/src/views/admin/card-focus.css",
+          "repair-web/src/views/admin/dashboard-interactions.css",
+          "repair-web/src/components/AdminHeader.vue",
+          "repair-web/src/assets/brand-logo.svg",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       },
       "deliveryStatus": "进行中"
@@ -308,6 +361,9 @@
           "repair-web/src/views/admin/AdminDispatchWorkersView.vue",
           "repair-web/src/views/admin/AdminEmergencyDutyView.vue",
           "repair-web/src/views/admin/DispatchTaskOperations.vue",
+          "repair-web/src/api/dispatch.ts",
+          "repair-web/src/api/taskOperations.ts",
+          "repair-web/src/utils/dispatchLoad.ts",
           "repair-web/src/components/AdminEmptyState.vue",
           "docs/pending-specs/AdminEmptyState.md",
           "repair-web/src/components/AdminDirectoryLayout.vue",
@@ -320,7 +376,15 @@
           "repair-web/src/diagnostics/clientErrors.ts",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/styles/mobile-workspace.css",
+          "repair-web/src/utils/mobileTicket.ts",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/views/admin/admin-segments.css",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -365,7 +429,17 @@
           "repair-web/src/components/AdminEmptyState.vue",
           "docs/pending-specs/AdminEmptyState.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
-          "repair-web/src/styles/element-overrides.css"
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/assets/mobile-help-book.svg",
+          "repair-web/src/components/KnowledgeQuestionRow.vue",
+          "repair-web/src/components/DirectorySelect.vue",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/styles/mobile-portal-refinement.css",
+          "docs/pending-specs/KnowledgeQuestionRow.md",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       },
       "deliveryStatus": "已交付"
@@ -425,7 +499,13 @@
           "docs/pending-specs/AdminDirectoryLayout.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/styles/mobile-workspace.css",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -478,7 +558,15 @@
           "repair-server/src/main/resources/db/migration/V23__faq_inline_steps.sql",
           "repair-server/src/main/resources/db/migration/V24__faq_answer.sql",
           ".BearWhite/sdlc-workflow/ui/design.md",
-          "repair-web/src/styles/element-overrides.css"
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/components/KnowledgeQuestionRow.vue",
+          "repair-web/src/components/DirectorySelect.vue",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "docs/pending-specs/KnowledgeQuestionRow.md",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       },
       "deliveryStatus": "已交付"
@@ -568,7 +656,13 @@
           "repair-web/src/components/AdminDirectoryLayout.vue",
           "docs/pending-specs/AdminDirectoryLayout.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
-          "repair-web/src/styles/element-overrides.css"
+          "repair-web/src/styles/element-overrides.css",
+          "repair-web/src/components/AdminHeader.vue",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+          "repair-web/src/router/adminTicketDirectory.ts",
+          "repair-web/src/styles/tokens.css"
         ]
       }
     },
@@ -606,7 +700,12 @@
           "repair-server/src/main/resources/db/migration/V25__coalesce_emergency_unclaimed_notification.sql",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -637,7 +736,17 @@
           "docs/pending-specs/AdminEmptyState.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/views/user/OrderRow.vue",
+          "repair-web/src/styles/mobile-workspace.css",
+          "repair-web/src/utils/mobileTicket.ts",
+          "repair-web/src/directives/slidingSelection.ts",
+          "repair-web/src/styles/sliding-selection.css",
+          "docs/pending-specs/OrderRow.md",
+          "docs/pending-specs/TicketRepairProgress.md",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -667,7 +776,20 @@
           "docs/pending-specs/AdminEmptyState.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/assets/brand-logo.svg",
+          "repair-web/src/views/user/UserLayout.vue",
+          "repair-web/src/views/profile/PersonalCenterView.vue",
+          "repair-web/src/styles/mobile-portal-refinement.css",
+          "repair-web/src/styles/mobile-workspace.css",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/components/DirectorySelect.vue",
+          "repair-web/src/components/BuildingTreeSelect.vue",
+          "repair-web/index.html",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -727,7 +849,13 @@
           "docs/pending-specs/AdminEmptyState.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/styles/sliding-selection.css",
+          "repair-web/src/directives/slidingSelection.ts",
+          "repair-web/src/views/admin/admin-segments.css",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -755,13 +883,37 @@
         "sources": [
           "repair-web/src/views/admin/AdminTicketsView.vue",
           "repair-web/src/views/worker/WorkerTasksView.vue",
+          "repair-web/src/views/worker/WorkerTaskOperations.vue",
+          "repair-web/src/api/taskOperations.ts",
+          "repair-web/src/utils/dispatchLoad.ts",
           "repair-web/src/components/AdminEmptyState.vue",
           "docs/pending-specs/AdminEmptyState.md",
           "repair-web/src/components/AdminDirectoryLayout.vue",
           "docs/pending-specs/AdminDirectoryLayout.md",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/assets/mobile-toolbox.svg",
+          "repair-web/src/assets/mobile-worker-portrait.webp",
+          "repair-web/src/components/AdminHeader.vue",
+          "repair-web/src/components/PrivateTicketImage.vue",
+          "repair-web/src/components/TicketChatEntry.vue",
+          "repair-web/src/components/TicketInformation.vue",
+          "repair-web/src/views/profile/PersonalCenterView.vue",
+          "repair-web/src/views/admin/AdminLayout.vue",
+          "repair-web/src/views/admin/AdminTicketsLayoutPreview.vue",
+          "repair-web/src/router/adminTicketDirectory.ts",
+          "repair-web/src/styles/mobile-workspace.css",
+          "repair-web/src/utils/mobileTicket.ts",
+          "repair-web/src/components/AppCollapse.vue",
+          "repair-web/src/components/app-collapse.css",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "docs/pending-specs/MobileWorkspaceTabs.md",
+          "docs/pending-specs/TicketRepairProgress.md",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     },
@@ -816,7 +968,15 @@
           "repair-web/src/views/admin/UserImportForm.vue",
           ".BearWhite/sdlc-workflow/ui/design.md",
           "repair-web/src/styles/element-overrides.css",
-          "repair-web/src/icons.ts"
+          "repair-web/src/icons.ts",
+          "repair-web/src/components/BuildingTreeSelect.vue",
+          "repair-web/src/components/DirectorySelect.vue",
+          "repair-web/src/views/admin/UserImportTaskResult.vue",
+          "repair-web/src/components/AppSkeleton.vue",
+          "repair-web/src/components/app-skeleton.css",
+          "repair-web/src/styles/tokens.css",
+          "repair-web/src/main.ts",
+          "repair-web/src/styles/tailwind.css"
         ]
       }
     }

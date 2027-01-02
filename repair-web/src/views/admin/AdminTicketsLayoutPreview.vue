@@ -57,7 +57,7 @@ function resetSelection() {
   >
     <template #actions><span class="text-body-sm text-ink-caption">开发预览 · 示例工单</span></template>
     <template #segments>
-      <div class="segments" role="group" aria-label="工单状态">
+      <div v-sliding-selection class="segments" role="group" aria-label="工单状态">
         <button
           v-for="label in tabs"
           :key="label"

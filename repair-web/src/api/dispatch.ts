@@ -1,4 +1,5 @@
 import http from './http'
+import type { DispatchLoad } from '@/utils/dispatchLoad'
 import type { ApiResponse } from '@/types/auth'
 import type { Detail, Event, OrderBucket, Page } from './progress'
 import type { BuildingOption } from './users'
@@ -28,8 +29,9 @@ export type Candidate = {
   historicalRating: string
   capacityPoints: number
   ratingPoints: number
-  /** 本轮退回原负责人只能被管理员明确选择，不能作为自动推荐。 */
+  /** 满载人员及本轮退回原负责人仅可手动指定。 */
   manualOnly?: boolean
+  returned?: boolean
 }
 export type Notice = {
   id: string
@@ -72,11 +74,11 @@ export async function candidates(id: string) {
     )
   ).data.data
 }
-export async function assign(id: string, version: number, workerId?: string) {
+export async function assign(id: string, version: number, workerId?: string, confirmedLoad?: DispatchLoad) {
   return (
     await http.post<ApiResponse<{ status: string; reason: string; workerName?: string }>>(
       '/admin/tickets/' + id + '/dispatch',
-      { version, workerId },
+      { version, workerId, confirmedLoad },
     )
   ).data.data
 }

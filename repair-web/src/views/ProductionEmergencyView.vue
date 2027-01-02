@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { ElMessage } from 'element-plus'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -8,6 +9,7 @@ import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
 import DirectorySelect from '@/components/DirectorySelect.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useProfileStore } from '@/stores/profile'
 import { useNotificationStore, type NoticeOpenTarget } from '@/stores/notifications'
 import {
   productionIncidents,
@@ -30,7 +32,15 @@ const route = useRoute(),
   router = useRouter(),
   auth = useAuthStore()
 const noticeStore = useNotificationStore()
+const profile = useProfileStore()
 const admin = computed(() => auth.user?.roles.includes('ADMIN') === true)
+const phoneMedia = window.matchMedia('(max-width: 767px)')
+const dutyMobile = ref(phoneMedia.matches)
+const updateDutyViewport = () => {
+  dutyMobile.value = phoneMedia.matches
+}
+onMounted(() => phoneMedia.addEventListener('change', updateDutyViewport))
+onUnmounted(() => phoneMedia.removeEventListener('change', updateDutyViewport))
 const page = ref(1),
   rows = ref<ProductionIncident[]>([]),
   data = ref<ProductionReview>()
@@ -453,12 +463,17 @@ onUnmounted(() => {
   <AdminPage
     :count="listReady ? rows.length : undefined"
     count-label="本页险情"
-    title="险情处理"
+    :title="admin ? '险情处理' : '险情值班'"
     class="emergency-page"
     :class="{ 'decision-open': pending }"
   >
     <template #actions>
-      <el-button round type="primary" :disabled="busy" @click="refresh()">
+      <div v-if="dutyMobile && !admin && profile.supported" class="mobile-duty-header-refresh">
+        <button class="mobile-duty-refresh" type="button" :disabled="busy" @click="refresh()">
+          <Icon icon="ph:arrow-counter-clockwise" aria-hidden="true" />刷新
+        </button>
+      </div>
+      <el-button v-else round type="primary" :disabled="busy" @click="refresh()">
         <Icon icon="ph:arrow-counter-clockwise" aria-hidden="true" />刷新
       </el-button>
     </template>
@@ -470,7 +485,7 @@ onUnmounted(() => {
       >
         <template v-for="(group, index) in groups" :key="group.title">
           <div
-            v-if="index !== 1 || group.rows.length"
+            v-if="index !== 1 || group.rows.length || !admin"
             class="emergency-group flex flex-col py-4 lg:py-6"
             :class="{ 'border-t border-line': index > 0, grow: !group.rows.length }"
           >
@@ -485,6 +500,7 @@ onUnmounted(() => {
               v-for="row in group.rows"
               :key="row.id"
               type="button"
+              :data-group="index"
               class="emergency-row grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 rounded-lg border-l-4 px-3 py-3 text-left lg:gap-4 lg:px-4 lg:py-4"
               :class="
                 current?.id === row.id ? 'border-l-primary bg-primary-subtle' : 'border-transparent hover:bg-row-hover'
@@ -497,26 +513,33 @@ onUnmounted(() => {
               <Icon
                 :icon="
                   waiting(row)
-                    ? 'ph:check-circle'
-                    : row.phase === 'ALERT' && !canReview(row)
-                      ? 'ph:warning-circle'
-                      : 'ph:clock'
+                    ? dutyMobile && !admin && profile.supported
+                      ? 'ph:wrench'
+                      : 'ph:check-circle'
+                    : canReview(row) && dutyMobile && !admin && profile.supported
+                      ? 'ph:warning'
+                      : row.phase === 'ALERT' && !canReview(row)
+                        ? 'ph:warning-circle'
+                        : 'ph:clock'
                 "
                 aria-hidden="true"
-                class="size-5"
+                class="mobile-emergency-icon size-5"
                 :class="waiting(row) ? 'text-success-fg' : 'text-warning-fg'"
               />
-              <span class="min-w-0">
+              <span class="mobile-emergency-copy min-w-0">
                 <strong class="block break-words text-body font-semibold">{{ rowTitle(row) }}</strong>
-                <span v-if="waiting(row)" class="text-body text-ink-secondary">
-                  <span class="text-success-fg">已确认险情</span> · {{ repairStatus(row.ticketStatus, row.jobState) }}
+                <span v-if="waiting(row)" class="mobile-emergency-wait-state text-body text-ink-secondary">
+                  <span class="mobile-emergency-confirmed text-success-fg">已确认险情</span
+                  ><span class="mobile-emergency-confirmed"> · </span>
+                  {{ repairStatus(row.ticketStatus, row.jobState) }}
                 </span>
                 <span v-else class="line-clamp-1 text-body-sm text-ink-secondary">
                   {{ row.descriptionExcerpt || row.aiSummary || verdict(row) }}
                 </span>
+                <span v-if="canReview(row)" class="mobile-emergency-review-hint hidden">待核查</span>
                 <span
                   v-if="row.dutyState === 'UNCLAIMED' || row.actions.includes('claim') || row.notificationFailed"
-                  class="block text-body-sm text-danger-fg"
+                  class="mobile-emergency-claim-state block text-body-sm text-danger-fg"
                 >
                   {{
                     row.dutyState === 'UNCLAIMED' || row.actions.includes('claim')
@@ -525,18 +548,32 @@ onUnmounted(() => {
                   }}
                 </span>
               </span>
-              <time v-if="row.createdAt" :datetime="row.createdAt" class="pt-1 text-body-sm text-ink-secondary">
+              <time
+                v-if="row.createdAt"
+                :datetime="row.createdAt"
+                class="mobile-emergency-time pt-1 text-body-sm text-ink-secondary"
+              >
                 {{ shortTime(row.createdAt) }}
               </time>
+              <span class="mobile-emergency-details hidden"
+                ><span v-if="index === 0">查看详情</span><Icon v-else icon="ph:caret-right" aria-hidden="true"
+              /></span>
             </button>
             <AdminEmptyState
-              v-if="!group.rows.length && listReady && !error"
+              v-if="
+                !group.rows.length &&
+                listReady &&
+                !error &&
+                (admin || !dutyMobile || !profile.supported || !rows.length)
+              "
+              class="mobile-emergency-empty"
               :icon="index === 0 ? 'ph:clipboard-text' : 'ph:tray'"
               :title="index === 0 ? '暂无待核查险情' : '暂无等待维修完成的险情'"
             />
-            <p v-else-if="!group.rows.length && loading" class="py-4 text-center text-body text-ink-caption">
-              正在加载…
+            <p v-else-if="!group.rows.length && listReady && !error" class="mobile-emergency-empty-note">
+              {{ index === 0 ? '暂无待核查险情' : index === 1 ? '暂无其他在办险情' : '暂无等待维修完成的险情' }}
             </p>
+            <AppSkeleton v-else-if="!group.rows.length && loading" variant="list" :rows="2" label="正在加载…" />
           </div>
         </template>
         <AdminEmptyState
@@ -771,9 +808,13 @@ onUnmounted(() => {
                   >
                     <el-image :src="photoSources.get(photo.id)?.src" :alt="photo.name" fit="cover" class="size-full" />
                   </button>
-                  <p v-else class="grid h-full place-items-center p-2 text-body-sm text-ink-caption">
-                    {{ photoSources.get(photo.id)?.failed ? '图片加载失败' : '图片加载中…' }}
+                  <p
+                    v-else-if="photoSources.get(photo.id)?.failed"
+                    class="grid h-full place-items-center p-2 text-body-sm text-ink-caption"
+                  >
+                    图片加载失败
                   </p>
+                  <AppSkeleton v-else class="h-full" variant="image" label="图片加载中…" />
                 </div>
               </div>
             </div>
@@ -797,9 +838,10 @@ onUnmounted(() => {
                     class="size-full"
                   />
                 </button>
-                <p v-else class="grid h-full place-items-center p-2 text-body-sm text-ink-caption">
-                  {{ photo.failed ? '图片加载失败' : '图片加载中…' }}
+                <p v-else-if="photo.failed" class="grid h-full place-items-center p-2 text-body-sm text-ink-caption">
+                  图片加载失败
                 </p>
+                <AppSkeleton v-else class="h-full" variant="image" label="图片加载中…" />
               </div>
             </div>
           </div>
@@ -885,7 +927,7 @@ onUnmounted(() => {
             </div>
           </div>
         </template>
-        <p v-else-if="loading" class="grid grow place-items-center p-3 text-ink-caption">正在加载…</p>
+        <AppSkeleton v-else-if="loading" variant="detail" :rows="4" label="正在加载…" class="p-4" />
         <AdminEmptyState v-else icon="ph:clipboard-text" title="请选择事件查看详情" />
       </section>
     </div>

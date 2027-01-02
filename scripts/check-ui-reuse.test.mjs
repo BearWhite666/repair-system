@@ -166,7 +166,7 @@ test('review follows the parent layout and its controls without importing siblin
   const { consumers, libraryUsage } = componentUsage([page], evidence)
   assert.deepEqual(consumers.get('AdminLayout'), [page.route])
   assert.deepEqual(consumers.get('AdminHeader'), ['repair-web/src/views/admin/AdminLayout.vue'])
-  assert.deepEqual(consumers.get('ThemeToggle'), ['repair-web/src/components/AdminHeader.vue'])
+  assert.deepEqual(consumers.get('ThemeToggle'), ['repair-web/src/views/admin/AdminLayout.vue', 'repair-web/src/components/AdminHeader.vue'])
   assert.deepEqual(consumers.get('AdminPage'), [page.source])
   assert.ok(libraryUsage['repair-web/src/components/ThemeToggle.vue'].includes('@iconify/vue:Icon'))
   assert.ok(!consumers.has('UserImportView'))

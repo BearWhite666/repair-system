@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { privateImage, type TicketPhoto } from '@/api/chat'
 import { useAuthStore } from '@/stores/auth'
@@ -63,9 +64,8 @@ watch(
     >
       <img :src="src" :alt="photo.name" class="block h-28 w-40 max-w-full object-cover" />
     </button>
-    <p v-else class="text-body-sm text-ink-caption" :role="error ? 'status' : undefined">
-      {{ error ? '图片暂不可查看' : '正在读取图片…' }}
-    </p>
+    <p v-else-if="error" class="text-body-sm text-ink-caption" role="status">图片暂不可查看</p>
+    <AppSkeleton v-else variant="image" class="h-28 !w-40 max-w-full" label="正在读取图片…" />
     <el-dialog v-if="src" v-model="opened" :title="photo.name" width="min(720px,92vw)">
       <img :src="src" :alt="photo.name" class="mx-auto max-h-[70vh] max-w-full object-contain" />
     </el-dialog>

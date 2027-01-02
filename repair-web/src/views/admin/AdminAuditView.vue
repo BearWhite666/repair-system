@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { Icon } from '@iconify/vue'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
@@ -452,7 +453,7 @@ onBeforeUnmount(() => {
 
     <template #table-status>
       <div class="audit-surface">
-        <p v-if="loading" role="status" class="p-6 text-center text-ink-caption">正在查询操作记录…</p>
+        <AppSkeleton v-if="loading" variant="table" :rows="4" label="正在查询操作记录…" :columns="6" framed />
         <AdminEmptyState v-else-if="formError" icon="ph:faders-horizontal" title="完善筛选条件后显示记录" />
         <AdminEmptyState v-else icon="ph:warning-circle" :title="listError">
           <el-button @click="refreshPage(rows.page)">重试</el-button>
@@ -532,7 +533,7 @@ onBeforeUnmount(() => {
       <template #header="{ titleId, titleClass }">
         <h2 :id="titleId" :class="[titleClass, 'audit-drawer-title']">操作记录详情</h2>
       </template>
-      <p v-if="detailLoading" role="status" class="text-body text-ink-secondary">正在读取操作详情…</p>
+      <AppSkeleton v-if="detailLoading" variant="detail" :rows="4" label="正在读取操作详情…" />
       <AdminEmptyState v-else-if="detailError" icon="ph:warning-circle" :title="detailError">
         <el-button v-if="selected" @click="openDetail(selected)">重试</el-button>
       </AdminEmptyState>

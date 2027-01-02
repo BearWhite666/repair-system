@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "feature": "report",
+  "task": "mobile-roles-0102",
+  "scope": "报修人和维修工移动端 15 个参考界面与共用导航、表单、聊天、状态、底部操作；不改桌面和业务契约。",
+  "startedAt": "2027-01-02T08:29:28.328Z",
+  "status": "implemented",
+  "sources": {
+    "repair-web/src/styles/mobile-workspace.css": null,
+    "repair-web/src/styles/tailwind.css": "a7b4aa62eb8b8696bdaec51037d1959f3f8019b7e8d5b7a75a672bc5d4216bea",
+    "repair-web/src/components/MobileWorkspaceTabs.vue": "cea71003c1f57e3ed7df203063a2efdcc9260cae99501d61b11aed91451111d6",
+    "repair-web/src/components/TicketChatPanel.vue": "d596ffbd71062ad7e7e76458d5491eaa82bac053003667bd845e46e6047ea35d",
+    "repair-web/src/components/TicketInformation.vue": "32156e5508768ffedc8770e05aadefcbdf765828c7040537afab395c021eb120",
+    "repair-web/src/components/TicketRepairProgress.vue": "0de16fd9ded7087b0d1326c08bc968e48a9fed3f0f5ab9f3b930eebf33a69e5d",
+    "repair-web/src/components/TicketChatEntry.vue": "57cb9dad0669651e62f8093e09da12731f44920ddf7c3f4ecb246186f5f82ec9",
+    "repair-web/src/components/KnowledgeQuestionRow.vue": "e08869e99e4c5b66ce8a7a0406b32fd557d03a70ea570e1a37e2402867089f86",
+    "repair-web/src/components/PrivateTicketImage.vue": "60370c864d9186096e1dc58805867edb1c570f6b6e7d448a3d3bc028ae9ed75a",
+    "repair-web/src/components/InventoryMaterialPicker.vue": "41d37c16f2baa667d1a2fe0d45d0a3a67517d97ab04e10c9d9195f8acacc65bf",
+    "repair-web/src/components/MobileTicketCard.vue": null,
+    "repair-web/src/components/MobileStatusSteps.vue": null,
+    "repair-web/src/components/MobileSectionHeading.vue": null,
+    "repair-web/src/components/MobileWorkspaceHeader.vue": null,
+    "repair-web/src/components/NotificationCenter.vue": "0ae26db768e6d8a4c47b5727e95c6bc7edd28cfd8366d81a5728ff04cf9435d3",
+    "repair-web/src/views/admin/AdminLayout.vue": "9fc6340946f6d87b658296b39a28efe0fe1c2d9b3087edb5f2476a5c31ecdd05",
+    "repair-web/src/views/profile/PersonalCenterView.vue": "a2b8699f6e0c200c2e1d993e82ede0de463d5b6e83b361a71871a88fcc85a239",
+    "repair-web/src/views/profile/UserPersonalLayout.vue": "694d3edfe59696ac49cf28de855c69e22d757286583de6a27213b4175961104c",
+    "repair-web/src/views/ProductionEmergencyView.vue": "2e6b059d1bd607083d75e640a09a5865b1c67745c37667297207f8d1201449b4",
+    "repair-web/src/views/EmergencyView.vue": "e9590df5357d0ccd516c8e1b4e22375fbcfa225e02afe5b3d0fd998b8c3c1411",
+    "repair-web/src/views/user/FaqHelpView.vue": "eafd323aff6421d583fdc1bbb668f693e1ab9f865103e44c2ba937ee8d9c5dda",
+    "repair-web/src/views/user/ReportView.vue": "468d0d78d64e2f9fa865dcc737a1206d283a07bcf1c8dcac7272ae3ddf4c3a27",
+    "repair-web/src/views/user/UserLayout.vue": "d8694688eaa7d27ab8b720c6f40272c33ce75dfb254e31e5cc30f06de6626748",
+    "repair-web/src/views/user/UserHomeView.vue": "e1c6f4bf3e16eceb4797d5e52271f832b27b6e197ff0abcd353fa002a7579636",
+    "repair-web/src/views/user/UserOrdersView.vue": "61aa59430e8a42252412fdde1123be1709a30e019bae705b40e88ed562219dd5",
+    "repair-web/src/views/user/OrderRow.vue": "bdb577762ff0c2aea6bd4cd2aa272aae3d9b89ebb38b80e0c904a5bec7e1da2d",
+    "repair-web/src/views/user/RepairAssistant.vue": "a3bb2cf7177cd966be113f6404f1591bcd88d8f36d90087e377807ff64433c6c",
+    "repair-web/src/views/worker/WorkerTaskOperations.vue": "c904313e70a2a93ebcb07f3702fb79c8d4602bd2504127692a3d9505840b0f07",
+    "repair-web/src/views/worker/WorkerTasksView.vue": "eb6456ac94aeb9e3fff25c7f22c5617647f6bb50e2b59b8d8b003bc1ce43d9f6",
+    "repair-web/src/utils/mobileWorkspace.ts": null,
+    "repair-web/src/utils/mobileTicket.ts": null,
+    "repair-web/src/assets/mobile-toolbox.svg": null,
+    "repair-web/src/assets/mobile-guide-book.svg": null
+  },
+  "previousImages": {
+    ".BearWhite/sdlc-workflow/design/report/mockups/reporter-mobile-0102.png": "b0d704c6caabf1abc73406a8f00dfcccc68691f6357cf3796e160e0fc6c545e4"
+  },
+  "proposedAt": "2027-01-02T08:29:28.453Z",
+  "designHash": "cdbb90f383cf24febed57c8c6aa13a29289ba2abe182f9ec750ab255607de5aa",
+  "images": [
+    {
+      "path": ".BearWhite/sdlc-workflow/design/report/mockups/mobile-roles-0102/worker-mobile-0102.png",
+      "sha256": "b5b0707efff44b925809a037d972e36977985700b4bc6d3afc1ce684a15d8b9e"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/design/report/mockups/reporter-mobile-0102.png",
+      "sha256": "b0d704c6caabf1abc73406a8f00dfcccc68691f6357cf3796e160e0fc6c545e4"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/design/report/mockups/mobile-roles-0102/worker-duty-mobile-0102.png",
+      "sha256": "80fae16310438c1f9ddc3c825d80e1e57db6e2591ae4339e5beaac869b79bd8f"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/design/report/mockups/mobile-roles-0102/reporter-help-mobile-0102.png",
+      "sha256": "d04d322fcb837b569b5811e1c68152b3e5af2ade140ce4529d1850682ccc819b"
+    },
+    {
+      "path": ".BearWhite/sdlc-workflow/design/report/mockups/mobile-roles-0102/chat-mobile-0102.png",
+      "sha256": "b26c88623eb9c5bab5184d7edd1ac94caadeeb11bce6826cc6e0edd1e4c7632b"
+    }
+  ],
+  "approval": {
+    "at": "2027-01-02T16:34:09+08:00",
+    "reference": "项目负责人 ChatGPT 对话 2027-01-02T16:34:09+08:00；原消息定位私下留存，SHA-256 9d2b753aa9185e5546aadcbe3accbbaecaa3e270420c875cda0546bc6eb6d2d0",
+    "quote": "确认这15个界面并开始实施"
+  },
+  "implementedAt": "2027-01-02T08:57:24.076Z"
+}

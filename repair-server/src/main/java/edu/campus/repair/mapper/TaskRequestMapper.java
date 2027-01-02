@@ -185,12 +185,12 @@ public class TaskRequestMapper {
 
     /** 改派写入现有派单记录，暂不改变老客户端支持的 MANUAL 枚举。 */
     public void recordReassignment(long id, int version, long target, long admin, java.math.BigDecimal score,
-            Timestamp now) {
+            String reason, Timestamp now) {
         db.update("""
                 INSERT INTO dispatch_record(ticket_id,ticket_version,worker_id,mode,actor_id,rule_version,
                     score,reason,created_at,trace_id)
-                VALUES (?,?,?,'MANUAL',?,'v1',?,'管理员调整负责人',?,?)
-                """, id, version, target, admin, score, now, TraceIdUtil.current());
+                VALUES (?,?,?,'MANUAL',?,'v1',?,?,?,?)
+                """, id, version, target, admin, score, reason, now, TraceIdUtil.current());
     }
 
     /** 处理日志与业务状态同事务；仅专用协办日志携带照片关联编号。 */

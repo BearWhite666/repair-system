@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
+import { ElMessage } from 'element-plus'
 import AdminDirectoryLayout from '@/components/AdminDirectoryLayout.vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
@@ -345,8 +347,9 @@ async function saveMovement() {
     const receipt = await recordInventoryMovement(command)
     remember(undefined, key)
     if (key !== storageKey.value) return
-    message.value = movementNames[receipt.type] + '已登记，可在对应规格的流水中查看。'
+    message.value = ''
     movementOpen.value = false
+    ElMessage.success(movementNames[receipt.type] + '成功。')
     void load()
     if (journalOpen.value && selected.value?.id === receipt.itemId) void readJournal(1)
   } catch (cause) {
@@ -417,7 +420,7 @@ onBeforeUnmount(() => {
       <p v-if="message" role="status" class="mb-3 text-body-sm text-ink-secondary">{{ message }}</p>
     </template>
     <template #segments>
-      <div class="segments mb-3" role="group" aria-label="按库存状态筛选">
+      <div v-sliding-selection class="segments mb-3" role="group" aria-label="按库存状态筛选">
         <button
           v-for="entry in filters"
           :key="entry.value"
@@ -449,7 +452,7 @@ onBeforeUnmount(() => {
       <AdminEmptyState v-if="listError" error icon="ph:cloud-slash" :title="listError">
         <el-button round @click="load()">重试</el-button>
       </AdminEmptyState>
-      <p v-else role="status" class="py-4 text-body-sm text-ink-caption">正在读取库存…</p>
+      <AppSkeleton v-else variant="table" :rows="4" label="正在读取库存…" :columns="3" framed />
     </template>
     <template #table>
       <AdminEmptyState v-if="!rows.length" icon="ph:toolbox" :title="emptyTitle" />
@@ -548,7 +551,7 @@ onBeforeUnmount(() => {
             登记出入库
           </el-button>
         </section>
-        <p v-if="journalBusy" role="status" class="text-body-sm text-ink-caption">正在读取流水…</p>
+        <AppSkeleton v-if="journalBusy" variant="list" :rows="3" label="正在读取流水…" />
         <div v-else-if="journalError" class="flex flex-wrap items-center gap-2">
           <p role="alert" class="text-body-sm text-danger-fg">{{ journalError }}</p>
           <el-button @click="readJournal()">重试</el-button>
@@ -768,12 +771,8 @@ onBeforeUnmount(() => {
 
 <style scoped src="./directory.css"></style>
 <style scoped src="./admin-segments.css"></style>
+<style scoped src="./card-focus.css"></style>
 <style scoped>
-@media (prefers-reduced-motion: no-preference) {
-  .journal-card:is(:hover, :focus-within) {
-    transform: translateY(-3px);
-  }
-}
 .status.low {
   color: var(--bx-color-warning-fg);
 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { ElMessage } from 'element-plus'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
@@ -257,9 +258,8 @@ onUnmounted(() => {
         <AdminEmptyState v-if="error && !rows.length" error icon="ph:cloud-slash" :title="error" class="p-4">
           <el-button round @click="refresh">重试</el-button>
         </AdminEmptyState>
-        <p v-else-if="!filtered.length" class="p-6 text-center text-ink-caption">
-          {{ loading ? '正在加载…' : '暂无符合条件的事件' }}
-        </p>
+        <AppSkeleton v-else-if="!filtered.length && loading" variant="list" label="正在加载事件…" />
+        <p v-else-if="!filtered.length" class="p-6 text-center text-ink-caption">暂无符合条件的事件</p>
         <div v-if="page > 1 || rows.length === 50" class="flex items-center justify-between border-t border-line p-3">
           <el-button :disabled="page === 1" @click="paginate(-1)">上一页</el-button>{{ page
           }}<el-button :disabled="rows.length < 50" @click="paginate(1)">下一页</el-button>
@@ -352,7 +352,8 @@ onUnmounted(() => {
             </div>
           </section></template
         >
-        <p v-else class="p-6 text-center text-ink-caption">{{ loading ? '正在加载…' : '请选择事件查看详情' }}</p>
+        <AppSkeleton v-else-if="loading" variant="detail" class="p-4" label="正在加载事件详情…" />
+        <p v-else class="p-6 text-center text-ink-caption">请选择事件查看详情</p>
       </div>
     </div>
     <el-dialog

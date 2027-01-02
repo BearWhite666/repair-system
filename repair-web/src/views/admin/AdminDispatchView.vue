@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { ElMessage } from 'element-plus'
+import AppSkeleton from '@/components/AppSkeleton.vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { loadColor, loadConfirmation, loadStatus, overloadWarning } from '@/utils/dispatchLoad'
 import { Icon } from '@iconify/vue'
 import bulb from '@iconify-icons/ph/lightbulb'
 import drop from '@iconify-icons/ph/drop'
@@ -365,7 +367,18 @@ async function submit(workerId?: string) {
   writing.value = true
   candidateError.value = ''
   try {
-    const result = await assign(row.id, version.value, workerId)
+    const person = workerId ? chosen.value : undefined
+    const confirmedLoad = loadConfirmation(person)
+    const ticketVersion = version.value
+    if (person && confirmedLoad) {
+      await ElMessageBox.confirm(person.name + '的' + overloadWarning(confirmedLoad), '确认超限派单', {
+        confirmButtonText: '确认派单',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+      if (current.value?.id !== row.id || version.value !== ticketVersion || chosen.value?.workerId !== workerId) return
+    }
+    const result = await assign(row.id, ticketVersion, workerId, confirmedLoad)
     if (result.status === 'ASSIGNED') {
       ElMessage.success('已派给 ' + (result.workerName ?? '维修工'))
       if (mobileDetail.value) backToList()
@@ -376,6 +389,7 @@ async function submit(workerId?: string) {
       await examine(rows.value.find((item) => item.id === row.id) ?? row)
     }
   } catch (e) {
+    if (e === 'cancel' || e === 'close') return
     conflict.value = (e as ApiError).code === 40901
     candidateError.value = (e as Error).message
   } finally {
@@ -447,6 +461,7 @@ onUnmounted(() => {
         <div
           role="tablist"
           aria-label="调度视图"
+          v-sliding-selection
           class="segments dispatch-segments"
           :class="{ 'dispatch-segments-expanded': taskOps }"
           @keydown="tabKeys"
@@ -564,7 +579,7 @@ onUnmounted(() => {
               </button>
             </li>
           </ul>
-          <p v-else-if="loading" role="status" class="p-8 text-center">正在读取工单…</p>
+          <AppSkeleton v-else-if="loading" variant="list" :rows="4" label="正在读取工单…" />
           <AdminEmptyState v-else-if="error" error icon="ph:cloud-slash" :title="error" class="p-4">
             <el-button round @click="refresh()">重试</el-button>
           </AdminEmptyState>
@@ -625,11 +640,7 @@ onUnmounted(() => {
                 <el-button v-if="conflict" text @click="refresh()">刷新工单</el-button>
               </p>
               <template v-else-if="ranked.length">
-                <div>
-                  <h3 class="text-title font-semibold">选择维修工</h3>
-                  <p class="text-body-sm text-ink-caption">{{ ranked.length }} 位符合派单条件</p>
-                  <p v-if="!recommended" class="text-body-sm text-ink-caption">暂无自动推荐人选；可明确手动指定。</p>
-                </div>
+                <h3 class="text-title font-semibold">选择维修工</h3>
                 <fieldset class="min-w-0 space-y-3" :disabled="writing">
                   <legend class="sr-only">合格候选，按推荐顺序</legend>
                   <label
@@ -650,13 +661,26 @@ onUnmounted(() => {
                           disable-transitions
                           >推荐</el-tag
                         >
-                        <el-tag v-else-if="item.manualOnly" round size="small" type="info" disable-transitions
+                        <el-tag
+                          v-else-if="item.returned || (item.manualOnly && !loadConfirmation(item))"
+                          round
+                          size="small"
+                          type="info"
+                          disable-transitions
                           >本轮已退回，仅可手动指定</el-tag
+                        >
+                        <el-tag
+                          v-if="loadConfirmation(item)"
+                          round
+                          size="small"
+                          :type="item.load > item.maxLoad ? 'danger' : 'warning'"
+                          disable-transitions
+                          >{{ loadStatus(item) }}，仅可手动指定</el-tag
                         ></span
                       >
                       <span class="block break-words text-body-sm text-ink-secondary"
-                        >{{ item.buildingMatch ? '负责该楼栋' : '跨楼栋支援' }} · 在岗 · {{ item.load }} /
-                        {{ item.maxLoad }} 单</span
+                        >{{ item.buildingMatch ? '负责该楼栋' : '跨楼栋支援' }} · 在岗 ·
+                        <span :class="loadColor(item)">{{ item.load }} / {{ item.maxLoad }} 单</span></span
                       ></span
                     >
                     <input
@@ -668,20 +692,6 @@ onUnmounted(() => {
                     />
                   </label>
                 </fieldset>
-                <details class="dispatch-matches text-body-sm" :key="current.id">
-                  <summary class="dispatch-summary rounded-control text-link focus-visible:shadow-focus">
-                    <Icon icon="ph:caret-right" aria-hidden="true" />查看匹配依据
-                  </summary>
-                  <ul class="space-y-2 rounded-control bg-soft p-3 text-ink-secondary">
-                    <li v-for="item in ranked" :key="item.workerId">
-                      <strong>{{ item.name }} · {{ item.score }} 分</strong><br />余量 {{ item.capacityPoints }} 分 ·
-                      {{ item.historicalRating ? '历史评分 ' + item.historicalRating : '暂无评分' }}（{{
-                        item.ratingPoints
-                      }}
-                      分）
-                    </li>
-                  </ul>
-                </details>
               </template>
               <AdminEmptyState v-else icon="ph:users" title="暂无合适维修工" />
             </div>
@@ -690,9 +700,6 @@ onUnmounted(() => {
               class="dispatch-footer"
               :class="{ 'dispatch-mobile-footer': mobileDetail }"
             >
-              <span v-if="chosen && !mobileDetail" class="mr-auto text-body-sm text-ink-caption"
-                >选中 {{ chosen.name }}</span
-              >
               <el-button
                 v-if="chosen"
                 type="primary"
@@ -706,7 +713,7 @@ onUnmounted(() => {
               >
             </footer>
           </template>
-          <p v-else-if="loading" role="status" class="p-6 text-center text-ink-secondary">正在读取工单…</p>
+          <AppSkeleton v-else-if="loading" variant="detail" class="p-4" label="正在读取工单详情…" />
           <p v-else-if="targetError" role="alert" class="p-6 text-center text-ink-secondary">{{ targetError }}</p>
           <AdminEmptyState
             v-else-if="error"
@@ -762,7 +769,7 @@ onUnmounted(() => {
         <p v-if="historyError" role="alert" class="p-4">
           {{ historyError }} <el-button text @click="loadHistory">重试</el-button>
         </p>
-        <p v-else-if="historyLoading" role="status" class="p-4 text-center text-ink-caption">正在读取记录…</p>
+        <AppSkeleton v-else-if="historyLoading" variant="table" :rows="4" label="正在读取记录…" :columns="5" />
         <AdminEmptyState v-else-if="!recent.length" icon="ph:clipboard-text" title="暂无已派单记录" class="p-4" />
         <table v-else class="dispatch-history-table" aria-label="最近派单记录" role="table">
           <colgroup>
@@ -1129,21 +1136,6 @@ onUnmounted(() => {
   flex: none;
   inline-size: var(--bx-space-4);
   block-size: var(--bx-space-4);
-}
-.dispatch-summary {
-  display: flex;
-  align-items: center;
-  gap: var(--bx-space-2);
-  min-block-size: var(--bx-size-control);
-  width: fit-content;
-  cursor: pointer;
-  list-style: none;
-}
-.dispatch-summary::-webkit-details-marker {
-  display: none;
-}
-.dispatch-matches[open] .dispatch-summary svg {
-  transform: rotate(90deg);
 }
 .dispatch-back {
   display: inline-flex;

@@ -1,5 +1,10 @@
 <script setup lang="ts">
+import '@/styles/mobile-portal-refinement.css'
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { Icon } from '@iconify/vue'
+import workerPortrait from '@/assets/mobile-worker-portrait.webp'
+import graduationCap from '@iconify-icons/ph/graduation-cap-fill'
+import phone from '@iconify-icons/ph/phone'
 import { computed, nextTick, watch } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
@@ -22,7 +27,7 @@ const landing = computed(() => route.name === workspace.value + '-me')
 const security = computed(() => route.name === workspace.value + '-security')
 const settings = [
   { suffix: 'profile', label: '个人资料', icon: 'ph:user-circle' },
-  { suffix: 'profile', label: '联系方式', icon: 'ph:info', hash: '#contact' },
+  { suffix: 'profile', label: '联系方式', icon: phone, hash: '#contact' },
   { suffix: 'security', label: '账号安全', icon: 'ph:lock-key' },
 ]
 const role = computed(() => ({ user: '报修人', worker: '维修工', admin: '管理员' })[workspace.value])
@@ -66,7 +71,10 @@ async function logout() {
   <AdminPage
     :title="landing ? '我' : '个人中心'"
     :embedded="workspace === 'user' || landing"
-    :class="landing && workspace === 'worker' ? 'px-4 py-5' : ''"
+    :class="[
+      landing && workspace === 'worker' && 'px-4 py-5',
+      landing && workspace !== 'admin' && 'mobile-profile-frame',
+    ]"
   >
     <RouterLink
       v-if="!landing && workspace !== 'admin' && profile.supported"
@@ -94,9 +102,7 @@ async function logout() {
       <RouterLink class="my-6 block text-link" to="/user/help">帮助中心</RouterLink>
       <el-button @click="logout">退出登录</el-button>
     </section>
-    <div v-else-if="profile.loading" class="rounded-table border border-line bg-surface p-4" role="status">
-      正在读取个人资料…
-    </div>
+    <AppSkeleton v-else-if="profile.loading" variant="detail" :rows="4" label="正在读取个人资料…" framed class="p-4" />
     <div v-else-if="!profile.data" class="rounded-table border border-line bg-surface p-4">
       <p role="status">
         {{ profile.supported ? profile.error || '个人资料暂不可用。' : '当前版本暂未开放个人中心。' }}
@@ -107,19 +113,28 @@ async function logout() {
       </div>
     </div>
     <div v-else>
-      <div v-if="landing" class="space-y-5" :class="workspace === 'user' ? 'min-[821px]:hidden' : 'md:hidden'">
+      <div
+        v-if="landing"
+        class="mobile-profile space-y-5"
+        :class="workspace === 'user' ? 'min-[821px]:hidden' : 'md:hidden'"
+      >
         <h1 class="sr-only">个人中心</h1>
         <section
-          class="flex min-w-0 flex-wrap items-center gap-3 rounded-table border border-line bg-surface p-4"
+          class="mobile-profile-hero flex min-w-0 flex-wrap items-center gap-3 rounded-table border border-line bg-surface p-4"
           aria-label="账号概览"
         >
+          <span v-if="!profile.avatarUrl" class="mobile-profile-avatar" aria-hidden="true">
+            <img v-if="workspace === 'worker'" class="mobile-profile-worker-portrait" :src="workerPortrait" alt="" />
+            <Icon v-else :icon="graduationCap" />
+          </span>
           <UserAvatar
+            v-else
             :name="profile.data.displayName"
             :identity="auth.user?.id ?? profile.data.employeeNo"
             :photo="profile.avatarUrl"
             large
           />
-          <div class="min-w-0 flex-1">
+          <div class="mobile-profile-identity min-w-0 flex-1">
             <p class="flex flex-wrap items-center gap-2 break-words font-semibold">
               {{ profile.data.displayName }}
               <el-tag round size="small">{{ role }}</el-tag>
@@ -130,7 +145,7 @@ async function logout() {
             <p class="break-words text-body-sm text-ink-caption">{{ noLabel }} {{ profile.data.employeeNo }}</p>
           </div>
           <RouterLink
-            class="flex min-h-touch items-center gap-1 rounded-control text-body-sm text-link focus-visible:shadow-focus"
+            class="mobile-edit-profile flex min-h-touch items-center gap-1 rounded-control text-body-sm text-link focus-visible:shadow-focus"
             :to="{ name: workspace + '-profile' }"
           >
             <Icon icon="ph:pencil-simple" class="h-4 w-4" aria-hidden="true" />编辑资料
@@ -142,7 +157,7 @@ async function logout() {
             :to="{ name: workspace + '-history' }"
             class="flex min-h-touch items-center gap-3 rounded-table border border-line bg-surface px-4 py-3 focus-visible:shadow-focus"
           >
-            <Icon icon="ph:arrow-counter-clockwise" class="h-5 w-5 text-link" aria-hidden="true" />
+            <Icon icon="ph:arrow-counter-clockwise" class="mobile-profile-icon h-5 w-5 text-link" aria-hidden="true" />
             <span class="flex-1">历史工单</span
             ><Icon icon="ph:caret-right" class="h-4 w-4 text-ink-caption" aria-hidden="true" />
           </RouterLink>
@@ -155,7 +170,11 @@ async function logout() {
                 :to="{ name: workspace + '-' + option.suffix, hash: option.hash }"
                 class="flex min-h-touch items-center gap-3 rounded-control py-3 focus-visible:shadow-focus"
               >
-                <Icon :icon="option.icon" class="h-5 w-5 shrink-0 text-ink-secondary" aria-hidden="true" />
+                <Icon
+                  :icon="option.icon"
+                  class="mobile-profile-icon h-5 w-5 shrink-0 text-ink-secondary"
+                  aria-hidden="true"
+                />
                 <span class="min-w-0 flex-1">{{ option.label }}</span>
                 <small class="text-caption text-ink-caption">{{
                   option.hash ? maskedPhone : option.suffix === 'security' ? '修改密码' : ''
@@ -165,7 +184,9 @@ async function logout() {
             </li>
           </ul>
         </section>
-        <el-button class="!h-touch !w-full" plain type="danger" @click="logout">退出登录</el-button>
+        <el-button class="mobile-profile-logout !h-touch !w-full" plain type="danger" @click="logout"
+          >退出登录</el-button
+        >
       </div>
       <AccountProfilePanel
         :class="landing ? (workspace === 'user' ? 'hidden min-[821px]:block' : 'hidden md:block') : ''"

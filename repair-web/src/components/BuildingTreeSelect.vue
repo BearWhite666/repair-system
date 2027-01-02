@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { Icon } from '@iconify/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { BuildingOption } from '@/api/users'
@@ -129,7 +130,7 @@ onBeforeUnmount(() => {
     <section ref="panel" class="building-panel" aria-label="楼栋目录" @keydown.esc="escape">
       <input ref="search" v-model="query" type="search" aria-label="搜索楼栋" placeholder="搜索校区、分区或楼栋" />
       <div class="building-options" data-testid="building-tree-scroll" tabindex="0" aria-label="楼栋选项">
-        <p v-if="busy" role="status">正在加载楼栋…</p>
+        <AppSkeleton v-if="busy" variant="text" :rows="3" label="正在加载楼栋…" />
         <p v-else-if="!campuses.size" role="status">{{ query.trim() ? '未找到匹配楼栋' : '尚无可选楼栋' }}</p>
         <details v-for="[campus, zones] in campuses" :key="campus + '/' + query" :open="Boolean(query.trim())">
           <summary>{{ campus }}</summary>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import '@/styles/mobile-portal-refinement.css'
 import { simulation, registerEmergency, type Registration } from '@/api/emergencies'
 import { getEmergencyCapability } from '@/api/productionEmergencies'
 
@@ -6,6 +7,13 @@ import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, reacti
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import cameraPlus from '@iconify-icons/ph/camera-plus'
 import wand from '@iconify-icons/ph/magic-wand'
+import layers from '@iconify-icons/ph/stack'
+import buildings from '@iconify-icons/ph/buildings'
+import positionPin from '@iconify-icons/ph/map-pin'
+import editTitle from '@iconify-icons/ph/pencil-line'
+import closeMedia from '@iconify-icons/ph/x'
+import addMedia from '@iconify-icons/ph/plus'
+import videoMedia from '@iconify-icons/ph/play-circle'
 import { Icon } from '@iconify/vue'
 import { ElMessageBox, type FormInstance, type UploadFile } from 'element-plus'
 
@@ -463,7 +471,7 @@ function finishReceipt() {
 </script>
 
 <template>
-  <div class="bg-page text-ink">
+  <div class="mobile-report-view bg-page text-ink">
     <main class="mx-auto w-[92%] max-w-[1080px] py-6">
       <p v-if="$route.query.denied" role="alert" class="mb-3 text-danger-fg">
         {{
@@ -472,7 +480,12 @@ function finishReceipt() {
             : '无权访问该工作区，已返回当前工作区。'
         }}
       </p>
-      <h1 class="mb-5 text-display font-semibold">提交报修</h1>
+      <div class="mobile-report-heading">
+        <RouterLink to="/user/home" aria-label="返回首页" class="mobile-report-back hidden"
+          ><Icon icon="ph:arrow-left"
+        /></RouterLink>
+        <h1 class="mb-5 text-display font-semibold">提交报修</h1>
+      </div>
       <section
         v-if="faqNotice || faqConflict || offeredPriority || faqFeedbackFailed"
         class="mb-4 grid gap-2 rounded-control border border-line bg-surface p-3"
@@ -529,7 +542,9 @@ function finishReceipt() {
         @focusin="keepVisible"
       >
         <div class="grid min-w-0 gap-5">
-          <section class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6">
+          <section
+            class="mobile-report-description min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6"
+          >
             <h2 class="mb-4 text-title-sm font-semibold">故障描述</h2>
             <el-form-item
               prop="description"
@@ -546,7 +561,7 @@ function finishReceipt() {
                 placeholder="例如：图书馆三楼西侧的灯管一直闪烁"
               />
             </el-form-item>
-            <div class="flex items-center justify-between gap-2">
+            <div class="mobile-prefill-row flex items-center justify-between gap-2">
               <el-button
                 link
                 type="primary"
@@ -564,39 +579,60 @@ function finishReceipt() {
               <el-button v-else link type="primary" @click="applySuggestion">采纳建议</el-button>
             </div>
           </section>
-          <section class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6">
+          <section class="mobile-report-info min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6">
             <h2 class="mb-4 text-title-sm font-semibold">报修信息</h2>
-            <div v-if="optionError" role="alert" class="mb-3 text-danger-fg">
-              {{ optionError }} <el-button link type="primary" @click="load">重试</el-button>
-            </div>
-            <el-form-item label="故障分类" prop="categoryId" :rules="[{ required: true, message: '请选择故障分类' }]">
-              <el-select v-model="fields.categoryId" :loading="loading" placeholder="请选择故障分类">
-                <el-option v-for="c in choices?.categories" :key="c.id" :label="c.name" :value="c.id" /> </el-select
-            ></el-form-item>
-            <div class="grid gap-x-4 sm:grid-cols-2">
-              <el-form-item label="楼栋" prop="buildingCode" :rules="[{ required: true, message: '请选择楼栋' }]">
-                <el-select v-model="fields.buildingCode" filterable placeholder="搜索或选择楼栋">
-                  <el-option
-                    v-for="b in choices?.buildings"
-                    :key="b.code"
-                    :label="[b.campus, b.zone, b.name].filter(Boolean).join(' / ')"
-                    :value="b.code"
-                  /> </el-select
+            <div class="mobile-report-fields">
+              <div v-if="optionError" role="alert" class="mb-3 text-danger-fg">
+                {{ optionError }} <el-button link type="primary" @click="load">重试</el-button>
+              </div>
+              <el-form-item label="故障分类" prop="categoryId" :rules="[{ required: true, message: '请选择故障分类' }]">
+                <template #label><Icon :icon="layers" aria-hidden="true" class="portal-field-icon" />故障分类</template>
+                <el-select v-model="fields.categoryId" :loading="loading" placeholder="请选择故障分类">
+                  <el-option v-for="c in choices?.categories" :key="c.id" :label="c.name" :value="c.id" /> </el-select
               ></el-form-item>
+              <div class="grid gap-x-4 sm:grid-cols-2">
+                <el-form-item label="楼栋" prop="buildingCode" :rules="[{ required: true, message: '请选择楼栋' }]">
+                  <template #label
+                    ><Icon :icon="buildings" aria-hidden="true" class="portal-field-icon" />楼栋</template
+                  >
+                  <el-select v-model="fields.buildingCode" filterable placeholder="搜索或选择楼栋">
+                    <template #label="{ label }">
+                      <span class="portal-wide-label">{{ label }}</span><span class="portal-compact-label">{{
+                        selected?.name ?? label
+                      }}</span>
+                    </template>
+                    <el-option
+                      v-for="b in choices?.buildings"
+                      :key="b.code"
+                      :label="[b.campus, b.zone, b.name].filter(Boolean).join(' / ')"
+                      :value="b.code"
+                    /> </el-select
+                ></el-form-item>
+                <el-form-item
+                  label="房间或具体位置"
+                  prop="room"
+                  :rules="[{ required: true, whitespace: true, message: '请填写具体位置' }]"
+                >
+                  <template #label
+                    ><Icon :icon="positionPin" aria-hidden="true" class="portal-field-icon" /><span
+                      class="portal-wide-label"
+                      >房间或具体位置</span
+                    ><span class="portal-compact-label">具体位置</span></template
+                  >
+                  <el-input v-model="fields.room" maxlength="255" placeholder="例如：301 室、三楼西侧" />
+                </el-form-item>
+              </div>
               <el-form-item
-                label="房间或具体位置"
-                prop="room"
-                :rules="[{ required: true, whitespace: true, message: '请填写具体位置' }]"
-              >
-                <el-input v-model="fields.room" maxlength="255" placeholder="例如：301 室、三楼西侧" />
-              </el-form-item>
+                label="标题（选填）"
+                prop="title"
+                :rules="[{ validator: () => count(fields.title) <= 100, message: '标题最多 100 字' }]"
+                ><template #label
+                  ><Icon :icon="editTitle" aria-hidden="true" class="portal-field-icon" /><span>标题</span
+                  ><span class="portal-wide-label">（选填）</span></template
+                >
+                <el-input v-model="fields.title" placeholder="简要概括故障"
+              /></el-form-item>
             </div>
-            <el-form-item
-              label="标题（选填）"
-              prop="title"
-              :rules="[{ validator: () => count(fields.title) <= 100, message: '标题最多 100 字' }]"
-              ><el-input v-model="fields.title" placeholder="简要概括故障"
-            /></el-form-item>
             <el-form-item class="priority" label="优先级" prop="priority">
               <el-radio-group
                 v-model="fields.priority"
@@ -613,12 +649,23 @@ function finishReceipt() {
           </section>
         </div>
         <aside class="grid min-w-0 gap-5">
-          <section class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6">
+          <section
+            class="mobile-report-attachments min-w-0 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6"
+            :data-has-files="files.length > 0"
+            :data-full="files.length >= 3"
+          >
             <div class="mb-4 flex items-center justify-between">
               <h2 class="text-title-sm font-semibold">现场照片或视频</h2>
-              <span class="text-body-sm text-ink-caption">{{ files.length }} / 3</span>
+              <span class="portal-wide-label text-body-sm text-ink-caption">{{ files.length }} / 3</span>
+              <details class="portal-limits">
+                <summary :aria-label="'附件限制，已选 ' + files.length + ' 个，最多 3 个'">
+                  {{ files.length }} / 3 <Icon icon="ph:info" aria-hidden="true" />
+                </summary>
+                <p>JPG、PNG、WebP、MP4，每个不超过 5 MiB，最多 3 个。</p>
+              </details>
             </div>
             <el-upload
+              class="mobile-report-uploader"
               drag
               multiple
               :disabled="!choices || sending"
@@ -627,17 +674,43 @@ function finishReceipt() {
               accept=".jpg,.jpeg,.png,.webp,.mp4"
               :on-change="choose"
             >
-              <div class="flex min-h-28 flex-col items-center justify-center gap-2 px-2">
-                <Icon :icon="cameraPlus" class="h-8 w-8 text-ink-secondary" aria-hidden="true" />
-                <span class="font-medium text-ink">添加照片或视频</span>
+              <div class="mobile-report-upload-flex flex min-h-28 flex-col items-center justify-center gap-2 px-2">
+                <Icon :icon="addMedia" class="portal-add-mark" aria-hidden="true" />
+                <Icon :icon="cameraPlus" class="portal-camera-mark h-8 w-8 text-ink-secondary" aria-hidden="true" />
+                <span class="portal-add-label font-medium text-ink">添加照片或视频</span>
                 <span class="text-body-sm text-ink-caption"
                   >JPG、PNG、WebP、MP4<br />最多 3 个文件，每个不超过 5 MiB</span
                 >
               </div></el-upload
             >
             <p v-if="fileError" role="alert" class="mt-2 text-body-sm text-danger-fg">{{ fileError }}</p>
-            <div v-for="item in files" :key="item.url" class="mt-3 rounded-md bg-surface-sunken p-3">
-              <button type="button" class="block w-full truncate text-left text-link" @click="preview = item">
+            <div
+              v-for="item in files"
+              :key="item.url"
+              class="mobile-report-file mt-3 rounded-md bg-surface-sunken p-3"
+              :class="{
+                'portal-media-problem': item.problem || item.busy,
+                'portal-media-video': item.file.type === 'video/mp4',
+              }"
+            >
+              <Icon
+                v-if="item.file.type === 'video/mp4'"
+                :icon="videoMedia"
+                class="portal-video-mark"
+                aria-hidden="true"
+              />
+              <img
+                v-if="item.file.type.startsWith('image/')"
+                :src="item.url"
+                :alt="item.file.name + '预览'"
+                class="mobile-report-thumbnail hidden"
+              />
+              <button
+                type="button"
+                class="portal-file-preview block w-full truncate text-left text-link"
+                :aria-label="'预览 ' + item.file.name"
+                @click="preview = item"
+              >
                 {{ item.file.name }}
               </button>
               <div class="flex flex-wrap items-center justify-between text-body-sm text-ink-secondary">
@@ -653,8 +726,17 @@ function finishReceipt() {
                           : '已上传'
                   }}</span
                 >
-                <el-button v-if="item.problem && !item.deferred" link @click="sendFile(item)">重试</el-button>
-                <el-button link :disabled="item.busy" @click="remove(item)">移除</el-button>
+                <el-button v-if="item.problem && !item.deferred" class="portal-file-retry" link @click="sendFile(item)"
+                  >重试</el-button
+                >
+                <el-button
+                  class="portal-file-remove"
+                  link
+                  :disabled="item.busy"
+                  :aria-label="'移除 ' + item.file.name"
+                  @click="remove(item)"
+                  ><Icon :icon="closeMedia" class="portal-remove-mark" aria-hidden="true" /><span>移除</span></el-button
+                >
               </div>
               <p v-if="item.problem" role="alert" class="text-danger-fg">{{ item.problem }}</p>
             </div>
@@ -682,7 +764,11 @@ function finishReceipt() {
                 <dd>{{ choices ? choices.priorities[fields.priority] + ' 小时' : '—' }}</dd>
               </div>
             </dl>
-            <div class="mt-6">
+            <div class="mobile-report-submit mt-6">
+              <p class="mobile-report-eta hidden">
+                <Icon icon="ph:clock" aria-hidden="true" />{{ api.priorities[fields.priority] }} ·
+                {{ choices ? choices.priorities[fields.priority] + ' 小时' : '—' }}
+              </p>
               <p v-if="error" role="alert" class="mb-2 text-danger-fg">{{ error }}</p>
               <el-button
                 native-type="submit"

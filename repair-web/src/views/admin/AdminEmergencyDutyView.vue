@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { ElMessage } from 'element-plus'
 import { Icon } from '@iconify/vue'
@@ -196,7 +197,7 @@ onMounted(() => void refresh())
     <AdminEmptyState v-if="error" error icon="ph:cloud-slash" :title="error">
       <el-button round @click="refresh">重试</el-button>
     </AdminEmptyState>
-    <p v-else-if="loading" role="status">正在读取值班安排…</p>
+    <AppSkeleton v-else-if="loading" variant="table" :rows="4" label="正在读取值班安排…" :columns="4" framed />
     <template v-else>
       <details v-if="gaps.length" class="mt-3 rounded-control border border-line bg-surface p-3">
         <summary class="cursor-pointer font-medium text-ink">

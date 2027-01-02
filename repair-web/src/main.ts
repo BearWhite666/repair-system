@@ -8,8 +8,16 @@ import './theme'
 import './styles/tokens.css'
 import './styles/tailwind.css'
 import './styles/element-overrides.css'
+import './styles/sliding-selection.css'
 import App from './App.vue'
 import router from './router'
 import { installClientDiagnostics } from '@/diagnostics/clientErrors'
+import { slidingSelection } from '@/directives/slidingSelection'
 
-createApp(App).use(installClientDiagnostics).use(createPinia()).use(router).use(ElementPlus).mount('#app')
+createApp(App)
+  .directive('sliding-selection', slidingSelection)
+  .use(installClientDiagnostics)
+  .use(createPinia())
+  .use(router)
+  .use(ElementPlus)
+  .mount('#app')

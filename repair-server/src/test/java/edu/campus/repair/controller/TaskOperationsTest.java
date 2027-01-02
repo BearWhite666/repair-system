@@ -79,9 +79,38 @@ class TaskOperationsTest {
                 .andExpect(jsonPath("$.data.result.total").value(1)).andExpect(jsonPath("$.data.result.items[0].id").value("2"));
         mvc.perform(get("/api/tickets/management").param("keyword", "%").with(as(101, "ADMIN")))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(0));
+        mvc.perform(get("/api/tickets/management").param("from", "2026-01-01").param("to", "2026-01-01")
+                .param("metric", "processing").param("buildingCode", "A").param("workerId", "201")
+                .param("categoryName", "工单测试照明").with(as(101, "ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(1))
+                .andExpect(jsonPath("$.data.result.items[0].id").value("1"));
+        mvc.perform(get("/api/tickets/management").param("from", "2026-01-02").param("metric", "processing")
+                .with(as(101, "ADMIN"))).andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(0));
+        db.update("UPDATE ticket SET overdue=TRUE WHERE id=2");
+        mvc.perform(get("/api/tickets/management").param("metric", "overdue").with(as(101, "ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(1))
+                .andExpect(jsonPath("$.data.result.items[0].id").value("2"));
+        mvc.perform(get("/api/tickets/management").param("bucket", "active").param("status", "PROCESSING")
+                .param("categoryId", "10").param("from", "2026-01-01").param("to", "2026-01-01")
+                .with(as(101, "ADMIN"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.result.total").value(1)).andExpect(jsonPath("$.data.result.items[0].id").value("1"));
+        mvc.perform(get("/api/tickets/management").param("exception", "overdue_all").with(as(101, "ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(1))
+                .andExpect(jsonPath("$.data.result.items[0].id").value("2"))
+                .andExpect(jsonPath("$.data.result.items[0].overdue").value(true));
+        mvc.perform(get("/api/tickets/management").param("exception", "overdue").with(as(101, "ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.total").value(0));
         mvc.perform(get("/api/tickets/management/1").with(as(101, "ADMIN"))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.ticket.id").value("1")).andExpect(jsonPath("$.data.ticket.chatAvailable").value(false))
                 .andExpect(jsonPath("$.data.reassignable").value(true)).andExpect(jsonPath("$.data.dispatchable").value(false));
+        db.update("UPDATE ticket SET status='PENDING' WHERE id=1");
+        mvc.perform(get("/api/tickets/management").param("bucket", "active").param("status", "NEEDS_DISPATCH")
+                .with(as(101, "ADMIN"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.result.total").value(1)).andExpect(jsonPath("$.data.result.items[0].id").value("1"));
+        db.update("UPDATE ticket SET status='NEEDS_DISPATCH' WHERE id=1");
+        mvc.perform(get("/api/tickets/management").param("bucket", "active").param("status", "NEEDS_DISPATCH")
+                .with(as(101, "ADMIN"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.result.total").value(1)).andExpect(jsonPath("$.data.result.items[0].id").value("1"));
     }
 
     /** 并存的第二申请被拒，审批后旧负责人无权，写一组通知。 */
@@ -152,7 +181,7 @@ class TaskOperationsTest {
         dispatch.automatic(1);
         assertThat(db.queryForObject("SELECT status FROM ticket WHERE id=1", String.class)).isEqualTo("PENDING");
         assertThat(db.queryForObject("SELECT reason FROM dispatch_job WHERE ticket_id=1", String.class)).isEqualTo("NO_CANDIDATE");
-        dispatch.manual(1, 2, 201L, 101);
+        dispatch.manual(1, 2, 201L, 101, null);
         assertThat(db.queryForObject("SELECT assignee_id FROM ticket WHERE id=1", Long.class)).isEqualTo(201L);
     }
 
@@ -181,8 +210,88 @@ class TaskOperationsTest {
         submit(201, "TRANSFER", "202").andExpect(status().isOk());
         long request = pendingId();
         db.update("UPDATE ticket SET assignee_id=202,status='ASSIGNED' WHERE id=2");
-        decide(request, true).andExpect(status().isBadRequest());
+        decide(request, true).andExpect(status().isConflict());
+        assertThat(pendingId()).isEqualTo(request);
         assertThat(db.queryForObject("SELECT assignee_id FROM ticket WHERE id=1", Long.class)).isEqualTo(201L);
+        mvc.perform(post("/api/admin/task-requests/" + request + "/decision").with(as(101, "ADMIN"))
+                .contentType(MediaType.APPLICATION_JSON).content("""
+                        {"version":1,"approved":true,"confirmedLoad":{"load":1,"maxLoad":1}}
+                        """)).andExpect(status().isOk());
+        assertOverloadRecorded();
+    }
+
+    /** 满载时仍可发起转派，但管理员改派须确认准确负载，资格变化后仍禁止。 */
+    @Test
+    void manualReassignmentChecksLoadAndEligibility() throws Exception {
+        db.update("UPDATE dispatch_worker_profile SET max_load=1 WHERE worker_id=202");
+        db.update("UPDATE ticket SET assignee_id=202,status='ASSIGNED' WHERE id=2");
+        submit(201, "TRANSFER", "202").andExpect(status().isOk());
+        mvc.perform(get("/api/admin/task-reassignments/1").with(as(101, "ADMIN")))
+                .andExpect(jsonPath("$.data.candidates[1].id").value("202"))
+                .andExpect(jsonPath("$.data.candidates[1].canTransfer").value(true));
+        String body = """
+                {"version":1,"targetId":"202","reason":"同楼支援","confirmedLoad":{"load":1,"maxLoad":1}}
+                """;
+        String path = "/api/admin/task-reassignments/1";
+        mvc.perform(post(path).with(as(101, "ADMIN")).contentType(MediaType.APPLICATION_JSON)
+                .content(body.replace("\"load\":1", "\"load\":2"))).andExpect(status().isConflict());
+        db.update("UPDATE dispatch_worker_profile SET on_duty=FALSE WHERE worker_id=202");
+        mvc.perform(post(path).with(as(101, "ADMIN")).contentType(MediaType.APPLICATION_JSON)
+                .content(body)).andExpect(status().isBadRequest());
+        db.update("UPDATE dispatch_worker_profile SET on_duty=TRUE WHERE worker_id=202");
+        mvc.perform(post(path).with(as(101, "ADMIN")).contentType(MediaType.APPLICATION_JSON)
+                .content(body)).andExpect(status().isOk());
+        assertOverloadRecorded();
+    }
+
+    /** 仅剩满载候选时，重试自动派单仍等待，管理员点名并确认才生效。 */
+    @Test
+    void fullWorkerRequiresExplicitManualConfirmation() throws Exception {
+        db.update("UPDATE dispatch_worker_profile SET max_load=1, on_duty=(worker_id=202)");
+        db.update("UPDATE ticket SET assignee_id=202,status='ASSIGNED' WHERE id=2");
+        db.update("UPDATE ticket SET assignee_id=NULL,status='PENDING' WHERE id=1");
+        mvc.perform(get("/api/admin/tickets/1/dispatch-candidates").with(as(101, "ADMIN")))
+                .andExpect(jsonPath("$.data.reason").value("NO_CANDIDATE"))
+                .andExpect(jsonPath("$.data.items[0].manualOnly").value(true));
+        String path = "/api/admin/tickets/1/dispatch";
+        mvc.perform(post(path).with(as(101, "ADMIN")).contentType(MediaType.APPLICATION_JSON).content("""
+                {"version":1,"confirmedLoad":{"load":1,"maxLoad":1}}
+                """)).andExpect(jsonPath("$.data.status").value("PENDING"));
+        mvc.perform(post(path).with(as(101, "ADMIN")).contentType(MediaType.APPLICATION_JSON).content("""
+                {"version":1,"workerId":"202"}
+                """)).andExpect(status().isConflict());
+        mvc.perform(post(path).with(as(101, "ADMIN")).contentType(MediaType.APPLICATION_JSON).content("""
+                {"version":1,"workerId":"202","confirmedLoad":{"load":1,"maxLoad":1}}
+                """)).andExpect(status().isOk());
+        assertOverloadRecorded();
+
+        // 真实自动扫描在超限及刚回到上限时都必须等待，释放最后一席后才恢复派单。
+        db.update("""
+                INSERT INTO ticket(id,ticket_no,reporter_id,category_id,building_code,building,room,title,description,
+                    priority,status,source,accepted,created_at,sla_deadline,version)
+                SELECT 3,'WT3',reporter_id,category_id,building_code,building,room,title,description,
+                    priority,'PENDING',source,accepted,created_at,sla_deadline,0 FROM ticket WHERE id=1
+                """);
+        dispatch.enqueue(3, Instant.parse("2026-01-02T00:00:00Z"));
+        mvc.perform(get("/api/admin/tickets/3/dispatch-candidates").with(as(101, "ADMIN")))
+                .andExpect(jsonPath("$.data.items[0].load").value(2))
+                .andExpect(jsonPath("$.data.items[0].capacityPoints").value(0.0))
+                .andExpect(jsonPath("$.data.items[0].manualOnly").value(true));
+        dispatch.automatic(3);
+        assertThat(db.queryForObject("SELECT state FROM dispatch_job WHERE ticket_id=3", String.class)).isEqualTo("WAITING");
+        db.update("UPDATE ticket SET status='COMPLETED' WHERE id=1");
+        dispatch.automatic(3);
+        assertThat(db.queryForObject("SELECT status FROM ticket WHERE id=3", String.class)).isEqualTo("PENDING");
+        db.update("UPDATE ticket SET status='COMPLETED' WHERE id=2");
+        dispatch.automatic(3);
+        assertThat(db.queryForObject("SELECT assignee_id FROM ticket WHERE id=3", Long.class)).isEqualTo(202L);
+    }
+
+    /** 核实实际归属及派单历史里的操作人和负载变化。 */
+    private void assertOverloadRecorded() {
+        assertThat(db.queryForObject("SELECT assignee_id FROM ticket WHERE id=1", Long.class)).isEqualTo(202L);
+        assertThat(db.queryForObject("SELECT reason FROM dispatch_record WHERE ticket_id=1 AND actor_id=101",
+                String.class)).contains("1/1", "2/1");
     }
 
     /** 失去任务归属后仍有历史提醒，但不再收到原工单的私有标题或深链。 */

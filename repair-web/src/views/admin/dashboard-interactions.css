@@ -1,0 +1,30 @@
+.dashboard-ring {
+  transition:
+    opacity var(--bx-duration-base) var(--bx-ease-out),
+    stroke-width var(--bx-duration-base) var(--bx-ease-out);
+}
+
+.dashboard-ring-active {
+  stroke-width: 20;
+}
+
+.dashboard-overdue,
+.dashboard-legend {
+  transition:
+    color var(--bx-duration-fast) var(--bx-ease-out),
+    opacity var(--bx-duration-fast) var(--bx-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-card:has(button:active) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-ring,
+  .dashboard-overdue,
+  .dashboard-legend {
+    transition: none;
+  }
+}

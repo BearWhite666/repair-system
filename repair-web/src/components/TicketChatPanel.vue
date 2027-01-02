@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { mobileCategoryIcon } from '@/utils/mobileTicket'
+import UserAvatar from './UserAvatar.vue'
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
 import caretLeft from '@iconify-icons/ph/caret-left'
@@ -7,7 +10,15 @@ import { useChatStore } from '@/stores/chat'
 import { useAuthStore } from '@/stores/auth'
 import { formatTime } from '@/api/progress'
 import PrivateTicketImage from './PrivateTicketImage.vue'
-const props = defineProps<{ ticketId: string; title: string; person?: string; role: 'worker' | 'reporter' }>()
+const props = defineProps<{
+  ticketId: string
+  title: string
+  person?: string
+  location?: string
+  category?: string
+  mobile?: boolean
+  role: 'worker' | 'reporter'
+}>()
 const emit = defineEmits<{ back: []; loaded: [id: string] }>()
 const chat = useChatStore()
 const auth = useAuthStore()
@@ -186,7 +197,11 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <section class="flex min-w-0 flex-col" :class="role === 'worker' ? 'worker-chat' : ''" aria-label="工单会话">
+  <section
+    class="mobile-ticket-chat flex min-w-0 flex-col"
+    :class="role === 'worker' ? 'worker-chat' : ''"
+    aria-label="工单会话"
+  >
     <header class="flex min-w-0 items-start gap-3 border-b border-line pb-3">
       <button
         type="button"
@@ -200,9 +215,23 @@ onBeforeUnmount(() => {
         <h2 ref="heading" tabindex="-1" class="break-words text-title font-semibold focus:outline-none">
           {{ person || (role === 'worker' ? '报修人' : '维修工') }}
         </h2>
-        <p class="break-words text-body-sm text-ink-caption">{{ title }}</p>
+        <p class="mobile-chat-ticket-title break-words text-body-sm text-ink-caption">{{ title }}</p>
+        <p class="mobile-chat-role hidden">{{ role === 'worker' ? '报修人' : '维修工' }}</p>
       </div>
     </header>
+    <button type="button" class="mobile-chat-order hidden" @click="emit('back')">
+      <Icon
+        :icon="mobileCategoryIcon(category || '')"
+        class="mobile-category-icon"
+        :data-category="category"
+        aria-hidden="true"
+      />
+      <span class="flex-1"
+        ><strong>{{ title }}</strong
+        ><small v-if="location">{{ location }}</small></span
+      >
+      <Icon icon="ph:caret-right" aria-hidden="true" />
+    </button>
     <div v-if="chat.error" role="alert" class="py-3 text-body-sm text-danger-fg">
       {{ chat.error }}
       <el-button v-if="!chat.denied" text @click="chat.ready ? chat.load('refresh') : open()">重试</el-button>
@@ -216,38 +245,64 @@ onBeforeUnmount(() => {
       <div v-if="chat.hasOlder" class="text-center">
         <el-button text :loading="chat.loading" @click="older">查看较早消息</el-button>
       </div>
-      <p v-if="chat.loading && !chat.ready" class="py-8 text-center text-ink-caption" role="status">正在读取会话…</p>
+      <AppSkeleton v-if="chat.loading && !chat.ready" variant="list" :rows="3" label="正在读取会话…" />
       <p v-else-if="chat.ready && !chat.messages.length" class="py-8 text-center text-ink-caption">
         暂无消息，可以开始沟通
       </p>
-      <template v-for="item in chat.messages" :key="item.id">
+      <template v-for="(item, index) in chat.messages" :key="item.id">
+        <p
+          v-if="
+            index === 0 ||
+            new Date(item.createdAt).toDateString() !== new Date(chat.messages[index - 1]!.createdAt).toDateString()
+          "
+          class="mobile-chat-date hidden"
+        >
+          {{ formatTime(item.createdAt) }}
+        </p>
         <div v-if="item.id === chat.firstUnread" data-first-unread class="text-center text-caption text-ink-caption">
           以下为未读消息
         </div>
         <div
           :data-message-id="item.id"
-          class="flex min-w-0"
+          class="mobile-chat-row flex min-w-0"
           :class="item.senderId === String(auth.user?.id ?? '') ? 'justify-end' : 'justify-start'"
         >
+          <UserAvatar
+            v-if="item.senderId !== String(auth.user?.id ?? '')"
+            class="mobile-chat-avatar hidden"
+            :data-role="item.senderRole"
+            :name="item.senderName"
+            :identity="item.senderId"
+          />
           <div class="min-w-0 max-w-[85%]">
             <p
-              class="mb-1 break-words text-caption text-ink-caption"
+              class="mobile-chat-metadata mb-1 break-words text-caption text-ink-caption"
               :class="item.senderId === String(auth.user?.id ?? '') ? 'text-right' : ''"
             >
               {{ item.senderName }} · {{ formatTime(item.createdAt) }}
             </p>
             <div
-              class="space-y-2 rounded-control p-3"
+              class="mobile-message-bubble space-y-2 rounded-control p-3"
+              :data-image-only="!!item.image && !item.text"
               :class="
                 item.senderId === String(auth.user?.id ?? '')
                   ? 'bg-primary text-primary-on'
                   : 'bg-primary-subtle text-ink-secondary'
               "
             >
-              <p v-if="item.text" class="whitespace-pre-wrap break-words text-body-sm">{{ item.text }}</p>
+              <p v-if="item.text" class="mobile-message-text whitespace-pre-wrap break-words text-body-sm">
+                {{ item.text }}
+              </p>
               <PrivateTicketImage v-if="item.image" :photo="item.image" />
             </div>
           </div>
+          <UserAvatar
+            v-if="item.senderId === String(auth.user?.id ?? '')"
+            class="mobile-chat-avatar hidden"
+            :data-role="item.senderRole"
+            :name="item.senderName"
+            :identity="item.senderId"
+          />
         </div>
       </template>
       <div v-if="chat.hasNewer" class="text-center">
@@ -270,7 +325,7 @@ onBeforeUnmount(() => {
           >移除图片</el-button
         >
       </div>
-      <div class="flex min-w-0 items-end gap-2">
+      <div class="mobile-chat-compose flex min-w-0 items-end gap-2">
         <input
           ref="fileInput"
           type="file"
@@ -290,14 +345,17 @@ onBeforeUnmount(() => {
         <el-input
           v-model="draft"
           type="textarea"
-          :rows="2"
+          :rows="mobile ? 1 : 2"
+          :autosize="mobile ? { minRows: 1, maxRows: 4 } : false"
           :disabled="sending"
           aria-label="输入消息"
           placeholder="输入消息…"
         />
         <el-button type="primary" native-type="submit" :loading="sending" :disabled="!valid">发送</el-button>
       </div>
-      <p class="text-right text-caption text-ink-caption">{{ count }}/500</p>
+      <p class="mobile-chat-count text-right text-caption text-ink-caption" :data-empty="count === 0">
+        {{ count }}/500
+      </p>
       <p v-if="sendError" role="alert" class="text-body-sm text-danger-fg">{{ sendError }}</p>
     </form>
     <p v-else-if="chat.ready && !chat.canSend" class="border-t border-line pt-3 text-body-sm text-ink-caption">

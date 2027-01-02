@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { ElMessage } from 'element-plus'
 import { Icon } from '@iconify/vue'
@@ -369,7 +370,7 @@ onBeforeUnmount(() => {
       </AdminEmptyState>
     </template>
     <template #table>
-      <p v-if="loading && !list.length" role="status" class="p-4">正在读取维修工…</p>
+      <AppSkeleton v-if="loading && !list.length" variant="table" :rows="4" label="正在读取维修工…" :columns="5" />
       <p v-else-if="!list.length" class="p-4 text-ink-caption">
         {{ page === 1 ? '暂无维修工账号，请先在用户管理中配置。' : '没有更多维修工' }}
       </p>
@@ -388,7 +389,7 @@ onBeforeUnmount(() => {
             <th scope="col">维修工</th>
             <th scope="col" class="worker-desktop">在岗状态</th>
             <th scope="col" class="worker-desktop">派单配置</th>
-            <th scope="col" class="worker-desktop">接单上限</th>
+            <th scope="col" class="worker-desktop">自动派单上限</th>
             <th scope="col" class="text-right">操作</th>
           </tr>
         </thead>
@@ -410,7 +411,7 @@ onBeforeUnmount(() => {
                   <strong class="block font-semibold">{{ person.name }}</strong>
                   <div class="worker-mobile">
                     <span class="status" :class="{ off: !(person.active && person.onDuty) }">{{ duty(person) }}</span>
-                    <small>{{ person.version < 0 ? '待配置' : '上限 ' + person.maxLoad + ' 单' }}</small>
+                    <small>{{ person.version < 0 ? '待配置' : '自动派单上限 ' + person.maxLoad + ' 单' }}</small>
                   </div>
                 </div>
               </div>
@@ -492,7 +493,7 @@ onBeforeUnmount(() => {
             <dd class="break-words">{{ overwriteBuildings || '清空原有楼栋' }}</dd>
           </div>
           <div>
-            <dt class="font-semibold">接单上限</dt>
+            <dt class="font-semibold">自动派单上限</dt>
             <dd>{{ draft.maxLoad }} 单</dd>
           </div>
           <div>
@@ -593,7 +594,7 @@ onBeforeUnmount(() => {
             </p>
           </div>
           <div class="worker-setup-field">
-            <label for="worker-limit" class="text-body-sm text-ink-secondary">接单上限</label>
+            <label for="worker-limit" class="text-body-sm text-ink-secondary">自动派单上限</label>
             <input
               id="worker-limit"
               v-model.number="draftLimit"
@@ -605,7 +606,7 @@ onBeforeUnmount(() => {
               aria-describedby="worker-limit-hint"
               class="worker-limit"
             />
-            <span id="worker-limit-hint" class="text-caption text-ink-caption">同时接单数量</span>
+            <span id="worker-limit-hint" class="text-caption text-ink-caption">达到上限后仅可手动分配</span>
           </div>
         </div>
         <div class="worker-setup-field worker-buildings">
@@ -638,7 +639,7 @@ onBeforeUnmount(() => {
           </ul>
         </div>
       </form>
-      <p v-else-if="!editorError" role="status">正在读取配置…</p>
+      <AppSkeleton v-else-if="!editorError" variant="detail" :rows="4" label="正在读取配置…" />
       <template #footer>
         <el-button v-if="batchResults" type="primary" @click="show = false">完成</el-button>
         <template v-else-if="batchReview">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSkeleton from '@/components/AppSkeleton.vue'
 import { Icon } from '@iconify/vue'
 import { computed, ref } from 'vue'
 import type { NotificationRow } from '@/stores/notificationFeed'
@@ -100,7 +101,7 @@ const importRoute = '/admin/users/import#import-history'
       {{ error }} <el-button text @click="emit('retry')">重试</el-button>
     </p>
     <div v-if="!rows.length" class="notice-empty">
-      <p v-if="busy" role="status" class="text-ink-secondary">正在读取…</p>
+      <AppSkeleton v-if="busy" variant="list" :rows="3" label="正在读取…" />
       <AdminEmptyState v-else-if="error" error icon="ph:cloud-slash" :title="error">
         <el-button round @click="emit('retry')">重试</el-button>
       </AdminEmptyState>
