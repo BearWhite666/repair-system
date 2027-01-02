@@ -39,44 +39,19 @@ test('SYS-16 知识发布可见、停用拒读，帮助中心只交接可编辑�
   expect(category).toBeTruthy()
   const categoryId = category!.id
   const root = '/admin/kb/'
-  const question = '系统测试照明观察问题'
+  const question = '系统测试照明故障问题'
+  const answer = '请联系维修人员处理。报修时说明灯具位置和故障现象。'
   const base = {
     title: question,
     primaryCategoryId: categoryId,
-    categoryIds: [],
     sortOrder: 0,
     keywords: ['照明'],
-    actions: [],
+    answer,
     sourceReference: '隔离系统测试合成知识内容',
     verificationNote: '隔离测试仅核验可见位置，不执行设备操作',
-    tools: [],
-    userDoable: false,
     approved: true,
   }
-  const createdAction = await post<KbDetail>(
-    admin,
-    root + 'actions',
-    {
-      ...base,
-      title: '系统测试记录位置',
-      actionTemplate: 'OBSERVE_LOCATION',
-      actionRisk: 'LOW',
-      userDoable: true,
-    },
-    201,
-  )
-  const publishedAction = await post<KbDetail>(admin, root + 'actions/' + createdAction.entry.id + '/publish', {
-    expectedRevision: createdAction.entry.revision,
-  })
-  const draft = await post<KbDetail>(
-    admin,
-    root + 'faqs',
-    {
-      ...base,
-      actions: [{ actionId: publishedAction.entry.id, version: publishedAction.entry.activeVersion }],
-    },
-    201,
-  )
+  const draft = await post<KbDetail>(admin, root + 'faqs', base, 201)
   expect((await get(page, '/faqs/' + draft.entry.id)).status()).toBe(404)
   expect((await get(page, root + 'faqs')).status()).toBe(403)
   const published = await post<KbDetail>(admin, root + 'faqs/' + draft.entry.id + '/publish', {
@@ -99,11 +74,11 @@ test('SYS-16 知识发布可见、停用拒读，帮助中心只交接可编辑�
   })
   await page.goto('/user/help/' + published.entry.id)
   await expect(page.getByText(question, { exact: true }).first()).toBeVisible()
-  await expect(page.getByText('从安全位置记录问题所在楼栋、楼层和房间号。')).toBeVisible()
+  await expect(page.getByText(answer, { exact: true })).toBeVisible()
   expect(await ticketCount(page)).toBe(before)
   await page.getByRole('button', { name: '未解决，去报修' }).click()
   await expect(page).toHaveURL(/\/user\/report(?:\?.*)?$/)
-  await expect(page.getByText('来自帮助中心', { exact: true })).toBeVisible()
+  await expect(page.getByText('来自帮助中心', { exact: true })).toHaveCount(0)
   await expect(page.getByPlaceholder('简要概括故障')).toHaveValue(question)
   expect(reportWrites).toHaveLength(0)
   expect(await ticketCount(page)).toBe(before)

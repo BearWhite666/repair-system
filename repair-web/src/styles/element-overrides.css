@@ -229,6 +229,9 @@ html.dark {
   max-height: 85dvh;
   overflow-y: auto;
 }
+.el-message-box {
+  max-width: min(var(--el-messagebox-width), calc(100% - var(--bx-space-8)));
+}
 .el-dialog__title,
 .el-message-box__title {
   font-size: var(--bx-text-20);

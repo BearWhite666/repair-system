@@ -13,7 +13,6 @@ import java.time.Clock;
 import java.time.temporal.ChronoUnit;
 import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
@@ -62,15 +61,36 @@ public class PublishedKnowledgeReader {
         }
         try {
             FaqRow faq = mapper.detail(id).orElseThrow(this::notFound);
-            long expected = mapper.expectedSteps(id, faq.version());
-            List<SafeStep> steps = mapper.eligibleSteps(id, faq.version(), faq.categoryId()).stream()
-                    .map(safety::step).flatMap(Optional::stream).toList();
-            boolean allowed = expected > 0 && expected == steps.size() && safety.allowsSelfHelp(faq.question());
+            String answer = safety.publicAnswer(faq.question(), faq.answer(), faq.approved(),
+                    faq.sourceReference(), faq.verificationNote());
+            String notice = safety.allowsSelfHelp(faq.question())
+                    ? (answer == null ? "暂无解决说明，可直接报修。" : null)
+                    : KnowledgeSafetyPolicy.DANGER_NOTICE;
             String categoryId = Long.toString(faq.categoryId());
             String description = "参考「" + faq.question() + "」后仍需报修";
-            return new FaqDetail(Long.toString(id), faq.version(), faq.question(), categoryId, "FAQ", allowed,
-                    allowed ? steps : List.of(), allowed ? "如果情况不安全，请停止自助并报修。" : "当前无可用自助步骤，你可以直接报修。",
-                    new ReportSuggestion(categoryId, faq.question(), description), null);
+            return new FaqDetail(Long.toString(id), faq.version(), faq.question(), categoryId, "FAQ", false,
+                    List.of(), notice, new ReportSuggestion(categoryId, faq.question(), description), null, answer);
+        } catch (DataAccessException ex) {
+            throw unavailable();
+        }
+    }
+
+    /** 智能体工具只读当前管理员已核准且有核验来源的正文，不重复套用自查动作或故障词规则。 */
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public FaqDetail assistantFaqDetail(long id) {
+        if (id <= 0) {
+            throw notFound();
+        }
+        try {
+            FaqRow faq = mapper.detail(id).orElseThrow(this::notFound);
+            if (!faq.approved() || faq.sourceReference() == null || faq.sourceReference().isBlank()
+                    || faq.verificationNote() == null || faq.verificationNote().isBlank()
+                    || faq.answer() == null || faq.answer().isBlank()
+                    || faq.answer().codePointCount(0, faq.answer().length()) > 2000) {
+                throw notFound();
+            }
+            return new FaqDetail(Long.toString(id), faq.version(), faq.question(), Long.toString(faq.categoryId()),
+                    "FAQ", false, List.of(), null, null, null, faq.answer());
         } catch (DataAccessException ex) {
             throw unavailable();
         }
@@ -79,16 +99,7 @@ public class PublishedKnowledgeReader {
     /** 复用同一规则重新核验有界候选动作，不向调用方补写步骤。 */
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public List<SafeStep> allowedActions(Collection<Long> ids, long category) {
-        if (ids == null || ids.size() > 20 || category <= 0) {
-            return List.of();
-        }
-        try {
-            return ids.stream().filter(id -> id != null && id > 0).distinct()
-                    .map(id -> mapper.allowedAction(id, category).flatMap(safety::step))
-                    .flatMap(Optional::stream).toList();
-        } catch (DataAccessException ex) {
-            throw unavailable();
-        }
+        return List.of();
     }
 
     /** 若投影状态无法读，直接回到权威版本。 */

@@ -98,20 +98,27 @@ class DeepSeekAssistantModel:
         self._timeout = timeout
         self._transport = transport
 
-    def invoke(self, policy: str, content: list[dict[str, object]], timeout: float) -> bytes:
-        """发送按工具计划顺序生成的文本与图像块，限制剩余调用时间。"""
-        payload = {
+    def invoke(
+        self,
+        policy: str,
+        messages: list[dict[str, object]],
+        tools: list[dict[str, object]],
+        timeout: float,
+        require_tool: bool = False,
+    ) -> bytes:
+        """发送原生函数工具契约与已验证消息，限制本轮剩余调用时间。"""
+        payload: dict[str, object] = {
             "model": self._model,
             "thinking": {"type": "disabled"},
             "temperature": 0,
             "max_tokens": 1000,
             "stream": False,
             "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": policy},
-                {"role": "user", "content": content},
-            ],
+            "messages": [{"role": "system", "content": policy}, *messages],
         }
+        if tools:
+            payload["tools"] = tools
+            payload["tool_choice"] = "required" if require_tool else "auto"
         request = urllib.request.Request(
             self._endpoint,
             data=json.dumps(payload, ensure_ascii=False).encode(),

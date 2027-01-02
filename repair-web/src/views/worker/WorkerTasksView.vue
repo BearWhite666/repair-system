@@ -623,7 +623,7 @@ onUnmounted(() => {
           :aria-label="history ? '历史工单记录' : '分配给我的工单'"
         >
           <p v-if="linkedOutsidePage" class="px-4 pt-4 text-body-sm text-ink-caption">已定位到其他页工单</p>
-          <p v-if="listError" role="alert" class="p-4">
+          <p v-if="listError && displayRows.length" role="alert" class="p-3 text-body-sm text-ink-secondary">
             {{ listError }} <el-button text @click="refresh()">重试</el-button>
           </p>
           <div v-if="displayRows.length" class="divide-y divide-line px-2">
@@ -658,8 +658,11 @@ onUnmounted(() => {
           <p v-else-if="loading && !listError" role="status" class="p-8 text-center text-ink-secondary">
             正在读取任务…
           </p>
+          <AdminEmptyState v-else-if="listError" error icon="ph:cloud-slash" :title="listError" class="p-4">
+            <el-button round @click="refresh()">重试</el-button>
+          </AdminEmptyState>
           <AdminEmptyState
-            v-else-if="!listError"
+            v-else
             icon="ph:clipboard-text"
             :title="history ? '暂无历史工单' : '暂无分配给你的工单'"
             class="p-4"
@@ -711,9 +714,9 @@ onUnmounted(() => {
               }}</el-button>
             </div>
           </header>
-          <p v-if="detailError" role="alert" class="p-4">
-            {{ detailError }} <el-button text @click="refresh(true)">重试</el-button>
-          </p>
+          <AdminEmptyState v-if="detailError" error icon="ph:cloud-slash" :title="detailError" class="p-4">
+            <el-button round @click="refresh(true)">重试</el-button>
+          </AdminEmptyState>
           <TicketChatPanel
             v-else-if="detail && chatOpen"
             :key="detail.id"
@@ -811,11 +814,14 @@ onUnmounted(() => {
       title="完成维修"
       align-center
       width="min(460px,92vw)"
+      class="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       :show-close="!completing"
       :close-on-click-modal="false"
       :close-on-press-escape="!completing"
     >
-      <div class="space-y-4 max-h-[calc(100dvh-240px)] overflow-y-auto p-1">
+      <div
+        class="space-y-4 max-h-[calc(100dvh-240px)] overflow-y-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         <p v-if="!evidenceEnabled" class="text-body-sm">
           确认已完成「{{ completion && titleOf(completion) }}」的维修？
         </p>

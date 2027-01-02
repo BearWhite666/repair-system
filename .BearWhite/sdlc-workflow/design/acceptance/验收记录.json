@@ -5,20 +5,20 @@
     {
       "page": "报修人·我的工单／历史工单",
       "role": "REPORTER",
-      "action": "确认、评价及待评价三天归档这一交付功能整体确认"
+      "action": "当前确认、评价、工单详情页面的整体体验（本人整体确认，未提供逐项操作明细）"
     },
     {
       "page": "管理员·工单管理／低分回访",
       "role": "ADMIN",
-      "action": "补充说明实际入口及低分回访规则后，用户确认本功能验收（未提供逐项操作明细）"
+      "action": "列表、详情与回访页面整体验收（本人整体确认，未提供逐项操作明细）"
     }
   ],
   "experience": {
-    "version": "V18 正式后端 SHA-256 c44171e155250ec5d7d55937ba001de036e8bb2afab2229edd5fbad873dacbc1；验收分支同一工作树 Vite",
+    "version": "本地 V25 投递恢复版 2027-01-02 13:49，前端当前源码热更新；13:55 本人明确现有新版 UI 全部验收通过；14:02 纠正图标复核误选，确认刷新后体验正常。当前记录只代表界面整体体验，不代替独立业务测试或部署授权。",
     "sources": [
       {
         "path": "docs/pending-specs/AdminReviewFollowups.md",
-        "sha256": "08729ef46ceadb85dd9abfcb8365030410796256b84aa8bbc11078acc975f172"
+        "sha256": "a32d5f7fcb1cf23eea412fecdde27700295bfae85c1e28a6a05dcf3ecc3c83c9"
       },
       {
         "path": "docs/pending-specs/TicketReviewRecord.md",
@@ -26,11 +26,11 @@
       },
       {
         "path": "docs/ui-assets.md",
-        "sha256": "1f4afb88c836968e4dc4b8caf9f546bcafaa7a243baff7eb509ab4b285fa83bf"
+        "sha256": "07fbc1543bfc1a77cb718d25c74882f7501c142728aaf395f5c5a52fa61adaba"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/common/dto/TicketQueryModels.java",
-        "sha256": "17b5d99658cc3846eb1279dabbbb1665cd4ff120b86bdd7ffacc15227320fd92"
+        "sha256": "c2e60fe3315ef9fe3d635247d164798e43e88211701e21daa694280b63ee84cf"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/common/dto/TicketReviewData.java",
@@ -58,7 +58,7 @@
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/TicketQueryService.java",
-        "sha256": "f54a7a076576c27c062fc36e0836320bf2330772a89123104d49762d7c49e8e2"
+        "sha256": "1868be862c738bf72a8802ace5ca1dd29bd6e7919e51b79debfdf84237186dff"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/TicketReviewService.java",
@@ -70,11 +70,11 @@
       },
       {
         "path": "repair-server/src/main/resources/mapper/TicketQueryMapper.xml",
-        "sha256": "dadc93a013877a8357a30c61ed5d25a5133ab160dc14114dac45bfbf7c4b3073"
+        "sha256": "0635b8b4e57f691a749ac6c3c1398bc814fa84dc1e3b4d6f896e43a0f3d46e60"
       },
       {
         "path": "repair-web/src/api/progress.ts",
-        "sha256": "2c18cb551f4b455333bd984f86d841d7401dfc1f1355068151364d0301bccde6"
+        "sha256": "95b49624cf8f3864d29e7c57d54da0592d36b11af762e6fda3363a98ebe68c84"
       },
       {
         "path": "repair-web/src/api/ticketReviews.ts",
@@ -82,11 +82,11 @@
       },
       {
         "path": "repair-web/src/components/NotificationCenter.vue",
-        "sha256": "8a1dd953c2ce8d49f7f84cf492588ea467d81ee290ba018fe16a37ec46336e9e"
+        "sha256": "0ae26db768e6d8a4c47b5727e95c6bc7edd28cfd8366d81a5728ff04cf9435d3"
       },
       {
         "path": "repair-web/src/components/TicketReviewRecord.vue",
-        "sha256": "557ae88ce4aa8ccbab40375ac4072512d209c4b032e69728cea7d5fc5fc5f667"
+        "sha256": "7655e05caf5b1a56c388800a1c2b088cb663e90ea91ce3d678d75fa3e37e0a7d"
       },
       {
         "path": "repair-web/src/composables/useTicketReview.ts",
@@ -98,11 +98,11 @@
       },
       {
         "path": "repair-web/src/views/admin/AdminReviewFollowups.vue",
-        "sha256": "8fae2247aaf98a90185ea61d7b4b1c4d6dbac31dbfa408e85f35b0ed3dbbed17"
+        "sha256": "8dd4c41c03a264d6f687117a9e4706c39328dac61d5f6862a78033b210ee88f7"
       },
       {
         "path": "repair-web/src/views/admin/AdminTicketsView.vue",
-        "sha256": "03f1ac1f745a62c89cb2abc6ffbf84bae41952e2e14ed0c34eb63037976774cb"
+        "sha256": "bf10de5ce474638445c11479895cd850f787e1a2baf59cd3289dcf4ebb5eccba"
       },
       {
         "path": "repair-web/src/views/user/OrderRow.vue",
@@ -110,15 +110,43 @@
       },
       {
         "path": "repair-web/src/views/user/UserOrdersView.vue",
-        "sha256": "bcc3b5fce0d413624bd29abc38e74ca9e6a4d5c2e7e4c6caedc75cf6c7e78902"
+        "sha256": "a753b2e6607898aee0b689c2aad712dba038d14747135ba4302ce6ecec662d9c"
+      },
+      {
+        "path": "repair-web/src/components/AdminEmptyState.vue",
+        "sha256": "5b7fd35a8d0fc4612107aa25320e76b6ec6a856a49722e3d47dd550d1cb02d32"
+      },
+      {
+        "path": "docs/pending-specs/AdminEmptyState.md",
+        "sha256": "4a8c0e6fd33bd3a7878eb488cf962fbd12cd91742509e9b359a885975f69c242"
+      },
+      {
+        "path": "repair-web/src/components/AdminDirectoryLayout.vue",
+        "sha256": "97fc23f9e4e9b55fe9e42a9080e92ca1013acbb43acd23d3f365b1a301ba0967"
+      },
+      {
+        "path": "docs/pending-specs/AdminDirectoryLayout.md",
+        "sha256": "944d09ed0e60612fd634cb2589b9ba31f161136a8ae0d4e9979cebddfab2f3aa"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/ui/design.md",
+        "sha256": "ad552cde343647d0887a313dd16760c8b92344a3ab5d1b9bc008c51f102a913f"
+      },
+      {
+        "path": "repair-web/src/styles/element-overrides.css",
+        "sha256": "224572d97ff0c9fc1a00bc6a0be92ae708bf3991b2735adf9fa1658e9081024c"
+      },
+      {
+        "path": "repair-web/src/icons.ts",
+        "sha256": "6b5f5dd7cd815236f5f2ee8e73769e078d916fbe38e218ff342a520fd2130b2b"
       }
     ]
   },
   "confirmation": {
     "decision": "accepted",
-    "quote": "确认验收",
-    "at": "2026-12-29T13:48:56+08:00",
-    "messageRef": "项目负责人 ChatGPT 对话 2026-12-29T13:48:56+08:00；原消息定位私下留存，SHA-256 bcd400a4b6557bb4e13232be71dbc108df399306494df206ab1bce4279c898b3"
+    "quote": "点错了（本人纠正上一条二选一误选；另一选项为“刷新后正常，验收通过”。此前原话：“现有新版 UI 全部验收通过”）",
+    "at": "2027-01-02T14:02:32+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T14:02:32+08:00；原消息定位私下留存，SHA-256 369388254a075745fd9d2fb26b207febd3d702ac4d835c9265f853348478316d"
   },
   "unresolved": []
 }

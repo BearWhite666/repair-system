@@ -603,7 +603,9 @@ test('跨页管理员通知按真实 caseId 打开险情且保留导入通知', 
       .getByRole('button', { name: /事件 #98/ })
       .getByText('无人接管', { exact: true }),
   ).toBeVisible()
+  await page.getByRole('region', { name: '险情详情' }).getByText('无人接管', { exact: true }).hover()
   await expect(page.getByText(/暂无可接管值班人员/)).toBeVisible()
+  await page.mouse.move(1, 1)
   expect(requested).toBe('99')
   await expect(page.getByText('推进 90 秒')).toHaveCount(0)
   await expect(page.getByText('模拟释放容量')).toHaveCount(0)
@@ -627,9 +629,9 @@ test('跨页管理员通知按真实 caseId 打开险情且保留导入通知', 
         data: {
           ...review(confirmed),
           ticket: { ...review(confirmed).ticket, jobState: 'READY', priority: 1 },
-          history: ['CONFIRM', 'CLAIM', 'REGISTER', 'REMIND'].map((action, i) => ({
+          history: ['CONFIRM', 'CLAIM', 'REGISTER', 'REMIND', 'REMIND', 'REMIND'].map((action, i) => ({
             action,
-            version: 4 - i,
+            version: 6 - i,
             reason: i ? '' : '现场核查发现漏水',
             actor: 201,
             at: notice.createdAt,
@@ -648,7 +650,8 @@ test('跨页管理员通知按真实 caseId 打开险情且保留导入通知', 
   await expect(page.getByRole('region', { name: '险情列表' }).getByText('站内通知', { exact: true })).toHaveCount(0)
   await shot(page, 'confirmed', 1280)
   await page.getByRole('button', { name: /查看更早记录/ }).click()
-  await expect(page.getByText('持续提醒')).toBeVisible()
+  await expect(page.getByText('持续提醒（3次）', { exact: true })).toHaveCount(1)
+  await expect(page.getByText('持续提醒', { exact: true })).toHaveCount(0)
 })
 
 test('移动端工作台本人接管及错误可见', async ({ page }) => {
@@ -739,8 +742,15 @@ test('移动端工作台本人接管及错误可见', async ({ page }) => {
   await expect(list.getByText('备岗待接管', { exact: true })).toBeVisible()
   await list.getByRole('button', { name: /事件 #99/ }).click()
   await expect(page).toHaveURL(/\/duty\/emergencies\?event=99/)
-  await expect(page.getByText('当班主岗和备岗均可接管')).toBeVisible()
-  await captureReviewWidths(page, 'duty-detail', page.getByRole('button', { name: '接管事件' }))
+  await expect(page.getByText('当班主岗和备岗均可接管')).toHaveCount(0)
+  const backupDetail = page.getByRole('region', { name: '险情详情' })
+  const backupClaim = backupDetail
+    .getByRole('heading', { level: 2 })
+    .locator('..')
+    .getByRole('button', { name: '接管事件' })
+  await expect(backupClaim).toBeVisible()
+  await expect(backupDetail.getByRole('button', { name: '接管事件' })).toHaveCount(1)
+  await captureReviewWidths(page, 'duty-detail', backupClaim)
   unclaimed = true
   await page.getByRole('button', { name: '刷新', exact: true }).click()
   const detail = page.getByRole('region', { name: '险情详情' })
@@ -760,6 +770,52 @@ test('移动端工作台本人接管及错误可见', async ({ page }) => {
   fail = true
   await page.goto('/duty/emergencies')
   await expect(page.getByRole('alert').filter({ hasText: '读取失败' })).toBeVisible()
+})
+
+test('管理员通知投递异常复用错误链路且不重复弹出', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const me = await authenticate(page, 'ADMIN')
+  let notificationFailed = true
+  const incident = () => ({ ...event, notificationFailed })
+  await page.route(
+    (url) => url.pathname.startsWith('/api/'),
+    async (route) => {
+      const path = new URL(route.request().url()).pathname
+      const ok = (data: unknown) => route.fulfill({ json: { code: 0, data } })
+      if (path === '/api/auth/me') return ok(me)
+      if (path === '/api/emergencies/capability') return ok(capability)
+      if (path === '/api/notifications' || path === '/api/admin/emergencies/notifications')
+        return ok({ items: [], unread: 0 })
+      if (path === '/api/admin/emergencies') return ok([incident()])
+      if (path === '/api/admin/emergencies/99') return ok(review(incident()))
+      return route.abort()
+    },
+  )
+  await page.goto('/admin/emergencies?event=99')
+  const notice = page.getByRole('complementary', { name: '错误处理' })
+  const refresh = page.getByRole('button', { name: '刷新', exact: true })
+  const detail = page.getByRole('region', { name: '险情详情' })
+  await expect(notice.getByRole('alert')).toHaveText('通知投递异常')
+  await expect(notice.getByText('险情 #99，请直接联系值班人员。')).toBeVisible()
+  await expect(notice.getByRole('button', { name: '复制错误编号' })).toHaveCount(0)
+  await expect(detail.getByText('通知投递异常，请直接联系值班人员。')).toHaveCount(0)
+  await expect(page.locator('.el-message').filter({ hasText: '通知投递异常' })).toHaveCount(0)
+  await refresh.click()
+  await expect(notice).toHaveCount(1)
+  await notice.getByRole('button', { name: '关闭' }).click()
+  await refresh.click()
+  await expect(notice).toHaveCount(0)
+  notificationFailed = false
+  const restored = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/admin/emergencies/99')
+  await refresh.click()
+  await restored
+  await expect(detail).toBeVisible()
+  notificationFailed = true
+  await refresh.click()
+  await expect(notice.getByRole('alert')).toHaveText('通知投递异常')
+  notificationFailed = false
+  await refresh.click()
+  await expect(notice).toHaveCount(0)
 })
 
 test('正式紧急登记限流、确认及未知结果原请求重试', async ({ page }) => {

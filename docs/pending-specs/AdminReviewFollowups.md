@@ -6,15 +6,15 @@
 
 | 部位 | 当前实现 |
 | --- | --- |
-| 外层弹窗 | 宿主 Element Plus `ElDialog» 宽度 `min(640px, 92vw)»，关闭后卸载列表 |
-| 内容区域 | `max-h-[calc(100dvh-200px)]»、`overflow-y-auto»；列表 `space-y-4»、行 `py-3»，按钮可换行 |
-| 分页和输入 | 每页 20 条，超过一页才显示分页；结果输入三行、最多 1000 字并显示字数 |
+| 外层弹窗 | 宿主 Element Plus `ElDialog» 宽度 `min(52rem, 94vw)»，关闭后卸载列表 |
+| 内容区域 | 弹窗统一滚动，隐藏滚动条。列表按评价、工单信息分层，操作组靠右，窄屏换行 |
+| 分页和输入 | 每页 4 条，超过一页才显示分页；结果输入三行、最多 1000 字并显示字数 |
 
 ## 状态颜色
 
 | 部位 | 当前实现 |
 | --- | --- |
-| 星级与状态 | Element Plus warning 标签显示准确分数，待处理和已处理由文案及 `aria-pressed» 表明 |
+| 星级与状态 | Iconify 五星按真实分数点亮，辅助技术可读分值，待处理和已处理由文案及 `aria-pressed» 表明 |
 | 正文、时间、分隔线 | `text-ink-secondary»、`text-ink-caption» 和 `line»；已处理结果使用 `rounded-control» 和 `border-line» |
 | 保存 | Element Plus primary 主操作；保存错误使用 `text-danger-fg» 并展示文字 |
 

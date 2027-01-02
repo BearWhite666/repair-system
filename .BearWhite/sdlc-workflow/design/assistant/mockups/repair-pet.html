@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>维修小助手 · 点击打招呼</title>
+<style>body{margin:0;background:#f1f5ff;display:grid;place-items:center;height:100dvh}button{width:min(90vw,90vh,360px);padding:0;border:none;background:none;cursor:pointer}svg{display:block;overflow:visible}</style>
+<button aria-label="和维修小助手打招呼">
+<svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="w" cx=".32" cy=".23" r=".8"><stop stop-color="white"/><stop offset=".52" stop-color="#fafbff"/><stop offset=".83" stop-color="#dae3f1"/><stop offset="1" stop-color="#98abc7"/></radialGradient>
+<radialGradient id="b" cx=".32" cy=".14" r=".87"><stop stop-color="#92e4ff"/><stop offset=".38" stop-color="#359eff"/><stop offset=".8" stop-color="#0873ed"/><stop offset="1" stop-color="#054dba"/></radialGradient>
+<linearGradient id="f" x2=".4" y2="1"><stop stop-color="#405878"/><stop offset=".48" stop-color="#0b1831"/><stop offset="1" stop-color="#183353"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#91e3ff"/><stop offset=".45" stop-color="#279fff"/><stop offset="1" stop-color="#0051c6"/></linearGradient>
+<radialGradient id="s"><stop stop-color="#142d59" stop-opacity=".34"/><stop offset="1" stop-color="#5971a0" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<g id="boot"><rect x="-13" y="237" width="26" height="39" rx="12" fill="url(#w)"/><path d="M-19 278Q-18 259 0 260Q18 259 19 278Q18 287 0 287Q-19 287 -19 278" fill="url(#b)"/></g>
+<g id="arm"><rect x="-12" y="-8" width="24" height="57" rx="12" fill="url(#w)"/><ellipse cy="39" rx="12" ry="6" fill="#9dafcc"/><ellipse cy="50" rx="16" ry="18" fill="url(#w)"/><ellipse cx="11" cy="45" rx="6" ry="8" fill="url(#w)"/></g>
+<path id="tool" d="M10 -15A11 11 0 0 0 -5 -2L-18 11Q-21 17 -14 19L0 5A11 11 0 0 0 14 -9L7 -2L1 -4L0 -10Z" fill="white"/>
+<g id="face" fill="#39f6ff"><g id="eyes"><rect x="-38" y="-13" width="16" height="25" rx="8"/><rect x="22" y="-13" width="16" height="25" rx="8"/></g><path id="smile" d="M-10 10Q0 23 10 10" fill="none" stroke="#39f6ff" stroke-width="5" stroke-linecap="round"/></g>
+</defs>
+<ellipse cx="150" cy="285" rx="100" ry="14" fill="url(#s)"/>
+<use href="#boot" x="128"/><use href="#boot" x="172"/>
+<g id="body">
+<g transform="translate(188 196)"><use id="right" href="#arm"/></g>
+<g transform="translate(112 196)"><rect id="sleeve" y="-11" height="22" rx="11" fill="url(#w)"/><use id="left" href="#arm"/></g>
+<rect x="107" y="160" width="86" height="97" rx="37" fill="url(#w)"/>
+<rect x="131" y="198" width="38" height="32" rx="10" fill="url(#b)"/><use href="#tool" transform="translate(151 214) scale(.51)"/>
+<ellipse cx="150" cy="179" rx="55" ry="16" fill="url(#s)"/>
+<g id="head">
+<rect x="62" y="63" width="176" height="123" rx="58" fill="url(#w)"/>
+<rect x="77" y="88" width="146" height="85" rx="41" fill="#aabbd3"/>
+<rect x="80" y="91" width="140" height="79" rx="39" fill="url(#f)"/>
+<path d="M92 123Q102 89 163 99Q111 103 92 123" fill="#fff" opacity=".26"/>
+<g id="look"><use href="#face" filter="url(#blur)" opacity=".58"/><use href="#face"/></g>
+<path d="M60 99Q66 21 150 21Q234 21 240 99Z" fill="url(#b)"/>
+<path d="M114 86Q117 36 131 22Q148 16 169 22Q184 44 186 86" fill="url(#b)" stroke="#67c5ff" stroke-width="2"/>
+<path d="M77 76Q84 50 110 40" fill="none" stroke="#fff" opacity=".35" stroke-width="6" stroke-linecap="round"/>
+<use href="#tool" transform="translate(151 54)"/>
+<path d="M52 99Q53 87 77 84Q150 70 223 84Q248 88 248 101Q247 110 235 106Q150 87 65 106Q49 110 52 99" fill="url(#rim)"/>
+</g></g></svg></button>
+<script>
+const el=id=>document.getElementById(id),move=(id,v)=>el(id).setAttribute('transform',v)
+function pose(t){
+const a=Math.PI*2*t/6,breath=Math.sin(2*a),u=Math.min(1,Math.max(0,(t-1.15)/2.65)),wave=Math.sin(Math.PI*u)**2,hi=Math.min(1,wave*2.6),bounce=Math.sin(6*Math.PI*u)*wave
+const blink=1-.94*Math.max(...[.75,3.65,5.05].map(c=>Math.exp(-(((t-c)/.066)**2))))
+move('body',`translate(${-3*wave} ${2*breath-4*wave+2*bounce})`)
+move('head',`translate(0 ${2*breath+2*bounce}) rotate(${2*Math.sin(a)+7*wave} 150 170)`)
+move('eyes',`scale(1 ${blink})`)
+move('look',`translate(${150+4*Math.sin(a)-5*wave} ${130+breath})`)
+el('sleeve').setAttribute('x',-36*hi);el('sleeve').setAttribute('width',36*hi+6);move('left',`translate(${-33*hi} 0) rotate(${26+3*breath+93*hi+14*hi*Math.sin(6*Math.PI*u)})`)
+move('right',`rotate(${-23+4*breath-9*wave})`)
+el('smile').setAttribute('d',`M-10 10Q0 ${22+7*wave} 10 10`)
+}
+let start=performance.now(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+function frame(now){let t=(now-start)/1000;pose(reduce&&t>=4?0:t%6);requestAnimationFrame(frame)}
+document.querySelector('button').onclick=()=>start=performance.now()-1100
+pose(0);if(!location.search){if(reduce)start-=5000;requestAnimationFrame(frame)}
+</script>

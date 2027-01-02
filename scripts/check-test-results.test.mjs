@@ -66,7 +66,21 @@ test('V21 hazard state machine successor methods cannot be replaced by obsolete 
 })
 test('all baseline backend method names pass in the real Surefire structure',()=>{
   const reports=xmlGroup('backend')
-  assert.equal(Object.values(verifyJava('backend',reports)).reduce((s,n)=>s+n,0),233)
+  // 233 旧必需实例；四项 Agent 职责迁移与新增风险回归登记后为 254。
+  assert.equal(Object.values(verifyJava('backend',reports)).reduce((s,n)=>s+n,0),254)
+})
+test('Agent 职责更新后的真实风险契约不能用废弃名称冒充', () => {
+  const name='edu.campus.repair.service.AssistantServiceTest'
+  const reports=xmlGroup('backend')
+  const idx=reports.findIndex(report=>report.includes('name="'+name+'"'))
+  for (const [current,obsolete] of Object.entries({identityRedactionRetainsReportLocation:'identityAndLocationRedaction',
+    independentRiskIsOwnedByAgent:'independentRiskShortCircuit',
+    modelRiskDoesNotAutomaticallyRaisePriority:'modelRiskSuppressesStepsWithoutAutomaticHighPriority',
+    dynamicSearchAndCurrentFaqVerification:'publishedActionsAndCategoryAreRechecked'})) {
+    const bad=reports.slice()
+    bad[idx]=xmlSuite(name,contract.backend[name].map(method=>method===current?obsolete:method))
+    assert.throws(()=>verifyJava('backend',bad),new RegExp('Missing required method .*#'+current))
+  }
 })
 test('系统旅程必须逐条执行一次且真实通过', () => {
   const specs = Array.from({length:17},(_,i)=>({file:'system/a.spec.ts',title:'SYS-'+String(i+1).padStart(2,'0')+' 旅程',

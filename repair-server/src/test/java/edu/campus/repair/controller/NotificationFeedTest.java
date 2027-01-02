@@ -256,6 +256,59 @@ class NotificationFeedTest {
         assertThat(requestFeed(WORKER, null, 10).get("cursor").asText()).isEqualTo("3");
     }
 
+    /** 周期无人接管按本人及险情合并；真正新提醒复用 ID，过期快照和重放不得制造重复。 */
+    @Test
+    void unclaimedReminderReusesNoticeAndPreservesOtherIncidents() throws Exception {
+        insertCase(WORKER, WORKER);
+        ready("unclaimed:1", WORKER, "EMERGENCY_UNCLAIMED");
+        db.update("UPDATE dispatch_event SET emergency_case_id=1 WHERE event_key='unclaimed:1'");
+        delivery.directBatch();
+        JsonNode first = requestFeed(WORKER, null, 20);
+        String id = first.get("items").get(0).get("id").asText();
+        time.now = START.plusSeconds(120);
+        ready("unclaimed:2", WORKER, "EMERGENCY_UNCLAIMED");
+        db.update("UPDATE dispatch_event SET emergency_case_id=1 WHERE event_key='unclaimed:2'");
+        delivery.directBatch();
+        JsonNode second = requestFeed(WORKER, null, 20);
+        assertThat(second.get("items")).hasSize(1);
+        assertThat(second.get("unread").asInt()).isEqualTo(1);
+        assertThat(second.get("items").get(0).get("id").asText()).isEqualTo(id);
+        assertThat(second.get("items").get(0).get("createdSeq").asText()).isEqualTo("2");
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM dispatch_event WHERE state='DELIVERED'", Integer.class))
+                .isEqualTo(2);
+
+        // 原已读快照不可吞掉新的代际；真正下一次提醒只重开原消息。
+        readAll(first.get("snapshotToken").asText(), 0, 1);
+        readAll(second.get("snapshotToken").asText(), 1, 0);
+        time.now = START.plusSeconds(240);
+        ready("unclaimed:3", WORKER, "EMERGENCY_UNCLAIMED");
+        db.update("UPDATE dispatch_event SET emergency_case_id=1 WHERE event_key='unclaimed:3'");
+        delivery.directBatch();
+        JsonNode third = requestFeed(WORKER, null, 20);
+        assertThat(third.get("items")).hasSize(1);
+        assertThat(third.get("unread").asInt()).isEqualTo(1);
+        assertThat(third.get("items").get(0).get("id").asText()).isEqualTo(id);
+        assertThat(third.get("items").get(0).get("createdSeq").asText()).isEqualTo("4");
+        assertThat(delivery.consume(new Envelope(1, "unclaimed:2", WORKER, 1, "EMERGENCY_UNCLAIMED", 1L))).isTrue();
+        assertThat(requestFeed(WORKER, null, 20).get("cursor").asText()).isEqualTo("4");
+
+        db.update("""
+                INSERT INTO emergency_case(id,ticket_id,reporter,phase,summary,created_at,workflow_mode,duty_state,version)
+                VALUES(2,2,301,'REVIEW','另一险情',?,'PRODUCTION','UNCLAIMED',0)
+                """, now());
+        ready("unclaimed:other", WORKER, "EMERGENCY_UNCLAIMED");
+        db.update("UPDATE dispatch_event SET emergency_case_id=2,ticket_id=2 WHERE event_key='unclaimed:other'");
+        ready("unclaimed:other-person", OTHER, "EMERGENCY_UNCLAIMED");
+        db.update("UPDATE dispatch_event SET emergency_case_id=1 WHERE event_key='unclaimed:other-person'");
+        delivery.directBatch();
+        assertThat(requestFeed(WORKER, null, 20).get("items")).hasSize(2);
+        assertThat(requestFeed(WORKER, null, 20).get("unread").asInt()).isEqualTo(2);
+        assertThat(requestFeed(OTHER, null, 20).get("items")).hasSize(1);
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM notification", Integer.class)).isEqualTo(3);
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM dispatch_event WHERE state='DELIVERED'", Integer.class))
+                .isEqualTo(5);
+    }
+
     /** 租约过期可重新领，旧 ACK 不覆盖；重复消费只落一条且版本只推进一次。 */
     @Test
     void leaseRecoveryLateAcknowledgementAndDuplicateAreSafe() {

@@ -191,6 +191,19 @@ jobs:
         run: npm ci --prefer-offline --no-audit
 
 
+      - name: Set up Python 3.12 for offline Agent
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: repair-ai/requirements-linux-py312.lock
+
+      - name: Install locked offline Agent dependencies
+        working-directory: repair-ai
+        run: |
+          python -m pip install -r requirements-linux-py312.lock
+          python -m pip check
+
       - name: Build backend
         working-directory: repair-server
         run: mvn -B -DskipTests package

@@ -16,8 +16,10 @@ const props = withDefaults(
     pageSizes: { value: number; label: string }[]
     tableVisible?: boolean
     stableToolbar?: boolean
+    showCount?: boolean
+    tableCard?: boolean
   }>(),
-  { tableVisible: true },
+  { tableVisible: true, showCount: true, tableCard: true },
 )
 const slots = useSlots()
 const selectionVisible = computed(() => props.selected > 0 && !!slots.selection)
@@ -31,7 +33,7 @@ const emit = defineEmits<{
 
 <template>
   <AdminPage :title="title" data-admin-directory-layout>
-    <template #badge
+    <template v-if="showCount" #badge
       ><span class="directory-count">{{ total }}</span></template
     >
     <template v-if="$slots.actions" #actions><slot name="actions" /></template>
@@ -59,9 +61,12 @@ const emit = defineEmits<{
         <slot name="filters" />
       </div>
     </div>
-    <div v-if="tableVisible !== false" class="user-table-card">
-      <slot name="table" />
-    </div>
+    <template v-if="tableVisible !== false">
+      <div v-if="tableCard" class="user-table-card">
+        <slot name="table" />
+      </div>
+      <slot v-else name="table" />
+    </template>
     <slot v-else name="table-status" />
     <footer
       v-if="tableVisible !== false"

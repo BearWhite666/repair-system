@@ -83,7 +83,7 @@ const reasons: Record<string, string> = {
   CONCURRENT_UPDATE: '记录已被其他操作更新。',
   NOT_FOUND: '未找到对应的资源。',
   INVALID_FILTER: '查询或导出的筛选条件未通过校验。',
-  WRITE_FAILED: '操作未能写入，请结合追踪编号定位。',
+  WRITE_FAILED: '操作未能写入。',
   KB_FORBIDDEN: '操作者没有处理该知识条目的权限。',
   KB_NOT_FOUND: '未找到对应的知识条目。',
   KB_INVALID: '知识条目未通过内容校验。',
@@ -167,7 +167,7 @@ export const resourceCode = (key: string) => (Object.hasOwn(resources, key) ? un
 export const roleTitle = (key: string) => named(roles, key, '未知角色')
 export const errorTitle = (entry: DiagnosticEvent) => named(errors, entry.kind, '未归类的错误')
 export const routeTitle = (entry: DiagnosticEvent) => named(routes, entry.routeCode, '未归类')
-export const reasonTitle = (key: string) => named(reasons, key, '记录了一个受限的原因，请按追踪编号进一步定位。')
+export const reasonTitle = (key: string) => named(reasons, key, '具体原因受限，无法显示。')
 export const formatFilterDate = (value: string) => [format(date, value), format(minute, value)].join(' ')
 export const formatDatePart = (value: string) => format(date, value)
 export const formatTimePart = (value: string) => format(time, value)

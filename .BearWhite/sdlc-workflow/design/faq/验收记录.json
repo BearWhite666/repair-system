@@ -3,26 +3,21 @@
   "feature": "faq",
   "scope": [
     {
-      "page": "帮助中心",
+      "page": "报修人·帮助中心",
       "role": "REPORTER",
-      "action": "搜索 FAQ，检查发布、停用和版本回滚后的公开可见性"
-    },
-    {
-      "page": "报修页面",
-      "role": "REPORTER",
-      "action": "未解决进入可编辑报修草稿且不自动建单；原报修页面联动正常"
+      "action": "FAQ 搜索、正文及未解决报修入口整体体验（本人整体确认，未提供逐项操作明细）"
     }
   ],
   "experience": {
-    "version": "V22-fad35052eab1-20261231",
+    "version": "本地 V25 投递恢复版 2027-01-02 13:49，前端当前源码热更新；13:55 本人明确现有新版 UI 全部验收通过；14:02 纠正图标复核误选，确认刷新后体验正常。当前记录只代表界面整体体验，不代替独立业务测试或部署授权。",
     "sources": [
       {
         "path": "docs/ui-assets.md",
-        "sha256": "3892473ed5881c0e95b346f3245c84d914c5495bd318173449048040b6910cef"
+        "sha256": "07fbc1543bfc1a77cb718d25c74882f7501c142728aaf395f5c5a52fa61adaba"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/common/dto/KnowledgeModels.java",
-        "sha256": "fc9854149efcd930c021a5dff57127c1b88f4d0bb4f85d8fed3c24dc50ae720b"
+        "sha256": "5a28df09b569980d45fef830c76f2124b10ef97925f27da830737602bc41e8a4"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/controller/FaqController.java",
@@ -30,11 +25,11 @@
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/entity/KnowledgeRows.java",
-        "sha256": "c3a0fb6ae1ba5b5cf3b159641e5500dd15b488e4683dff618de37c46e1f6b693"
+        "sha256": "60d645b86919a5de325968c1e6c897f212515c1d53f808253f374771da8d5184"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeAdminMapper.java",
-        "sha256": "52029ecaca6f1e8be8a3a04927f99c0b01875038fa2c4eedbdc9e383f18030d7"
+        "sha256": "441aa449dccd7301392e4f0fa0793440672c1e8c85d2e595c41fce45a3b56c6a"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeFeedbackMapper.java",
@@ -46,23 +41,23 @@
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeReadMapper.java",
-        "sha256": "c2b1091ffef087857666c602ab6a74e22e304bb3f061ef2a073975a18d1cbf00"
+        "sha256": "6105f312eee26f9be321729f7a8bced2ab6336cd2c83faaff6bacf38a6543024"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/mapper/KnowledgeRowMappers.java",
-        "sha256": "cf6e9412aaea349489395fdd92990ac2d649ea0c8a35e6cff04f0f3cab550128"
+        "sha256": "788f5951515b2a8a369649c4bc01e9c836f2eb870a76f09578e36b852acd33e7"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/FaqQueryService.java",
-        "sha256": "09ede825041ae6dacd8e5cb404f13a0c314edf2714616effc6ddbf6238a2d4f3"
+        "sha256": "c5817ea292f5c317005548d521b5a6f41d53cee0e628d60ab8f192861dd717dc"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/KnowledgeSafetyPolicy.java",
-        "sha256": "e474840091b3a47d3f66101e3f6a11ad52c8a54a87d864d0dac4beb899d2fb40"
+        "sha256": "67bac37c4e6da1ac9afd0e170d9cd2d05a10d2c30db04d50f642d9d8b68fd25f"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/PublishedKnowledgeReader.java",
-        "sha256": "b4eeb17b33982c40060dcb1c4a2201d8886be3f320d5b3e463ece865360c22c8"
+        "sha256": "21f6f90bb1f7157d8ed0bd7e7fb1cce1765d6b0ded62f02802f0384b649ea839"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/util/KnowledgeFeedbackToken.java",
@@ -74,15 +69,15 @@
       },
       {
         "path": "repair-web/src/api/knowledge.ts",
-        "sha256": "2f1b6786e5932dcc08a6540defd8253e44af765ce00abf32d103bf1041b50815"
+        "sha256": "fe70110e29685c7484b4948246b1d5b8e557e17fcee4039695a3fdcce226e3a1"
       },
       {
         "path": "repair-web/src/icons.ts",
-        "sha256": "72d1b842e88cbc0b0fc7e2358dd11909501b2a67a63c79f68332437c262071f5"
+        "sha256": "6b5f5dd7cd815236f5f2ee8e73769e078d916fbe38e218ff342a520fd2130b2b"
       },
       {
         "path": "repair-web/src/router/index.ts",
-        "sha256": "a32fda84400209c028c638f5768261ece6278c92a8996be3f50ab710d0cf0937"
+        "sha256": "cdbff9af5cd9615fbc2d3e139e69699b1dd2bf36aa0ce72d94833797c8485b32"
       },
       {
         "path": "repair-web/src/stores/auth.ts",
@@ -90,27 +85,43 @@
       },
       {
         "path": "repair-web/src/utils/faqReportDraft.ts",
-        "sha256": "7cfcc98a3b635b0c9f9621631ac155b9489053d663d57bb9879c3f14d8547cb6"
+        "sha256": "610de659eacad9accf8a6a0533b7ec55c8121394cec39e7b0857d130ab4a8d8d"
       },
       {
         "path": "repair-web/src/views/user/FaqHelpView.vue",
-        "sha256": "8a1dec6d7338ba8d580b878a94b23030946c4a3ddf88d1157f4b18bd1205bd32"
+        "sha256": "6078aec9b49a22d2e7ded0257651d9ef155c9e33c00f0f6dc2d22d11fd2b7b94"
       },
       {
         "path": "repair-web/src/views/user/ReportView.vue",
-        "sha256": "55b4855f33113d942e5303b1eb563c59f937903a3422fa1a2d60dcf20579ba63"
+        "sha256": "468d0d78d64e2f9fa865dcc737a1206d283a07bcf1c8dcac7272ae3ddf4c3a27"
       },
       {
         "path": "repair-web/src/views/user/UserHomeView.vue",
-        "sha256": "9e04cc7a2140c04351a3c1319dac83800450914492821806a77c49a4a6fb7a12"
+        "sha256": "eaee86d07093e3271d49dad91424517fe78632bf78d6bfefac10053d1d9a9f73"
+      },
+      {
+        "path": "repair-web/src/components/AdminEmptyState.vue",
+        "sha256": "5b7fd35a8d0fc4612107aa25320e76b6ec6a856a49722e3d47dd550d1cb02d32"
+      },
+      {
+        "path": "docs/pending-specs/AdminEmptyState.md",
+        "sha256": "4a8c0e6fd33bd3a7878eb488cf962fbd12cd91742509e9b359a885975f69c242"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/ui/design.md",
+        "sha256": "ad552cde343647d0887a313dd16760c8b92344a3ab5d1b9bc008c51f102a913f"
+      },
+      {
+        "path": "repair-web/src/styles/element-overrides.css",
+        "sha256": "224572d97ff0c9fc1a00bc6a0be92ae708bf3991b2735adf9fa1658e9081024c"
       }
     ]
   },
   "confirmation": {
     "decision": "accepted",
-    "quote": "V22 功能及联动验收通过",
-    "at": "2026-12-31T22:32:01+08:00",
-    "messageRef": "项目负责人 ChatGPT 对话 2026-12-31T22:32:01+08:00；原消息定位私下留存，SHA-256 f2b4648dba277463d8bf50efa99eb707fcc23847c0e94e3c24e7e0faaeed6ac4"
+    "quote": "点错了（本人纠正上一条二选一误选；另一选项为“刷新后正常，验收通过”。此前原话：“现有新版 UI 全部验收通过”）",
+    "at": "2027-01-02T14:02:32+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T14:02:32+08:00；原消息定位私下留存，SHA-256 369388254a075745fd9d2fb26b207febd3d702ac4d835c9265f853348478316d"
   },
   "unresolved": []
 }

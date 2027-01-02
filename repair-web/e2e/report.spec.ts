@@ -23,6 +23,32 @@ for (const width of [1440, 768, 390, 320]) {
             mustChangePassword: false,
           })
         if (path === '/api/tickets') return ok({ result: { items: [], total: 0 }, categories: [] })
+        const faq = { id: '19', version: 1, question: '宿舍突然断电怎么办？', categoryId: '10' }
+        if (path === '/api/faqs/search')
+          return ok({
+            items: [faq],
+            total: 1,
+            size: 10,
+            page: 1,
+            matchSource: 'KEYWORD',
+            degraded: false,
+            fallbackReason: null,
+            recommendations: [],
+            recommendationScope: null,
+            feedbackContext: null,
+          })
+        if (path === '/api/faqs/19')
+          return ok({
+            ...faq,
+            answer: '请联系值班维修人员核查。',
+            source: '管理员整理',
+            selfHelpAllowed: true,
+            steps: [],
+            notice: null,
+            reportSuggestion: { categoryId: '10' },
+            feedbackContext: 'fixture-context',
+          })
+        if (path === '/api/faqs/feedback') return ok({ recorded: true })
         if (path === '/api/notifications/feed') return route.fulfill({ status: 404, json: { code: 40401 } })
         if (path === '/api/notifications') return ok({ items: [], unread: 0 })
         if (path === '/api/reports/form-options')
@@ -86,9 +112,13 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(page).toHaveURL(/\/user\/home$/)
     await expect(page.getByRole('heading', { name: /陈同学/ })).toBeVisible()
     await shot('home')
+    await page.getByRole('button', { name: '打开维修小助手' }).click()
+    await expect(page.getByRole('dialog', { name: '维修小助手' })).toBeVisible()
+    await shot('ai')
+    await page.getByRole('button', { name: '收起维修小助手' }).click()
+    await expect(page).toHaveURL(/\/user\/home$/)
     for (const [label, path] of [
       ['我的工单', 'orders'],
-      ['AI 故障诊断', 'ai'],
       ['消息中心', 'messages'],
       ['自助排查', 'help'],
     ]) {

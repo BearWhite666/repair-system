@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
         >
       </div>
       <nav
-        class="mt-6 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto"
+        class="mt-6 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         :class="expanded ? 'px-4' : 'px-1 md:px-3'"
         :aria-label="workerWorkspace ? '维修导航' : '管理导航'"
       >

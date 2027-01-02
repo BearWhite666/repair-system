@@ -96,12 +96,15 @@ const importRoute = '/admin/users/import#import-history'
 
 <template>
   <div ref="root" class="notice-list-state">
-    <p v-if="error" role="alert" class="notice-error">
+    <p v-if="error && rows.length" role="alert" class="notice-error">
       {{ error }} <el-button text @click="emit('retry')">重试</el-button>
     </p>
     <div v-if="!rows.length" class="notice-empty">
       <p v-if="busy" role="status" class="text-ink-secondary">正在读取…</p>
-      <AdminEmptyState v-else-if="!error" icon="ph:bell" :title="emptyTitle" />
+      <AdminEmptyState v-else-if="error" error icon="ph:cloud-slash" :title="error">
+        <el-button round @click="emit('retry')">重试</el-button>
+      </AdminEmptyState>
+      <AdminEmptyState v-else icon="ph:bell" :title="emptyTitle" />
     </div>
     <ul v-else class="notice-list" aria-label="通知列表" tabindex="0">
       <li

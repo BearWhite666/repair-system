@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import { Icon } from '@iconify/vue'
 import { ElMessage } from 'element-plus'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
@@ -122,9 +123,9 @@ onBeforeUnmount(() => {
         </dl>
       </div>
       <p v-if="loading" role="status" class="text-body-sm text-ink-caption">正在读取超时策略…</p>
-      <p v-else-if="loadError" role="alert" class="text-body-sm text-danger-fg">
-        {{ loadError }} <el-button link type="primary" @click="load">重试</el-button>
-      </p>
+      <AdminEmptyState v-else-if="loadError" error icon="ph:cloud-slash" :title="loadError">
+        <el-button round @click="load">重试</el-button>
+      </AdminEmptyState>
       <template v-else-if="policy">
         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
           <label for="sla-auto-reassign" class="cursor-pointer text-title-sm font-semibold text-ink"

@@ -171,6 +171,23 @@ const movementNames = {
   RETURN: '实物退料',
   COMPLETION_USE: '工单领用',
 } as const
+// 同一行内库存与预警线共用刻度，给较大的数值留出右侧余量。
+function stockPosition(item: InventoryItem, value: number) {
+  return (value / Math.max(item.onHand * 1.1, item.lowThreshold * 2, 1)) * 100 + '%'
+}
+
+function changeRatio(row: InventoryMovement) {
+  return row.quantity / Math.max(row.beforeQty, row.afterQty, 1)
+}
+
+function changeLabel(row: InventoryMovement) {
+  return (row.direction === 'IN' ? '+' : '−') + row.quantity + ' ' + row.unit
+}
+
+function fitsBar(row: InventoryMovement) {
+  return changeRatio(row) >= 0.2 && changeLabel(row).length <= 6
+}
+
 const movementChoices = ['RECEIPT', 'MANUAL_OUT', 'ADJUST_IN', 'ADJUST_OUT'] as const
 const journalOpen = ref(false)
 const selected = ref<InventoryItem>()
@@ -429,10 +446,9 @@ onBeforeUnmount(() => {
       </form>
     </template>
     <template #table-status>
-      <div v-if="listError" class="flex flex-wrap items-center gap-2 py-4">
-        <p role="alert" class="text-body-sm text-danger-fg">{{ listError }}</p>
-        <el-button @click="load()">重试</el-button>
-      </div>
+      <AdminEmptyState v-if="listError" error icon="ph:cloud-slash" :title="listError">
+        <el-button round @click="load()">重试</el-button>
+      </AdminEmptyState>
       <p v-else role="status" class="py-4 text-body-sm text-ink-caption">正在读取库存…</p>
     </template>
     <template #table>
@@ -445,8 +461,7 @@ onBeforeUnmount(() => {
           <thead>
             <tr>
               <th scope="col" class="!pl-4">备件</th>
-              <th scope="col">当前库存</th>
-              <th scope="col">库存状态</th>
+              <th scope="col">库存水平</th>
               <th scope="col" class="text-right">操作</th>
             </tr>
           </thead>
@@ -466,13 +481,41 @@ onBeforeUnmount(() => {
                 </div>
               </td>
               <td>
-                <strong class="tabular-nums">{{ item.onHand }} {{ item.unit }}</strong>
-                <small>预警阈值 {{ item.lowThreshold }} {{ item.unit }}</small>
-              </td>
-              <td>
-                <span class="status" :class="{ off: !item.enabled, low: item.enabled && item.lowStock }">
-                  {{ !item.enabled ? '已停用' : item.lowStock ? '低库存' : '正常' }}
-                </span>
+                <div class="flex items-center gap-4">
+                  <strong class="min-w-16 tabular-nums text-title-sm">{{ item.onHand }} {{ item.unit }}</strong>
+                  <el-tooltip
+                    :trigger="['hover', 'focus']"
+                    :content="'预警阈值 ' + item.lowThreshold + ' ' + item.unit"
+                    placement="top"
+                  >
+                    <div
+                      tabindex="0"
+                      role="img"
+                      :aria-label="'预警阈值 ' + item.lowThreshold + ' ' + item.unit"
+                      class="flex min-w-28 max-w-72 flex-1 h-8 items-center rounded-control focus-visible:shadow-focus"
+                    >
+                      <svg class="h-2.5 w-full rounded-full bg-surface-sunken" aria-hidden="true">
+                        <rect
+                          height="100%"
+                          rx="5"
+                          :width="stockPosition(item, item.onHand)"
+                          class="fill-current"
+                          :class="!item.enabled ? 'text-ink-caption' : item.lowStock ? 'text-warning' : 'text-success'"
+                        />
+                        <rect
+                          v-if="item.lowThreshold"
+                          :x="stockPosition(item, item.lowThreshold)"
+                          width="2"
+                          height="100%"
+                          class="fill-current"
+                          :class="item.onHand > item.lowThreshold ? 'text-primary-on' : 'text-ink-caption'"
+                        />
+                      </svg></div
+                  ></el-tooltip>
+                  <span class="status min-w-16" :class="{ off: !item.enabled, low: item.enabled && item.lowStock }">
+                    {{ !item.enabled ? '已停用' : item.lowStock ? '低库存' : '正常' }}
+                  </span>
+                </div>
               </td>
               <td>
                 <div class="row-tools">
@@ -512,30 +555,63 @@ onBeforeUnmount(() => {
         </div>
         <AdminEmptyState v-else-if="!journal.length" icon="ph:list" title="暂无库存流水" />
         <ol v-else class="space-y-3">
-          <li v-for="row in journal" :key="row.id" class="space-y-3 rounded-control border border-line p-4">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <h3 class="text-body-sm font-semibold text-ink-secondary">{{ movementNames[row.type] }}</h3>
+          <li
+            v-for="row in journal"
+            :key="row.id"
+            class="journal-card space-y-3 rounded-group border border-line bg-surface p-4 shadow-card transition-all duration-medium hover:border-primary-subtle focus-within:border-primary-subtle hover:shadow-popover focus-within:shadow-popover motion-reduce:transition-none"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <h3 class="text-title-sm font-semibold">{{ movementNames[row.type] }}</h3>
+              <p class="break-words text-body-sm text-ink-caption">
+                <span v-if="row.actorName">{{ row.actorName }} · </span
+                ><time :datetime="row.happenedAt">{{ formatTime(row.happenedAt) }}</time>
+              </p>
+            </div>
+            <div class="tabular-nums">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 text-body text-ink-secondary">
+                <span class="break-words"
+                  >{{ row.type === 'COMPLETION_USE' ? '领用前' : '变动前' }}
+                  <strong class="text-title-sm text-ink">{{ row.beforeQty }} {{ row.unit }}</strong></span
+                >
                 <strong
-                  class="block text-display tabular-nums"
+                  :class="[
+                    row.direction === 'IN' ? 'text-success-fg' : 'text-danger-fg',
+                    { 'sm:sr-only': fitsBar(row) },
+                  ]"
+                  class="break-words"
+                  >{{ changeLabel(row) }}</strong
+                >
+                <span class="break-words"
+                  >{{ row.type === 'COMPLETION_USE' ? '领用后' : '变动后' }}
+                  <strong class="text-title-sm text-ink">{{ row.afterQty }} {{ row.unit }}</strong></span
+                >
+              </div>
+              <svg
+                aria-hidden="true"
+                class="mt-2 h-7 w-full rounded-full"
+                :class="row.direction === 'IN' ? 'bg-success-bg' : 'bg-danger-bg'"
+              >
+                <rect height="100%" class="fill-current text-primary" :width="(1 - changeRatio(row)) * 100 + '%'" />
+                <text
+                  v-if="fitsBar(row)"
+                  :x="(1 - changeRatio(row) / 2) * 100 + '%'"
+                  y="50%"
+                  dominant-baseline="central"
+                  text-anchor="middle"
+                  class="hidden fill-current text-body font-semibold sm:block"
                   :class="row.direction === 'IN' ? 'text-success-fg' : 'text-danger-fg'"
                 >
-                  {{ row.direction === 'IN' ? '+' : '−' }}{{ row.quantity }} {{ row.unit }}
-                </strong>
-              </div>
-              <time :datetime="row.happenedAt" class="text-body-sm text-ink-caption">{{
-                formatTime(row.happenedAt)
-              }}</time>
+                  {{ changeLabel(row) }}
+                </text>
+              </svg>
             </div>
-            <div class="flex flex-wrap items-center gap-2 text-body-sm text-ink-secondary">
-              <span>库存变化</span>
-              <span class="tabular-nums">{{ row.beforeQty }}</span>
-              <Icon icon="ph:arrow-right" aria-hidden="true" />
-              <strong class="tabular-nums text-ink">{{ row.afterQty }} {{ row.unit }}</strong>
-            </div>
-            <div v-if="row.actorName || row.reason || row.originalMovementId" class="space-y-1 text-body-sm">
-              <p v-if="row.actorName" class="break-words text-ink-secondary">操作人：{{ row.actorName }}</p>
-              <p v-if="row.reason" class="break-words text-ink-secondary">原因：{{ row.reason }}</p>
+            <div
+              v-if="row.reason || row.originalMovementId"
+              class="space-y-1 border-t border-line pt-3 text-body-sm text-ink-secondary"
+            >
+              <p v-if="row.reason" class="break-words">
+                <Icon icon="ph:info" class="mr-1 inline" aria-hidden="true" />{{ row.reason }}
+              </p>
               <p v-if="row.originalMovementId" class="text-ink-caption">原出库流水 #{{ row.originalMovementId }}</p>
             </div>
             <div
@@ -549,7 +625,7 @@ onBeforeUnmount(() => {
                 :to="{ name: 'admin-tickets', params: { id: row.ticketId } }"
                 class="mr-auto inline-flex min-h-touch items-center gap-2 rounded-control px-2 text-body-sm text-link no-underline hover:bg-primary-subtle hover:no-underline focus-visible:no-underline focus-visible:shadow-focus"
               >
-                查看工单 {{ row.ticketNo || row.ticketId }}
+                <Icon icon="ph:file-text" aria-hidden="true" />查看工单 {{ row.ticketNo || row.ticketId }}
                 <Icon icon="ph:arrow-right" aria-hidden="true" />
               </RouterLink>
               <el-button
@@ -693,6 +769,11 @@ onBeforeUnmount(() => {
 <style scoped src="./directory.css"></style>
 <style scoped src="./admin-segments.css"></style>
 <style scoped>
+@media (prefers-reduced-motion: no-preference) {
+  .journal-card:is(:hover, :focus-within) {
+    transform: translateY(-3px);
+  }
+}
 .status.low {
   color: var(--bx-color-warning-fg);
 }

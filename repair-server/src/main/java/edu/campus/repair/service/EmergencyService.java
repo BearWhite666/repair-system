@@ -105,7 +105,7 @@ public class EmergencyService {
             }
             incident = db.create(uid, ticket, input.eventKey(), settings.primary(), settings.backup(),
                     settings.supervisor(), time(0), time(settings.routeSeconds()));
-            db.queue(ticket, "HOLD", 0, Timestamp.from(dispatchClock.instant()));
+            db.queue(ticket, "HOLD", 0, new Timestamp(dispatchClock.instant().toEpochMilli()));
             db.log(incident.id(), 0, uid, null, "ROUTING", "REGISTER", "", time(0));
         }
         db.append(uid, key, incident.id(), hash, text, time(0));
@@ -165,7 +165,7 @@ public class EmergencyService {
 
     /** Wake only after commit, never reassign already dispatched work. */
     private void queue(Incident c, String state, int priority) {
-        if (db.queue(c.ticket(), state, priority, Timestamp.from(dispatchClock.instant())) && "READY".equals(state)) {
+        if (db.queue(c.ticket(), state, priority, new Timestamp(dispatchClock.instant().toEpochMilli())) && "READY".equals(state)) {
             events.publishEvent(new DispatchDelivery.CapacityChanged());
         }
     }
@@ -193,7 +193,7 @@ public class EmergencyService {
         Incident c = get(id, false);
         return Map.of("incident", c, "descriptions", db.descriptions(id), "ticket", db.ticket(c.ticket()),
                 "history", db.history(id), "serverTime", time(0),
-                "capacity", db.capacity(Timestamp.from(dispatchClock.instant())));
+                "capacity", db.capacity(new Timestamp(dispatchClock.instant().toEpochMilli())));
     }
 
     /** Read simulated receipts only for authorized duty users. */

@@ -11,6 +11,8 @@ import clipboardText from '@iconify-icons/ph/clipboard-text'
 import check from '@iconify-icons/ph/check'
 import clock from '@iconify-icons/ph/clock'
 import arrowLeft from '@iconify-icons/ph/arrow-left'
+import arrowClockwise from '@iconify-icons/ph/arrow-clockwise'
+import arrowsClockwise from '@iconify-icons/ph/arrows-clockwise'
 import arrowCounterClockwise from '@iconify-icons/ph/arrow-counter-clockwise'
 import bell from '@iconify-icons/ph/bell'
 import question from '@iconify-icons/ph/question'
@@ -56,6 +58,9 @@ import caretUp from '@iconify-icons/ph/caret-up'
 import shield from '@iconify-icons/ph/shield'
 import sparkleFill from '@iconify-icons/ph/sparkle-fill'
 import warning from '@iconify-icons/ph/warning'
+import cloudSlash from '@iconify-icons/ph/cloud-slash'
+import fileText from '@iconify-icons/ph/file-text'
+import folderOpen from '@iconify-icons/ph/folder-open'
 
 /** Register the project's existing Phosphor icons before rendering, including offline sessions. */
 import house from '@iconify-icons/ph/house'
@@ -80,6 +85,8 @@ const icons = {
   check,
   clock,
   'arrow-left': arrowLeft,
+  'arrow-clockwise': arrowClockwise,
+  'arrows-clockwise': arrowsClockwise,
   'arrow-counter-clockwise': arrowCounterClockwise,
   bell: bell,
   question: question,
@@ -124,6 +131,9 @@ const icons = {
   shield,
   'sparkle-fill': sparkleFill,
   warning,
+  'cloud-slash': cloudSlash,
+  'file-text': fileText,
+  'folder-open': folderOpen,
 }
 
 for (const [name, data] of Object.entries(icons)) addIcon('ph:' + name, data)

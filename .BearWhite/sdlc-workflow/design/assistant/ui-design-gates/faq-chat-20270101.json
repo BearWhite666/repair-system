@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "feature": "assistant",
+  "task": "faq-chat-20270101",
+  "scope": "FAQ优先与两轮补全聊天浮窗重构",
+  "startedAt": "2027-01-01T14:43:54.683Z",
+  "status": "implemented",
+  "sources": {
+    "repair-web/src/views/user/RepairAssistant.vue": "808f451f5ff71d0832ba4ee8b9545b7bd71b74e997a5c5890d3ec6bf42e2be1e",
+    "repair-web/src/api/assistant.ts": "e8b99a7c33d5efc35a3c598040f2edac0df60f9e1dbc6d2469ad4671bb922991",
+    "repair-web/src/utils/faqReportDraft.ts": "b13014d9d5c30adafeb4450d52e50a04b0cb46ffb72be0ba4c4a6a51e71c3c4f",
+    "repair-web/src/views/user/ReportView.vue": "3946a17bb3290142dbaf3df6c5f9c6e9c5ef0ab2e9b1464aa9d3d65c5ae07931",
+    "repair-server/src/main/java/edu/campus/repair/service/AssistantService.java": "5b7c640ace05bd8ce583e75563c72b221e416a69cf7452f8ff2174bdb481efb0",
+    "repair-server/src/main/java/edu/campus/repair/common/dto/AssistantModels.java": "894409d4b8081b8cdfedc7b955df4cda7d14b61f5d1798d115d31f7c75d85ad4",
+    "repair-server/src/main/java/edu/campus/repair/service/AssistantAgentClient.java": "fb297f6ef7018983fa18a923a93081fb5ace493e52a6a74040d4b718b42d8951",
+    "repair-server/src/main/java/edu/campus/repair/controller/AssistantController.java": "034941eb9d36d61f3ac9b3b7ab68f840e9a427cb18f1a4c2c585d4f3d53d01de",
+    "repair-ai/repair_ai/service/agent/assistant.py": "3d7c5721f04e7bbedb1a3fb786ceb21e914210af3ce0fca3c0430fd4f4e7ae8d",
+    "repair-ai/repair_ai/controller/internal.py": "8fa2dfab525c3703041f7a1c4983e7bf52ef0189a787ccde4b804011c64aff56"
+  },
+  "previousImages": {
+    ".BearWhite/sdlc-workflow/design/assistant/mockups/repair-pet.gif": "2c5fbbc1c0ce3f0fbc460026e6a64210b6918524ebfb8a9b6dd93ef81541a269",
+    ".BearWhite/sdlc-workflow/design/assistant/mockups/v23-assistant-layout.svg": "0bf5ef19f064133ce9aad05512e9bd97692eba218ce0c24609480d226da180a1"
+  },
+  "proposedAt": "2027-01-01T14:50:24.522Z",
+  "designHash": "069de6809d47f9f04b51ff026bd89343fe71855f40a3f3cfb5ac6b35222125d0",
+  "images": [
+    {
+      "path": ".BearWhite/sdlc-workflow/design/assistant/mockups/faq-chat-proposal-20270101-r2.png",
+      "sha256": "93ea014deb547da40a69fa5ce8b30085400fef15d37bd2866f37952d10c80a49"
+    }
+  ],
+  "approval": {
+    "at": "2027-01-01T22:53:22+08:00",
+    "reference": "项目负责人 ChatGPT 对话 2027-01-01T22:53:22+08:00；原消息定位私下留存，SHA-256 cdfd37f7a8a06d15da3b6148d68a3987ac81fcf53c53319343507eccba17728e",
+    "quote": "确认本轮布局并开始实施"
+  },
+  "implementedAt": "2027-01-01T15:07:30.327Z"
+}

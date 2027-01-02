@@ -1,6 +1,7 @@
 package edu.campus.repair.common.dto;
 
 import edu.campus.repair.common.dto.KnowledgeModels.SafeStep;
+import edu.campus.repair.common.dto.ReportModels.Choice;
 import java.util.List;
 
 /** 诊断助手公开与内部只读契约。 */
@@ -13,26 +14,60 @@ public final class AssistantModels {
             Boolean requestReport) { }
 
     /** 只生成前端可编辑的报修建议，不写入工单。 */
-    public record Draft(String title, String description, String categoryId, String priority) { }
+    public record Draft(String title, String description, String categoryId, String priority, String buildingCode,
+            String room, boolean createdByAgent) { }
+
+    /** Agent 可读取真实楼栋名称及当轮目录引用。 */
+    public record LocationOption(String ref, String label) { }
+
+    /** 限时草稿工具参数；没有任何实际工单、附件或提交字段。 */
+    public record DraftInput(String title, String description, String categoryId, String locationRef,
+            String priority, String room) { }
+
+    /** 工具回执仅含草稿字段及当轮楼栋引用及房间。 */
+    public record DraftReceipt(String title, String description, String categoryId, String locationRef,
+            String priority, String room, boolean createdByAgent) { }
+
+    /** 与原报修单同一启用目录提供当前可选择分类和实际启用楼栋目录。 */
+    public record ReportOptions(List<Choice> categories, List<LocationOption> locations, DraftReceipt previousDraft) { }
 
     /** 独立诊断结果；步骤只能来自实时公开知识。 */
     public record TurnResult(String sessionId, String status, String question, List<String> causes,
-            List<SafeStep> steps, Draft draft, String source, String notice, String traceId) { }
+            List<SafeStep> steps, Draft draft, String source, String notice, String traceId, FaqGuidance faqGuidance,
+            String reply, int followupCount, boolean canAsk) { }
+
+    /** 当前权威 FAQ 的正文原文，不由模型生成。 */
+    public record FaqGuidance(String faqId, int version, String question, String answer) { }
 
     /** 发送给内网推理服务的脱敏历史。 */
     public record History(String role, String content) { }
 
-    /** 权威已公开动作的只读快照。 */
-    public record Action(String id, int version, String text) { }
+    /** 只读回调返回的当前发布 FAQ，正文为管理员批准的原文。 */
+    public record Knowledge(String faqId, int version, String question, String answer, String categoryId) { }
 
-    /** 权威候选 FAQ。 */
-    public record Knowledge(String faqId, String question, List<Action> actions) { }
+    /** 只读检索的唯一模型可控参数。 */
+    public record FaqSearchRequest(String query) { }
 
-    /** 只包含推断必要的有限字段，不含认证或报修人标识。 */
-    public record AgentRequest(String description, List<History> history, List<String> images,
-            List<Knowledge> knowledge) { }
+    /** 内网推理契约，回调端口和短期能力仅交给 Python 服务层，不进入模型消息。 */
+    public record AgentRequest(String description, List<History> history, List<String> images, int followupCount,
+            int callbackPort, String callbackGrant, boolean locationKnown) {
+        /** 避免调试字符串泄露正文、图片或短期能力。 */
+        @Override
+        public String toString() {
+            return "AgentRequest[redacted]";
+        }
+    }
 
-    /** 模型输出是待核验的候选，不是可直接信任的业务结论。 */
+    /** 推理结果为待核验的结构化建议，FAQ 版本极短时变化亦不得返回旧正文。 */
     public record AgentResult(String status, String question, List<String> causes, List<String> actionIds,
-            String title, String description, Double confidence, String source, String notice) { }
+            String title, String description, Double confidence, String source, String notice, String faqId,
+            Integer faqVersion, String reply, Integer followupCount, Boolean canAsk, Boolean draftCreated) {
+        /** 兼容不携带草稿回执标记的旧内部夹具；服务端仍只信任真实工具回调。 */
+        public AgentResult(String status, String question, List<String> causes, List<String> actionIds,
+                String title, String description, Double confidence, String source, String notice, String faqId,
+                Integer faqVersion, String reply, Integer followupCount, Boolean canAsk) {
+            this(status, question, causes, actionIds, title, description, confidence, source, notice, faqId,
+                    faqVersion, reply, followupCount, canAsk, false);
+        }
+    }
 }

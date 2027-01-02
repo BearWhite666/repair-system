@@ -67,6 +67,11 @@ class LocalDemoSeedRunnerTest {
         var knowledge = plans.stream().filter(rule -> rule.version() == 22).findFirst().orElseThrow();
         assertThat(knowledge.action()).isEqualTo("skip");
         assertThat(knowledge.reason()).isNotBlank();
+        for (int version : new int[] {23, 24, 25}) {
+            var rule = plans.stream().filter(item -> item.version() == version).findFirst().orElseThrow();
+            assertThat(rule.action()).isEqualTo("skip");
+            assertThat(rule.reason()).isNotBlank();
+        }
     }
 
     @TempDir Path temp;

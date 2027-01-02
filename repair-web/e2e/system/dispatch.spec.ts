@@ -58,9 +58,11 @@ async function requestAndApprove(worker: Page, admin: Page, id: string, type: Re
   expect(request).toMatchObject({ type, status: 'PENDING_APPROVAL' })
   const path = '/admin/task-requests/' + request.id
   await admin.goto('/admin/dispatch?view=approval&request=' + request.id + '&ticket=' + id)
-  await expect(admin.getByText(transfer ? '申请类型：转派' : '申请类型：协办')).toBeVisible()
+  await expect(admin.getByRole('heading', { name: new RegExp(transfer ? '转派申请' : '协办申请') })).toBeVisible()
+  await expect(admin.getByText(transfer ? '拟接手' : '拟协办', { exact: true })).toBeVisible()
   await admin.getByRole('button', { name: '通过', exact: true }).click()
   const approval = admin.getByRole('dialog', { name: '通过调度申请' })
+  await expect(approval).toContainText(transfer ? '通过后更换负责人' : '通过后加入协办')
   await action(admin, 'POST', path + '/decision', () => approval.getByRole('button', { name: '确认' }).click())
   const assignment = await read<{ request: RequestRow }>(admin, path)
   expect(assignment.request.status).toBe('APPROVED')

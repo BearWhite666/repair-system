@@ -45,6 +45,7 @@ const commands = {
   ],
   'frontend-e2e': [
     install,
+    rule('Install locked offline Agent dependencies', 'python -m pip install -r requirements-linux-py312.lock\npython -m pip check', 'repair-ai'),
     rule('Build backend', 'mvn -B -DskipTests package', 'repair-server'),
     rule('Install Playwright browser', 'npx playwright install --with-deps chromium', 'repair-web'),
     rule('Prepare isolated services', 'bash scripts/ci-isolation.sh system'),
@@ -138,6 +139,15 @@ export function checkUiCi(workflow) {
     require(setup.length === 1 && setup[0].uses === 'actions/setup-node@v4' &&
       equal(setup[0].with, {'node-version':'22',cache:'npm','cache-dependency-path':'repair-web/package-lock.json'})
       && job.steps.indexOf(setup[0]) < beforeInstall, name + ': Node/npm prerequisite changed')
+    if (name === 'frontend-e2e') {
+      const py = job.steps.filter(step => step?.name === 'Set up Python 3.12 for offline Agent')
+      const dependencies = job.steps.findIndex(step => step?.name === 'Install locked offline Agent dependencies')
+      require(py.length === 1 && py[0].uses === 'actions/setup-python@v5' &&
+        equal(py[0].with, {'python-version':'3.12',cache:'pip','cache-dependency-path':'repair-ai/requirements-linux-py312.lock'}) &&
+        job.steps.indexOf(py[0]) < dependencies, name + ': offline Agent Python prerequisite changed')
+      for (const step of py) for (const key of ['if','continue-on-error','shell','env','timeout-minutes','run','working-directory'])
+        require(!own(step,key), name + ' / ' + step.name + ': unexpected prerequisite override ' + key)
+    }
     for (const step of [...checkout, ...setup]) {
       for (const key of ['if','continue-on-error','shell','env','timeout-minutes','run','working-directory']) {
         require(!own(step, key), name + ' / ' + step.name + ': unexpected prerequisite override ' + key)

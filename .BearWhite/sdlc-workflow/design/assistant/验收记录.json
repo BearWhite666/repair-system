@@ -3,27 +3,17 @@
   "feature": "assistant",
   "scope": [
     {
-      "page": "报修人·AI故障诊断助手及创建工单页",
+      "page": "报修人·维修小助手／提交报修",
       "role": "REPORTER",
-      "action": "AI生成可编辑报修草稿及原报修页面联动，用户最终核对确认提交；三项功能及联动整体验收"
-    },
-    {
-      "page": "帮助中心",
-      "role": "REPORTER",
-      "action": "搜索 FAQ，检查发布、停用和版本回滚后的公开可见性"
-    },
-    {
-      "page": "报修页面",
-      "role": "REPORTER",
-      "action": "未解决进入可编辑报修草稿且不自动建单；原报修页面联动正常"
+      "action": "聊天式FAQ帮助、补充信息、草稿工具和原报修页面联动整体体验（本人整体确认，未提供逐项操作明细）"
     }
   ],
   "experience": {
-    "version": "V25-integrated-010a4953891a-20270101",
+    "version": "本地 V25 投递恢复版 2027-01-02 13:49，前端当前源码热更新；13:55 本人明确现有新版 UI 全部验收通过；14:02 纠正图标复核误选，确认刷新后体验正常。当前记录只代表界面整体体验，不代替独立业务测试或部署授权。",
     "sources": [
       {
         "path": "docs/ui-assets.md",
-        "sha256": "f874e1646308a47883018ef11a332e891d9b61b98def9d4c82aedacf98587716"
+        "sha256": "07fbc1543bfc1a77cb718d25c74882f7501c142728aaf395f5c5a52fa61adaba"
       },
       {
         "path": "repair-ai/repair_ai/app.py",
@@ -39,19 +29,27 @@
       },
       {
         "path": "repair-ai/repair_ai/service/agent/assistant.py",
-        "sha256": "569c662224be6e1c2de67eb7643092ce32eefcf0a94ccc75f1f3b3313f3be7ba"
+        "sha256": "fc03ef33f086fa45df6a9b3fa1d4a2e39812535c75643a5abc548f3639294b08"
       },
       {
         "path": "repair-ai/repair_ai/service/agent/llm/__init__.py",
-        "sha256": "aec74c102f836b3310c9688020bb5153500238f3a68ab08df944f568664b53d3"
+        "sha256": "0a1db6813d06db0b94e678c02568f4176b914ef76184371d8b442629a82e81ce"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/common/dto/AssistantModels.java",
-        "sha256": "6fb9c8f790e6e524310b792174c0e5a98eb8e67c009dc79f08e93ea549fcf2cd"
+        "sha256": "d796016d70a996fee223a4bc734fba163cdb94a134c1862e6750dfb46e305520"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/controller/AssistantController.java",
-        "sha256": "034941eb9d36d61f3ac9b3b7ab68f840e9a427cb18f1a4c2c585d4f3d53d01de"
+        "sha256": "3ddccbe542ae3f6523b60aa89f28b69f38d83ab3db1b7146961f9c1ceb5a2cef"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/config/SecurityConfig.java",
+        "sha256": "908619bdcf50e647b912685bd3382cf63fa414bd4ff5229e0a9dff9df6ac71fc"
+      },
+      {
+        "path": "repair-server/src/main/java/edu/campus/repair/service/PublishedKnowledgeReader.java",
+        "sha256": "21f6f90bb1f7157d8ed0bd7e7fb1cce1765d6b0ded62f02802f0384b649ea839"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/AssistantAgentClient.java",
@@ -59,7 +57,7 @@
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/service/AssistantService.java",
-        "sha256": "2a811a08c0d5f73be081f0a4922ebba20352cd7bde9385735144fe0b03ca2175"
+        "sha256": "8d8cb8458c46df43b05b24ff7afdbfcb68ebd1fb233b4293a869500a2b7ca2a8"
       },
       {
         "path": "repair-server/src/main/java/edu/campus/repair/util/AssistantImage.java",
@@ -67,11 +65,11 @@
       },
       {
         "path": "repair-web/src/api/assistant.ts",
-        "sha256": "f6846be910b0b91eb71e8894a9b3308a13ff71bd5d1d439ef250b3698b34216a"
+        "sha256": "e6a1d35ba306b1c983742a7c41d4a8d707ed9d8538239a8c9cd1631bc8246ff5"
       },
       {
         "path": "repair-web/src/router/index.ts",
-        "sha256": "3bb3a67dca63a4b4a353d3b2c5b0a24aad8d795dff4b3e6d5571515c1c4b6f84"
+        "sha256": "cdbff9af5cd9615fbc2d3e139e69699b1dd2bf36aa0ce72d94833797c8485b32"
       },
       {
         "path": "repair-web/src/utils/assistantImage.ts",
@@ -79,59 +77,52 @@
       },
       {
         "path": "repair-web/src/utils/faqReportDraft.ts",
-        "sha256": "b142fd776fdab3ceeb1beb590f38a1e9a69751838c8d2a6c4bcc3c6f740cc447"
+        "sha256": "610de659eacad9accf8a6a0533b7ec55c8121394cec39e7b0857d130ab4a8d8d"
       },
       {
-        "path": "repair-web/src/views/user/AssistantView.vue",
-        "sha256": "d012e8cf6d89e3a5df45228a45ca1e474dde6bc7cd0933dcce8fe6f4e9c628c3"
+        "path": "repair-web/src/views/user/UserLayout.vue",
+        "sha256": "d8694688eaa7d27ab8b720c6f40272c33ce75dfb254e31e5cc30f06de6626748"
+      },
+      {
+        "path": "repair-web/src/views/user/UserHomeView.vue",
+        "sha256": "eaee86d07093e3271d49dad91424517fe78632bf78d6bfefac10053d1d9a9f73"
+      },
+      {
+        "path": "repair-web/src/assets/repair-pet.svg",
+        "sha256": "c486a7fc8a40909b80c3167475ac56fb7723b7338a57680f0d6b33dc8f9efec0"
+      },
+      {
+        "path": "repair-web/src/views/user/RepairAssistant.vue",
+        "sha256": "a3bb2cf7177cd966be113f6404f1591bcd88d8f36d90087e377807ff64433c6c"
       },
       {
         "path": "repair-web/src/views/user/ReportView.vue",
-        "sha256": "13bc42d5d3f677da97976d7ad03bfd32abfebd12897b132519a8484a4ece91c3"
+        "sha256": "468d0d78d64e2f9fa865dcc737a1206d283a07bcf1c8dcac7272ae3ddf4c3a27"
+      },
+      {
+        "path": "repair-web/src/views/user/AssistantView.vue",
+        "sha256": null,
+        "removed": true
+      },
+      {
+        "path": "repair-web/src/icons.ts",
+        "sha256": "6b5f5dd7cd815236f5f2ee8e73769e078d916fbe38e218ff342a520fd2130b2b"
+      },
+      {
+        "path": ".BearWhite/sdlc-workflow/ui/design.md",
+        "sha256": "ad552cde343647d0887a313dd16760c8b92344a3ab5d1b9bc008c51f102a913f"
+      },
+      {
+        "path": "repair-web/src/styles/element-overrides.css",
+        "sha256": "224572d97ff0c9fc1a00bc6a0be92ae708bf3991b2735adf9fa1658e9081024c"
       }
     ]
   },
   "confirmation": {
     "decision": "accepted",
-    "quote": "三项功能及联动验收通过",
-    "at": "2027-01-01T00:57:24+08:00",
-    "messageRef": "项目负责人 ChatGPT 对话 2027-01-01T00:57:24+08:00；原消息定位私下留存，SHA-256 478e07328c437ac80a4f7619137f8f58d31f73cd08e2e8f833add3f4b10be819",
-    "questionSha256": "b7c39320fcaa9fd9151adfcd6e5699703dba41121e1477ea5f638f3f58a74d77",
-    "scopeDescription": "针对整合版实际体验的三项功能与联动：AI生成可编辑草稿、维修工考核统计及CSV导出、数据看板筛选及CSV/Excel导出。为整体确认，不声称用户逐项操作或全部自动业务测试通过。"
+    "quote": "点错了（本人纠正上一条二选一误选；另一选项为“刷新后正常，验收通过”。此前原话：“现有新版 UI 全部验收通过”）",
+    "at": "2027-01-02T14:02:32+08:00",
+    "messageRef": "项目负责人 ChatGPT 对话 2027-01-02T14:02:32+08:00；原消息定位私下留存，SHA-256 369388254a075745fd9d2fb26b207febd3d702ac4d835c9265f853348478316d"
   },
-  "unresolved": [],
-  "supersedes": [
-    {
-      "feature": "faq",
-      "receiptSha256": "532b72e217e4e5f879b66c7f833ba91f4c06fd65de2ef16801cbf26fa5393083",
-      "sources": [
-        "docs/ui-assets.md",
-        "repair-web/src/router/index.ts",
-        "repair-web/src/utils/faqReportDraft.ts",
-        "repair-web/src/views/user/ReportView.vue"
-      ]
-    }
-  ],
-  "supplementaryConfirmations": [
-    {
-      "decision": "accepted",
-      "at": "2027-01-01T00:58:05+08:00",
-      "quote": "确认上述既有功能仍正常",
-      "messageRef": "项目负责人 ChatGPT 对话 2027-01-01T00:58:05+08:00；原消息定位私下留存，SHA-256 ff5b2dd12aa16262e24da98d72fea8f4f82da1fc254e209adef240eeccd01d33",
-      "questionSha256": "7ea3ab5a3a7c95e7f3ea3745fec9cce96e41c6d4a503ee057568d0ae8a410a43",
-      "scopeDescription": "项目负责人实际整体确认登录与侧栏导航、用户管理/故障分类、报修与维修任务、派单/险情/通知、评价及低分回访、库存、操作审计、知识库与FAQ仍正常。本条仅续接整合版变化的共享源；原历史 scope 文本逐字保留用于精确追溯，不宣称旧历史动作、台账或逐项图标核验证据今日再次发生。",
-      "scope": [
-        {
-          "page": "帮助中心",
-          "role": "REPORTER",
-          "action": "搜索 FAQ，检查发布、停用和版本回滚后的公开可见性"
-        },
-        {
-          "page": "报修页面",
-          "role": "REPORTER",
-          "action": "未解决进入可编辑报修草稿且不自动建单；原报修页面联动正常"
-        }
-      ]
-    }
-  ]
+  "unresolved": []
 }

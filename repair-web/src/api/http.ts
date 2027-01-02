@@ -61,14 +61,21 @@ http.interceptors.response.use(
     if (code === 40302 && !window.location.pathname.startsWith('/change-password')) {
       window.location.assign('/change-password')
     }
-    const message = raw ? raw.replace(/^[A-Z0-9_]+:\s*/, '') : '网络异常，请稍后重试'
+    const traceId =
+      normalizedTraceId(responseData?.traceId) ?? normalizedTraceId(error.response?.headers?.['x-request-id'])
+    const backendUnavailable = status == null || (status >= 500 && typeof code !== 'number' && !raw && !traceId)
+    const message = backendUnavailable
+      ? '服务暂不可用'
+      : raw
+        ? raw.replace(/^[A-Z0-9_]+:\s*/, '')
+        : '网络异常，请稍后重试'
     const rejected = new Error(message) as ApiError
     rejected.status = status
     rejected.code = code
-    rejected.reason = raw?.match(/^([A-Z0-9_]+):/)?.[1]
-    rejected.traceId =
-      normalizedTraceId(responseData?.traceId) ?? normalizedTraceId(error.response?.headers?.['x-request-id'])
-    if (status != null && status >= 500) showServerError(rejected, rejected.traceId)
+    rejected.reason = backendUnavailable ? 'BACKEND_UNAVAILABLE' : raw?.match(/^([A-Z0-9_]+):/)?.[1]
+    rejected.traceId = traceId
+    // 网关或网络不可达由实际页面的空态处理，不再额外生成无效的全局诊断框。
+    if (!backendUnavailable && status != null && status >= 500) showServerError(rejected, rejected.traceId)
     return Promise.reject(rejected)
   },
 )

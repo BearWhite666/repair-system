@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import phone from '@iconify-icons/ph/phone'
+import cube from '@iconify-icons/ph/cube'
 import { Icon } from '@iconify/vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
@@ -339,10 +341,11 @@ onBeforeUnmount(() => {
     @page-size-change="paginate({ size: String(size), page: undefined })"
     @page-change="paginate({ page: String($event) })"
   >
-    <template #segments>
-      <div class="mb-2 flex justify-end">
-        <el-button @click="followupsOpen = true">低分回访</el-button>
-      </div>
+    <template #actions
+      ><el-button type="primary" @click="followupsOpen = true"
+        ><Icon :icon="phone" aria-hidden="true" />低分回访</el-button
+      ></template
+    ><template #segments>
       <div class="segments task-directory-tabs" role="group" aria-label="工单目录分类">
         <button
           v-for="tab in tabs"
@@ -380,9 +383,9 @@ onBeforeUnmount(() => {
     </template>
     <template #table-status>
       <p v-if="loading" class="p-6 text-center text-ink-caption" role="status">正在读取工单…</p>
-      <p v-else class="p-6 text-center text-ink-secondary" role="alert">
-        {{ error }} <el-button link type="primary" @click="loadDirectory">重试</el-button>
-      </p>
+      <AdminEmptyState v-else error icon="ph:cloud-slash" :title="error" class="p-4">
+        <el-button round @click="loadDirectory">重试</el-button>
+      </AdminEmptyState>
     </template>
     <template #table>
       <div ref="table">
@@ -400,15 +403,20 @@ onBeforeUnmount(() => {
           </thead>
           <tbody>
             <tr v-for="row in rows" :key="row.id" :class="{ 'bg-row-selected': id === row.id }">
-              <td class="!pl-4">
-                <strong class="font-semibold">{{ titleOf(row) }}</strong><small>{{ row.ticketNo }}</small>
+              <td class="!pl-4 !py-3">
+                <strong class="block text-title-sm font-bold text-ink">{{ titleOf(row) }}</strong><small
+                  class="mt-1 tabular-nums"
+                  >{{ row.ticketNo }}</small
+                >
               </td>
               <td class="task-directory-detail">{{ row.building }} · {{ row.room }}</td>
               <td class="task-directory-detail">{{ row.categoryName }}</td>
               <td class="task-directory-wide">{{ row.assigneeName || '未分配' }}</td>
               <td>
-                <div class="flex flex-wrap gap-1">
-                  <el-tag round :type="tagType(row.status)">{{ labels[row.status] || row.status }}</el-tag>
+                <div class="flex flex-wrap gap-2">
+                  <el-tag class="ticket-state" round :type="tagType(row.status)">{{
+                    labels[row.status] || row.status
+                  }}</el-tag>
                   <el-tag v-if="row.rework" round type="warning">曾返工</el-tag>
                   <el-tag v-if="row.overdue" round type="danger">已超时</el-tag>
                 </div>
@@ -417,7 +425,7 @@ onBeforeUnmount(() => {
                 <time :datetime="row.createdAt">{{ formatTime(row.createdAt) }}</time>
               </td>
               <td>
-                <div class="row-tools">
+                <div class="row-tools !bg-primary-subtle !text-link">
                   <button type="button" :data-catalog-ticket="row.id" @click="openDetail(row.id)">
                     <Icon icon="ph:eye" aria-hidden="true" />查看详情
                   </button>
@@ -434,10 +442,17 @@ onBeforeUnmount(() => {
     <el-dialog
       v-model="followupsOpen"
       title="低分回访"
-      width="min(640px, 92vw)"
+      width="min(52rem, 94vw)"
+      align-center
+      class="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       destroy-on-close
       :close-on-click-modal="false"
     >
+      <template #header="{ titleId }"
+        ><h2 :id="titleId" class="flex items-center gap-3 text-display font-bold">
+          <Icon :icon="phone" class="text-primary" aria-hidden="true" />低分回访
+        </h2></template
+      >
       <AdminReviewFollowups @open-ticket="openFollowupTicket" />
     </el-dialog>
     <el-drawer
@@ -445,30 +460,48 @@ onBeforeUnmount(() => {
       append-to-body
       destroy-on-close
       direction="rtl"
-      size="min(100%, 40rem)"
+      size="min(100%, 44rem)"
+      header-class="!mb-0 !px-6 !pt-4 !text-ink"
+      body-class="!px-6 !pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       title="工单详情"
       @update:model-value="!$event && closeDetail()"
       @closed="restoreFocus"
       @opened="focusDispatchEntry"
     >
+      <template #header="{ titleId }"><h2 :id="titleId" class="text-title font-bold text-ink">工单详情</h2></template>
       <p v-if="detailLoading" class="py-4 text-ink-caption" role="status">正在读取工单详情…</p>
-      <p v-else-if="detailError" role="alert">
-        {{ detailError }} <el-button link type="primary" @click="loadDetail">重试</el-button>
-      </p>
-      <div v-else-if="detail" class="min-w-0 space-y-5">
+      <AdminEmptyState v-else-if="detailError" error icon="ph:cloud-slash" :title="detailError">
+        <el-button round @click="loadDetail">重试</el-button>
+      </AdminEmptyState>
+      <div v-else-if="detail" class="min-w-0 space-y-4">
         <section aria-labelledby="task-summary-title" class="space-y-4">
           <div class="min-w-0">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <h3 id="task-summary-title" tabindex="-1" class="min-w-0 break-words text-title font-semibold">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 id="task-summary-title" tabindex="-1" class="min-w-0 break-words text-display font-bold">
                 {{ titleOf(detail.ticket) }}
               </h3>
-              <el-tag round :type="tagType(detail.ticket.status)">
-                {{ labels[detail.ticket.status] || detail.ticket.status }}
-              </el-tag>
+              <el-tag class="ticket-state" round :type="tagType(detail.ticket.status)">
+                {{ labels[detail.ticket.status] || detail.ticket.status }} </el-tag><el-tag
+                v-if="detail.ticket.priority === 'HIGH'"
+                round
+                type="danger"
+                >紧急报修</el-tag
+              >
+              <el-tag v-if="detail.rework" round type="warning">返工中</el-tag>
+              <el-tag v-if="detail.overdue" round type="danger">维修超时</el-tag>
             </div>
-            <p class="mt-1 break-all text-body-sm text-ink-caption">{{ detail.ticket.ticketNo }}</p>
+            <p class="mt-1 break-all text-body-sm text-ink-caption">
+              {{ detail.ticket.ticketNo
+              }}<span v-if="detail.ticket.categoryName"> · {{ detail.ticket.categoryName }}</span>
+            </p>
           </div>
-          <div class="grid grid-cols-1 gap-4 rounded-control task-detail-neutral p-4 sm:grid-cols-2">
+          <section class="report-content space-y-2 pt-1" aria-labelledby="task-report-title">
+            <h3 id="task-report-title" class="text-title font-semibold">报修内容</h3>
+            <TicketInformation :detail="detail.ticket" content-only />
+          </section>
+          <div
+            class="grid grid-cols-2 gap-y-3 rounded-control task-detail-neutral py-3 text-body sm:grid-cols-4 sm:divide-x sm:divide-line [&>div]:px-3"
+          >
             <div>
               <p class="text-body-sm text-ink-caption">报修位置</p>
               <p class="mt-1 break-words font-semibold">{{ detail.ticket.building }} · {{ detail.ticket.room }}</p>
@@ -488,11 +521,7 @@ onBeforeUnmount(() => {
               }}</time>
             </div>
           </div>
-          <div v-if="detail.rework || detail.overdue || detail.ticket.priority === 'HIGH'" class="flex flex-wrap gap-2">
-            <el-tag v-if="detail.ticket.priority === 'HIGH'" round type="danger">紧急报修</el-tag>
-            <el-tag v-if="detail.rework" round type="warning">返工中</el-tag>
-            <el-tag v-if="detail.overdue" round type="danger">维修超时</el-tag>
-          </div>
+
           <div v-if="showProgress" class="space-y-2">
             <h4 class="text-title-sm font-semibold">维修进度</h4>
             <TicketRepairProgress :status="detail.ticket.status" />
@@ -541,44 +570,50 @@ onBeforeUnmount(() => {
           </RouterLink>
         </section>
 
-        <section class="space-y-3 border-t border-line pt-4" aria-labelledby="task-report-title">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 id="task-report-title" class="text-title font-semibold">报修内容</h3>
-            <span
-              v-if="detail.ticket.categoryName"
-              class="rounded-control task-detail-neutral px-3 py-1 text-body-sm text-ink-secondary"
-            >
-              {{ detail.ticket.categoryName }}
-            </span>
-          </div>
-          <TicketInformation :detail="detail.ticket" content-only />
-        </section>
-
-        <section
-          v-if="currentCompletion || latestCompletion"
-          class="space-y-4 border-t border-line pt-4"
-          aria-labelledby="task-acceptance-title"
-        >
+        <section v-if="currentCompletion || latestCompletion" class="space-y-3" aria-labelledby="task-acceptance-title">
           <h3 id="task-acceptance-title" class="text-title font-semibold">
-            {{ currentCompletion ? '维修结果与评价' : '上次完工记录' }}
+            {{ currentCompletion ? '维修结果' : '上次完工记录' }}
           </h3>
-          <div
-            v-if="latestCompletion && hasCompletionEvidence"
-            class="space-y-3 rounded-control border border-line p-4"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-title-sm font-semibold">{{ currentCompletion ? '完工结果' : '历史完工结果' }}</h4>
-              <time class="text-body-sm text-ink-caption" :datetime="latestCompletion.createdAt">{{
-                formatTime(latestCompletion.createdAt)
-              }}</time>
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <Icon icon="ph:check" class="h-6 w-6 rounded-full bg-success p-1 text-primary-on" aria-hidden="true" />
+              <h4 class="rounded-pill bg-success-bg px-3 py-1 text-body font-semibold text-success-fg">
+                {{ currentCompletion ? '已完工' : '历史完工结果' }}
+              </h4>
+              <time
+                v-if="latestCompletion"
+                class="text-body text-ink-secondary"
+                :datetime="latestCompletion.createdAt"
+                >{{ formatTime(latestCompletion.createdAt) }}</time
+              >
+              <span
+                v-if="latestCompletion?.actorName && latestCompletion.actorName !== detail.ticket.assigneeName"
+                class="text-body-sm text-ink-secondary"
+                >维修工 · {{ latestCompletion.actorName }}</span
+              >
             </div>
-            <p v-if="latestCompletion.actorName" class="text-body-sm text-ink-secondary">
-              维修工：{{ latestCompletion.actorName }}
-            </p>
-            <p v-if="latestCompletion.repairEvidence?.note" class="whitespace-pre-wrap break-words">
-              {{ latestCompletion.repairEvidence.note }}
-            </p>
-            <div v-if="latestCompletion.repairEvidence?.photographs.length" class="space-y-2">
+            <div
+              v-if="latestCompletion?.materials?.length"
+              class="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-control border border-line bg-primary-subtle px-4 py-3"
+            >
+              <h5 class="font-semibold">实际领用备件</h5>
+              <ul aria-label="实际领用备件" class="min-w-0 flex-1 basis-48 space-y-2 border-l border-line pl-4">
+                <li v-for="(material, index) in latestCompletion.materials" :key="index" class="flex items-start gap-2">
+                  <Icon :icon="cube" class="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  <span class="min-w-0 break-words"
+                    >{{ [material.name, material.spec].filter(Boolean).join(' · ') }}
+                    <span class="inline-block whitespace-nowrap font-medium tabular-nums"
+                      >× {{ material.quantity }} {{ material.unit }}</span
+                    ></span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div v-if="latestCompletion?.repairEvidence?.note" class="flex gap-4 text-body">
+              <h5 class="shrink-0 font-medium text-ink-secondary">处理说明</h5>
+              <p class="min-w-0 whitespace-pre-wrap break-words">{{ latestCompletion.repairEvidence.note }}</p>
+            </div>
+            <div v-if="latestCompletion?.repairEvidence?.photographs.length" class="space-y-2">
               <h5 class="font-semibold">完工照片</h5>
               <div class="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
                 <PrivateTicketImage
@@ -588,32 +623,12 @@ onBeforeUnmount(() => {
                 />
               </div>
             </div>
-            <div v-if="latestCompletion.materials?.length" class="space-y-2">
-              <h5 class="font-semibold">实际领用备件</h5>
-              <ul
-                aria-label="实际领用备件"
-                class="divide-y divide-line rounded-control task-detail-neutral px-3 text-body"
-              >
-                <li
-                  v-for="(material, index) in latestCompletion.materials"
-                  :key="index"
-                  class="flex flex-wrap justify-between gap-2 py-2"
-                >
-                  <span class="break-words">{{ [material.name, material.spec].filter(Boolean).join(' · ') }}</span>
-                  <strong class="tabular-nums">{{ material.quantity }} {{ material.unit }}</strong>
-                </li>
-              </ul>
-            </div>
           </div>
-          <p v-else-if="latestCompletion" class="flex flex-wrap items-baseline gap-x-2 text-body-sm text-ink-secondary">
-            <span class="font-semibold text-ink">{{ currentCompletion ? '维修完成' : '上次维修完成' }}</span>
-            <time :datetime="latestCompletion.createdAt">{{ formatTime(latestCompletion.createdAt) }}</time>
-            <span v-if="latestCompletion.actorName && latestCompletion.actorName !== detail.ticket.assigneeName">
-              · {{ latestCompletion.actorName }}
-            </span>
-          </p>
-          <div v-if="currentCompletion" class="space-y-2 rounded-control task-detail-neutral p-4">
-            <h4 class="text-title-sm font-semibold">验收与评价</h4>
+
+          <details v-if="currentCompletion" class="space-y-2 rounded-control border border-line p-3">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-title-sm font-semibold">
+              验收与评价<Icon icon="ph:caret-down" aria-hidden="true" class="h-5 w-5" />
+            </summary>
             <p v-if="detail.ticket.confirmedAt && detail.ticket.confirmationMethod" class="text-body-sm">
               {{ detail.ticket.confirmationMethod === 'AUTO' ? '系统自动确认' : '报修人确认' }} ·
               {{ formatTime(detail.ticket.confirmedAt) }}
@@ -631,17 +646,21 @@ onBeforeUnmount(() => {
               :confirmation-time="detail.ticket.confirmationMethod ? (detail.ticket.confirmedAt ?? null) : null"
             />
             <p v-else-if="detail.ticket.status === 'COMPLETED'" class="text-body-sm text-ink-caption">暂无评价</p>
-          </div>
+          </details>
         </section>
-
-        <section class="space-y-3 border-t border-line pt-4" aria-labelledby="task-timeline-title">
-          <h3 id="task-timeline-title" class="text-title font-semibold">处理记录</h3>
+        <details class="space-y-3 rounded-control border border-line p-3">
+          <summary
+            id="task-timeline-title"
+            class="flex cursor-pointer list-none items-center justify-between text-title-sm font-semibold"
+          >
+            处理记录<Icon icon="ph:caret-down" aria-hidden="true" class="h-5 w-5" />
+          </summary>
           <TicketTimeline
             :events="detail.timeline"
             labelled-by="task-timeline-title"
             :featured-event="hasCompletionEvidence ? latestCompletion : undefined"
           />
-        </section>
+        </details>
       </div>
     </el-drawer>
   </AdminDirectoryLayout>
@@ -650,6 +669,30 @@ onBeforeUnmount(() => {
 <style scoped src="./directory.css"></style>
 <style scoped src="./admin-segments.css"></style>
 <style scoped>
+details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.report-content :deep(button[aria-label] img) {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.report-content :deep(button[aria-label]) {
+  width: 100%;
+}
+.ticket-state {
+  border-color: transparent;
+  font-weight: var(--bx-font-semibold);
+}
+.ticket-state::before {
+  content: '';
+  width: var(--bx-space-2);
+  height: var(--bx-space-2);
+  border-radius: var(--bx-radius-pill);
+  margin-right: var(--bx-space-1);
+  background: currentColor;
+}
 .task-detail-neutral {
   background: var(--bx-color-th-bg);
   border: 1px solid var(--bx-border-divider);

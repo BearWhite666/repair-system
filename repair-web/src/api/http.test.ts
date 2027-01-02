@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AxiosError, AxiosHeaders, type InternalAxiosRequestConfig } from 'axios'
 import http, { TOKEN_KEY } from '@/api/http'
+import { dismissErrorNotice, errorNotice } from '@/diagnostics/clientErrors'
 
 let captured: InternalAxiosRequestConfig | undefined
 
@@ -21,6 +22,7 @@ describe('http 拦截器', () => {
     captured = undefined
     http.defaults.adapter = respond
     vi.restoreAllMocks()
+    dismissErrorNotice()
   })
 
   it('有 token 时给请求加 Bearer 头', async () => {
@@ -35,6 +37,44 @@ describe('http 拦截器', () => {
     await http.get('/ping')
 
     expect(captured?.headers.get('Authorization')).toBeUndefined()
+  })
+
+  it('后端不可达使用短空态标题且不生成无效全局诊断框', async () => {
+    http.defaults.adapter = (config) => Promise.reject(new AxiosError('Network Error', 'ERR_NETWORK', config))
+    await expect(http.get('/ping')).rejects.toMatchObject({
+      message: '服务暂不可用',
+      reason: 'BACKEND_UNAVAILABLE',
+    })
+    expect(errorNotice.value).toBeUndefined()
+
+    http.defaults.adapter = (config) =>
+      Promise.reject(
+        new AxiosError('Proxy error', 'ERR_BAD_RESPONSE', config, undefined, {
+          data: '',
+          status: 500,
+          statusText: 'Proxy error',
+          headers: new AxiosHeaders(),
+          config,
+        }),
+      )
+    await expect(http.get('/ping')).rejects.toMatchObject({ reason: 'BACKEND_UNAVAILABLE' })
+    expect(errorNotice.value).toBeUndefined()
+  })
+
+  it('真实服务器错误仍保留诊断追踪号', async () => {
+    const traceId = '1234567890abcdef1234567890abcdef'
+    http.defaults.adapter = (config) =>
+      Promise.reject(
+        new AxiosError('Internal error', 'ERR_BAD_RESPONSE', config, undefined, {
+          data: { code: 50001, message: 'INTERNAL_ERROR: 请求失败', traceId },
+          status: 500,
+          statusText: 'Internal error',
+          headers: new AxiosHeaders(),
+          config,
+        }),
+      )
+    await expect(http.get('/ping')).rejects.toMatchObject({ traceId, reason: 'INTERNAL_ERROR' })
+    expect(errorNotice.value).toMatchObject({ id: traceId, status: 'server' })
   })
 
   it('401 时清 token，错误信息去掉前缀', async () => {

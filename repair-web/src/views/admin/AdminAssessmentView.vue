@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import starFill from '@iconify-icons/ph/star-fill'
+import UserAvatar from '@/components/UserAvatar.vue'
 import { Icon } from '@iconify/vue'
 import { exportPerformance, monthRange, performancePage, shanghaiMonth } from '@/api/assessment'
 import type { PerformanceRow } from '@/api/assessment'
@@ -13,6 +15,8 @@ const pageSize = ref(20)
 const sizes = [10, 20, 50].map((value) => ({ value, label: value + ' 条 / 页' }))
 const rows = ref<PerformanceRow[]>([])
 const total = ref(0)
+const workloadKeys = ['assignedCount', 'completedCount'] as const
+const scale = computed(() => Math.max(1, ...rows.value.flatMap((r) => [r.assignedCount, r.completedCount])))
 const loading = ref(true)
 const exporting = ref(false)
 const error = ref('')
@@ -144,14 +148,6 @@ onBeforeUnmount(() => {
           <template #prefix><Icon icon="ph:magnifying-glass" aria-hidden="true" /></template>
         </el-input>
       </div>
-      <details class="mb-3 text-body-sm text-ink-secondary">
-        <summary class="cursor-pointer text-link">统计口径</summary>
-        <div class="mt-2 space-y-1">
-          <p>派单和完工按各自发生月份归人，同一人同一单各算一次。超时率只计算有依据的派单，不把待处理当作准时。</p>
-          <p>返工按该维修工的完工单统计。满意度取本月收到的真实评价；平均耗时从本轮派单或退回算到完工。</p>
-          <p>评分 = 准时比例 × 40 + 未返工比例 × 30 + 平均星级 × 6。缺少任一项样本不出分，分数不会触发奖惩。</p>
-        </div>
-      </details>
       <p v-if="exportError" role="alert" class="mb-3 text-danger-fg">{{ exportError }}</p>
     </template>
     <template #table-status>
@@ -162,8 +158,9 @@ onBeforeUnmount(() => {
     </template>
     <template #table>
       <AdminEmptyState v-if="!rows.length" icon="ph:users" title="没有匹配的维修工" />
-      <div v-else class="overflow-x-auto">
-        <table>
+      <div v-else class="overflow-x-auto p-4">
+        <h2 class="mb-3 text-title font-semibold">维修工绩效</h2>
+        <table class="tabular-nums">
           <caption class="sr-only">
             维修工月度考核
           </caption>
@@ -182,20 +179,45 @@ onBeforeUnmount(() => {
           <tbody>
             <tr v-for="r in rows" :key="r.workerId">
               <td class="!pl-4">
-                <strong>{{ r.workerName }}</strong><small>{{ r.employeeNo }}</small>
+                <div class="flex items-center gap-3">
+                  <UserAvatar :name="r.workerName" :identity="r.workerId" class="shrink-0" />
+                  <div class="whitespace-nowrap">
+                    <strong>{{ r.workerName }}</strong><small>{{ r.employeeNo }}</small>
+                  </div>
+                </div>
               </td>
-              <td>{{ r.assignedCount }}</td>
-              <td>{{ r.completedCount }}</td>
-              <td>
-                {{ display(r.overdueRate, '%') }}<small>{{ r.slaSampleCount }} 单可判</small>
+              <td v-for="key in workloadKeys" :key="key">
+                <div class="flex items-center gap-2">
+                  <svg
+                    aria-hidden="true"
+                    class="h-2 w-20 shrink-0 rounded-pill bg-soft"
+                    :class="key === 'assignedCount' ? 'text-primary' : 'text-success'"
+                  >
+                    <rect height="100%" rx="4" :width="(r[key] / scale) * 100 + '%'" class="fill-current" /></svg
+                  >{{ r[key] }}
+                </div>
               </td>
-              <td>{{ display(r.reworkRate, '%') }}</td>
               <td>
-                {{ display(r.satisfaction, ' 星') }}<small>{{ r.reviewCount }} 条评价</small>
+                {{ display(r.overdueRate, '%') }}
+              </td>
+              <td
+                :class="{
+                  'text-success-fg': r.reworkRate === 0,
+                  'font-semibold text-warning-fg': r.reworkRate === 100,
+                }"
+              >
+                {{ display(r.reworkRate, '%') }}
+              </td>
+              <td>
+                <span class="inline-flex items-center gap-1"
+                  ><Icon v-if="r.satisfaction != null" :icon="starFill" class="text-warning" aria-label="星级" />{{
+                    r.satisfaction?.toFixed(2) ?? '—'
+                  }}</span
+                >
               </td>
               <td>{{ display(r.avgProcessingHours, ' 小时') }}</td>
               <td>
-                <strong class="text-link">{{ display(r.score) }}</strong>
+                <strong :class="r.score == null ? 'text-ink-caption' : 'text-link'">{{ display(r.score) }}</strong>
               </td>
             </tr>
           </tbody>

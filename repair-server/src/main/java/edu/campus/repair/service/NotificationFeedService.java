@@ -245,6 +245,18 @@ public class NotificationFeedService {
         if (mapper.idForEvent(receiver, eventKey).isPresent()) {
             return false;
         }
+        // 周期提醒仍完整经过原 Outbox；界面仅保留每个收件人每个险情的最新通知代际。
+        if ("EMERGENCY_UNCLAIMED".equals(type) && caseId != null) {
+            var existing = mapper.latestUnclaimed(receiver, caseId);
+            if (existing.isPresent()) {
+                long id = existing.orElseThrow();
+                if (mapper.refreshUnclaimed(receiver, id, caseId, eventAt, rev + 1) == 1) {
+                    change(receiver, rev + 1, "CREATED", id, null);
+                    return true;
+                }
+                return false;
+            }
+        }
         mapper.insert(receiver, ticket, eventKey, type, eventAt, caseId, rev + 1);
         long id = mapper.idForEvent(receiver, eventKey).orElseThrow();
         change(receiver, rev + 1, "CREATED", id, null);

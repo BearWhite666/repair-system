@@ -59,7 +59,7 @@ public final class PipelineTestEnvironment {
             throw new IllegalArgumentException("测试 MySQL server_uuid 无效");
         }
         String url = "jdbc:mysql://127.0.0.1:" + port("TEST_PIPELINE_MYSQL_PORT", 3306) + "/" + schema
-                + "?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=3000";
+                + "?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&connectTimeout=3000";
         String password = required("TEST_PIPELINE_MYSQL_PASSWORD");
         try (var connection = DriverManager.getConnection(url, schema, password);
                 var statement = connection.createStatement()) {

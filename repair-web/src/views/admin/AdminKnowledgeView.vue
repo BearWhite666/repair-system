@@ -1,17 +1,16 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
-import { ElMessageBox } from 'element-plus'
+import { computed, h, nextTick, onBeforeUnmount, reactive, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { categoryApi } from '@/api/category'
 import type { ApiError } from '@/api/http'
 import {
-  actionTemplates,
+  faqApi,
+  faqRiskNotice,
   knowledgeApi,
   type DraftInput,
   type KbDetail,
-  type KbImportResult,
-  type KbIndexItem,
+  type FaqDetail,
   type KbItem,
-  type KbStats,
   type KbVersion,
   type KnowledgeKind,
   type Page,
@@ -22,15 +21,11 @@ import { Icon } from '@iconify/vue'
 import AdminEmptyState from '@/components/AdminEmptyState.vue'
 import AdminDialogHeading from '@/components/AdminDialogHeading.vue'
 import type { CategoryOption } from '@/types/category'
+import KnowledgeOperations from './KnowledgeOperations.vue'
+import KnowledgeTransferDialog from './KnowledgeTransferDialog.vue'
 
-const tabs = [
-  { key: 'faqs', label: 'FAQ 管理' },
-  { key: 'actions', label: '自助动作库' },
-  { key: 'stats', label: '索引与统计' },
-] as const
-const tab = ref<'faqs' | 'actions' | 'stats'>('faqs')
-const kind = computed<KnowledgeKind>(() => (tab.value === 'actions' ? 'actions' : 'faqs'))
-const isFaq = computed(() => kind.value === 'faqs')
+const indexOpen = ref(false)
+const kind: KnowledgeKind = 'faqs'
 const categories = ref<CategoryOption[]>([])
 const filters = reactive({ q: '', categoryId: '', status: '' })
 const page = ref(1)
@@ -47,86 +42,98 @@ const statusFilters = computed(() => [
 const listing = ref<Page<KbItem>>()
 const detail = ref<KbDetail>()
 const history = ref<KbVersion[]>([])
-const available = ref<KbItem[]>([])
 const loading = ref(false)
 const detailLoading = ref(false)
 const busy = ref(false)
 const editing = ref(false)
-const choosing = ref('')
 const preview = ref(false)
-const success = ref('')
 const listError = ref('')
 const detailError = ref('')
-const actionError = ref('')
 const categoryError = ref('')
-const form = ref<DraftInput>(emptyInput())
+type FormDraft = DraftInput & { answer: string }
+const form = ref<FormDraft>(emptyInput())
 const keywords = ref('')
-const toolsText = ref('')
-const importFile = ref<File>()
-const importRef = ref<HTMLInputElement>()
-const importResult = ref<KbImportResult>()
-const index = ref<Page<KbIndexItem>>()
-const stats = ref<KbStats>()
-const indexPage = ref(1)
-const indexLoading = ref(false)
-const statsLoading = ref(false)
-const indexError = ref('')
-const statsError = ref('')
-const from = ref('')
-const to = ref('')
-const previewing = ref<KbVersion>()
+const importOpen = ref(false)
+const selectedRow = ref<KbItem>()
+const selectedIds = ref<string[]>([])
+const selectedEntries = computed(() => (listing.value?.items ?? []).filter((row) => selectedIds.value.includes(row.id)))
+const isEnabled = (row: KbItem) => row.status === 'PUBLISHED' && row.activeVersion !== null
+const isDisabled = (row: KbItem) => row.status === 'DISABLED' && row.activeVersion === null
+const enabledEntries = computed(() => selectedEntries.value.filter(isEnabled))
+const disabledEntries = computed(() => selectedEntries.value.filter(isDisabled))
+const allSelected = computed(
+  () => !!listing.value?.items.length && selectedEntries.value.length === listing.value.items.length,
+)
+let disposed = false
+
+function clearSelection() {
+  selectedIds.value = []
+}
+function selectAll(checked: boolean | string | number) {
+  if (busy.value || loading.value || editing.value) return
+  selectedIds.value = checked ? (listing.value?.items ?? []).map((row) => row.id) : []
+}
+function toggleSelected(row: KbItem, checked: boolean | string | number) {
+  if (busy.value || loading.value || editing.value) return
+  if (checked) {
+    if (!selectedIds.value.includes(row.id)) selectedIds.value = [...selectedIds.value, row.id]
+  } else selectedIds.value = selectedIds.value.filter((id) => id !== row.id)
+}
+
+const mobileDetail = ref(false)
+const detailHeading = ref<HTMLElement>()
+const listHeading = ref<HTMLElement>()
+let previousRowButton: HTMLElement | undefined
+const publicContent = ref<FaqDetail>()
+const publicLoading = ref(false)
+const publicContentError = ref(false)
+const historyLoading = ref(false)
+const historyError = ref('')
+const previewTitle = ref('')
+const previewEdition = ref('')
 const previewData = ref<DraftInput>()
-const previewSteps = ref<string[]>([])
+const previewAnswer = ref('')
+const previewNotice = ref('')
 const previewLoading = ref(false)
+const previewError = ref(false)
+const previewWarning = ref('')
+let previewRequest: AbortController | undefined
 let previewSequence = 0
 async function openPreview(version?: KbVersion) {
+  previewRequest?.abort()
+  const request = new AbortController()
+  previewRequest = request
   const sequence = ++previewSequence
   const candidate = version ?? payload()
-  previewing.value = version
+  const current = !!version && version.version === detail.value?.published?.version
+  const draft = !version || version.version === detail.value?.draft?.version
+  previewTitle.value = current ? '当前发布内容预览' : draft ? '草稿预览' : '历史版本预览'
+  previewEdition.value = !version
+    ? '当前编辑草稿'
+    : (current ? '当前发布 v' : draft ? '草稿 v' : '历史版本 v') + version.version
+  const isCurrent = () => !request.signal.aborted && sequence === previewSequence
+  previewError.value = false
+  previewWarning.value = ''
   previewData.value = candidate
-  previewSteps.value = []
+  previewAnswer.value = ''
+  previewNotice.value = ''
   previewLoading.value = true
   preview.value = true
   try {
-    if (!isFaq.value) {
-      if (
-        candidate.approved &&
-        candidate.actionRisk === 'LOW' &&
-        candidate.userDoable &&
-        !candidate.tools.length &&
-        candidate.actionTemplate
-      )
-        previewSteps.value = [templateText[candidate.actionTemplate]]
+    const entry = detail.value?.entry
+    if (current && version && entry) {
+      const content = await readPublicContent(entry.id, version.version, request.signal)
+      if (!isCurrent()) return
+      previewNotice.value = faqRiskNotice(content.notice)
+      previewAnswer.value = previewNotice.value ? '' : (content.answer ?? '')
       return
     }
-    const actions = await Promise.all(
-      candidate.actions.map(async (ref) => ({
-        ref,
-        detail: await knowledgeApi.detail('actions', ref.actionId),
-      })),
-    )
-    if (sequence !== previewSequence) return
-    if (
-      !actions.every(({ ref, detail }) => {
-        const a = detail.published
-        return (
-          detail.entry.status === 'PUBLISHED' &&
-          a?.version === ref.version &&
-          a.approved &&
-          a.userDoable &&
-          a.actionRisk === 'LOW' &&
-          a.tools.length === 0 &&
-          !!a.actionTemplate &&
-          (a.primaryCategoryId === candidate.primaryCategoryId || a.categoryIds.includes(candidate.primaryCategoryId))
-        )
-      })
-    )
-      return
-    previewSteps.value = actions.map(({ detail }) => templateText[detail.published!.actionTemplate!])
+    previewAnswer.value = candidate.answer ?? ''
+    if (!candidate.approved) previewWarning.value = '草稿尚未核验。'
   } catch {
-    /* 无法核验，整套步骤不展示。 */
+    if (isCurrent()) previewError.value = true
   } finally {
-    if (sequence === previewSequence) previewLoading.value = false
+    if (isCurrent()) previewLoading.value = false
   }
 }
 const statusNames: Record<string, string> = {
@@ -137,70 +144,46 @@ const statusNames: Record<string, string> = {
   SYNCED: '已同步',
   FAILED: '同步失败',
 }
-const topics: Record<string, string> = {
-  LIGHTING: '照明',
-  NETWORK: '网络',
-  PLUMBING: '水管',
-  FURNITURE: '家具',
-  OTHER: '其他未命中',
-}
-const templates = Object.entries(actionTemplates)
-const templateText: Record<string, string> = {
-  OBSERVE_LOCATION: '从安全位置记录问题所在楼栋、楼层和房间号。',
-  OBSERVE_VISIBLE_STATUS: '从安全距离记录已能看到的现象，不触碰设备。',
-  READ_VISIBLE_LABEL: '仅记录原本清晰可见的设备标识，不靠近或移开遮挡。',
-}
+const maxAnswerLength = 2000
+const answerLength = computed(() => Array.from(form.value.answer).length)
 const categoryName = (id?: string | null) =>
   categories.value.find((c) => c.id === id)?.name ?? (id ? '分类不可用（' + id + '）' : '未指定分类')
 const statusName = (value: string) => statusNames[value] ?? value
-const count = (type: string) =>
-  stats.value?.groups.filter((g) => g.eventType === type).reduce((sum, g) => sum + g.count, 0) ?? 0
-const missed = computed(() => {
-  const groups = new Map<string, number>()
-  for (const row of stats.value?.groups ?? []) {
-    if (row.eventType !== 'MISS') continue
-    const topic = row.topicCode ?? 'OTHER'
-    groups.set(topic, (groups.get(topic) ?? 0) + row.count)
-  }
-  return [...groups].sort((a, b) => b[1] - a[1])
-})
+const displayVersion = computed(() => detail.value?.published ?? detail.value?.draft ?? history.value[0])
+const publicNotice = computed(() => faqRiskNotice(publicContent.value?.notice))
+const publicAnswer = computed(() => (publicNotice.value ? '' : (publicContent.value?.answer ?? '')))
+const statusType = (status: string) => (status === 'PUBLISHED' ? 'success' : status === 'DRAFT' ? 'warning' : 'info')
+const dateLabel = (iso: string) => new Date(iso).toLocaleString('zh-CN', { dateStyle: 'short', timeStyle: 'short' })
+const canUseMore = computed(() => !!detail.value && (!!detail.value.draft || detail.value.entry.status === 'PUBLISHED'))
+
 let listRequest: AbortController | undefined
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 let composing = false
 let detailRequest: AbortController | undefined
-let statSequence = 0
-let optionSequence = 0
+let publicRequest: AbortController | undefined
+let historyRequest: AbortController | undefined
 
-function emptyInput(): DraftInput {
+function emptyInput(): FormDraft {
   return {
     title: '',
     primaryCategoryId: '',
-    categoryIds: [],
     sortOrder: 0,
     keywords: [],
-    actions: [],
+    answer: '',
     sourceReference: '',
     verificationNote: '',
-    actionTemplate: 'OBSERVE_LOCATION',
-    actionRisk: 'LOW',
-    tools: [],
-    userDoable: false,
     approved: false,
   }
 }
 function explain(cause: unknown) {
-  const error = cause as ApiError
-  return error.message + (error.traceId ? ' · 追踪号：' + error.traceId : '')
+  const error = cause as Partial<ApiError> | undefined
+  return (error?.message || '操作失败，请重试。') + (error?.traceId ? ' · 追踪号：' + error.traceId : '')
 }
 function resetEditor() {
   form.value = emptyInput()
   keywords.value = ''
-  toolsText.value = ''
   editing.value = false
-  actionError.value = ''
-  preview.value = false
-  previewSequence++
-  choosing.value = ''
+  closePreview()
 }
 async function loadCategories() {
   categoryError.value = ''
@@ -210,25 +193,35 @@ async function loadCategories() {
     categoryError.value = explain(cause)
   }
 }
-async function loadList() {
+async function loadList(): Promise<Page<KbItem> | undefined> {
+  clearSelection()
   listRequest?.abort()
   const request = new AbortController()
   listRequest = request
   loading.value = true
   listError.value = ''
   try {
+    const requestedPage = page.value
+    const requestedSize = pageSize.value
     const result = await knowledgeApi.page(
-      kind.value,
+      kind,
       {
-        page: page.value,
-        size: pageSize.value,
+        page: requestedPage,
+        size: requestedSize,
         q: filters.q.trim() || undefined,
         status: filters.status || undefined,
         categoryId: filters.categoryId || undefined,
       },
       request.signal,
     )
-    if (!request.signal.aborted) listing.value = result
+    if (request.signal.aborted) return
+    const lastPage = Math.max(1, Math.ceil(result.total / requestedSize))
+    if (requestedPage > lastPage) {
+      page.value = lastPage
+      return loadList()
+    }
+    listing.value = result
+    return result
   } catch (cause) {
     if (!request.signal.aborted) {
       listing.value = undefined
@@ -246,6 +239,7 @@ function search() {
 }
 function scheduleSearch() {
   if (composing) return
+  clearSelection()
   clearTimeout(searchTimer)
   listRequest?.abort()
   loading.value = true
@@ -264,91 +258,142 @@ function paginate(value: number) {
   page.value = value
   void loadList()
 }
-async function select(row: KbItem) {
-  if (busy.value) return
+function closePreview() {
+  preview.value = false
+  previewSequence++
+  previewRequest?.abort()
+}
+function clearDetail() {
   detailRequest?.abort()
-  const request = new AbortController()
-  detailRequest = request
-  resetEditor()
+  publicRequest?.abort()
+  historyRequest?.abort()
+  detailLoading.value = false
+  publicLoading.value = false
+  historyLoading.value = false
   detail.value = undefined
   history.value = []
+  publicContent.value = undefined
   detailError.value = ''
+  publicContentError.value = false
+  historyError.value = ''
+}
+function showDetailOnMobile() {
+  mobileDetail.value = true
+  void nextTick(() => {
+    if (window.matchMedia('(max-width: 1023px)').matches) detailHeading.value?.focus()
+  })
+}
+function returnToList() {
+  resetEditor()
+  mobileDetail.value = false
+  if (!detail.value) {
+    clearDetail()
+    selectedRow.value = undefined
+  }
+  void nextTick(() => {
+    if (previousRowButton?.isConnected) previousRowButton.focus()
+    else listHeading.value?.focus()
+  })
+}
+function cancelEditing() {
+  if (detail.value) resetEditor()
+  else returnToList()
+}
+async function readPublicContent(id: string, version: number, signal: AbortSignal) {
+  const content = await faqApi.detail(id, crypto.randomUUID(), signal)
+  if (content.version !== version) throw new Error('Published FAQ version changed')
+  return content
+}
+async function loadPublicContent() {
+  publicRequest?.abort()
+  const item = detail.value
+  publicContent.value = undefined
+  publicContentError.value = false
+  publicLoading.value = false
+  if (!item?.published) return
+  const request = new AbortController()
+  publicRequest = request
+  publicLoading.value = true
+  try {
+    const content = await readPublicContent(item.entry.id, item.published.version, request.signal)
+    if (!request.signal.aborted) publicContent.value = content
+  } catch {
+    if (!request.signal.aborted) publicContentError.value = true
+  } finally {
+    if (!request.signal.aborted) publicLoading.value = false
+  }
+}
+async function loadHistory() {
+  historyRequest?.abort()
+  const item = detail.value
+  if (!item) return
+  const request = new AbortController()
+  historyRequest = request
+  history.value = []
+  historyError.value = ''
+  historyLoading.value = true
+  try {
+    const versions = await knowledgeApi.versions(kind, item.entry.id, request.signal)
+    if (!request.signal.aborted) history.value = versions
+  } catch (cause) {
+    if (!request.signal.aborted) historyError.value = explain(cause)
+  } finally {
+    if (!request.signal.aborted) historyLoading.value = false
+  }
+}
+async function select(row: KbItem, origin?: Event) {
+  if (busy.value) return
+  if (origin?.currentTarget instanceof HTMLElement) previousRowButton = origin.currentTarget
+  await loadDetail(row, true)
+}
+async function loadDetail(row: KbItem, reveal: boolean) {
+  clearDetail()
+  const request = new AbortController()
+  detailRequest = request
+  selectedRow.value = row
+  resetEditor()
+  if (reveal) showDetailOnMobile()
   detailLoading.value = true
   try {
-    const currentKind = kind.value
-    const item = await knowledgeApi.detail(currentKind, row.id, request.signal)
+    const item = await knowledgeApi.detail(kind, row.id, request.signal)
     if (request.signal.aborted) return
     detail.value = item
-    const versions = await knowledgeApi.versions(currentKind, row.id, request.signal)
-    if (!request.signal.aborted) history.value = versions
+    void loadPublicContent()
+    void loadHistory()
   } catch (cause) {
     if (!request.signal.aborted) detailError.value = explain(cause)
   } finally {
     if (!request.signal.aborted) detailLoading.value = false
   }
 }
-async function loadActions() {
-  const sequence = ++optionSequence
-  available.value = []
-  try {
-    let currentPage = 1
-    const rows: KbItem[] = []
-    while (true) {
-      const result = await knowledgeApi.page('actions', { status: 'PUBLISHED', page: currentPage, size: 100 })
-      if (sequence !== optionSequence) return
-      rows.push(...result.items.filter((r) => r.activeVersion !== null))
-      if (!result.items.length || rows.length >= result.total || currentPage * result.size >= result.total) break
-      currentPage++
-    }
-    available.value = rows
-  } catch (cause) {
-    if (sequence === optionSequence) actionError.value = '无法加载动作库：' + explain(cause)
-  }
+function useMore(command: string) {
+  if (command === 'publish') void move('publish')
+  else if (command === 'disable') void move('disable')
+  else if (command === 'remove') void remove()
 }
 function startNew() {
   if (busy.value) return
-  detailRequest?.abort()
-  detailLoading.value = false
-  detail.value = undefined
-  history.value = []
-  detailError.value = ''
+  clearSelection()
+  clearDetail()
+  selectedRow.value = undefined
+  previousRowButton = undefined
   resetEditor()
   editing.value = true
-  if (isFaq.value) void loadActions()
+  showDetailOnMobile()
 }
 function startEdit() {
   if (!detail.value || busy.value) return
-  const base = detail.value.draft ?? detail.value.published
-  form.value = base
-    ? {
-        ...emptyInput(),
-        ...base,
-        categoryIds: [...base.categoryIds],
-        keywords: [...base.keywords],
-        actions: base.actions.map((a) => ({ ...a })),
-        tools: [...base.tools],
-      }
-    : emptyInput()
-  form.value.approved = false
+  const base = detail.value.draft ?? detail.value.published ?? history.value[0]
+  if (!base) return
+  clearSelection()
+  form.value = {
+    ...emptyInput(),
+    ...base,
+    keywords: [...base.keywords],
+    answer: base.answer ?? '',
+  }
   keywords.value = form.value.keywords.join('、')
-  toolsText.value = form.value.tools.join('、')
   editing.value = true
-  if (isFaq.value) void loadActions()
-}
-function addAction() {
-  const row = available.value.find((a) => a.id === choosing.value)
-  if (!row || row.activeVersion === null || form.value.actions.some((a) => a.actionId === row.id)) return
-  form.value.actions.push({ actionId: row.id, version: row.activeVersion })
-  choosing.value = ''
-}
-function moveAction(position: number, delta: number) {
-  const other = position + delta
-  if (other < 0 || other >= form.value.actions.length) return
-  const actions = form.value.actions
-  ;[actions[position], actions[other]] = [actions[other], actions[position]]
-}
-function actionName(id: string) {
-  return available.value.find((r) => r.id === id)?.title ?? '动作 ' + id + '（需重新核验）'
 }
 function tokens(input: string) {
   return [
@@ -365,44 +410,38 @@ function payload(): DraftInput {
   return {
     title: f.title.trim(),
     primaryCategoryId: f.primaryCategoryId,
-    categoryIds: isFaq.value ? [] : f.categoryIds,
     sortOrder: f.sortOrder,
     keywords: tokens(keywords.value),
-    actions: isFaq.value ? f.actions : [],
+    answer: f.answer.trim() || null,
     sourceReference: f.sourceReference.trim(),
     verificationNote: f.verificationNote.trim(),
-    actionTemplate: isFaq.value ? undefined : f.actionTemplate,
-    actionRisk: isFaq.value ? undefined : f.actionRisk,
-    tools: isFaq.value ? [] : tokens(toolsText.value),
-    userDoable: !isFaq.value && f.userDoable,
     approved: f.approved,
   }
 }
 async function refreshAfter(item: KbDetail) {
   detail.value = item
+  selectedRow.value = item.entry
   resetEditor()
-  await loadList()
-  try {
-    history.value = await knowledgeApi.versions(kind.value, item.entry.id)
-  } catch (cause) {
-    detailError.value = explain(cause)
-  }
+  await Promise.all([loadList(), loadPublicContent(), loadHistory()])
 }
 async function save() {
   if (busy.value) return
+  if (answerLength.value > maxAnswerLength) {
+    ElMessage.warning('解决说明最多 2000 字符。')
+    return
+  }
   const input = payload()
-  actionError.value = ''
   if (!input.title || !input.primaryCategoryId || !input.sourceReference || !input.verificationNote) {
-    actionError.value = '请填写名称、故障分类、来源和核验说明。'
+    ElMessage.warning('请填写名称、故障分类、来源和核验说明。')
     return
   }
   busy.value = true
   try {
-    const item = await knowledgeApi.save(kind.value, input, detail.value?.entry)
-    success.value = '草稿已保存，当前发布内容未改变。'
+    const item = await knowledgeApi.save(kind, input, detail.value?.entry)
+    ElMessage.success('草稿已保存。')
     await refreshAfter(item)
   } catch (cause) {
-    actionError.value = explain(cause)
+    ElMessage.error(explain(cause))
   } finally {
     busy.value = false
   }
@@ -410,12 +449,16 @@ async function save() {
 async function move(operation: 'publish' | 'disable' | 'restore', sourceVersion?: number) {
   const entry = detail.value?.entry
   if (!entry || busy.value) return
+  if (operation === 'publish' && (!detail.value?.draft?.answer?.trim() || !detail.value.draft.approved)) {
+    ElMessage.warning('请填写并核验解决说明后再发布。')
+    return
+  }
   const label = { publish: '发布', disable: '停用', restore: '恢复发布历史版本' }[operation]
   try {
     await ElMessageBox.confirm(
       operation === 'disable'
         ? '停用后用户将不再看到该内容，历史统计保留。'
-        : '系统将重新校验来源、分类、引用与安全资格。',
+        : '系统将重新校验来源、分类、解决说明及安全边界。',
       label + '确认',
       { confirmButtonText: label, cancelButtonText: '取消' },
     )
@@ -424,13 +467,12 @@ async function move(operation: 'publish' | 'disable' | 'restore', sourceVersion?
   }
   if (detail.value?.entry.id !== entry.id || detail.value.entry.revision !== entry.revision || busy.value) return
   busy.value = true
-  actionError.value = ''
   try {
-    const item = await knowledgeApi.move(kind.value, entry, operation, sourceVersion)
-    success.value = '操作成功。发布状态与索引同步状态分别显示。'
+    const item = await knowledgeApi.move(kind, entry, operation, sourceVersion)
+    ElMessage.success({ publish: '已发布。', disable: '已停用。', restore: '已恢复旧版。' }[operation])
     await refreshAfter(item)
   } catch (cause) {
-    actionError.value = explain(cause)
+    ElMessage.error(explain(cause))
   } finally {
     busy.value = false
   }
@@ -450,98 +492,150 @@ async function remove() {
   if (detail.value?.entry.id !== entry.id || detail.value.entry.revision !== entry.revision || busy.value) return
   busy.value = true
   try {
-    await knowledgeApi.remove(kind.value, entry)
-    detail.value = undefined
-    history.value = []
+    await knowledgeApi.remove(kind, entry)
+    clearDetail()
+    selectedRow.value = undefined
+    previousRowButton = undefined
+    returnToList()
+    ElMessage.success('草稿已删除。')
+    await loadList()
+  } catch (cause) {
+    ElMessage.error(explain(cause))
+  } finally {
+    busy.value = false
+  }
+}
+async function refreshSelection() {
+  const row = selectedRow.value
+  const result = await loadList()
+  if (!row) return
+  const refreshed = result?.items.find((item) => item.id === row.id)
+  if (refreshed || !result) {
+    await loadDetail(refreshed ?? row, false)
+  } else {
+    clearDetail()
+    selectedRow.value = undefined
+    previousRowButton = undefined
+    mobileDetail.value = false
     resetEditor()
-    success.value = '草稿已删除。'
-    await loadList()
-  } catch (cause) {
-    actionError.value = explain(cause)
-  } finally {
-    busy.value = false
   }
 }
-function selectFile(event: Event) {
-  const file = (event.target as HTMLInputElement).files?.[0]
-  importResult.value = undefined
-  actionError.value = ''
-  if (!file || file.size > 2 * 1024 * 1024 || !/\.(csv|md)$/i.test(file.name)) {
-    importFile.value = undefined
-    actionError.value = '请选择不超过 2 MiB 的 CSV 或 Markdown 文件。'
-    return
-  }
-  importFile.value = file
-}
-async function upload() {
-  if (!importFile.value || busy.value) return
+async function refreshAfterImport() {
+  if (busy.value) return
   busy.value = true
-  actionError.value = ''
   try {
-    importResult.value = await knowledgeApi.importFile(kind.value, importFile.value)
-    importFile.value = undefined
-    if (importRef.value) importRef.value.value = ''
-    await loadList()
-  } catch (cause) {
-    actionError.value = explain(cause)
+    await refreshSelection()
   } finally {
     busy.value = false
   }
 }
-function dates() {
-  const start = from.value ? new Date(from.value + 'T00:00:00').toISOString() : undefined
-  const end = to.value ? new Date(to.value + 'T00:00:00').toISOString() : undefined
-  if (start && end && start >= end) throw new Error('结束日期必须晚于起始日期。')
-  return { from: start, to: end }
+
+function selectionKey() {
+  return JSON.stringify(selectedEntries.value.map(({ id, revision, status }) => [id, revision, status]))
 }
-async function loadStats() {
-  const sequence = ++statSequence
-  statsLoading.value = true
-  statsError.value = ''
+async function batchStatus(operation: 'restore' | 'disable') {
+  if (busy.value || loading.value || editing.value) return
+  const eligible = operation === 'restore' ? isDisabled : isEnabled
+  const targets = selectedEntries.value.filter(eligible).map((row) => ({ ...row }))
+  if (!targets.length) return
+  const currentKind = kind
+  const currentPage = page.value
+  const currentSize = pageSize.value
+  const currentSelection = selectionKey()
+  const stillSelected = () =>
+    !disposed && page.value === currentPage && pageSize.value === currentSize && selectionKey() === currentSelection
+  const skipped = selectedEntries.value.length - targets.length
+  const label = operation === 'restore' ? '批量启用' : '批量停用'
+  busy.value = true
   try {
-    const value = await knowledgeApi.stats(dates())
-    if (sequence === statSequence) stats.value = value
-  } catch (cause) {
-    if (sequence === statSequence) {
-      stats.value = undefined
-      statsError.value = explain(cause)
+    try {
+      await ElMessageBox.confirm(
+        '本次操作 ' +
+          targets.length +
+          ' 项' +
+          (skipped ? '，跳过 ' + skipped + ' 项不符合状态条件的条目。' : '。') +
+          (operation === 'restore' ? '恢复最近一次发布版，保留未发布草稿。' : '停用后不再对用户提供该内容。'),
+        label,
+        {
+          type: operation === 'disable' ? 'warning' : 'info',
+          confirmButtonText: '确认' + (operation === 'restore' ? '启用' : '停用'),
+          cancelButtonText: '取消',
+        },
+      )
+    } catch {
+      return
+    }
+    if (!stillSelected()) {
+      if (!disposed) ElMessage.warning('选择范围已变化，请重新选择。')
+      return
+    }
+    let completed = 0
+    const failures: string[] = []
+    for (const row of targets) {
+      try {
+        if (!stillSelected()) throw new Error('选择范围已变化，未执行')
+        const actual = await knowledgeApi.detail(currentKind, row.id)
+        if (actual.entry.revision !== row.revision || !eligible(actual.entry)) {
+          throw new Error('状态或版本已更新，请重新选择')
+        }
+        let sourceVersion: number | undefined
+        if (operation === 'restore') {
+          const versions = await knowledgeApi.versions(currentKind, row.id)
+          sourceVersion = versions
+            .filter((version) => !!version.publishedAt)
+            .reduce<number | undefined>(
+              (latest, version) => (latest === undefined || version.version > latest ? version.version : latest),
+              undefined,
+            )
+          if (sourceVersion === undefined) throw new Error('没有可恢复的历史发布版本')
+        }
+        if (!stillSelected()) throw new Error('选择范围已变化，未执行')
+        await knowledgeApi.move(currentKind, actual.entry, operation, sourceVersion)
+        completed++
+      } catch (cause) {
+        failures.push(row.title + '（#' + row.id + '）：' + explain(cause))
+      }
+    }
+    if (disposed) return
+    const report =
+      label +
+      '：成功 ' +
+      completed +
+      ' 项，失败 ' +
+      failures.length +
+      ' 项' +
+      (skipped ? '，跳过 ' + skipped + ' 项' : '') +
+      '。'
+    if (failures.length) ElMessage.warning(report)
+    else ElMessage.success(report)
+    if (!disposed) await refreshSelection()
+    if (failures.length) {
+      try {
+        await ElMessageBox.alert(
+          h('div', { class: 'grid gap-2' }, [
+            h('p', report),
+            h(
+              'ul',
+              { class: 'grid max-h-64 gap-2 overflow-y-auto text-body-sm' },
+              failures.map((failure) => h('li', { class: 'break-words' }, failure)),
+            ),
+          ]),
+          label + '失败明细',
+          { confirmButtonText: '知道了' },
+        )
+      } catch {
+        // 关闭反馈不影响已经完成的操作。
+      }
     }
   } finally {
-    if (sequence === statSequence) statsLoading.value = false
-  }
-}
-async function loadIndex() {
-  indexLoading.value = true
-  indexError.value = ''
-  try {
-    index.value = await knowledgeApi.index(indexPage.value, pageSize.value)
-  } catch (cause) {
-    index.value = undefined
-    indexError.value = explain(cause)
-  } finally {
-    indexLoading.value = false
-  }
-}
-async function rebuild(entryId: string) {
-  if (busy.value) return
-  busy.value = true
-  indexError.value = ''
-  try {
-    await knowledgeApi.rebuild(entryId)
-    await loadIndex()
-  } catch (cause) {
-    indexError.value = explain(cause)
-  } finally {
     busy.value = false
   }
 }
-async function download(exportKind: KnowledgeKind | 'stats') {
+async function download(exportKind: KnowledgeKind) {
   if (busy.value) return
   busy.value = true
-  actionError.value = ''
   try {
-    const range = exportKind === 'stats' ? dates() : { from: undefined, to: undefined }
-    const blob = await knowledgeApi.exportFile(exportKind, range.from, range.to)
+    const blob = await knowledgeApi.exportFile(exportKind)
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
@@ -549,37 +643,19 @@ async function download(exportKind: KnowledgeKind | 'stats') {
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   } catch (cause) {
-    actionError.value = explain(cause)
+    ElMessage.error(explain(cause))
   } finally {
     busy.value = false
   }
 }
-watch(tab, () => {
-  clearTimeout(searchTimer)
-  searchTimer = undefined
-  detailRequest?.abort()
-  listRequest?.abort()
-  optionSequence++
-  detailLoading.value = false
-  detail.value = undefined
-  history.value = []
-  listing.value = undefined
-  importFile.value = undefined
-  importResult.value = undefined
-  detailError.value = ''
-  success.value = ''
-  resetEditor()
-  if (tab.value === 'stats') {
-    void loadStats()
-    void loadIndex()
-  } else search()
-})
 onBeforeUnmount(() => {
+  disposed = true
   clearTimeout(searchTimer)
   listRequest?.abort()
   detailRequest?.abort()
-  optionSequence++
-  statSequence++
+  publicRequest?.abort()
+  historyRequest?.abort()
+  previewRequest?.abort()
 })
 void loadCategories()
 void loadList()
@@ -590,52 +666,52 @@ void loadList()
     title="知识库"
     count-label="项"
     selection-unit="项"
-    :total="tab === 'stats' ? (index?.total ?? 0) : (listing?.total ?? 0)"
-    :selected="0"
+    :total="listing?.total ?? 0"
+    :selected="selectedEntries.length"
     :page="page"
     :page-size="pageSize"
     :page-sizes="pageSizes"
-    :table-visible="tab !== 'stats'"
+    :table-card="false"
+    @clear-selection="clearSelection"
     @update:page-size="pageSize = $event"
     @page-size-change="search"
     @page-change="paginate"
   >
-    <template v-if="tab !== 'stats'" #actions>
-      <el-button type="primary" :disabled="busy" @click="startNew"
-        ><Icon icon="ph:plus" />{{ isFaq ? '新建 FAQ' : '新建动作' }}</el-button
-      >
-    </template>
-    <template #segments>
-      <nav class="segments" aria-label="知识库功能">
-        <button
-          v-for="item in tabs"
-          :key="item.key"
-          type="button"
-          :disabled="busy"
-          :aria-pressed="tab === item.key"
-          @click="tab = item.key"
-        >
-          {{ item.label }}
-        </button>
-      </nav>
+    <template #actions>
+      <el-button :disabled="busy" @click="download(kind)">
+        <Icon icon="ph:download-simple" aria-hidden="true" />导出
+      </el-button>
+      <el-button :disabled="busy || editing" @click="importOpen = true">
+        <Icon icon="ph:upload-simple" aria-hidden="true" />导入
+      </el-button>
+      <el-button :disabled="busy" @click="indexOpen = true">
+        <Icon icon="ph:arrows-clockwise" aria-hidden="true" />索引同步
+      </el-button>
+      <el-button type="primary" :disabled="busy" @click="startNew">
+        <Icon icon="ph:plus" aria-hidden="true" />新建问题
+      </el-button>
     </template>
     <template #notices>
-      <p v-if="success" role="status" class="mb-3 rounded-control bg-success-bg p-3 text-success-fg">{{ success }}</p>
       <p v-if="categoryError" role="alert" class="mb-3 text-danger-fg">
         {{ categoryError }} <button class="text-link" type="button" @click="loadCategories">重试分类</button>
       </p>
-      <p v-if="actionError" role="alert" class="mb-3 break-words rounded-control bg-danger-bg p-3 text-danger-fg">
-        {{ actionError }}
-      </p>
     </template>
-    <template v-if="tab !== 'stats'" #filters>
+    <template #selection>
+      <button type="button" class="enable" :disabled="busy || !disabledEntries.length" @click="batchStatus('restore')">
+        <Icon icon="ph:check-circle" />批量启用<small>{{ disabledEntries.length }}</small>
+      </button>
+      <button type="button" class="disable" :disabled="busy || !enabledEntries.length" @click="batchStatus('disable')">
+        <Icon icon="ph:prohibit" />批量停用<small>{{ enabledEntries.length }}</small>
+      </button>
+    </template>
+    <template #filters>
       <form class="tools" aria-label="知识库筛选" @submit.prevent="search">
         <el-input
           id="kb-filter"
           v-model="filters.q"
           clearable
-          placeholder="搜索名称"
-          aria-label="搜索名称"
+          placeholder="搜索问题名称"
+          aria-label="搜索问题名称"
           class="search"
           @input="scheduleSearch"
           @compositionstart="composing = true"
@@ -648,212 +724,268 @@ void loadList()
       </form>
     </template>
     <template #table>
-      <div class="grid min-w-0 gap-4 lg:grid-cols-5">
-        <section class="min-w-0 border-b border-line p-4 lg:col-span-2 lg:border-b-0 lg:border-r">
-          <h2 class="mb-3 text-title font-semibold">{{ isFaq ? '问题列表' : '观察动作' }}</h2>
-          <p v-if="loading" role="status" class="text-ink-secondary">正在加载…</p>
-          <div v-else-if="listError" role="alert" class="grid gap-2 text-danger-fg">
-            <p>{{ listError }}</p>
+      <div class="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,35.5%)_minmax(0,1fr)] lg:gap-5">
+        <section
+          class="min-w-0 rounded-table border border-line bg-surface px-3 py-4 lg:px-4"
+          :class="{ 'hidden lg:block': mobileDetail }"
+          aria-labelledby="kb-list-title"
+        >
+          <header class="mb-3 flex flex-wrap items-center justify-between gap-2 px-2">
+            <div class="flex items-center gap-2">
+              <el-checkbox
+                class="kb-list-checkbox"
+                aria-label="全选本页"
+                :model-value="allSelected"
+                :indeterminate="selectedEntries.length > 0 && !allSelected"
+                :disabled="busy || loading || editing || !listing?.items.length"
+                @change="selectAll"
+              />
+              <h2 id="kb-list-title" ref="listHeading" tabindex="-1" class="text-title font-semibold">问题列表</h2>
+            </div>
+            <span v-if="listing && !loading" class="text-body-sm text-ink-caption">共 {{ listing.total }} 项</span>
+          </header>
+          <p v-if="loading" role="status" class="px-2 py-4 text-center text-ink-secondary">正在加载…</p>
+          <AdminEmptyState v-else-if="listError" error icon="ph:cloud-slash" :title="listError">
             <el-button round @click="loadList">重试</el-button>
-          </div>
+          </AdminEmptyState>
           <ul v-else-if="listing?.items.length" class="divide-y divide-line">
-            <li v-for="row in listing.items" :key="row.id">
+            <li
+              v-for="row in listing.items"
+              :key="row.id"
+              class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 pl-2"
+            >
+              <el-checkbox
+                class="kb-list-checkbox"
+                :model-value="selectedIds.includes(row.id)"
+                :aria-label="'选择' + row.title"
+                :disabled="busy || editing"
+                @change="(value: boolean | string | number) => toggleSelected(row, value)"
+              />
               <button
                 type="button"
-                class="grid min-h-touch w-full gap-1 rounded-control px-3 py-2 text-left hover:bg-row-hover focus-visible:shadow-focus"
-                :class="{ 'bg-row-selected': detail?.entry.id === row.id }"
+                class="grid min-h-touch w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-3 rounded-control border-l-4 px-3 py-3 text-left focus-visible:shadow-focus"
+                :class="
+                  selectedRow?.id === row.id
+                    ? 'border-l-primary bg-primary-subtle'
+                    : 'border-transparent hover:bg-row-hover'
+                "
+                :aria-pressed="selectedRow?.id === row.id"
                 :disabled="busy"
-                @click="select(row)"
+                @click="select(row, $event)"
               >
-                <span class="flex flex-wrap items-center justify-between gap-2"
-                  ><span class="break-words font-medium">{{ row.title }}</span
-                  ><el-tag size="small" :type="row.status === 'PUBLISHED' ? 'success' : 'info'">{{
-                    statusName(row.status)
-                  }}</el-tag></span
-                >
-                <span class="text-caption text-ink-secondary"
-                  >{{ categoryName(row.primaryCategoryId) }} ·
-                  {{ row.activeVersion ? '发布 v' + row.activeVersion : '未发布'
-                  }}{{ row.draftVersion ? ' · 草稿 v' + row.draftVersion : '' }}</span
-                >
+                <span class="min-w-0">
+                  <strong class="block break-words font-semibold">{{ row.title }}</strong>
+                  <span class="mt-1 block break-words text-body-sm text-ink-caption">
+                    {{ categoryName(row.primaryCategoryId)
+                    }}{{
+                      row.activeVersion
+                        ? ' · 发布 v' + row.activeVersion
+                        : row.draftVersion
+                          ? ' · 草稿 v' + row.draftVersion
+                          : ''
+                    }}
+                  </span>
+                </span>
+                <el-tag size="small" :type="statusType(row.status)">{{ statusName(row.status) }}</el-tag>
               </button>
             </li>
           </ul>
-          <AdminEmptyState v-else icon="ph:book-open-text" :title="isFaq ? '暂无问题' : '暂无自助动作'"
-            ><el-button round :disabled="busy" @click="startNew">新建条目</el-button></AdminEmptyState
-          >
+          <AdminEmptyState v-else icon="ph:book-open-text" title="暂无问题" />
         </section>
-        <section class="min-w-0 p-4 lg:col-span-3 lg:p-6" :aria-busy="detailLoading">
-          <p v-if="detailLoading" role="status">正在加载详情…</p>
-          <p v-if="detailError" role="alert" class="mb-3 text-danger-fg">
-            {{ detailError }} <el-button v-if="detail" round @click="select(detail.entry)">重试读取</el-button>
-          </p>
+        <section
+          ref="detailHeading"
+          tabindex="-1"
+          class="min-w-0 rounded-table border border-line bg-surface p-4 lg:p-6"
+          :class="{ 'hidden lg:block': !mobileDetail }"
+          aria-label="问题详情"
+          :aria-busy="detailLoading"
+        >
+          <div v-if="mobileDetail" class="mb-3 lg:hidden">
+            <el-button round :disabled="busy" @click="returnToList">
+              <Icon icon="ph:arrow-left" aria-hidden="true" />返回列表
+            </el-button>
+          </div>
+          <p v-if="detailLoading" role="status" class="py-4 text-center text-ink-caption">正在加载详情…</p>
+          <AdminEmptyState v-if="detailError && !editing && !detail" error icon="ph:cloud-slash" :title="detailError">
+            <el-button v-if="selectedRow" round @click="select(selectedRow)">重试</el-button>
+          </AdminEmptyState>
+          <p v-else-if="detailError" role="alert" class="text-body-sm text-danger-fg">{{ detailError }}</p>
           <div v-if="editing" class="grid gap-4">
             <h2 class="text-title font-semibold">
-              {{ detail ? '编辑草稿' : isFaq ? '新建 FAQ 草稿' : '新建自助动作草稿' }}
+              {{ detail ? '编辑草稿' : '新建问题' }}
             </h2>
             <el-form label-position="top" :disabled="busy" @submit.prevent="save">
-              <el-form-item :label="isFaq ? '问题标题' : '动作名称'"
-                ><el-input v-model="form.title" maxlength="100"
+              <el-form-item label="问题标题"
+                ><el-input v-model="form.title" maxlength="100" @input="form.approved = false"
               /></el-form-item>
               <el-form-item label="主要故障分类"
-                ><el-select v-model="form.primaryCategoryId" placeholder="选择启用分类"
+                ><el-select v-model="form.primaryCategoryId" placeholder="选择启用分类" @change="form.approved = false"
                   ><el-option
                     v-for="item in categories"
                     :key="item.id"
                     :label="item.name"
                     :value="item.id" /></el-select
               ></el-form-item>
-              <el-form-item v-if="!isFaq" label="其他适用分类"
-                ><el-select v-model="form.categoryIds" multiple placeholder="可选"
-                  ><el-option
-                    v-for="item in categories"
-                    :key="item.id"
-                    :label="item.name"
-                    :value="item.id"
-                    :disabled="item.id === form.primaryCategoryId" /></el-select
-              ></el-form-item>
-              <el-form-item label="关键词（用顿号分隔）"><el-input v-model="keywords" /></el-form-item>
+              <el-form-item label="解决说明" :error="answerLength > maxAnswerLength ? '最多 2000 字符' : ''">
+                <el-input
+                  v-model="form.answer"
+                  type="textarea"
+                  :rows="6"
+                  placeholder="输入解决方法或处理说明"
+                  aria-label="解决说明"
+                  @input="form.approved = false"
+                />
+                <span class="ml-auto text-body-sm text-ink-caption">{{ answerLength }} / {{ maxAnswerLength }}</span>
+              </el-form-item>
+              <el-form-item label="关键词（用顿号分隔）"
+                ><el-input v-model="keywords" @input="form.approved = false"
+              /></el-form-item>
               <el-form-item label="排序"><el-input-number v-model="form.sortOrder" :min="0" /></el-form-item>
-              <template v-if="isFaq">
-                <el-form-item label="按顺序引用已发布动作">
-                  <div class="flex w-full flex-wrap gap-2">
-                    <el-select v-model="choosing" class="min-w-0 flex-1" placeholder="选择动作"
-                      ><el-option
-                        v-for="row in available"
-                        :key="row.id"
-                        :label="row.title + ' · v' + row.activeVersion"
-                        :value="row.id" /></el-select
-                    ><el-button :disabled="!choosing" round @click="addAction">添加</el-button>
-                  </div>
-                  <ol class="mt-3 grid w-full gap-2">
-                    <li
-                      v-for="(action, i) in form.actions"
-                      :key="action.actionId"
-                      class="flex flex-wrap items-center justify-between gap-1 rounded-control bg-soft p-2"
-                    >
-                      <span>{{ i + 1 }}. {{ actionName(action.actionId) }} · v{{ action.version }}</span>
-                      <span
-                        ><el-button size="small" :disabled="i === 0" @click="moveAction(i, -1)">上移</el-button
-                        ><el-button size="small" :disabled="i === form.actions.length - 1" @click="moveAction(i, 1)"
-                          >下移</el-button
-                        ><el-button size="small" @click="form.actions.splice(i, 1)">移除</el-button></span
-                      >
-                    </li>
-                  </ol>
-                  <p class="mt-2 text-body-sm text-ink-secondary">
-                    发布时校验每个动作的当前版本和安全资格。无合格动作时只提供转报修。
-                  </p>
-                </el-form-item>
-              </template>
-              <template v-else>
-                <el-form-item label="受控观察模板"
-                  ><el-select v-model="form.actionTemplate"
-                    ><el-option v-for="[key, label] in templates" :key="key" :label="label" :value="key"
-                  /></el-select>
-                  <p v-if="form.actionTemplate" class="mt-2 text-body-sm text-ink-secondary">
-                    {{ templateText[form.actionTemplate] }}
-                  </p></el-form-item
-                >
-                <el-form-item label="风险"
-                  ><el-select v-model="form.actionRisk" @change="form.userDoable = false"
-                    ><el-option label="低风险观察" value="LOW" /><el-option
-                      label="专业处理（不对报修人开放）"
-                      value="PROFESSIONAL" /></el-select
-                ></el-form-item>
-                <el-form-item label="所需工具（无工具留空）"
-                  ><el-input v-model="toolsText" @input="form.userDoable = false"
-                /></el-form-item>
-                <el-checkbox v-model="form.userDoable" :disabled="form.actionRisk !== 'LOW' || !!toolsText.trim()"
-                  >允许报修人安全观察</el-checkbox
-                >
-              </template>
               <el-form-item label="内部来源（不对外显示）"
-                ><el-input v-model="form.sourceReference" maxlength="255"
+                ><el-input v-model="form.sourceReference" maxlength="255" @input="form.approved = false"
               /></el-form-item>
               <el-form-item label="核验说明"
-                ><el-input v-model="form.verificationNote" type="textarea" maxlength="500" show-word-limit
+                ><el-input
+                  v-model="form.verificationNote"
+                  type="textarea"
+                  maxlength="500"
+                  show-word-limit
+                  @input="form.approved = false"
               /></el-form-item>
               <el-checkbox v-model="form.approved">管理员已核对来源及安全边界</el-checkbox>
               <div class="mt-4 flex flex-wrap gap-2">
-                <el-button round @click="openPreview()">预览对外内容</el-button
-                ><el-button round :disabled="busy" @click="resetEditor">取消编辑</el-button
+                <el-button round @click="openPreview()">预览草稿</el-button
+                ><el-button round :disabled="busy" @click="cancelEditing">取消编辑</el-button
                 ><el-button round type="primary" native-type="submit" :loading="busy">保存草稿</el-button>
               </div>
             </el-form>
           </div>
-          <div v-else-if="detail" class="grid gap-4">
-            <header>
-              <h2 class="break-words text-title font-semibold">{{ detail.entry.title }}</h2>
-              <p class="mt-1 text-caption text-ink-secondary">
-                {{ statusName(detail.entry.status) }} · 修订 {{ detail.entry.revision }}
-              </p>
-            </header>
-            <section
-              v-for="[label, version] in [
-                ['当前发布', detail.published],
-                ['未发布草稿', detail.draft],
-              ] as const"
-              :key="label"
-              class="rounded-control border border-line p-3"
-            >
-              <h3 class="font-semibold">{{ label }}</h3>
-              <div v-if="version" class="mt-2 grid gap-1">
-                <p>v{{ version.version }} · {{ version.title }}</p>
-                <p class="text-body-sm text-ink-secondary">
-                  {{ categoryName(version.primaryCategoryId) }} · {{ version.approved ? '已核验' : '未核验' }}
-                </p>
-                <p class="break-words text-body-sm text-ink-secondary">内部来源：{{ version.sourceReference }}</p>
-                <el-button round class="justify-self-start" @click="openPreview(version)">预览</el-button>
+          <div v-else-if="detail" :key="detail.entry.id" class="grid gap-5">
+            <header class="grid gap-3">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="flex min-w-0 flex-wrap items-center gap-2">
+                  <h2 class="min-w-0 break-words text-display font-bold">
+                    {{ displayVersion?.title ?? detail.entry.title }}
+                  </h2>
+                  <el-tag size="small" :type="statusType(detail.entry.status)">{{
+                    statusName(detail.entry.status)
+                  }}</el-tag>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <el-button
+                    round
+                    :disabled="busy || !displayVersion"
+                    class="!ml-0"
+                    @click="openPreview(displayVersion)"
+                    >预览</el-button
+                  >
+                  <el-button round type="primary" :disabled="busy || !displayVersion" class="!ml-0" @click="startEdit">
+                    {{ detail.draft ? '编辑草稿' : '编辑' }}
+                  </el-button>
+                  <el-dropdown v-if="canUseMore" trigger="click" @command="useMore">
+                    <el-button round :disabled="busy" aria-label="更多操作">
+                      <Icon icon="ph:dots-three" aria-hidden="true" class="size-5" />
+                    </el-button>
+                    <template #dropdown>
+                      <el-dropdown-menu>
+                        <el-dropdown-item
+                          v-if="detail.draft"
+                          command="publish"
+                          :disabled="!detail.draft.approved || !detail.draft.answer?.trim()"
+                        >
+                          发布草稿
+                        </el-dropdown-item>
+                        <el-dropdown-item v-if="detail.entry.status === 'PUBLISHED'" command="disable"
+                          >停用</el-dropdown-item
+                        >
+                        <el-dropdown-item v-if="detail.entry.status === 'DRAFT'" command="remove"
+                          >删除草稿</el-dropdown-item
+                        >
+                      </el-dropdown-menu>
+                    </template>
+                  </el-dropdown>
+                </div>
               </div>
-              <p v-else class="mt-2 text-ink-secondary">暂无</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-body-sm text-ink-caption">
+                <p>
+                  {{ categoryName(displayVersion?.primaryCategoryId ?? detail.entry.primaryCategoryId) }}
+                  <template v-if="displayVersion">
+                    · v{{ displayVersion.version }}
+                    <template> · {{ displayVersion.approved ? '已核验' : '未核验' }}</template>
+                    ·
+                    <time :datetime="displayVersion.publishedAt ?? displayVersion.createdAt">
+                      {{ dateLabel(displayVersion.publishedAt ?? displayVersion.createdAt) }}
+                    </time>
+                  </template>
+                </p>
+                <span v-if="detail.published && detail.draft" class="text-warning-fg"
+                  >未发布 v{{ detail.draft.version }}</span
+                >
+              </div>
+            </header>
+            <section v-if="detail.published" aria-label="当前解决说明" class="border-t border-line pt-4">
+              <p v-if="publicLoading" role="status" class="text-ink-secondary">正在读取解决说明…</p>
+              <div v-else-if="publicContentError" role="alert" class="flex flex-wrap items-center gap-2 text-danger-fg">
+                暂无法读取当前解决说明 <el-button round size="small" @click="loadPublicContent">重试</el-button>
+              </div>
+              <template v-else>
+                <p v-if="publicNotice" class="mb-2 break-words text-warning-fg">{{ publicNotice }}</p>
+                <p v-if="publicAnswer" class="whitespace-pre-wrap break-words text-body">{{ publicAnswer }}</p>
+                <p v-else-if="!publicNotice" class="text-ink-secondary">暂无解决说明，可提交报修。</p>
+              </template>
             </section>
-            <div class="flex flex-wrap gap-2">
-              <el-button round :disabled="busy" @click="startEdit">编辑草稿</el-button>
-              <el-button
-                v-if="detail.draft"
-                round
-                type="primary"
-                :disabled="busy || !detail.draft.approved"
-                @click="move('publish')"
-                >发布草稿</el-button
+            <section v-else-if="displayVersion" aria-label="解决说明" class="border-t border-line pt-4">
+              <p v-if="displayVersion.answer" class="whitespace-pre-wrap break-words text-body">
+                {{ displayVersion.answer }}
+              </p>
+              <p v-else class="text-ink-secondary">暂无解决说明，可提交报修。</p>
+            </section>
+            <details v-if="displayVersion" class="group space-y-2 rounded-control border border-line p-3">
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-2 text-title-sm font-semibold"
               >
-              <el-button v-if="detail.entry.status === 'PUBLISHED'" round :disabled="busy" @click="move('disable')"
-                >停用</el-button
+                来源与核验 <Icon icon="ph:caret-down" aria-hidden="true" class="group-open:rotate-180" />
+              </summary>
+              <dl class="grid gap-3 break-words text-body-sm">
+                <div>
+                  <dt class="font-semibold">来源</dt>
+                  <dd class="text-ink-secondary">{{ displayVersion.sourceReference }}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold">核验说明</dt>
+                  <dd class="text-ink-secondary">{{ displayVersion.verificationNote }}</dd>
+                </div>
+              </dl>
+            </details>
+            <details class="group space-y-2 rounded-control border border-line p-3">
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-2 text-title-sm font-semibold"
               >
-              <el-button
-                v-if="detail.entry.status === 'DRAFT'"
-                round
-                type="danger"
-                plain
-                :disabled="busy"
-                @click="remove"
-                >删除草稿</el-button
-              >
-            </div>
-            <section class="border-t border-line pt-4">
-              <h3 class="font-semibold">版本历史</h3>
-              <p v-if="!history.length" class="mt-2 text-body-sm text-ink-secondary">暂无版本历史</p>
-              <ul v-else class="divide-y divide-line">
+                版本历史 <Icon icon="ph:caret-down" aria-hidden="true" class="group-open:rotate-180" />
+              </summary>
+              <p v-if="historyLoading" role="status" class="text-ink-secondary">正在加载版本…</p>
+              <div v-else-if="historyError" role="alert" class="flex flex-wrap items-center gap-2 text-danger-fg">
+                {{ historyError }} <el-button round size="small" @click="loadHistory">重试</el-button>
+              </div>
+              <ul v-else-if="history.length" class="divide-y divide-line">
                 <li
                   v-for="version in history"
                   :key="version.version"
                   class="flex flex-wrap items-center justify-between gap-2 py-3"
                 >
-                  <div>
-                    <p>{{ version.title }} · v{{ version.version }}</p>
-                    <p class="text-caption text-ink-secondary">
-                      {{
-                        version.publishedAt ? '已发布 · ' + new Date(version.publishedAt).toLocaleString() : '未曾发布'
-                      }}
+                  <div class="min-w-0">
+                    <p class="break-words font-semibold">v{{ version.version }} · {{ version.title }}</p>
+                    <p class="text-body-sm text-ink-caption">
+                      {{ version.publishedAt ? '发布于 ' + dateLabel(version.publishedAt) : '未曾发布' }}
                     </p>
                   </div>
-                  <div>
-                    <el-button round size="small" @click="openPreview(version)">预览</el-button
-                    ><el-button
+                  <div class="flex flex-wrap items-center gap-2">
+                    <el-button round size="small" class="!ml-0" @click="openPreview(version)">预览</el-button>
+                    <el-button
                       v-if="version.publishedAt && version.version !== detail.entry.activeVersion"
                       round
                       size="small"
+                      class="!ml-0"
                       :disabled="busy"
                       @click="move('restore', version.version)"
                       >恢复旧版</el-button
@@ -861,174 +993,73 @@ void loadList()
                   </div>
                 </li>
               </ul>
-            </section>
+              <p v-else class="text-body-sm text-ink-secondary">暂无版本历史</p>
+            </details>
           </div>
-          <AdminEmptyState v-else-if="!detailLoading" icon="ph:note-pencil" title="选择条目查看详情，或新建草稿" />
+          <AdminEmptyState v-else-if="!detailLoading && !detailError" icon="ph:note-pencil" title="选择问题查看详情" />
         </section>
       </div>
     </template>
     <template #default>
-      <section v-if="tab !== 'stats'" class="mt-4 grid gap-3 rounded-xl border border-line bg-surface p-4">
-        <h2 class="text-title font-semibold">导入与导出</h2>
-        <p class="text-body-sm text-ink-secondary">
-          导入只生成草稿，合法行独立保存，失败行可修正重试；请先核验再发布。可导出现有内容作为 CSV 字段格式参考。
-        </p>
-        <div class="flex flex-wrap items-center gap-2">
-          <input
-            ref="importRef"
-            type="file"
-            accept=".csv,.md"
-            :disabled="busy"
-            aria-label="选择导入文件"
-            class="max-w-full text-body"
-            @change="selectFile"
-          /><el-button round :disabled="!importFile || busy" @click="upload">导入草稿</el-button
-          ><el-button round :disabled="busy" @click="download(kind)">导出内容</el-button>
-        </div>
-        <div v-if="importResult" class="rounded-control bg-soft p-3">
-          <p>
-            合计 {{ importResult.total }} 条，已保存 {{ importResult.saved }} 条，问题
-            {{ importResult.issues.length }} 项。
-          </p>
-          <ul class="mt-2">
-            <li v-for="(issue, i) in importResult.issues" :key="i" class="break-words text-body-sm">
-              行 {{ issue.row }} · {{ issue.field }}：{{ issue.message }}
-            </li>
-          </ul>
-        </div>
-      </section>
-      <el-dialog v-model="preview" width="min(620px,94vw)" :destroy-on-close="true" @closed="previewSequence++">
-        <template #header
-          ><AdminDialogHeading
-            id="kb-preview-title"
-            title="对外内容预览"
-            subtitle="仅展示当前可核验的安全观察模板"
-            icon="ph:eye"
-        /></template>
-        <div v-if="previewData" class="grid gap-3">
-          <p class="text-caption text-ink-secondary">
-            {{ previewing ? '历史版本 v' + previewing.version : '当前草稿' }} ·
-            {{ categoryName(previewData.primaryCategoryId) }}
-          </p>
-          <h3 class="break-words text-title font-semibold">{{ previewData.title }}</h3>
-          <p v-if="previewLoading" role="status">正在核验引用…</p>
-          <ol v-else-if="previewSteps.length" class="grid list-decimal gap-2 pl-5">
-            <li v-for="(step, i) in previewSteps" :key="i">{{ step }}</li>
-          </ol>
-          <p v-else class="rounded-control bg-warning-bg p-3 text-warning-fg">
-            无可确认的安全自助步骤，正式内容仅引导人工报修。
-          </p>
-        </div>
-        <template #footer><el-button round @click="preview = false">关闭预览</el-button></template>
+      <el-dialog
+        v-model="indexOpen"
+        title="索引同步"
+        class="knowledge-index-dialog"
+        align-center
+        width="min(696px,94vw)"
+        destroy-on-close
+      >
+        <KnowledgeOperations :active="indexOpen" />
       </el-dialog>
-    </template>
-    <template #table-status>
-      <section class="grid gap-3 rounded-xl border border-line bg-surface p-4">
-        <header class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-title font-semibold">检索反馈统计</h2>
-          <el-button round :disabled="busy" @click="download('stats')">导出统计</el-button>
-        </header>
-        <form class="flex flex-wrap items-end gap-3" @submit.prevent="loadStats">
-          <label class="grid gap-1 text-body-sm"
-            >起始日期<input
-              v-model="from"
-              type="date"
-              class="min-h-control rounded-control border border-line bg-field px-3 text-ink"
-          /></label>
-          <label class="grid gap-1 text-body-sm"
-            >结束日期（不含当天）<input
-              v-model="to"
-              type="date"
-              class="min-h-control rounded-control border border-line bg-field px-3 text-ink"
-          /></label>
-          <el-button round type="primary" native-type="submit" :loading="statsLoading">查询统计</el-button>
-        </form>
-        <p v-if="statsError" role="alert" class="text-danger-fg">{{ statsError }}</p>
-        <div v-if="stats" class="grid gap-3">
-          <p class="text-caption text-ink-secondary">
-            {{ new Date(stats.from).toLocaleString() }} 至 {{ new Date(stats.to).toLocaleString() }}
-          </p>
-          <div class="grid gap-3 sm:grid-cols-3">
-            <div
-              v-for="[key, label] in [
-                ['VIEW', '命中阅读'],
-                ['UNRESOLVED', '未解决'],
-                ['MISS', '未命中'],
-              ]"
-              :key="key"
-              class="rounded-control bg-soft p-4"
-            >
-              <p class="text-body-sm text-ink-secondary">{{ label }}</p>
-              <p class="text-metric font-semibold">{{ count(key) }}</p>
-            </div>
-          </div>
-          <h3 class="font-semibold">未命中主题（脱敏统计）</h3>
-          <ul v-if="missed.length" class="divide-y divide-line">
-            <li v-for="[topic, amount] in missed" :key="topic" class="flex justify-between gap-2 py-2">
-              <span>{{ topics[topic] ?? '其他未命中' }}</span><span>{{ amount }}</span>
-            </li>
-          </ul>
-          <AdminEmptyState v-else icon="ph:chart-bar" title="所选时段暂无未命中主题" />
+      <KnowledgeTransferDialog v-model="importOpen" :kind="kind" @imported="refreshAfterImport" />
+      <el-dialog v-model="preview" width="min(620px,94vw)" :destroy-on-close="true" @close="closePreview">
+        <template #header>
+          <AdminDialogHeading
+            id="kb-preview-title"
+            :title="previewTitle"
+            :subtitle="
+              previewData ? previewEdition + ' · ' + categoryName(previewData.primaryCategoryId) : previewEdition
+            "
+            icon="ph:eye"
+          />
+        </template>
+        <div v-if="previewData" class="grid gap-3">
+          <h3 class="break-words text-title font-semibold">{{ previewData.title }}</h3>
+          <p v-if="previewLoading" role="status">正在读取解决说明…</p>
+          <p v-else-if="previewError" role="alert" class="text-danger-fg">暂无法读取解决说明。</p>
+          <template v-else>
+            <p v-if="previewWarning" class="text-warning-fg">{{ previewWarning }}</p>
+            <p v-if="previewNotice" class="break-words text-warning-fg">{{ previewNotice }}</p>
+            <p v-if="previewAnswer" class="whitespace-pre-wrap break-words text-body">{{ previewAnswer }}</p>
+            <p v-else-if="!previewNotice" class="text-ink-secondary">暂无解决说明，可提交报修。</p>
+          </template>
         </div>
-      </section>
-      <section class="mt-4 grid gap-3 rounded-xl border border-line bg-surface p-4">
-        <header class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-title font-semibold">索引同步任务</h2>
-          <el-button round :loading="indexLoading" @click="loadIndex">刷新</el-button>
-        </header>
-        <p class="text-body-sm text-ink-secondary">用户内容以当前已发布数据为准；索引状态只反映搜索投影是否同步。</p>
-        <p v-if="indexError" role="alert" class="text-danger-fg">{{ indexError }}</p>
-        <div v-if="index?.items.length" class="overflow-x-auto">
-          <table class="w-full text-left text-body">
-            <thead class="bg-table-head">
-              <tr>
-                <th class="p-3">条目</th>
-                <th class="p-3">目标修订</th>
-                <th class="p-3">同步状态</th>
-                <th class="p-3">尝试次数</th>
-                <th class="p-3">更新时间</th>
-                <th class="p-3">操作</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-line">
-              <tr v-for="row in index.items" :key="row.jobId">
-                <td class="p-3">{{ row.entryId }}</td>
-                <td class="p-3">{{ row.targetRevision }}</td>
-                <td class="p-3">
-                  <el-tag :type="row.status === 'FAILED' ? 'danger' : row.status === 'SYNCED' ? 'success' : 'info'">{{
-                    statusName(row.status)
-                  }}</el-tag>
-                  <p v-if="row.errorCode" class="text-caption text-ink-secondary">{{ row.errorCode }}</p>
-                </td>
-                <td class="p-3">{{ row.attempts }}</td>
-                <td class="p-3">{{ new Date(row.updatedAt).toLocaleString() }}</td>
-                <td class="p-3">
-                  <el-button round size="small" :disabled="busy" @click="rebuild(row.entryId)">{{
-                    row.status === 'FAILED' ? '重试' : '重建'
-                  }}</el-button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <AdminEmptyState v-else-if="!indexLoading && !indexError" icon="ph:database" title="暂无索引任务" />
-        <el-pagination
-          v-if="(index?.total ?? 0) > pageSize"
-          layout="prev, pager, next"
-          :current-page="indexPage"
-          :page-size="pageSize"
-          :total="index?.total"
-          @current-change="
-            (value: number) => {
-              indexPage = value
-              loadIndex()
-            }
-          "
-        />
-      </section>
+        <template #footer><el-button round @click="closePreview">关闭预览</el-button></template>
+      </el-dialog>
     </template>
   </AdminDirectoryLayout>
 </template>
 
 <style scoped src="./directory.css"></style>
-<style scoped src="./admin-segments.css"></style>
+<style scoped>
+.kb-list-checkbox {
+  --el-checkbox-input-width: var(--bx-space-5);
+  --el-checkbox-input-height: var(--bx-space-5);
+  width: var(--bx-space-8);
+  min-height: var(--bx-space-8);
+  margin-inline-end: 0;
+  justify-content: center;
+}
+</style>
+
+<style>
+.el-dialog.knowledge-index-dialog {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.knowledge-index-dialog .el-dialog__body {
+  display: flex;
+  min-height: 0;
+}
+</style>

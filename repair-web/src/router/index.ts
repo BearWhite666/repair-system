@@ -165,7 +165,7 @@ const router = createRouter({
         { path: 'home', name: 'user-home', component: () => import('@/views/user/UserHomeView.vue') },
         { path: 'orders/:id?', name: 'user-orders', component: () => import('@/views/user/UserOrdersView.vue') },
         { path: 'help/:id?', name: 'user-help', component: () => import('@/views/user/FaqHelpView.vue') },
-        { path: 'ai', name: 'user-ai', component: () => import('@/views/user/AssistantView.vue') },
+        { path: 'ai', redirect: { name: 'user-report', query: { assistant: 'open' } } },
         {
           path: 'messages',
           name: 'user-messages',

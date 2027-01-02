@@ -15,6 +15,16 @@ import org.springframework.stereotype.Component;
 /** 只渲染低风险、无工具的固定观察动作；默认拒绝不认识的动作。 */
 @Component
 public class KnowledgeSafetyPolicy {
+    /** 固定内联观察步骤，只允许服务端持有的安全模板。 */
+    public Optional<SafeStep> inlineStep(long faqId, int version, int order, String key) {
+        if (key == null || order <= 0) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(TEMPLATES.get(key)).map(template ->
+                new SafeStep("faq-step:" + faqId + ":" + version + ":" + order, version,
+                        template.title(), template.instruction()));
+    }
+
     /** 渲染只使用这里批准的固定标题和句子。 */
     private record Template(String title, String instruction) {
     }
@@ -30,6 +40,59 @@ public class KnowledgeSafetyPolicy {
 
     // 明确险情只允许发布报修提示；不需要用户观察、接近或操作现场。
     private static final Pattern DANGER = Pattern.compile("燃气|煤气|漏电|触电|冒烟|火灾|电弧|高压|配电|危险|紧急|疑似起火|强烈异味|电池鼓包");
+
+    /** 仅服务端固定危险场景说明可被发布。 */
+    public static final String DANGER_NOTICE = "请远离危险区域并立即报修。";
+    private static final Pattern DANGEROUS_ANSWER = Pattern.compile(
+            "拆(?:卸|开|除|解|装)(?:电器|电气|设备|开关|插座|配电|电箱|电源|燃气|管道|灯具|外壳)|"
+            + "拆装|(?<!连)接线|短接|跨接|旁路|撬开|打开(?:配电箱|电箱|电表箱|电气柜|燃气阀|煤气阀)|"
+            + "操作(?:总闸|配电柜|燃气阀)|调节(?:燃气|煤气|减压阀)|切断(?:总闸|电源)|"
+            + "通电测试|带电|攀爬|登高|爬梯|接触裸露|剥线|拔(?:电线|导线)");
+    private static final Pattern SAFE_WARNING = Pattern.compile(
+            "(?:请勿|不要|禁止|切勿)(?:自行)?(?:拆卸设备|拆开设备|接线|攀爬|登高|接触裸露电线|操作总闸|带电操作|"
+            + "靠近(?:危险区域|现场|设备)?|触碰(?:设备|电线)?|触摸(?:设备|电线)?|接触(?:带电设备|设备|电线)?|"
+            + "拔掉?插头|插拔(?:设备|插头))");
+    private static final Pattern DANGEROUS_CONTEXT_ACTION = Pattern.compile(
+            "靠近|触碰|触摸|接触|拔(?:掉|下)?(?:电源|电器)?插头|插拔|"
+            + "检查(?:危险|故障)?(?:现场|配电箱|电线|插座|漏电|冒烟|燃气|设备)|"
+            + "观察(?:冒烟|漏电)现场|移动(?:带电)?设备|重新供电");
+
+    /** 保存草稿允许空，发布新版本必须包含审核通过的普通正文。 */
+    public void authorizeAnswer(String title, String answer, boolean historical) {
+        if (answer == null || answer.isBlank()) {
+            if (!historical) {
+                throw unsafe("发布前请填写解决说明");
+            }
+            return;
+        }
+        if (!safeAnswer(title, answer)) {
+            throw unsafe("解决说明含不安全操作；危险场景仅允许固定安全告知：" + DANGER_NOTICE);
+        }
+    }
+
+    /** 公共读端再次检查当前版本批准、来源、核验及安全正文，失败时不展示。 */
+    public String publicAnswer(String title, String answer, boolean approved, String source, String verification) {
+        if (!approved || source == null || source.isBlank() || verification == null || verification.isBlank()
+                || !allowsSelfHelp(title) || !safeAnswer(title, answer)) {
+            return null;
+        }
+        return answer;
+    }
+
+    /** 普通网络设置、重连等答复可用；危险维修指令拒绝。 */
+    private boolean safeAnswer(String title, String answer) {
+        if (answer == null || answer.isBlank() || answer.codePointCount(0, answer.length()) > 2000
+                || answer.indexOf('<') >= 0 || answer.indexOf('>') >= 0
+                || answer.codePoints().anyMatch(ch -> Character.isISOControl(ch) && ch != '\n' && ch != '\r' && ch != '\t')) {
+            return false;
+        }
+        if (!allowsSelfHelp(title)) {
+            return DANGER_NOTICE.equals(answer);
+        }
+        String normalized = SAFE_WARNING.matcher(normalize(answer)).replaceAll("");
+        return !DANGEROUS_ANSWER.matcher(normalized).find()
+                && (!DANGER.matcher(normalized).find() || !DANGEROUS_CONTEXT_ACTION.matcher(normalized).find());
+    }
 
     /** 明确险情问题不提供自助观察步骤。 */
     public boolean allowsSelfHelp(String title) {

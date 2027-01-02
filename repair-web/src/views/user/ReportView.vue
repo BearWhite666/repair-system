@@ -116,8 +116,8 @@ async function fetchOptions() {
 }
 void load()
 
-const faqApplied = ref(false)
 const assistantApplied = ref(false)
+const assistantCreated = ref(false)
 const offeredPriority = ref<{ baseline: api.Priority; value: api.Priority }>()
 const faqNotice = ref('')
 const faqFeedbackFailed = ref(false)
@@ -127,8 +127,8 @@ let handling = ''
 
 function clearFaqContext() {
   faqSequence++
-  faqApplied.value = false
   assistantApplied.value = false
+  assistantCreated.value = false
   offeredPriority.value = undefined
   faqNotice.value = ''
   faqConflict.value = undefined
@@ -154,8 +154,8 @@ async function applyFaqDraft() {
     return
   }
   const stillActive = () => faqSequence === activation && route.name === 'user-report' && auth.token === session
-  faqApplied.value = true
   assistantApplied.value = context.source === 'assistant'
+  assistantCreated.value = assistantApplied.value && context.createdByAgent === true
   if (context.feedback)
     void context.feedback.then((ok) => {
       if (stillActive()) faqFeedbackFailed.value = !ok
@@ -197,7 +197,23 @@ async function applyFaqDraft() {
       files.value.push({ file: photo, url: URL.createObjectURL(photo), busy: false, problem: '', deferred: true })
     }
   }
-  if (plan.skipped.length) faqNotice.value = '部分分类或位置当前无法验证，未预填这些字段，请手动核对。'
+  if (plan.skipped.length)
+    faqNotice.value = [faqNotice.value, '部分分类或位置当前无法验证，未预填这些字段，请手动核对。']
+      .filter(Boolean)
+      .join(' ')
+  if (assistantApplied.value) {
+    const provenance = assistantCreated.value
+      ? ''
+      : context.conversation
+        ? '智能体尚未生成草稿，已将报修人原话作为备用描述带入，请手动补全报修信息。'
+        : '智能体尚未生成草稿，请手动填写报修信息。'
+    const lengthNotice = !context.descriptionTruncated
+      ? ''
+      : assistantCreated.value
+        ? '智能体正文超出 1000 字上限，已截取，请核对。'
+        : '备用描述最多 1000 字，已优先保留最近补充。'
+    faqNotice.value = [faqNotice.value, provenance, lengthNotice].filter(Boolean).join(' ')
+  }
   if (Object.keys(plan.fields).length > 0) {
     Object.assign(fields, plan.fields)
     suggestion.value = undefined
@@ -458,14 +474,10 @@ function finishReceipt() {
       </p>
       <h1 class="mb-5 text-display font-semibold">提交报修</h1>
       <section
-        v-if="faqApplied || faqNotice"
+        v-if="faqNotice || faqConflict || offeredPriority || faqFeedbackFailed"
         class="mb-4 grid gap-2 rounded-control border border-line bg-surface p-3"
-        :aria-label="assistantApplied ? 'AI 诊断建议' : '帮助中心建议'"
+        :aria-label="assistantApplied ? (assistantCreated ? '智能体草稿' : '报修人原话') : '帮助中心建议'"
       >
-        <p v-if="faqApplied" class="text-body font-semibold">
-          {{ assistantApplied ? '来自 AI 故障诊断' : '来自帮助中心' }}
-        </p>
-        <p v-if="faqApplied" class="text-body-sm text-ink-secondary">建议仅用于填写报修草稿，请核对、编辑后再提交。</p>
         <p v-if="faqNotice" class="text-body-sm text-ink-secondary" role="status">{{ faqNotice }}</p>
         <p v-if="faqFeedbackFailed" class="text-body-sm text-ink-secondary" role="status">
           帮助反馈未保存，不影响填写或提交工单。
@@ -475,7 +487,7 @@ function finishReceipt() {
           <div class="flex flex-wrap gap-2">
             <el-button round @click="dismissFaqDraft">保留我填写的内容</el-button>
             <el-button round @click="acceptFaqDraft">{{
-              assistantApplied ? '使用诊断建议' : '使用帮助中心建议'
+              assistantApplied ? (assistantCreated ? '使用智能体草稿' : '使用原话草稿') : '使用帮助中心建议'
             }}</el-button>
           </div>
         </div>
