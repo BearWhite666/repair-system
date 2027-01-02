@@ -165,6 +165,8 @@ class AssistantServiceTest {
         when(agent.infer(any())).thenReturn(answer("EMERGENCY", null, "疑似险情", 0, "AI"));
         var result = service.turn(reporter, "Bearer one", request(null, "灯不亮"));
         assertThat(result.status()).isEqualTo("EMERGENCY");
+        assertThat(result.steps()).isEmpty();
+        assertThat(result.faqGuidance()).isNull();
         assertThat(result.draft().priority()).isEqualTo("NORMAL");
     }
 

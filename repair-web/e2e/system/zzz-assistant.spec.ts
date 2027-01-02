@@ -20,12 +20,14 @@ test('SYS-17 诊断降级及风险短路不建立工单，只有本人提交草�
   await page.goto('/user/report')
   await page.getByRole('button', { name: '打开维修小助手' }).click()
   await expect(page.getByRole('heading', { name: '维修小助手' })).toBeVisible()
-  // CI 不启用真实外部模型，以真实 Java 安全降级验证跨页面的业务边界。
+  // CI 启动真实离线 Python Agent，不外发请求；验证模型降级及跨页面的真实业务边界。
   await page.getByRole('textbox', { name: '故障描述或补充信息' }).fill('隔离系统测试普通门锁异常')
-  await Promise.all([
+  const [offlineResponse] = await Promise.all([
     page.waitForResponse((r) => r.request().method() === 'POST' && new URL(r.url()).pathname === '/api/assistant/turn'),
     page.getByRole('button', { name: '发送消息' }).click(),
   ])
+  expect(offlineResponse.status()).toBe(200)
+  expect((await offlineResponse.json()).data).toMatchObject({ status: 'NEEDS_DISPATCH', source: 'OFFLINE' })
   await expect(page.getByRole('dialog', { name: '维修小助手' }).getByText('正在输入…')).toHaveCount(0)
   await expect(page.getByRole('button', { name: '提交工单' })).toBeEnabled()
   expect(await ticketCount(page)).toBe(before)
@@ -56,10 +58,12 @@ test('SYS-17 诊断降级及风险短路不建立工单，只有本人提交草�
   await page.goto('/user/report')
   await page.getByRole('button', { name: '打开维修小助手' }).click()
   await page.getByRole('textbox', { name: '故障描述或补充信息' }).fill('隔离系统测试：插座冒烟')
-  await Promise.all([
+  const [riskResponse] = await Promise.all([
     page.waitForResponse((r) => r.request().method() === 'POST' && new URL(r.url()).pathname === '/api/assistant/turn'),
     page.getByRole('button', { name: '发送消息' }).click(),
   ])
+  expect(riskResponse.status()).toBe(200)
+  expect((await riskResponse.json()).data).toMatchObject({ status: 'EMERGENCY', source: 'SAFETY' })
   await expect(page.getByRole('dialog', { name: '维修小助手' }).getByText('正在输入…')).toHaveCount(0)
   await expect(page.getByRole('dialog', { name: '维修小助手' }).getByText(/风险|危险/)).toBeVisible()
   await expect(page.getByText(/参考常见问题：/)).toHaveCount(0)

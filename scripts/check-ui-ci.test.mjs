@@ -168,3 +168,9 @@ test('historical baseline must precede the Git-backed test inventory regression'
     ;[steps[fetch], steps[regression]] = [steps[regression], steps[fetch]]
   }, /order/)
 })
+
+test('system journeys require real offline Agent runtime and locked dependencies',()=>{
+  fails(w=>{w.jobs['frontend-e2e'].steps=w.jobs['frontend-e2e'].steps.filter(s=>s.name!=='Set up Python 3.12 for offline Agent')},/offline Agent Python prerequisite/)
+  fails(w=>{step(w,'frontend-e2e','Install locked offline Agent dependencies').run='echo pass'},/required run changed/)
+  fails(w=>{step(w,'frontend-e2e','Set up Python 3.12 for offline Agent').if=false},/unexpected prerequisite override/)
+})

@@ -166,6 +166,7 @@
       "rollbackAndBoundedRetryDoNotCreateGhosts",
       "supplementalReopenPreservesIdentityAndVersion",
       "transferredHistoricalNoticeRedactsTicketAndOriginalKey",
+      "unclaimedReminderReusesNoticeAndPreservesOtherIncidents",
       "unreadSupplementMergeAdvancesSequenceAndPreservesNewReminder"
     ],
     "edu.campus.repair.controller.ProductionEmergencyControllerTest": [
@@ -184,6 +185,7 @@
       "legacyIsolation",
       "manualReleasePreservesOriginalQueueAndLocation",
       "noEmergencyPhotosReplayLegacyFingerprint",
+      "notificationFailureClearsOnlyAfterMatchingLaterDelivery",
       "ordinaryCompletionReleasesCapacityAndIsIdempotent",
       "photosRequireExistingAttachmentPermission",
       "rejectsInvalidEmergencyPhotosWithoutPartialBinding",
@@ -372,21 +374,39 @@
       "rejectsTokenAfterExpiry"
     ],
     "edu.campus.repair.service.KnowledgeContractTest": [
+      "answerImportExportRoundTripAndLegacyRejection",
       "importDraftsAndCsvSafety",
       "indexAndFeedback",
+      "oldStepsRemainReadOnlyAndNeverPublic",
+      "ordinaryAnswerAndPublicationSafety",
       "publicationAndWithdrawal",
       "restoredAndDisabledVersionsNeverResurfaceFromStaleIndex",
       "roleBoundary",
       "rollbackWhenAuditFails"
     ],
     "edu.campus.repair.service.AssistantServiceTest": [
+      "ambiguousShortAliasDoesNotChooseBuilding",
+      "approvedAssistantFaqDoesNotReapplyFaultTitleRules",
       "boundedFollowupAndDraft",
-      "identityAndLocationRedaction",
+      "callbackBudget",
+      "callbackHttpBoundary",
+      "draftWithoutSelectedCategoryRemainsBlankAfterFaq",
+      "dynamicSearchAndCurrentFaqVerification",
+      "identityRedactionRetainsReportLocation",
       "imageValidationAndBudgetStatus",
-      "independentRiskShortCircuit",
-      "modelRiskSuppressesStepsWithoutAutomaticHighPriority",
-      "publishedActionsAndCategoryAreRechecked",
-      "sessionAuthorizationAndCancellation"
+      "independentRiskIsOwnedByAgent",
+      "knowledgeSearchFailureIsNotZeroMatch",
+      "locationTextAndHistoryAreAvailableToAgent",
+      "modelRiskDoesNotAutomaticallyRaisePriority",
+      "modelSummaryWithoutToolIsNotAgentDraft",
+      "outageUsesAgentNotHardcodedRules",
+      "previousDraftUsesCurrentOpaqueReference",
+      "realDraftToolsResolveNormalizedLocationAndPreserveCleanDescription",
+      "rejectedOutputKeepsUserDescription",
+      "sessionAuthorizationAndCancellation",
+      "shortBuildingAliasUpdatesPreviousDraft",
+      "staleAndUnknownFaqCannotAuthorizeGuidance",
+      "unavailableDiagnosisOffersDraft"
     ],
     "edu.campus.repair.controller.DashboardContractTest": [
       "filteredDownloadsMatchAndAreInert",
@@ -400,6 +420,9 @@
       "reworkBeforeDeadlineCannotSupplyTimelySample",
       "tenAssignedTwoLateAndRepeatable",
       "transferAfterDeadlineAndUnfinishedAreNotNewOwnerFault"
+    ],
+    "edu.campus.repair.service.DispatchClockPrecisionTest": [
+      "dispatchCutoffUsesMillisecondPrecision"
     ]
   }
 }

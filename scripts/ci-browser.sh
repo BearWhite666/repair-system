@@ -26,6 +26,13 @@ wait_for() {
   done
   tail -80 "$3"; exit 1
 }
+# 系统旅程使用真实隔离离线 Agent 验证模型降级与 Python 负责的险情判断，绝不调用外部模型。
+if [[ "$1" = system ]]; then
+  export REPAIR_AGENT_TOKEN="$(openssl rand -hex 32)" REPAIR_AI_MODE=offline REPAIR_ASSISTANT_MODE=offline
+  export ASSISTANT_AGENT_ENABLED=true ASSISTANT_AGENT_PORT=18766
+  (cd repair-ai && exec nohup python -m repair_ai --port 18766) >assistant.log 2>&1 &
+  wait_for "$!" http://127.0.0.1:18766/health/ready assistant.log '"status":"ok"'
+fi
 nohup java -jar repair-server/target/repair-server-0.1.0-SNAPSHOT.jar --server.address=127.0.0.1 --server.port=18180 >backend.log 2>&1 &
 wait_for "$!" "$VITE_NOTIFICATION_API_TARGET/actuator/health" backend.log '"UP"'
 docker exec -i -e MYSQL_PWD="$DB_PASSWORD" "$MYSQL_ID" mysql --default-character-set=utf8mb4 -urepair_e2e repair_e2e < "repair-server/src/test/resources/db/seed/$seed"
